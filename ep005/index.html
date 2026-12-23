@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>短線交易 8 大心法｜掌握買賣節奏與風險紀律視覺指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: deep oceanic slate steps (Aurora) */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      /* Text */
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      /* Borders */
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      /* Accents */
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series, in order of use */
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Fonts (Noto Sans TC first for zh-Hant, paired with Aurora faces) */
+      --font-headline: 'Noto Sans TC', 'Instrument Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.04em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --sage-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --cyan-border: color-mix(in srgb, var(--primary) 38%, transparent);
+      --amber-border: color-mix(in srgb, var(--data-3) 38%, transparent);
+      --coral-border: color-mix(in srgb, var(--data-4) 38%, transparent);
+
+      /* Shared tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: var(--heading-tracking);
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+    }
+
+    /* Panels and wells (Aurora Treatments 1 & 5) */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Masthead / Opening */
+    .hero-header {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--hairline);
+    }
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.65;
+    }
+    .hero-lede strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Quick Section Anchor Nav */
+    .anchor-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .anchor-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .anchor-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    /* Overview KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .metric-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .metric-delta.cyan { color: var(--primary); }
+    .metric-delta.amber { color: var(--data-3); }
+
+    /* Section Header */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .section-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Status chips */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .status-chip.cyan {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border-color: var(--cyan-border);
+    }
+    .status-chip.amber {
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border-color: var(--amber-border);
+    }
+    .status-chip.coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: var(--coral-border);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-tab:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-tab[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    /* Section 1: Intraday Rhythm Explorer */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chart-stage {
+      min-height: 330px;
+      width: 100%;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chart-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover {
+      opacity: 0.9;
+    }
+    .detail-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .action-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .action-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .bullet-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      margin-top: 0.5rem;
+      background: var(--primary);
+    }
+    .bullet-dot.sage { background: var(--tertiary); }
+    .bullet-dot.coral { background: var(--data-4); }
+    .bullet-dot.amber { background: var(--data-3); }
+
+    /* Section 2: 8-Mindset Pattern Matrix */
+    .mindset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .mindset-card {
+      text-align: left;
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      cursor: pointer;
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .mindset-card:hover {
+      background: var(--surface-container-high);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+    .mindset-card[aria-pressed="true"] {
+      background: var(--surface-container-high);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .mindset-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .mindset-num {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .mindset-title {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+    .mindset-excerpt {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .mindset-spotlight {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    /* Section 3: Deep Visual Schematics (K-line & Consolidation Compass) */
+    .visual-dual {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .candle-stage {
+      min-height: 290px;
+      width: 100%;
+    }
+    .candle-stage svg, .compass-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .compass-stage {
+      min-height: 290px;
+      width: 100%;
+    }
+
+    /* Section 4: Interactive Scenario & Risk Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .input-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .input-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+    input[type="number"], input[type="text"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+    }
+    select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    input[type="number"]:focus, input[type="text"]:focus, select:focus {
+      border-color: var(--primary);
+    }
+    .sim-outputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .payoff-stage {
+      min-height: 260px;
+      width: 100%;
+    }
+    .payoff-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .ladder-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .ladder-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: var(--hairline-strong);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .ladder-table td {
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+    }
+    .ladder-table th.num, .ladder-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section 5: Discipline Tracker */
+    .tracker-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .check-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 52px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container-high);
+    }
+    .check-item.checked {
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--sage-border);
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+      margin: 0;
+    }
+    .gauge-wrap {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+    }
+    .log-feed {
+      display: grid;
+      gap: var(--space-sm);
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .log-entry {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+    }
+    .empty-state {
+      padding: var(--space-lg);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      text-align: center;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .form-feedback {
+      min-height: 1.4em;
+      font-size: 0.875rem;
+      color: var(--tertiary);
+    }
+    .form-feedback.error {
+      color: var(--error);
+    }
+
+    /* Closing Mantra Strip */
+    .mantra-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .mantra-pill {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: baseline;
+      padding: var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    .source-footer {
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .split-layout,
+      .mindset-spotlight,
+      .sim-layout,
+      .tracker-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .slider-pair {
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero / Masthead -->
+    <header class="hero-header">
+      <div class="section-head">
+        <span class="data-label">短線交易實戰視覺指南與情境決策工具</span>
+        <h1>短線交易 8 大心法：掌握買賣節奏，提高操作勝率</h1>
+        <p class="hero-lede">
+          <strong>交易不是預測市場，而是管理風險。</strong>真正能長期獲利的人，不是每天都在交易，而是在最有把握的時候才出手。本指南將開盤與尾盤節奏、K 線情緒對照、盤整等待與風險控管轉化為可互動檢視的圖表與實戰工具。
+        </p>
+      </div>
+
+      <nav class="anchor-nav" aria-label="章節快速導覽">
+        <button type="button" class="anchor-link" onclick="scrollToSection('sec-rhythm')">
+          <i data-lucide="activity" aria-hidden="true" width="16" height="16"></i>
+          <span>全日盤中節奏地圖</span>
+        </button>
+        <button type="button" class="anchor-link" onclick="scrollToSection('sec-patterns')">
+          <i data-lucide="layers" aria-hidden="true" width="16" height="16"></i>
+          <span>8 大心法模式圖鑑</span>
+        </button>
+        <button type="button" class="anchor-link" onclick="scrollToSection('sec-visuals')">
+          <i data-lucide="candlestick-chart" aria-hidden="true" width="16" height="16"></i>
+          <span>K 線情緒與結構圖解</span>
+        </button>
+        <button type="button" class="anchor-link" onclick="scrollToSection('sec-simulator')">
+          <i data-lucide="sliders-horizontal" aria-hidden="true" width="16" height="16"></i>
+          <span>情境與分批風控模擬器</span>
+        </button>
+        <button type="button" class="anchor-link" onclick="scrollToSection('sec-tracker')">
+          <i data-lucide="check-square" aria-hidden="true" width="16" height="16"></i>
+          <span>盤前紀律檢核追蹤器</span>
+        </button>
+      </nav>
+
+      <!-- Overview Metrics (Information Dashboard Anchor) -->
+      <section class="kpi-grid" aria-label="心法系統結構總覽">
+        <div class="panel metric-tile">
+          <span class="data-label">心法架構總數</span>
+          <span class="metric-value">8 項核心紀律</span>
+          <span class="metric-delta cyan">涵蓋節奏・K 線・心態・出場</span>
+        </div>
+        <div class="panel metric-tile">
+          <span class="data-label">關鍵情緒窗口</span>
+          <span class="metric-value">早盤 ＆ 尾盤</span>
+          <span class="metric-delta">籌碼換手與資金態度反映</span>
+        </div>
+        <div class="panel metric-tile">
+          <span class="data-label">首要避險準則</span>
+          <span class="metric-value">盤整不交易</span>
+          <span class="metric-delta amber">無趨勢時降低摩擦成本</span>
+        </div>
+        <div class="panel metric-tile">
+          <span class="data-label">目前紀律檢核進度</span>
+          <span class="metric-value mono-num" id="hero-check-count">0 / 8</span>
+          <span class="metric-delta" id="hero-check-status">尚未完成盤前檢核</span>
+        </div>
+      </section>
+    </header>
+
+    <!-- Section 1: Intraday Rhythm Explorer (Mindsets 01 & 02) -->
+    <section id="sec-rhythm" class="section-block">
+      <div class="section-head">
+        <span class="section-index">01 / 全日盤中節奏地圖（對應心法 01、02）</span>
+        <h2>開盤反映恐慌與追價，尾盤反映最後資金態度</h2>
+        <p>
+          切換下方四種典型盤中急漲急跌劇本，並點選走勢圖上的關鍵時間節點，比較市場群眾情緒與理性操盤手的應對節奏。
+        </p>
+      </div>
+
+      <div class="control-bar" role="group" aria-label="選擇盤中走勢劇本">
+        <button type="button" class="btn-tab" id="rhythm-btn-morning-drop" aria-pressed="true" onclick="selectRhythmScenario('morning_drop')">
+          <span>劇本 A：早盤急跌止跌</span>
+        </button>
+        <button type="button" class="btn-tab" id="rhythm-btn-morning-surge" aria-pressed="false" onclick="selectRhythmScenario('morning_surge')">
+          <span>劇本 B：早盤急漲無力</span>
+        </button>
+        <button type="button" class="btn-tab" id="rhythm-btn-late-surge" aria-pressed="false" onclick="selectRhythmScenario('late_surge')">
+          <span>劇本 C：尾盤急拉作價</span>
+        </button>
+        <button type="button" class="btn-tab" id="rhythm-btn-late-drop" aria-pressed="false" onclick="selectRhythmScenario('late_drop')">
+          <span>劇本 D：尾盤恐慌急跌</span>
+        </button>
+      </div>
+
+      <div class="split-layout">
+        <div class="panel chart-stage">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
+            <div>
+              <h3 id="rhythm-chart-title">早盤急跌尋止跌機會（心法 01）</h3>
+              <span class="data-label" id="rhythm-chart-sub">點擊圖上圓點節點，查看各時段籌碼與心理變化</span>
+            </div>
+            <span class="status-chip cyan" id="rhythm-tag">早盤換手窗口</span>
+          </div>
+          <svg id="rhythm-svg" viewBox="0 0 680 310" role="img" aria-label="盤中走勢與成交量互動節奏圖"></svg>
+        </div>
+
+        <div class="panel detail-stack">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+            <span class="data-label" id="rhythm-node-time">選定節點：09:00–09:30 開盤衝擊</span>
+            <span class="status-chip" id="rhythm-node-badge">觀察止跌訊號</span>
+          </div>
+          <h3 id="rhythm-node-heading">當沖停損與融資減碼籌碼快速換手</h3>
+          <p id="rhythm-node-desc">
+            股票一開盤就大跌，往往反映恐慌性賣壓集中釋放。此時不宜第一時間跟著殺低，而是緊盯賣壓是否逐漸消化。
+          </p>
+
+          <div class="well">
+            <span class="data-label" style="display:block;margin-bottom:var(--space-sm);">操作重點與應對準則</span>
+            <ul class="action-list" id="rhythm-action-list"></ul>
+          </div>
+
+          <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+            <button type="button" class="btn" onclick="stepRhythmNode(-1)">
+              <i data-lucide="chevron-left" aria-hidden="true" width="16" height="16"></i>
+              <span>上一時段</span>
+            </button>
+            <button type="button" class="btn" onclick="stepRhythmNode(1)">
+              <span>下一時段</span>
+              <i data-lucide="chevron-right" aria-hidden="true" width="16" height="16"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 8-Mindset Pattern Explorer -->
+    <section id="sec-patterns" class="section-block">
+      <div class="section-head">
+        <span class="section-index">02 / 8 大心法模式探索主頁</span>
+        <h2>依市場情境分類檢視八大買賣節奏與操作原則</h2>
+        <p>
+          透過分類篩選與點選任一心法卡片，快速掌握不同盤勢下「該出手」與「該等待」的明確界線。
+        </p>
+      </div>
+
+      <div class="control-bar" role="group" aria-label="篩選心法類別">
+        <button type="button" class="btn-tab" id="filter-all" aria-pressed="true" onclick="filterMindsets('all')">全部心法 (8)</button>
+        <button type="button" class="btn-tab" id="filter-timing" aria-pressed="false" onclick="filterMindsets('timing')">開收盤節奏 (01–02)</button>
+        <button type="button" class="btn-tab" id="filter-trend" aria-pressed="false" onclick="filterMindsets('trend')">盤整與趨勢 (03–04, 07)</button>
+        <button type="button" class="btn-tab" id="filter-psychology" aria-pressed="false" onclick="filterMindsets('psychology')">K 線與逆向思維 (05–06)</button>
+        <button type="button" class="btn-tab" id="filter-exit" aria-pressed="false" onclick="filterMindsets('exit')">高檔獲利訊號 (08)</button>
+      </div>
+
+      <div class="mindset-grid" id="mindset-grid"></div>
+
+      <!-- Selected Mindset Spotlight with Dynamic SVG Mini-Diagram -->
+      <div class="panel mindset-spotlight" id="mindset-spotlight">
+        <div class="detail-stack">
+          <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+            <span class="mindset-num" id="spot-num">心法 01</span>
+            <span class="status-chip cyan" id="spot-cat">開收盤節奏</span>
+          </div>
+          <h3 id="spot-title">早盤急跌找機會，早盤急漲先冷靜</h3>
+          <p id="spot-body"></p>
+          <div class="well">
+            <span class="data-label" style="display:block;margin-bottom:var(--space-sm);">實戰執行清單</span>
+            <ul class="action-list" id="spot-points"></ul>
+          </div>
+        </div>
+        <div class="well" style="min-height:220px;display:grid;align-items:center;">
+          <svg id="spot-svg" viewBox="0 0 420 210" role="img" aria-label="選定心法示意圖"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Deep Interactive Visuals (K-Line Psychology & Structure Compass) -->
+    <section id="sec-visuals" class="section-block">
+      <div class="section-head">
+        <span class="section-index">03 / K 線情緒解剖與高低檔結構圖解（對應心法 03–08）</span>
+        <h2>高手交易的是市場情緒，而不是情緒化交易</h2>
+        <p>
+          兩組互動圖解協助您把「買陰不追陽、賣陽不殺陰」與「高低檔盤整等待、高檔創高量價警訊」具象化到每一根 K 線與區間結構上。
+        </p>
+      </div>
+
+      <div class="visual-dual">
+        <!-- Left Interactive SVG: K-line Anatomy (Mindsets 05 & 06) -->
+        <div class="panel detail-stack">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
+            <div>
+              <h3>陰陽 K 線與情緒對照互動圖（心法 05、06）</h3>
+              <span class="data-label">點選任一 K 線柱體，切換「群眾情緒」與「高手視角」</span>
+            </div>
+            <button type="button" class="btn-tab" id="lens-toggle-btn" aria-pressed="true" onclick="toggleCandleLens()">
+              <i data-lucide="eye" aria-hidden="true" width="16" height="16"></i>
+              <span id="lens-toggle-label">高手紀律視角</span>
+            </button>
+          </div>
+
+          <div class="well candle-stage">
+            <svg id="candle-svg" viewBox="0 0 520 270" role="img" aria-label="買陰不追陽賣陽不殺陰 K 線互動解剖圖"></svg>
+          </div>
+
+          <div class="well" id="candle-inspector">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-xs);">
+              <strong id="candle-name" style="color:var(--on-surface);">第 2 根：急殺長陰止跌試探</strong>
+              <span class="status-chip" id="candle-signal">觀察布局點</span>
+            </div>
+            <p id="candle-desc" style="font-size:0.9375rem;"></p>
+          </div>
+        </div>
+
+        <!-- Right Interactive SVG: Consolidation & High Breakout Compass (Mindsets 03, 04, 07, 08) -->
+        <div class="panel detail-stack">
+          <div>
+            <h3>盤整等待與高檔創高訊號羅盤（心法 03、04、07、08）</h3>
+            <span class="data-label">切換市場結構狀態，測試成交量與籌碼配合差異</span>
+          </div>
+
+          <div class="control-bar" role="group" aria-label="切換結構狀態">
+            <button type="button" class="btn-tab" id="struct-btn-range" aria-pressed="true" onclick="selectStructure('range')">無趨勢盤整</button>
+            <button type="button" class="btn-tab" id="struct-btn-breakout" aria-pressed="false" onclick="selectStructure('breakout')">區間突破順勢</button>
+            <button type="button" class="btn-tab" id="struct-btn-high-cont" aria-pressed="false" onclick="selectStructure('high_cont')">創高量價配合</button>
+            <button type="button" class="btn-tab" id="struct-btn-high-div" aria-pressed="false" onclick="selectStructure('high_div')">創高量縮警訊</button>
+          </div>
+
+          <div class="well compass-stage">
+            <svg id="compass-svg" viewBox="0 0 520 270" role="img" aria-label="高低檔盤整與創高結構互動圖"></svg>
+          </div>
+
+          <div class="well">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-xs);">
+              <strong id="struct-name" style="color:var(--on-surface);">低量橫盤震盪區間</strong>
+              <span class="status-chip amber" id="struct-action-chip">少操作・耐心等待</span>
+            </div>
+            <p id="struct-desc" style="font-size:0.9375rem;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Scenario & Batch Risk Simulator -->
+    <section id="sec-simulator" class="section-block">
+      <div class="section-head">
+        <span class="section-index">04 / 情境模擬與分批風控計算機</span>
+        <h2>將心法量化為停損紀律、分批價格與摩擦成本檢視</h2>
+        <p>
+          透過調整操作資金、單筆最大容許風險、分批模式與交易頻率，測試不同短線情境下的風險報酬比與過度交易成本損耗（以下為教學試算模型參數）。
+        </p>
+      </div>
+
+      <div class="control-bar" role="group" aria-label="載入情境預設參數">
+        <button type="button" class="btn-tab" id="preset-dip" aria-pressed="true" onclick="applySimPreset('morning_dip')">情境：早盤急跌分批布局</button>
+        <button type="button" class="btn-tab" id="preset-high" aria-pressed="false" onclick="applySimPreset('high_scale')">情境：高檔創高分批獲利</button>
+        <button type="button" class="btn-tab" id="preset-break" aria-pressed="false" onclick="applySimPreset('breakout')">情境：盤整突破順勢試單</button>
+        <button type="button" class="btn-tab" id="preset-chop" aria-pressed="false" onclick="applySimPreset('chop_warn')">情境：盤整過度交易警示</button>
+      </div>
+
+      <div class="sim-layout">
+        <!-- Left Controls -->
+        <div class="panel detail-stack">
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="input-capital" class="input-label">短線配置總資金（新台幣元）</label>
+              <span class="data-label">單筆風險計算基準</span>
+            </div>
+            <div class="slider-pair">
+              <input type="range" id="slider-capital" min="100000" max="5000000" step="50000" value="1000000" oninput="syncCapitalFromSlider(this.value)">
+              <input type="number" id="input-capital" min="100000" max="5000000" step="50000" value="1000000" oninput="syncCapitalFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="input-entry" class="input-label">基準觀察股價（元）</label>
+              <span class="data-label">用以展開分批價位階梯</span>
+            </div>
+            <div class="slider-pair">
+              <input type="range" id="slider-entry" min="20" max="500" step="1" value="100" oninput="syncEntryFromSlider(this.value)">
+              <input type="number" id="input-entry" min="20" max="500" step="1" value="100" oninput="syncEntryFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="input-risk" class="input-label">單筆最大停損容許幅度（%）</label>
+              <span class="data-label">風險管理核心</span>
+            </div>
+            <div class="slider-pair">
+              <input type="range" id="slider-risk" min="1" max="8" step="0.5" value="3" oninput="syncRiskFromSlider(this.value)">
+              <input type="number" id="input-risk" min="1" max="8" step="0.5" value="3" oninput="syncRiskFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="input-target" class="input-label">預期分批目標漲幅（%）</label>
+              <span class="data-label">設定急拉分批獲利距離</span>
+            </div>
+            <div class="slider-pair">
+              <input type="range" id="slider-target" min="2" max="20" step="0.5" value="7.5" oninput="syncTargetFromSlider(this.value)">
+              <input type="number" id="input-target" min="2" max="20" step="0.5" value="7.5" oninput="syncTargetFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="input-trades" class="input-label">每月交易次數（驗證心法 03 過度交易）</label>
+              <span class="data-label">含估算手續費與交易稅</span>
+            </div>
+            <div class="slider-pair">
+              <input type="range" id="slider-trades" min="2" max="40" step="1" value="8" oninput="syncTradesFromSlider(this.value)">
+              <input type="number" id="input-trades" min="2" max="40" step="1" value="8" oninput="syncTradesFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="select-batch" class="input-label">分批執行策略（心法 01、08）</label>
+            <select id="select-batch" onchange="updateSimulator()">
+              <option value="scale_30_40_30">三段式布局／獲利（30% → 40% → 30%）</option>
+              <option value="scale_50_50">兩段式均衡分批（50% → 50%）</option>
+              <option value="probe_20_80">先試單再確認加碼（20% → 80%）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Right Live Outputs & Interactive Payoff SVG -->
+        <div class="detail-stack">
+          <div class="sim-outputs-grid">
+            <div class="panel metric-tile">
+              <span class="data-label">風險報酬比 (R:R)</span>
+              <span class="metric-value mono-num" id="sim-rr-ratio">2.50 : 1</span>
+              <span class="metric-delta" id="sim-rr-note">結構健全</span>
+            </div>
+            <div class="panel metric-tile">
+              <span class="data-label">單筆停損風險金額</span>
+              <span class="metric-value mono-num" id="sim-max-loss">NT$ 30,000</span>
+              <span class="metric-delta cyan" id="sim-stop-price">防守價 97.0 元</span>
+            </div>
+            <div class="panel metric-tile">
+              <span class="data-label">損益兩平最低勝率</span>
+              <span class="metric-value mono-num" id="sim-breakeven">28.6%</span>
+              <span class="metric-delta">依風報比動態推算</span>
+            </div>
+            <div class="panel metric-tile">
+              <span class="data-label">月交易摩擦成本估計</span>
+              <span class="metric-value mono-num" id="sim-friction">NT$ 34,800</span>
+              <span class="metric-delta amber" id="sim-friction-note">精選出手節奏</span>
+            </div>
+          </div>
+
+          <div class="panel detail-stack">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
+              <div>
+                <h3>分批價位階梯與損益區間視覺圖</h3>
+                <span class="data-label">藍色區間：分批獲利帶｜青色線：進場基準｜珊瑚色線：紀律停損界線</span>
+              </div>
+              <span class="status-chip cyan" id="sim-regime-badge">紀律可控</span>
+            </div>
+            <div class="well payoff-stage">
+              <svg id="payoff-svg" viewBox="0 0 600 245" role="img" aria-label="分批布局與風險報酬動態模擬圖"></svg>
+            </div>
+            <table class="ladder-table" aria-label="分批操作價位配置表">
+              <thead>
+                <tr>
+                  <th>執行批次</th>
+                  <th>對應心法節奏</th>
+                  <th class="num">配置比例</th>
+                  <th class="num">觸發價位 (元)</th>
+                  <th class="num">配置金額 (元)</th>
+                </tr>
+              </thead>
+              <tbody id="ladder-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive Discipline Checklist & Persistence Tracker -->
+    <section id="sec-tracker" class="section-block">
+      <div class="section-head">
+        <span class="section-index">05 / 盤前盤中實戰檢核與心態追蹤器</span>
+        <h2>在按下買賣鍵之前，先通過八道紀律檢核</h2>
+        <p>
+          勾選您已完成確認的心法條件，系統將即時計算本次交易紀律準備度並保存於個人追蹤紀錄中（重新開啟頁面仍會保留進度）。
+        </p>
+      </div>
+
+      <div class="tracker-layout">
+        <div class="panel detail-stack">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
+            <h3>八大心法盤中檢核清單</h3>
+            <div style="display:flex;gap:var(--space-sm);">
+              <button type="button" class="btn" onclick="checkAllMindsets(true)">全部勾選</button>
+              <button type="button" class="btn" id="btn-clear-checks" onclick="clearCheckboxes(this)">清除勾選</button>
+            </div>
+          </div>
+          <div class="check-list" id="checklist-container"></div>
+        </div>
+
+        <div class="panel detail-stack">
+          <div class="gauge-wrap">
+            <svg id="gauge-svg" width="220" height="135" viewBox="0 0 220 135" role="img" aria-label="交易紀律準備度儀表板"></svg>
+            <span class="status-chip" id="gauge-status-chip">待檢核</span>
+          </div>
+
+          <div class="input-group">
+            <label for="input-note" class="input-label">本次觀察標的或心態備忘（選填）</label>
+            <input type="text" id="input-note" maxlength="80" placeholder="例如：尾盤急跌列入隔日觀察，不追早盤急拉">
+          </div>
+
+          <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="saveDisciplineLog()">
+              <i data-lucide="bookmark-check" aria-hidden="true" width="16" height="16"></i>
+              <span>記錄本次評估</span>
+            </button>
+            <button type="button" class="btn" onclick="exportLogsCsv()">
+              <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+              <span>匯出 CSV</span>
+            </button>
+            <button type="button" class="btn" id="btn-reset-logs" onclick="resetSavedLogs(this)">重置紀錄</button>
+          </div>
+          <div class="form-feedback" id="tracker-feedback" role="status" aria-live="polite"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="data-label">歷史紀律評估紀錄</span>
+            <span class="data-label mono-num" id="log-count-label">0 筆紀錄</span>
+          </div>
+          <div class="log-feed" id="log-feed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Eight Mantras & Source Attribution -->
+    <section class="section-block">
+      <div class="section-head">
+        <span class="section-index">06 / 結語與八句操作心法總結</span>
+        <h2>真正能長期獲利的人，只在最有把握的時候出手</h2>
+      </div>
+      <div class="mantra-grid">
+        <div class="mantra-pill"><span class="mindset-num">01</span><span>早盤急跌找機會，急漲先冷靜。</span></div>
+        <div class="mantra-pill"><span class="mindset-num">02</span><span>尾盤急拉別追，急跌觀察隔日。</span></div>
+        <div class="mantra-pill"><span class="mindset-num">03</span><span>急跌別急砍，盤整少操作。</span></div>
+        <div class="mantra-pill"><span class="mindset-num">04</span><span>急拉不追賣，急殺不急買。</span></div>
+        <div class="mantra-pill"><span class="mindset-num">05</span><span>買陰不追陽，賣陽不殺陰。</span></div>
+        <div class="mantra-pill"><span class="mindset-num">06</span><span>市場狂熱要冷靜，市場恐慌要理性。</span></div>
+        <div class="mantra-pill"><span class="mindset-num">07</span><span>高低檔盤整，耐心等方向。</span></div>
+        <div class="mantra-pill"><span class="mindset-num">08</span><span>高檔再創高，留意分批獲利。</span></div>
+      </div>
+      <footer class="source-footer">
+        <span class="data-label">資料來源：〈短線交易 8 大心法｜掌握買賣節奏，提高操作勝率〉。</span>
+        <span class="data-label">免責聲明：本互動視覺指南與風險試算模型僅用於交易紀律學習與情境演練，所有參數均由使用者自行設定，不構成任何買賣建議。</span>
+      </footer>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. Grounded Source Data (Template literals for safe string handling)
+    // =========================================================================
+    const MINDSETS = [
+      {
+        id: 1,
+        num: `01`,
+        category: `timing`,
+        categoryLabel: `開收盤節奏`,
+        title: `早盤急跌找機會，早盤急漲先冷靜`,
+        summary: `開盤是市場情緒最直接的反映。早盤大跌常伴隨當沖停損與融資減碼換手；早盤急漲若無法續強，代表追價意願不足，需防拉高後賣壓。`,
+        points: [
+          `早盤急跌，觀察是否止跌再布局。`,
+          `早盤急漲，不急著追價，可考慮分批獲利。`
+        ],
+        checklistText: `已確認非盲目追高早盤急漲，並觀察急跌後是否出現止跌換手訊號`
+      },
+      {
+        id: 2,
+        num: `02`,
+        category: `timing`,
+        categoryLabel: `開收盤節奏`,
+        title: `尾盤急漲別追，尾盤急跌觀察隔日`,
+        summary: `尾盤反映市場最後的資金態度。尾盤快速拉抬有時只是少量資金拉高收盤價；尾盤恐慌急跌在隔日賣壓減輕後，反而有機會迎來反彈。`,
+        points: [
+          `尾盤急拉，不急著追。`,
+          `尾盤急跌，可列入隔日觀察名單。`
+        ],
+        checklistText: `未在尾盤少量資金拉抬時追價，並將尾盤急跌標的納入隔日觀察`
+      },
+      {
+        id: 3,
+        num: `03`,
+        category: `trend`,
+        categoryLabel: `盤整與趨勢`,
+        title: `急跌別急砍，盤整少操作`,
+        summary: `早盤重挫時避免第一時間恐慌停損，先觀察止跌訊號再調整持股；若全天維持小幅震盪、成交量不足，過度交易只會增加摩擦成本。`,
+        points: [
+          `急跌先觀察止跌訊號，不第一時間恐慌停損。`,
+          `無趨勢、成交量不足時就耐心等待。`
+        ],
+        checklistText: `已確認市場具備明確方向與量能，非全天低量震盪的無意義消耗戰`
+      },
+      {
+        id: 4,
+        num: `04`,
+        category: `trend`,
+        categoryLabel: `盤整與趨勢`,
+        title: `急拉不追賣，急殺不急買，盤整不交易`,
+        summary: `真正值得操作的是趨勢明確的行情，而不是震盪盤。沒有明顯沖高不必急著出場，沒有明顯止跌也不必急著進場。`,
+        points: [
+          `沒有急拉，不急著賣。`,
+          `沒有止跌，不急著買。`,
+          `橫盤整理，以等待為主。`
+        ],
+        checklistText: `已避開無明確漲跌的橫盤整理區間，只在止跌或趨勢成形後才動作`
+      },
+      {
+        id: 5,
+        num: `05`,
+        category: `psychology`,
+        categoryLabel: `K 線與逆向`,
+        title: `買陰不追陽，賣陽不殺陰`,
+        summary: `短線操作最重要的是避免情緒交易。股價下跌且基本面與趨勢未變時，觀察布局機會；股價大漲時考慮分批獲利，而非一路追價。`,
+        points: [
+          `買在市場恐懼（基本面與趨勢未變的回檔陰線）。`,
+          `賣在市場樂觀（大漲陽線時分批獲利）。`
+        ],
+        checklistText: `已確認進場依據是回檔止穩而非追高陽線，且備妥逢高分批減碼計畫`
+      },
+      {
+        id: 6,
+        num: `06`,
+        category: `psychology`,
+        categoryLabel: `K 線與逆向`,
+        title: `逆向思考，不逆勢操作`,
+        summary: `逆向不代表故意和趨勢對作。真正的逆向思維，是在市場過度恐慌時保持冷靜，在市場過度樂觀時懂得降低風險。`,
+        points: [
+          `市場過度恐慌時保持冷靜，評估籌碼換手。`,
+          `市場過度樂觀時降低風險部位。`,
+          `高手交易的是情緒，而不是情緒化交易。`
+        ],
+        checklistText: `已檢視自己當下決策源自客觀節奏判讀，而非受恐慌或狂熱情緒牽動`
+      },
+      {
+        id: 7,
+        num: `07`,
+        category: `trend`,
+        categoryLabel: `盤整與趨勢`,
+        title: `高低檔盤整，耐心等待方向`,
+        summary: `高檔或低檔盤整時多空仍在角力，此時最容易追高殺低。不如等待有效突破或跌破後，再依照確立的趨勢操作。`,
+        points: [
+          `多空角力區間不搶進搶出，避免雙面挨巴掌。`,
+          `等待突破或跌破後，再依趨勢方向操作；耐心也是交易的一部分。`
+        ],
+        checklistText: `已確認股價脫離高低檔多空膠著區間，並出現方向表態才順勢跟進`
+      },
+      {
+        id: 8,
+        num: `08`,
+        category: `exit`,
+        categoryLabel: `高檔獲利訊號`,
+        title: `高檔橫盤再創高，留意獲利了結訊號`,
+        summary: `股價經高檔整理後再創高，可能是多頭延續，也可能是最後一波拉抬。需搭配成交量、籌碼及市場趨勢判斷，必要時分批獲利。`,
+        points: [
+          `搭配成交量、籌碼與市場整體趨勢交互驗證。`,
+          `必要時分批獲利了結，避免因貪心而錯失出場時機。`
+        ],
+        checklistText: `高檔再創高時已同步檢核量能與籌碼變化，並設定好分批停利點位`
+      }
+    ];
+
+    const RHYTHM_SCENARIOS = {
+      morning_drop: {
+        title: `早盤急跌尋止跌機會（心法 01、03）`,
+        tag: `早盤換手窗口`,
+        tagType: `cyan`,
+        points: [
+          { x: 60, y: 120, vol: 38, time: `09:00 開盤`, badge: `恐慌衝擊`, badgeType: `coral`,
+            heading: `開盤跳空急殺，當沖與融資賣壓湧現`,
+            desc: `股票一開盤就大跌，代表市場出現恐慌性賣壓，包含當沖停損與融資減碼籌碼快速換手。`,
+            actions: [`不第一時間恐慌殺低（心法 03）`, `觀察下殺過程成交量是否放大宣洩`] },
+          { x: 210, y: 210, vol: 78, time: `09:25 賣壓峰值`, badge: `觀察止跌`, badgeType: `amber`,
+            heading: `大量換手後下影線浮現，跌勢趨緩`,
+            desc: `恐慌籌碼集中出清後，若不再破底且買盤開始承接，顯示短線賣壓正逐漸消化。`,
+            actions: [`確認止跌訊號再準備試單（心法 01）`, `設定明確跌破停損防線，控制單筆風險`] },
+          { x: 375, y: 165, vol: 45, time: `10:45 築底回穩`, badge: `分批布局`, badgeType: `sage`,
+            heading: `低點墊高且回測不破，反彈節奏展開`,
+            desc: `賣壓消化完成後，價格逐步站回盤中均價附近，此時進場具備較佳的風報比優勢。`,
+            actions: [`確認基本面與大趨勢未壞（心法 05）`, `採分批布局策略，不一次重壓單一價位`] },
+          { x: 540, y: 115, vol: 52, time: `12:40 尾盤收斂`, badge: `穩健控倉`, badgeType: `cyan`,
+            heading: `反彈達成短線空間，視量能決定留倉或減碼`,
+            desc: `若反彈伴隨買盤推升可續抱觀察；若接近前波壓力區量縮，則可視情況落袋部分獲利。`,
+            actions: [`遵守預先設定的出場計畫`, `若後續轉為無量橫盤則減少多餘動作`] }
+        ]
+      },
+      morning_surge: {
+        title: `早盤急漲無力續強（心法 01、05）`,
+        tag: `追高警戒窗口`,
+        tagType: `coral`,
+        points: [
+          { x: 60, y: 185, vol: 42, time: `09:00 開盤`, badge: `情緒點火`, badgeType: `amber`,
+            heading: `開盤快速拉升，市場情緒瞬間亢奮`,
+            desc: `開盤直接急漲容易吸引短線追價目光，但開盤往往是情緒最極端的時刻，需檢視追價續航力。`,
+            actions: [`先保持冷靜，切忌看到長紅就情緒追買（心法 01）`, `觀察開盤 15 分鐘後買盤是否延續`] },
+          { x: 210, y: 78, vol: 72, time: `09:30 拉高遇壓`, badge: `分批獲利`, badgeType: `sage`,
+            heading: `創高後追價意願不足，上方賣壓湧現`,
+            desc: `若股價急漲卻無法持續鎖強，高檔出現爆量滯漲，代表獲利了結賣壓正在出籠。`,
+            actions: [`手中原有持股可趁急漲分批獲利（心法 01、05）`, `空手者忍住手癢，不接最後一棒`] },
+          { x: 375, y: 135, vol: 36, time: `11:15 量縮回落`, badge: `避免套牢`, badgeType: `coral`,
+            heading: `買盤退潮後股價緩步滑落`,
+            desc: `開盤追高者陷入套牢，盤中每一次反彈都面臨解套賣壓，走勢轉為弱勢震盪。`,
+            actions: [`慶幸未在樂觀高峰進場（心法 06）`, `若無止跌訊號不急著搶接（心法 04）`] },
+          { x: 540, y: 170, vol: 28, time: `13:00 盤末走平`, badge: `退場觀望`, badgeType: `amber`,
+            heading: `全天開高走低後進入無量整理`,
+            desc: `成交量大幅萎縮且方向不明，此時頻繁進出只會付出無謂的手續費與證交稅。`,
+            actions: [`盤整少操作，等待下一次明確結構（心法 03）`] }
+        ]
+      },
+      late_surge: {
+        title: `尾盤急拉作價訊號（心法 02）`,
+        tag: `尾盤資金檢視`,
+        tagType: `amber`,
+        points: [
+          { x: 60, y: 170, vol: 28, time: `09:30 平盤震盪`, badge: `盤整觀望`, badgeType: `amber`,
+            heading: `早盤至午盤交投清淡，區間狹幅整理`,
+            desc: `全日大部分時間缺乏明確方向與主流買盤，市場處於等待觀望狀態。`,
+            actions: [`盤整期間保持耐心，不強行交易（心法 04）`] },
+          { x: 210, y: 165, vol: 22, time: `11:30 午盤量縮`, badge: `方向未明`, badgeType: `amber`,
+            heading: `量能持續低迷，籌碼變動有限`,
+            desc: `低量環境下價格容易受少數大單干擾，並非趨勢啟動的健康結構。`,
+            actions: [`維持現金彈性，觀察強勢族群表現`] },
+          { x: 375, y: 155, vol: 30, time: `13:00 尾盤前夕`, badge: `關鍵時刻`, badgeType: `cyan`,
+            heading: `進入最後半小時，留意資金最終態度`,
+            desc: `尾盤反映市場最後的資金態度，需區分是全市場共識買盤還是少數資金作價。`,
+            actions: [`檢視成交量是否配合結構突破`] },
+          { x: 540, y: 80, vol: 46, time: `13:25 尾盤急拉`, badge: `切勿追高`, badgeType: `coral`,
+            heading: `尾盤突然急拉收高，隔日未必續漲`,
+            desc: `若尾盤快速拉抬僅源自少量資金拉高收盤價，隔天開盤常缺乏接手買盤。`,
+            actions: [`尾盤急拉不急著追進（心法 02）`, `隔日觀察開盤承接力道再做決定`] }
+        ]
+      },
+      late_drop: {
+        title: `尾盤恐慌急跌隔日觀察（心法 02、06）`,
+        tag: `隔日觀察名單`,
+        tagType: `sage`,
+        points: [
+          { x: 60, y: 115, vol: 35, time: `09:30 平穩整理`, badge: `趨勢正常`, badgeType: `cyan`,
+            heading: `早盤維持區間運行，未見結構破壞`,
+            desc: `盤中多空尚稱平衡，基本面與中期趨勢並未出現實質利空轉折。`,
+            actions: [`依既定計畫持有或觀察，無需過度反應`] },
+          { x: 210, y: 122, vol: 26, time: `11:30 午盤橫盤`, badge: `多空觀望`, badgeType: `amber`,
+            heading: `午盤買盤略為觀望，量能溫和`,
+            desc: `市場等待尾盤表態，股價維持在區間下緣附近整理。`,
+            actions: [`保持冷靜，不預測尚未發生的走勢`] },
+          { x: 375, y: 160, vol: 50, time: `13:05 尾盤鬆動`, badge: `賣壓湧現`, badgeType: `coral`,
+            heading: `尾盤出現不耐久盤與當沖客集中平倉`,
+            desc: `臨近收盤，部分短線籌碼選擇不留倉而急於拋售，引發連鎖停損賣壓。`,
+            actions: [`沒有止跌前不急著在尾盤接刀（心法 04）`] },
+          { x: 540, y: 218, vol: 74, time: `13:25 恐慌急跌`, badge: `列入觀察`, badgeType: `sage`,
+            heading: `恐慌性賣壓宣洩完畢，列入隔日觀察名單`,
+            desc: `若尾盤急跌單純來自恐慌性賣壓，隔天在賣壓減輕後，開盤附近往往有機會迎來反彈。`,
+            actions: [`將標的列入隔日早盤觀察名單（心法 02）`, `隔日確認賣壓減輕與止跌訊號再分批進場`] }
+        ]
+      }
+    };
+
+    const CANDLE_DATA = [
+      {
+        id: 0,
+        name: `第 1 根：帶量長黑急殺（恐慌釋放）`,
+        type: `bear`,
+        o: 95, c: 175, h: 85, l: 185, vol: 75,
+        signal: `急殺不急買`,
+        signalType: `coral`,
+        expertDesc: `市場處於恐慌拋售中，沒有看到明顯止跌前不急著進場接刀，也避免第一時間跟著恐慌砍在最低點（心法 03、04）。`,
+        crowdDesc: `群眾心理：看到長黑大跌陷入恐慌，擔憂繼續崩盤而情緒化市價停損砍單。`
+      },
+      {
+        id: 1,
+        name: `第 2 根：陰線止跌縮腳（籌碼沉澱）`,
+        type: `bear`,
+        o: 172, c: 186, h: 162, l: 214, vol: 52,
+        signal: `買陰觀察點`,
+        signalType: `sage`,
+        expertDesc: `基本面與大趨勢未變下，下影線顯示低檔開始有承接買盤。屬於「買陰不追陽」的觀察與分批試單窗口（心法 05、06）。`,
+        crowdDesc: `群眾心理：仍因連續收黑而悲觀觀望，不敢在恐懼氣氛中進場布局。`
+      },
+      {
+        id: 2,
+        name: `第 3 根：確認轉折小紅（趨勢確認）`,
+        type: `bull`,
+        o: 184, c: 142, h: 136, l: 190, vol: 46,
+        signal: `順勢加碼確認`,
+        signalType: `cyan`,
+        expertDesc: `不再破低且站回前根實體區間，確認賣壓消化。依照「不逆勢操作」原則順勢確認持股（心法 06）。`,
+        crowdDesc: `群眾心理：開始半信半疑，少數人猶豫是否要進場追回剛砍掉的部位。`
+      },
+      {
+        id: 3,
+        name: `第 4 根：連續大漲長陽（市場樂觀）`,
+        type: `bull`,
+        o: 140, c: 62, h: 52, l: 145, vol: 84,
+        signal: `賣陽不追陽`,
+        signalType: `amber`,
+        expertDesc: `股價大漲吸引眾人目光，此時應「買陰不追陽，賣陽不殺陰」：空手不追高，持有者分批獲利落袋（心法 05、08）。`,
+        crowdDesc: `群眾心理：市場全面樂觀，新聞與討論熱度暴增，紛紛害怕錯過行情而追價買進。`
+      },
+      {
+        id: 4,
+        name: `第 5 根：高檔長上影滯漲（風險升高）`,
+        type: `bear`,
+        o: 64, c: 88, h: 36, l: 96, vol: 78,
+        signal: `分批了結訊號`,
+        signalType: `coral`,
+        expertDesc: `創高後拉回留下長影線且爆量，屬於高檔整理再創高後的獲利了結警訊，及時分批退場保護戰果（心法 08）。`,
+        crowdDesc: `群眾心理：仍期待明天會再噴出創高，因貪心而錯失理想的出場時機。`
+      }
+    ];
+
+    const STRUCTURE_DATA = {
+      range: {
+        name: `低量橫盤震盪區間（心法 03、04）`,
+        chip: `少操作・耐心等待`,
+        chipType: `amber`,
+        desc: `全天或連續數日維持小幅震盪且成交量不足，多空皆無表態。此時過度交易只會不斷累積手續費與滑價成本，最佳策略是空手等待。`
+      },
+      breakout: {
+        name: `高低檔盤整後有效突破（心法 07）`,
+        chip: `依趨勢方向順勢操作`,
+        chipType: `sage`,
+        desc: `股價經歷多空角力的區間盤整後，以實體 K 線搭配成交量正式突破上緣（或跌破下緣）。此時不再猜測方向，而是順著突破趨勢操作。`
+      },
+      high_cont: {
+        name: `高檔橫盤再創高：量價齊揚延續（心法 08）`,
+        chip: `多頭延續・移動防守`,
+        chipType: `cyan`,
+        desc: `高檔整理後再次創高，且成交量穩健放大、籌碼集中度良好。可維持核心部位順勢操作，同時將停利點上移以保護既有利潤。`
+      },
+      high_div: {
+        name: `高檔橫盤再創高：量縮背離警訊（心法 08）`,
+        chip: `疑末波拉抬・分批獲利`,
+        chipType: `coral`,
+        desc: `價格雖再次創高，但成交量明顯萎縮或籌碼鬆動，可能是最後一波拉抬。務必執行分批獲利了結，避免因貪心而抱上又抱下。`
+      }
+    };
+
+    // =========================================================================
+    // 2. Application State & Persistence
+    // =========================================================================
+    let currentRhythmKey = `morning_drop`;
+    let currentRhythmNodeIdx = 0;
+    let currentFilter = `all`;
+    let selectedMindsetId = 1;
+    let expertLens = true;
+    let selectedCandleIdx = 1;
+    let currentStructure = `range`;
+
+    let simState = {
+      preset: `morning_dip`,
+      capital: 1000000,
+      entry: 100,
+      riskPct: 3,
+      targetPct: 7.5,
+      tradesPerMonth: 8,
+      batchMode: `scale_30_40_30`
+    };
+
+    let trackerState = {
+      checkedIds: [],
+      logs: []
+    };
+
+    // =========================================================================
+    // 3. Navigation Helper
+    // =========================================================================
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    // =========================================================================
+    // 4. Section 1: Intraday Rhythm SVG & Details
+    // =========================================================================
+    function selectRhythmScenario(key) {
+      if (!RHYTHM_SCENARIOS[key]) return;
+      currentRhythmKey = key;
+      currentRhythmNodeIdx = 0;
+
+      const btnMap = {
+        morning_drop: `rhythm-btn-morning-drop`,
+        morning_surge: `rhythm-btn-morning-surge`,
+        late_surge: `rhythm-btn-late-surge`,
+        late_drop: `rhythm-btn-late-drop`
+      };
+      Object.keys(btnMap).forEach(function(k) {
+        const el = document.getElementById(btnMap[k]);
+        if (el) el.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+      });
+
+      renderRhythmView();
+    }
+
+    function selectRhythmNode(idx) {
+      const scenario = RHYTHM_SCENARIOS[currentRhythmKey];
+      if (!scenario) return;
+      if (idx < 0 || idx >= scenario.points.length) return;
+      currentRhythmNodeIdx = idx;
+      renderRhythmView();
+    }
+
+    function stepRhythmNode(delta) {
+      const scenario = RHYTHM_SCENARIOS[currentRhythmKey];
+      if (!scenario) return;
+      const len = scenario.points.length;
+      currentRhythmNodeIdx = (currentRhythmNodeIdx + delta + len) % len;
+      renderRhythmView();
+    }
+
+    function renderRhythmView() {
+      const scenario = RHYTHM_SCENARIOS[currentRhythmKey];
+      if (!scenario) return;
+      const pts = scenario.points;
+      const activePt = pts[currentRhythmNodeIdx];
+
+      const titleEl = document.getElementById(`rhythm-chart-title`);
+      const tagEl = document.getElementById(`rhythm-tag`);
+      if (titleEl) titleEl.textContent = scenario.title;
+      if (tagEl) {
+        tagEl.textContent = scenario.tag;
+        tagEl.className = `status-chip ` + scenario.tagType;
+      }
+
+      const timeEl = document.getElementById(`rhythm-node-time`);
+      const badgeEl = document.getElementById(`rhythm-node-badge`);
+      const headEl = document.getElementById(`rhythm-node-heading`);
+      const descEl = document.getElementById(`rhythm-node-desc`);
+      const listEl = document.getElementById(`rhythm-action-list`);
+
+      if (timeEl) timeEl.textContent = `選定節點：` + activePt.time;
+      if (badgeEl) {
+        badgeEl.textContent = activePt.badge;
+        badgeEl.className = `status-chip ` + activePt.badgeType;
+      }
+      if (headEl) headEl.textContent = activePt.heading;
+      if (descEl) descEl.textContent = activePt.desc;
+      if (listEl) {
+        listEl.innerHTML = activePt.actions.map(function(act) {
+          return `<li><span class="bullet-dot sage"></span><span>` + act + `</span></li>`;
+        }).join(``);
+      }
+
+      const svg = document.getElementById(`rhythm-svg`);
+      if (!svg) return;
+
+      // Build smooth path & area fill
+      let linePath = `M ` + pts[0].x + ` ` + pts[0].y;
+      for (let i = 1; i < pts.length; i++) {
+        const prev = pts[i - 1];
+        const curr = pts[i];
+        const cx1 = prev.x + (curr.x - prev.x) * 0.45;
+        const cx2 = curr.x - (curr.x - prev.x) * 0.45;
+        linePath += ` C ` + cx1 + ` ` + prev.y + `, ` + cx2 + ` ` + curr.y + `, ` + curr.x + ` ` + curr.y;
+      }
+      const areaPath = linePath + ` L ` + pts[pts.length - 1].x + ` 235 L ` + pts[0].x + ` 235 Z`;
+
+      // Volume bars along bottom
+      const volBars = pts.map(function(p, idx) {
+        const h = p.vol * 0.55;
+        const y = 285 - h;
+        const isSel = idx === currentRhythmNodeIdx;
+        const fill = isSel ? `var(--data-1)` : `var(--data-context)`;
+        return `<rect x="${p.x - 16}" y="${y}" width="32" height="${h}" rx="3" fill="${fill}" opacity="${isSel ? '0.9' : '0.55'}"></rect>`;
+      }).join(``);
+
+      // Interactive nodes
+      const nodesMarkup = pts.map(function(p, idx) {
+        const isSel = idx === currentRhythmNodeIdx;
+        const colorVar = p.badgeType === `coral` ? `var(--data-4)` : p.badgeType === `sage` ? `var(--data-2)` : p.badgeType === `amber` ? `var(--data-3)` : `var(--data-1)`;
+        return `
+          <g class="svg-node" role="button" tabindex="0" aria-label="節點 ${p.time} ${p.badge}" onclick="selectRhythmNode(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRhythmNode(${idx});}">
+            ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="18" fill="${colorVar}" opacity="0.18"></circle>` : ``}
+            <circle cx="${p.x}" cy="${p.y}" r="${isSel ? '8' : '6'}" fill="var(--background)" stroke="${colorVar}" stroke-width="${isSel ? '3.5' : '2.5'}"></circle>
+            <text x="${p.x}" y="${p.y - 16}" text-anchor="middle" fill="${isSel ? 'var(--on-surface)' : 'var(--on-surface-variant)'}" font-family="var(--font-label)" font-size="11" font-weight="${isSel ? '600' : '400'}">${p.badge}</text>
+            <text x="${p.x}" y="302" text-anchor="middle" fill="${isSel ? 'var(--primary)' : 'var(--on-surface-variant)'}" font-family="var(--font-label)" font-size="11">${p.time.split(' ')[0]}</text>
+          </g>
+        `;
+      }).join(``);
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="rhythmAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--data-1)" stop-opacity="0.22"></stop>
+            <stop offset="100%" stop-color="var(--data-1)" stop-opacity="0.0"></stop>
+          </linearGradient>
+        </defs>
+        <!-- Morning & Late Session Zone Shading -->
+        <rect x="35" y="30" width="195" height="205" fill="var(--surface-container-high)" opacity="0.25" rx="4"></rect>
+        <text x="132" y="46" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">早盤情緒窗口</text>
+        <rect x="460" y="30" width="170" height="205" fill="var(--surface-container-high)" opacity="0.25" rx="4"></rect>
+        <text x="545" y="46" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">尾盤資金定價</text>
+
+        <!-- Horizontal Gridlines -->
+        <line x1="35" y1="70" x2="645" y2="70" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"></line>
+        <line x1="35" y1="135" x2="645" y2="135" stroke="var(--outline-variant)" stroke-width="1"></line>
+        <line x1="35" y1="200" x2="645" y2="200" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"></line>
+        <text x="38" y="130" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">平盤基準</text>
+        <text x="38" y="252" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">成交量能</text>
+
+        <!-- Vertical active indicator -->
+        <line x1="${activePt.x}" y1="54" x2="${activePt.x}" y2="285" stroke="var(--primary)" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"></line>
+
+        <!-- Area + Price Curve -->
+        <path d="${areaPath}" fill="url(#rhythmAreaGrad)"></path>
+        <path d="${linePath}" fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-linecap="round"></path>
+
+        <!-- Volume Bars -->
+        ${volBars}
+
+        <!-- Interactive Time Nodes -->
+        ${nodesMarkup}
+      `;
+    }
+
+    // =========================================================================
+    // 5. Section 2: 8-Mindset Pattern Matrix & Spotlight
+    // =========================================================================
+    function filterMindsets(cat) {
+      currentFilter = cat;
+      const filterBtns = {
+        all: `filter-all`,
+        timing: `filter-timing`,
+        trend: `filter-trend`,
+        psychology: `filter-psychology`,
+        exit: `filter-exit`
+      };
+      Object.keys(filterBtns).forEach(function(k) {
+        const btn = document.getElementById(filterBtns[k]);
+        if (btn) btn.setAttribute(`aria-pressed`, k === cat ? `true` : `false`);
+      });
+
+      const visible = MINDSETS.filter(function(m) {
+        return cat === `all` || m.category === cat;
+      });
+      if (visible.length > 0 && !visible.some(function(m) { return m.id === selectedMindsetId; })) {
+        selectedMindsetId = visible[0].id;
+      }
+      renderMindsetGrid();
+      renderMindsetSpotlight();
+    }
+
+    function selectMindset(id) {
+      selectedMindsetId = id;
+      renderMindsetGrid();
+      renderMindsetSpotlight();
+    }
+
+    function renderMindsetGrid() {
+      const container = document.getElementById(`mindset-grid`);
+      if (!container) return;
+
+      const filtered = MINDSETS.filter(function(m) {
+        return currentFilter === `all` || m.category === currentFilter;
+      });
+
+      container.innerHTML = filtered.map(function(m) {
+        const isSel = m.id === selectedMindsetId;
+        const chipCls = m.category === `timing` ? `cyan` : m.category === `trend` ? `amber` : m.category === `exit` ? `coral` : ``;
+        return `
+          <button type="button" class="mindset-card" aria-pressed="${isSel ? 'true' : 'false'}" onclick="selectMindset(${m.id})">
+            <div class="mindset-card-head">
+              <span class="mindset-num">心法 ${m.num}</span>
+              <span class="status-chip ${chipCls}">${m.categoryLabel}</span>
+            </div>
+            <div class="mindset-title">${m.title}</div>
+            <div class="mindset-excerpt">${m.summary}</div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderMindsetSpotlight() {
+      const item = MINDSETS.find(function(m) { return m.id === selectedMindsetId; }) || MINDSETS[0];
+      const numEl = document.getElementById(`spot-num`);
+      const catEl = document.getElementById(`spot-cat`);
+      const titleEl = document.getElementById(`spot-title`);
+      const bodyEl = document.getElementById(`spot-body`);
+      const ptsEl = document.getElementById(`spot-points`);
+      const svg = document.getElementById(`spot-svg`);
+
+      if (numEl) numEl.textContent = `心法 ` + item.num;
+      if (catEl) {
+        catEl.textContent = item.categoryLabel;
+        catEl.className = `status-chip ` + (item.category === `timing` ? `cyan` : item.category === `trend` ? `amber` : item.category === `exit` ? `coral` : ``);
+      }
+      if (titleEl) titleEl.textContent = item.title;
+      if (bodyEl) bodyEl.textContent = item.summary;
+      if (ptsEl) {
+        ptsEl.innerHTML = item.points.map(function(pt) {
+          return `<li><span class="bullet-dot"></span><span>` + pt + `</span></li>`;
+        }).join(``);
+      }
+
+      if (!svg) return;
+      // Custom schematic per mindset ID
+      const schematics = {
+        1: `
+          <path d="M 30 85 L 105 165 L 175 150 L 250 105 L 380 75" fill="none" stroke="var(--data-2)" stroke-width="2.5"></path>
+          <circle cx="135" cy="158" r="6" fill="var(--data-2)"></circle>
+          <text x="135" y="182" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">早盤急跌止跌試單</text>
+          <path d="M 30 140 L 110 55 L 190 95 L 290 125 L 380 145" fill="none" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 3"></path>
+          <circle cx="110" cy="55" r="6" fill="var(--data-4)"></circle>
+          <text x="145" y="42" text-anchor="start" fill="var(--data-4)" font-family="var(--font-label)" font-size="11">急漲無力勿追高</text>
+        `,
+        2: `
+          <path d="M 30 110 L 240 115 L 305 170 L 380 130" fill="none" stroke="var(--data-2)" stroke-width="2.5"></path>
+          <circle cx="305" cy="170" r="6" fill="var(--data-2)"></circle>
+          <text x="295" y="192" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">尾盤急跌・隔日觀察</text>
+          <path d="M 240 115 L 315 55 L 380 85" fill="none" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="4 3"></path>
+          <text x="315" y="42" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-label)" font-size="11">尾盤急拉不追</text>
+        `,
+        3: `
+          <rect x="40" y="75" width="340" height="60" fill="var(--surface-container-high)" opacity="0.45" rx="4"></rect>
+          <path d="M 45 105 L 95 95 L 145 115 L 200 98 L 260 112 L 320 100 L 375 108" fill="none" stroke="var(--data-3)" stroke-width="2.5"></path>
+          <text x="210" y="58" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-label)" font-size="12">低量盤整區間＝少操作・避開摩擦成本</text>
+          <text x="210" y="165" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">無明確方向時，耐心比交易更值錢</text>
+        `,
+        4: `
+          <line x1="40" y1="60" x2="380" y2="60" stroke="var(--data-4)" stroke-dasharray="4 3"></line>
+          <text x="375" y="50" text-anchor="end" fill="var(--data-4)" font-family="var(--font-label)" font-size="11">急拉獲利區（沒急拉不急賣）</text>
+          <line x1="40" y1="155" x2="380" y2="155" stroke="var(--data-2)" stroke-dasharray="4 3"></line>
+          <text x="375" y="175" text-anchor="end" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">止跌觀察區（沒止跌不急買）</text>
+          <path d="M 45 115 L 130 105 L 220 118 L 310 104 L 375 112" fill="none" stroke="var(--data-context)" stroke-width="2.5"></path>
+          <text x="210" y="135" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">橫盤等待期：保持空手觀察</text>
+        `,
+        5: `
+          <rect x="85" y="105" width="22" height="58" fill="var(--data-2)" rx="2"></rect>
+          <line x1="96" y1="90" x2="96" y2="180" stroke="var(--data-2)" stroke-width="2"></line>
+          <text x="96" y="198" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">恐慌陰線止穩布局</text>
+          <path d="M 130 140 C 175 140, 225 75, 275 70" fill="none" stroke="var(--data-1)" stroke-width="2" stroke-dasharray="3 3"></path>
+          <rect x="295" y="42" width="22" height="62" fill="var(--data-4)" rx="2"></rect>
+          <line x1="306" y1="28" x2="306" y2="116" stroke="var(--data-4)" stroke-width="2"></line>
+          <text x="306" y="135" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="11">大漲陽線分批獲利</text>
+        `,
+        6: `
+          <path d="M 40 165 Q 180 120 370 50" fill="none" stroke="var(--data-1)" stroke-width="3"></path>
+          <text x="370" y="38" text-anchor="end" fill="var(--primary)" font-family="var(--font-label)" font-size="11">主趨勢方向（不逆勢對作）</text>
+          <circle cx="155" cy="128" r="7" fill="var(--data-2)"></circle>
+          <text x="155" y="154" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">恐慌回檔保持理性</text>
+          <circle cx="290" cy="78" r="7" fill="var(--data-3)"></circle>
+          <text x="290" y="104" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-label)" font-size="11">狂熱加速降低風險</text>
+        `,
+        7: `
+          <rect x="40" y="75" width="185" height="65" fill="var(--surface-container-high)" opacity="0.55" stroke="var(--outline)" stroke-dasharray="4 3" rx="3"></rect>
+          <path d="M 48 115 L 90 90 L 130 125 L 175 88 L 225 75 L 295 45 L 365 32" fill="none" stroke="var(--data-2)" stroke-width="2.5"></path>
+          <circle cx="225" cy="75" r="6" fill="var(--data-2)"></circle>
+          <text x="132" y="162" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">多空角力盤整區</text>
+          <text x="300" y="75" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">突破後再順勢進場</text>
+        `,
+        8: `
+          <rect x="40" y="75" width="170" height="45" fill="var(--surface-container-high)" opacity="0.45" rx="3"></rect>
+          <path d="M 45 98 L 105 85 L 155 108 L 210 75 L 285 40 L 355 58" fill="none" stroke="var(--data-4)" stroke-width="2.5"></path>
+          <circle cx="285" cy="40" r="6" fill="var(--data-4)"></circle>
+          <text x="285" y="26" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="11">高檔再創高：啟動分批獲利訊號</text>
+          <rect x="255" y="155" width="18" height="35" fill="var(--data-3)" rx="2"></rect>
+          <rect x="285" y="168" width="18" height="22" fill="var(--data-4)" rx="2"></rect>
+          <text x="278" y="204" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">檢核量能與籌碼是否背離</text>
+        `
+      };
+
+      svg.innerHTML = `
+        <line x1="25" y1="185" x2="395" y2="185" stroke="var(--outline-variant)" stroke-width="1"></line>
+        ` + (schematics[item.id] || schematics[1]);
+    }
+
+    // =========================================================================
+    // 6. Section 3: Interactive K-Line & Structure Compass SVGs
+    // =========================================================================
+    function toggleCandleLens() {
+      expertLens = !expertLens;
+      const btn = document.getElementById(`lens-toggle-btn`);
+      const label = document.getElementById(`lens-toggle-label`);
+      if (btn) btn.setAttribute(`aria-pressed`, expertLens ? `true` : `false`);
+      if (label) label.textContent = expertLens ? `高手紀律視角` : `市場群眾情緒視角`;
+      renderCandleSvg();
+    }
+
+    function selectCandle(idx) {
+      selectedCandleIdx = idx;
+      renderCandleSvg();
+    }
+
+    function renderCandleSvg() {
+      const svg = document.getElementById(`candle-svg`);
+      const active = CANDLE_DATA[selectedCandleIdx] || CANDLE_DATA[0];
+
+      const nameEl = document.getElementById(`candle-name`);
+      const sigEl = document.getElementById(`candle-signal`);
+      const descEl = document.getElementById(`candle-desc`);
+      if (nameEl) nameEl.textContent = active.name;
+      if (sigEl) {
+        sigEl.textContent = active.signal;
+        sigEl.className = `status-chip ` + active.signalType;
+      }
+      if (descEl) descEl.textContent = expertLens ? active.expertDesc : active.crowdDesc;
+
+      if (!svg) return;
+
+      const xPositions = [80, 170, 260, 350, 440];
+      const candlesHtml = CANDLE_DATA.map(function(c, idx) {
+        const x = xPositions[idx];
+        const isSel = idx === selectedCandleIdx;
+        const topY = Math.min(c.o, c.c);
+        const bodyH = Math.max(10, Math.abs(c.c - c.o));
+        const bodyColor = c.type === `bull` ? `var(--data-4)` : `var(--data-2)`;
+        const volH = c.vol * 0.48;
+        const volY = 258 - volH;
+
+        return `
+          <g class="svg-node" role="button" tabindex="0" aria-label="${c.name}" onclick="selectCandle(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCandle(${idx});}">
+            ${isSel ? `<rect x="${x - 32}" y="22" width="64" height="238" rx="6" fill="var(--surface-container-high)" opacity="0.55" stroke="var(--primary)" stroke-width="1"></rect>` : ``}
+            <!-- Wick -->
+            <line x1="${x}" y1="${c.h}" x2="${x}" y2="${c.l}" stroke="${bodyColor}" stroke-width="2"></line>
+            <!-- Candle Body -->
+            <rect x="${x - 14}" y="${topY}" width="28" height="${bodyH}" rx="2" fill="${bodyColor}"></rect>
+            <!-- Volume -->
+            <rect x="${x - 12}" y="${volY}" width="24" height="${volH}" rx="2" fill="${isSel ? bodyColor : 'var(--data-context)'}" opacity="0.8"></rect>
+            <text x="${x}" y="18" text-anchor="middle" fill="${isSel ? 'var(--primary)' : 'var(--on-surface-variant)'}" font-family="var(--font-label)" font-size="11">${c.signal}</text>
+          </g>
+        `;
+      }).join(``);
+
+      svg.innerHTML = `
+        <line x1="25" y1="65" x2="495" y2="65" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+        <line x1="25" y1="135" x2="495" y2="135" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+        <line x1="25" y1="215" x2="495" y2="215" stroke="var(--outline-variant)"></line>
+        <text x="28" y="210" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${expertLens ? '目前顯示：紀律操作座標' : '目前顯示：情緒追殺盲點'}</text>
+        ${candlesHtml}
+      `;
+    }
+
+    function selectStructure(mode) {
+      if (!STRUCTURE_DATA[mode]) return;
+      currentStructure = mode;
+      const btns = {
+        range: `struct-btn-range`,
+        breakout: `struct-btn-breakout`,
+        high_cont: `struct-btn-high-cont`,
+        high_div: `struct-btn-high-div`
+      };
+      Object.keys(btns).forEach(function(k) {
+        const el = document.getElementById(btns[k]);
+        if (el) el.setAttribute(`aria-pressed`, k === mode ? `true` : `false`);
+      });
+      renderCompassSvg();
+    }
+
+    function renderCompassSvg() {
+      const data = STRUCTURE_DATA[currentStructure];
+      const nameEl = document.getElementById(`struct-name`);
+      const chipEl = document.getElementById(`struct-action-chip`);
+      const descEl = document.getElementById(`struct-desc`);
+      if (nameEl) nameEl.textContent = data.name;
+      if (chipEl) {
+        chipEl.textContent = data.chip;
+        chipEl.className = `status-chip ` + data.chipType;
+      }
+      if (descEl) descEl.textContent = data.desc;
+
+      const svg = document.getElementById(`compass-svg`);
+      if (!svg) return;
+
+      let scene = ``;
+      if (currentStructure === `range`) {
+        scene = `
+          <rect x="60" y="95" width="400" height="80" fill="var(--surface-container-high)" opacity="0.45" stroke="var(--outline)" stroke-dasharray="4 4" rx="4"></rect>
+          <text x="260" y="84" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-label)" font-size="11">多空角力盤整箱型（無明確方向）</text>
+          <path d="M 70 135 L 130 112 L 195 156 L 260 118 L 330 152 L 395 122 L 450 140" fill="none" stroke="var(--data-3)" stroke-width="2.5"></path>
+          ${[18, 14, 16, 12, 15, 13, 11].map(function(v, i) {
+            return `<rect x="${70 + i * 60}" y="${258 - v}" width="22" height="${v}" rx="2" fill="var(--data-context)"></rect>`;
+          }).join(``)}
+          <text x="260" y="226" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">成交量持續低迷・交易只會增加摩擦成本</text>
+        `;
+      } else if (currentStructure === `breakout`) {
+        scene = `
+          <rect x="55" y="120" width="210" height="65" fill="var(--surface-container-high)" opacity="0.4" stroke="var(--outline)" stroke-dasharray="4 4" rx="4"></rect>
+          <path d="M 65 155 L 120 132 L 175 168 L 230 138 L 280 112 L 355 72 L 445 45" fill="none" stroke="var(--data-2)" stroke-width="3"></path>
+          <circle cx="268" cy="119" r="7" fill="var(--data-2)"></circle>
+          <text x="268" y="100" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">有效帶量突破・順勢出手</text>
+          ${[18, 16, 20, 48, 56, 44, 52].map(function(v, i) {
+            return `<rect x="${65 + i * 60}" y="${258 - v}" width="22" height="${v}" rx="2" fill="${i >= 3 ? 'var(--data-2)' : 'var(--data-context)'}"></rect>`;
+          }).join(``)}
+        `;
+      } else if (currentStructure === `high_cont`) {
+        scene = `
+          <rect x="145" y="78" width="150" height="45" fill="var(--surface-container-high)" opacity="0.45" stroke="var(--outline)" stroke-dasharray="4 3" rx="4"></rect>
+          <path d="M 55 170 L 145 96 L 200 110 L 250 86 L 295 92 L 365 55 L 450 34" fill="none" stroke="var(--data-1)" stroke-width="3"></path>
+          <circle cx="365" cy="55" r="7" fill="var(--data-1)"></circle>
+          <text x="360" y="34" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">高檔橫盤再創高：量增延續</text>
+          ${[34, 24, 20, 22, 52, 62, 58].map(function(v, i) {
+            return `<rect x="${65 + i * 60}" y="${258 - v}" width="22" height="${v}" rx="2" fill="${i >= 4 ? 'var(--data-1)' : 'var(--data-context)'}"></rect>`;
+          }).join(``)}
+        `;
+      } else {
+        scene = `
+          <rect x="145" y="78" width="150" height="45" fill="var(--surface-container-high)" opacity="0.45" stroke="var(--outline)" stroke-dasharray="4 3" rx="4"></rect>
+          <path d="M 55 170 L 145 96 L 200 110 L 250 86 L 295 92 L 365 44 L 445 86" fill="none" stroke="var(--data-4)" stroke-width="3"></path>
+          <circle cx="365" cy="44" r="7" fill="var(--data-4)"></circle>
+          <text x="365" y="28" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="11">創高但量縮背離：分批獲利訊號</text>
+          ${[54, 46, 30, 26, 22, 16, 14].map(function(v, i) {
+            return `<rect x="${65 + i * 60}" y="${258 - v}" width="22" height="${v}" rx="2" fill="${i >= 4 ? 'var(--data-4)' : 'var(--data-context)'}"></rect>`;
+          }).join(``)}
+          <text x="385" y="224" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="11">量能萎縮（疑末波拉抬）</text>
+        `;
+      }
+
+      svg.innerHTML = `
+        <line x1="25" y1="205" x2="495" y2="205" stroke="var(--outline-variant)"></line>
+        <text x="28" y="254" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">量能</text>
+        ${scene}
+      `;
+    }
+
+    // =========================================================================
+    // 7. Section 4: Interactive Scenario & Risk Simulator
+    // =========================================================================
+    function applySimPreset(presetKey) {
+      simState.preset = presetKey;
+      const presetMap = {
+        morning_dip: `preset-dip`,
+        high_scale: `preset-high`,
+        breakout: `preset-break`,
+        chop_warn: `preset-chop`
+      };
+      Object.keys(presetMap).forEach(function(k) {
+        const el = document.getElementById(presetMap[k]);
+        if (el) el.setAttribute(`aria-pressed`, k === presetKey ? `true` : `false`);
+      });
+
+      if (presetKey === `morning_dip`) {
+        simState.riskPct = 3.0;
+        simState.targetPct = 7.5;
+        simState.tradesPerMonth = 8;
+        simState.batchMode = `scale_30_40_30`;
+      } else if (presetKey === `high_scale`) {
+        simState.riskPct = 2.0;
+        simState.targetPct = 9.0;
+        simState.tradesPerMonth = 6;
+        simState.batchMode = `scale_50_50`;
+      } else if (presetKey === `breakout`) {
+        simState.riskPct = 2.5;
+        simState.targetPct = 10.0;
+        simState.tradesPerMonth = 5;
+        simState.batchMode = `probe_20_80`;
+      } else if (presetKey === `chop_warn`) {
+        simState.riskPct = 3.5;
+        simState.targetPct = 3.0;
+        simState.tradesPerMonth = 28;
+        simState.batchMode = `scale_50_50`;
+      }
+
+      syncControlsToSimState();
+      updateSimulator();
+      persistAllState();
+    }
+
+    function syncControlsToSimState() {
+      const pairs = [
+        [`slider-capital`, `input-capital`, simState.capital],
+        [`slider-entry`, `input-entry`, simState.entry],
+        [`slider-risk`, `input-risk`, simState.riskPct],
+        [`slider-target`, `input-target`, simState.targetPct],
+        [`slider-trades`, `input-trades`, simState.tradesPerMonth]
+      ];
+      pairs.forEach(function(p) {
+        const s = document.getElementById(p[0]);
+        const n = document.getElementById(p[1]);
+        if (s) s.value = p[2];
+        if (n) n.value = p[2];
+      });
+      const sel = document.getElementById(`select-batch`);
+      if (sel) sel.value = simState.batchMode;
+    }
+
+    // Dedicated slider/number handlers (no snap-back bug)
+    function syncCapitalFromSlider(val) {
+      const num = Math.max(100000, Math.min(5000000, Number(val) || 1000000));
+      simState.capital = num;
+      const el = document.getElementById(`input-capital`);
+      if (el) el.value = num;
+      updateSimulator();
+      persistAllState();
+    }
+    function syncCapitalFromNumber(val) {
+      const num = Math.max(100000, Math.min(5000000, Number(val) || 1000000));
+      simState.capital = num;
+      const el = document.getElementById(`slider-capital`);
+      if (el) el.value = num;
+      updateSimulator();
+      persistAllState();
+    }
+
+    function syncEntryFromSlider(val) {
+      const num = Math.max(20, Math.min(500, Number(val) || 100));
+      simState.entry = num;
+      const el = document.getElementById(`input-entry`);
+      if (el) el.value = num;
+      updateSimulator();
+      persistAllState();
+    }
+    function syncEntryFromNumber(val) {
+      const num = Math.max(20, Math.min(500, Number(val) || 100));
+      simState.entry = num;
+      const el = document.getElementById(`slider-entry`);
+      if (el) el.value = num;
+      updateSimulator();
+      persistAllState();
+    }
+
+    function syncRiskFromSlider(val) {
+      const num = Math.max(1, Math.min(8, Number(val) || 3));
+      simState.riskPct = num;
+      const el = document.getElementById(`input-risk`);
+      if (el) el.value = num;
+      updateSimulator();
+      persistAllState();
+    }
+    function syncRiskFromNumber(val) {
+      const num = Math.max(1, Math.min(8, Number(val) || 3));
+      simState.riskPct = num;
+      const el = document.getElementById(`slider-risk`);
+      if (el) el.value = num;
+      updateSimulator();
+      persistAllState();
+    }
+
+    function syncTargetFromSlider(val) {
+      const num = Math.max(2, Math.min(20, Number(val) || 7.5));
+      simState.targetPct = num;
+      const el = document.getElementById(`input-target`);
+      if (el) el.value = num;
+      updateSimulator();
+      persistAllState();
+    }
+    function syncTargetFromNumber(val) {
+      const num = Math.max(2, Math.min(20, Number(val) || 7.5));
+      simState.targetPct = num;
+      const el = document.getElementById(`slider-target`);
+      if (el) el.value = num;
+      updateSimulator();
+      persistAllState();
+    }
+
+    function syncTradesFromSlider(val) {
+      const num = Math.max(2, Math.min(40, Number(val) || 8));
+      simState.tradesPerMonth = num;
+      const el = document.getElementById(`input-trades`);
+      if (el) el.value = num;
+      updateSimulator();
+      persistAllState();
+    }
+    function syncTradesFromNumber(val) {
+      const num = Math.max(2, Math.min(40, Number(val) || 8));
+      simState.tradesPerMonth = num;
+      const el = document.getElementById(`slider-trades`);
+      if (el) el.value = num;
+      updateSimulator();
+      persistAllState();
+    }
+
+    function updateSimulator() {
+      const sel = document.getElementById(`select-batch`);
+      if (sel) simState.batchMode = sel.value;
+
+      const cap = simState.capital;
+      const entry = simState.entry;
+      const riskPct = simState.riskPct;
+      const targetPct = simState.targetPct;
+      const trades = simState.tradesPerMonth;
+
+      const rr = targetPct / riskPct;
+      const breakeven = (1 / (1 + rr)) * 100;
+      const maxLossAmt = Math.round(cap * (riskPct / 100));
+      const stopPrice = entry * (1 - riskPct / 100);
+      // Standard Taiwan stock round-trip cost approximation (~0.435% with 0.15% day-trade / 0.3% regular tax + fee)
+      const costRate = 0.00435;
+      const frictionCost = Math.round(cap * costRate * trades);
+
+      const rrEl = document.getElementById(`sim-rr-ratio`);
+      const rrNote = document.getElementById(`sim-rr-note`);
+      const lossEl = document.getElementById(`sim-max-loss`);
+      const stopEl = document.getElementById(`sim-stop-price`);
+      const beEl = document.getElementById(`sim-breakeven`);
+      const fricEl = document.getElementById(`sim-friction`);
+      const fricNote = document.getElementById(`sim-friction-note`);
+      const badgeEl = document.getElementById(`sim-regime-badge`);
+
+      if (rrEl) rrEl.textContent = rr.toFixed(2) + ` : 1`;
+      if (rrNote) {
+        rrNote.textContent = rr >= 2 ? `具備盈虧優勢（≥ 2:1）` : rr >= 1.2 ? `尚可，宜挑選較佳切入點` : `風報比過低，不值得出手`;
+        rrNote.className = `metric-delta ` + (rr >= 2 ? `` : rr >= 1.2 ? `amber` : ``);
+        if (rr < 1.2) rrNote.style.color = `var(--error)`;
+        else rrNote.style.color = ``;
+      }
+      if (lossEl) lossEl.textContent = `NT$ ` + maxLossAmt.toLocaleString(`zh-Hant`);
+      if (stopEl) stopEl.textContent = `停損防線 ` + stopPrice.toFixed(1) + ` 元`;
+      if (beEl) beEl.textContent = breakeven.toFixed(1) + `%`;
+      if (fricEl) fricEl.textContent = `NT$ ` + frictionCost.toLocaleString(`zh-Hant`);
+      if (fricNote) {
+        fricNote.textContent = trades > 16 ? `過度交易警訊（心法 03）` : `精選高勝率窗口`;
+        fricNote.className = `metric-delta ` + (trades > 16 ? `amber` : ``);
+      }
+      if (badgeEl) {
+        if (rr < 1.2 || trades > 20) {
+          badgeEl.textContent = `風險與成本過高`;
+          badgeEl.className = `status-chip coral`;
+        } else if (rr >= 2 && trades <= 12) {
+          badgeEl.textContent = `紀律健全結構`;
+          badgeEl.className = `status-chip`;
+        } else {
+          badgeEl.textContent = `需嚴守停損執行`;
+          badgeEl.className = `status-chip amber`;
+        }
+      }
+
+      // Batch Ladder Table
+      let batches = [];
+      if (simState.batchMode === `scale_30_40_30`) {
+        batches = [
+          { label: `第 1 批（試單 / 首波獲利）`, note: `心法 01：止跌初現 / 初見急拉`, pct: 30, price: entry * (1 + targetPct * 0.45 / 100) },
+          { label: `第 2 批（主段確認 / 分批減碼）`, note: `心法 05：順勢推進 / 賣在樂觀`, pct: 40, price: entry * (1 + targetPct * 0.8 / 100) },
+          { label: `第 3 批（創高了結 / 移動防守）`, note: `心法 08：高檔創高留意了結`, pct: 30, price: entry * (1 + targetPct / 100) }
+        ];
+      } else if (simState.batchMode === `scale_50_50`) {
+        batches = [
+          { label: `第 1 批（一半落袋 / 先建立基本倉）`, note: `心法 01：降低心理壓力`, pct: 50, price: entry * (1 + targetPct * 0.55 / 100) },
+          { label: `第 2 批（趨勢延伸目標價）`, note: `心法 08：不貪心保留戰果`, pct: 50, price: entry * (1 + targetPct / 100) }
+        ];
+      } else {
+        batches = [
+          { label: `第 1 批（輕倉試單確認方向）`, note: `心法 07：突破初期驗證`, pct: 20, price: entry * (1 + targetPct * 0.3 / 100) },
+          { label: `第 2 批（方向確認主力推進）`, note: `心法 06：順勢不逆作`, pct: 80, price: entry * (1 + targetPct / 100) }
+        ];
+      }
+
+      const tbody = document.getElementById(`ladder-tbody`);
+      if (tbody) {
+        tbody.innerHTML = batches.map(function(b) {
+          const amt = Math.round(cap * (b.pct / 100));
+          return `
+            <tr>
+              <td>${b.label}</td>
+              <td style="color:var(--on-surface-variant);">${b.note}</td>
+              <td class="num">${b.pct}%</td>
+              <td class="num">${b.price.toFixed(1)}</td>
+              <td class="num">NT$ ${amt.toLocaleString(`zh-Hant`)}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      renderPayoffSvg(entry, stopPrice, batches);
+      persistAllState();
+    }
+
+    function renderPayoffSvg(entry, stopPrice, batches) {
+      const svg = document.getElementById(`payoff-svg`);
+      if (!svg) return;
+
+      const maxTargetPrice = batches[batches.length - 1].price;
+      const minP = stopPrice * 0.98;
+      const maxP = maxTargetPrice * 1.02;
+      const span = Math.max(1, maxP - minP);
+
+      function priceToY(p) {
+        return 210 - ((p - minP) / span) * 170;
+      }
+
+      const yStop = priceToY(stopPrice);
+      const yEntry = priceToY(entry);
+      const yTop = priceToY(maxTargetPrice);
+
+      const batchDots = batches.map(function(b, idx) {
+        const bx = 260 + idx * 120;
+        const by = priceToY(b.price);
+        return `
+          <line x1="65" y1="${by}" x2="${bx}" y2="${by}" stroke="var(--data-2)" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"></line>
+          <circle cx="${bx}" cy="${by}" r="6" fill="var(--data-2)"></circle>
+          <text x="${bx}" y="${by - 12}" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">${b.pct}% @ ${b.price.toFixed(1)}</text>
+        `;
+      }).join(``);
+
+      let curve = `M 65 ${yEntry} C 130 ${yEntry + 12}, 170 ${yEntry - 8}, 220 ${yEntry}`;
+      batches.forEach(function(b, idx) {
+        const bx = 260 + idx * 120;
+        const by = priceToY(b.price);
+        curve += ` L ${bx} ${by}`;
+      });
+
+      svg.innerHTML = `
+        <!-- Profit Zone -->
+        <rect x="65" y="${yTop}" width="490" height="${Math.max(4, yEntry - yTop)}" fill="var(--data-2)" opacity="0.09"></rect>
+        <!-- Loss Zone -->
+        <rect x="65" y="${yEntry}" width="490" height="${Math.max(4, yStop - yEntry)}" fill="var(--data-4)" opacity="0.11"></rect>
+
+        <!-- Reference Lines -->
+        <line x1="65" y1="${yEntry}" x2="555" y2="${yEntry}" stroke="var(--data-1)" stroke-width="1.5"></line>
+        <text x="68" y="${yEntry - 6}" fill="var(--primary)" font-family="var(--font-label)" font-size="11">基準進場價 ${entry.toFixed(1)} 元</text>
+
+        <line x1="65" y1="${yStop}" x2="555" y2="${yStop}" stroke="var(--data-4)" stroke-width="1.5" stroke-dasharray="5 3"></line>
+        <text x="68" y="${yStop + 14}" fill="var(--data-4)" font-family="var(--font-label)" font-size="11">紀律停損界線 ${stopPrice.toFixed(1)} 元（-${simState.riskPct}%）</text>
+
+        <!-- Trajectory -->
+        <path d="${curve}" fill="none" stroke="var(--data-1)" stroke-width="2.5"></path>
+        ${batchDots}
+      `;
+    }
+
+    // =========================================================================
+    // 8. Section 5: Interactive Discipline Checklist & Persistence
+    // =========================================================================
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-container`);
+      if (!container) return;
+
+      container.innerHTML = MINDSETS.map(function(m) {
+        const isChecked = trackerState.checkedIds.indexOf(m.id) !== -1;
+        return `
+          <label class="check-item ${isChecked ? 'checked' : ''}">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleMindsetCheck(${m.id}, this.checked)">
+            <span>
+              <strong style="color:var(--primary);font-family:var(--font-label);margin-right:var(--space-xs);">${m.num}</strong>
+              <span style="color:var(--on-surface);font-size:0.9375rem;">${m.checklistText}</span>
+            </span>
+            <span class="status-chip ${isChecked ? '' : 'amber'}">${isChecked ? '已確認' : '待檢核'}</span>
+          </label>
+        `;
+      }).join(``);
+
+      renderGaugeAndHeader();
+    }
+
+    function toggleMindsetCheck(id, checked) {
+      const idx = trackerState.checkedIds.indexOf(id);
+      if (checked && idx === -1) {
+        trackerState.checkedIds.push(id);
+      } else if (!checked && idx !== -1) {
+        trackerState.checkedIds.splice(idx, 1);
+      }
+      renderChecklist();
+      persistAllState();
+    }
+
+    function checkAllMindsets(val) {
+      trackerState.checkedIds = val ? MINDSETS.map(function(m) { return m.id; }) : [];
+      renderChecklist();
+      persistAllState();
+    }
+
+    function clearCheckboxes(btn) {
+      if (trackerState.checkedIds.length === 0) return;
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊清除`;
+        setTimeout(function() {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `清除勾選`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `清除勾選`;
+      }
+      trackerState.checkedIds = [];
+      renderChecklist();
+      persistAllState();
+    }
+
+    function renderGaugeAndHeader() {
+      const count = trackerState.checkedIds.length;
+      const pct = Math.round((count / 8) * 100);
+
+      const heroCount = document.getElementById(`hero-check-count`);
+      const heroStatus = document.getElementById(`hero-check-status`);
+      if (heroCount) heroCount.textContent = count + ` / 8`;
+      if (heroStatus) {
+        heroStatus.textContent = count === 8 ? `紀律完整，符合出手條件` : count >= 5 ? `部分條件待確認` : `尚未完成盤前檢核`;
+      }
+
+      const chipEl = document.getElementById(`gauge-status-chip`);
+      if (chipEl) {
+        if (count === 8) {
+          chipEl.textContent = `準備就緒 (${pct}%)`;
+          chipEl.className = `status-chip`;
+        } else if (count >= 4) {
+          chipEl.textContent = `檢核進行中 (${pct}%)`;
+          chipEl.className = `status-chip cyan`;
+        } else {
+          chipEl.textContent = `紀律不足・暫緩出手 (${pct}%)`;
+          chipEl.className = `status-chip amber`;
+        }
+      }
+
+      const svg = document.getElementById(`gauge-svg`);
+      if (!svg) return;
+      const r = 82;
+      const circ = Math.PI * r;
+      const dashOffset = circ * (1 - count / 8);
+      const strokeColor = count === 8 ? `var(--data-2)` : count >= 4 ? `var(--data-1)` : `var(--data-3)`;
+
+      svg.innerHTML = `
+        <path d="M 28 110 A 82 82 0 0 1 192 110" fill="none" stroke="var(--surface-container-high)" stroke-width="14" stroke-linecap="round"></path>
+        <path d="M 28 110 A 82 82 0 0 1 192 110" fill="none" stroke="${strokeColor}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}"></path>
+        <text x="110" y="92" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="28" font-weight="600">${pct}%</text>
+        <text x="110" y="114" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${count} / 8 項心法達成</text>
+      `;
+    }
+
+    function saveDisciplineLog() {
+      const feedback = document.getElementById(`tracker-feedback`);
+      const noteInput = document.getElementById(`input-note`);
+      const note = noteInput ? noteInput.value.trim() : ``;
+      const count = trackerState.checkedIds.length;
+
+      if (count === 0 && !note) {
+        if (feedback) {
+          feedback.textContent = `請先勾選至少一項心法檢核或輸入觀察備忘，再進行記錄。`;
+          feedback.className = `form-feedback error`;
+        }
+        return;
+      }
+
+      const now = new Date();
+      const stamp = now.getFullYear() + `/` + String(now.getMonth() + 1).padStart(2, `0`) + `/` + String(now.getDate()).padStart(2, `0`) + ` ` + String(now.getHours()).padStart(2, `0`) + `:` + String(now.getMinutes()).padStart(2, `0`);
+
+      trackerState.logs.unshift({
+        timestamp: stamp,
+        score: count,
+        note: note || `完成 ` + count + ` / 8 項盤中節奏檢核`,
+        rr: (simState.targetPct / simState.riskPct).toFixed(2)
+      });
+
+      if (trackerState.logs.length > 20) {
+        trackerState.logs = trackerState.logs.slice(0, 20);
+      }
+      if (noteInput) noteInput.value = ``;
+      if (feedback) {
+        feedback.textContent = `已記錄本次紀律評估（` + count + ` / 8 項達成）。`;
+        feedback.className = `form-feedback`;
+      }
+
+      renderLogs();
+      persistAllState();
+    }
+
+    function resetSavedLogs(btn) {
+      const feedback = document.getElementById(`tracker-feedback`);
+      if (trackerState.logs.length === 0) {
+        if (feedback) {
+          feedback.textContent = `目前沒有可重置的歷史紀錄。`;
+          feedback.className = `form-feedback`;
+        }
+        return;
+      }
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認重置`;
+        setTimeout(function() {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重置紀錄`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `重置紀錄`;
+      }
+      trackerState.logs = [];
+      renderLogs();
+      persistAllState();
+      if (feedback) {
+        feedback.textContent = `已清空所有歷史評估紀錄。`;
+        feedback.className = `form-feedback`;
+      }
+    }
+
+    function renderLogs() {
+      const feed = document.getElementById(`log-feed`);
+      const countLabel = document.getElementById(`log-count-label`);
+      if (countLabel) countLabel.textContent = trackerState.logs.length + ` 筆紀錄`;
+      if (!feed) return;
+
+      if (trackerState.logs.length === 0) {
+        feed.innerHTML = `
+          <div class="empty-state">
+            <strong style="color:var(--on-surface);font-size:0.9375rem;">尚無紀律評估紀錄</strong>
+            <span class="data-label">勾選左側八大心法檢核並點擊「記錄本次評估」，將您的操作紀律留存追蹤。</span>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = trackerState.logs.map(function(entry) {
+        const chipCls = entry.score === 8 ? `` : entry.score >= 4 ? `cyan` : `amber`;
+        return `
+          <div class="log-entry">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+              <span class="data-label mono-num">${entry.timestamp}</span>
+              <span class="status-chip ${chipCls}">${entry.score} / 8 項（R:R ${entry.rr}）</span>
+            </div>
+            <span style="color:var(--on-surface);font-size:0.875rem;">${escapeHtml(entry.note)}</span>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function exportLogsCsv() {
+      const feedback = document.getElementById(`tracker-feedback`);
+      if (trackerState.logs.length === 0) {
+        if (feedback) {
+          feedback.textContent = `目前沒有紀錄可匯出，請先儲存一筆評估。`;
+          feedback.className = `form-feedback error`;
+        }
+        return;
+      }
+      const header = `評估時間,達成項目數,風報比設定,備忘紀錄\n`;
+      const rows = trackerState.logs.map(function(r) {
+        const cleanNote = `"` + String(r.note).replace(/"/g, `""`) + `"`;
+        return `${r.timestamp},${r.score}/8,${r.rr},${cleanNote}`;
+      }).join(`\n`);
+      const csvContent = `\uFEFF` + header + rows;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `short_term_trading_discipline_logs.csv`
+        });
+        if (feedback) {
+          feedback.textContent = `已匯出紀律評估紀錄 CSV 檔案。`;
+          feedback.className = `form-feedback`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 9. State Persistence (Symmetric getAppState / setAppState)
+    // =========================================================================
+    async function persistAllState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          simState: simState,
+          trackerState: trackerState,
+          selectedMindsetId: selectedMindsetId,
+          currentRhythmKey: currentRhythmKey
+        });
+      } catch (e) {
+        // Ignore transient host errors
+      }
+    }
+
+    async function initArtifact() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.simState) simState = Object.assign(simState, saved.simState);
+            if (saved.trackerState) {
+              if (Array.isArray(saved.trackerState.checkedIds)) {
+                trackerState.checkedIds = saved.trackerState.checkedIds;
+              }
+              if (Array.isArray(saved.trackerState.logs)) {
+                trackerState.logs = saved.trackerState.logs;
+              }
+            }
+            if (typeof saved.selectedMindsetId === `number`) {
+              selectedMindsetId = saved.selectedMindsetId;
+            }
+            if (typeof saved.currentRhythmKey === `string` && RHYTHM_SCENARIOS[saved.currentRhythmKey]) {
+              currentRhythmKey = saved.currentRhythmKey;
+            }
+          }
+        } catch (e) {
+          // Proceed with defaults
+        }
+      }
+
+      selectRhythmScenario(currentRhythmKey);
+      renderMindsetGrid();
+      renderMindsetSpotlight();
+      renderCandleSvg();
+      renderCompassSvg();
+      syncControlsToSimState();
+      updateSimulator();
+      renderChecklist();
+      renderLogs();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initArtifact);
+  </script>
+</body>
+</html>

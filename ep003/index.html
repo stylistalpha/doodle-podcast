@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>長輩健保補助與定存利息扣稅實務指南｜家庭財務與政策互動情報</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Soft badge tint & semantic harmonization */
+      --tag-amber-bg: #f5e6c4;
+      --tag-pine-bg: #e3efe9;
+      --tag-red-bg: #fbe9e7;
+      --tag-slate-bg: #e4edf0;
+      --btn-secondary-border: #c8c4b8;
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Section Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Typography */
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg);
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    p.prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    /* Quick Jump Strip (scroll navigation, does not hide content) */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-md);
+    }
+    .quick-nav-btn {
+      background: var(--surface-container-low);
+      border: 1px solid var(--btn-secondary-border);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quick-nav-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Cards & Panels */
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.2rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .figure-card .value.accent-slate { color: var(--secondary); }
+    .figure-card .value.accent-pine { color: var(--positive); }
+    .figure-card .value.accent-red { color: var(--data-4); }
+    .figure-card .caption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Tags & Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .tag-amber { background: var(--tag-amber-bg); color: var(--tertiary); }
+    .tag-pine { background: var(--tag-pine-bg); color: var(--positive); }
+    .tag-red { background: var(--tag-red-bg); color: var(--data-4); }
+    .tag-slate { background: var(--tag-slate-bg); color: var(--secondary); }
+    .tag-gold { background: var(--primary-container); color: var(--on-primary-container); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover { background: var(--secondary); border-color: var(--secondary); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--btn-secondary-border);
+    }
+    .btn-secondary:hover { background: var(--surface-container); border-color: var(--outline); }
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn:active { transform: translateY(1px); }
+
+    /* Section Spacing */
+    section.dossier-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    /* Interactive Hero Dual Schematic */
+    .hero-visual-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .schematic-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .schematic-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .schematic-svg-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--card-border);
+      padding: var(--space-md);
+    }
+    .schematic-caption {
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+    }
+
+    /* Section 1: Insurance Type Comparison */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .identity-toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .group-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .group-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .group-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Section 2: Taiwan Map & City Explorer */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .map-explorer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .map-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .map-svg-container {
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .county-shape {
+      cursor: pointer;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .county-shape:hover {
+      opacity: 0.88;
+      stroke: var(--on-surface);
+      stroke-width: 2;
+    }
+    .county-shape.is-selected {
+      stroke: var(--on-surface);
+      stroke-width: 2.5;
+    }
+    .county-shape:focus-visible {
+      outline: 3px solid var(--focus);
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .detail-dossier {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .detail-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .detail-kv {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .detail-kv-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .detail-kv-val {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+
+    /* Data Table */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    table.dossier-table thead th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    table.dossier-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.dossier-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.dossier-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    table.dossier-table tbody tr.is-selected {
+      background: var(--tag-slate-bg);
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Section 3 & 4: Calculators */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .calc-inputs, .calc-outputs {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .preset-btn {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover { background: var(--surface-container-high); border-color: var(--outline); }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .field-hint {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+    .input-control, .select-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 130px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .range-control {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .verdict-banner {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .verdict-banner[data-tone="positive"] {
+      border-left-color: var(--positive);
+      background: var(--tag-pine-bg);
+    }
+    .verdict-banner[data-tone="loss"] {
+      border-left-color: var(--data-4);
+      background: var(--tag-red-bg);
+    }
+    .verdict-banner[data-tone="warn"] {
+      border-left-color: var(--data-2);
+      background: var(--tag-amber-bg);
+    }
+    .verdict-amount {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .svg-viz-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 220px;
+    }
+
+    /* Section 5: 5-Step Checklist Tracker */
+    .tracker-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .tracker-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 0.625rem;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--positive);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .step-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .step-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .step-item.is-done {
+      border-color: var(--positive);
+      background: var(--surface-container-low);
+    }
+    .step-check-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 600;
+    }
+    .step-item.is-done .step-check-btn {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .tracker-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .inline-feedback {
+      font-size: 0.9rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer.dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries for responsive component internals */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .dual-input-row { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive mobile layout */
+    @media (max-width: 860px) {
+      .split-layout,
+      .map-explorer-grid,
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .map-svg-container { min-height: 360px; }
+      .step-item { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO DOSSIER -->
+    <header class="hero-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">深度情報指南</span>
+          <span class="dossier-meta">TAIWAN NHI SUBSIDY &amp; DEPOSIT TAX DOSSIER · 2026–2027</span>
+        </div>
+        <span class="dossier-meta">互動圖解 × 縣市儀表板 × 稅務試算</span>
+      </div>
+
+      <h1 class="hero-title">65歲以上健保免繳？與其盲目追高利率，先看懂這兩張家庭帳單</h1>
+      <p class="standfirst">
+        年滿65歲不等於全台健保免繳，是否補助取決於「戶籍縣市、設籍時間、投保身分」，以及最容易被忽略的「子女報扶養排富稅率」。與此同時，定存單筆利息只要超過 20,010 元，就會觸發 10% 所得稅預扣與 2.11% 二代健保。透過下方互動圖解、全台縣市資訊主頁與雙試算機，一次算清家庭總體利益。
+      </p>
+
+      <!-- Quick Scroll Landmarks -->
+      <nav class="quick-nav" aria-label="章節快速導覽">
+        <button type="button" class="quick-nav-btn" onclick="scrollToSection('sec-fee')">01 健保費計算與補助對象</button>
+        <button type="button" class="quick-nav-btn" onclick="scrollToSection('sec-map')">02 縣市補助地圖與排富總覽</button>
+        <button type="button" class="quick-nav-btn" onclick="scrollToSection('sec-tax-calc')">03 報扶養省稅 vs 失補助試算</button>
+        <button type="button" class="quick-nav-btn" onclick="scrollToSection('sec-deposit')">04 定存 20,010 元預扣與拆單</button>
+        <button type="button" class="quick-nav-btn" onclick="scrollToSection('sec-tracker')">05 五步驟資格自檢追蹤</button>
+      </nav>
+
+      <!-- 4 Headline Figures -->
+      <div class="card-grid-4">
+        <article class="figure-card">
+          <span class="kicker">第六類地區人口健保費</span>
+          <span class="value accent-slate">826 元 / 月</span>
+          <span class="caption">一般費率 5.17%，一年自付約 9,912 元；若獲縣市全額補助，年省近萬元。</span>
+        </article>
+        <article class="figure-card">
+          <span class="kicker">依附子女投保範例</span>
+          <span class="value">470 元 / 月</span>
+          <span class="caption">以子女月投保金額 30,300 元、長輩自付比例 30% 試算，非固定 826 元。</span>
+        </article>
+        <article class="figure-card">
+          <span class="kicker">報扶養常見排富紅線</span>
+          <span class="value accent-red">5% / 20%</span>
+          <span class="caption">新北等五縣市達 5% 稅率即可能取消補助；台北市與桃園市則看 20%。</span>
+        </article>
+        <article class="figure-card">
+          <span class="kicker">定存單筆利息預扣門檻</span>
+          <span class="value accent-pine">20,010 元</span>
+          <span class="caption">單筆超過即預扣 10% 所得稅＋2.11% 二代健保；全戶享 27 萬元儲蓄扣除額。</span>
+        </article>
+      </div>
+
+      <!-- Interactive Visual #1: Dual Rule Schematic SVG -->
+      <div class="hero-visual-panel" style="margin-top: var(--space-lg);">
+        <div class="schematic-controls">
+          <div>
+            <h2 class="card-title" style="margin-bottom: var(--space-xs);">互動圖解：為什麼「以為免繳」與「以為免稅」常算錯？</h2>
+            <span class="field-hint">點選下方切換焦點，查看健保補助與定存利息扣款的運作邏輯</span>
+          </div>
+          <div class="schematic-btn-group">
+            <button type="button" class="btn btn-secondary is-active" id="btn-schem-both" onclick="setSchematicFocus('both')">雙軸總覽</button>
+            <button type="button" class="btn btn-secondary" id="btn-schem-nhi" onclick="setSchematicFocus('nhi')">聚焦：長輩健保補助</button>
+            <button type="button" class="btn btn-secondary" id="btn-schem-dep" onclick="setSchematicFocus('dep')">聚焦：定存利息預扣</button>
+          </div>
+        </div>
+
+        <div class="schematic-svg-wrap">
+          <svg id="hero-schematic-svg" viewBox="0 0 920 300" width="100%" height="auto" role="img" aria-label="健保補助與定存利息扣款雙軸機制圖解">
+            <!-- Left Branch: NHI Subsidy Logic -->
+            <g id="schem-group-nhi" style="transition: opacity 220ms ease;">
+              <rect x="16" y="16" width="424" height="268" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <rect x="28" y="28" width="96" height="24" rx="2" fill="var(--primary-container)" />
+              <text x="76" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)">規則一：健保</text>
+              <text x="136" y="45" font-size="15" font-weight="700" fill="var(--on-surface)">65歲以上仍須納保，補助看三大關卡</text>
+
+              <!-- Node 1 -->
+              <rect x="36" y="74" width="116" height="66" rx="4" fill="var(--tag-slate-bg)" stroke="var(--data-1)" stroke-width="1.5" />
+              <text x="94" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">1. 戶籍與年齡</text>
+              <text x="94" y="121" text-anchor="middle" font-size="12" fill="var(--on-surface)">65 / 70 / 80 歲</text>
+
+              <line x1="152" y1="107" x2="178" y2="107" stroke="var(--outline)" stroke-width="1.5" />
+              <polygon points="178,103 186,107 178,111" fill="var(--outline)" />
+
+              <!-- Node 2 -->
+              <rect x="188" y="74" width="116" height="66" rx="4" fill="var(--tag-amber-bg)" stroke="var(--data-2)" stroke-width="1.5" />
+              <text x="246" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="var(--tertiary)">2. 投保身分</text>
+              <text x="246" y="121" text-anchor="middle" font-size="12" fill="var(--on-surface)">第六類 826 / 依附</text>
+
+              <line x1="304" y1="107" x2="328" y2="107" stroke="var(--outline)" stroke-width="1.5" />
+              <polygon points="328,103 336,107 328,111" fill="var(--outline)" />
+
+              <!-- Node 3 -->
+              <rect x="338" y="74" width="88" height="66" rx="4" fill="var(--tag-red-bg)" stroke="var(--data-4)" stroke-width="1.5" />
+              <text x="382" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-4)">3. 排富</text>
+              <text x="382" y="121" text-anchor="middle" font-size="12" fill="var(--on-surface)">5% / 20%</text>
+
+              <!-- Outcome Box -->
+              <rect x="36" y="164" width="390" height="100" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="52" y="190" font-size="13" font-weight="700" fill="var(--data-4)">關鍵陷阱：子女申報扶養</text>
+              <text x="52" y="214" font-size="13" fill="var(--on-surface)">若改看子女所得稅率且達排富門檻，</text>
+              <text x="52" y="236" font-size="13" fill="var(--on-surface)">可能少繳 5,000 元稅，卻失去 9,912 元補助！</text>
+            </g>
+
+            <!-- Right Branch: Deposit Tax Logic -->
+            <g id="schem-group-dep" style="transition: opacity 220ms ease;">
+              <rect x="468" y="16" width="436" height="268" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <rect x="480" y="28" width="96" height="24" rx="2" fill="var(--primary-container)" />
+              <text x="528" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)">規則二：定存</text>
+              <text x="588" y="45" font-size="15" font-weight="700" fill="var(--on-surface)">利息也算所得，單筆 20,010 元是分水嶺</text>
+
+              <!-- Gate -->
+              <rect x="486" y="74" width="144" height="66" rx="4" fill="var(--tag-pine-bg)" stroke="var(--data-3)" stroke-width="1.5" />
+              <text x="558" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="var(--positive)">單筆利息 ≤ 20,010</text>
+              <text x="558" y="121" text-anchor="middle" font-size="12" fill="var(--on-surface)">不預扣稅、免二代健保</text>
+
+              <rect x="650" y="74" width="236" height="66" rx="4" fill="var(--tag-red-bg)" stroke="var(--data-4)" stroke-width="1.5" />
+              <text x="768" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-4)">單筆利息 ＞ 20,010 元</text>
+              <text x="768" y="121" text-anchor="middle" font-size="12" fill="var(--on-surface)">預扣 10% 所得稅 + 扣 2.11% 二代健保</text>
+
+              <!-- Strategy Box -->
+              <rect x="486" y="164" width="400" height="100" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="502" y="190" font-size="13" font-weight="700" fill="var(--secondary)">懂規則的降扣策略（預扣 ≠ 真正繳稅）</text>
+              <text x="502" y="214" font-size="13" fill="var(--on-surface)">1. 全戶 27 萬內享儲蓄特別扣除額，預扣可報稅退還。</text>
+              <text x="502" y="236" font-size="13" fill="var(--on-surface)">2. 拆單或月領息避開門檻；大額評估貨幣市場基金、公債。</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="schematic-caption" id="schematic-caption">
+          <strong>雙軸總覽：</strong>家庭理財與長輩福利往往連動。報稅前先用第 3 節試算子女扶養與健保補助的消長；領息前先用第 4 節檢查單筆定存是否跨過 20,010 元預扣門檻。
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: NHI FEE & ELIGIBLE GROUPS -->
+    <section class="dossier-section reveal" id="sec-fee">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-pill">保費結構與對象</span>
+          <span class="dossier-meta">NHI RATE 5.17% · INSURED CATEGORIES &amp; ELIGIBLE GROUPS</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">不是每位長輩都繳 826 元：投保身分決定健保自付額</h2>
+      <p class="prose">
+        目前一般健保費率為 <strong>5.17%</strong>，但長輩實際每月應繳多少，取決於投保身分。若無工作且無眷屬可依附，長輩通常以「第六類地區人口」於區公所投保，每月自付約 <strong>826 元</strong>（一年約 9,912 元）；若改依附子女投保，則依子女投保薪資計算，不一定比較貴或比較便宜。
+      </p>
+
+      <div class="split-layout">
+        <!-- Left: Interactive Identity Comparison -->
+        <div class="figure-card">
+          <div class="identity-toggle-row" role="group" aria-label="選擇比較情境">
+            <button type="button" class="btn btn-secondary is-active" id="btn-id-compare" onclick="setIdentityMode('compare')">雙身分並排比較</button>
+            <button type="button" class="btn btn-secondary" id="btn-id-sub" onclick="setIdentityMode('subsidized')">加上縣市全額補助後</button>
+          </div>
+          <h3 class="card-title">第六類地區人口 vs. 依附子女投保（每年自付額對比）</h3>
+          <span class="field-hint" id="identity-subtitle">目前顯示：未獲縣市補助前之自付金額比較（單位：新台幣／年）</span>
+
+          <!-- Visual SVG Bar Comparison -->
+          <div class="svg-viz-box" style="margin-top: var(--space-sm); min-height: 210px;">
+            <svg id="identity-bar-svg" viewBox="0 0 520 190" width="100%" height="auto" role="img" aria-label="投保身分與年繳健保費比較圖">
+              <line x1="150" y1="20" x2="150" y2="155" stroke="var(--outline)" stroke-width="1" />
+              <line x1="150" y1="155" x2="500" y2="155" stroke="var(--outline)" stroke-width="1" />
+              <!-- Gridlines -->
+              <line x1="265" y1="20" x2="265" y2="155" stroke="var(--outline-variant)" stroke-dasharray="3 3" />
+              <line x1="380" y1="20" x2="380" y2="155" stroke="var(--outline-variant)" stroke-dasharray="3 3" />
+              <line x1="495" y1="20" x2="495" y2="155" stroke="var(--outline-variant)" stroke-dasharray="3 3" />
+              <text x="150" y="174" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">0 元</text>
+              <text x="265" y="174" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">3,500 元</text>
+              <text x="380" y="174" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">7,000 元</text>
+              <text x="495" y="174" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">10,500 元</text>
+
+              <!-- Row 1: Category 6 -->
+              <text x="140" y="55" text-anchor="end" font-size="13" font-weight="600" fill="var(--on-surface)">第六類地區人口</text>
+              <text x="140" y="72" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">區公所投保 (826/月)</text>
+              <rect id="bar-cat6-bg" x="150" y="38" width="326" height="34" rx="3" fill="var(--surface-container-high)" />
+              <rect id="bar-cat6" x="150" y="38" width="326" height="34" rx="3" fill="var(--data-1)" style="transition: width 320ms ease, fill 220ms ease;" />
+              <text id="label-cat6" x="482" y="60" font-size="13" font-weight="700" fill="var(--secondary)">9,912 元</text>
+
+              <!-- Row 2: Dependent -->
+              <text x="140" y="112" text-anchor="end" font-size="13" font-weight="600" fill="var(--on-surface)">依附子女投保</text>
+              <text x="140" y="129" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">30,300 級距×30% (470/月)</text>
+              <rect id="bar-dep-bg" x="150" y="95" width="185" height="34" rx="3" fill="var(--surface-container-high)" />
+              <rect id="bar-dep" x="150" y="95" width="185" height="34" rx="3" fill="var(--data-2)" style="transition: width 320ms ease, fill 220ms ease;" />
+              <text id="label-dep" x="342" y="117" font-size="13" font-weight="700" fill="var(--tertiary)">5,640 元</text>
+            </svg>
+          </div>
+          <p class="caption" id="identity-note" style="margin-top: var(--space-sm);">
+            未補助前，依附 30,300 元投保級距子女每月僅約 470 元，比第六類少繳 356 元（年省 4,272 元）。但若符合縣市全額補助（最高 826 元／月），兩者皆可大幅減輕或全額免付；如花蓮縣若實際健保費低於 826 元，則以實際金額補助。
+          </p>
+        </div>
+
+        <!-- Right: 6 Eligible Groups -->
+        <div class="aside-box">
+          <h3 class="card-title">健保補助不只高齡長者：六大可能受惠族群</h3>
+          <p class="field-hint" style="margin-bottom: var(--space-md);">實際金額與資格仍以健保署及各縣市政府最新公告資料為準</p>
+          <div class="group-grid">
+            <div class="group-card">
+              <div class="group-card-head">
+                <strong>1. 高齡長者</strong>
+                <span class="tag tag-slate">65–100歲起</span>
+              </div>
+              <span class="caption">各縣市門檻不一，可能從 65、70、80 或 100 歲以上開始補助。</span>
+            </div>
+            <div class="group-card">
+              <div class="group-card-head">
+                <strong>2. 中低收入長者</strong>
+                <span class="tag tag-amber">最高826元/月</span>
+              </div>
+              <span class="caption">部分縣市針對 65–69 歲中低收長者補助（涉及新北、桃、中、南、竹市/縣、苗、彰、投、雲、嘉市、花、東、宜等 14 縣市）。</span>
+            </div>
+            <div class="group-card">
+              <div class="group-card-head">
+                <strong>3. 原住民</strong>
+                <span class="tag tag-pine">55歲+ / 未滿20</span>
+              </div>
+              <span class="caption">蘭嶼特定身分可享全額；全台 55 歲以上或未滿 20 歲特定投保類別；雙北另有專屬補助。</span>
+            </div>
+            <div class="group-card">
+              <div class="group-card-head">
+                <strong>4. 百歲人瑞</strong>
+                <span class="tag tag-gold">100歲以上</span>
+              </div>
+              <span class="caption">如雲林縣、桃園市、宜蘭縣提供 100 歲以上補助，但仍可能有設籍時間與排富條件。</span>
+            </div>
+            <div class="group-card">
+              <div class="group-card-head">
+                <strong>5. 設籍前新住民</strong>
+                <span class="tag tag-slate">低收100% / 中低50%</span>
+              </div>
+              <span class="caption">尚未完成設籍，但經地方政府核定為低收入或中低收入戶者，可獲對應比例補助。</span>
+            </div>
+            <div class="group-card">
+              <div class="group-card-head">
+                <strong>6. 幼童與特定族群</strong>
+                <span class="tag tag-pine">免申請代繳</span>
+              </div>
+              <span class="caption">例如台東縣針對戶籍內 6 歲以下幼童，由縣府編列預算代繳，家長免另外申請；另有特定疾病族群補助。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: INTERACTIVE TAIWAN MAP & POLICY DASHBOARD -->
+    <section class="dossier-section reveal" id="sec-map">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-pill">全台政策探索主頁</span>
+          <span class="dossier-meta">COUNTY SUBSIDY MAP · TIMELINE · TAX THRESHOLDS</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">戶籍決定規則：探索 7 大重點補助縣市與排富稅率分布</h2>
+      <p class="prose">
+        從 2026 年起，新竹市、苗栗縣、南投縣、屏東縣陸續啟動或分階段擴大長者健保補助，與嘉義市、台東縣、花蓮縣各有不同年齡與設籍門檻；而在排富規定上，六都等縣市更明顯分成「5% 即取消」與「20% 較寬鬆」兩大陣營。點選下方篩選標籤或直接點擊地圖上的縣市，即可連動檢視完整條件。
+      </p>
+
+      <!-- Cross-Filter Toolbar -->
+      <div class="filter-toolbar" role="group" aria-label="篩選縣市補助類別">
+        <button type="button" class="btn btn-secondary is-active" data-filter="all" onclick="setMapFilter('all')">全部整理縣市</button>
+        <button type="button" class="btn btn-secondary" data-filter="featured7" onclick="setMapFilter('featured7')">7大重點長者補助縣市</button>
+        <button type="button" class="btn btn-secondary" data-filter="tax5" onclick="setMapFilter('tax5')">排富門檻：稅率 5%</button>
+        <button type="button" class="btn btn-secondary" data-filter="tax20" onclick="setMapFilter('tax20')">排富門檻：稅率 20%</button>
+        <button type="button" class="btn btn-secondary" data-filter="midlow" onclick="setMapFilter('midlow')">65–69歲中低收補助 (14縣市)</button>
+        <button type="button" class="btn btn-secondary" data-filter="centenarian" onclick="setMapFilter('centenarian')">百歲人瑞補助</button>
+      </div>
+
+      <div class="map-explorer-grid">
+        <!-- Interactive Vector Taiwan Map -->
+        <div class="map-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+            <strong>互動台灣縣市政策地圖</strong>
+            <span class="field-hint">點擊縣市區塊切換右側檔案</span>
+          </div>
+          <div class="map-svg-container">
+            <svg id="taiwan-map-svg" viewBox="0 0 420 560" width="100%" height="440" role="img" aria-label="台灣各縣市長者健保補助與排富門檻互動向量地圖">
+              <!-- Stylized, geographically accurate relative layout of Taiwan counties & cities -->
+              <!-- North -->
+              <path id="map-taipei" class="county-shape" tabindex="0" data-id="taipei" d="M294,44 L314,40 L322,56 L306,66 L292,58 Z" fill="var(--data-3)" stroke="var(--background)" stroke-width="1.5" />
+              <path id="map-newtaipei" class="county-shape" tabindex="0" data-id="newtaipei" d="M268,36 L304,24 L344,34 L360,58 L340,86 L310,92 L274,78 L260,56 Z M294,44 L292,58 L306,66 L322,56 L314,40 Z" fill-rule="evenodd" fill="var(--data-4)" stroke="var(--background)" stroke-width="1.5" />
+              <path id="map-taoyuan" class="county-shape" tabindex="0" data-id="taoyuan" d="M236,54 L268,46 L282,84 L262,108 L224,90 Z" fill="var(--data-3)" stroke="var(--background)" stroke-width="1.5" />
+              <path id="map-hsinchu-county" class="county-shape" tabindex="0" data-id="hsinchu_county" d="M216,92 L260,104 L266,138 L228,144 L204,118 Z" fill="var(--data-context)" stroke="var(--background)" stroke-width="1.5" />
+              <path id="map-hsinchu-city" class="county-shape" tabindex="0" data-id="hsinchu_city" d="M196,98 L218,96 L220,118 L198,118 Z" fill="var(--data-1)" stroke="var(--background)" stroke-width="1.5" />
+              <path id="map-yilan" class="county-shape" tabindex="0" data-id="yilan" d="M312,92 L358,76 L362,124 L334,166 L296,156 L286,118 Z" fill="var(--data-2)" stroke="var(--background)" stroke-width="1.5" />
+
+              <!-- Central -->
+              <path id="map-miaoli" class="county-shape" tabindex="0" data-id="miaoli" d="M188,122 L236,140 L238,178 L174,172 L166,146 Z" fill="var(--data-1)" stroke="var(--background)" stroke-width="1.5" />
+              <path id="map-taichung" class="county-shape" tabindex="0" data-id="taichung" d="M158,174 L248,178 L278,202 L254,228 L168,224 L144,200 Z" fill="var(--data-4)" stroke="var(--background)" stroke-width="1.5" />
+              <path id="map-changhua" class="county-shape" tabindex="0" data-id="changhua" d="M132,208 L174,222 L168,266 L122,258 L118,232 Z" fill="var(--data-context)" stroke="var(--background)" stroke-width="1.5" />
+              <path id="map-nantou" class="county-shape" tabindex="0" data-id="nantou" d="M178,224 L256,226 L266,288 L218,312 L176,284 Z" fill="var(--data-1)" stroke="var(--background)" stroke-width="1.5" />
+              <path id="map-yunlin" class="county-shape" tabindex="0" data-id="yunlin" d="M114,262 L174,268 L172,304 L106,298 Z" fill="var(--data-2)" stroke="var(--background)" stroke-width="1.5" />
+
+              <!-- South -->
+              <path id="map-chiayi-county" class="county-shape" tabindex="0" data-id="chiayi_county" d="M108,302 L206,306 L204,344 L104,342 Z" fill="var(--surface-container-high)" stroke="var(--background)" stroke-width="1.5" />
+              <path id="map-chiayi-city" class="county-shape" tabindex="0" data-id="chiayi_city" d="M134,312 L160,312 L160,334 L134,334 Z" fill="var(--data-1)" stroke="var(--background)" stroke-width="1.5" />
+              <path id="map-tainan" class="county-shape" tabindex="0" data-id="tainan" d="M100,344 L196,346 L186,406 L98,398 Z" fill="var(--data-4)" stroke="var(--background)" stroke-width="1.5" />
+              <path id="map-kaohsiung" class="county-shape" tabindex="0" data-id="kaohsiung" d="M120,402 L214,380 L228,434 L168,470 L122,446 Z" fill="var(--data-4)" stroke="var(--background)" stroke-width="1.5" />
+              <path id="map-pingtung" class="county-shape" tabindex="0" data-id="pingtung" d="M168,446 L218,436 L216,528 L188,536 L160,486 Z" fill="var(--data-1)" stroke="var(--background)" stroke-width="1.5" />
+
+              <!-- East -->
+              <path id="map-hualien" class="county-shape" tabindex="0" data-id="hualien" d="M266,158 L328,168 L302,298 L258,314 L256,220 Z" fill="var(--data-1)" stroke="var(--background)" stroke-width="1.5" />
+              <path id="map-taitung" class="county-shape" tabindex="0" data-id="taitung" d="M222,314 L298,302 L272,418 L224,442 L212,374 Z" fill="var(--data-1)" stroke="var(--background)" stroke-width="1.5" />
+
+              <!-- Lanyu (Orchid Island) marker -->
+              <circle id="map-lanyu" class="county-shape" tabindex="0" data-id="taitung" cx="326" cy="458" r="11" fill="var(--data-1)" stroke="var(--background)" stroke-width="1.5" />
+              <text x="344" y="462" font-size="11" font-weight="600" fill="var(--secondary)">蘭嶼(台東)</text>
+
+              <!-- Direct Map Labels -->
+              <text x="358" y="44" font-size="11" font-weight="600" fill="var(--on-surface)">雙北</text>
+              <text x="208" y="70" font-size="11" font-weight="600" fill="var(--on-surface)">桃園</text>
+              <text x="150" y="108" font-size="11" font-weight="700" fill="var(--secondary)">新竹市</text>
+              <text x="148" y="154" font-size="11" font-weight="700" fill="var(--secondary)">苗栗</text>
+              <text x="116" y="198" font-size="11" font-weight="600" fill="var(--on-surface)">台中</text>
+              <text x="218" y="268" font-size="11" font-weight="700" fill="var(--on-primary)">南投</text>
+              <text x="86" y="330" font-size="11" font-weight="700" fill="var(--secondary)">嘉義市</text>
+              <text x="68" y="378" font-size="11" font-weight="600" fill="var(--on-surface)">台南</text>
+              <text x="90" y="440" font-size="11" font-weight="600" fill="var(--on-surface)">高雄</text>
+              <text x="190" y="492" font-size="11" font-weight="700" fill="var(--on-primary)">屏東</text>
+              <text x="290" y="242" font-size="11" font-weight="700" fill="var(--on-primary)">花蓮</text>
+              <text x="252" y="374" font-size="11" font-weight="700" fill="var(--on-primary)">台東</text>
+              <text x="330" y="128" font-size="11" font-weight="600" fill="var(--on-surface)">宜蘭</text>
+            </svg>
+          </div>
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span>7大重點長者補助縣市</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-4);"></span>排富 5% 門檻</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-3);"></span>排富 20% 門檻</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-2);"></span>人瑞／中低收重點</span>
+          </div>
+        </div>
+
+        <!-- Adjacent County Dossier Detail Card -->
+        <div class="detail-dossier" id="county-detail-panel" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:var(--space-sm);">
+            <div>
+              <span class="dossier-pill" id="detail-badge">7大重點補助縣市</span>
+              <h3 class="card-title" id="detail-name" style="margin-top: var(--space-sm); margin-bottom: 0;">南投縣</h3>
+            </div>
+            <span class="tag tag-pine" id="detail-status-tag">已於 2026年4月1日 實施</span>
+          </div>
+
+          <p class="prose" id="detail-summary" style="margin-bottom:0;">
+            年滿 65 歲以上長者及年滿 55 歲以上原住民，每月 826 元健保自付額由縣府負擔，一年最高近萬元，免申請由縣府主動代繳。
+          </p>
+
+          <div class="detail-kv-grid">
+            <div class="detail-kv">
+              <span class="detail-kv-label">補助起始年齡</span>
+              <span class="detail-kv-val" id="detail-age">65歲以上（原住民55歲+）</span>
+            </div>
+            <div class="detail-kv">
+              <span class="detail-kv-label">補助金額上限</span>
+              <span class="detail-kv-val" id="detail-amount">每月 826 元（年近萬元）</span>
+            </div>
+            <div class="detail-kv">
+              <span class="detail-kv-label">設籍與申請方式</span>
+              <span class="detail-kv-val" id="detail-apply">免申請，縣府主動代繳</span>
+            </div>
+            <div class="detail-kv">
+              <span class="detail-kv-label">排富與特別規定</span>
+              <span class="detail-kv-val" id="detail-tax">依縣府最新資格及65-69歲中低收規定</span>
+            </div>
+          </div>
+
+          <!-- Policy Timeline SVG inside Dossier -->
+          <div style="border-top: var(--card-border); padding-top: var(--space-md);">
+            <span class="dossier-meta" style="display:block; margin-bottom: var(--space-sm);">2026–2027 重點新制上路時程對照</span>
+            <svg viewBox="0 0 520 120" width="100%" height="auto" role="img" aria-label="2026至2027年重點縣市長者健保補助上路時間軸">
+              <line x1="28" y1="54" x2="492" y2="54" stroke="var(--outline)" stroke-width="2" />
+              <!-- 2026/04 Nantou -->
+              <circle cx="62" cy="54" r="6" fill="var(--data-3)" />
+              <text x="62" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="var(--positive)">2026.04.01</text>
+              <text x="62" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">南投縣</text>
+              <text x="62" y="96" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">65歲+已上路</text>
+
+              <!-- 2026/07 Miaoli & Pingtung Phase 1 -->
+              <circle cx="195" cy="54" r="6" fill="var(--data-1)" />
+              <text x="195" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">2026.07</text>
+              <text x="195" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">苗栗／屏東I</text>
+              <text x="195" y="96" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">苗80+試辦·屏中低收</text>
+
+              <!-- 2026 Q4 Hsinchu City -->
+              <circle cx="330" cy="54" r="6" fill="var(--data-2)" />
+              <text x="330" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)">2026 Q4</text>
+              <text x="330" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">新竹市</text>
+              <text x="330" y="96" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">65歲+預計上路</text>
+
+              <!-- 2027/01 Pingtung Phase 2 -->
+              <circle cx="456" cy="54" r="6" fill="var(--data-4)" />
+              <text x="456" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-4)">2027.01.01</text>
+              <text x="456" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">屏東II階段</text>
+              <text x="456" y="96" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">65歲+設籍滿1年</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Structured Table of Featured Counties & Thresholds -->
+      <div class="table-wrap">
+        <table class="dossier-table" aria-label="各縣市長者健保補助與排富條件一覽表">
+          <thead>
+            <tr>
+              <th>縣市</th>
+              <th>補助類別</th>
+              <th>年齡 / 設籍門檻</th>
+              <th>補助金額上限</th>
+              <th>實施時間</th>
+              <th>申請與排富重點</th>
+            </tr>
+          </thead>
+          <tbody id="county-table-body">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03: DEPENDENT TAX FILING VS SUBSIDY LOSS CALCULATOR -->
+    <section class="dossier-section reveal" id="sec-tax-calc">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-pill">報扶養排富試算機</span>
+          <span class="dossier-meta">TAX DEDUCTION VS. SUBSIDY LOSS · HOUSEHOLD NET IMPACT</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">報扶養前先算這筆帳：省下的所得稅，補得回失去的健保補助嗎？</h2>
+      <p class="prose">
+        許多子女報稅時會申報扶養父母以增加免稅額，但部分縣市在審查長輩健保補助時，會從「看長輩自己的所得」改為「看申報扶養人的綜合所得稅率」。若子女稅率跨過 <strong>5%</strong>（如新北、台中、台南、高雄、屏東）或 <strong>20%</strong>（台北、桃園），原本一年 9,912 元的補助可能直接取消，導致家庭「省小錢、賠大錢」。
+      </p>
+
+      <div class="calc-grid">
+        <!-- Calculator Inputs -->
+        <div class="calc-inputs card-wrapper">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+            <h3 class="card-title" style="margin:0;">設定家庭報稅與戶籍情境</h3>
+            <span class="field-hint">調整參數即時重算</span>
+          </div>
+
+          <!-- Presets -->
+          <div class="preset-row" aria-label="載入常見情境範例">
+            <button type="button" class="preset-btn" onclick="applyTaxPreset('classic')">案例：省5千稅失9,912補助</button>
+            <button type="button" class="preset-btn" onclick="applyTaxPreset('taipei12')">案例：北市子女12%稅率</button>
+            <button type="button" class="preset-btn" onclick="applyTaxPreset('taitung')">案例：台東不設排富</button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="calc-city-tier">1. 長輩戶籍縣市排富規定</label>
+            <select id="calc-city-tier" class="select-control" onchange="updateTaxCalculator()">
+              <option value="5">所得稅率達 5% 可能取消（新北、台中、台南、高雄、屏東）</option>
+              <option value="20">所得稅率達 20% 才可能取消（台北市、桃園市）</option>
+              <option value="none">不設排富條款（例如：台東縣 70歲以上）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="calc-tax-bracket">2. 申報扶養子女的綜合所得稅率</label>
+            <select id="calc-tax-bracket" class="select-control" onchange="updateTaxCalculator()">
+              <option value="0">0%（未達課稅門檻）</option>
+              <option value="5" selected>5% 級距</option>
+              <option value="12">12% 級距</option>
+              <option value="20">20% 級距</option>
+              <option value="30">30% 級距</option>
+              <option value="40">40% 級距</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-tax-saved">
+              <span>3. 申報扶養每位長輩可少繳的所得稅（元）</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-tax-saved" class="range-control" min="0" max="40000" step="500" value="5000" oninput="syncTaxSavedFromSlider(this.value)" aria-label="少繳所得稅滑桿">
+              <input type="number" id="input-tax-saved" class="input-control" min="0" max="100000" step="100" value="5000" oninput="syncTaxSavedFromNumber(this.value)">
+            </div>
+            <span class="field-hint">來源範例基準：僅少繳 5,000 元所得稅。</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="calc-monthly-subsidy">4. 長輩原享每月健保補助金額</label>
+            <select id="calc-monthly-subsidy" class="select-control" onchange="updateTaxCalculator()">
+              <option value="826" selected>826 元／月（第六類地區人口全額補助，年值 9,912 元）</option>
+              <option value="470">470 元／月（依附子女 30,300 級距範例，年值 5,640 元）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="calc-parent-count">5. 申報扶養符合補助資格的長輩人數</label>
+            <select id="calc-parent-count" class="select-control" onchange="updateTaxCalculator()">
+              <option value="1" selected>1 位長輩</option>
+              <option value="2">2 位長輩（父母雙親）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Calculator Outputs + Dynamic Scale SVG -->
+        <div class="calc-outputs">
+          <div class="verdict-banner" id="tax-verdict-banner" data-tone="loss" aria-live="polite">
+            <span class="dossier-meta" id="tax-verdict-kicker">家庭整體年度淨損益試算結果</span>
+            <span class="verdict-amount" id="tax-verdict-amount">家庭淨損失 -4,912 元</span>
+            <span id="tax-verdict-desc">報扶養雖少繳 5,000 元稅金，卻讓長輩失去 9,912 元健保補助，整體家庭反而虧損。建議改由所得未達門檻的家人扶養或評估單獨申報。</span>
+          </div>
+
+          <!-- KPI Split -->
+          <div class="card-grid-2">
+            <div class="figure-card">
+              <span class="kicker">報扶養預期省稅</span>
+              <span class="value accent-pine" id="out-tax-gain">+5,000 元</span>
+            </div>
+            <div class="figure-card">
+              <span class="kicker">健保補助可能損失</span>
+              <span class="value accent-red" id="out-subsidy-loss">-9,912 元</span>
+            </div>
+          </div>
+
+          <!-- Interactive Visual #3: Dynamic Balance Scale & Cashflow SVG -->
+          <div class="svg-viz-box">
+            <span class="dossier-meta" style="display:block; margin-bottom: var(--space-xs);">損益天平與年度現金流比較圖</span>
+            <svg id="tax-balance-svg" viewBox="0 0 500 230" width="100%" height="auto" role="img" aria-label="報扶養省稅與健保補助損失動態天平圖">
+              <!-- Fulcrum -->
+              <polygon points="250,145 232,180 268,180" fill="var(--outline)" />
+              <line x1="180" y1="180" x2="320" y2="180" stroke="var(--outline)" stroke-width="2" />
+
+              <!-- Rotating Beam Group -->
+              <g id="scale-beam-group" transform="rotate(10 250 142)" style="transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);">
+                <line x1="85" y1="142" x2="415" y2="142" stroke="var(--on-surface)" stroke-width="3" />
+                <circle cx="250" cy="142" r="5" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.5" />
+
+                <!-- Left Pan: Tax Saved -->
+                <line x1="100" y1="142" x2="100" y2="102" stroke="var(--data-3)" stroke-width="1.5" />
+                <rect x="44" y="64" width="112" height="42" rx="4" fill="var(--tag-pine-bg)" stroke="var(--data-3)" stroke-width="1.5" />
+                <text x="100" y="82" text-anchor="middle" font-size="11" font-weight="600" fill="var(--positive)">省下所得稅</text>
+                <text id="svg-tax-gain" x="100" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="var(--positive)">+5,000 元</text>
+
+                <!-- Right Pan: Subsidy Loss -->
+                <line x1="400" y1="142" x2="400" y2="102" stroke="var(--data-4)" stroke-width="1.5" />
+                <rect x="344" y="64" width="112" height="42" rx="4" fill="var(--tag-red-bg)" stroke="var(--data-4)" stroke-width="1.5" />
+                <text x="400" y="82" text-anchor="middle" font-size="11" font-weight="600" fill="var(--data-4)">失去健保補助</text>
+                <text id="svg-sub-loss" x="400" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-4)">-9,912 元</text>
+              </g>
+
+              <!-- Bottom Summary Pill -->
+              <rect x="90" y="192" width="320" height="28" rx="4" fill="var(--surface-container)" />
+              <text id="svg-scale-status" x="250" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="var(--data-4)">判定：超過 5% 排富門檻，得不償失 (-4,912 元)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: DEPOSIT INTEREST TAX & SPLIT CALCULATOR -->
+    <section class="dossier-section reveal" id="sec-deposit">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-pill">定存利息課稅與拆單模擬</span>
+          <span class="dossier-meta">270K DEDUCTION · 20,010 WITHHOLDING GATE · 10% + 2.11%</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">定存利息單筆超過 20,010 元：先被預扣 10% 所得稅＋2.11% 二代健保</h2>
+      <p class="prose">
+        定存利息屬於所得稅申報項目，雖然全戶享有 <strong>27 萬元</strong> 儲蓄投資特別扣除額，但只要「單筆給付利息」超過 <strong>20,010 元</strong>，銀行就會直接預扣 <strong>10% 所得稅</strong>，並再扣繳 <strong>2.11% 二代健保補充保費</strong>。記住「預扣不等於真正繳稅」，但透過拆單或改為月領息，可避免現金流被先行扣款與額外健保費；大額資金亦可進一步評估貨幣市場基金、公債或公債 ETF。
+      </p>
+
+      <div class="calc-grid">
+        <!-- Deposit Inputs -->
+        <div class="calc-inputs card-wrapper">
+          <h3 class="card-title" style="margin:0;">定存領息與拆單模擬器</h3>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" onclick="applyDepositPreset('over')">範例：150萬到期一次領（觸發預扣）</button>
+            <button type="button" class="preset-btn" onclick="applyDepositPreset('split')">策略：拆成 2 筆定存避開門檻</button>
+            <button type="button" class="preset-btn" onclick="applyDepositPreset('monthly')">策略：改為按月領息</button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-principal">1. 定存總本金（元）</label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-principal" class="range-control" min="100000" max="10000000" step="100000" value="1500000" oninput="syncPrincipalFromSlider(this.value)" aria-label="定存總本金滑桿">
+              <input type="number" id="input-principal" class="input-control" min="10000" max="50000000" step="10000" value="1500000" oninput="syncPrincipalFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-rate">2. 年利率（%）</label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-rate" class="range-control" min="0.5" max="4.0" step="0.05" value="1.70" oninput="syncRateFromSlider(this.value)" aria-label="年利率滑桿">
+              <input type="number" id="input-rate" class="input-control" min="0.1" max="10.0" step="0.05" value="1.70" oninput="syncRateFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="dep-payout-mode">3. 領息週期</label>
+            <select id="dep-payout-mode" class="select-control" onchange="updateDepositCalculator()">
+              <option value="annual" selected>到期一次領（年領 1 次）</option>
+              <option value="monthly">分期按月領息（年領 12 次）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="dep-split-count">4. 定存拆單筆數</label>
+            <select id="dep-split-count" class="select-control" onchange="updateDepositCalculator()">
+              <option value="1" selected>1 筆（不拆單）</option>
+              <option value="2">拆成 2 筆</option>
+              <option value="3">拆成 3 筆</option>
+              <option value="4">拆成 4 筆</option>
+              <option value="6">拆成 6 筆</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Deposit Outputs + Flowchart SVG -->
+        <div class="calc-outputs">
+          <div class="verdict-banner" id="dep-verdict-banner" data-tone="loss" aria-live="polite">
+            <span class="dossier-meta">單筆領息金額與預扣判定</span>
+            <span class="verdict-amount" id="dep-single-interest">單筆利息 25,500 元</span>
+            <span id="dep-verdict-desc">已超過 20,010 元門檻！將預扣 10% 所得稅（2,550 元）及 2.11% 二代健保（538 元），合計先扣 3,088 元。</span>
+          </div>
+
+          <div class="card-grid-2">
+            <div class="figure-card">
+              <span class="kicker">全年總扣繳（含預扣稅）</span>
+              <span class="value accent-red" id="out-dep-total-deduct">3,088 元</span>
+              <span class="caption" id="out-dep-deduct-break">預扣稅 2,550 元＋二代健保 538 元</span>
+            </div>
+            <div class="figure-card">
+              <span class="kicker">全戶 27 萬扣除額餘額</span>
+              <span class="value accent-pine" id="out-dep-deduction-left">尚餘 244,500 元</span>
+              <span class="caption" id="out-dep-refund-note">年息未逾 27 萬，預扣 10% 可於報稅時退還。</span>
+            </div>
+          </div>
+
+          <!-- Interactive Visual #4: Deposit Gate SVG -->
+          <div class="svg-viz-box">
+            <span class="dossier-meta" style="display:block; margin-bottom: var(--space-xs);">單筆利息 20,010 元扣款閘門視覺化</span>
+            <svg id="deposit-gate-svg" viewBox="0 0 500 185" width="100%" height="auto" role="img" aria-label="定存單筆利息與20010元扣款門檻比較圖">
+              <!-- Threshold line at 20,010 -->
+              <line x1="60" y1="138" x2="470" y2="138" stroke="var(--outline)" stroke-width="1" />
+              <line id="dep-gate-line" x1="250" y1="22" x2="250" y2="144" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 3" />
+              <text x="250" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-4)">預扣門檻 20,010 元</text>
+
+              <!-- Bar 1: Before Optimization (Single annual) -->
+              <text x="60" y="42" font-size="12" font-weight="600" fill="var(--on-surface-variant)">未拆單一次領</text>
+              <rect x="60" y="48" width="400" height="24" rx="3" fill="var(--surface-container-high)" />
+              <rect id="dep-bar-raw" x="60" y="48" width="242" height="24" rx="3" fill="var(--data-context)" />
+              <text id="dep-label-raw" x="310" y="65" font-size="12" font-weight="700" fill="var(--on-surface)">25,500 元</text>
+
+              <!-- Bar 2: Current Single Payout -->
+              <text x="60" y="96" font-size="12" font-weight="700" fill="var(--on-surface)">目前單筆領息</text>
+              <rect x="60" y="102" width="400" height="28" rx="3" fill="var(--surface-container-high)" />
+              <rect id="dep-bar-curr" x="60" y="102" width="242" height="28" rx="3" fill="var(--data-4)" style="transition: width 320ms ease, fill 220ms ease;" />
+              <text id="dep-label-curr" x="310" y="121" font-size="12" font-weight="700" fill="var(--data-4)">25,500 元（觸發預扣）</text>
+
+              <text x="60" y="166" font-size="11" fill="var(--on-surface-variant)">提示：若大額資金難以拆單，可進一步評估貨幣市場基金、公債或公債 ETF。</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: 5-STEP SELF-CHECK TRACKER (WITH STATE PERSISTENCE) -->
+    <section class="dossier-section reveal" id="sec-tracker">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-pill">五步驟資格自我檢核</span>
+          <span class="dossier-meta">5-STEP ELIGIBILITY TRACKER · AUTO-SAVED PROGRESS</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">如何確認長輩是否符合健保補助？五步驟實務追蹤清單</h2>
+      <p class="prose">
+        依序勾選並記錄您已確認的條件，系統會自動儲存檢核進度，方便下次開啟繼續確認或匯出摘要供家人討論。
+      </p>
+
+      <div class="tracker-card">
+        <div class="tracker-header">
+          <div>
+            <span class="dossier-meta">檢核進度追蹤</span>
+            <h3 class="card-title" id="tracker-progress-title" style="margin: var(--space-xs) 0 0;">已完成 0 / 5 步驟（尚未開始檢核）</h3>
+          </div>
+          <span class="tag tag-slate" id="tracker-status-chip">待檢核</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="5" id="tracker-progressbar">
+          <div class="progress-fill" id="tracker-progress-fill"></div>
+        </div>
+
+        <div class="step-list" id="tracker-step-list">
+          <!-- Step 1 -->
+          <div class="step-item" id="step-row-1">
+            <button type="button" class="step-check-btn" onclick="toggleStep(1)" aria-label="標記步驟1完成狀態" aria-pressed="false" id="step-btn-1">01</button>
+            <div>
+              <strong>步驟 1：確認年齡門檻</strong>
+              <p class="caption" style="margin: var(--space-xs) 0 0;">確認是否達到戶籍所在地補助起始年齡（如 55 歲以上原住民、65、70、80 或 100 歲以上）。</p>
+              <div class="step-controls">
+                <label class="field-hint" for="step-note-1">已確認對象年齡：</label>
+                <select id="step-note-1" class="select-control" style="max-width: 260px;" onchange="updateStepNote(1, this.value)">
+                  <option value="">尚未選擇</option>
+                  <option value="55歲以上原住民">55歲以上原住民</option>
+                  <option value="65-69歲">65–69歲</option>
+                  <option value="70-79歲">70–79歲</option>
+                  <option value="80-99歲">80–99歲</option>
+                  <option value="100歲以上人瑞">100歲以上人瑞</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-item" id="step-row-2">
+            <button type="button" class="step-check-btn" onclick="toggleStep(2)" aria-label="標記步驟2完成狀態" aria-pressed="false" id="step-btn-2">02</button>
+            <div>
+              <strong>步驟 2：確認設籍時間與居住條件</strong>
+              <p class="caption" style="margin: var(--space-xs) 0 0;">確認是否符合設籍滿 6 個月（如嘉義市）、滿 1 年（如台東、花蓮、屏東二階段）及實際居住要求。</p>
+              <div class="step-controls">
+                <label class="field-hint" for="step-note-2">目前設籍狀態：</label>
+                <select id="step-note-2" class="select-control" style="max-width: 260px;" onchange="updateStepNote(2, this.value)">
+                  <option value="">尚未選擇</option>
+                  <option value="設籍未滿6個月">設籍未滿 6 個月</option>
+                  <option value="設籍滿6個月以上">設籍滿 6 個月以上</option>
+                  <option value="設籍滿1年以上且實際居住">設籍滿 1 年以上且實際居住</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-item" id="step-row-3">
+            <button type="button" class="step-check-btn" onclick="toggleStep(3)" aria-label="標記步驟3完成狀態" aria-pressed="false" id="step-btn-3">03</button>
+            <div>
+              <strong>步驟 3：查詢所得及排富條件</strong>
+              <p class="caption" style="margin: var(--space-xs) 0 0;">同時確認長輩自己所得稅率，以及子女申報扶養後是否超過 5% 或 20% 的地方排富門檻。</p>
+              <div class="step-controls">
+                <label class="field-hint" for="step-note-3">稅率評估結果：</label>
+                <select id="step-note-3" class="select-control" style="max-width: 260px;" onchange="updateStepNote(3, this.value)">
+                  <option value="">尚未選擇</option>
+                  <option value="未達5%或當地無排富">未達 5%（或戶籍地不設排富）</option>
+                  <option value="稅率5%-12%之間">稅率 5%–12% 之間（注意 5% 縣市）</option>
+                  <option value="稅率達20%以上">稅率達 20% 以上</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="step-item" id="step-row-4">
+            <button type="button" class="step-check-btn" onclick="toggleStep(4)" aria-label="標記步驟4完成狀態" aria-pressed="false" id="step-btn-4">04</button>
+            <div>
+              <strong>步驟 4：確認目前投保類別</strong>
+              <p class="caption" style="margin: var(--space-xs) 0 0;">確認長輩是區公所第六類人口、依附子女投保、職業工會、農漁會或其他身分，因不同類別補助金額可能不同。</p>
+              <div class="step-controls">
+                <label class="field-hint" for="step-note-4">目前投保身分：</label>
+                <select id="step-note-4" class="select-control" style="max-width: 260px;" onchange="updateStepNote(4, this.value)">
+                  <option value="">尚未選擇</option>
+                  <option value="區公所第六類人口">區公所第六類人口（826元/月）</option>
+                  <option value="依附子女投保">依附子女投保</option>
+                  <option value="職業工會或農漁會">職業工會 / 農漁會投保</option>
+                  <option value="其他身分">其他身分投保</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="step-item" id="step-row-5">
+            <button type="button" class="step-check-btn" onclick="toggleStep(5)" aria-label="標記步驟5完成狀態" aria-pressed="false" id="step-btn-5">05</button>
+            <div>
+              <strong>步驟 5：透過官方管道主動查詢補助狀態</strong>
+              <p class="caption" style="margin: var(--space-xs) 0 0;">可透過「全民健保行動快易通 APP」、戶籍所在地縣市政府、社會局或社會處、區公所或健保署查詢最新補助狀態。</p>
+              <div class="step-controls">
+                <label class="field-hint" for="step-note-5">查詢管道紀錄：</label>
+                <select id="step-note-5" class="select-control" style="max-width: 260px;" onchange="updateStepNote(5, this.value)">
+                  <option value="">尚未選擇</option>
+                  <option value="全民健保行動快易通APP">全民健保行動快易通 APP</option>
+                  <option value="社會局/社會處或區公所">社會局／社會處或區公所</option>
+                  <option value="健保署服務櫃檯或專線">健保署服務窗口</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tracker-actions">
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+            <button type="button" class="btn btn-primary" onclick="exportSummary()"><i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>匯出檢核與試算摘要 (.txt)</button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-tracker" onclick="resetTracker(this)"><i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i>清除檢核紀錄</button>
+          </div>
+          <span class="inline-feedback" id="tracker-feedback" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <strong>資料來源與使用說明</strong>
+      <span>
+        本互動指南彙整自「定存也會被課稅？99%的人都不知道！」及台灣各縣市長者健保費補助與報扶養排富解析資料（含 2026–2027 年新制整理）。各縣市補助門檻、設籍時間、排富規定及實際扣繳金額仍可能隨政策調整，最終資格與繳費金額請以衛生福利部中央健康保險署（全民健保行動快易通 APP）及戶籍所在地縣市政府社會局／處最新公告為準。
+      </span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. GROUNDED DATA SETS (Backtick template literals throughout)
+    // =========================================================================
+    const COUNTY_DATA = {
+      hsinchu_city: {
+        id: `hsinchu_city`,
+        name: `新竹市`,
+        badge: `7大重點補助縣市`,
+        statusTag: `預計 2026年第4季上路`,
+        statusTone: `tag-amber`,
+        age: `65歲以上（原住民55歲+）`,
+        amount: `每月最高 826 元（年約 9,912 元）`,
+        apply: `免申請，市府主動比對資格`,
+        tax: `未領取其他政府機關全額補助者；另有65-69歲中低收補助`,
+        summary: `年滿 65 歲以上長者或 55 歲以上原住民，且未領取其他政府機關全額補助者，每月最高補助 826 元，由市府主動比對資格、免另外申請。`,
+        categories: [`all`, `featured7`, `midlow`]
+      },
+      miaoli: {
+        id: `miaoli`,
+        name: `苗栗縣`,
+        badge: `7大重點補助縣市`,
+        statusTag: `2026年7月起試辦`,
+        statusTone: `tag-slate`,
+        age: `年滿 80 歲以上`,
+        amount: `健保費全額補助`,
+        apply: `需確認戶籍與實際居住條件`,
+        tax: `須確認是否有排富規定與同性質補助；另有65-69歲中低收補助`,
+        summary: `居住於苗栗縣且年滿 80 歲以上長者提供健保費全額補助，自 2026 年 7 月起試辦；申辦前仍應確認戶籍、實際居住與排富規定。`,
+        categories: [`all`, `featured7`, `midlow`]
+      },
+      nantou: {
+        id: `nantou`,
+        name: `南投縣`,
+        badge: `7大重點補助縣市`,
+        statusTag: `已於 2026年4月1日 實施`,
+        statusTone: `tag-pine`,
+        age: `65歲以上（原住民55歲+）`,
+        amount: `每月 826 元自付額（年近萬元）`,
+        apply: `免申請，縣府主動代繳`,
+        tax: `另有65-69歲中低收入長者補助機制`,
+        summary: `年滿 65 歲以上長者及年滿 55 歲以上原住民，每月 826 元健保自付額由縣府負擔並主動代繳，一年最高省下近萬元。`,
+        categories: [`all`, `featured7`, `midlow`]
+      },
+      chiayi_city: {
+        id: `chiayi_city`,
+        name: `嘉義市`,
+        badge: `7大重點補助縣市`,
+        statusTag: `常態實施中`,
+        statusTone: `tag-pine`,
+        age: `年滿 80 歲以上`,
+        amount: `每人每月最高 826 元`,
+        apply: `須設籍嘉義市滿 6 個月以上`,
+        tax: `仍須確認所得、設籍及其他補助限制；另有65-69歲中低收補助`,
+        summary: `年滿 80 歲以上且設籍嘉義市滿 6 個月以上長者，每人每月最高補助 826 元，同時亦涉及 65–69 歲中低收入長者補助。`,
+        categories: [`all`, `featured7`, `midlow`]
+      },
+      pingtung: {
+        id: `pingtung`,
+        name: `屏東縣`,
+        badge: `7大重點補助縣市`,
+        statusTag: `2026.07 / 2027.01 分階段`,
+        statusTone: `tag-amber`,
+        age: `一期65-69中低收；二期65歲+ / 原民55歲+`,
+        amount: `每人每月最高 826 元`,
+        apply: `二期須設籍滿1年，縣府依稅/戶籍主動審查`,
+        tax: `排富門檻：綜合所得稅率 5% 以下`,
+        summary: `第一階段 2026 年 7 月起補助 65–69 歲中低收；第二階段 2027 年 1 月 1 日起擴大至設籍滿 1 年之 65 歲以上長者與 55 歲以上原住民，限所得稅率 5% 以下。`,
+        categories: [`all`, `featured7`, `tax5`]
+      },
+      taitung: {
+        id: `taitung`,
+        name: `台東縣`,
+        badge: `7大重點補助縣市`,
+        statusTag: `不設排富條款`,
+        statusTone: `tag-pine`,
+        age: `70歲+長者（含6歲以下幼童、蘭嶼原民）`,
+        amount: `縣府全額代繳健保自付額`,
+        apply: `設籍滿 1 年以上，免申請主動代繳`,
+        tax: `不設排富條款（另有65-69歲中低收補助與幼童補助）`,
+        summary: `設籍台東縣滿 1 年且年滿 70 歲以上長者，免申請由縣府全額代繳且不設排富條款；另有 6 歲以下幼童免申請代繳及蘭嶼原住民特定身分全額補助。`,
+        categories: [`all`, `featured7`, `midlow`]
+      },
+      hualien: {
+        id: `hualien`,
+        name: `花蓮縣`,
+        badge: `7大重點補助縣市`,
+        statusTag: `主動造冊送健保署`,
+        statusTone: `tag-pine`,
+        age: `年滿 65 歲以上`,
+        amount: `每月最高 826 元（低於則依實核付）`,
+        apply: `設籍滿 1 年以上，免申請主動造冊`,
+        tax: `另有65-69歲中低收入長者補助`,
+        summary: `年滿 65 歲以上且設籍花蓮縣滿 1 年以上，每人每月最高補助 826 元（若實際健保費低於 826 元以實際金額補助），由縣府主動造冊送健保署辦理。`,
+        categories: [`all`, `featured7`, `midlow`]
+      },
+      taipei: {
+        id: `taipei`,
+        name: `台北市`,
+        badge: `排富門檻 20% 縣市`,
+        statusTag: `門檻較寬鬆（20%）`,
+        statusTone: `tag-pine`,
+        age: `依市府長者與原住民專屬規定`,
+        amount: `依地方補助規定辦理`,
+        apply: `注意申報扶養人之稅率條件`,
+        tax: `申報人綜合所得稅率達 20% 或以上才可能取消；另有原住民專屬補助`,
+        summary: `台北市排富門檻相對較寬鬆，通常申報扶養人之綜合所得稅率達 20% 或以上時，才可能影響長輩健保補助；另有原住民專屬補助。`,
+        categories: [`all`, `tax20`]
+      },
+      newtaipei: {
+        id: `newtaipei`,
+        name: `新北市`,
+        badge: `排富門檻 5% 縣市`,
+        statusTag: `注意 5% 排富紅線`,
+        statusTone: `tag-red`,
+        age: `依長者及65-69歲中低收規定`,
+        amount: `65-69歲中低收最高 826 元/月`,
+        apply: `報扶養前務必試算子女稅率`,
+        tax: `申報扶養子女稅率達 5% 或以上可能取消；另有原住民專屬補助`,
+        summary: `新北市除 65–69 歲中低收入與原住民專屬補助外，長者補助適用較嚴格的 5% 排富門檻，子女報扶養時若達 5% 稅率可能影響補助。`,
+        categories: [`all`, `tax5`, `midlow`]
+      },
+      taoyuan: {
+        id: `taoyuan`,
+        name: `桃園市`,
+        badge: `排富門檻 20% 縣市`,
+        statusTag: `門檻較寬鬆（20%）`,
+        statusTone: `tag-pine`,
+        age: `長者、65-69中低收、100歲人瑞`,
+        amount: `65-69中低收最高 826 元/月`,
+        apply: `須符合設籍時間與排富門檻`,
+        tax: `申報人綜合所得稅率達 20% 或以上才可能取消；含百歲人瑞補助`,
+        summary: `桃園市排富門檻相對寬鬆（達 20% 稅率才可能影響補助），同時涵蓋 65–69 歲中低收入長者與百歲人瑞健保補助。`,
+        categories: [`all`, `tax20`, `midlow`, `centenarian`]
+      },
+      taichung: {
+        id: `taichung`,
+        name: `台中市`,
+        badge: `排富門檻 5% 縣市`,
+        statusTag: `注意 5% 排富紅線`,
+        statusTone: `tag-red`,
+        age: `依長者及65-69歲中低收規定`,
+        amount: `65-69歲中低收最高 826 元/月`,
+        apply: `報扶養前務必試算子女稅率`,
+        tax: `申報扶養子女綜合所得稅率達 5% 或以上可能取消補助`,
+        summary: `台中市涉及 65–69 歲中低收入長者補助，且屬於所得稅率達 5% 即可能取消補助之縣市，子女申報扶養前應先評估家庭淨損益。`,
+        categories: [`all`, `tax5`, `midlow`]
+      },
+      tainan: {
+        id: `tainan`,
+        name: `台南市`,
+        badge: `排富門檻 5% 縣市`,
+        statusTag: `注意 5% 排富紅線`,
+        statusTone: `tag-red`,
+        age: `依長者及65-69歲中低收規定`,
+        amount: `65-69歲中低收最高 826 元/月`,
+        apply: `報扶養前務必試算子女稅率`,
+        tax: `申報扶養子女綜合所得稅率達 5% 或以上可能取消補助`,
+        summary: `台南市亦屬 5% 排富門檻縣市，同時涵蓋 65–69 歲中低收入長者每月最高 826 元補助評估範圍。`,
+        categories: [`all`, `tax5`, `midlow`]
+      },
+      kaohsiung: {
+        id: `kaohsiung`,
+        name: `高雄市`,
+        badge: `排富門檻 5% 縣市`,
+        statusTag: `注意 5% 排富紅線`,
+        statusTone: `tag-red`,
+        age: `依市府長者補助規定`,
+        amount: `依地方補助規定辦理`,
+        apply: `報扶養前務必試算子女稅率`,
+        tax: `申報扶養子女綜合所得稅率達 5% 或以上可能取消補助`,
+        summary: `高雄市屬於申報扶養子女綜合所得稅率達 5% 或以上，長輩健保補助就可能受影響的縣市之一。`,
+        categories: [`all`, `tax5`]
+      },
+      yilan: {
+        id: `yilan`,
+        name: `宜蘭縣`,
+        badge: `百歲人瑞與中低收`,
+        statusTag: `人瑞／65-69中低收`,
+        statusTone: `tag-amber`,
+        age: `100歲人瑞 / 65-69中低收`,
+        amount: `中低收最高 826 元/月`,
+        apply: `留意設籍時間與排富條件`,
+        tax: `提供百歲人瑞與 65–69 歲中低收入長者補助評估`,
+        summary: `宜蘭縣涵蓋 65–69 歲中低收入長者補助，並針對 100 歲以上百歲人瑞提供健保費補助（仍可能有設籍時間及排富條件）。`,
+        categories: [`all`, `midlow`, `centenarian`]
+      },
+      yunlin: {
+        id: `yunlin`,
+        name: `雲林縣`,
+        badge: `百歲人瑞與中低收`,
+        statusTag: `人瑞／65-69中低收`,
+        statusTone: `tag-amber`,
+        age: `100歲人瑞 / 65-69中低收`,
+        amount: `中低收最高 826 元/月`,
+        apply: `留意設籍時間與排富條件`,
+        tax: `提供百歲人瑞與 65–69 歲中低收入長者補助評估`,
+        summary: `雲林縣對 100 歲以上長者提供健保費補助，並涉及 65–69 歲中低收入長者每月最高 826 元補助。`,
+        categories: [`all`, `midlow`, `centenarian`]
+      },
+      hsinchu_county: {
+        id: `hsinchu_county`,
+        name: `新竹縣`,
+        badge: `中低收長者補助縣市`,
+        statusTag: `65-69歲中低收`,
+        statusTone: `tag-slate`,
+        age: `65–69歲中低收入長者`,
+        amount: `最高 826 元/月`,
+        apply: `依所得、設籍與投保條件審查`,
+        tax: `各縣市所得、設籍與投保條件不同，不能只看年齡`,
+        summary: `新竹縣為針對 65–69 歲中低收入長者提供每月最高 826 元補助之涉及縣市之一。`,
+        categories: [`all`, `midlow`]
+      },
+      changhua: {
+        id: `changhua`,
+        name: `彰化縣`,
+        badge: `中低收長者補助縣市`,
+        statusTag: `65-69歲中低收`,
+        statusTone: `tag-slate`,
+        age: `65–69歲中低收入長者`,
+        amount: `最高 826 元/月`,
+        apply: `依所得、設籍與投保條件審查`,
+        tax: `各縣市所得、設籍與投保條件不同，不能只看年齡`,
+        summary: `彰化縣為針對 65–69 歲中低收入長者提供每月最高 826 元補助之涉及縣市之一。`,
+        categories: [`all`, `midlow`]
+      }
+    };
+
+    const TABLE_ORDER = [
+      `nantou`, `hsinchu_city`, `miaoli`, `chiayi_city`, `pingtung`, `taitung`, `hualien`,
+      `taipei`, `newtaipei`, `taoyuan`, `taichung`, `tainan`, `kaohsiung`,
+      `yilan`, `yunlin`, `hsinchu_county`, `changhua`
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    const appState = {
+      selectedCounty: `nantou`,
+      mapFilter: `all`,
+      stepsDone: { 1: false, 2: false, 3: false, 4: false, 5: false },
+      stepNotes: { 1: ``, 2: ``, 3: ``, 4: ``, 5: `` },
+      taxCalc: { cityTier: `5`, bracket: `5`, taxSaved: 5000, monthlySubsidy: `826`, parentCount: `1` },
+      depCalc: { principal: 1500000, rate: 1.70, mode: `annual`, split: `1` }
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent resilience if offline preview
+      }
+    }
+
+    async function restoreState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.selectedCounty && COUNTY_DATA[saved.selectedCounty]) {
+              appState.selectedCounty = saved.selectedCounty;
+            }
+            if (saved.mapFilter) appState.mapFilter = saved.mapFilter;
+            if (saved.stepsDone) appState.stepsDone = Object.assign(appState.stepsDone, saved.stepsDone);
+            if (saved.stepNotes) appState.stepNotes = Object.assign(appState.stepNotes, saved.stepNotes);
+            if (saved.taxCalc) appState.taxCalc = Object.assign(appState.taxCalc, saved.taxCalc);
+            if (saved.depCalc) appState.depCalc = Object.assign(appState.depCalc, saved.depCalc);
+          }
+        }
+      } catch (err) {
+        // Fallback to defaults
+      }
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & HERO SCHEMATIC
+    // =========================================================================
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function setSchematicFocus(mode) {
+      const nhi = document.getElementById(`schem-group-nhi`);
+      const dep = document.getElementById(`schem-group-dep`);
+      const cap = document.getElementById(`schematic-caption`);
+      const btns = [`btn-schem-both`, `btn-schem-nhi`, `btn-schem-dep`];
+
+      btns.forEach(function(id) {
+        const b = document.getElementById(id);
+        if (b) b.classList.remove(`is-active`);
+      });
+
+      if (mode === `nhi`) {
+        if (nhi) nhi.style.opacity = `1`;
+        if (dep) dep.style.opacity = `0.25`;
+        const b = document.getElementById(`btn-schem-nhi`);
+        if (b) b.classList.add(`is-active`);
+        if (cap) cap.innerHTML = `<strong>聚焦健保規則：</strong>65 歲以上仍須依法投保，補助與否看「戶籍地、投保身分、排富稅率」。若子女申報扶養且稅率達 5% 或 20% 門檻，反而可能喪失每年高達 9,912 元的補助。`;
+      } else if (mode === `dep`) {
+        if (nhi) nhi.style.opacity = `0.25`;
+        if (dep) dep.style.opacity = `1`;
+        const b = document.getElementById(`btn-schem-dep`);
+        if (b) b.classList.add(`is-active`);
+        if (cap) cap.innerHTML = `<strong>聚焦定存規則：</strong>單筆利息超過 20,010 元即會預扣 10% 所得稅＋2.11% 二代健保。在全戶 27 萬儲蓄特別扣除額內，預扣稅可申報退還，但透過拆單或月領息能直接避開 2.11% 健保費與預扣資金占用。`;
+      } else {
+        if (nhi) nhi.style.opacity = `1`;
+        if (dep) dep.style.opacity = `1`;
+        const b = document.getElementById(`btn-schem-both`);
+        if (b) b.classList.add(`is-active`);
+        if (cap) cap.innerHTML = `<strong>雙軸總覽：</strong>家庭理財與長輩福利往往連動。報稅前先用第 3 節試算子女扶養與健保補助的消長；領息前先用第 4 節檢查單筆定存是否跨過 20,010 元預扣門檻。`;
+      }
+    }
+
+    // =========================================================================
+    // 4. SECTION 01: IDENTITY BAR COMPARISON
+    // =========================================================================
+    function setIdentityMode(mode) {
+      const btnCompare = document.getElementById(`btn-id-compare`);
+      const btnSub = document.getElementById(`btn-id-sub`);
+      const barCat6 = document.getElementById(`bar-cat6`);
+      const barDep = document.getElementById(`bar-dep`);
+      const lblCat6 = document.getElementById(`label-cat6`);
+      const lblDep = document.getElementById(`label-dep`);
+      const sub = document.getElementById(`identity-subtitle`);
+      const note = document.getElementById(`identity-note`);
+
+      if (mode === `subsidized`) {
+        if (btnCompare) btnCompare.classList.remove(`is-active`);
+        if (btnSub) btnSub.classList.add(`is-active`);
+        if (barCat6) { barCat6.setAttribute(`width`, `6`); barCat6.setAttribute(`fill`, `var(--data-3)`); }
+        if (barDep) { barDep.setAttribute(`width`, `6`); barDep.setAttribute(`fill`, `var(--data-3)`); }
+        if (lblCat6) { lblCat6.textContent = `0 元（最高補助 9,912 元）`; lblCat6.setAttribute(`x`, `164`); }
+        if (lblDep) { lblDep.textContent = `0 元（依實際 5,640 元核付）`; lblDep.setAttribute(`x`, `164`); }
+        if (sub) sub.textContent = `目前顯示：符合縣市全額補助（最高 826 元／月，低於則依實際金額補助）後之自付額`;
+        if (note) note.textContent = `若縣市提供每月最高 826 元補助（如花蓮縣、新竹市、南投縣等），第六類人口一年可省 9,912 元；依附子女且原本月繳 470 元者，若當地依實際金額補助，自付額同樣可降至 0 元。`;
+      } else {
+        if (btnCompare) btnCompare.classList.add(`is-active`);
+        if (btnSub) btnSub.classList.remove(`is-active`);
+        if (barCat6) { barCat6.setAttribute(`width`, `326`); barCat6.setAttribute(`fill`, `var(--data-1)`); }
+        if (barDep) { barDep.setAttribute(`width`, `185`); barDep.setAttribute(`fill`, `var(--data-2)`); }
+        if (lblCat6) { lblCat6.textContent = `9,912 元`; lblCat6.setAttribute(`x`, `482`); }
+        if (lblDep) { lblDep.textContent = `5,640 元`; lblDep.setAttribute(`x`, `342`); }
+        if (sub) sub.textContent = `目前顯示：未獲縣市補助前之自付金額比較（單位：新台幣／年）`;
+        if (note) note.textContent = `未補助前，依附 30,300 元投保級距子女每月僅約 470 元，比第六類少繳 356 元（年省 4,272 元）。但若符合縣市全額補助（最高 826 元／月），兩者皆可大幅減輕或全額免付；如花蓮縣若實際健保費低於 826 元，則以實際金額補助。`;
+      }
+    }
+
+    // =========================================================================
+    // 5. SECTION 02: INTERACTIVE MAP & TABLE CROSS-FILTERING
+    // =========================================================================
+    function renderCountyTable() {
+      const tbody = document.getElementById(`county-table-body`);
+      if (!tbody) return;
+      const filter = appState.mapFilter;
+      let rowsHtml = ``;
+
+      TABLE_ORDER.forEach(function(key) {
+        const c = COUNTY_DATA[key];
+        if (!c) return;
+        const match = (filter === `all`) || (c.categories.indexOf(filter) !== -1);
+        if (!match) return;
+        const isSel = (appState.selectedCounty === key) ? `is-selected` : ``;
+        rowsHtml += `
+          <tr class="${isSel}" onclick="selectCounty('${c.id}')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCounty('${c.id}');}">
+            <td><strong>${c.name}</strong></td>
+            <td><span class="tag ${c.statusTone}">${c.badge}</span></td>
+            <td>${c.age}</td>
+            <td class="num-cell">${c.amount}</td>
+            <td>${c.statusTag}</td>
+            <td>${c.tax}</td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = rowsHtml;
+    }
+
+    function updateMapVisuals() {
+      const shapes = document.querySelectorAll(`.county-shape`);
+      const filter = appState.mapFilter;
+
+      shapes.forEach(function(el) {
+        const id = el.getAttribute(`data-id`);
+        const info = COUNTY_DATA[id];
+        el.classList.remove(`is-selected`);
+        if (id === appState.selectedCounty) {
+          el.classList.add(`is-selected`);
+        }
+
+        if (!info) {
+          el.style.opacity = (filter === `all`) ? `0.55` : `0.2`;
+          return;
+        }
+        const match = (filter === `all`) || (info.categories.indexOf(filter) !== -1);
+        el.style.opacity = match ? `1` : `0.22`;
+      });
+    }
+
+    function renderCountyDetail() {
+      const c = COUNTY_DATA[appState.selectedCounty];
+      if (!c) return;
+      const badge = document.getElementById(`detail-badge`);
+      const name = document.getElementById(`detail-name`);
+      const statusTag = document.getElementById(`detail-status-tag`);
+      const summary = document.getElementById(`detail-summary`);
+      const age = document.getElementById(`detail-age`);
+      const amount = document.getElementById(`detail-amount`);
+      const apply = document.getElementById(`detail-apply`);
+      const tax = document.getElementById(`detail-tax`);
+
+      if (badge) badge.textContent = c.badge;
+      if (name) name.textContent = c.name;
+      if (statusTag) {
+        statusTag.textContent = c.statusTag;
+        statusTag.className = `tag ` + c.statusTone;
+      }
+      if (summary) summary.textContent = c.summary;
+      if (age) age.textContent = c.age;
+      if (amount) amount.textContent = c.amount;
+      if (apply) apply.textContent = c.apply;
+      if (tax) tax.textContent = c.tax;
+    }
+
+    function selectCounty(id) {
+      if (!COUNTY_DATA[id]) return;
+      appState.selectedCounty = id;
+      renderCountyDetail();
+      renderCountyTable();
+      updateMapVisuals();
+      persistState();
+    }
+
+    function setMapFilter(filterKey) {
+      appState.mapFilter = filterKey;
+      const btns = document.querySelectorAll(`.filter-toolbar .btn`);
+      btns.forEach(function(b) {
+        if (b.getAttribute(`data-filter`) === filterKey) {
+          b.classList.add(`is-active`);
+        } else {
+          b.classList.remove(`is-active`);
+        }
+      });
+
+      // Ensure selectedCounty is visible in the filtered list if possible
+      const current = COUNTY_DATA[appState.selectedCounty];
+      if (!current || (filterKey !== `all` && current.categories.indexOf(filterKey) === -1)) {
+        for (let i = 0; i < TABLE_ORDER.length; i++) {
+          const cand = COUNTY_DATA[TABLE_ORDER[i]];
+          if (cand && cand.categories.indexOf(filterKey) !== -1) {
+            appState.selectedCounty = cand.id;
+            break;
+          }
+        }
+      }
+
+      renderCountyDetail();
+      renderCountyTable();
+      updateMapVisuals();
+      persistState();
+    }
+
+    // =========================================================================
+    // 6. SECTION 03: DEPENDENT TAX VS SUBSIDY CALCULATOR
+    // =========================================================================
+    function formatNTD(n) {
+      const absVal = Math.abs(Math.round(n));
+      return absVal.toLocaleString(`zh-TW`) + ` 元`;
+    }
+
+    function syncTaxSavedFromSlider(val) {
+      const numEl = document.getElementById(`input-tax-saved`);
+      if (numEl) numEl.value = val;
+      updateTaxCalculator();
+    }
+
+    function syncTaxSavedFromNumber(val) {
+      const sliderEl = document.getElementById(`slider-tax-saved`);
+      const clamped = Math.max(0, Math.min(40000, Number(val) || 0));
+      if (sliderEl) sliderEl.value = clamped;
+      updateTaxCalculator();
+    }
+
+    function applyTaxPreset(preset) {
+      const tierEl = document.getElementById(`calc-city-tier`);
+      const bracketEl = document.getElementById(`calc-tax-bracket`);
+      const sliderEl = document.getElementById(`slider-tax-saved`);
+      const inputEl = document.getElementById(`input-tax-saved`);
+      const subEl = document.getElementById(`calc-monthly-subsidy`);
+      const countEl = document.getElementById(`calc-parent-count`);
+
+      if (preset === `classic`) {
+        if (tierEl) tierEl.value = `5`;
+        if (bracketEl) bracketEl.value = `5`;
+        if (sliderEl) sliderEl.value = `5000`;
+        if (inputEl) inputEl.value = `5000`;
+        if (subEl) subEl.value = `826`;
+        if (countEl) countEl.value = `1`;
+      } else if (preset === `taipei12`) {
+        if (tierEl) tierEl.value = `20`;
+        if (bracketEl) bracketEl.value = `12`;
+        if (sliderEl) sliderEl.value = `11000`;
+        if (inputEl) inputEl.value = `11000`;
+        if (subEl) subEl.value = `826`;
+        if (countEl) countEl.value = `1`;
+      } else if (preset === `taitung`) {
+        if (tierEl) tierEl.value = `none`;
+        if (bracketEl) bracketEl.value = `20`;
+        if (sliderEl) sliderEl.value = `18000`;
+        if (inputEl) inputEl.value = `18000`;
+        if (subEl) subEl.value = `826`;
+        if (countEl) countEl.value = `1`;
+      }
+      updateTaxCalculator();
+    }
+
+    function updateTaxCalculator() {
+      const tierEl = document.getElementById(`calc-city-tier`);
+      const bracketEl = document.getElementById(`calc-tax-bracket`);
+      const inputEl = document.getElementById(`input-tax-saved`);
+      const subEl = document.getElementById(`calc-monthly-subsidy`);
+      const countEl = document.getElementById(`calc-parent-count`);
+
+      if (!tierEl || !bracketEl || !inputEl || !subEl || !countEl) return;
+
+      const cityTier = tierEl.value;
+      const bracket = Number(bracketEl.value);
+      const perParentTaxSaved = Math.max(0, Number(inputEl.value) || 0);
+      const monthlySub = Number(subEl.value) || 826;
+      const parentCount = Number(countEl.value) || 1;
+
+      appState.taxCalc = {
+        cityTier: cityTier,
+        bracket: String(bracket),
+        taxSaved: perParentTaxSaved,
+        monthlySubsidy: String(monthlySub),
+        parentCount: String(parentCount)
+      };
+
+      const totalTaxSaved = perParentTaxSaved * parentCount;
+      const annualSubsidyPerParent = monthlySub * 12;
+      const totalSubsidyAtRisk = annualSubsidyPerParent * parentCount;
+
+      let triggersDisqualification = false;
+      if (cityTier === `5` && bracket >= 5) triggersDisqualification = true;
+      if (cityTier === `20` && bracket >= 20) triggersDisqualification = true;
+
+      const actualLoss = triggersDisqualification ? totalSubsidyAtRisk : 0;
+      const netImpact = totalTaxSaved - actualLoss;
+
+      const banner = document.getElementById(`tax-verdict-banner`);
+      const verdictAmt = document.getElementById(`tax-verdict-amount`);
+      const verdictDesc = document.getElementById(`tax-verdict-desc`);
+      const outGain = document.getElementById(`out-tax-gain`);
+      const outLoss = document.getElementById(`out-subsidy-loss`);
+
+      if (outGain) outGain.textContent = `+` + formatNTD(totalTaxSaved);
+      if (outLoss) outLoss.textContent = actualLoss > 0 ? `-` + formatNTD(actualLoss) : `0 元（保留補助）`;
+
+      if (banner && verdictAmt && verdictDesc) {
+        if (!triggersDisqualification) {
+          banner.setAttribute(`data-tone`, `positive`);
+          verdictAmt.textContent = `家庭淨節省 +` + formatNTD(netImpact);
+          verdictDesc.textContent = cityTier === `none`
+            ? `所在縣市不設排富條款，申報扶養可安心省下 ` + formatNTD(totalTaxSaved) + `，同時保留全年 ` + formatNTD(totalSubsidyAtRisk) + ` 健保補助。`
+            : `子女稅率 ` + bracket + `% 尚未達到該縣市 ` + cityTier + `% 排富門檻，可同時享省稅與保留健保補助。`;
+        } else if (netImpact < 0) {
+          banner.setAttribute(`data-tone`, `loss`);
+          verdictAmt.textContent = `家庭淨損失 -` + formatNTD(netImpact);
+          verdictDesc.textContent = `子女稅率達 ` + bracket + `% 觸發 ` + cityTier + `% 排富條款！雖然少繳 ` + formatNTD(totalTaxSaved) + ` 所得稅，卻失去 ` + formatNTD(actualLoss) + ` 健保補助，整體家庭反而虧損。`;
+        } else if (netImpact === 0) {
+          banner.setAttribute(`data-tone`, `warn`);
+          verdictAmt.textContent = `家庭損益兩平 0 元`;
+          verdictDesc.textContent = `省下的稅金剛好抵銷失去的健保補助，仍須確認長輩是否還連結其他地方福利資格。`;
+        } else {
+          banner.setAttribute(`data-tone`, `warn`);
+          verdictAmt.textContent = `家庭淨增加 +` + formatNTD(netImpact);
+          verdictDesc.textContent = `雖然會失去 ` + formatNTD(actualLoss) + ` 健保補助，但報扶養省稅 ` + formatNTD(totalTaxSaved) + ` 大於補助損失。若有其他低稅率兄弟姊妹可改由對方申報，可能省更多。`;
+        }
+      }
+
+      // Update Dynamic Scale SVG
+      const svgGain = document.getElementById(`svg-tax-gain`);
+      const svgLoss = document.getElementById(`svg-sub-loss`);
+      const svgStatus = document.getElementById(`svg-scale-status`);
+      const beam = document.getElementById(`scale-beam-group`);
+
+      if (svgGain) svgGain.textContent = `+` + formatNTD(totalTaxSaved);
+      if (svgLoss) svgLoss.textContent = actualLoss > 0 ? `-` + formatNTD(actualLoss) : `0 元 (未取消)`;
+
+      let tiltDeg = 0;
+      if (netImpact > 0) {
+        tiltDeg = -Math.min(14, Math.max(4, Math.round(netImpact / 1200)));
+      } else if (netImpact < 0) {
+        tiltDeg = Math.min(14, Math.max(4, Math.round(Math.abs(netImpact) / 1000)));
+      }
+      if (beam) beam.setAttribute(`transform`, `rotate(` + tiltDeg + ` 250 142)`);
+
+      if (svgStatus) {
+        if (!triggersDisqualification) {
+          svgStatus.setAttribute(`fill`, `var(--positive)`);
+          svgStatus.textContent = `判定：未觸發排富，省稅與補助雙贏 (+` + formatNTD(netImpact) + `)`;
+        } else if (netImpact < 0) {
+          svgStatus.setAttribute(`fill`, `var(--data-4)`);
+          svgStatus.textContent = `判定：觸發 ` + cityTier + `% 排富門檻，得不償失 (-` + formatNTD(netImpact) + `)`;
+        } else {
+          svgStatus.setAttribute(`fill`, `var(--tertiary)`);
+          svgStatus.textContent = `判定：觸發排富損失補助，但省稅高出 ` + formatNTD(netImpact);
+        }
+      }
+
+      persistState();
+    }
+
+    // =========================================================================
+    // 7. SECTION 04: DEPOSIT INTEREST TAX & SPLIT SIMULATOR
+    // =========================================================================
+    function syncPrincipalFromSlider(val) {
+      const el = document.getElementById(`input-principal`);
+      if (el) el.value = val;
+      updateDepositCalculator();
+    }
+    function syncPrincipalFromNumber(val) {
+      const el = document.getElementById(`slider-principal`);
+      const clamped = Math.max(100000, Math.min(10000000, Number(val) || 100000));
+      if (el) el.value = clamped;
+      updateDepositCalculator();
+    }
+    function syncRateFromSlider(val) {
+      const el = document.getElementById(`input-rate`);
+      if (el) el.value = val;
+      updateDepositCalculator();
+    }
+    function syncRateFromNumber(val) {
+      const el = document.getElementById(`slider-rate`);
+      const clamped = Math.max(0.5, Math.min(4.0, Number(val) || 0.5));
+      if (el) el.value = clamped;
+      updateDepositCalculator();
+    }
+
+    function applyDepositPreset(preset) {
+      const pSlider = document.getElementById(`slider-principal`);
+      const pInput = document.getElementById(`input-principal`);
+      const rSlider = document.getElementById(`slider-rate`);
+      const rInput = document.getElementById(`input-rate`);
+      const modeEl = document.getElementById(`dep-payout-mode`);
+      const splitEl = document.getElementById(`dep-split-count`);
+
+      if (pSlider) pSlider.value = `1500000`;
+      if (pInput) pInput.value = `1500000`;
+      if (rSlider) rSlider.value = `1.70`;
+      if (rInput) rInput.value = `1.70`;
+
+      if (preset === `over`) {
+        if (modeEl) modeEl.value = `annual`;
+        if (splitEl) splitEl.value = `1`;
+      } else if (preset === `split`) {
+        if (modeEl) modeEl.value = `annual`;
+        if (splitEl) splitEl.value = `2`;
+      } else if (preset === `monthly`) {
+        if (modeEl) modeEl.value = `monthly`;
+        if (splitEl) splitEl.value = `1`;
+      }
+      updateDepositCalculator();
+    }
+
+    function updateDepositCalculator() {
+      const pInput = document.getElementById(`input-principal`);
+      const rInput = document.getElementById(`input-rate`);
+      const modeEl = document.getElementById(`dep-payout-mode`);
+      const splitEl = document.getElementById(`dep-split-count`);
+
+      if (!pInput || !rInput || !modeEl || !splitEl) return;
+
+      const principal = Math.max(10000, Number(pInput.value) || 0);
+      const rate = Math.max(0.1, Number(rInput.value) || 0);
+      const mode = modeEl.value;
+      const splitCount = Math.max(1, Number(splitEl.value) || 1);
+
+      appState.depCalc = {
+        principal: principal,
+        rate: rate,
+        mode: mode,
+        split: String(splitCount)
+      };
+
+      const annualInterest = Math.round(principal * (rate / 100));
+      const payoutsPerYear = (mode === `monthly`) ? 12 : 1;
+      const totalPayoutEvents = payoutsPerYear * splitCount;
+      const singlePayoutInterest = Math.round(annualInterest / totalPayoutEvents);
+
+      const GATE = 20010;
+      const isTriggered = singlePayoutInterest > GATE;
+
+      const singleWithholdTax = isTriggered ? Math.round(singlePayoutInterest * 0.10) : 0;
+      const singleNhi2 = isTriggered ? Math.round(singlePayoutInterest * 0.0211) : 0;
+
+      const annualWithholdTax = singleWithholdTax * totalPayoutEvents;
+      const annualNhi2 = singleNhi2 * totalPayoutEvents;
+      const annualTotalDeduct = annualWithholdTax + annualNhi2;
+
+      const DEDUCTION_LIMIT = 270000;
+      const deductionLeft = DEDUCTION_LIMIT - annualInterest;
+
+      const banner = document.getElementById(`dep-verdict-banner`);
+      const singleEl = document.getElementById(`dep-single-interest`);
+      const descEl = document.getElementById(`dep-verdict-desc`);
+      const totalDeductEl = document.getElementById(`out-dep-total-deduct`);
+      const deductBreakEl = document.getElementById(`out-dep-deduct-break`);
+      const dedLeftEl = document.getElementById(`out-dep-deduction-left`);
+      const refundNoteEl = document.getElementById(`out-dep-refund-note`);
+
+      if (singleEl) singleEl.textContent = `單筆利息 ` + formatNTD(singlePayoutInterest);
+      if (banner && descEl) {
+        if (isTriggered) {
+          banner.setAttribute(`data-tone`, `loss`);
+          descEl.textContent = `已超過 20,010 元門檻！單筆將預扣 10% 所得稅（` + formatNTD(singleWithholdTax) + `）及 2.11% 二代健保（` + formatNTD(singleNhi2) + `）。建議嘗試增加拆單筆數或改為月領息。`;
+        } else {
+          banner.setAttribute(`data-tone`, `positive`);
+          descEl.textContent = `未超過 20,010 元門檻！成功避開 10% 所得稅預扣與 2.11% 二代健保補充保費，全年預扣與健保扣繳皆為 0 元。`;
+        }
+      }
+
+      if (totalDeductEl) {
+        totalDeductEl.textContent = formatNTD(annualTotalDeduct);
+        totalDeductEl.className = `value ` + (annualTotalDeduct > 0 ? `accent-red` : `accent-pine`);
+      }
+      if (deductBreakEl) {
+        deductBreakEl.textContent = `預扣稅 ` + formatNTD(annualWithholdTax) + ` ＋ 二代健保 ` + formatNTD(annualNhi2);
+      }
+      if (dedLeftEl && refundNoteEl) {
+        if (deductionLeft >= 0) {
+          dedLeftEl.textContent = `尚餘 ` + formatNTD(deductionLeft);
+          dedLeftEl.className = `value accent-pine`;
+          refundNoteEl.textContent = `全年總利息 ` + formatNTD(annualInterest) + ` 未逾 27 萬扣除額，預扣 10% 稅款報稅時可抵退（預扣 ≠ 真正繳稅）。`;
+        } else {
+          dedLeftEl.textContent = `超出 ` + formatNTD(Math.abs(deductionLeft));
+          dedLeftEl.className = `value accent-red`;
+          refundNoteEl.textContent = `全年利息已超過 27 萬元扣除額，超出部分將併入綜合所得課稅，大額資金可評估貨幣市場基金、公債或公債 ETF。`;
+        }
+      }
+
+      // Update Gate SVG bars (scale: 0..40,000 maps to 0..400px, so 20,010px is at x=60+190=250!)
+      const maxScale = Math.max(40000, annualInterest * 1.15);
+      const gateX = 60 + Math.round((GATE / maxScale) * 400);
+      const rawW = Math.min(400, Math.max(4, Math.round((annualInterest / maxScale) * 400)));
+      const currW = Math.min(400, Math.max(4, Math.round((singlePayoutInterest / maxScale) * 400)));
+
+      const gateLine = document.getElementById(`dep-gate-line`);
+      const barRaw = document.getElementById(`dep-bar-raw`);
+      const lblRaw = document.getElementById(`dep-label-raw`);
+      const barCurr = document.getElementById(`dep-bar-curr`);
+      const lblCurr = document.getElementById(`dep-label-curr`);
+
+      if (gateLine) {
+        gateLine.setAttribute(`x1`, String(gateX));
+        gateLine.setAttribute(`x2`, String(gateX));
+      }
+      if (barRaw) barRaw.setAttribute(`width`, String(rawW));
+      if (lblRaw) {
+        lblRaw.setAttribute(`x`, String(Math.min(390, 68 + rawW)));
+        lblRaw.textContent = formatNTD(annualInterest);
+      }
+      if (barCurr) {
+        barCurr.setAttribute(`width`, String(currW));
+        barCurr.setAttribute(`fill`, isTriggered ? `var(--data-4)` : `var(--data-3)`);
+      }
+      if (lblCurr) {
+        lblCurr.setAttribute(`x`, String(Math.min(365, 68 + currW)));
+        lblCurr.setAttribute(`fill`, isTriggered ? `var(--data-4)` : `var(--positive)`);
+        lblCurr.textContent = formatNTD(singlePayoutInterest) + (isTriggered ? `（觸發預扣）` : `（免預扣）`);
+      }
+
+      persistState();
+    }
+
+    // =========================================================================
+    // 8. SECTION 05: 5-STEP ELIGIBILITY TRACKER & EXPORT
+    // =========================================================================
+    function renderTracker() {
+      let doneCount = 0;
+      for (let i = 1; i <= 5; i++) {
+        const done = Boolean(appState.stepsDone[i]);
+        if (done) doneCount++;
+        const row = document.getElementById(`step-row-` + i);
+        const btn = document.getElementById(`step-btn-` + i);
+        const sel = document.getElementById(`step-note-` + i);
+        if (row) row.classList.toggle(`is-done`, done);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, done ? `true` : `false`);
+          btn.textContent = done ? `✓` : `0` + i;
+        }
+        if (sel && appState.stepNotes[i] !== undefined) {
+          sel.value = appState.stepNotes[i];
+        }
+      }
+
+      const pct = Math.round((doneCount / 5) * 100);
+      const fill = document.getElementById(`tracker-progress-fill`);
+      const bar = document.getElementById(`tracker-progressbar`);
+      const title = document.getElementById(`tracker-progress-title`);
+      const chip = document.getElementById(`tracker-status-chip`);
+
+      if (fill) fill.style.width = pct + `%`;
+      if (bar) bar.setAttribute(`aria-valuenow`, String(doneCount));
+      if (title) {
+        if (doneCount === 0) {
+          title.textContent = `已完成 0 / 5 步驟（尚未開始檢核）`;
+        } else if (doneCount < 5) {
+          title.textContent = `已完成 ` + doneCount + ` / 5 步驟（進度 ` + pct + `%）`;
+        } else {
+          title.textContent = `已完成 5 / 5 步驟（全數項目已確認完畢）`;
+        }
+      }
+      if (chip) {
+        if (doneCount === 5) {
+          chip.textContent = `全數完成`;
+          chip.className = `tag tag-pine`;
+        } else if (doneCount > 0) {
+          chip.textContent = `檢核中`;
+          chip.className = `tag tag-amber`;
+        } else {
+          chip.textContent = `待檢核`;
+          chip.className = `tag tag-slate`;
+        }
+      }
+    }
+
+    function toggleStep(stepNum) {
+      appState.stepsDone[stepNum] = !appState.stepsDone[stepNum];
+      renderTracker();
+      const fb = document.getElementById(`tracker-feedback`);
+      if (fb) fb.textContent = `已儲存檢核進度`;
+      persistState();
+    }
+
+    function updateStepNote(stepNum, val) {
+      appState.stepNotes[stepNum] = val;
+      if (val && !appState.stepsDone[stepNum]) {
+        appState.stepsDone[stepNum] = true;
+      }
+      renderTracker();
+      const fb = document.getElementById(`tracker-feedback`);
+      if (fb) fb.textContent = `已更新步驟 ` + stepNum + ` 紀錄並自動儲存`;
+      persistState();
+    }
+
+    function resetTracker(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清除`;
+        const fb = document.getElementById(`tracker-feedback`);
+        if (fb) fb.textContent = `請再次點擊「清除檢核紀錄」以重設五個步驟`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i>清除檢核紀錄`;
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      appState.stepsDone = { 1: false, 2: false, 3: false, 4: false, 5: false };
+      appState.stepNotes = { 1: ``, 2: ``, 3: ``, 4: ``, 5: `` };
+      renderTracker();
+      const fb = document.getElementById(`tracker-feedback`);
+      if (fb) fb.textContent = `已重設所有檢核紀錄`;
+      persistState();
+    }
+
+    function exportSummary() {
+      const c = COUNTY_DATA[appState.selectedCounty];
+      const verdictEl = document.getElementById(`tax-verdict-amount`);
+      const depEl = document.getElementById(`dep-single-interest`);
+      const lines = [
+        `=== 長輩健保補助與定存利息實務檢核摘要 ===`,
+        `目前檢視縣市：` + (c ? c.name + `（` + c.statusTag + `）` : `未選擇`),
+        `報扶養試算結果：` + (verdictEl ? verdictEl.textContent : ``),
+        `定存試算結果：` + (depEl ? depEl.textContent : ``),
+        ``,
+        `【五步驟檢核清單】`,
+        `1. 確認年齡：` + (appState.stepsDone[1] ? `[已完成]` : `[未完成]`) + ` ` + (appState.stepNotes[1] || `未填寫`),
+        `2. 確認設籍時間：` + (appState.stepsDone[2] ? `[已完成]` : `[未完成]`) + ` ` + (appState.stepNotes[2] || `未填寫`),
+        `3. 查詢所得排富：` + (appState.stepsDone[3] ? `[已完成]` : `[未完成]`) + ` ` + (appState.stepNotes[3] || `未填寫`),
+        `4. 確認投保類別：` + (appState.stepsDone[4] ? `[已完成]` : `[未完成]`) + ` ` + (appState.stepNotes[4] || `未填寫`),
+        `5. 主動查詢管道：` + (appState.stepsDone[5] ? `[已完成]` : `[未完成]`) + ` ` + (appState.stepNotes[5] || `未填寫`),
+        ``,
+        `提醒：實際補助資格與扣繳金額以健保署及各縣市政府最新公告為準。`
+      ];
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `健保補助與稅務檢核摘要.txt`
+        });
+      }
+      const fb = document.getElementById(`tracker-feedback`);
+      if (fb) fb.textContent = `已匯出「健保補助與稅務檢核摘要.txt」`;
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION & SCROLL OBSERVER
+    // =========================================================================
+    function bindMapInteractions() {
+      const shapes = document.querySelectorAll(`.county-shape`);
+      shapes.forEach(function(el) {
+        el.addEventListener(`click`, function() {
+          const id = el.getAttribute(`data-id`);
+          if (id) selectCounty(id);
+        });
+        el.addEventListener(`keydown`, function(e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            const id = el.getAttribute(`data-id`);
+            if (id) selectCounty(id);
+          }
+        });
+      });
+    }
+
+    function initRevealObserver() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function(el) { obs.observe(el); });
+    }
+
+    function applyRestoredCalculatorInputs() {
+      const tc = appState.taxCalc;
+      const tierEl = document.getElementById(`calc-city-tier`);
+      const bracketEl = document.getElementById(`calc-tax-bracket`);
+      const sliderEl = document.getElementById(`slider-tax-saved`);
+      const inputEl = document.getElementById(`input-tax-saved`);
+      const subEl = document.getElementById(`calc-monthly-subsidy`);
+      const countEl = document.getElementById(`calc-parent-count`);
+
+      if (tierEl) tierEl.value = tc.cityTier;
+      if (bracketEl) bracketEl.value = tc.bracket;
+      if (sliderEl) sliderEl.value = String(Math.min(40000, tc.taxSaved));
+      if (inputEl) inputEl.value = String(tc.taxSaved);
+      if (subEl) subEl.value = tc.monthlySubsidy;
+      if (countEl) countEl.value = tc.parentCount;
+
+      const dc = appState.depCalc;
+      const pSlider = document.getElementById(`slider-principal`);
+      const pInput = document.getElementById(`input-principal`);
+      const rSlider = document.getElementById(`slider-rate`);
+      const rInput = document.getElementById(`input-rate`);
+      const modeEl = document.getElementById(`dep-payout-mode`);
+      const splitEl = document.getElementById(`dep-split-count`);
+
+      if (pSlider) pSlider.value = String(Math.min(10000000, dc.principal));
+      if (pInput) pInput.value = String(dc.principal);
+      if (rSlider) rSlider.value = String(Math.min(4.0, dc.rate));
+      if (rInput) rInput.value = String(dc.rate);
+      if (modeEl) modeEl.value = dc.mode;
+      if (splitEl) splitEl.value = dc.split;
+    }
+
+    async function initApp() {
+      await restoreState();
+      bindMapInteractions();
+      applyRestoredCalculatorInputs();
+      setMapFilter(appState.mapFilter);
+      selectCounty(appState.selectedCounty);
+      updateTaxCalculator();
+      updateDepositCalculator();
+      renderTracker();
+      initRevealObserver();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

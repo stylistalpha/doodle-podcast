@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>安達國際人壽「美利紅三年期外幣保單」資金槓桿運作視覺指南與情境計算機</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --secondary-container: #dfece6;
+      --tertiary: #8a6a35;
+      --tertiary-container: #f4ebd8;
+      --error: #9b2c2c;
+      --error-container: #f7e4e4;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts (TC + Caslon + Inter) */
+      --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-num: 'Libre Caslon Text', 'Noto Serif TC', serif;
+
+      /* Shape (Charter 2px squared corners) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-heavy: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --title-brass-text: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-muted-text: color-mix(in srgb, var(--on-primary) 80%, var(--primary));
+      --navy-rule: 1px solid var(--primary);
+
+      /* Shared semantic & focus tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .title-band :focus-visible {
+      outline: 3px solid var(--on-primary);
+      outline-offset: 2px;
+    }
+
+    /* Layout Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .inner-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    /* Charter #1: Full-Bleed Navy Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--brass-rule-heavy);
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--title-brass-text);
+      letter-spacing: 0.08em;
+      margin: 0 0 var(--space-sm);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-md);
+      max-width: 24ch;
+    }
+    .title-band .lede {
+      font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.1875rem);
+      line-height: 1.65;
+      color: var(--title-muted-text);
+      max-width: 66ch;
+      margin: 0 0 var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--title-brass-text);
+    }
+
+    /* Jump Navigation */
+    .doc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: center;
+    }
+    .doc-nav a {
+      color: var(--on-primary);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .doc-nav a:hover {
+      color: var(--title-brass-text);
+      border-bottom-color: var(--title-brass-text);
+    }
+    .nav-idx {
+      color: var(--title-brass-text);
+      font-family: var(--font-num);
+      font-weight: 700;
+    }
+
+    /* Charter #5: Brass Section Rule & Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-desc {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: var(--space-xs) 0 0;
+      font-size: var(--body-size);
+    }
+
+    /* Prose Blocks */
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose strong {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Charter #3 & #4: Brass Top Rule Figure Cards & Statement Figures */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-num);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.45rem + 1vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .figure-delta.is-positive {
+      color: var(--secondary);
+    }
+    .figure-delta.is-error {
+      color: var(--error);
+    }
+
+    /* Asymmetric Narrative + Visual Grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Container-queried cards */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .panel-leaf {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-cream {
+      background: var(--surface-container);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Buttons & Squared Stamps (Charter style: 2px corners, no pills) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 86%, var(--on-primary));
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary.is-active,
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-danger {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+    }
+
+    /* Stamp Tag (squared, 1px brass border) */
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: transparent;
+      white-space: nowrap;
+    }
+    .stamp.is-safe {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--secondary-container);
+    }
+    .stamp.is-warn {
+      border-color: var(--outline);
+      color: var(--tertiary);
+      background: var(--tertiary-container);
+    }
+    .stamp.is-alert {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-container);
+    }
+
+    /* Interactive SVG Stage & Visual Containers */
+    .svg-stage {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover rect,
+    .svg-node:hover circle {
+      stroke-width: 2.5px;
+    }
+    .svg-node.is-selected rect.node-box {
+      stroke: var(--primary);
+      stroke-width: 2.5px;
+    }
+
+    .detail-box {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .detail-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--primary);
+    }
+    .metric-pair-list {
+      display: grid;
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    .metric-pair {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      font-size: 0.9375rem;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+    }
+    .metric-pair .mp-val {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-weight: 700;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    /* Charts */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      height: 360px;
+    }
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .chart-subtitle {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Charter Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-top: var(--brass-rule);
+      background: var(--surface-container-low);
+      box-shadow: var(--leaf-underline);
+    }
+    table.ledger {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.ledger thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+      white-space: nowrap;
+    }
+    table.ledger thead th:first-child,
+    table.ledger tbody td:first-child {
+      text-align: left;
+    }
+    table.ledger thead th:last-child,
+    table.ledger tbody td:last-child {
+      text-align: center;
+    }
+    table.ledger tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+      white-space: nowrap;
+    }
+    table.ledger tbody tr:hover {
+      background: var(--primary-container);
+    }
+    table.ledger tbody tr.is-milestone {
+      background: var(--tertiary-container);
+      font-weight: 600;
+    }
+    table.ledger tfoot td {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--brass-rule);
+      background: var(--surface-container);
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    table.ledger tfoot td:first-child {
+      text-align: left;
+    }
+
+    /* Calculator & Forms */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .form-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 28px;
+    }
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums lining-nums;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    input[type="number"] {
+      text-align: right;
+    }
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--primary);
+    }
+    .save-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Inline Alerts & Validation */
+    .inline-notice {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--outline);
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .inline-notice.is-error {
+      border-left-color: var(--error);
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .inline-notice.is-positive {
+      border-left-color: var(--secondary);
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    /* Empty State & Saved Tracker */
+    .empty-state {
+      padding: var(--space-xl) var(--space-lg);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Milestone Staircase Interactive Row */
+    .stair-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .stair-btn {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+    }
+    .stair-btn:hover,
+    .stair-btn.is-active {
+      background: var(--primary-container);
+      border-top-color: var(--primary);
+    }
+    .stair-bar-wrap {
+      height: 84px;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      border-bottom: var(--hairline);
+      padding-bottom: 4px;
+    }
+    .stair-bar-val {
+      flex: 1;
+      background: var(--data-1);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      transition: height var(--dur-short) var(--ease-out);
+    }
+    .stair-bar-net {
+      flex: 1;
+      background: var(--data-2);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      transition: height var(--dur-short) var(--ease-out);
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container Queries */
+    @container (max-width: 540px) {
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+      .save-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile Responsive Breakpoint */
+    @media (max-width: 900px) {
+      .split-grid,
+      .calc-layout,
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+      .stair-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md);
+        gap: var(--space-xl);
+      }
+      .inner-wrap {
+        padding: 0 var(--space-md);
+      }
+      .title-band {
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
+      .stair-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .chart-box {
+        min-height: 300px;
+        height: 300px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Charter #1: Full-bleed Navy Title Band -->
+  <header class="title-band">
+    <div class="inner-wrap">
+      <p class="title-kicker">PRIVATE WEALTH LEVERAGE BRIEFING · 保單資金槓桿結構報告</p>
+      <h1>安達國際人壽「美利紅三年期外幣保單」槓桿運用視覺指南</h1>
+      <p class="lede">
+        本指南系統性拆解「美利紅三年期外幣保單」如何透過低利率保單借款（約 3.25%）與保單價值年增率（約 5.5%）之間的正利差，於第 2、3 年以局部質借支應續期保費，節省初期自備現金支出，並在控管借貸安全比例的前提下，探討第 6 年前後形成約 4 倍以上資金槓桿的運作機制與情境試算。
+      </p>
+      <nav class="doc-nav" aria-label="報告章節導覽">
+        <a href="#sec-kpi"><span class="nav-idx">01</span> 核心參數指標</a>
+        <a href="#sec-flow"><span class="nav-idx">02</span> 三年現金流解剖圖</a>
+        <a href="#sec-spread"><span class="nav-idx">03</span> 正利差與安全閥圖解</a>
+        <a href="#sec-dashboard"><span class="nav-idx">04</span> 統計模式儀表板</a>
+        <a href="#sec-calculator"><span class="nav-idx">05</span> 情境計算與追蹤器</a>
+        <a href="#sec-risk"><span class="nav-idx">06</span> 實務控管準則</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SECTION 1: KPI SUMMARY CARDS -->
+    <section id="sec-kpi" class="section-block reveal-item">
+      <div class="section-head">
+        <p class="section-kicker">01 · 核心構造指標 SUMMARY METRICS</p>
+        <h2>正利差與 70% 可借成數，構成三階段資金放大基礎</h2>
+        <p class="section-desc">
+          以下五項核心基準數值取自標準操作範例（假設每年原定應繳保費 100 萬元、繳費期三年），揭示保單如何從純粹繳費轉化為可循環運作的槓桿資產池。
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="figure-card">
+          <span class="figure-label">保單借款利率（參考）</span>
+          <div class="figure-value">3.25%</div>
+          <span class="figure-delta is-positive">相對低利資金成本</span>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">保單價值年增率（推估）</span>
+          <div class="figure-value">5.50%</div>
+          <span class="figure-delta is-positive">淨利差約 +2.25% 緩衝</span>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">保單價值可借上限</span>
+          <div class="figure-value">70%</div>
+          <span class="figure-delta">依保單價值準備金核算</span>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">三年實付自備資金</span>
+          <div class="figure-value">220 萬</div>
+          <span class="figure-delta is-positive">較原定 300 萬省下 80 萬</span>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">第 6 年目標資金槓桿</span>
+          <div class="figure-value">4.0×+</div>
+          <span class="figure-delta">妥善控管下隨保單增值放大</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE VISUAL GUIDE 1 (3-YEAR CASHFLOW SCHEMATIC) -->
+    <section id="sec-flow" class="section-block reveal-item">
+      <div class="section-head">
+        <p class="section-kicker">02 · 互動視覺指南 I INTERACTIVE CASHFLOW SCHEMATIC</p>
+        <h2>三年保費接力結構：點擊年份與節點，檢視資金流向與安全緩衝</h2>
+        <p class="section-desc">
+          每年原定應繳保費 100 萬元，但從第 2 年起不必全額自備。點擊下方年份按鈕或直接點選圖表中的「自備資金」、「保單借款」或「可借額度閥門」，即可透視每一步的算式與風控設計。
+        </p>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="切換操作年度">
+        <button type="button" class="btn btn-secondary is-active" id="flow-btn-1" onclick="selectFlowStep(1)">第 1 年：全額繳費建立基石</button>
+        <button type="button" class="btn btn-secondary" id="flow-btn-2" onclick="selectFlowStep(2)">第 2 年：借 30 萬抵保費</button>
+        <button type="button" class="btn btn-secondary" id="flow-btn-3" onclick="selectFlowStep(3)">第 3 年：增借 50 萬完成繳費</button>
+        <button type="button" class="btn btn-secondary" id="flow-btn-6" onclick="selectFlowStep(6)">第 6 年+：利差複利與槓桿倍增</button>
+      </div>
+
+      <div class="split-grid">
+        <!-- Custom Architectural SVG Diagram #1 -->
+        <div class="svg-stage" aria-label="三年保單槓桿資金流向互動結構圖">
+          <svg viewBox="0 0 760 410" role="img" aria-labelledby="svg-flow-title">
+            <title id="svg-flow-title">美利紅三年期外幣保單資金流向解剖圖</title>
+            <defs>
+              <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+              </marker>
+              <marker id="arrow-brass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tertiary)"></path>
+              </marker>
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)"></path>
+              </marker>
+            </defs>
+
+            <!-- Subtle column guides -->
+            <rect x="14" y="14" width="732" height="382" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+            <text x="32" y="38" font-size="11" font-weight="600" fill="var(--on-surface-variant)">來源資金端 CAPITAL INPUTS</text>
+            <text x="275" y="38" font-size="11" font-weight="600" fill="var(--on-surface-variant)">保單契約池 POLICY CONTRACT</text>
+            <text x="530" y="38" font-size="11" font-weight="600" fill="var(--on-surface-variant)">質借閥門與儲備 CREDIT &amp; RESERVE</text>
+            <line x1="28" y1="48" x2="732" y2="48" stroke="var(--outline-variant)" stroke-width="1"></line>
+
+            <!-- Flow Conduits -->
+            <path id="path-oop" d="M 218 118 L 274 170" fill="none" stroke="var(--primary)" stroke-width="3" marker-end="url(#arrow-navy)"></path>
+            <path id="path-loan-in" d="M 218 268 L 274 218" fill="none" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#arrow-brass)"></path>
+            <path id="path-to-reserve" d="M 468 195 L 520 142" fill="none" stroke="var(--secondary)" stroke-width="3" marker-end="url(#arrow-green)"></path>
+            <path id="path-credit-loop" d="M 624 205 L 624 345 L 122 345 L 122 315" fill="none" stroke="var(--outline)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow-brass)"></path>
+            <rect x="285" y="333" width="185" height="22" fill="var(--surface-container-low)"></rect>
+            <text id="svg-loop-label" x="377" y="348" text-anchor="middle" font-size="11" font-weight="600" fill="var(--tertiary)">可借額度迴圈（最高 70%）</text>
+
+            <!-- Node 1: Out-of-Pocket Cash -->
+            <g class="svg-node" id="node-oop" onclick="focusFlowNode('oop')">
+              <rect class="node-box" x="32" y="72" width="186" height="92" rx="2" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"></rect>
+              <rect x="32" y="72" width="186" height="4" fill="var(--primary)"></rect>
+              <text x="46" y="96" font-size="12" font-weight="600" fill="var(--on-surface-variant)">自備現金投入</text>
+              <text id="svg-oop-val" x="46" y="132" font-family="var(--font-num)" font-size="26" font-weight="700" fill="var(--primary)">100 萬元</text>
+              <text id="svg-oop-sub" x="46" y="152" font-size="11" fill="var(--secondary)">累計自備：100 萬元</text>
+            </g>
+
+            <!-- Node 2: Policy Loan Injection -->
+            <g class="svg-node" id="node-loan" onclick="focusFlowNode('loan')">
+              <rect class="node-box" x="32" y="218" width="186" height="92" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <rect x="32" y="218" width="186" height="4" fill="var(--outline)"></rect>
+              <text x="46" y="242" font-size="12" font-weight="600" fill="var(--on-surface-variant)">保單借款支應</text>
+              <text id="svg-loan-val" x="46" y="278" font-family="var(--font-num)" font-size="26" font-weight="700" fill="var(--tertiary)">0 萬元</text>
+              <text id="svg-loan-sub" x="46" y="298" font-size="11" fill="var(--on-surface-variant)">累計借款：0 萬元</text>
+            </g>
+
+            <!-- Node 3: Annual Premium Pool -->
+            <g class="svg-node" id="node-premium" onclick="focusFlowNode('premium')">
+              <rect class="node-box" x="280" y="132" width="188" height="126" rx="2" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"></rect>
+              <text x="374" y="158" text-anchor="middle" font-size="12" font-weight="600" fill="var(--primary)">當年度保費配置</text>
+              <text id="svg-prem-val" x="374" y="198" text-anchor="middle" font-family="var(--font-num)" font-size="28" font-weight="700" fill="var(--primary)">100 萬元</text>
+              <line x1="304" y1="214" x2="444" y2="214" stroke="var(--outline)" stroke-width="1"></line>
+              <text id="svg-prem-sub" x="374" y="236" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-primary-container)">繳費進度：第 1 / 3 年</text>
+            </g>
+
+            <!-- Node 4: Policy Value Reserve -->
+            <g class="svg-node" id="node-reserve" onclick="focusFlowNode('reserve')">
+              <rect class="node-box" x="526" y="72" width="202" height="118" rx="2" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="1.5"></rect>
+              <rect x="526" y="72" width="202" height="4" fill="var(--secondary)"></rect>
+              <text x="542" y="96" font-size="12" font-weight="600" fill="var(--secondary)">期末保單價值準備金</text>
+              <text id="svg-res-val" x="542" y="134" font-family="var(--font-num)" font-size="28" font-weight="700" fill="var(--on-surface)">50 萬元</text>
+              <text id="svg-res-sub" x="542" y="156" font-size="11" fill="var(--on-surface-variant)">年增率推估：約 5.5%</text>
+              <text id="svg-res-note" x="542" y="174" font-size="11" font-weight="600" fill="var(--secondary)">利息由保單增值吸收</text>
+            </g>
+
+            <!-- Node 5: 70% Loanable Ceiling & Buffer -->
+            <g class="svg-node" id="node-ceiling" onclick="focusFlowNode('ceiling')">
+              <rect class="node-box" x="526" y="206" width="202" height="116" rx="2" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <text x="542" y="228" font-size="12" font-weight="600" fill="var(--tertiary)">70% 可借上限與緩衝</text>
+              <text id="svg-ceil-val" x="542" y="262" font-family="var(--font-num)" font-size="24" font-weight="700" fill="var(--on-surface)">上限 35 萬</text>
+              <!-- Mini capacity bar inside SVG -->
+              <rect x="542" y="276" width="170" height="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+              <rect id="svg-ceil-bar" x="542" y="276" width="0" height="10" fill="var(--primary)"></rect>
+              <text id="svg-ceil-sub" x="542" y="306" font-size="11" font-weight="600" fill="var(--tertiary)">保留緩衝：未使用額度</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Adjacent Commentary Panel (Spatial Contiguity) -->
+        <aside class="detail-box" id="flow-detail-panel" aria-live="polite">
+          <div>
+            <span class="stamp" id="flow-stage-badge">第 1 年 · 建倉啟動</span>
+            <h3 class="detail-title" id="flow-detail-title" style="margin-top: var(--space-sm);">全額自備 100 萬元，啟動保單價值累積</h3>
+          </div>
+          <p class="prose" id="flow-detail-body">
+            第一年依照原定規劃實際繳交 100 萬元保費，保單開始累積保單價值準備金。依原文操作範例，第一年結束後保單價值準備金約達 50 萬元，為第二年啟動保單質借提供 35 萬元的可借額度基礎。
+          </p>
+          <div class="metric-pair-list" id="flow-detail-metrics">
+            <div class="metric-pair">
+              <span>當年度自備資金</span>
+              <span class="mp-val">100 萬元</span>
+            </div>
+            <div class="metric-pair">
+              <span>當年度保單借款</span>
+              <span class="mp-val">0 萬元</span>
+            </div>
+            <div class="metric-pair">
+              <span>期末保單價值（估算）</span>
+              <span class="mp-val">50 萬元</span>
+            </div>
+            <div class="metric-pair">
+              <span>下年度可借上限（70%）</span>
+              <span class="mp-val">約 35 萬元</span>
+            </div>
+          </div>
+          <div class="inline-notice is-positive" id="flow-node-focus-note">
+            <i data-lucide="info" style="width:18px;height:18px;flex-shrink:0;margin-top:2px;"></i>
+            <span>提示：您可直接點選左側圖解中的任一方塊（如「自備現金」、「保單借款」或「70% 可借上限」），檢視該模組的運作細節。</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE VISUALS II (INTEREST SPREAD BEAM & LTV SAFETY VALVE) -->
+    <section id="sec-spread" class="section-block reveal-item">
+      <div class="section-head">
+        <p class="section-kicker">03 · 互動視覺指南 II INTEREST SPREAD &amp; SAFETY VALVE</p>
+        <h2>為什麼能形成資金槓桿？「5.5% 增值 &gt; 3.25% 借貸成本」的雙引擎解析</h2>
+        <p class="section-desc">
+          保單借款的利息不必每年額外掏出大筆現金償還，關鍵在於保單價值成長速度高於借款成本。然而，借款比例仍須嚴守在 70% 上限之下，才能在長期持有中兼顧槓桿效率與保單效力。
+        </p>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="two-col-grid">
+          <!-- Visual #2: Interactive Spread Equilibrium Beam -->
+          <div class="panel-leaf">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">互動圖解：正利差吸收天平</h3>
+                <p class="chart-subtitle">測試不同利率環境下，保單增值是否足以吸收借款利息</p>
+              </div>
+              <span class="stamp is-safe" id="spread-status-stamp">+2.25% 正利差</span>
+            </div>
+
+            <div class="svg-stage" style="padding: var(--space-sm);">
+              <svg viewBox="0 0 460 250" role="img" aria-label="保單年增率與借款利率利差天平圖">
+                <!-- Base Pedestal -->
+                <polygon points="215,222 245,222 230,175" fill="var(--primary)"></polygon>
+                <rect x="165" y="222" width="130" height="8" rx="2" fill="var(--outline)"></rect>
+
+                <!-- Tilting Beam Group -->
+                <g id="spread-beam-group" transform="rotate(-8, 230, 175)" style="transition: transform 320ms var(--ease-out);">
+                  <line x1="70" y1="175" x2="390" y2="175" stroke="var(--primary)" stroke-width="5" stroke-linecap="square"></line>
+                  <circle cx="230" cy="175" r="7" fill="var(--outline)" stroke="var(--primary)" stroke-width="2"></circle>
+
+                  <!-- Left Pan: Policy Growth Rate -->
+                  <line x1="90" y1="175" x2="90" y2="132" stroke="var(--secondary)" stroke-width="2"></line>
+                  <rect x="30" y="64" width="120" height="68" rx="2" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="1.5"></rect>
+                  <text x="90" y="84" text-anchor="middle" font-size="11" font-weight="600" fill="var(--secondary)">保單年增率</text>
+                  <text id="svg-growth-rate" x="90" y="116" text-anchor="middle" font-family="var(--font-num)" font-size="24" font-weight="700" fill="var(--on-surface)">5.50%</text>
+
+                  <!-- Right Pan: Loan Interest Rate -->
+                  <line x1="370" y1="175" x2="370" y2="132" stroke="var(--tertiary)" stroke-width="2"></line>
+                  <rect x="310" y="64" width="120" height="68" rx="2" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                  <text x="370" y="84" text-anchor="middle" font-size="11" font-weight="600" fill="var(--tertiary)">保單借款利率</text>
+                  <text id="svg-loan-rate" x="370" y="116" text-anchor="middle" font-family="var(--font-num)" font-size="24" font-weight="700" fill="var(--on-surface)">3.25%</text>
+                </g>
+
+                <!-- Net Spread Badge at Top -->
+                <rect x="145" y="14" width="170" height="36" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                <text id="svg-net-spread" x="230" y="37" text-anchor="middle" font-family="var(--font-num)" font-size="16" font-weight="700" fill="var(--secondary)">淨利差：+2.25%</text>
+              </svg>
+            </div>
+
+            <div class="btn-row" style="margin-top: var(--space-md);" role="group" aria-label="利差情境切換">
+              <button type="button" class="btn btn-sm btn-secondary is-active" id="spread-btn-base" onclick="setSpreadScenario('base')">原文基準 (5.5% vs 3.25%)</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="spread-btn-hike" onclick="setSpreadScenario('hike')">升息收斂 (5.5% vs 4.50%)</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="spread-btn-flat" onclick="setSpreadScenario('flat')">損益兩平 (5.5% vs 5.50%)</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="spread-btn-invert" onclick="setSpreadScenario('invert')">倒掛壓力 (5.0% vs 6.00%)</button>
+            </div>
+            <p class="prose" id="spread-explain" style="margin-top: var(--space-sm); font-size: 0.9375rem;">
+              在基準情境下，保單每年以約 5.50% 複利滾存，高於 3.25% 的借款成本，形成 +2.25% 正利差。借款利息可由保單增值自然吸收，無須額外準備大量現金付息。
+            </p>
+          </div>
+
+          <!-- Visual #3: Interactive LTV Safety Valve Gauge -->
+          <div class="panel-leaf">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">互動圖解：70% 借貸上限安全警戒閥</h3>
+                <p class="chart-subtitle">比較各階段「實際借款 ÷ 保單價值」佔比與預留緩衝空間</p>
+              </div>
+              <span class="stamp is-warn" id="ltv-status-stamp">第 3 年：66.7%（可控）</span>
+            </div>
+
+            <div class="svg-stage" style="padding: var(--space-sm);">
+              <svg viewBox="0 0 460 250" role="img" aria-label="保單借貸比例安全警戒閥量表">
+                <!-- Horizontal Precision Scale Zones (0% to 80%) -->
+                <text x="30" y="34" font-size="11" font-weight="600" fill="var(--on-surface-variant)">借貸比率區間（借款總額 ÷ 保單價值準備金）</text>
+
+                <!-- Zone Track -->
+                <rect x="30" y="54" width="220" height="36" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="1"></rect>
+                <text x="140" y="76" text-anchor="middle" font-size="11" font-weight="600" fill="var(--secondary)">安全運轉區 (0%–55%)</text>
+
+                <rect x="250" y="54" width="80" height="36" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="1"></rect>
+                <text x="290" y="76" text-anchor="middle" font-size="11" font-weight="600" fill="var(--tertiary)">範例區</text>
+
+                <rect x="330" y="54" width="100" height="36" fill="var(--error-container)" stroke="var(--error)" stroke-width="1"></rect>
+                <text x="380" y="76" text-anchor="middle" font-size="11" font-weight="600" fill="var(--error)">70% 上限紅線</text>
+
+                <!-- 70% Hard Cap Marker Line -->
+                <line x1="330" y1="44" x2="330" y2="128" stroke="var(--error)" stroke-width="2.5"></line>
+                <text x="330" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">最高可借 70%</text>
+
+                <!-- Active Needle Indicator -->
+                <g id="ltv-needle-group" transform="translate(297, 0)" style="transition: transform 320ms var(--ease-out);">
+                  <polygon points="-7,46 7,46 0,55" fill="var(--primary)"></polygon>
+                  <line x1="0" y1="54" x2="0" y2="104" stroke="var(--primary)" stroke-width="3"></line>
+                </g>
+
+                <!-- Detail Readout Box -->
+                <rect x="30" y="160" width="400" height="72" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                <text id="svg-ltv-ratio" x="48" y="190" font-family="var(--font-num)" font-size="22" font-weight="700" fill="var(--primary)">實借 80 萬 / 保單價值 120 萬（66.7%）</text>
+                <text id="svg-ltv-cushion" x="48" y="216" font-size="12" font-weight="600" fill="var(--secondary)">尚餘可借緩衝：約 4 萬元（距 70% 上限預留 3.3% 安全邊際）</text>
+              </svg>
+            </div>
+
+            <div class="btn-row" style="margin-top: var(--space-md);" role="group" aria-label="切換借貸比例檢視階段">
+              <button type="button" class="btn btn-sm btn-secondary" id="ltv-btn-y2" onclick="setLtvStage('y2')">第 2 年 (30萬 / 50萬)</button>
+              <button type="button" class="btn btn-sm btn-secondary is-active" id="ltv-btn-y3" onclick="setLtvStage('y3')">第 3 年 (80萬 / 120萬)</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="ltv-btn-y6" onclick="setLtvStage('y6')">第 6 年控管 (55% 水位)</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="ltv-btn-max" onclick="setLtvStage('max')">滿額風險測試 (70% 臨界)</button>
+            </div>
+            <p class="prose" id="ltv-explain" style="margin-top: var(--space-sm); font-size: 0.9375rem;">
+              第 3 年保單價值達 120 萬元時，最高可借 84 萬元；原文刻意將累計借款控制在 80 萬元（約 66.7%），預留 4 萬元空間以避免借款比例過高。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INFORMATION DASHBOARD (STATS, PATTERNS & VISUAL #4) -->
+    <section id="sec-dashboard" class="section-block reveal-item">
+      <div class="section-head">
+        <p class="section-kicker">04 · 統計與模式探索儀表板 ANALYTICAL EXPLORER</p>
+        <h2>十年價值滾存、槓桿躍升階梯與不同運用模式比較</h2>
+        <p class="section-desc">
+          探索保單在繳費完成後第 4 至第 10 年的長期複利模式。您可切換三種策略模式，觀察「不續借滾存」、「第 4 年起逐步取回本金」與「全額自繳零槓桿」在保單淨值、剩餘可借額度與資金槓桿倍數上的長期差異。
+        </p>
+      </div>
+
+      <!-- Visual #4: Interactive 6-Year Leverage Staircase Graphic -->
+      <div class="panel-leaf">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">視覺化躍升階梯：從 1.0× 到第 6 年 4.0×+ 資金槓桿演進（取回本金活用視角）</h3>
+            <p class="chart-subtitle">點擊第 1 至第 6 年階梯，檢視「保單價值（深藍）」與「淨留存自備本金（古銅金）」的拉開過程</p>
+          </div>
+          <span class="stamp is-safe" id="stair-active-badge">第 6 年里程碑：約 4.2× 槓桿</span>
+        </div>
+
+        <div class="stair-grid" id="stair-grid" role="group" aria-label="第一至六年槓桿里程碑">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div class="inline-notice" id="stair-detail-banner" style="margin-top: var(--space-md);">
+          <i data-lucide="layers" style="width:18px;height:18px;flex-shrink:0;margin-top:2px;"></i>
+          <span id="stair-detail-text"></span>
+        </div>
+      </div>
+
+      <!-- Dashboard Mode Controls -->
+      <div class="panel-cream">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-md);">
+          <div>
+            <strong style="color:var(--primary);">選擇探索模式（10 年期動態模擬）：</strong>
+            <span style="color:var(--on-surface-variant);font-size:0.9rem;">切換模式將同步更新下方雙圖表與明細總表</span>
+          </div>
+          <div class="btn-row" role="group" aria-label="儀表板探索模式">
+            <button type="button" class="btn btn-secondary is-active" id="dash-mode-standard" onclick="setDashboardMode('standard')">模式 A：原文標準控管（僅借 80 萬）</button>
+            <button type="button" class="btn btn-secondary" id="dash-mode-retrieve" onclick="setDashboardMode('retrieve')">模式 B：長期本金取回路徑（65% 控管）</button>
+            <button type="button" class="btn btn-secondary" id="dash-mode-cash" onclick="setDashboardMode('cash')">模式 C：全額自繳對照（投入 300 萬）</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Chart.js Figure Cards -->
+      <div class="two-col-grid">
+        <div class="figure-card">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">保單價值、70% 可借上限與累計借款走勢</h3>
+              <p class="chart-subtitle">單位：萬元 ｜ 第 1–10 年（依 5.5% 增值與 3.25% 借貸推估）</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="dashChartValue"></canvas>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">資金槓桿倍數與淨權益演進曲線</h3>
+              <p class="chart-subtitle">槓桿定義：保單價值 ÷ 淨留存自備本金（倍）｜ 淨權益（萬元）</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="dashChartLeverage"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Ledger Table -->
+      <div class="panel-leaf" style="padding: var(--space-md) var(--space-lg);">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">年度帳務與槓桿結構明細表</h3>
+            <p class="chart-subtitle" id="ledger-subtitle">當前顯示：模式 A 原文標準控管（所有金額單位為萬元）</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="篩選年度區間">
+            <button type="button" class="btn btn-sm btn-secondary is-active" id="tbl-filter-all" onclick="setLedgerFilter('all')">全部 10 年</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="tbl-filter-pay" onclick="setLedgerFilter('pay')">僅看繳費期 (Y1–Y3)</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="tbl-filter-long" onclick="setLedgerFilter('long')">長期滾存 (Y4–Y10)</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th>保單年度</th>
+                <th>原定保費</th>
+                <th>當年自備</th>
+                <th>當年借/還</th>
+                <th>期末保單價值</th>
+                <th>70% 可借上限</th>
+                <th>累計借款本息</th>
+                <th>淨留存本金</th>
+                <th>保單淨值</th>
+                <th>資金槓桿</th>
+                <th>借貸比水位</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody"></tbody>
+            <tfoot id="ledger-tfoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE CALCULATOR & SCENARIO TRACKER -->
+    <section id="sec-calculator" class="section-block reveal-item">
+      <div class="section-head">
+        <p class="section-kicker">05 · 互動式情境計算與追蹤工具 SCENARIO CALCULATOR &amp; TRACKER</p>
+        <h2>自訂保費、利率與控管比例：壓力測試並儲存比較方案</h2>
+        <p class="section-desc">
+          調整左側參數即可即時重算十年財務路徑。若您想評估升息風險或不同保費規模，可點擊「加入比較追蹤清單」保留多組情境，系統將自動儲存您的追蹤紀錄供下次開啟繼續比對。
+        </p>
+      </div>
+
+      <!-- Preset Scenarios -->
+      <div class="btn-row" role="group" aria-label="快速情境預設">
+        <button type="button" class="btn btn-secondary" onclick="applyPreset('standard')">載入原文標準範例（100萬 / 5.5% / 3.25%）</button>
+        <button type="button" class="btn btn-secondary" onclick="applyPreset('conservative')">保守穩健控管（總借上限 50%）</button>
+        <button type="button" class="btn btn-secondary" onclick="applyPreset('stress')">升息壓力測試（借款利率 4.75%）</button>
+        <button type="button" class="btn btn-secondary" onclick="applyPreset('retrieve')">積極本金回收（第 4 年起依安全線取回）</button>
+      </div>
+
+      <div class="calc-layout">
+        <!-- Left Input Controls -->
+        <div class="panel-leaf form-grid">
+          <h3 class="detail-title">試算參數設定</h3>
+
+          <!-- Input 1: Annual Premium -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="input-premium">每年原定應繳保費（萬元）</label>
+              <span class="field-hint">3 年總保費將為 3 倍</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-premium" min="20" max="500" step="10" value="100" oninput="syncFromSliderPremium(this.value)">
+              <input type="number" id="input-premium" min="20" max="500" step="10" value="100" oninput="syncFromNumberPremium(this.value)">
+            </div>
+          </div>
+
+          <!-- Input 2: Policy Growth Rate -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="input-growth">保單價值預估年增率（%）</label>
+              <span class="field-hint">原文預估約 5.5%</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-growth" min="3.0" max="7.5" step="0.05" value="5.50" oninput="syncFromSliderGrowth(this.value)">
+              <input type="number" id="input-growth" min="3.0" max="7.5" step="0.05" value="5.50" oninput="syncFromNumberGrowth(this.value)">
+            </div>
+          </div>
+
+          <!-- Input 3: Loan Interest Rate -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="input-loan-rate">保單借款年利率（%）</label>
+              <span class="field-hint">原文參考約 3.25%</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-loan-rate" min="2.0" max="6.5" step="0.05" value="3.25" oninput="syncFromSliderLoanRate(this.value)">
+              <input type="number" id="input-loan-rate" min="2.0" max="6.5" step="0.05" value="3.25" oninput="syncFromNumberLoanRate(this.value)">
+            </div>
+          </div>
+
+          <!-- Input 4: LTV Limit -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="input-ltv">保單可借額度成數上限（%）</label>
+              <span class="field-hint">原文上限 70%</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-ltv" min="50" max="80" step="1" value="70" oninput="syncFromSliderLtv(this.value)">
+              <input type="number" id="input-ltv" min="50" max="80" step="1" value="70" oninput="syncFromNumberLtv(this.value)">
+            </div>
+          </div>
+
+          <!-- Input 5: Y2 Borrow Ratio of Y1 Value -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="input-y2-pct">第 2 年借款佔第 1 年底價值比例（%）</label>
+              <span class="field-hint">範例 30萬/50萬 = 60%</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-y2-pct" min="0" max="75" step="1" value="60" oninput="syncFromSliderY2Pct(this.value)">
+              <input type="number" id="input-y2-pct" min="0" max="75" step="1" value="60" oninput="syncFromNumberY2Pct(this.value)">
+            </div>
+          </div>
+
+          <!-- Input 6: Y3 Target Total Loan Ratio -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="input-y3-pct">第 3 年累計借款控制目標（%）</label>
+              <span class="field-hint">範例 80萬/120萬 = 66.7%</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-y3-pct" min="0" max="75" step="0.5" value="66.7" oninput="syncFromSliderY3Pct(this.value)">
+              <input type="number" id="input-y3-pct" min="0" max="75" step="0.5" value="66.7" oninput="syncFromNumberY3Pct(this.value)">
+            </div>
+          </div>
+
+          <!-- Input 7: Long-term Interest & Principal Strategy -->
+          <div class="field-group">
+            <label class="field-label" for="select-strategy">第 4 年後利息與本金運用策略</label>
+            <select id="select-strategy" onchange="updateCalculator()">
+              <option value="absorb">利息滾入借款（由保單增值吸收，不另繳現金）</option>
+              <option value="pay_interest">每年自備現金支付利息（維持借款本金固定）</option>
+              <option value="retrieve">在安全水位內逐步借回自備本金（最高借至上限減 4%）</option>
+            </select>
+          </div>
+
+          <!-- Save Snapshot Controls -->
+          <div class="field-group" style="border-top:var(--hairline);padding-top:var(--space-md);">
+            <div class="save-row">
+              <div class="field-group">
+                <label class="field-label" for="input-scenario-name">方案追蹤名稱</label>
+                <input type="text" id="input-scenario-name" value="基準方案（3.25% 利率）">
+              </div>
+              <button type="button" class="btn btn-primary" onclick="saveCurrentScenario()">
+                <i data-lucide="bookmark-plus" style="width:16px;height:16px;"></i>
+                加入追蹤比較
+              </button>
+            </div>
+            <div class="btn-row" style="margin-top:var(--space-xs);">
+              <button type="button" class="btn btn-sm btn-secondary" onclick="exportCalculatorCsv()">
+                <i data-lucide="download" style="width:15px;height:15px;"></i>
+                匯出 10 年試算明細 (CSV)
+              </button>
+              <span id="calc-action-feedback" class="field-hint" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Live Results & Chart -->
+        <div style="display:grid;gap:var(--space-lg);">
+          <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));">
+            <article class="figure-card">
+              <span class="figure-label">三年實付自備總額</span>
+              <div class="figure-value" id="calc-kpi-oop">220 萬</div>
+              <span class="figure-delta is-positive" id="calc-kpi-saved">省下現金 80 萬</span>
+            </article>
+            <article class="figure-card">
+              <span class="figure-label">實質淨利差</span>
+              <div class="figure-value" id="calc-kpi-spread">+2.25%</div>
+              <span class="figure-delta is-positive" id="calc-kpi-spread-note">增值高於借貸成本</span>
+            </article>
+            <article class="figure-card">
+              <span class="figure-label">第 6 年資金槓桿</span>
+              <div class="figure-value" id="calc-kpi-lev6">1.18×</div>
+              <span class="figure-delta" id="calc-kpi-lev6-note">依當前策略試算</span>
+            </article>
+            <article class="figure-card">
+              <span class="figure-label">第 10 年保單淨值</span>
+              <div class="figure-value" id="calc-kpi-net10">222 萬</div>
+              <span class="figure-delta" id="calc-kpi-ltv10">第 10 年借貸比 31.3%</span>
+            </article>
+          </div>
+
+          <div class="inline-notice" id="calc-validation-banner" aria-live="polite">
+            <i data-lucide="shield-check" style="width:18px;height:18px;flex-shrink:0;margin-top:2px;"></i>
+            <span id="calc-validation-text">當前借貸比例低於 70% 上限且保持正利差，保單結構處於安全可控狀態。</span>
+          </div>
+
+          <div class="figure-card">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">即時試算：保單價值、累計借款與淨權益十年預估</h3>
+                <p class="chart-subtitle" id="calc-chart-sub">基準假設：年繳 100 萬 × 3 年 ｜ 年增率 5.50% vs 借款利率 3.25%</p>
+              </div>
+            </div>
+            <div class="chart-box" style="min-height:340px;height:340px;">
+              <canvas id="calcChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Scenario Comparison Tracker -->
+      <div class="panel-leaf">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">已儲存情境對照追蹤清單</h3>
+            <p class="chart-subtitle">並排比較不同利率、借款比例與本金取回策略下的資金效率（自動保存於工作區狀態）</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-danger" id="btn-clear-scenarios" onclick="clearAllScenarios(this)" style="display:none;">清除全部紀錄</button>
+          </div>
+        </div>
+
+        <div id="tracker-empty-state" class="empty-state">
+          <strong style="color:var(--primary);">尚未加入任何比較情境</strong>
+          <p class="prose" style="font-size:0.9375rem;">
+            您可以先調整上方的「利率」或「第 4 年後本金運用策略」，再點擊「加入追蹤比較」，此處將會建立可並排對照、單鍵載回的策略追蹤表。
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="seedDefaultComparison()">一鍵匯入 2 組對照範例（標準 vs 升息壓力）</button>
+          </div>
+        </div>
+
+        <div class="table-scroll" id="tracker-table-wrap" style="display:none;">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th>方案名稱</th>
+                <th>年繳保費</th>
+                <th>增值 / 借貸率</th>
+                <th>三年自備款</th>
+                <th>第 6 年槓桿</th>
+                <th>第 10 年淨值</th>
+                <th>第 10 年借貸比</th>
+                <th>操作管理</th>
+              </tr>
+            </thead>
+            <tbody id="tracker-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: RISK & GOVERNANCE CHECKLIST -->
+    <section id="sec-risk" class="section-block reveal-item">
+      <div class="section-head">
+        <p class="section-kicker">06 · 實務控管與風險檢核 GOVERNANCE &amp; RISKS</p>
+        <h2>長期維持槓桿有效運作的三大核心前提</h2>
+      </div>
+
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));">
+        <article class="panel-leaf">
+          <span class="stamp">前提 01</span>
+          <h3 class="detail-title" style="margin-top:var(--space-sm);">嚴控借款比例，預留安全緩衝</h3>
+          <p class="prose" style="margin-top:var(--space-xs);font-size:0.95rem;">
+            原文在第 2 年可借 35 萬時僅借 30 萬、第 3 年可借 84 萬時總額控制在 80 萬，目的即在於避免借貸比例緊貼 70% 上限。預留緩衝可防止累積利息或利率變動觸及保單停效門檻。
+          </p>
+        </article>
+        <article class="panel-leaf">
+          <span class="stamp">前提 02</span>
+          <h3 class="detail-title" style="margin-top:var(--space-sm);">持續追蹤正利差是否維持</h3>
+          <p class="prose" style="margin-top:var(--space-xs);font-size:0.95rem;">
+            槓桿邏輯仰賴「保單累積年增率（約 5.5%）高於保單借款利率（約 3.25%）」。若未來市場升息導致借款利率走高、利差縮窄甚至轉負，便不宜繼續將利息滾入借款，應改採部分現金繳息或還款。
+          </p>
+        </article>
+        <article class="panel-leaf">
+          <span class="stamp">前提 03</span>
+          <h3 class="detail-title" style="margin-top:var(--space-sm);">長期持有以換取複利時間價值</h3>
+          <p class="prose" style="margin-top:var(--space-xs);font-size:0.95rem;">
+            外幣保單於繳費初期解約或保單價值準備金較低（如第 1 年底約 50%），必須透過第 3 年繳清保費後的長期持有，讓 5.5% 複利與可借額度逐年墊高，方能在第 6 年後展現顯著槓桿效果與本金取回空間。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <p style="margin:0;">
+        <strong>資料來源與模型說明：</strong>本頁面所有機制解析與第 1–3 年範例數字（年繳保費 100 萬、第 1 年底保單價值約 50 萬、第 2 年借 30 萬／上限 35 萬、第 3 年保單價值約 120 萬／總借控管 80 萬／上限 84 萬、借款利率約 3.25%、保單價值年增率預估約 5.5%、第 6 年槓桿約 4 倍以上）均源自使用者提供之「安達國際人壽『美利紅三年期外幣保單』槓桿運用邏輯解析」文本。
+      </p>
+      <p style="margin:0;">
+        第 4 至第 10 年財務數據、圖表曲線與情境計算機輸出係依據上述利率與比例參數建構之教學模擬模型（其中「槓桿倍數」定義為期末保單價值準備金 ÷ 淨留存自備本金），僅供結構邏輯探討與情境壓力測試參考，非屬任何保險商品之報酬保證；實際保單條款、宣告利率、借款利率與匯率變動風險應以安達國際人壽官方正式條款及最新公告為準。
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       1. Helper Utilities & Design Token Reader
+       ========================================================================= */
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function fmtNum(val, digits) {
+      const d = typeof digits === 'number' ? digits : 1;
+      return Number(val).toLocaleString('zh-Hant', {
+        minimumFractionDigits: d,
+        maximumFractionDigits: d
+      });
+    }
+
+    function fmtWan(val, digits) {
+      return `${fmtNum(val, typeof digits === 'number' ? digits : 1)} 萬`;
+    }
+
+    /* =========================================================================
+       2. Visual Guide I: Interactive 3-Year Flow Schematic
+       ========================================================================= */
+    let activeFlowStep = 1;
+    let activeFlowNode = null;
+
+    const flowStageData = {
+      1: {
+        badge: `第 1 年 · 建倉啟動`,
+        title: `全額自備 100 萬元，啟動保單價值累積`,
+        body: `第一年依照原定規劃實際繳交 100 萬元保費，保單開始累積保單價值準備金。依原文操作範例，第一年結束後保單價值準備金約達 50 萬元，為第二年啟動保單質借提供約 35 萬元的可借額度基礎。`,
+        oopVal: `100 萬元`, oopSub: `累計自備：100 萬元`,
+        loanVal: `0 萬元`, loanSub: `累計借款：0 萬元`,
+        premVal: `100 萬元`, premSub: `繳費進度：第 1 / 3 年`,
+        resVal: `50 萬元`, resSub: `年增率推估：約 5.5%`, resNote: `尚未動用保單借款`,
+        ceilVal: `上限 35 萬`, ceilPct: 0, ceilSub: `保留緩衝：尚未借款（0% / 70%）`,
+        metrics: [
+          [`當年度自備資金`, `100 萬元`],
+          [`當年度保單借款`, `0 萬元`],
+          [`第 1 年底保單價值`, `約 50 萬元`],
+          [`下年度可借上限 (70%)`, `約 35 萬元`]
+        ]
+      },
+      2: {
+        badge: `第 2 年 · 局部質借啟動`,
+        title: `借出 30 萬元抵繳保費，自備資金降至 70 萬元`,
+        body: `第二年原應繳保費 100 萬元。因第一年底保單價值約 50 萬元，可借額度上限為 50 萬 × 70% = 35 萬元。為避免借款過高，本年度保守僅借出 30 萬元支付保費，自備資金僅需 70 萬元；保單持續累積的價值則作為吸收借款利息的來源。`,
+        oopVal: `70 萬元`, oopSub: `累計自備：170 萬元`,
+        loanVal: `+30 萬元`, loanSub: `累計借款：30 萬元`,
+        premVal: `100 萬元`, premSub: `繳費進度：第 2 / 3 年`,
+        resVal: `120 萬元`, resSub: `成長至第三年初約 120 萬`, resNote: `5.5% 增值吸收 3.25% 利息`,
+        ceilVal: `上限 35 萬`, ceilPct: 85.7, ceilSub: `實借 30 萬 · 預留 5 萬緩衝`,
+        metrics: [
+          [`當年度自備資金`, `約 70 萬元`],
+          [`保單借款支付`, `約 30 萬元（低於 35 萬上限）`],
+          [`成長後保單價值`, `約 120 萬元`],
+          [`第 3 年可借總上限 (70%)`, `約 84 萬元`]
+        ]
+      },
+      3: {
+        badge: `第 3 年 · 完成全部繳費`,
+        title: `增借 50 萬元（總借控管 80 萬），自備 50 萬即完成保單`,
+        body: `第三年保單價值成長至約 120 萬元，可借總額度達 120 萬 × 70% = 84 萬元。扣除前一年已借 30 萬元，可再增借 54 萬元；為控管借款總額在約 80 萬元安全線內，本年度新增借款約 50 萬元，自備資金降至 50 萬元。完成第三年保費後，整張保單即完成繳費。`,
+        oopVal: `50 萬元`, oopSub: `三年累計自備：220 萬元`,
+        loanVal: `+50 萬元`, loanSub: `總借款控管：80 萬元`,
+        premVal: `100 萬元`, premSub: `繳費進度：第 3 / 3 年（完成）`,
+        resVal: `約 220 萬+`, resSub: `第 3 年繳清後複利累積`, resNote: `無須再投入續期保費`,
+        ceilVal: `上限 84 萬`, ceilPct: 95.2, ceilSub: `總借 80 萬 · 預留 4 萬安全邊際`,
+        metrics: [
+          [`當年度自備資金`, `約 50 萬元（三年合計 220 萬）`],
+          [`新增保單借款`, `約 50 萬元（總額控管 80 萬）`],
+          [`三年合計節省自備現金`, `80 萬元（原定 300 萬）`],
+          [`第 3 年底保單狀態`, `繳費完成 · 進入長期複利期`]
+        ]
+      },
+      6: {
+        badge: `第 6 年+ · 長期槓桿放大`,
+        title: `保單價值持續推升可借額度，第 6 年槓桿有機會達 4 倍以上`,
+        body: `繳費完成後，保單價值仍依約 5.5% 年增率持續累積，高於約 3.25% 的借款利率，利息持續被保單增值吸收。隨著保單價值逐年墊高，70% 可借額度同步放大；若控制借款比例並適度透過保單借款逐步取回初期自備本金，第 6 年前後整體資金槓桿有機會達到約 4 倍以上。`,
+        oopVal: `0 萬元`, oopSub: `可逐步借回前期 220 萬本金`,
+        loanVal: `控管調整`, loanSub: `依 70% 額度靈活運用`,
+        premVal: `已繳清`, premSub: `保單持續有效運作`,
+        resVal: `持續成長`, resSub: `年增率 5.5% 複利滾存`, resNote: `正利差持續擴大淨值`,
+        ceilVal: `額度同步提升`, ceilPct: 68, ceilSub: `安全控管下槓桿達 4.0× 以上`,
+        metrics: [
+          [`續期應繳保費`, `0 萬元（已於第 3 年繳清）`],
+          [`利息負擔機制`, `由 5.5% 增值吸收 3.25% 利息`],
+          [`第 6 年資金槓桿目標`, `有機會達約 4 倍以上`],
+          [`長期資金運用`, `可逐步取回本金且保單仍有效`]
+        ]
+      }
+    };
+
+    const flowNodeNotes = {
+      oop: `【節點解析：自備現金投入】透過第 2 年僅自備 70 萬、第 3 年僅自備 50 萬，三年總計實付自備款約 220 萬元，比原本 300 萬元節省了 80 萬元自有現金。`,
+      loan: `【節點解析：保單借款支應】保單借款利率約 3.25%，第 2 年借出 30 萬、第 3 年增借 50 萬（總借款控制在 80 萬），將保單自身累積的價值轉化為續期保費資金。`,
+      premium: `【節點解析：當年度保費配置】安達「美利紅」為三年期繳費外幣保單，完成第 3 年共 300 萬元（100 萬 × 3 年）保費配置後即無須再繳費，保單進入純增值階段。`,
+      reserve: `【節點解析：保單價值準備金】預估年增率約 5.5%，由於成長速度高於 3.25% 借款利率，新增的保單價值可作為吸收借款利息的來源，不需額外大量掏現金付息。`,
+      ceiling: `【節點解析：70% 可借上限與緩衝】每次借款均刻意略低於 70% 上限（30 萬 < 35 萬；80 萬 < 84 萬），這層安全緩衝是防止利率波動或利息累積導致超借的關鍵護城河。`
+    };
+
+    function selectFlowStep(step) {
+      activeFlowStep = step;
+      [1, 2, 3, 6].forEach(function (s) {
+        const btn = document.getElementById(`flow-btn-${s}`);
+        if (btn) btn.classList.toggle('is-active', s === step);
+      });
+      const d = flowStageData[step];
+      if (!d) return;
+
+      const setTxt = function (id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt('flow-stage-badge', d.badge);
+      setTxt('flow-detail-title', d.title);
+      setTxt('flow-detail-body', d.body);
+      setTxt('svg-oop-val', d.oopVal);
+      setTxt('svg-oop-sub', d.oopSub);
+      setTxt('svg-loan-val', d.loanVal);
+      setTxt('svg-loan-sub', d.loanSub);
+      setTxt('svg-prem-val', d.premVal);
+      setTxt('svg-prem-sub', d.premSub);
+      setTxt('svg-res-val', d.resVal);
+      setTxt('svg-res-sub', d.resSub);
+      setTxt('svg-res-note', d.resNote);
+      setTxt('svg-ceil-val', d.ceilVal);
+      setTxt('svg-ceil-sub', d.ceilSub);
+
+      const bar = document.getElementById('svg-ceil-bar');
+      if (bar) {
+        bar.setAttribute('width', String(Math.round(170 * (d.ceilPct / 100))));
+      }
+
+      const listEl = document.getElementById('flow-detail-metrics');
+      if (listEl) {
+        listEl.innerHTML = d.metrics.map(function (pair) {
+          return `<div class="metric-pair"><span>${pair[0]}</span><span class="mp-val">${pair[1]}</span></div>`;
+        }).join('');
+      }
+      savePersistedState();
+    }
+
+    function focusFlowNode(nodeKey) {
+      activeFlowNode = nodeKey;
+      ['oop', 'loan', 'premium', 'reserve', 'ceiling'].forEach(function (k) {
+        const g = document.getElementById(`node-${k}`);
+        if (g) g.classList.toggle('is-selected', k === nodeKey);
+      });
+      const noteBox = document.getElementById('flow-node-focus-note');
+      if (noteBox && flowNodeNotes[nodeKey]) {
+        const span = noteBox.querySelector('span');
+        if (span) span.textContent = flowNodeNotes[nodeKey];
+      }
+    }
+
+    /* =========================================================================
+       3. Visual Guide II: Spread Equilibrium & LTV Safety Valve
+       ========================================================================= */
+    const spreadScenarios = {
+      base: {
+        growth: 5.50, loan: 3.25, angle: -8, stamp: `+2.25% 正利差`, cls: `is-safe`,
+        text: `在基準情境下，保單每年以約 5.50% 複利滾存，高於 3.25% 的借款成本，形成 +2.25% 正利差。借款利息可由保單增值自然吸收，無須額外準備大量現金付息。`
+      },
+      hike: {
+        growth: 5.50, loan: 4.50, angle: -4, stamp: `+1.00% 微幅正利差`, cls: `is-warn`,
+        text: `若外幣利率環境走升使借款利率升至 4.50%，利差將收斂至 +1.00%。保單仍可吸收利息，但淨值成長速度趨緩，建議適度控制借款比例。`
+      },
+      flat: {
+        growth: 5.50, loan: 5.50, angle: 0, stamp: `0.00% 損益兩平`, cls: `is-warn`,
+        text: `當借款利率上升至與保單年增率相當（5.50%）時，正利差優勢消失，借貸資金僅能打平成本，此時不宜再擴大借款額度。`
+      },
+      invert: {
+        growth: 5.00, loan: 6.00, angle: 7, stamp: `-1.00% 利差倒掛`, cls: `is-alert`,
+        text: `極端壓力測試下，若借款利率高於保單年增率 1.00%，累積借款的滾存速度將快於保單價值成長，須改由自備現金償還部分借款或繳息以防超借。`
+      }
+    };
+
+    function setSpreadScenario(key) {
+      const s = spreadScenarios[key];
+      if (!s) return;
+      ['base', 'hike', 'flat', 'invert'].forEach(function (k) {
+        const b = document.getElementById(`spread-btn-${k}`);
+        if (b) b.classList.toggle('is-active', k === key);
+      });
+      const beam = document.getElementById('spread-beam-group');
+      if (beam) beam.setAttribute('transform', `rotate(${s.angle}, 230, 175)`);
+
+      const gEl = document.getElementById('svg-growth-rate');
+      if (gEl) gEl.textContent = `${s.growth.toFixed(2)}%`;
+      const lEl = document.getElementById('svg-loan-rate');
+      if (lEl) lEl.textContent = `${s.loan.toFixed(2)}%`;
+      const nEl = document.getElementById('svg-net-spread');
+      if (nEl) {
+        const diff = s.growth - s.loan;
+        const sign = diff > 0 ? '+' : '';
+        nEl.textContent = `淨利差：${sign}${diff.toFixed(2)}%`;
+        nEl.setAttribute('fill', diff > 0.5 ? 'var(--secondary)' : (diff >= 0 ? 'var(--tertiary)' : 'var(--error)'));
+      }
+      const st = document.getElementById('spread-status-stamp');
+      if (st) {
+        st.textContent = s.stamp;
+        st.className = `stamp ${s.cls}`;
+      }
+      const ex = document.getElementById('spread-explain');
+      if (ex) ex.textContent = s.text;
+    }
+
+    const ltvStages = {
+      y2: {
+        pct: 60.0,
+        stamp: `第 2 年：60.0%（安全預留）`,
+        cls: `is-safe`,
+        ratioText: `實借 30 萬 / 保單價值 50 萬（60.0%）`,
+        cushionText: `尚餘可借緩衝：約 5 萬元（距 70% 上限預留 10.0% 安全空間）`,
+        explain: `第 2 年可借額度上限為 35 萬元（50萬 × 70%），原文選擇僅借出 30 萬元，將借貸比控制在 60.0%，保留 5 萬元緩衝空間。`
+      },
+      y3: {
+        pct: 66.7,
+        stamp: `第 3 年：66.7%（可控）`,
+        cls: `is-warn`,
+        ratioText: `實借 80 萬 / 保單價值 120 萬（66.7%）`,
+        cushionText: `尚餘可借緩衝：約 4 萬元（距 70% 上限預留 3.3% 安全邊際）`,
+        explain: `第 3 年保單價值達 120 萬元時，最高可借 84 萬元；原文刻意將累計借款控制在 80 萬元（約 66.7%），預留 4 萬元空間以避免借款比例過高。`
+      },
+      y6: {
+        pct: 55.0,
+        stamp: `第 6 年控管：55.0%（穩健）`,
+        cls: `is-safe`,
+        ratioText: `控管水位 55.0%（保有充裕 15% 緩衝）`,
+        cushionText: `隨保單價值每年以 5.5% 成長，即使維持安全水位仍可逐步取回部分本金`,
+        explain: `持有至第 6 年時，隨著保單價值大幅高於早期水準，若將借款佔比控制在 55%–65% 之間，既能取回部分初始自備本金，又能維持充裕安全邊際。`
+      },
+      max: {
+        pct: 70.0,
+        stamp: `臨界測試：70.0%（無緩衝風險）`,
+        cls: `is-alert`,
+        ratioText: `滿額質借 70.0%（完全觸及保單借款上限）`,
+        cushionText: `緩衝空間：0 元（若利息滾入或利率上升將立即超限）`,
+        explain: `若借滿 70% 上限卻未自備現金繳息，次年借款利息滾入後會瞬間超過可借額度上限，極易引發補繳或契約效力風險，實務操作應嚴格避免。`
+      }
+    };
+
+    function setLtvStage(stage) {
+      const d = ltvStages[stage];
+      if (!d) return;
+      ['y2', 'y3', 'y6', 'max'].forEach(function (k) {
+        const b = document.getElementById(`ltv-btn-${k}`);
+        if (b) b.classList.toggle('is-active', k === stage);
+      });
+      /* Scale: 0% -> x=30, 70% -> x=330 (300px span for 70%, i.e., ~4.2857px per %) */
+      const xPos = Math.min(420, Math.round(30 + (d.pct / 70) * 300));
+      const needle = document.getElementById('ltv-needle-group');
+      if (needle) needle.setAttribute('transform', `translate(${xPos}, 0)`);
+
+      const st = document.getElementById('ltv-status-stamp');
+      if (st) {
+        st.textContent = d.stamp;
+        st.className = `stamp ${d.cls}`;
+      }
+      const rt = document.getElementById('svg-ltv-ratio');
+      if (rt) rt.textContent = d.ratioText;
+      const ct = document.getElementById('svg-ltv-cushion');
+      if (ct) ct.textContent = d.cushionText;
+      const ex = document.getElementById('ltv-explain');
+      if (ex) ex.textContent = d.explain;
+    }
+
+    /* =========================================================================
+       4. Core Financial Engine (10-Year Simulation Model)
+       ========================================================================= */
+    function runSimulation(params) {
+      const P = Number(params.annualPremium);
+      const g = Number(params.growthRate) / 100;
+      const r = Number(params.loanRate) / 100;
+      const ltv = Number(params.ltvLimit) / 100;
+      const y2Pct = Number(params.y2Pct) / 100;
+      const y3Pct = Number(params.y3Pct) / 100;
+      const strategy = params.strategy || 'absorb';
+
+      const scale = P / 100;
+      const rows = [];
+
+      let cumOop = 0;
+      let cumRetrieved = 0;
+      let loanBalance = 0;
+      let policyValue = 0;
+
+      for (let yr = 1; yr <= 10; yr++) {
+        let scheduledPrem = yr <= 3 ? P : 0;
+        let oopThisYear = 0;
+        let loanChange = 0; // positive = borrowed, negative = repaid
+        let interestPaidCash = 0;
+
+        if (yr === 1) {
+          oopThisYear = P;
+          cumOop += oopThisYear;
+          // Source anchor: at P=100, end of Y1 policy value ~ 50 (50% of P)
+          policyValue = 50 * scale;
+        } else if (yr === 2) {
+          // Interest on prior loan (0 in Y2)
+          const startValue = policyValue; // 50 * scale
+          const borrowTarget = Math.min(scheduledPrem, startValue * y2Pct);
+          loanChange = borrowTarget;
+          loanBalance += loanChange;
+          oopThisYear = Math.max(0, scheduledPrem - loanChange);
+          cumOop += oopThisYear;
+          // Source anchor: at P=100, value grows to ~120 entering Y3 (after Y2 premium paid)
+          policyValue = 120 * scale * ((1 + g) / 1.055);
+        } else if (yr === 3) {
+          // Prior loan accrues 1 year interest if absorbed
+          const accruedInterest = loanBalance * r;
+          if (strategy === 'pay_interest') {
+            interestPaidCash = accruedInterest;
+          } else {
+            loanBalance += accruedInterest;
+          }
+          // Source anchor: at P=100, policy value entering Y3 is ~120; target total loan ~ 120 * y3Pct (80萬)
+          const targetTotalLoan = policyValue * y3Pct;
+          const additionalBorrow = Math.max(0, Math.min(scheduledPrem, targetTotalLoan - loanBalance));
+          loanChange = additionalBorrow;
+          loanBalance += additionalBorrow;
+          oopThisYear = Math.max(0, scheduledPrem - additionalBorrow) + interestPaidCash;
+          cumOop += oopThisYear;
+          // End of Y3 after 3rd 100萬 premium is paid: ~290萬 at P=100 (approaching break-even)
+          policyValue = (policyValue + 1.55 * P) * (1 + g);
+        } else {
+          // Years 4 to 10: No scheduled premium; policy value compounds at g
+          policyValue = policyValue * (1 + g);
+          const accruedInterest = loanBalance * r;
+          if (strategy === 'pay_interest') {
+            interestPaidCash = accruedInterest;
+            cumOop += interestPaidCash;
+          } else {
+            loanBalance += accruedInterest;
+          }
+
+          if (strategy === 'retrieve') {
+            // Retrieve initial out-of-pocket principal up to safe ceiling (ltv - 2% buffer, min 0)
+            const safeCeiling = policyValue * Math.max(0.4, ltv - 0.02);
+            const remainingToRetrieve = Math.max(0, cumOop - cumRetrieved);
+            const headroom = Math.max(0, safeCeiling - loanBalance);
+            const retrieveNow = Math.min(remainingToRetrieve, headroom * 0.90);
+            if (retrieveNow > 0.1) {
+              loanChange = retrieveNow;
+              loanBalance += retrieveNow;
+              cumRetrieved += retrieveNow;
+            }
+          }
+        }
+
+        const maxLoanable = policyValue * ltv;
+        const netRetained = Math.max(0.1 * P, cumOop - cumRetrieved);
+        const netEquity = policyValue - loanBalance;
+        const leverage = policyValue / netRetained;
+        const ltvActualPct = policyValue > 0 ? (loanBalance / policyValue) * 100 : 0;
+
+        rows.push({
+          year: yr,
+          scheduledPrem: scheduledPrem,
+          oop: oopThisYear,
+          loanChange: loanChange,
+          policyValue: policyValue,
+          maxLoanable: maxLoanable,
+          loanBalance: loanBalance,
+          netRetained: netRetained,
+          cumRetrieved: cumRetrieved,
+          netEquity: netEquity,
+          leverage: leverage,
+          ltvActualPct: ltvActualPct,
+          ltvLimitPct: ltv * 100
+        });
+      }
+
+      const y3Row = rows[2];
+      const y6Row = rows[5];
+      const y10Row = rows[9];
+      const threeYearOop = rows[0].oop + rows[1].oop + rows[2].oop;
+
+      return {
+        rows: rows,
+        summary: {
+          totalScheduled: 3 * P,
+          threeYearOop: threeYearOop,
+          savedCash: Math.max(0, 3 * P - threeYearOop),
+          spread: Number(params.growthRate) - Number(params.loanRate),
+          y3LtvPct: y3Row.ltvActualPct,
+          y6Leverage: y6Row.leverage,
+          y6PolicyValue: y6Row.policyValue,
+          y10NetEquity: y10Row.netEquity,
+          y10LtvPct: y10Row.ltvActualPct
+        }
+      };
+    }
+
+    /* =========================================================================
+       5. Dashboard Mode, Staircase Visual #4 & Chart.js Instances
+       ========================================================================= */
+    let activeDashboardMode = 'standard';
+    let activeLedgerFilter = 'all';
+    let activeStairYear = 6;
+    let dashValueChart = null;
+    let dashLevChart = null;
+    let calcChartInstance = null;
+
+    function getDashboardParams(mode) {
+      if (mode === 'retrieve') {
+        return {
+          annualPremium: 100, growthRate: 5.5, loanRate: 3.25,
+          ltvLimit: 70, y2Pct: 60, y3Pct: 66.7, strategy: 'retrieve'
+        };
+      }
+      if (mode === 'cash') {
+        return {
+          annualPremium: 100, growthRate: 5.5, loanRate: 3.25,
+          ltvLimit: 70, y2Pct: 0, y3Pct: 0, strategy: 'pay_interest'
+        };
+      }
+      return {
+        annualPremium: 100, growthRate: 5.5, loanRate: 3.25,
+        ltvLimit: 70, y2Pct: 60, y3Pct: 66.7, strategy: 'absorb'
+      };
+    }
+
+    function renderStaircase() {
+      const sim = runSimulation(getDashboardParams('retrieve'));
+      const firstSix = sim.rows.slice(0, 6);
+      const maxVal = firstSix[5].policyValue;
+      const grid = document.getElementById('stair-grid');
+      if (!grid) return;
+
+      grid.innerHTML = firstSix.map(function (r) {
+        const valH = Math.max(12, Math.round((r.policyValue / maxVal) * 76));
+        const netH = Math.max(8, Math.round((r.netRetained / maxVal) * 76));
+        const isAct = r.year === activeStairYear ? 'is-active' : '';
+        return `
+          <button type="button" class="stair-btn ${isAct}" onclick="selectStairYear(${r.year})">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <span style="font-size:var(--label-size);font-weight:600;color:var(--on-surface-variant);">第 ${r.year} 年</span>
+              <span style="font-family:var(--font-num);font-weight:700;color:var(--primary);">${fmtNum(r.leverage, 2)}×</span>
+            </div>
+            <div class="stair-bar-wrap" aria-hidden="true">
+              <div class="stair-bar-val" style="height:${valH}px;" title="保單價值"></div>
+              <div class="stair-bar-net" style="height:${netH}px;" title="淨留存本金"></div>
+            </div>
+            <div style="font-size:0.75rem;color:var(--on-surface-variant);">
+              價值 ${fmtNum(r.policyValue, 0)}萬
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const activeRow = firstSix[activeStairYear - 1] || firstSix[5];
+      const badge = document.getElementById('stair-active-badge');
+      if (badge) {
+        badge.textContent = `第 ${activeRow.year} 年檢視：${fmtNum(activeRow.leverage, 2)}× 槓桿`;
+      }
+      const txt = document.getElementById('stair-detail-text');
+      if (txt) {
+        txt.textContent = `第 ${activeRow.year} 年（本金活用模式試算）：期末保單價值約 ${fmtWan(activeRow.policyValue)}，累計已取回本金 ${fmtWan(activeRow.cumRetrieved)}，淨留存自備本金降至 ${fmtWan(activeRow.netRetained)}，對應資金槓桿倍數為 ${fmtNum(activeRow.leverage, 2)} 倍（借貸比 ${fmtNum(activeRow.ltvActualPct, 1)}%）。`;
+      }
+    }
+
+    function selectStairYear(yr) {
+      activeStairYear = yr;
+      renderStaircase();
+    }
+
+    function setDashboardMode(mode) {
+      activeDashboardMode = mode;
+      ['standard', 'retrieve', 'cash'].forEach(function (m) {
+        const b = document.getElementById(`dash-mode-${m}`);
+        if (b) b.classList.toggle('is-active', m === mode);
+      });
+      renderDashboard();
+      savePersistedState();
+    }
+
+    function setLedgerFilter(filter) {
+      activeLedgerFilter = filter;
+      ['all', 'pay', 'long'].forEach(function (f) {
+        const b = document.getElementById(`tbl-filter-${f}`);
+        if (b) b.classList.toggle('is-active', f === filter);
+      });
+      renderDashboardTableOnly();
+    }
+
+    function renderDashboard() {
+      const params = getDashboardParams(activeDashboardMode);
+      const sim = runSimulation(params);
+      const rows = sim.rows;
+      const labels = rows.map(function (r) { return `第 ${r.year} 年`; });
+
+      const c1 = cssVar('--data-1');
+      const c2 = cssVar('--data-2');
+      const c3 = cssVar('--data-3');
+      const cCtx = cssVar('--data-context');
+      const cGrid = cssVar('--outline-variant');
+      const cText = cssVar('--on-surface-variant');
+      const cErr = cssVar('--error');
+
+      // Chart 1: Policy Value, 70% Loanable Ceiling, Loan Balance
+      const ctxVal = document.getElementById('dashChartValue');
+      if (ctxVal && window.Chart) {
+        if (dashValueChart) dashValueChart.destroy();
+        dashValueChart = new Chart(ctxVal, {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: '期末保單價值準備金 (萬)',
+                data: rows.map(function (r) { return Number(r.policyValue.toFixed(1)); }),
+                borderColor: c1,
+                backgroundColor: c1,
+                borderWidth: 3,
+                pointRadius: 4,
+                tension: 0.2
+              },
+              {
+                label: '70% 最高可借上限 (萬)',
+                data: rows.map(function (r) { return Number(r.maxLoanable.toFixed(1)); }),
+                borderColor: c3,
+                backgroundColor: c3,
+                borderWidth: 2,
+                borderDash: [6, 4],
+                pointRadius: 3,
+                tension: 0.2
+              },
+              {
+                label: '累計保單借款本息 (萬)',
+                data: rows.map(function (r) { return Number(r.loanBalance.toFixed(1)); }),
+                borderColor: c2,
+                backgroundColor: c2,
+                borderWidth: 2.5,
+                pointRadius: 3.5,
+                tension: 0.2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { color: cText, boxWidth: 14, padding: 14 }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: cText } },
+              y: {
+                beginAtZero: true,
+                grid: { color: cGrid },
+                ticks: {
+                  color: cText,
+                  callback: function (v) { return `${v}萬`; }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // Chart 2: Leverage Multiplier & Net Equity
+      const ctxLev = document.getElementById('dashChartLeverage');
+      if (ctxLev && window.Chart) {
+        if (dashLevChart) dashLevChart.destroy();
+        dashLevChart = new Chart(ctxLev, {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                type: 'line',
+                label: '資金槓桿倍數 (×)',
+                data: rows.map(function (r) { return Number(r.leverage.toFixed(2)); }),
+                borderColor: c2,
+                backgroundColor: c2,
+                borderWidth: 3,
+                pointRadius: 4,
+                yAxisID: 'yLev',
+                tension: 0.2
+              },
+              {
+                type: 'bar',
+                label: '保單淨值（價值 - 借款）(萬)',
+                data: rows.map(function (r) { return Number(r.netEquity.toFixed(1)); }),
+                backgroundColor: c1,
+                borderRadius: 2,
+                yAxisID: 'yEq'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { color: cText, boxWidth: 14, padding: 14 }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: cText } },
+              yEq: {
+                type: 'linear',
+                position: 'left',
+                beginAtZero: true,
+                grid: { color: cGrid },
+                ticks: {
+                  color: cText,
+                  callback: function (v) { return `${v}萬`; }
+                }
+              },
+              yLev: {
+                type: 'linear',
+                position: 'right',
+                beginAtZero: true,
+                grid: { display: false },
+                ticks: {
+                  color: c2,
+                  callback: function (v) { return `${v}×`; }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      renderDashboardTableOnly();
+    }
+
+    function renderDashboardTableOnly() {
+      const modeNames = {
+        standard: `模式 A：原文標準控管（僅於第 2–3 年借 80 萬，後續以增值吸收利息）`,
+        retrieve: `模式 B：長期本金取回路徑（第 4 年起於 66% 安全線內逐步借回初期自備本金）`,
+        cash: `模式 C：全額自繳對照組（零借款，投入完整 300 萬）`
+      };
+      const subEl = document.getElementById('ledger-subtitle');
+      if (subEl) subEl.textContent = `當前顯示：${modeNames[activeDashboardMode]}（金額單位：萬元）`;
+
+      const sim = runSimulation(getDashboardParams(activeDashboardMode));
+      let filtered = sim.rows;
+      if (activeLedgerFilter === 'pay') {
+        filtered = sim.rows.filter(function (r) { return r.year <= 3; });
+      } else if (activeLedgerFilter === 'long') {
+        filtered = sim.rows.filter(function (r) { return r.year >= 4; });
+      }
+
+      const tbody = document.getElementById('ledger-tbody');
+      if (tbody) {
+        tbody.innerHTML = filtered.map(function (r) {
+          let stampCls = 'is-safe';
+          let stampText = `${fmtNum(r.ltvActualPct, 1)}% 安全`;
+          if (r.ltvActualPct >= r.ltvLimitPct - 0.5) {
+            stampCls = 'is-alert';
+            stampText = `${fmtNum(r.ltvActualPct, 1)}% 警戒`;
+          } else if (r.ltvActualPct >= 58) {
+            stampCls = 'is-warn';
+            stampText = `${fmtNum(r.ltvActualPct, 1)}% 可控`;
+          } else if (r.ltvActualPct === 0) {
+            stampCls = 'is-safe';
+            stampText = `0.0% 無借款`;
+          }
+          const rowCls = (r.year === 3 || r.year === 6) ? 'is-milestone' : '';
+          const loanDeltaTxt = r.loanChange > 0 ? `+${fmtNum(r.loanChange, 1)}` : fmtNum(r.loanChange, 1);
+          return `
+            <tr class="${rowCls}">
+              <td>第 ${r.year} 年${r.year === 6 ? ' ★' : ''}</td>
+              <td>${fmtNum(r.scheduledPrem, 0)}</td>
+              <td>${fmtNum(r.oop, 1)}</td>
+              <td>${loanDeltaTxt}</td>
+              <td>${fmtNum(r.policyValue, 1)}</td>
+              <td>${fmtNum(r.maxLoanable, 1)}</td>
+              <td>${fmtNum(r.loanBalance, 1)}</td>
+              <td>${fmtNum(r.netRetained, 1)}</td>
+              <td>${fmtNum(r.netEquity, 1)}</td>
+              <td><strong>${fmtNum(r.leverage, 2)}×</strong></td>
+              <td><span class="stamp ${stampCls}">${stampText}</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const tfoot = document.getElementById('ledger-tfoot');
+      if (tfoot) {
+        const last = sim.rows[sim.rows.length - 1];
+        tfoot.innerHTML = `
+          <tr>
+            <td>第 10 年期末結算</td>
+            <td>300</td>
+            <td>累計 ${fmtNum(sim.summary.threeYearOop, 1)}</td>
+            <td>已取回 ${fmtNum(last.cumRetrieved, 1)}</td>
+            <td>${fmtNum(last.policyValue, 1)}</td>
+            <td>${fmtNum(last.maxLoanable, 1)}</td>
+            <td>${fmtNum(last.loanBalance, 1)}</td>
+            <td>${fmtNum(last.netRetained, 1)}</td>
+            <td>${fmtNum(last.netEquity, 1)}</td>
+            <td>${fmtNum(last.leverage, 2)}×</td>
+            <td>上限 ${fmtNum(last.ltvLimitPct, 0)}%</td>
+          </tr>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       6. Interactive Scenario Calculator (Dedicated Dual-Input Handlers)
+       ========================================================================= */
+    function syncFromSliderPremium(val) {
+      const el = document.getElementById('input-premium');
+      if (el) el.value = val;
+      updateCalculator();
+    }
+    function syncFromNumberPremium(val) {
+      const el = document.getElementById('slider-premium');
+      if (el) el.value = val;
+      updateCalculator();
+    }
+
+    function syncFromSliderGrowth(val) {
+      const el = document.getElementById('input-growth');
+      if (el) el.value = val;
+      updateCalculator();
+    }
+    function syncFromNumberGrowth(val) {
+      const el = document.getElementById('slider-growth');
+      if (el) el.value = val;
+      updateCalculator();
+    }
+
+    function syncFromSliderLoanRate(val) {
+      const el = document.getElementById('input-loan-rate');
+      if (el) el.value = val;
+      updateCalculator();
+    }
+    function syncFromNumberLoanRate(val) {
+      const el = document.getElementById('slider-loan-rate');
+      if (el) el.value = val;
+      updateCalculator();
+    }
+
+    function syncFromSliderLtv(val) {
+      const el = document.getElementById('input-ltv');
+      if (el) el.value = val;
+      updateCalculator();
+    }
+    function syncFromNumberLtv(val) {
+      const el = document.getElementById('slider-ltv');
+      if (el) el.value = val;
+      updateCalculator();
+    }
+
+    function syncFromSliderY2Pct(val) {
+      const el = document.getElementById('input-y2-pct');
+      if (el) el.value = val;
+      updateCalculator();
+    }
+    function syncFromNumberY2Pct(val) {
+      const el = document.getElementById('slider-y2-pct');
+      if (el) el.value = val;
+      updateCalculator();
+    }
+
+    function syncFromSliderY3Pct(val) {
+      const el = document.getElementById('input-y3-pct');
+      if (el) el.value = val;
+      updateCalculator();
+    }
+    function syncFromNumberY3Pct(val) {
+      const el = document.getElementById('slider-y3-pct');
+      if (el) el.value = val;
+      updateCalculator();
+    }
+
+    function readCalculatorParams() {
+      const getVal = function (id, def) {
+        const el = document.getElementById(id);
+        const v = el ? parseFloat(el.value) : NaN;
+        return Number.isFinite(v) ? v : def;
+      };
+      const sel = document.getElementById('select-strategy');
+      return {
+        annualPremium: Math.max(10, getVal('input-premium', 100)),
+        growthRate: Math.max(1, getVal('input-growth', 5.5)),
+        loanRate: Math.max(0.5, getVal('input-loan-rate', 3.25)),
+        ltvLimit: Math.max(30, Math.min(85, getVal('input-ltv', 70))),
+        y2Pct: Math.max(0, Math.min(85, getVal('input-y2-pct', 60))),
+        y3Pct: Math.max(0, Math.min(85, getVal('input-y3-pct', 66.7))),
+        strategy: sel ? sel.value : 'absorb'
+      };
+    }
+
+    function applyParamsToInputs(p) {
+      const pairs = [
+        ['premium', p.annualPremium],
+        ['growth', p.growthRate],
+        ['loan-rate', p.loanRate],
+        ['ltv', p.ltvLimit],
+        ['y2-pct', p.y2Pct],
+        ['y3-pct', p.y3Pct]
+      ];
+      pairs.forEach(function (pair) {
+        const s = document.getElementById(`slider-${pair[0]}`);
+        const n = document.getElementById(`input-${pair[0]}`);
+        if (s) s.value = pair[1];
+        if (n) n.value = pair[1];
+      });
+      const sel = document.getElementById('select-strategy');
+      if (sel && p.strategy) sel.value = p.strategy;
+    }
+
+    function applyPreset(presetKey) {
+      const presets = {
+        standard: {
+          name: `原文標準範例（3.25% 利率）`,
+          params: { annualPremium: 100, growthRate: 5.5, loanRate: 3.25, ltvLimit: 70, y2Pct: 60, y3Pct: 66.7, strategy: 'absorb' }
+        },
+        conservative: {
+          name: `保守穩健控管（總借 50%）`,
+          params: { annualPremium: 100, growthRate: 5.5, loanRate: 3.25, ltvLimit: 70, y2Pct: 40, y3Pct: 50.0, strategy: 'absorb' }
+        },
+        stress: {
+          name: `升息壓力測試（4.75% 利率）`,
+          params: { annualPremium: 100, growthRate: 5.5, loanRate: 4.75, ltvLimit: 70, y2Pct: 60, y3Pct: 66.7, strategy: 'pay_interest' }
+        },
+        retrieve: {
+          name: `積極本金回收（第 4 年起取回）`,
+          params: { annualPremium: 100, growthRate: 5.5, loanRate: 3.25, ltvLimit: 70, y2Pct: 60, y3Pct: 66.7, strategy: 'retrieve' }
+        }
+      };
+      const pr = presets[presetKey];
+      if (!pr) return;
+      applyParamsToInputs(pr.params);
+      const nameEl = document.getElementById('input-scenario-name');
+      if (nameEl) nameEl.value = pr.name;
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      const p = readCalculatorParams();
+      const sim = runSimulation(p);
+      const s = sim.summary;
+
+      const setTxt = function (id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setTxt('calc-kpi-oop', fmtWan(s.threeYearOop, 1));
+      setTxt('calc-kpi-saved', `省下現金 ${fmtWan(s.savedCash, 1)}`);
+
+      const spreadEl = document.getElementById('calc-kpi-spread');
+      const spreadNoteEl = document.getElementById('calc-kpi-spread-note');
+      if (spreadEl) {
+        spreadEl.textContent = `${s.spread >= 0 ? '+' : ''}${fmtNum(s.spread, 2)}%`;
+      }
+      if (spreadNoteEl) {
+        if (s.spread > 0.5) {
+          spreadNoteEl.textContent = `保單增值吸收借貸成本`;
+          spreadNoteEl.className = `figure-delta is-positive`;
+        } else if (s.spread >= 0) {
+          spreadNoteEl.textContent = `利差收斂，宜留意利率變動`;
+          spreadNoteEl.className = `figure-delta`;
+        } else {
+          spreadNoteEl.textContent = `利差轉負，借款成本高於增值`;
+          spreadNoteEl.className = `figure-delta is-error`;
+        }
+      }
+
+      setTxt('calc-kpi-lev6', `${fmtNum(s.y6Leverage, 2)}×`);
+      setTxt('calc-kpi-lev6-note', p.strategy === 'retrieve' ? `已啟動本金取回加速槓桿` : `尚未啟動第 4 年後本金取回`);
+      setTxt('calc-kpi-net10', fmtWan(s.y10NetEquity, 1));
+      setTxt('calc-kpi-ltv10', `第 10 年借貸比 ${fmtNum(s.y10LtvPct, 1)}%`);
+
+      // Validation Checks (What broke + why + what to do)
+      const valBanner = document.getElementById('calc-validation-banner');
+      const valText = document.getElementById('calc-validation-text');
+      if (valBanner && valText) {
+        if (p.y2Pct > p.ltvLimit || p.y3Pct > p.ltvLimit || s.y10LtvPct > p.ltvLimit) {
+          valBanner.className = 'inline-notice is-error';
+          valText.textContent = `警示：借貸比例已觸及或超過可借上限（${fmtNum(p.ltvLimit, 0)}%），可能發生無法足額質借或超限停效風險；請調降第 2／第 3 年借款比例，或改採「每年自備現金繳息」。`;
+        } else if (s.spread <= 0) {
+          valBanner.className = 'inline-notice is-error';
+          valText.textContent = `利差警告：目前保單借款利率（${fmtNum(p.loanRate, 2)}%）高於或等於保單年增率（${fmtNum(p.growthRate, 2)}%），若將利息滾入借款將侵蝕淨值；建議切換為「每年自備現金繳息」或調降借款比例。`;
+        } else if (p.y3Pct >= p.ltvLimit - 2) {
+          valBanner.className = 'inline-notice';
+          valText.textContent = `提醒：第 3 年總借款設定（${fmtNum(p.y3Pct, 1)}%）相當貼近 ${fmtNum(p.ltvLimit, 0)}% 上限，預留緩衝空間較薄，建議保留至少 3%–5% 安全邊際以因應市場波動。`;
+        } else {
+          valBanner.className = 'inline-notice is-positive';
+          valText.textContent = `結構穩健：正利差為 +${fmtNum(s.spread, 2)}%，且各年度借貸比例均維持在 ${fmtNum(p.ltvLimit, 0)}% 上限的安全緩衝區內。`;
+        }
+      }
+
+      setTxt('calc-chart-sub', `當前設定：年繳 ${fmtNum(p.annualPremium, 0)} 萬 × 3 年 ｜ 年增率 ${fmtNum(p.growthRate, 2)}% vs 借款利率 ${fmtNum(p.loanRate, 2)}%`);
+
+      // Update Calculator Chart
+      const ctxCalc = document.getElementById('calcChart');
+      if (ctxCalc && window.Chart) {
+        const c1 = cssVar('--data-1');
+        const c2 = cssVar('--data-2');
+        const c3 = cssVar('--data-3');
+        const cGrid = cssVar('--outline-variant');
+        const cText = cssVar('--on-surface-variant');
+
+        if (calcChartInstance) calcChartInstance.destroy();
+        calcChartInstance = new Chart(ctxCalc, {
+          type: 'line',
+          data: {
+            labels: sim.rows.map(function (r) { return `第 ${r.year} 年`; }),
+            datasets: [
+              {
+                label: '期末保單價值 (萬)',
+                data: sim.rows.map(function (r) { return Number(r.policyValue.toFixed(1)); }),
+                borderColor: c1,
+                backgroundColor: c1,
+                borderWidth: 3,
+                tension: 0.2
+              },
+              {
+                label: '保單淨值 (萬)',
+                data: sim.rows.map(function (r) { return Number(r.netEquity.toFixed(1)); }),
+                borderColor: c3,
+                backgroundColor: c3,
+                borderWidth: 2.5,
+                tension: 0.2
+              },
+              {
+                label: '累計借款本息 (萬)',
+                data: sim.rows.map(function (r) { return Number(r.loanBalance.toFixed(1)); }),
+                borderColor: c2,
+                backgroundColor: c2,
+                borderWidth: 2,
+                borderDash: [5, 4],
+                tension: 0.2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { color: cText, boxWidth: 14, padding: 14 }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: cText } },
+              y: {
+                beginAtZero: true,
+                grid: { color: cGrid },
+                ticks: {
+                  color: cText,
+                  callback: function (v) { return `${v}萬`; }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      savePersistedState();
+    }
+
+    /* =========================================================================
+       7. Scenario Comparison Tracker & State Persistence (notebookAppApi)
+       ========================================================================= */
+    let savedScenarios = [];
+
+    function renderScenarioTracker() {
+      const emptyEl = document.getElementById('tracker-empty-state');
+      const wrapEl = document.getElementById('tracker-table-wrap');
+      const tbody = document.getElementById('tracker-tbody');
+      const clearBtn = document.getElementById('btn-clear-scenarios');
+
+      if (!emptyEl || !wrapEl || !tbody) return;
+
+      if (savedScenarios.length === 0) {
+        emptyEl.style.display = 'grid';
+        wrapEl.style.display = 'none';
+        if (clearBtn) clearBtn.style.display = 'none';
+        return;
+      }
+
+      emptyEl.style.display = 'none';
+      wrapEl.style.display = 'block';
+      if (clearBtn) {
+        clearBtn.style.display = 'inline-flex';
+        clearBtn.dataset.armed = 'false';
+        clearBtn.textContent = '清除全部紀錄';
+      }
+
+      tbody.innerHTML = savedScenarios.map(function (item, idx) {
+        const s = item.summary;
+        const p = item.params;
+        const ltvStampCls = s.y10LtvPct > p.ltvLimit ? 'is-alert' : (s.y10LtvPct >= 58 ? 'is-warn' : 'is-safe');
+        return `
+          <tr>
+            <td><strong>${item.name}</strong></td>
+            <td>${fmtNum(p.annualPremium, 0)} 萬</td>
+            <td>${fmtNum(p.growthRate, 2)}% / ${fmtNum(p.loanRate, 2)}%</td>
+            <td>${fmtWan(s.threeYearOop, 1)}</td>
+            <td><strong>${fmtNum(s.y6Leverage, 2)}×</strong></td>
+            <td>${fmtWan(s.y10NetEquity, 1)}</td>
+            <td><span class="stamp ${ltvStampCls}">${fmtNum(s.y10LtvPct, 1)}%</span></td>
+            <td>
+              <div class="btn-row" style="justify-content:center;">
+                <button type="button" class="btn btn-sm btn-secondary" onclick="loadSavedScenario(${idx})">載回</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="deleteSavedScenario(${idx})">移除</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function saveCurrentScenario() {
+      const p = readCalculatorParams();
+      const sim = runSimulation(p);
+      const nameInput = document.getElementById('input-scenario-name');
+      const rawName = nameInput ? nameInput.value.trim() : '';
+      const finalName = rawName || `自訂情境 #${savedScenarios.length + 1}`;
+
+      savedScenarios.unshift({
+        name: finalName,
+        params: p,
+        summary: sim.summary
+      });
+      if (savedScenarios.length > 10) savedScenarios.pop();
+
+      const fb = document.getElementById('calc-action-feedback');
+      if (fb) fb.textContent = `已儲存「${finalName}」至下方對照清單。`;
+
+      renderScenarioTracker();
+      savePersistedState();
+    }
+
+    function seedDefaultComparison() {
+      const s1Params = { annualPremium: 100, growthRate: 5.5, loanRate: 3.25, ltvLimit: 70, y2Pct: 60, y3Pct: 66.7, strategy: 'retrieve' };
+      const s2Params = { annualPremium: 100, growthRate: 5.5, loanRate: 4.75, ltvLimit: 70, y2Pct: 60, y3Pct: 66.7, strategy: 'pay_interest' };
+      savedScenarios = [
+        { name: `基準利率＋本金取回 (3.25%)`, params: s1Params, summary: runSimulation(s1Params).summary },
+        { name: `升息壓力＋現金繳息 (4.75%)`, params: s2Params, summary: runSimulation(s2Params).summary }
+      ];
+      renderScenarioTracker();
+      savePersistedState();
+    }
+
+    function loadSavedScenario(idx) {
+      const item = savedScenarios[idx];
+      if (!item) return;
+      applyParamsToInputs(item.params);
+      const nameInput = document.getElementById('input-scenario-name');
+      if (nameInput) nameInput.value = item.name;
+      updateCalculator();
+      const fb = document.getElementById('calc-action-feedback');
+      if (fb) fb.textContent = `已載回「${item.name}」。`;
+    }
+
+    function deleteSavedScenario(idx) {
+      savedScenarios.splice(idx, 1);
+      renderScenarioTracker();
+      savePersistedState();
+    }
+
+    function clearAllScenarios(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再按一次確認清除';
+        return;
+      }
+      savedScenarios = [];
+      btn.dataset.armed = 'false';
+      btn.textContent = '清除全部紀錄';
+      renderScenarioTracker();
+      savePersistedState();
+    }
+
+    function exportCalculatorCsv() {
+      const p = readCalculatorParams();
+      const sim = runSimulation(p);
+      const header = `保單年度,原定保費(萬),自備資金(萬),當年借還(萬),期末保單價值(萬),可借上限(萬),累計借款(萬),淨留存本金(萬),保單淨值(萬),資金槓桿(倍),借貸比(%)\n`;
+      const lines = sim.rows.map(function (r) {
+        return [
+          `第${r.year}年`,
+          r.scheduledPrem.toFixed(1),
+          r.oop.toFixed(1),
+          r.loanChange.toFixed(1),
+          r.policyValue.toFixed(1),
+          r.maxLoanable.toFixed(1),
+          r.loanBalance.toFixed(1),
+          r.netRetained.toFixed(1),
+          r.netEquity.toFixed(1),
+          r.leverage.toFixed(2),
+          r.ltvActualPct.toFixed(1)
+        ].join(',');
+      }).join('\n');
+      const csvContent = `\uFEFF${header}${lines}`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'chubb_meilihong_leverage_simulation.csv'
+        });
+      } else {
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'chubb_meilihong_leverage_simulation.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      const fb = document.getElementById('calc-action-feedback');
+      if (fb) fb.textContent = `已產生 10 年期試算明細 CSV 檔案。`;
+    }
+
+    async function savePersistedState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          activeFlowStep: activeFlowStep,
+          activeDashboardMode: activeDashboardMode,
+          calculatorParams: readCalculatorParams(),
+          savedScenarios: savedScenarios
+        });
+      } catch (e) {
+        // Ignore persistence errors silently in non-hosted previews
+      }
+    }
+
+    /* =========================================================================
+       8. Scroll Reveal & Initialization
+       ========================================================================= */
+    function initScrollReveals() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(function (el) { obs.observe(el); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const state = await window.notebookAppApi.getAppState();
+          if (state) {
+            if (typeof state.activeFlowStep === 'number') activeFlowStep = state.activeFlowStep;
+            if (typeof state.activeDashboardMode === 'string') activeDashboardMode = state.activeDashboardMode;
+            if (state.calculatorParams) applyParamsToInputs(state.calculatorParams);
+            if (Array.isArray(state.savedScenarios)) savedScenarios = state.savedScenarios;
+          }
+        } catch (e) {
+          // Proceed with defaults if getAppState fails
+        }
+      }
+
+      selectFlowStep(activeFlowStep);
+      setSpreadScenario('base');
+      setLtvStage('y3');
+      renderStaircase();
+      setDashboardMode(activeDashboardMode);
+      updateCalculator();
+      renderScenarioTracker();
+      initScrollReveals();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

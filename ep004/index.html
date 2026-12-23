@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>ETF 配息二代健保補充保費與稅後報酬互動指南</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --input-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-tint: #e8f0f3;
+      --tertiary: #785008;
+      --tertiary-tint: #f5e6c4;
+      --error: #b42318;
+      --error-tint: #fdecec;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-tint: #e8f3ee;
+      --warning: #b36b00;
+      --warning-tint: #fdf3e1;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (CJK first per non-Latin rules) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.1rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Reading column constraint for prose */
+    .prose-col {
+      max-width: 68ch;
+    }
+
+    /* Briefing Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .dossier-meta-sep {
+      color: var(--outline-variant);
+      margin: 0 var(--space-xs);
+    }
+
+    h1.title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 64ch;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Quick TOC Anchor Strip */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+    }
+
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .chapter-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Hero KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-card--accent {
+      border-top: 3px solid var(--secondary);
+    }
+
+    .figure-card--warn {
+      border-top: 3px solid var(--data-4);
+    }
+
+    .figure-card .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      line-height: 1.2;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-card .sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.45;
+    }
+
+    /* Narrative Two-Column & Asymmetric Layouts */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-layout--balanced {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    /* Interactive Diagram & Chart Frames */
+    .visual-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .visual-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+
+    .visual-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .visual-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Controls: Segmented Tabs & Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid var(--input-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn--primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn--active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .btn--active:hover:not(:disabled) {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    .btn--danger {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .btn--danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .btn--sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* Callout / Aside Box (Briefing Style #5) */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    .aside-box--gold {
+      border-top-color: var(--primary-container);
+      background: var(--tertiary-tint);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.125rem var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .tag--safe {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+
+    .tag--taxed {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    .tag--gold {
+      background: var(--tertiary-tint);
+      color: var(--tertiary);
+    }
+
+    .tag--info {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+
+    /* Interactive SVG Container */
+    .svg-stage {
+      width: 100%;
+      overflow: hidden;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-interactive-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .svg-interactive-node:hover {
+      opacity: 0.88;
+    }
+
+    /* Chart Container (Explicit min-height per defensive_js.md) */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      height: 340px;
+    }
+
+    .chart-box--compact {
+      min-height: 260px;
+      height: 280px;
+    }
+
+    /* Case Cards Grid */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .case-card {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .case-card:hover {
+      border-color: var(--secondary);
+    }
+
+    .case-card--selected {
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+      background: var(--secondary-tint);
+    }
+
+    /* Form Controls & Dual-Sync Sliders */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+
+    .field-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    .input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--input-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    select {
+      padding-right: var(--space-lg);
+    }
+
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--secondary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    /* Tables (Briefing Style) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    thead th {
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    thead th.num, tbody td.num, tfoot td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background: var(--background);
+    }
+
+    tfoot td {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      font-weight: 700;
+      border-top: var(--section-rule);
+    }
+
+    /* Proportion Bars */
+    .stack-bar {
+      display: flex;
+      width: 100%;
+      height: 14px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container-high);
+    }
+
+    .stack-seg-1 { background: var(--data-1); }
+    .stack-seg-2 { background: var(--data-2); }
+    .stack-seg-3 { background: var(--data-3); }
+    .stack-seg-4 { background: var(--data-context); }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+
+    /* Strategy Matrix Grid */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .strategy-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .strategy-card--recommended {
+      border-color: var(--secondary);
+      border-top: 4px solid var(--primary-container);
+    }
+
+    /* Status / Inline Feedback Message */
+    .inline-msg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      margin-top: var(--space-sm);
+    }
+
+    .inline-msg--error {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+
+    .inline-msg--success {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border: 1px solid var(--positive);
+    }
+
+    .inline-msg--info {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+    }
+
+    /* Container Queries for Calculator Panel */
+    .calc-container {
+      container-type: inline-size;
+    }
+
+    @container (min-width: 720px) {
+      .calc-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: var(--space-lg);
+        align-items: start;
+      }
+    }
+
+    @container (max-width: 719px) {
+      .calc-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+    }
+
+    /* Section Reveal Animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    /* Source Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .split-layout,
+      .split-layout--balanced {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+      .visual-panel {
+        padding: var(--space-md);
+      }
+      .input-pair {
+        grid-template-columns: minmax(0, 1fr) 82px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- ==================== HERO & CORE THESIS ==================== -->
+    <header id="sec-overview">
+      <div class="dossier-bar">
+        <span class="dossier-pill">BRIEFING</span>
+        <span class="dossier-meta">ETF 現金流與稅務結構指南 <span class="dossier-meta-sep">/</span> 二代健保補充保費實務解析</span>
+      </div>
+
+      <h1 class="title">ETF 配息被扣二代健保補充保費，到底怎麼算？</h1>
+      <p class="standfirst">
+        每次配息都被扣錢嗎？其實只要掌握「單筆、股利所得、2.11%」三個核心規則，你就會發現：真正影響長期財富的往往不是幾百元的補充保費，而是綜合所得稅與衝動換股的隱性成本。
+      </p>
+
+      <nav class="chapter-nav" aria-label="章節快速導覽">
+        <button type="button" class="chapter-link" onclick="scrollToSection('sec-rules')">
+          <span class="index-num">01</span> 互動規則圖解：單筆與配息組成
+        </button>
+        <button type="button" class="chapter-link" onclick="scrollToSection('sec-dashboard')">
+          <span class="index-num">02</span> 統計模式與冰山對比主頁
+        </button>
+        <button type="button" class="chapter-link" onclick="scrollToSection('sec-calculator')">
+          <span class="index-num">03</span> 情境試算機與稅務健檢追蹤器
+        </button>
+        <button type="button" class="chapter-link" onclick="scrollToSection('sec-strategy')">
+          <span class="index-num">04</span> 四大應對策略與稅後決策
+        </button>
+      </nav>
+
+      <div class="kpi-grid">
+        <div class="figure-card figure-card--accent">
+          <span class="label">補充保費扣繳率</span>
+          <div class="value">2.11%</div>
+          <div class="sub">僅針對單筆達到門檻的「股利所得」部分計收，並非全額配息。</div>
+        </div>
+        <div class="figure-card">
+          <span class="label">關鍵計算基準</span>
+          <div class="value">同檔 · 同次</div>
+          <div class="sub">單筆獨立計算，不會把全年或不同 ETF 的配息全部加總合併。</div>
+        </div>
+        <div class="figure-card">
+          <span class="label">門檻觸發張數變化</span>
+          <div class="value">40張 → 25張</div>
+          <div class="sub">每股配息從 0.5 元拉高至 0.8–1 元以上，使更多投資人跨過門檻。</div>
+        </div>
+        <div class="figure-card figure-card--warn">
+          <span class="label">真正的大宗稅負</span>
+          <div class="value">20% – 40%</div>
+          <div class="sub">高所得族的綜合所得稅邊際稅率，金額遠大於 2.11% 補充保費。</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== CHAPTER 01: INTERACTIVE VISUAL GUIDE ==================== -->
+    <section id="sec-rules" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">GUIDE 01</span>
+        <span class="dossier-meta">規則運作透視 <span class="dossier-meta-sep">/</span> 單筆認定與配息組成解剖</span>
+      </div>
+
+      <h2 class="section-title">先看懂兩個關鍵過濾網：為何「總配息」不等於「要被扣的錢」？</h2>
+      <div class="prose-col">
+        <p>
+          很多人誤以為一整年領到的 ETF 配息加總超過門檻就會被扣款，其實法規看的是<strong>「同一檔 ETF、同一次配息」</strong>。更關鍵的是，ETF 發給你的現金由四種不同性質的資金組成，真正會進入二代健保與所得稅計算的，只有<strong>「股利所得」</strong>那一塊。
+        </p>
+      </div>
+
+      <div class="split-layout--balanced split-layout" style="margin-top: var(--space-lg);">
+        <!-- Interactive Visual 1: Single-Payout Gate SVG -->
+        <div class="visual-panel">
+          <div class="visual-header">
+            <div>
+              <h3 class="visual-title">圖解一：「單筆獨立計算」分流閘門</h3>
+              <div class="visual-subtitle">點擊切換迷思與實務規則，觀察 A、B、C 三檔 ETF 的扣費判定</div>
+            </div>
+            <div class="btn-group" role="group" aria-label="單筆計算模式切換">
+              <button type="button" id="btn-gate-real" class="btn btn--sm btn--active" onclick="setGateMode('real')">實務規則：單筆獨立</button>
+              <button type="button" id="btn-gate-myth" class="btn btn--sm" onclick="setGateMode('myth')">常見誤解：全部加總</button>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 560 320" role="img" aria-label="ETF 單筆獨立計算與誤解加總比較圖解">
+              <!-- Grid background lines -->
+              <line x1="20" y1="260" x2="540" y2="260" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <text x="24" y="24" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="12" font-weight="600">三檔 ETF 同季股利所得合計：45,000 元</text>
+
+              <!-- Threshold Line (20,000) -->
+              <line id="gate-threshold-line" x1="265" y1="45" x2="265" y2="250" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="5 4" />
+              <rect x="200" y="34" width="130" height="22" rx="3" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1" />
+              <text x="265" y="49" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="11" font-weight="600">單筆門檻 20,000 元</text>
+
+              <!-- ETF A Stream -->
+              <g class="svg-interactive-node" onclick="selectGateEtf('A')">
+                <rect x="24" y="72" width="130" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+                <text x="36" y="91" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="700">A 檔 ETF</text>
+                <text x="36" y="108" fill="var(--secondary)" font-family="var(--font-label)" font-size="12">股利 18,000 元</text>
+                <path id="path-a" d="M 154 94 L 365 94" stroke="var(--positive)" stroke-width="3" fill="none" />
+                <rect id="badge-a" x="372" y="76" width="164" height="36" rx="4" fill="var(--positive-tint)" stroke="var(--positive)" stroke-width="1.5" />
+                <text id="text-a" x="454" y="99" text-anchor="middle" fill="var(--positive)" font-family="var(--font-body)" font-size="12" font-weight="700">未達門檻 · 免扣 (0元)</text>
+              </g>
+
+              <!-- ETF B Stream -->
+              <g class="svg-interactive-node" onclick="selectGateEtf('B')">
+                <rect x="24" y="134" width="130" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.5" />
+                <text x="36" y="153" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="700">B 檔 ETF</text>
+                <text x="36" y="170" fill="var(--error)" font-family="var(--font-label)" font-size="12">股利 22,000 元</text>
+                <path id="path-b" d="M 154 156 L 365 156" stroke="var(--data-4)" stroke-width="3.5" fill="none" />
+                <rect id="badge-b" x="372" y="138" width="164" height="36" rx="4" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1.5" />
+                <text id="text-b" x="454" y="161" text-anchor="middle" fill="var(--error)" font-family="var(--font-body)" font-size="12" font-weight="700">達門檻 · 扣 2.11% (464元)</text>
+              </g>
+
+              <!-- ETF C Stream -->
+              <g class="svg-interactive-node" onclick="selectGateEtf('C')">
+                <rect x="24" y="196" width="130" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+                <text x="36" y="215" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="700">C 檔 ETF</text>
+                <text x="36" y="232" fill="var(--secondary)" font-family="var(--font-label)" font-size="12">股利 5,000 元</text>
+                <path id="path-c" d="M 154 218 L 365 218" stroke="var(--positive)" stroke-width="2" fill="none" />
+                <rect id="badge-c" x="372" y="200" width="164" height="36" rx="4" fill="var(--positive-tint)" stroke="var(--positive)" stroke-width="1.5" />
+                <text id="text-c" x="454" y="223" text-anchor="middle" fill="var(--positive)" font-family="var(--font-body)" font-size="12" font-weight="700">未達門檻 · 免扣 (0元)</text>
+              </g>
+
+              <!-- Myth Overlay Group (Hidden in Real mode) -->
+              <g id="myth-overlay" style="display: none;">
+                <rect x="190" y="72" width="146" height="168" rx="6" fill="var(--tertiary-tint)" stroke="var(--tertiary)" stroke-width="2" />
+                <text x="263" y="138" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-body)" font-size="13" font-weight="700">誤解：三檔加總</text>
+                <text x="263" y="158" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="14" font-weight="700">45,000 元</text>
+                <text x="263" y="178" text-anchor="middle" fill="var(--error)" font-family="var(--font-body)" font-size="12">誤以為全額扣 950 元</text>
+              </g>
+
+              <!-- Bottom Summary Bar -->
+              <rect x="24" y="270" width="512" height="36" rx="4" fill="var(--surface-container)" />
+              <text id="gate-summary-text" x="38" y="293" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">
+                實務結果：三檔合計 45,000 元，但僅 B 檔需扣繳 464 元（其餘兩檔完全免扣）。
+              </text>
+            </svg>
+          </div>
+          <div id="gate-detail-caption" class="aside-box" style="margin-top: var(--space-md);">
+            <strong>點擊上方任一 ETF 卡片或切換模式：</strong>即使同一天收到 A、B、C 三檔配息共 45,000 元，券商與銀行仍是逐檔獨立判斷是否達標。
+          </div>
+        </div>
+
+        <!-- Interactive Visual 2: Dividend Composition Anatomy SVG -->
+        <div class="visual-panel">
+          <div class="visual-header">
+            <div>
+              <h3 class="visual-title">圖解二：ETF 配息四大組成解剖圖</h3>
+              <div class="visual-subtitle">總配息 25,000 元時，不同組成比例如何決定扣費與否</div>
+            </div>
+            <div class="btn-group" role="group" aria-label="配息組成情境預設">
+              <button type="button" id="btn-comp-high" class="btn btn--sm btn--active" onclick="setCompPreset('high')">95% 高股利型</button>
+              <button type="button" id="btn-comp-mid" class="btn btn--sm" onclick="setCompPreset('mid')">80% 平衡型</button>
+              <button type="button" id="btn-comp-eq" class="btn btn--sm" onclick="setCompPreset('eq')">45% 高平準金型</button>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 560 320" role="img" aria-label="ETF 配息四大來源組成結構與課稅比例互動圖">
+              <text x="20" y="26" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="12" font-weight="600">假設單次總配息固定為 25,000 元 · 點擊各區塊看說明</text>
+
+              <!-- Stacked Horizontal Anatomy Bar -->
+              <g id="comp-bars">
+                <rect id="comp-rect-div" x="20" y="48" width="494" height="58" rx="3" fill="var(--data-4)" class="svg-interactive-node" onclick="explainCompPart('div')" />
+                <rect id="comp-rect-int" x="514" y="48" width="10" height="58" rx="0" fill="var(--data-2)" class="svg-interactive-node" onclick="explainCompPart('int')" />
+                <rect id="comp-rect-cap" x="524" y="48" width="10" height="58" rx="0" fill="var(--data-3)" class="svg-interactive-node" onclick="explainCompPart('cap')" />
+                <rect id="comp-rect-eq" x="534" y="48" width="6" height="58" rx="3" fill="var(--data-context)" class="svg-interactive-node" onclick="explainCompPart('eq')" />
+              </g>
+
+              <!-- Threshold marker on 520px scale (20,000 / 25,000 = 80% -> x = 20 + 520 * 0.8 = 436) -->
+              <line x1="436" y1="40" x2="436" y2="122" stroke="var(--on-surface)" stroke-width="2" />
+              <text x="436" y="136" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">20,000 元門檻線 (80%)</text>
+
+              <!-- Funnel to Tax & NHI Check -->
+              <path d="M 140 112 L 140 164" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 3" />
+              <rect x="20" y="166" width="250" height="86" rx="5" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1.5" />
+              <text x="34" y="190" fill="var(--error)" font-family="var(--font-body)" font-size="13" font-weight="700">計入補充保費與所得稅</text>
+              <text id="comp-taxable-val" x="34" y="216" fill="var(--on-surface)" font-family="var(--font-label)" font-size="17" font-weight="700">股利所得：23,750 元</text>
+              <text id="comp-nhi-status" x="34" y="238" fill="var(--error)" font-family="var(--font-body)" font-size="12" font-weight="600">已達門檻 · 需扣 2.11% 約 501 元</text>
+
+              <rect x="290" y="166" width="250" height="86" rx="5" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="304" y="190" fill="var(--secondary)" font-family="var(--font-body)" font-size="13" font-weight="700">不計入補充保費</text>
+              <text id="comp-exempt-val" x="304" y="216" fill="var(--on-surface)" font-family="var(--font-label)" font-size="17" font-weight="700">非股利來源：1,250 元</text>
+              <text x="304" y="238" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">包含資本利得、收益平準金、利息等</text>
+
+              <!-- Legend row inside SVG -->
+              <rect x="20" y="276" width="12" height="12" rx="2" fill="var(--data-4)" />
+              <text x="38" y="286" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12">股利所得</text>
+              <rect x="115" y="276" width="12" height="12" rx="2" fill="var(--data-2)" />
+              <text x="133" y="286" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12">利息所得</text>
+              <rect x="210" y="276" width="12" height="12" rx="2" fill="var(--data-3)" />
+              <text x="228" y="286" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12">資本利得</text>
+              <rect x="305" y="276" width="12" height="12" rx="2" fill="var(--data-context)" />
+              <text x="323" y="286" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12">收益平準金（本金返還）</text>
+            </svg>
+          </div>
+          <div id="comp-explain-box" class="aside-box" style="margin-top: var(--space-md);">
+            <strong>股利所得（應稅與扣費核心）：</strong>來自成分股發放的現金股利，同時計入二代健保補充保費門檻與個人綜合所得稅。點擊圖上方色塊可切換解說四種成分。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 02: DATA DASHBOARD & PATTERNS ==================== -->
+    <section id="sec-dashboard" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">DASHBOARD 02</span>
+        <span class="dossier-meta">關鍵統計與模式探索 <span class="dossier-meta-sep">/</span> 門檻轉折點與稅負結構對比</span>
+      </div>
+
+      <h2 class="section-title">為什麼近年越來越多人被扣？數據揭示兩大結構性真相</h2>
+      <div class="prose-col">
+        <p>
+          過去每股配息 0.5 元時，往往需要持有 40 張以上才會觸及門檻；但現在不少高股息 ETF 單次配息拉高到 0.8 元甚至 1 元以上，約 25 張左右就會跨過線。更值得警惕的是，當你放大年度視野比較「補充保費」與「所得稅」，兩者的量級完全不在同一個檔次。
+        </p>
+      </div>
+
+      <!-- Real Cases Explorer (3 Source Cases) -->
+      <div style="margin-top: var(--space-lg);">
+        <h3 class="card-title">來源三大實際案例探索（點擊案例可同步載入下方門檻圖表與算式）</h3>
+        <div class="case-grid" style="margin-top: var(--space-sm);">
+          <button type="button" id="case-btn-1" class="case-card case-card--selected" onclick="selectSourceCase(1)">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+              <span class="index-num">案例 01 · 0056 實例</span>
+              <span class="tag tag--safe">免扣補充保費</span>
+            </div>
+            <div class="mono-num" style="font-size: 1.35rem; font-weight: 700;">股利所得 16,800 元</div>
+            <div style="font-size: 0.9rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              30 張（30,000 股）× 每股 0.7 元 = 總配息 21,000 元，但股利佔比僅 80%，未達 20,000 元門檻。
+            </div>
+          </button>
+
+          <button type="button" id="case-btn-2" class="case-card" onclick="selectSourceCase(2)">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+              <span class="index-num">案例 02 · 門檻邊緣</span>
+              <span class="tag tag--safe">依然免扣</span>
+            </div>
+            <div class="mono-num" style="font-size: 1.35rem; font-weight: 700;">股利所得 19,760 元</div>
+            <div style="font-size: 0.9rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              26 張（26,000 股）× 每股 0.8 元 = 總配息 20,800 元，即使股利佔比 95%，仍低於門檻 240 元。
+            </div>
+          </button>
+
+          <button type="button" id="case-btn-3" class="case-card" onclick="selectSourceCase(3)">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+              <span class="index-num">案例 03 · 跨越門檻</span>
+              <span class="tag tag--taxed">扣除約 481 元</span>
+            </div>
+            <div class="mono-num" style="font-size: 1.35rem; font-weight: 700;">股利所得 22,800 元</div>
+            <div style="font-size: 0.9rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              30 張（30,000 股）× 每股 0.8 元 = 總配息 24,000 元，股利佔比 95% 達門檻，扣 22,800 × 2.11%。
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard Charts Split -->
+      <div class="split-layout--balanced split-layout" style="margin-top: var(--space-lg);">
+        <!-- Chart 1: Payout vs Shares Threshold Explorer -->
+        <div class="visual-panel">
+          <div class="visual-header">
+            <div>
+              <h3 class="visual-title">單次配息金額 × 持有張數 門檻突破曲線</h3>
+              <div class="visual-subtitle">觀察股利所得比例如何改變觸發扣繳的張數臨界點（虛線為 20,000 元門檻）</div>
+            </div>
+          </div>
+
+          <div class="control-grid" style="margin-bottom: var(--space-md);">
+            <div class="field">
+              <label for="dash-div-ratio">
+                <span>股利所得佔比</span>
+                <span id="dash-div-ratio-label" class="field-hint">95%</span>
+              </label>
+              <input type="range" id="dash-div-ratio" min="40" max="100" step="5" value="95" oninput="updateThresholdChart(this.value)">
+            </div>
+            <div class="field">
+              <label for="dash-payout-select">
+                <span>比較每股配息水準</span>
+                <span class="field-hint">歷史 0.5元 vs 近年高配息</span>
+              </label>
+              <select id="dash-payout-select" onchange="updateThresholdChart()">
+                <option value="all">同時顯示 0.5 / 0.7 / 0.8 / 1.0 元曲線</option>
+                <option value="0.8">聚焦 0.8 元（案例二、三水準）</option>
+                <option value="0.7">聚焦 0.7 元（案例一 0056 水準）</option>
+                <option value="1.0">聚焦 1.0 元（高配息水準）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="thresholdChart"></canvas>
+          </div>
+          <div id="threshold-insight" class="aside-box" style="margin-top: var(--space-md);">
+            在 <strong>95% 股利佔比</strong>下：每股配 0.5 元需達 <strong>42.1 張</strong>才被扣；每股配 0.8 元只要 <strong>26.3 張</strong>；每股配 1.0 元更只需 <strong>21.1 張</strong>。
+          </div>
+        </div>
+
+        <!-- Visual 3 + Chart 2: Tax vs NHI Iceberg Interactive Explorer -->
+        <div class="visual-panel">
+          <div class="visual-header">
+            <div>
+              <h3 class="visual-title">圖解三：真正的大魔王「所得稅 vs 補充保費」冰山圖</h3>
+              <div class="visual-subtitle">來源基準案例：年配息 50 萬元（其中股利所得 40 萬元）</div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: var(--space-md);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 0.875rem; font-weight: 600;">
+              <span>調整你的綜合所得稅邊際稅率</span>
+              <span id="iceberg-tax-label" class="field-hint">30%（來源範例）</span>
+            </div>
+            <div class="btn-group" role="group" aria-label="所得稅邊際稅率選擇">
+              <button type="button" class="btn btn--sm tax-rate-btn" data-rate="5" onclick="setIcebergTaxRate(5)">5%</button>
+              <button type="button" class="btn btn--sm tax-rate-btn" data-rate="12" onclick="setIcebergTaxRate(12)">12%</button>
+              <button type="button" class="btn btn--sm tax-rate-btn" data-rate="20" onclick="setIcebergTaxRate(20)">20%</button>
+              <button type="button" class="btn btn--sm tax-rate-btn btn--active" data-rate="30" onclick="setIcebergTaxRate(30)">30%</button>
+              <button type="button" class="btn btn--sm tax-rate-btn" data-rate="40" onclick="setIcebergTaxRate(40)">40%</button>
+            </div>
+          </div>
+
+          <!-- Custom Interactive SVG Iceberg Visualization -->
+          <div class="svg-stage" style="margin-bottom: var(--space-md);">
+            <svg viewBox="0 0 540 245" role="img" aria-label="補充保費與綜合所得稅比例冰山圖解">
+              <!-- Sky & Water split -->
+              <rect x="0" y="0" width="540" height="72" fill="var(--surface-container-low)" />
+              <rect x="0" y="72" width="540" height="173" fill="var(--secondary-tint)" />
+              <line x1="0" y1="72" x2="540" y2="72" stroke="var(--secondary)" stroke-width="2" />
+              <text x="14" y="64" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">水面之上：大家最在意的成本</text>
+              <text x="14" y="90" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">水面之下：真正吃掉報酬的大宗成本</text>
+
+              <!-- Tip of Iceberg: NHI 2.11% -->
+              <polygon points="240,72 265,30 292,72" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.5" />
+              <line x1="278" y1="44" x2="345" y2="34" stroke="var(--on-surface)" stroke-width="1" />
+              <text x="352" y="34" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">二代健保補充保費 (2.11%)</text>
+              <text id="svg-nhi-cost" x="352" y="52" fill="var(--tertiary)" font-family="var(--font-label)" font-size="13" font-weight="700">最多約 8,440 元 / 年</text>
+
+              <!-- Submerged Iceberg: Income Tax (dynamically scaled polygon) -->
+              <polygon id="svg-iceberg-body" points="168,72 364,72 405,158 266,225 135,148" fill="var(--data-1)" opacity="0.9" stroke="var(--on-surface)" stroke-width="1.5" />
+              <text x="266" y="132" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-body)" font-size="13" font-weight="700">股利綜合所得稅</text>
+              <text id="svg-tax-cost" x="266" y="156" text-anchor="middle" fill="var(--primary-container)" font-family="var(--font-label)" font-size="18" font-weight="700">約 120,000 元 / 年</text>
+              <text id="svg-tax-ratio" x="266" y="178" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="11">所得稅是補充保費的 14.2 倍</text>
+            </svg>
+          </div>
+
+          <div class="aside-box aside-box--gold">
+            <span id="iceberg-summary-text">
+              以年配息 50 萬（股利所得 40 萬）、邊際稅率 30% 計算：綜所稅高達 <strong>120,000 元</strong>，即使每筆都被扣 2.11% 也僅 <strong>8,440 元</strong>，兩者相差超過 14 倍！
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 03: CALCULATOR & PORTFOLIO TRACKER ==================== -->
+    <section id="sec-calculator" class="reveal-section calc-container">
+      <div class="dossier-bar">
+        <span class="dossier-pill">WORKBENCH 03</span>
+        <span class="dossier-meta">互動情境試算機與稅務健檢 <span class="dossier-meta-sep">/</span> 測試你的實際持股部位</span>
+      </div>
+
+      <h2 class="section-title">算算看你會被扣多少：單筆情境模擬 ＋ 年底 ETF 稅務健檢</h2>
+      <div class="prose-col">
+        <p>
+          輸入你的持有張數、單次配息與配息組成，即時測試距離 20,000 元門檻還有多少空間；接著在下方建立你的個人 ETF 清單，模擬作者建議的「年底投資稅務健檢」，並支援一鍵匯出 CSV 報表（你的操作紀錄會自動保存）。
+        </p>
+      </div>
+
+      <!-- Part A: Single-Payout Interactive Simulator -->
+      <div class="visual-panel" style="margin-top: var(--space-lg);">
+        <div class="visual-header">
+          <div>
+            <h3 class="visual-title">Part A｜單筆 ETF 配息與稅後實領試算機</h3>
+            <div class="visual-subtitle">調整張數、配息與組成，或點擊下方預設情境快速比較</div>
+          </div>
+          <div class="btn-group" role="group" aria-label="單筆情境預設">
+            <button type="button" class="btn btn--sm" onclick="loadSimPreset('case1')">套用案例一 (0056)</button>
+            <button type="button" class="btn btn--sm" onclick="loadSimPreset('case2')">套用案例二 (26張)</button>
+            <button type="button" class="btn btn--sm" onclick="loadSimPreset('case3')">套用案例三 (30張)</button>
+            <button type="button" class="btn btn--sm" onclick="loadSimPreset('whale')">高所得大戶 (100張)</button>
+          </div>
+        </div>
+
+        <div class="calc-split">
+          <!-- Inputs Column -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="field">
+              <label for="sim-shares-num">
+                <span>持有張數（1 張 = 1,000 股）</span>
+                <span id="sim-shares-shares-label" class="field-hint">30,000 股</span>
+              </label>
+              <div class="input-pair">
+                <input type="range" id="sim-shares-slider" min="1" max="200" step="1" value="30" oninput="syncFromSliderShares(this.value)">
+                <input type="number" id="sim-shares-num" min="1" max="5000" step="1" value="30" oninput="syncFromNumberShares(this.value)">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="sim-dps-num">
+                <span>本次每股配息金額（元）</span>
+                <span class="field-hint">常見範圍 0.1 – 2.5 元</span>
+              </label>
+              <div class="input-pair">
+                <input type="range" id="sim-dps-slider" min="0.05" max="2.50" step="0.05" value="0.80" oninput="syncFromSliderDps(this.value)">
+                <input type="number" id="sim-dps-num" min="0.01" max="20" step="0.01" value="0.80" oninput="syncFromNumberDps(this.value)">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="sim-divpct-num">
+                <span>股利所得佔比（%）<span class="field-hint">計入補充保費與所得稅</span></span>
+                <span id="sim-otherpct-label" class="field-hint">其餘 5% 非股利</span>
+              </label>
+              <div class="input-pair">
+                <input type="range" id="sim-divpct-slider" min="0" max="100" step="1" value="95" oninput="syncFromSliderDivPct(this.value)">
+                <input type="number" id="sim-divpct-num" min="0" max="100" step="1" value="95" oninput="syncFromNumberDivPct(this.value)">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="sim-tax-select">
+                <span>個人綜合所得稅邊際稅率</span>
+                <span class="field-hint">預估該筆股利所得衍生稅負</span>
+              </label>
+              <select id="sim-tax-select" onchange="updateSimulator()">
+                <option value="0">0%（免稅或未達起徵點）</option>
+                <option value="5">5% 稅率級距</option>
+                <option value="12">12% 稅率級距</option>
+                <option value="20" selected>20% 稅率級距</option>
+                <option value="30">30% 稅率級距（高所得族）</option>
+                <option value="40">40% 稅率級距（最高級距）</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Outputs Column -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="figure-card" id="sim-status-card" style="border-top: 4px solid var(--error);">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="label">單筆門檻判定結果</span>
+                <span id="sim-badge" class="tag tag--taxed">達門檻 · 需扣 2.11%</span>
+              </div>
+              <div class="value" id="sim-nhi-fee">481 元</div>
+              <div class="sub" id="sim-threshold-gap">
+                本次股利所得 22,800 元，已超過門檻 2,800 元。
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-sm);">
+              <div class="figure-card">
+                <span class="label">本次總配息</span>
+                <div class="value" style="font-size: 1.35rem;" id="sim-gross">24,000 元</div>
+                <div class="sub" id="sim-div-amt">其中股利所得 22,800 元</div>
+              </div>
+              <div class="figure-card">
+                <span class="label">預估綜所稅（單筆）</span>
+                <div class="value" style="font-size: 1.35rem;" id="sim-income-tax">4,560 元</div>
+                <div class="sub" id="sim-tax-note">依 20% 邊際稅率試算</div>
+              </div>
+            </div>
+
+            <div class="figure-card" style="background: var(--surface-container);">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <span class="label">扣除保費與預估稅負後實領</span>
+                <span id="sim-keep-rate" class="mono-num" style="font-size: 0.875rem; font-weight: 700; color: var(--positive);">留存率 79.0%</span>
+              </div>
+              <div class="value" id="sim-net">18,959 元</div>
+
+              <div class="stack-bar" style="margin-top: var(--space-sm);" aria-label="實領金額與稅費比例條">
+                <div id="bar-net" class="stack-seg-3" style="width: 79%;"></div>
+                <div id="bar-tax" class="stack-seg-1" style="width: 19%;"></div>
+                <div id="bar-nhi" class="stack-seg-2" style="width: 2%;"></div>
+              </div>
+              <div class="legend-row">
+                <span class="legend-item"><span class="legend-swatch" style="background: var(--data-3);"></span>實領現金</span>
+                <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span>預估所得稅</span>
+                <span class="legend-item"><span class="legend-swatch" style="background: var(--data-2);"></span>2.11% 補充保費</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Annual Portfolio Tax Health-Check Tracker -->
+      <div class="visual-panel" style="margin-top: var(--space-lg);">
+        <div class="visual-header">
+          <div>
+            <h3 class="visual-title">Part B｜年底「投資稅務健檢」ETF 組合追蹤器</h3>
+            <div class="visual-subtitle">整理所有 ETF 的配息來源、股利比例、補充保費與年度所得稅，測試分散持股與錯開月份效果</div>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn--sm" onclick="loadPortfolioScenario('concentrated')">情境：集中單一檔 (500萬)</button>
+            <button type="button" class="btn btn--sm" onclick="loadPortfolioScenario('diversified')">情境：分散三檔錯開月份</button>
+            <button type="button" class="btn btn--sm" onclick="exportPortfolioCsv()">匯出健檢報表 (CSV)</button>
+            <button type="button" id="btn-reset-portfolio" class="btn btn--sm btn--danger" onclick="resetPortfolioConfirm(this)">清空追蹤清單</button>
+          </div>
+        </div>
+
+        <!-- Add New ETF Form -->
+        <div class="aside-box" style="margin-bottom: var(--space-lg);">
+          <div style="font-weight: 700; margin-bottom: var(--space-sm);">新增一檔 ETF 到健檢清單</div>
+          <div class="control-grid">
+            <div class="field">
+              <label for="add-etf-name">ETF 名稱／代號</label>
+              <input type="text" id="add-etf-name" value="00878 國泰永續高股息" maxlength="30">
+            </div>
+            <div class="field">
+              <label for="add-etf-shares">持有張數</label>
+              <input type="number" id="add-etf-shares" min="1" max="5000" value="35">
+            </div>
+            <div class="field">
+              <label for="add-etf-dps">每次每股配息 (元)</label>
+              <input type="number" id="add-etf-dps" min="0.01" max="20" step="0.01" value="0.55">
+            </div>
+            <div class="field">
+              <label for="add-etf-freq">配息頻率</label>
+              <select id="add-etf-freq">
+                <option value="4-q1" selected>季配 (2 / 5 / 8 / 11 月)</option>
+                <option value="4-q2">季配 (1 / 4 / 7 / 10 月)</option>
+                <option value="4-q3">季配 (3 / 6 / 9 / 12 月)</option>
+                <option value="12-m">月配 (每月領息)</option>
+                <option value="2-h">半年配 (6 / 12 月)</option>
+                <option value="1-y">年配 (10 月)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="add-etf-divpct">股利所得比例 (%)</label>
+              <input type="number" id="add-etf-divpct" min="0" max="100" value="85">
+            </div>
+            <div class="field">
+              <button type="button" class="btn btn--primary" onclick="addPortfolioEtf()">加入健檢清單</button>
+            </div>
+          </div>
+          <div id="tracker-message" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Portfolio Summary Metrics -->
+        <div class="kpi-grid" style="margin-top: 0; margin-bottom: var(--space-lg);">
+          <div class="figure-card">
+            <span class="label">年度總配息現金流</span>
+            <div class="value" id="port-total-gross">0 元</div>
+            <div class="sub" id="port-etf-count">共 0 檔 ETF</div>
+          </div>
+          <div class="figure-card">
+            <span class="label">年度應稅股利所得</span>
+            <div class="value" id="port-total-div">0 元</div>
+            <div class="sub" id="port-div-share">佔總配息 0%</div>
+          </div>
+          <div class="figure-card">
+            <span class="label">全年預估補充保費</span>
+            <div class="value" id="port-total-nhi" style="color: var(--tertiary);">0 元</div>
+            <div class="sub" id="port-nhi-hits">0 次單筆跨越門檻</div>
+          </div>
+          <div class="figure-card figure-card--warn">
+            <span class="label">全年預估所得稅（依上表稅率）</span>
+            <div class="value" id="port-total-tax" style="color: var(--error);">0 元</div>
+            <div class="sub" id="port-net-annual">稅後實領：0 元</div>
+          </div>
+        </div>
+
+        <!-- Portfolio Table -->
+        <div id="portfolio-empty-state" class="aside-box" style="display: none; text-align: center; padding: var(--space-xl);">
+          <p style="font-weight: 700; margin-bottom: var(--space-xs);">目前健檢清單為空</p>
+          <p style="color: var(--on-surface-variant); margin-bottom: var(--space-md);">你可以利用上方表單新增持股，或點擊「情境：集中單一檔 / 分散三檔」快速載入範例測試。</p>
+          <button type="button" class="btn btn--primary" onclick="loadPortfolioScenario('diversified')">載入示範投資組合</button>
+        </div>
+
+        <div id="portfolio-table-wrap" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ETF 名稱</th>
+                <th class="num">張數</th>
+                <th class="num">單次配息</th>
+                <th class="num">股利佔比</th>
+                <th class="num">單筆股利所得</th>
+                <th>單筆判定</th>
+                <th class="num">年補充保費</th>
+                <th class="num">年預估所得稅</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="portfolio-tbody"></tbody>
+            <tfoot id="portfolio-tfoot"></tfoot>
+          </table>
+        </div>
+
+        <!-- 12-Month Cashflow Distribution Chart -->
+        <div style="margin-top: var(--space-lg);">
+          <h4 class="visual-title" style="font-size: 1.05rem; margin-bottom: var(--space-xs);">12 個月現金流與補充保費分布圖</h4>
+          <div class="visual-subtitle" style="margin-bottom: var(--space-sm);">錯開配息月份雖不改變單筆判定規則，但能平緩全年現金流集中度</div>
+          <div class="chart-box chart-box--compact">
+            <canvas id="monthlyChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 04: STRATEGY & TAKEAWAY ==================== -->
+    <section id="sec-strategy" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">DECISION 04</span>
+        <span class="dossier-meta">策略權衡與高所得思考 <span class="dossier-meta-sep">/</span> 追求最高稅後總報酬</span>
+      </div>
+
+      <h2 class="section-title">四種降低補充保費的方法，該如何取捨？</h2>
+      <div class="prose-col">
+        <p>
+          實務上確實有幾種合法降低補充保費的方法，但每一種都有隱藏的代價。<strong>真正影響報酬的，往往不是幾百元的補充保費，而是因為害怕被扣錢，做出頻繁進出或買進不適合標的的錯誤決策。</strong>
+        </p>
+      </div>
+
+      <div class="strategy-grid" style="margin-top: var(--space-lg);">
+        <div class="strategy-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="index-num">方法 01</span>
+            <span class="tag tag--info">分散部位</span>
+          </div>
+          <h3 class="card-title">分散持股到多檔 ETF</h3>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            不要把 500 萬元全放同一檔 ETF，改為分散到不同 ETF，讓每一次單筆配息較不易跨過 20,000 元門檻。
+          </p>
+          <div class="aside-box" style="margin-top: auto;">
+            <strong>代價：</strong>管理成本增加，需要追蹤更多檔 ETF 的成分股與配息政策。
+          </div>
+        </div>
+
+        <div class="strategy-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="index-num">方法 02</span>
+            <span class="tag tag--info">現金流規劃</span>
+          </div>
+          <h3 class="card-title">挑選不同配息月份</h3>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            搭配不同季配或月配月份，能降低同一時間大量現金流集中的壓力，方便資金調度。
+          </p>
+          <div class="aside-box" style="margin-top: auto;">
+            <strong>注意：</strong>補充保費仍是逐筆計算，錯開月份主要是便利規劃部位。
+          </div>
+        </div>
+
+        <div class="strategy-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="index-num">方法 03</span>
+            <span class="tag tag--gold">謹慎評估</span>
+          </div>
+          <h3 class="card-title">留意配息組成比例</h3>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            若配息大量來自收益平準金或資本利得，股利所得比例較低，自然能減少補充保費。
+          </p>
+          <div class="aside-box" style="margin-top: auto;">
+            <strong>陷阱：</strong>切勿只為省保費而買！收益平準金本質是本金返還，並非真正投資收益。
+          </div>
+        </div>
+
+        <div class="strategy-card strategy-card--recommended">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="index-num">方法 04</span>
+            <span class="tag tag--safe">作者最推薦</span>
+          </div>
+          <h3 class="card-title">接受它，視為投資成本</h3>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            就像股票手續費、ETF 管理費與交易稅一樣，把 2.11% 視為持有優質資產的正常成本。
+          </p>
+          <div class="aside-box aside-box--gold" style="margin-top: auto;">
+            <strong>核心原則：</strong>省下幾百元卻頻繁換股，付出的交易成本與錯失報酬遠比保費更多。
+          </div>
+        </div>
+      </div>
+
+      <!-- High Income Total After-Tax Return Comparison SVG/Interactive -->
+      <div class="visual-panel" style="margin-top: var(--space-xl);">
+        <div class="visual-header">
+          <div>
+            <h3 class="visual-title">圖解四：高所得族的盲點——為何「配息率少 1%，口袋留的錢反而更多」？</h3>
+            <div class="visual-subtitle">比較兩檔年化總報酬同為 8% 的 ETF 在不同邊際稅率下的實質稅後結果（假設本金 500 萬元）</div>
+          </div>
+          <div class="btn-group" role="group" aria-label="比較對象稅率切換">
+            <button type="button" id="btn-totret-5" class="btn btn--sm" onclick="setAfterTaxBracket(5)">5% 低稅率族</button>
+            <button type="button" id="btn-totret-30" class="btn btn--sm btn--active" onclick="setAfterTaxBracket(30)">30% 高所得族</button>
+            <button type="button" id="btn-totret-40" class="btn btn--sm" onclick="setAfterTaxBracket(40)">40% 最高級距</button>
+          </div>
+        </div>
+
+        <div class="svg-stage">
+          <svg viewBox="0 0 680 220" role="img" aria-label="高殖利率高股利 ETF 與低殖利率高資本利得 ETF 的稅後總報酬對比">
+            <!-- Header Labels -->
+            <text x="20" y="24" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="12" font-weight="600">假設 500 萬投資，兩者稅前總報酬皆為 8%（400,000 元 / 年）</text>
+
+            <!-- Option A: High Dividend Yield (6% dividend + 2% growth) -->
+            <text x="20" y="64" fill="var(--on-surface)" font-family="var(--font-body)" font-size="14" font-weight="700">ETF 甲：高配息策略（6% 配息 + 2% 價差）</text>
+            <rect x="20" y="76" width="520" height="34" rx="3" fill="var(--surface-container-high)" />
+            <rect id="totret-a-net" x="20" y="76" width="390" height="34" rx="3" fill="var(--data-1)" />
+            <rect id="totret-a-tax" x="410" y="76" width="130" height="34" rx="0" fill="var(--data-4)" />
+            <text id="totret-a-label" x="552" y="98" fill="var(--on-surface)" font-family="var(--font-label)" font-size="14" font-weight="700">實質留存 303,670 元</text>
+            <text id="totret-a-sub" x="20" y="128" fill="var(--error)" font-family="var(--font-label)" font-size="12">稅費流失：所得稅 90,000 + 補充保費 6,330 = 96,330 元</text>
+
+            <!-- Option B: Moderate Dividend Yield (4% dividend + 4% growth) -->
+            <text x="20" y="160" fill="var(--on-surface)" font-family="var(--font-body)" font-size="14" font-weight="700">ETF 乙：低配息重成長（4% 配息 + 4% 價差）</text>
+            <rect x="20" y="172" width="520" height="34" rx="3" fill="var(--surface-container-high)" />
+            <rect id="totret-b-net" x="20" y="172" width="436" height="34" rx="3" fill="var(--data-3)" />
+            <rect id="totret-b-tax" x="456" y="172" width="84" height="34" rx="0" fill="var(--data-4)" />
+            <text id="totret-b-label" x="552" y="194" fill="var(--positive)" font-family="var(--font-label)" font-size="14" font-weight="700">實質留存 335,780 元</text>
+            <text id="totret-b-sub" x="20" y="216" fill="var(--positive)" font-family="var(--font-label)" font-size="12">稅費流失：所得稅 60,000 + 補充保費 4,220 = 64,220 元（多留 32,110 元）</text>
+          </svg>
+        </div>
+
+        <div class="aside-box" style="margin-top: var(--space-md);">
+          <strong>選 ETF 的正確檢查順序：</strong>同時比較「配息率」、「配息來源」、「稅務成本」與「長期總報酬」，而不是只看表面殖利率。每年年底檢視一次即可，整體稅負偏高時再微幅調整持股，切忌衝動全數賣出。
+        </div>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <div><strong>資料來源與試算基準說明：</strong>本互動指南依據〈ETF配息被扣二代健保補充保費，到底怎麼算？一次講清楚！〉整理製作。補充保費以單筆股利所得達門檻（新台幣 20,000 元）扣繳 2.11% 計算；所得稅僅就應稅股利所得依使用者選擇之邊際稅率作線性敏感度估計（未計入股利 8.5% 抵減稅額等個人申報差異，實際稅額以國稅局核定為準）。</div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // ==================== GLOBAL STATE & THEME TOKENS ====================
+    const NHI_THRESHOLD = 20000;
+    const NHI_RATE = 0.0211;
+
+    function getThemeColor(tokenName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    const FREQ_MONTHS = {
+      '4-q1': [2, 5, 8, 11],
+      '4-q2': [1, 4, 7, 10],
+      '4-q3': [3, 6, 9, 12],
+      '12-m': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      '2-h': [6, 12],
+      '1-y': [10]
+    };
+
+    const FREQ_LABELS = {
+      '4-q1': '季配 (2/5/8/11月)',
+      '4-q2': '季配 (1/4/7/10月)',
+      '4-q3': '季配 (3/6/9/12月)',
+      '12-m': '月配 (12次)',
+      '2-h': '半年配 (6/12月)',
+      '1-y': '年配 (10月)'
+    };
+
+    const DEFAULT_PORTFOLIO = [
+      { id: 1, name: `0056 元大高股息`, shares: 30, dps: 0.70, freq: '4-q2', divPct: 80 },
+      { id: 2, name: `00878 國泰永續高股息`, shares: 35, dps: 0.55, freq: '4-q1', divPct: 85 },
+      { id: 3, name: `00919 群益台灣精選高息`, shares: 30, dps: 0.80, freq: '4-q3', divPct: 95 }
+    ];
+
+    let appState = {
+      gateMode: 'real',
+      compPreset: 'high',
+      selectedCase: 1,
+      dashDivRatio: 95,
+      icebergRate: 30,
+      afterTaxRate: 30,
+      sim: {
+        shares: 30,
+        dps: 0.80,
+        divPct: 95,
+        taxRate: 20
+      },
+      portfolio: JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO)),
+      nextId: 10
+    };
+
+    let thresholdChartInstance = null;
+    let monthlyChartInstance = null;
+
+    let isRestoring = false;
+
+    // ==================== PERSISTENCE HELPERS ====================
+    async function persistState() {
+      if (isRestoring) return;
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore sandbox persistence errors cleanly
+        }
+      }
+    }
+
+    function formatCurrency(num) {
+      return Math.round(num).toLocaleString('zh-TW') + ' 元';
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // ==================== CHAPTER 01: INTERACTIVE SVG ILLUSTRATIONS ====================
+    function setGateMode(mode) {
+      appState.gateMode = mode;
+      const btnReal = document.getElementById('btn-gate-real');
+      const btnMyth = document.getElementById('btn-gate-myth');
+      const mythOverlay = document.getElementById('myth-overlay');
+      const summaryText = document.getElementById('gate-summary-text');
+      const caption = document.getElementById('gate-detail-caption');
+
+      if (btnReal && btnMyth) {
+        btnReal.classList.toggle('btn--active', mode === 'real');
+        btnMyth.classList.toggle('btn--active', mode === 'myth');
+      }
+      if (mythOverlay) {
+        mythOverlay.style.display = mode === 'myth' ? 'block' : 'none';
+      }
+      if (summaryText) {
+        summaryText.textContent = mode === 'real'
+          ? `實務結果：三檔合計 45,000 元，但僅 B 檔需扣繳 464 元（其餘兩檔完全免扣）。`
+          : `誤解迷思：誤把三檔合計 45,000 元拿去算 2.11%，以為會被扣 950 元。`;
+      }
+      if (caption) {
+        caption.innerHTML = mode === 'real'
+          ? `<strong>實務規則（單筆獨立）：</strong>每一檔 ETF 每一次配息都分開計算。A 檔 18,000 元與 C 檔 5,000 元都未達 20,000 元門檻，因此只有 B 檔（22,000 元）需扣 464 元。`
+          : `<strong>常見誤解（全部加總）：</strong>許多投資人擔心同一季領超過 2 萬元會被併計。事實上並不會合併，放心分散不同 ETF 即可避免單筆超標。`;
+      }
+      persistState();
+    }
+
+    function selectGateEtf(which) {
+      const caption = document.getElementById('gate-detail-caption');
+      if (!caption) return;
+      const details = {
+        A: `<strong>A 檔 ETF（股利所得 18,000 元）：</strong>距離 20,000 元門檻還差 2,000 元，完全不用扣補充保費。`,
+        B: `<strong>B 檔 ETF（股利所得 22,000 元）：</strong>單筆已超過門檻，需扣繳 22,000 × 2.11% = <strong>464 元</strong>補充保費。`,
+        C: `<strong>C 檔 ETF（股利所得 5,000 元）：</strong>金額低於門檻，即使加上 A 與 B 合計超過四萬，C 檔依然不用扣。`
+      };
+      caption.innerHTML = details[which] || details.B;
+    }
+
+    function setCompPreset(preset) {
+      appState.compPreset = preset;
+      const presets = {
+        high: { div: 95, int: 2, cap: 2, eq: 1, label: '95% 高股利型' },
+        mid: { div: 80, int: 5, cap: 10, eq: 5, label: '80% 平衡型' },
+        eq: { div: 45, int: 5, cap: 15, eq: 35, label: '45% 高平準金型' }
+      };
+      const cfg = presets[preset] || presets.high;
+
+      ['high', 'mid', 'eq'].forEach(function(k) {
+        const b = document.getElementById('btn-comp-' + k);
+        if (b) b.classList.toggle('btn--active', k === preset);
+      });
+
+      const totalWidth = 520;
+      const wDiv = Math.round(totalWidth * (cfg.div / 100));
+      const wInt = Math.round(totalWidth * (cfg.int / 100));
+      const wCap = Math.round(totalWidth * (cfg.cap / 100));
+      const wEq = Math.max(0, totalWidth - wDiv - wInt - wCap);
+
+      const rDiv = document.getElementById('comp-rect-div');
+      const rInt = document.getElementById('comp-rect-int');
+      const rCap = document.getElementById('comp-rect-cap');
+      const rEq = document.getElementById('comp-rect-eq');
+
+      if (rDiv) { rDiv.setAttribute('x', 20); rDiv.setAttribute('width', wDiv); }
+      if (rInt) { rInt.setAttribute('x', 20 + wDiv); rInt.setAttribute('width', wInt); }
+      if (rCap) { rCap.setAttribute('x', 20 + wDiv + wInt); rCap.setAttribute('width', wCap); }
+      if (rEq) { rEq.setAttribute('x', 20 + wDiv + wInt + wCap); rEq.setAttribute('width', wEq); }
+
+      const totalGross = 25000;
+      const divAmt = Math.round(totalGross * (cfg.div / 100));
+      const exemptAmt = totalGross - divAmt;
+      const isTaxed = divAmt >= NHI_THRESHOLD;
+      const fee = isTaxed ? Math.round(divAmt * NHI_RATE) : 0;
+
+      const elTaxable = document.getElementById('comp-taxable-val');
+      const elStatus = document.getElementById('comp-nhi-status');
+      const elExempt = document.getElementById('comp-exempt-val');
+
+      if (elTaxable) elTaxable.textContent = `股利所得：${divAmt.toLocaleString('zh-TW')} 元 (${cfg.div}%)`;
+      if (elExempt) elExempt.textContent = `非股利來源：${exemptAmt.toLocaleString('zh-TW')} 元 (${100 - cfg.div}%)`;
+      if (elStatus) {
+        elStatus.textContent = isTaxed
+          ? `已達門檻 · 需扣 2.11% 約 ${fee.toLocaleString('zh-TW')} 元`
+          : (divAmt === NHI_THRESHOLD ? `剛好達 20,000 元門檻 · 需扣 ${Math.round(divAmt * NHI_RATE)} 元` : `未達 20,000 元門檻 · 免扣補充保費`);
+        elStatus.setAttribute('fill', isTaxed ? 'var(--error)' : 'var(--positive)');
+      }
+      persistState();
+    }
+
+    function explainCompPart(part) {
+      const box = document.getElementById('comp-explain-box');
+      if (!box) return;
+      const copy = {
+        div: `<strong>股利所得（計入補充保費 ＋ 綜合所得稅）：</strong>成分股配發的股利，是唯一會觸發 2.11% 補充保費的來源，也必須併入年度綜所稅。`,
+        int: `<strong>利息所得（不計入此項股利補充保費計算）：</strong>例如債息或現金利息性質，在本文聚焦的台股 ETF 股利所得架構下不會與股利混計。`,
+        cap: `<strong>資本利得（免扣補充保費、免所得稅）：</strong>ETF 買賣成分股賺取的價差分配，不列入二代健保股利補充保費。`,
+        eq: `<strong>收益平準金（本質為本金返還）：</strong>為了避免新申購資金稀釋配息而發還的自有資金。雖然不扣補充保費與所得稅，但並非真正投資獲利，切勿只為省稅而買。`
+      };
+      box.innerHTML = copy[part] || copy.div;
+    }
+
+    // ==================== CHAPTER 02: DASHBOARD & CASES ====================
+    function selectSourceCase(caseNum) {
+      appState.selectedCase = caseNum;
+      [1, 2, 3].forEach(function(n) {
+        const el = document.getElementById('case-btn-' + n);
+        if (el) el.classList.toggle('case-card--selected', n === caseNum);
+      });
+
+      const ratios = { 1: 80, 2: 95, 3: 95 };
+      const slider = document.getElementById('dash-div-ratio');
+      if (slider) {
+        slider.value = ratios[caseNum];
+      }
+      updateThresholdChart(ratios[caseNum]);
+      persistState();
+    }
+
+    function updateThresholdChart(ratioOverride) {
+      const slider = document.getElementById('dash-div-ratio');
+      const select = document.getElementById('dash-payout-select');
+      const ratioLabel = document.getElementById('dash-div-ratio-label');
+      const insight = document.getElementById('threshold-insight');
+
+      const divRatio = ratioOverride !== undefined ? Number(ratioOverride) : Number(slider ? slider.value : 95);
+      appState.dashDivRatio = divRatio;
+      if (ratioLabel) ratioLabel.textContent = divRatio + '%';
+
+      const focusVal = select ? select.value : 'all';
+      const sharesAxis = [10, 15, 20, 25, 26, 30, 35, 40, 45, 50];
+
+      function buildSeries(dps) {
+        return sharesAxis.map(function(sh) {
+          return Math.round(sh * 1000 * dps * (divRatio / 100));
+        });
+      }
+
+      const c1 = getThemeColor('--data-1');
+      const c2 = getThemeColor('--data-2');
+      const c3 = getThemeColor('--data-3');
+      const c4 = getThemeColor('--data-4');
+      const cCtx = getThemeColor('--data-context');
+      const cErr = getThemeColor('--error');
+
+      const datasets = [
+        {
+          label: '每股 0.5 元 (過去水準)',
+          data: buildSeries(0.5),
+          borderColor: focusVal === 'all' ? cCtx : cCtx,
+          borderWidth: 2,
+          tension: 0.15,
+          pointRadius: 2
+        },
+        {
+          label: '每股 0.7 元 (案例一 0056)',
+          data: buildSeries(0.7),
+          borderColor: focusVal === '0.7' || focusVal === 'all' ? c1 : cCtx,
+          borderWidth: focusVal === '0.7' ? 3.5 : 2,
+          tension: 0.15,
+          pointRadius: focusVal === '0.7' ? 4 : 2
+        },
+        {
+          label: '每股 0.8 元 (案例二、三)',
+          data: buildSeries(0.8),
+          borderColor: focusVal === '0.8' || focusVal === 'all' ? c4 : cCtx,
+          borderWidth: focusVal === '0.8' ? 3.5 : 2.5,
+          tension: 0.15,
+          pointRadius: focusVal === '0.8' ? 4 : 3
+        },
+        {
+          label: '每股 1.0 元 (近年高配息)',
+          data: buildSeries(1.0),
+          borderColor: focusVal === '1.0' || focusVal === 'all' ? c2 : cCtx,
+          borderWidth: focusVal === '1.0' ? 3.5 : 2,
+          tension: 0.15,
+          pointRadius: focusVal === '1.0' ? 4 : 2
+        },
+        {
+          label: '20,000 元門檻線',
+          data: sharesAxis.map(function() { return NHI_THRESHOLD; }),
+          borderColor: cErr,
+          borderWidth: 2,
+          borderDash: [6, 4],
+          pointRadius: 0
+        }
+      ];
+
+      const canvas = document.getElementById('thresholdChart');
+      if (canvas && typeof Chart !== 'undefined') {
+        if (thresholdChartInstance) {
+          thresholdChartInstance.data.labels = sharesAxis.map(function(s) { return s + '張'; });
+          thresholdChartInstance.data.datasets = datasets;
+          thresholdChartInstance.update();
+        } else {
+          thresholdChartInstance = new Chart(canvas, {
+            type: 'line',
+            data: {
+              labels: sharesAxis.map(function(s) { return s + '張'; }),
+              datasets: datasets
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              plugins: {
+                legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+                tooltip: {
+                  callbacks: {
+                    label: function(ctx) {
+                      return ctx.dataset.label + ': ' + Number(ctx.parsed.y).toLocaleString('zh-TW') + ' 元';
+                    }
+                  }
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  ticks: {
+                    callback: function(v) { return (v / 1000) + 'k'; }
+                  }
+                }
+              }
+            }
+          });
+        }
+      }
+
+      if (insight) {
+        const calcBreakEven = function(dps) {
+          return (NHI_THRESHOLD / (1000 * dps * (divRatio / 100))).toFixed(1);
+        };
+        insight.innerHTML = `在 <strong>${divRatio}% 股利佔比</strong>下：每股配 0.5 元需達 <strong>${calcBreakEven(0.5)} 張</strong>才被扣；每股配 0.7 元需 <strong>${calcBreakEven(0.7)} 張</strong>；每股配 0.8 元只要 <strong>${calcBreakEven(0.8)} 張</strong>；每股配 1.0 元更只需 <strong>${calcBreakEven(1.0)} 張</strong>。`;
+      }
+      persistState();
+    }
+
+    function setIcebergTaxRate(rate) {
+      appState.icebergRate = rate;
+      document.querySelectorAll('.tax-rate-btn').forEach(function(btn) {
+        btn.classList.toggle('btn--active', Number(btn.dataset.rate) === rate);
+      });
+
+      const annualDiv = 400000;
+      const nhiCost = Math.round(annualDiv * NHI_RATE); // 8,440 元
+      const taxCost = Math.round(annualDiv * (rate / 100));
+      const ratio = (taxCost / nhiCost).toFixed(1);
+
+      const label = document.getElementById('iceberg-tax-label');
+      const elNhi = document.getElementById('svg-nhi-cost');
+      const elTax = document.getElementById('svg-tax-cost');
+      const elRatio = document.getElementById('svg-tax-ratio');
+      const elIceberg = document.getElementById('svg-iceberg-body');
+      const elSummary = document.getElementById('iceberg-summary-text');
+
+      if (label) label.textContent = rate + '%' + (rate === 30 ? '（來源範例）' : '');
+      if (elNhi) elNhi.textContent = `最多約 ${nhiCost.toLocaleString('zh-TW')} 元 / 年`;
+      if (elTax) elTax.textContent = `約 ${taxCost.toLocaleString('zh-TW')} 元 / 年`;
+      if (elRatio) elRatio.textContent = `所得稅是補充保費的 ${ratio} 倍`;
+
+      if (elIceberg) {
+        const depth = Math.min(238, 125 + rate * 2.7);
+        const spread = Math.min(180, 75 + rate * 2.3);
+        elIceberg.setAttribute('points', `${266 - spread * 0.72},72 ${266 + spread * 0.72},72 ${266 + spread},${depth * 0.78} 266,${depth} ${266 - spread},${depth * 0.76}`);
+      }
+
+      if (elSummary) {
+        elSummary.innerHTML = `以年配息 50 萬（股利所得 40 萬）、邊際稅率 <strong>${rate}%</strong> 計算：綜所稅約 <strong>${taxCost.toLocaleString('zh-TW')} 元</strong>，即使每筆皆達門檻扣 2.11% 也僅 <strong>${nhiCost.toLocaleString('zh-TW')} 元</strong>，兩者相差 <strong>${ratio} 倍</strong>。`;
+      }
+      persistState();
+    }
+
+    // ==================== CHAPTER 03 PART A: SINGLE-PAYOUT SIMULATOR ====================
+    function syncFromSliderShares(val) {
+      const numEl = document.getElementById('sim-shares-num');
+      if (numEl) numEl.value = val;
+      updateSimulator();
+    }
+    function syncFromNumberShares(val) {
+      const sliderEl = document.getElementById('sim-shares-slider');
+      if (sliderEl) sliderEl.value = Math.min(200, Math.max(1, Number(val) || 1));
+      updateSimulator();
+    }
+
+    function syncFromSliderDps(val) {
+      const numEl = document.getElementById('sim-dps-num');
+      if (numEl) numEl.value = val;
+      updateSimulator();
+    }
+    function syncFromNumberDps(val) {
+      const sliderEl = document.getElementById('sim-dps-slider');
+      if (sliderEl) sliderEl.value = Math.min(2.5, Math.max(0.05, Number(val) || 0.05));
+      updateSimulator();
+    }
+
+    function syncFromSliderDivPct(val) {
+      const numEl = document.getElementById('sim-divpct-num');
+      if (numEl) numEl.value = val;
+      updateSimulator();
+    }
+    function syncFromNumberDivPct(val) {
+      const sliderEl = document.getElementById('sim-divpct-slider');
+      if (sliderEl) sliderEl.value = Math.min(100, Math.max(0, Number(val) || 0));
+      updateSimulator();
+    }
+
+    function loadSimPreset(key) {
+      const presets = {
+        case1: { shares: 30, dps: 0.70, divPct: 80, taxRate: 12 },
+        case2: { shares: 26, dps: 0.80, divPct: 95, taxRate: 20 },
+        case3: { shares: 30, dps: 0.80, divPct: 95, taxRate: 20 },
+        whale: { shares: 100, dps: 1.00, divPct: 85, taxRate: 30 }
+      };
+      const p = presets[key] || presets.case3;
+      const setVal = function(id, v) {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      setVal('sim-shares-slider', Math.min(200, p.shares));
+      setVal('sim-shares-num', p.shares);
+      setVal('sim-dps-slider', Math.min(2.5, p.dps));
+      setVal('sim-dps-num', p.dps);
+      setVal('sim-divpct-slider', p.divPct);
+      setVal('sim-divpct-num', p.divPct);
+      setVal('sim-tax-select', p.taxRate);
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const shares = Math.max(1, Number((document.getElementById('sim-shares-num') || {}).value) || 30);
+      const dps = Math.max(0.01, Number((document.getElementById('sim-dps-num') || {}).value) || 0.80);
+      const divPct = Math.min(100, Math.max(0, Number((document.getElementById('sim-divpct-num') || {}).value) || 0));
+      const taxRate = Number((document.getElementById('sim-tax-select') || {}).value) || 0;
+
+      appState.sim = { shares: shares, dps: dps, divPct: divPct, taxRate: taxRate };
+
+      const totalShares = shares * 1000;
+      const gross = totalShares * dps;
+      const divIncome = gross * (divPct / 100);
+      const isTaxed = divIncome >= NHI_THRESHOLD;
+      const nhiFee = isTaxed ? Math.round(divIncome * NHI_RATE) : 0;
+      const incomeTax = Math.round(divIncome * (taxRate / 100));
+      const net = Math.max(0, Math.round(gross - nhiFee - incomeTax));
+      const keepPct = gross > 0 ? (net / gross) * 100 : 100;
+
+      const setTxt = function(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setTxt('sim-shares-shares-label', totalShares.toLocaleString('zh-TW') + ' 股');
+      setTxt('sim-otherpct-label', `其餘 ${100 - divPct}% 非股利`);
+      setTxt('sim-nhi-fee', nhiFee.toLocaleString('zh-TW') + ' 元');
+      setTxt('sim-gross', Math.round(gross).toLocaleString('zh-TW') + ' 元');
+      setTxt('sim-div-amt', `其中股利所得 ${Math.round(divIncome).toLocaleString('zh-TW')} 元`);
+      setTxt('sim-income-tax', incomeTax.toLocaleString('zh-TW') + ' 元');
+      setTxt('sim-tax-note', `依 ${taxRate}% 邊際稅率試算`);
+      setTxt('sim-net', net.toLocaleString('zh-TW') + ' 元');
+      setTxt('sim-keep-rate', `實領留存率 ${keepPct.toFixed(1)}%`);
+
+      const statusCard = document.getElementById('sim-status-card');
+      const badge = document.getElementById('sim-badge');
+      const gapEl = document.getElementById('sim-threshold-gap');
+
+      if (badge) {
+        badge.className = 'tag ' + (isTaxed ? 'tag--taxed' : 'tag--safe');
+        badge.textContent = isTaxed ? '已達門檻 · 扣 2.11%' : '未達門檻 · 免扣保費';
+      }
+      if (statusCard) {
+        statusCard.style.borderTopColor = isTaxed ? 'var(--error)' : 'var(--positive)';
+      }
+      if (gapEl) {
+        const diff = Math.round(Math.abs(divIncome - NHI_THRESHOLD));
+        if (isTaxed) {
+          gapEl.textContent = `本次股利所得 ${Math.round(divIncome).toLocaleString('zh-TW')} 元，已超過門檻 ${diff.toLocaleString('zh-TW')} 元。`;
+        } else {
+          const perShareDiv = dps * 1000 * (divPct / 100);
+          const safeMoreShares = perShareDiv > 0 ? Math.floor((NHI_THRESHOLD - 1 - divIncome) / perShareDiv) : 0;
+          gapEl.textContent = `本次股利所得 ${Math.round(divIncome).toLocaleString('zh-TW')} 元，低於門檻 ${diff.toLocaleString('zh-TW')} 元（約可再多買 ${Math.max(0, safeMoreShares)} 張才觸發）。`;
+        }
+      }
+
+      const barNet = document.getElementById('bar-net');
+      const barTax = document.getElementById('bar-tax');
+      const barNhi = document.getElementById('bar-nhi');
+      if (gross > 0 && barNet && barTax && barNhi) {
+        const pNhi = (nhiFee / gross) * 100;
+        const pTax = (incomeTax / gross) * 100;
+        const pNet = Math.max(0, 100 - pNhi - pTax);
+        barNet.style.width = pNet.toFixed(2) + '%';
+        barTax.style.width = pTax.toFixed(2) + '%';
+        barNhi.style.width = pNhi.toFixed(2) + '%';
+      }
+
+      renderPortfolio();
+      persistState();
+    }
+
+    // ==================== CHAPTER 03 PART B: PORTFOLIO TAX HEALTH-CHECK ====================
+    function showTrackerMsg(text, type) {
+      const box = document.getElementById('tracker-message');
+      if (!box) return;
+      box.className = 'inline-msg inline-msg--' + (type || 'info');
+      box.textContent = text;
+    }
+
+    function addPortfolioEtf() {
+      const nameEl = document.getElementById('add-etf-name');
+      const sharesEl = document.getElementById('add-etf-shares');
+      const dpsEl = document.getElementById('add-etf-dps');
+      const freqEl = document.getElementById('add-etf-freq');
+      const divPctEl = document.getElementById('add-etf-divpct');
+
+      const name = (nameEl ? nameEl.value.trim() : '') || `自訂 ETF #${appState.nextId}`;
+      const shares = Number(sharesEl ? sharesEl.value : 0);
+      const dps = Number(dpsEl ? dpsEl.value : 0);
+      const freq = freqEl ? freqEl.value : '4-q1';
+      const divPct = Number(divPctEl ? divPctEl.value : 85);
+
+      if (!shares || shares <= 0 || !dps || dps <= 0) {
+        showTrackerMsg(`輸入數值無效：請確認「持有張數」與「每次每股配息」皆大於 0。`, 'error');
+        return;
+      }
+      if (divPct < 0 || divPct > 100) {
+        showTrackerMsg(`股利所得比例需介於 0% 至 100% 之間。`, 'error');
+        return;
+      }
+
+      appState.portfolio.push({
+        id: appState.nextId++,
+        name: name,
+        shares: shares,
+        dps: dps,
+        freq: freq,
+        divPct: divPct
+      });
+
+      showTrackerMsg(`已將「${name}」加入年底稅務健檢清單。`, 'success');
+      renderPortfolio();
+      persistState();
+    }
+
+    function removePortfolioEtf(id) {
+      appState.portfolio = appState.portfolio.filter(function(item) { return item.id !== id; });
+      showTrackerMsg(`已從健檢清單移除該檔 ETF。`, 'info');
+      renderPortfolio();
+      persistState();
+    }
+
+    function loadPortfolioScenario(mode) {
+      if (mode === 'concentrated') {
+        // 500萬元集中單一檔（假設每股約50元 -> 100張）
+        appState.portfolio = [
+          { id: appState.nextId++, name: `單一集中高股息 (500萬部位)`, shares: 100, dps: 0.80, freq: '4-q2', divPct: 90 }
+        ];
+        showTrackerMsg(`已載入「500萬集中單一檔」對照情境：每次單筆股利 72,000 元，全年 4 次全數扣補充保費。`, 'info');
+      } else {
+        // 500萬元分散3檔且錯開月份
+        appState.portfolio = [
+          { id: appState.nextId++, name: `ETF-A（1/4/7/10月配）`, shares: 34, dps: 0.70, freq: '4-q2', divPct: 80 },
+          { id: appState.nextId++, name: `ETF-B（2/5/8/11月配）`, shares: 33, dps: 0.70, freq: '4-q1', divPct: 80 },
+          { id: appState.nextId++, name: `ETF-C（3/6/9/12月配）`, shares: 33, dps: 0.70, freq: '4-q3', divPct: 80 }
+        ];
+        showTrackerMsg(`已載入「500萬分散三檔＋錯開月份」對照情境：單筆股利壓在 19,040 元以下，全年補充保費降為 0 元！`, 'success');
+      }
+      renderPortfolio();
+      persistState();
+    }
+
+    function resetPortfolioConfirm(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再點一次確認清空';
+        showTrackerMsg(`請再次點擊紅色按鈕以確認清空目前所有的追蹤清單。`, 'info');
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '清空追蹤清單';
+      appState.portfolio = [];
+      showTrackerMsg(`已清空健檢追蹤清單。`, 'info');
+      renderPortfolio();
+      persistState();
+    }
+
+    function exportPortfolioCsv() {
+      const taxRate = appState.sim.taxRate || 20;
+      const rows = [
+        ['ETF名稱', '持有張數', '每次配息(元)', '配息頻率', '股利佔比(%)', '單筆股利所得(元)', '單筆是否扣費', '年補充保費(元)', '年預估所得稅(元)']
+      ];
+      appState.portfolio.forEach(function(item) {
+        const months = FREQ_MONTHS[item.freq] || [2, 5, 8, 11];
+        const freqCount = months.length;
+        const singleGross = item.shares * 1000 * item.dps;
+        const singleDiv = singleGross * (item.divPct / 100);
+        const taxed = singleDiv >= NHI_THRESHOLD;
+        const singleNhi = taxed ? Math.round(singleDiv * NHI_RATE) : 0;
+        const annualNhi = singleNhi * freqCount;
+        const annualTax = Math.round(singleDiv * freqCount * (taxRate / 100));
+        rows.push([
+          item.name,
+          item.shares,
+          item.dps,
+          FREQ_LABELS[item.freq] || '季配',
+          item.divPct,
+          Math.round(singleDiv),
+          taxed ? '是' : '否',
+          annualNhi,
+          annualTax
+        ]);
+      });
+
+      const csvContent = '\uFEFF' + rows.map(function(r) {
+        return r.map(function(cell) { return `"${String(cell).replace(/"/g, '""')}"`; }).join(',');
+      }).join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'etf_tax_health_check.csv'
+        });
+        showTrackerMsg(`已匯出「etf_tax_health_check.csv」健檢報表。`, 'success');
+      } else {
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'etf_tax_health_check.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showTrackerMsg(`已觸發 CSV 報表下載。`, 'success');
+      }
+    }
+
+    function renderPortfolio() {
+      const tbody = document.getElementById('portfolio-tbody');
+      const tfoot = document.getElementById('portfolio-tfoot');
+      const emptyBox = document.getElementById('portfolio-empty-state');
+      const tableWrap = document.getElementById('portfolio-table-wrap');
+      const taxRate = appState.sim.taxRate || 20;
+
+      const list = appState.portfolio || [];
+      if (emptyBox && tableWrap) {
+        emptyBox.style.display = list.length === 0 ? 'block' : 'none';
+        tableWrap.style.display = list.length === 0 ? 'none' : 'block';
+      }
+
+      let totalGross = 0;
+      let totalDiv = 0;
+      let totalNhi = 0;
+      let totalTax = 0;
+      let totalHits = 0;
+
+      const monthlyNet = new Array(12).fill(0);
+      const monthlyNhi = new Array(12).fill(0);
+      const monthlyTax = new Array(12).fill(0);
+
+      let htmlRows = '';
+      list.forEach(function(item) {
+        const months = FREQ_MONTHS[item.freq] || [2, 5, 8, 11];
+        const count = months.length;
+        const singleGross = item.shares * 1000 * item.dps;
+        const singleDiv = singleGross * (item.divPct / 100);
+        const taxed = singleDiv >= NHI_THRESHOLD;
+        const singleNhi = taxed ? Math.round(singleDiv * NHI_RATE) : 0;
+        const singleTax = Math.round(singleDiv * (taxRate / 100));
+
+        const annGross = singleGross * count;
+        const annDiv = singleDiv * count;
+        const annNhi = singleNhi * count;
+        const annTax = singleTax * count;
+
+        totalGross += annGross;
+        totalDiv += annDiv;
+        totalNhi += annNhi;
+        totalTax += annTax;
+        if (taxed) totalHits += count;
+
+        months.forEach(function(m) {
+          const idx = m - 1;
+          monthlyNhi[idx] += singleNhi;
+          monthlyTax[idx] += singleTax;
+          monthlyNet[idx] += Math.max(0, singleGross - singleNhi - singleTax);
+        });
+
+        htmlRows += `
+          <tr>
+            <td>
+              <div style="font-weight: 700;">${escapeHtml(item.name)}</div>
+              <div style="font-size: 0.8rem; color: var(--on-surface-variant);">${FREQ_LABELS[item.freq] || '季配'}</div>
+            </td>
+            <td class="num">${item.shares} 張</td>
+            <td class="num">${item.dps.toFixed(2)} 元</td>
+            <td class="num">${item.divPct}%</td>
+            <td class="num">${Math.round(singleDiv).toLocaleString('zh-TW')} 元</td>
+            <td>
+              <span class="tag ${taxed ? 'tag--taxed' : 'tag--safe'}">
+                ${taxed ? '扣 ' + singleNhi + ' 元' : '免扣'}
+              </span>
+            </td>
+            <td class="num" style="color: ${annNhi > 0 ? 'var(--tertiary)' : 'var(--positive)'}; font-weight: 600;">${annNhi.toLocaleString('zh-TW')} 元</td>
+            <td class="num" style="color: var(--error); font-weight: 600;">${annTax.toLocaleString('zh-TW')} 元</td>
+            <td>
+              <button type="button" class="btn btn--sm" onclick="removePortfolioEtf(${item.id})">移除</button>
+            </td>
+          </tr>
+        `;
+      });
+
+      if (tbody) tbody.innerHTML = htmlRows;
+      if (tfoot && list.length > 0) {
+        tfoot.innerHTML = `
+          <tr>
+            <td colspan="6">年度合計（所得稅以 ${taxRate}% 邊際稅率推估）</td>
+            <td class="num">${Math.round(totalNhi).toLocaleString('zh-TW')} 元</td>
+            <td class="num">${Math.round(totalTax).toLocaleString('zh-TW')} 元</td>
+            <td></td>
+          </tr>
+        `;
+      } else if (tfoot) {
+        tfoot.innerHTML = '';
+      }
+
+      const setTxt = function(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setTxt('port-total-gross', Math.round(totalGross).toLocaleString('zh-TW') + ' 元');
+      setTxt('port-etf-count', `共 ${list.length} 檔 ETF`);
+      setTxt('port-total-div', Math.round(totalDiv).toLocaleString('zh-TW') + ' 元');
+      const divSharePct = totalGross > 0 ? Math.round((totalDiv / totalGross) * 100) : 0;
+      setTxt('port-div-share', `佔總配息 ${divSharePct}%`);
+      setTxt('port-total-nhi', Math.round(totalNhi).toLocaleString('zh-TW') + ' 元');
+      setTxt('port-nhi-hits', `${totalHits} 次單筆跨越門檻`);
+      setTxt('port-total-tax', Math.round(totalTax).toLocaleString('zh-TW') + ' 元');
+      setTxt('port-net-annual', `稅後實領：${Math.max(0, Math.round(totalGross - totalNhi - totalTax)).toLocaleString('zh-TW')} 元`);
+
+      renderMonthlyChart(monthlyNet, monthlyTax, monthlyNhi);
+    }
+
+    function renderMonthlyChart(netArr, taxArr, nhiArr) {
+      const canvas = document.getElementById('monthlyChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const labels = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+      const c3 = getThemeColor('--data-3');
+      const c1 = getThemeColor('--data-1');
+      const c2 = getThemeColor('--data-2');
+
+      const datasets = [
+        { label: '稅後實領配息', data: netArr.map(Math.round), backgroundColor: c3 },
+        { label: '預估所得稅', data: taxArr.map(Math.round), backgroundColor: c1 },
+        { label: '2.11% 補充保費', data: nhiArr.map(Math.round), backgroundColor: c2 }
+      ];
+
+      if (monthlyChartInstance) {
+        monthlyChartInstance.data.datasets = datasets;
+        monthlyChartInstance.update();
+      } else {
+        monthlyChartInstance = new Chart(canvas, {
+          type: 'bar',
+          data: { labels: labels, datasets: datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return ctx.dataset.label + ': ' + Number(ctx.parsed.y).toLocaleString('zh-TW') + ' 元';
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { stacked: true },
+              y: {
+                stacked: true,
+                beginAtZero: true,
+                ticks: { callback: function(v) { return (v / 1000) + 'k'; } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // ==================== CHAPTER 04: AFTER-TAX TOTAL RETURN SVG ====================
+    function setAfterTaxBracket(rate) {
+      appState.afterTaxRate = rate;
+      [5, 30, 40].forEach(function(r) {
+        const b = document.getElementById('btn-totret-' + r);
+        if (b) b.classList.toggle('btn--active', r === rate);
+      });
+
+      // 500萬本金, 稅前總報酬皆為 8% (400,000元)
+      // 甲：6% 配息 (300,000) + 2% 價差 (100,000)
+      // 乙：4% 配息 (200,000) + 4% 價差 (200,000)
+      const totalPreTax = 400000;
+      const divA = 300000;
+      const divB = 200000;
+
+      const nhiA = Math.round(divA * NHI_RATE);
+      const taxA = Math.round(divA * (rate / 100));
+      const netA = totalPreTax - nhiA - taxA;
+
+      const nhiB = Math.round(divB * NHI_RATE);
+      const taxB = Math.round(divB * (rate / 100));
+      const netB = totalPreTax - nhiB - taxB;
+
+      const diff = netB - netA;
+      const maxBarW = 520;
+      const wNetA = Math.round(maxBarW * (netA / totalPreTax));
+      const wTaxA = maxBarW - wNetA;
+      const wNetB = Math.round(maxBarW * (netB / totalPreTax));
+      const wTaxB = maxBarW - wNetB;
+
+      const setAttr = function(id, attr, val) {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute(attr, val);
+      };
+      const setTxt = function(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setAttr('totret-a-net', 'width', wNetA);
+      setAttr('totret-a-tax', 'x', 20 + wNetA);
+      setAttr('totret-a-tax', 'width', wTaxA);
+
+      setAttr('totret-b-net', 'width', wNetB);
+      setAttr('totret-b-tax', 'x', 20 + wNetB);
+      setAttr('totret-b-tax', 'width', wTaxB);
+
+      setTxt('totret-a-label', `實質留存 ${netA.toLocaleString('zh-TW')} 元`);
+      setTxt('totret-a-sub', `稅費流失：所得稅 ${taxA.toLocaleString('zh-TW')} + 補充保費 ${nhiA.toLocaleString('zh-TW')} = ${(taxA + nhiA).toLocaleString('zh-TW')} 元`);
+
+      setTxt('totret-b-label', `實質留存 ${netB.toLocaleString('zh-TW')} 元`);
+      setTxt('totret-b-sub', `稅費流失：所得稅 ${taxB.toLocaleString('zh-TW')} + 補充保費 ${nhiB.toLocaleString('zh-TW')} = ${(taxB + nhiB).toLocaleString('zh-TW')} 元（多留 ${diff.toLocaleString('zh-TW')} 元）`);
+
+      persistState();
+    }
+
+    // ==================== INITIALIZATION & SCROLL REVEAL ====================
+    function setupScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        sections.forEach(function(s) { s.classList.add('is-pending'); });
+        const observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('is-pending');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        sections.forEach(function(s) { observer.observe(s); });
+      }
+    }
+
+    function applyStateToUI() {
+      isRestoring = true;
+      const savedRatio = appState.dashDivRatio || 95;
+      setGateMode(appState.gateMode || 'real');
+      setCompPreset(appState.compPreset || 'high');
+      selectSourceCase(appState.selectedCase || 1);
+      const dashSlider = document.getElementById('dash-div-ratio');
+      if (dashSlider) dashSlider.value = savedRatio;
+      updateThresholdChart(savedRatio);
+      setIcebergTaxRate(appState.icebergRate || 30);
+      setAfterTaxBracket(appState.afterTaxRate || 30);
+
+      const sim = appState.sim || { shares: 30, dps: 0.80, divPct: 95, taxRate: 20 };
+      const setVal = function(id, v) {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      setVal('sim-shares-slider', Math.min(200, sim.shares));
+      setVal('sim-shares-num', sim.shares);
+      setVal('sim-dps-slider', Math.min(2.5, sim.dps));
+      setVal('sim-dps-num', sim.dps);
+      setVal('sim-divpct-slider', sim.divPct);
+      setVal('sim-divpct-num', sim.divPct);
+      setVal('sim-tax-select', sim.taxRate);
+      updateSimulator();
+      isRestoring = false;
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Use defaults
+        }
+      }
+
+      setupScrollReveal();
+      applyStateToUI();
+
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

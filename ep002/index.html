@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>定期定額投資型保單：用時間與複利打造人生財務安全網</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts (Non-Latin TC listed first, followed by Charter faces) */
+      --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-numeral: 'Libre Caslon Text', 'Noto Serif TC', serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Shared semantic & interaction tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Narrative type scale tuned for Traditional Chinese readability */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.15rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.25vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Derived Charter tokens */
+      --title-brass: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      --title-lede: color-mix(in srgb, var(--on-primary) 80%, var(--primary));
+      --positive-wash: color-mix(in srgb, var(--secondary) 11%, var(--surface-container-low));
+      --error-wash: color-mix(in srgb, var(--error) 10%, var(--surface-container-low));
+      --brass-wash: color-mix(in srgb, var(--outline) 13%, var(--surface-container-low));
+      --primary-hover: color-mix(in srgb, var(--primary) 84%, var(--on-surface));
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Full-bleed Charter Navy Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--title-brass);
+      margin-bottom: var(--space-md);
+      display: inline-block;
+      border-bottom: 1px solid var(--outline);
+      padding-bottom: var(--space-xs);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-primary);
+      max-width: 24ch;
+    }
+    .title-band .lede {
+      color: var(--title-lede);
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      max-width: 58ch;
+      margin: 0;
+    }
+    .title-nav {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, var(--primary));
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .nav-jump {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-xs) 0;
+      color: var(--title-lede);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump:hover, .nav-jump.active {
+      color: var(--on-primary);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Main Page Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Executive KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-numeral);
+      font-weight: 400;
+      font-size: clamp(1.65rem, 1.35rem + 1vw, 2.2rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+    .figure-delta.positive { color: var(--secondary); }
+    .figure-delta.negative { color: var(--error); }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-head-text { max-width: 65ch; }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .section-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+
+    /* Two-column editorial + interactive canvas layouts */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .editorial-split-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Leaf Panels & Containers */
+    .leaf-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .leaf-panel-muted {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Controls & Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-weight: 500;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-weight: 500;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover { background: var(--primary-container); }
+    .btn-secondary.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-cream {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-weight: 500;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-cream:hover { background: var(--surface-container-high); }
+    .btn-cream.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Charter Squared Tag */
+    .tag-stamp {
+      display: inline-block;
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-stamp.positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--positive-wash);
+    }
+    .tag-stamp.alert {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-wash);
+    }
+
+    /* Interactive Blueprint SVG Containers */
+    .svg-stage {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      position: relative;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover { opacity: 0.88; }
+    .svg-text-label {
+      font-family: var(--font-label);
+      font-size: 12px;
+      fill: var(--on-surface);
+    }
+    .svg-text-muted {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-text-num {
+      font-family: var(--font-numeral);
+      font-variant-numeric: tabular-nums;
+      fill: var(--on-surface);
+    }
+
+    /* Interactive Inspection Cards */
+    .inspector-box {
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-top: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .inspector-box h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--primary);
+    }
+    .inspector-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .inspector-item {
+      text-align: left;
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .inspector-item:hover {
+      background: var(--surface-container);
+    }
+    .inspector-item.active {
+      background: var(--primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    /* Chart Wrapper with explicit min-height */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      height: 360px;
+    }
+    .chart-box-tall {
+      position: relative;
+      width: 100%;
+      min-height: 400px;
+      height: 400px;
+    }
+
+    /* Calculator Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="number"], select {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    select { padding-right: var(--space-xl); }
+    input[type="number"]:focus, select:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Scenario Toggle Cards inside Calculator */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .scenario-switch {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .scenario-switch.enabled {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Tables (Charter Style) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-top: var(--brass-rule);
+      border-bottom: var(--brass-rule);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    tbody tr:hover {
+      background: var(--surface-container);
+    }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+      white-space: nowrap;
+    }
+
+    /* Checklist & Readiness */
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-card:hover { background: var(--surface-container); }
+    .check-card.checked {
+      background: var(--positive-wash);
+      border-color: var(--secondary);
+    }
+    .check-card input[type="checkbox"] {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Inline status banner */
+    .inline-notice {
+      background: var(--brass-wash);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+    }
+
+    /* Disclosure Footer */
+    .source-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .editorial-split,
+      .editorial-split-reverse {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+      .page-grid { padding: var(--space-lg) var(--space-md) var(--space-2xl); gap: var(--space-xl); }
+      .leaf-panel, .leaf-panel-muted { padding: var(--space-md); }
+      .chart-box, .chart-box-tall { min-height: 290px; height: 290px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full-bleed Navy Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="title-kicker">財務安全網互動指南 · 保障與投資雙軌規劃</div>
+      <h1>定期定額投資型保單：用時間與複利打造人生財務安全網</h1>
+      <p class="lede">
+        人生的財務規劃不只是存錢，更是在資產穩步成長的同時，為家人築起足夠的風險防護牆。這份互動式指南帶您透視投資型保單的保障槓桿、全球資產配置邏輯、複利曲線模式與極端風險韌性。
+      </p>
+      <nav class="title-nav" aria-label="章節快速導覽">
+        <button type="button" class="nav-jump active" onclick="scrollToSection('sec-overview', this)">總覽指標</button>
+        <button type="button" class="nav-jump" onclick="scrollToSection('sec-leverage', this)">雙軌結構藍圖</button>
+        <button type="button" class="nav-jump" onclick="scrollToSection('sec-global', this)">全球配置與複利</button>
+        <button type="button" class="nav-jump" onclick="scrollToSection('sec-calculator', this)">情境試算與追蹤</button>
+        <button type="button" class="nav-jump" onclick="scrollToSection('sec-resilience', this)">豁免與提領圖解</button>
+        <button type="button" class="nav-jump" onclick="scrollToSection('sec-matrix', this)">制度對照與檢核</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Executive KPI Strip -->
+    <section id="sec-overview" class="section-block" aria-label="核心規劃指標總覽">
+      <div class="kpi-grid">
+        <article class="figure-card">
+          <div class="figure-label">核心規劃雙重目標</div>
+          <div class="figure-value">保障 × 投資</div>
+          <div class="figure-delta positive">首日建立高額防護，長期參與市場成長</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">長期資產累積目標</div>
+          <div class="figure-value">10% 年化</div>
+          <div class="figure-delta">時間愈長，複利倍增效應愈顯著</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">基準計畫與豁免設計</div>
+          <div class="figure-value">20 年 · 1–6 級</div>
+          <div class="figure-delta positive">可附加失能豁免，風險發生計畫不斷鏈</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">人身保障槓桿特性</div>
+          <div class="figure-value">數倍至數十倍</div>
+          <div class="figure-delta">用較少投入資金，支撐家庭責任起點</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 1: Interactive Architectural Visual #1 — Dual-Track Leverage Blueprint -->
+    <section id="sec-leverage" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-text">
+          <div class="section-kicker">核心機制 01 · 以小博大的保障槓桿</div>
+          <h2>傳統儲蓄靠時間慢慢存，但家庭責任從第一天就已經開始</h2>
+          <p class="section-lede">
+            點選下方時間節點與風險情境，觀察「單純儲蓄」與「定期定額投資型保單」在遭遇人生突發重大風險或順遂成長時，家庭財務支撐力的結構性差異。
+          </p>
+        </div>
+        <div class="btn-row" role="group" aria-label="藍圖年份與風險切換">
+          <button type="button" class="btn-cream active" id="bp-yr-1" onclick="setBlueprintYear(1)">第 1 年</button>
+          <button type="button" class="btn-cream" id="bp-yr-5" onclick="setBlueprintYear(5)">第 5 年</button>
+          <button type="button" class="btn-cream" id="bp-yr-10" onclick="setBlueprintYear(10)">第 10 年</button>
+          <button type="button" class="btn-cream" id="bp-yr-20" onclick="setBlueprintYear(20)">第 20 年</button>
+          <button type="button" class="btn-secondary" id="bp-risk-toggle" onclick="toggleBlueprintRisk()">模擬：遭遇重大風險</button>
+        </div>
+      </div>
+
+      <div class="editorial-split">
+        <!-- Rich Interactive SVG Blueprint #1 -->
+        <div class="svg-stage">
+          <svg id="svg-blueprint" viewBox="0 0 720 410" role="img" aria-label="定期定額投資型保單與傳統儲蓄之雙軌保障結構互動藍圖">
+            <!-- Architectural Drafting Grid -->
+            <line x1="40" y1="60" x2="680" y2="60" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="40" y1="150" x2="680" y2="150" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="40" y1="240" x2="680" y2="240" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="40" y1="330" x2="680" y2="330" stroke="var(--outline)" stroke-width="1.5"/>
+
+            <!-- Header Rule Labels inside Schematic -->
+            <text x="48" y="34" class="svg-text-label" font-weight="700">家庭財務支撐結構對照藍圖（假設月投入 1 萬元 / 10 倍年繳保障基準）</text>
+            <text x="48" y="52" class="svg-text-muted" id="bp-subtitle-svg">目前檢視：第 1 年 · 順遂累積狀態</text>
+
+            <!-- Family Responsibility Roofline (Target Line) -->
+            <line id="bp-resp-line" x1="48" y1="108" x2="672" y2="108" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <rect x="462" y="94" width="206" height="22" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1"/>
+            <text x="565" y="109" text-anchor="middle" class="svg-text-label" fill="var(--tertiary)" font-weight="600">家庭必要責任水位線</text>
+
+            <!-- LEFT TRACK: Traditional Savings -->
+            <g class="svg-node" onclick="inspectBlueprintPart('savings')">
+              <rect x="75" y="110" width="220" height="220" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="185" y="355" text-anchor="middle" class="svg-text-label" font-weight="700">左軌：傳統單純儲蓄</text>
+              <text x="185" y="374" text-anchor="middle" class="svg-text-muted">僅靠線性累積本金＋微幅利息</text>
+
+              <!-- Protection Gap Hatching -->
+              <rect id="bp-savings-gap" x="95" y="108" width="180" height="202" fill="var(--error-wash)" stroke="var(--error)" stroke-width="1" stroke-dasharray="4 3"/>
+              <text id="bp-savings-gap-label" x="185" y="205" text-anchor="middle" class="svg-text-label" fill="var(--error)" font-weight="600">風險保障缺口</text>
+
+              <!-- Savings Bar -->
+              <rect id="bp-savings-bar" x="95" y="310" width="180" height="20" fill="var(--data-context)" stroke="var(--on-surface-variant)" stroke-width="1"/>
+              <text id="bp-savings-val" x="185" y="302" text-anchor="middle" class="svg-text-num" font-size="14" font-weight="700">約 12 萬元</text>
+            </g>
+
+            <!-- RIGHT TRACK: Investment-Linked Policy -->
+            <g class="svg-node" onclick="inspectBlueprintPart('shield')">
+              <rect x="385" y="74" width="265" height="256" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="517" y="355" text-anchor="middle" class="svg-text-label" font-weight="700">右軌：定期定額投資型保單</text>
+              <text x="517" y="374" text-anchor="middle" class="svg-text-muted">即時高額保障穹頂 × 複利帳戶基座</text>
+
+              <!-- High Protection Arch / Dome -->
+              <path id="bp-policy-dome" d="M 405 108 L 517 78 L 629 108 L 629 330 L 405 330 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+              <text id="bp-dome-title" x="517" y="134" text-anchor="middle" class="svg-text-label" fill="var(--primary)" font-weight="700">即時人身保障額度</text>
+              <text id="bp-dome-val" x="517" y="156" text-anchor="middle" class="svg-text-num" font-size="16" font-weight="700" fill="var(--primary)">120 萬以上（數倍～數十倍）</text>
+            </g>
+
+            <!-- Policy Account Value Inner Tower (Clickable) -->
+            <g class="svg-node" onclick="inspectBlueprintPart('compounding')">
+              <rect id="bp-policy-acc" x="435" y="308" width="164" height="22" fill="var(--secondary)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text id="bp-policy-acc-label" x="517" y="299" text-anchor="middle" class="svg-text-num" font-size="13" font-weight="700" fill="var(--secondary)">帳戶價值：約 13 萬</text>
+            </g>
+
+            <!-- Interactive Risk Shield Badge (Hidden unless Risk Active) -->
+            <g id="bp-risk-overlay" opacity="0" style="pointer-events: none;">
+              <rect x="48" y="384" width="624" height="22" fill="var(--error)" rx="2"/>
+              <text id="bp-risk-banner-text" x="360" y="399" text-anchor="middle" class="svg-text-label" fill="var(--on-primary)" font-weight="600">
+                重大風險事件觸發：左軌僅能動用已存金額；右軌即時啟動高額保障金，守護家人生活品質
+              </text>
+            </g>
+          </svg>
+          <div class="inline-notice" style="margin-top: var(--space-sm);">
+            互動提示：點選藍圖中的「左軌儲蓄柱」、「右軌保障穹頂」或「綠色複利帳戶」，右側隨即展開對應結構解析。
+          </div>
+        </div>
+
+        <!-- Contextual Inspector Panel -->
+        <aside class="inspector-box" aria-live="polite">
+          <span class="tag-stamp" id="bp-inspector-tag">結構解析</span>
+          <h3 id="bp-inspector-title" style="margin-top: var(--space-sm);">用最少的資金，創造最大的保障效果</h3>
+          <p id="bp-inspector-body" style="margin: var(--space-sm) 0 0 0;">
+            傳統儲蓄需要漫長的時間累積，但在事業起步與家庭責任最沉重的前十年，往往沒有足夠時間慢慢存。透過投資型保單，能以較少投入建立數倍甚至數十倍的人身保障額度，第一天就把家庭責任的水位線撐起來。
+          </p>
+
+          <div class="inspector-list" aria-label="點選藍圖組件檢視">
+            <button type="button" class="inspector-item active" id="bp-btn-shield" onclick="inspectBlueprintPart('shield')">
+              <span><strong>保障穹頂</strong> · 數倍至數十倍槓桿</span>
+              <span class="tag-stamp positive">首日生效</span>
+            </button>
+            <button type="button" class="inspector-item" id="bp-btn-compounding" onclick="inspectBlueprintPart('compounding')">
+              <span><strong>複利基座</strong> · 10% 長期成長目標</span>
+              <span class="tag-stamp">時間累積</span>
+            </button>
+            <button type="button" class="inspector-item" id="bp-btn-savings" onclick="inspectBlueprintPart('savings')">
+              <span><strong>傳統儲蓄缺口</strong> · 前期防護不足</span>
+              <span class="tag-stamp alert">風險盲點</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Global Allocation Starburst + Compounding Pattern Explorer -->
+    <section id="sec-global" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-text">
+          <div class="section-kicker">核心機制 02 · 定期定額與全球市場成長</div>
+          <h2>每月固定投入紀律，把時間轉化為複利放大器</h2>
+          <p class="section-lede">
+            投資型保單可將資金配置於全球股票、債券、多重收益及平衡型基金，參與全球經濟成長。若以長期年化報酬率 10% 作為資產累積目標，時間愈長，複利與單純儲蓄的差距愈為懸殊。
+          </p>
+        </div>
+        <div class="btn-row" role="group" aria-label="資產配置風格切換">
+          <button type="button" class="btn-cream active" id="alloc-growth" onclick="selectAllocation('growth')">成長導向（目標 10%）</button>
+          <button type="button" class="btn-cream" id="alloc-balanced" onclick="selectAllocation('balanced')">股債平衡（模擬 8%）</button>
+          <button type="button" class="btn-cream" id="alloc-income" onclick="selectAllocation('income')">收益防禦（模擬 6%）</button>
+        </div>
+      </div>
+
+      <div class="editorial-split-reverse">
+        <!-- Rich Interactive SVG #2: Global Asset Allocation Wheel & Cash Flow Schematic -->
+        <div class="svg-stage">
+          <svg id="svg-allocation" viewBox="0 0 460 440" role="img" aria-label="全球四大類投資標的資產配置互動星盤">
+            <!-- Concentric Architectural Rings -->
+            <circle cx="230" cy="215" r="165" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+            <circle cx="230" cy="215" r="115" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+            <circle cx="230" cy="215" r="56" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+
+            <!-- Center Hub -->
+            <text x="230" y="207" text-anchor="middle" class="svg-text-label" fill="var(--on-primary)" font-weight="700">定期定額</text>
+            <text x="230" y="225" text-anchor="middle" class="svg-text-num" font-size="13" fill="var(--title-brass)" id="alloc-hub-rate">目標 10%</text>
+
+            <!-- Connecting Capital Flow Lines -->
+            <line id="flow-eq" x1="190" y1="175" x2="112" y2="96" stroke="var(--data-1)" stroke-width="5"/>
+            <line id="flow-bal" x1="270" y1="175" x2="348" y2="96" stroke="var(--data-3)" stroke-width="3"/>
+            <line id="flow-multi" x1="190" y1="255" x2="112" y2="334" stroke="var(--data-2)" stroke-width="2"/>
+            <line id="flow-bond" x1="270" y1="255" x2="348" y2="334" stroke="var(--data-4)" stroke-width="2"/>
+
+            <!-- Node 1: Global Equity -->
+            <g class="svg-node" onclick="inspectFundType('equity')">
+              <rect id="card-eq" x="24" y="34" width="166" height="74" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2" rx="2"/>
+              <text x="36" y="56" class="svg-text-label" font-weight="700" fill="var(--data-1)">全球股票型基金</text>
+              <text x="36" y="75" class="svg-text-muted">捕捉長期資本利得動能</text>
+              <text id="pct-eq" x="176" y="96" text-anchor="end" class="svg-text-num" font-size="18" font-weight="700" fill="var(--data-1)">55%</text>
+            </g>
+
+            <!-- Node 2: Balanced -->
+            <g class="svg-node" onclick="inspectFundType('balanced')">
+              <rect id="card-bal" x="270" y="34" width="166" height="74" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="2" rx="2"/>
+              <text x="282" y="56" class="svg-text-label" font-weight="700" fill="var(--data-3)">平衡型基金</text>
+              <text x="282" y="75" class="svg-text-muted">股債動態配置、波動調節</text>
+              <text id="pct-bal" x="422" y="96" text-anchor="end" class="svg-text-num" font-size="18" font-weight="700" fill="var(--data-3)">20%</text>
+            </g>
+
+            <!-- Node 3: Multi-Income -->
+            <g class="svg-node" onclick="inspectFundType('multi')">
+              <rect id="card-multi" x="24" y="324" width="166" height="74" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="2" rx="2"/>
+              <text x="36" y="346" class="svg-text-label" font-weight="700" fill="var(--data-2)">多重收益基金</text>
+              <text x="36" y="365" class="svg-text-muted">多元資產息收與分散來源</text>
+              <text id="pct-multi" x="176" y="386" text-anchor="end" class="svg-text-num" font-size="18" font-weight="700" fill="var(--data-2)">15%</text>
+            </g>
+
+            <!-- Node 4: Bonds -->
+            <g class="svg-node" onclick="inspectFundType('bond')">
+              <rect id="card-bond" x="270" y="324" width="166" height="74" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="2" rx="2"/>
+              <text x="282" y="346" class="svg-text-label" font-weight="700" fill="var(--data-4)">全球債券型基金</text>
+              <text x="282" y="365" class="svg-text-muted">固定收益與下檔緩衝護城河</text>
+              <text id="pct-bond" x="422" y="386" text-anchor="end" class="svg-text-num" font-size="18" font-weight="700" fill="var(--data-4)">10%</text>
+            </g>
+
+            <text x="230" y="425" text-anchor="middle" class="svg-text-muted">點選任一配置標的節點，檢視其在長期組合中的角色</text>
+          </svg>
+          <div id="fund-inspector" class="inline-notice" style="margin-top: var(--space-sm);">
+            <strong>全球股票型基金：</strong>扮演投資組合中的成長主軸，透過定期定額在市場震盪時攤平持有成本，長期參與全球經濟成長紅利。
+          </div>
+        </div>
+
+        <!-- Compounding Curve Chart & Key Stats -->
+        <div class="leaf-panel">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <h3 style="font-family: var(--font-headline); font-weight: 700; margin: 0;">時間複利對照軌跡（每月投入 NT$10,000）</h3>
+            <span class="tag-stamp positive" id="alloc-badge">年化 10% 目標路徑</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-compounding"></canvas>
+          </div>
+          <div class="kpi-grid" style="margin-top: var(--space-md);">
+            <div class="figure-card">
+              <div class="figure-label">第 10 年累計帳戶價值</div>
+              <div class="figure-value" id="cmp-y10">NT$ 204.8 萬</div>
+              <div class="figure-delta" id="cmp-y10-diff">投入本金 120 萬 · 複利增益 +84.8 萬</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">第 20 年累計帳戶價值</div>
+              <div class="figure-value" id="cmp-y20">NT$ 759.4 萬</div>
+              <div class="figure-delta positive" id="cmp-y20-diff">投入本金 240 萬 · 複利增益 +519.4 萬</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">對照單純儲蓄（1.5% 假設）第 20 年</div>
+              <div class="figure-value" id="cmp-sav20">NT$ 279.8 萬</div>
+              <div class="figure-delta" id="cmp-gap20">差距擴大達 2.71 倍</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Calculator & Scenario Tracker -->
+    <section id="sec-calculator" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-text">
+          <div class="section-kicker">核心工具 03 · 個人化情境試算與追蹤器</div>
+          <h2>設定您的財務參數，並為計畫加入真實人生壓力測試</h2>
+          <p class="section-lede">
+            調整每月投入金額、年期與報酬預期，同時測試「彈性暫停繳費」、「1–6 級失能豁免啟動」與「關鍵時刻部分提領」對最終資產的影響，並將多組方案儲存對比。
+          </p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" onclick="loadPresetScenario('starter')">青年起步（1萬/20年）</button>
+          <button type="button" class="btn-secondary" onclick="loadPresetScenario('family')">家庭責任（2萬/20年）</button>
+          <button type="button" class="btn-secondary" onclick="loadPresetScenario('retire')">長期退休（1.5萬/30年）</button>
+        </div>
+      </div>
+
+      <!-- Primary Inputs Panel -->
+      <div class="leaf-panel">
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="input-monthly">每月固定投入金額（新台幣 元）</label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-monthly" min="3000" max="50000" step="1000" value="10000" oninput="syncMonthlyFromSlider(this.value)">
+              <input type="number" id="input-monthly" min="3000" max="100000" step="1000" value="10000" oninput="syncMonthlyFromNumber(this.value)">
+            </div>
+            <span class="field-hint">紀律定額投入，建議設定為可穩定負擔之月現金流</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-years">資產累積規劃年期（年）</label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-years" min="10" max="35" step="1" value="20" oninput="syncYearsFromSlider(this.value)">
+              <input type="number" id="input-years" min="5" max="40" step="1" value="20" oninput="syncYearsFromNumber(this.value)">
+            </div>
+            <span class="field-hint">來源指南核心示範週期為 20 年複利規劃</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-rate">預期年化報酬率（%）</label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-rate" min="2" max="12" step="0.5" value="10" oninput="syncRateFromSlider(this.value)">
+              <input type="number" id="input-rate" min="1" max="15" step="0.5" value="10" oninput="syncRateFromNumber(this.value)">
+            </div>
+            <span class="field-hint">來源模型目標為年化 10%（實際報酬依標的績效變動）</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="select-leverage">人身保障槓桿倍數（相對年繳保費）</label>
+            <select id="select-leverage" onchange="updateCalculator()">
+              <option value="5">5 倍（基礎防護型）</option>
+              <option value="10" selected>10 倍（家庭主力標準型）</option>
+              <option value="15">15 倍（高責任防護型）</option>
+              <option value="20">20 倍（極致槓桿安全網）</option>
+            </select>
+            <span class="field-hint">以較少資金建立數倍至數十倍之壽險保障額度</span>
+          </div>
+        </div>
+
+        <!-- Stress Test Scenario Controls -->
+        <div style="margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: var(--hairline);">
+          <div class="figure-label" style="margin-bottom: var(--space-md);">進階情境壓力測試（可自由組合測試）</div>
+          <div class="scenario-grid">
+            <!-- Scenario A: Flexible Pause -->
+            <div class="scenario-switch" id="box-pause">
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-pause" onchange="updateCalculator()">
+                <span>情境 A：短期資金調度 · 彈性暫停投入</span>
+              </label>
+              <div class="form-grid" style="gap: var(--space-sm);">
+                <div class="field-group">
+                  <label class="field-label" for="pause-start">開始暫停年份（第幾年）</label>
+                  <input type="number" id="pause-start" min="2" max="30" value="6" oninput="updateCalculator()">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="pause-dur">暫停年數</label>
+                  <input type="number" id="pause-dur" min="1" max="5" value="2" oninput="updateCalculator()">
+                </div>
+              </div>
+              <span class="field-hint">帳戶價值足夠支應成本時，暫停期間保單效力仍可維持。</span>
+            </div>
+
+            <!-- Scenario B: Disability Waiver -->
+            <div class="scenario-switch" id="box-waiver">
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-waiver" onchange="updateCalculator()">
+                <span>情境 B：失能風險測試 · 1–6 級失能豁免</span>
+              </label>
+              <div class="form-grid" style="gap: var(--space-sm);">
+                <div class="field-group">
+                  <label class="field-label" for="waiver-year">發生失能年份（第幾年）</label>
+                  <input type="number" id="waiver-year" min="2" max="30" value="5" oninput="updateCalculator()">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="waiver-mode">附約狀態</label>
+                  <select id="waiver-mode" onchange="updateCalculator()">
+                    <option value="with" selected>已附加 1–6 級失能豁免（續繳保費）</option>
+                    <option value="without">未附加豁免（收入中斷即停繳）</option>
+                  </select>
+                </div>
+              </div>
+              <span class="field-hint">對比有無豁免附約時，原規劃 20 年累積計畫能否延續。</span>
+            </div>
+
+            <!-- Scenario C: Partial Withdrawal -->
+            <div class="scenario-switch" id="box-withdraw">
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-withdraw" onchange="updateCalculator()">
+                <span>情境 C：人生里程碑 · 帳戶部分提領</span>
+              </label>
+              <div class="form-grid" style="gap: var(--space-sm);">
+                <div class="field-group">
+                  <label class="field-label" for="wd-year">提領年份（第幾年）</label>
+                  <input type="number" id="wd-year" min="3" max="34" value="12" oninput="updateCalculator()">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="wd-amount">提領金額（萬元）</label>
+                  <input type="number" id="wd-amount" min="10" max="500" step="10" value="60" oninput="updateCalculator()">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="wd-purpose">資金用途標註</label>
+                <select id="wd-purpose" onchange="updateCalculator()">
+                  <option value="子女教育金">子女教育金</option>
+                  <option value="創業資金">創業資金</option>
+                  <option value="醫療需求">醫療需求</option>
+                  <option value="退休規劃">退休規劃</option>
+                  <option value="重大支出">重大支出</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Calculator Outputs -->
+      <div class="kpi-grid">
+        <article class="figure-card">
+          <div class="figure-label">即時人身保障額度</div>
+          <div class="figure-value" id="calc-out-cover">NT$ 120.0 萬</div>
+          <div class="figure-delta positive" id="calc-out-cover-note">年投入 12 萬 × 10 倍保障槓桿</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">累計自付投入本金</div>
+          <div class="figure-value" id="calc-out-principal">NT$ 240.0 萬</div>
+          <div class="figure-delta" id="calc-out-principal-note">固定月繳紀律累積</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">期末預估帳戶價值</div>
+          <div class="figure-value" id="calc-out-final">NT$ 759.4 萬</div>
+          <div class="figure-delta positive" id="calc-out-final-note">含投資複利與事件調整</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">對照單純儲蓄（1.5% 基準）</div>
+          <div class="figure-value" id="calc-out-savings">NT$ 279.8 萬</div>
+          <div class="figure-delta" id="calc-out-multiplier">資產增值超越單純儲蓄 2.71 倍</div>
+        </article>
+      </div>
+
+      <!-- Calculator Chart + Action Bar -->
+      <div class="leaf-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <h3 style="font-family: var(--font-headline); font-weight: 700; margin: 0;">模擬情境逐年資產累積曲線</h3>
+            <span class="field-hint" id="calc-chart-summary">目前顯示：20 年期 · 年化 10% · 無中斷標準計畫</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="saveCurrentScenario()">
+              <i data-lucide="bookmark-plus" style="width:16px;height:16px;"></i> 儲存此情境至比較清單
+            </button>
+            <button type="button" class="btn-secondary" onclick="exportCalculatorCSV()">
+              <i data-lucide="download" style="width:16px;height:16px;"></i> 匯出逐年 CSV
+            </button>
+          </div>
+        </div>
+        <div class="chart-box-tall">
+          <canvas id="chart-calculator"></canvas>
+        </div>
+        <div id="calc-status-msg" class="inline-notice" style="margin-top: var(--space-md);">
+          試算說明：此模型以每月固定複利及您設定的壓力測試條件推演，未扣除保單相關行政與危險保費成本，實際保單帳戶價值將隨投資標的淨值與費用結構變動。
+        </div>
+      </div>
+
+      <!-- Saved Scenario Comparison Tracker -->
+      <div class="leaf-panel-muted">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <h3 style="font-family: var(--font-headline); font-weight: 700; margin: 0;">已儲存情境追蹤比較表</h3>
+            <span class="field-hint">您的試算方案會自動保存，方便隨時切換與比對不同人生劇本。</span>
+          </div>
+          <button type="button" class="btn-cream" id="btn-clear-scenarios" onclick="clearSavedScenarios(this)">清空比較清單</button>
+        </div>
+        <div id="saved-scenarios-container">
+          <!-- Populated dynamically with empty state or table -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Architectural Visual #3 — Resilience & Life Milestones -->
+    <section id="sec-resilience" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-text">
+          <div class="section-kicker">核心機制 04 · 彈性、豁免與資金運用</div>
+          <h2>進可攻、退可守：陪您走過 20 年順境與逆境的財務安全閥</h2>
+          <p class="section-lede">
+            點選下方全景圖中的四種核心保護與提領節點，深入檢視在資金吃緊、遭遇失能、需要大筆支出或面臨重大風險時，保單條款如何接住家庭財務。
+          </p>
+        </div>
+      </div>
+
+      <div class="editorial-split">
+        <!-- Rich Interactive SVG #3: 20-Year Resilience & Withdrawal Valve Schematic -->
+        <div class="svg-stage">
+          <svg id="svg-resilience" viewBox="0 0 720 390" role="img" aria-label="20 年保單韌性機制與五大資金運用互動流程圖">
+            <!-- Base Timeline Axis -->
+            <line x1="48" y1="210" x2="672" y2="210" stroke="var(--primary)" stroke-width="2.5"/>
+            <circle cx="48" cy="210" r="5" fill="var(--primary)"/>
+            <circle cx="672" cy="210" r="5" fill="var(--primary)"/>
+            <text x="48" y="232" class="svg-text-muted">第 1 年起點</text>
+            <text x="360" y="232" text-anchor="middle" class="svg-text-muted">20 年資產累積與家庭守護主軸</text>
+            <text x="672" y="232" text-anchor="end" class="svg-text-muted">第 20 年成熟期</text>
+
+            <!-- Upper Track: Protective Mechanisms (Reverse / Defense) -->
+            <text x="48" y="34" class="svg-text-label" font-weight="700" fill="var(--primary)">防禦機制：當人生遭遇逆風或收入中斷</text>
+
+            <!-- Node A: Flexible Payment -->
+            <g class="svg-node" onclick="inspectResilience('flexible')">
+              <rect id="res-card-flexible" x="56" y="54" width="184" height="96" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" rx="2"/>
+              <line x1="148" y1="150" x2="148" y2="210" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="70" y="78" class="svg-text-label" font-weight="700" fill="var(--primary)">01 · 彈性繳費機制</text>
+              <text x="70" y="100" class="svg-text-muted">短期資金調度需求</text>
+              <text x="70" y="118" class="svg-text-muted">帳戶價值足夠時暫停投入</text>
+              <text x="70" y="136" class="svg-text-label" fill="var(--tertiary)" font-weight="600">不一定影響保單效力</text>
+            </g>
+
+            <!-- Node B: Disability Waiver -->
+            <g class="svg-node" onclick="inspectResilience('waiver')">
+              <rect id="res-card-waiver" x="268" y="54" width="194" height="96" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" rx="2"/>
+              <line x1="365" y1="150" x2="365" y2="210" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="282" y="78" class="svg-text-label" font-weight="700" fill="var(--secondary)">02 · 1–6 級失能豁免</text>
+              <text x="282" y="100" class="svg-text-muted">失去工作能力或收入來源</text>
+              <text x="282" y="118" class="svg-text-muted">依契約約定協助處理保費</text>
+              <text x="282" y="136" class="svg-text-label" fill="var(--secondary)" font-weight="600">20 年計畫持續不中斷</text>
+            </g>
+
+            <!-- Node C: Leave Love Not Debt -->
+            <g class="svg-node" onclick="inspectResilience('legacy')">
+              <rect id="res-card-legacy" x="490" y="54" width="176" height="96" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" rx="2"/>
+              <line x1="578" y1="150" x2="578" y2="210" stroke="var(--primary)" stroke-width="2"/>
+              <text x="504" y="78" class="svg-text-label" font-weight="700" fill="var(--primary)">03 · 留愛不留債</text>
+              <text x="504" y="100" class="svg-text-muted">重大意外或疾病風險</text>
+              <text x="504" y="118" class="svg-text-muted">高額保障即時發揮作用</text>
+              <text x="504" y="136" class="svg-text-label" fill="var(--primary)" font-weight="600">維持家人生活與財務穩定</text>
+            </g>
+
+            <!-- Lower Track: Asset Utilization Valves -->
+            <text x="48" y="268" class="svg-text-label" font-weight="700" fill="var(--tertiary)">資產運用：保單帳戶價值依規定部分提領的五大關鍵時刻</text>
+
+            <g class="svg-node" onclick="inspectResilience('withdraw')">
+              <rect id="res-card-withdraw" x="56" y="284" width="610" height="84" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" rx="2"/>
+              <!-- Five Milestone Pillars -->
+              <rect x="74" y="298" width="104" height="56" fill="var(--background)" stroke="var(--outline-variant)" rx="2"/>
+              <text x="126" y="324" text-anchor="middle" class="svg-text-label" font-weight="700">子女教育金</text>
+              <text x="126" y="342" text-anchor="middle" class="svg-text-muted">升學留學籌備</text>
+
+              <rect x="192" y="298" width="104" height="56" fill="var(--background)" stroke="var(--outline-variant)" rx="2"/>
+              <text x="244" y="324" text-anchor="middle" class="svg-text-label" font-weight="700">創業資金</text>
+              <text x="244" y="342" text-anchor="middle" class="svg-text-muted">事業轉型本金</text>
+
+              <rect x="310" y="298" width="104" height="56" fill="var(--background)" stroke="var(--outline-variant)" rx="2"/>
+              <text x="362" y="324" text-anchor="middle" class="svg-text-label" font-weight="700">退休規劃</text>
+              <text x="362" y="342" text-anchor="middle" class="svg-text-muted">第三人生現金流</text>
+
+              <rect x="428" y="298" width="104" height="56" fill="var(--background)" stroke="var(--outline-variant)" rx="2"/>
+              <text x="480" y="324" text-anchor="middle" class="svg-text-label" font-weight="700">醫療需求</text>
+              <text x="480" y="342" text-anchor="middle" class="svg-text-muted">健康照護後盾</text>
+
+              <rect x="546" y="298" width="104" height="56" fill="var(--background)" stroke="var(--outline-variant)" rx="2"/>
+              <text x="598" y="324" text-anchor="middle" class="svg-text-label" font-weight="700">重大支出</text>
+              <text x="598" y="342" text-anchor="middle" class="svg-text-muted">家庭關鍵時刻</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Resilience Mechanism Detail Panel -->
+        <aside class="inspector-box" aria-live="polite">
+          <span class="tag-stamp positive" id="res-tag">防禦機制 02</span>
+          <h3 id="res-title" style="margin-top: var(--space-sm);">可附加 1 至 6 級失能豁免，計畫不因意外中斷</h3>
+          <p id="res-body" style="margin: var(--space-sm) 0 0 0;">
+            若加保 1 至 6 級失能豁免附約，當符合保單條款約定之失能條件時，後續應繳保費可依契約約定由保險公司協助處理。即使失去工作能力或收入來源，原本規劃的 20 年資產累積計畫仍有機會持續進行。
+          </p>
+          <div class="inline-notice" id="res-caution" style="margin-top: var(--space-md);">
+            規劃提醒：失能豁免屬附約保障，須於投保時依規定加保，並以符合保單條款定義之失能等級為啟動條件。
+          </div>
+
+          <div class="inspector-list" style="margin-top: var(--space-md);">
+            <button type="button" class="inspector-item" id="res-btn-flexible" onclick="inspectResilience('flexible')">
+              <span>01 · 彈性繳費機制</span>
+              <span class="tag-stamp">緩衝空間</span>
+            </button>
+            <button type="button" class="inspector-item active" id="res-btn-waiver" onclick="inspectResilience('waiver')">
+              <span>02 · 1–6 級失能豁免</span>
+              <span class="tag-stamp positive">延續計畫</span>
+            </button>
+            <button type="button" class="inspector-item" id="res-btn-legacy" onclick="inspectResilience('legacy')">
+              <span>03 · 留愛不留債</span>
+              <span class="tag-stamp">雙軌守護</span>
+            </button>
+            <button type="button" class="inspector-item" id="res-btn-withdraw" onclick="inspectResilience('withdraw')">
+              <span>04 · 五大用途部分提領</span>
+              <span class="tag-stamp">靈活運用</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 5: Structured Comparison Table & Interactive Readiness Checklist -->
+    <section id="sec-matrix" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-text">
+          <div class="section-kicker">制度總結 05 · 方案對照與規劃前檢核</div>
+          <h2>一套兼顧保障、投資、退休與家庭責任的財務藍圖</h2>
+          <p class="section-lede">
+            透過結構化對照表確認定期定額投資型保單的定位，並使用下方可保存進度的檢核清單，逐一確認投保前的關鍵思考點。
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>評估維度</th>
+              <th>定期定額投資型保單</th>
+              <th>傳統單純銀行儲蓄</th>
+              <th>純消費型定期壽險</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>前期人身保障槓桿</strong></td>
+              <td>可用較少投入建立數倍至數十倍保障</td>
+              <td>無槓桿，僅等於已累積本金</td>
+              <td>高槓桿保障，但期滿無資產累積</td>
+            </tr>
+            <tr>
+              <td><strong>長期資產累積與複利</strong></td>
+              <td>配置全球股債與平衡基金，追求 10% 長期目標</td>
+              <td>以固定利息為主，複利放大速度有限</td>
+              <td>無投資帳戶累積功能</td>
+            </tr>
+            <tr>
+              <td><strong>繳費彈性與調度空間</strong></td>
+              <td>帳戶價值足夠時，短期暫停不一定影響效力</td>
+              <td>隨時可停存，但保障不會延伸</td>
+              <td>須按期繳費，未繳易面臨停效</td>
+            </tr>
+            <tr>
+              <td><strong>失能風險下的計畫延續</strong></td>
+              <td>可附加 1–6 級失能豁免，依約續行 20 年計畫</td>
+              <td>收入中斷即停止儲蓄累積</td>
+              <td>僅豁免保費維持保障，無資產累積</td>
+            </tr>
+            <tr>
+              <td><strong>未來資金提領運用</strong></td>
+              <td>帳戶成長後可依保單規定部分提領支應五大用途</td>
+              <td>可隨時動用，但易因缺乏紀律而挪用</td>
+              <td>無帳戶價值可供部分提領</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Checklist -->
+      <div class="leaf-panel">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <h3 style="font-family: var(--font-headline); font-weight: 700; margin: 0;">規劃前自我檢核清單（自動紀錄進度）</h3>
+            <span class="field-hint">確認以下五項核心問題，讓這份雙軌安全網真正貼合您的家庭節奏。</span>
+          </div>
+          <span class="tag-stamp positive" id="checklist-progress">已完成 0 / 5 項</span>
+        </div>
+        <div class="checklist-grid" id="checklist-container">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Source & Risk Disclosure Footer -->
+    <footer class="source-footer">
+      <div><strong>資料來源與模型說明：</strong>本互動指南之核心論述、保障槓桿概念、10% 長期年化報酬規劃目標、四大基金配置類別、彈性繳費、1 至 6 級失能豁免附約（20 年累積計畫延續）及五大資金提領用途，均整理自「定期定額投資型保單介紹」來源文獻。</div>
+      <div><strong>試算與風險揭露：</strong>文內所有數值圖表與互動計算機結果皆為數學複利示範模型，僅供情境理解與教學推演之用。投資型保險之投資績效與市場波動風險由要保人承擔，實際保單帳戶價值須扣除相關保單費用與危險保費，並非保證收益；附加附約與部分提領條件悉依各保險契約條款約定辦理。</div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. State Management & Persistence Schema
+    // =========================================================================
+    const DEFAULT_STATE = {
+      blueprintYear: 1,
+      blueprintRisk: false,
+      blueprintPart: `shield`,
+      allocationProfile: `growth`,
+      calc: {
+        monthly: 10000,
+        years: 20,
+        rate: 10,
+        leverage: 10,
+        pauseEnabled: false,
+        pauseStart: 6,
+        pauseDur: 2,
+        waiverEnabled: false,
+        waiverYear: 5,
+        waiverMode: `with`,
+        wdEnabled: false,
+        wdYear: 12,
+        wdAmount: 60,
+        wdPurpose: `子女教育金`
+      },
+      savedScenarios: [],
+      checklist: [false, false, false, false, false]
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let compoundingChart = null;
+    let calculatorChart = null;
+    let lastSeriesData = [];
+
+    // =========================================================================
+    // 2. Domain Data Dictionaries (Backtick template literals for safety)
+    // =========================================================================
+    const BLUEPRINT_DETAILS = {
+      shield: {
+        tag: `保障穹頂`,
+        title: `用最少的資金，創造數倍至數十倍的人身保障`,
+        body: `家庭責任往往從現在就已經開始，但傳統儲蓄無法在第一年就存到足夠應對重大事故的金額。透過投資型保單的保障槓桿設計，投入較少資金即可即時建立數倍甚至數十倍的人身保障，遭遇風險時留愛不留債。`
+      },
+      compounding: {
+        tag: `複利基座`,
+        title: `時間愈長，複利推動資產放大的效果愈明顯`,
+        body: `每月固定投入的資金在扣除必要保障與保單費用後，進入投資帳戶配置全球市場。若以年化 10% 作為長期累積目標，前期緩步墊高、中後期指數型加速成長，最終讓累積資產遠超過單純儲蓄。`
+      },
+      savings: {
+        tag: `傳統儲蓄盲點`,
+        title: `單純儲蓄在前期面臨顯著的家庭責任缺口`,
+        body: `單純把錢存在銀行，第 1 年僅累積 12 個月本金，第 5 年也僅約 60 多萬。若在此期間發生重大意外或疾病風險，缺乏保障槓桿的傳統儲蓄將無法維持家人原有的生活品質與財務穩定。`
+      }
+    };
+
+    const ALLOCATION_PROFILES = {
+      growth: {
+        label: `成長導向（目標 10%）`,
+        rate: 10,
+        hubRate: `目標 10%`,
+        eq: 55, bal: 20, multi: 15, bond: 10,
+        badge: `年化 10% 目標路徑`
+      },
+      balanced: {
+        label: `股債平衡（模擬 8%）`,
+        rate: 8,
+        hubRate: `模擬 8%`,
+        eq: 35, bal: 35, multi: 15, bond: 15,
+        badge: `年化 8% 穩健平衡路徑`
+      },
+      income: {
+        label: `收益防禦（模擬 6%）`,
+        rate: 6,
+        hubRate: `模擬 6%`,
+        eq: 15, bal: 25, multi: 35, bond: 25,
+        badge: `年化 6% 收益防禦路徑`
+      }
+    };
+
+    const FUND_DESCRIPTIONS = {
+      equity: `<strong>全球股票型基金：</strong>扮演投資組合中的成長主軸，透過每月固定投入在市場波動中累積單位數，參與全球經濟長期成長紅利。`,
+      balanced: `<strong>平衡型基金：</strong>同時涵蓋股票與債券資產，依據市場環境自動調整比例，兼顧成長參與度與波動平穩性。`,
+      multi: `<strong>多重收益基金：</strong>廣納股息、債息與多元收益來源，為帳戶提供相對穩健的現金流支撐與分散效果。`,
+      bond: `<strong>全球債券型基金：</strong>在市場景氣逆風時提供下檔緩衝與固定收益特性，穩定整體保單帳戶價值之防禦基底。`
+    };
+
+    const RESILIENCE_DETAILS = {
+      flexible: {
+        tag: `防禦機制 01`,
+        title: `彈性繳費機制，從容應對短期資金調度`,
+        body: `人生難免遇到轉職、購屋或短期週轉等資金調度需求。投資型保單具備彈性繳費特性，在保單帳戶價值足夠維持相關成本的情況下，即使短期暫停投入，也不一定會立即影響保單效力。`,
+        caution: `規劃提醒：暫停繳費期間，保單相關危險保費與行政費用仍會自保單帳戶價值中扣除，須留意帳戶餘額充足度。`
+      },
+      waiver: {
+        tag: `防禦機制 02`,
+        title: `可附加 1 至 6 級失能豁免，計畫不因意外中斷`,
+        body: `若加保 1 至 6 級失能豁免附約，當符合保單條款約定之失能條件時，後續應繳保費可依契約約定由保險公司協助處理。即使失去工作能力或收入來源，原本規劃的 20 年資產累積計畫仍有機會持續進行。`,
+        caution: `規劃提醒：失能豁免屬附約保障，須於投保時依規定加保，並以符合保單條款定義之失能等級為啟動條件。`
+      },
+      legacy: {
+        tag: `防禦機制 03`,
+        title: `留愛不留債：順境累積資產，逆境即時防護`,
+        body: `如果人生一路順遂，這份保單透過長期定期定額為您累積可觀資產；如果人生遭遇重大意外或疾病風險，數倍至數十倍的高額保障能即時發揮作用，協助家人維持生活品質與財務穩定。`,
+        caution: `規劃提醒：設定保障額度時，應綜合考量家庭負債、子女教育需求與配偶生活預備金，定期檢視調整。`
+      },
+      withdraw: {
+        tag: `資金運用 04`,
+        title: `資產累積與靈活提領兼具，支應五大關鍵時刻`,
+        body: `隨著時間累積，保單帳戶價值逐漸成長。未來無論是子女教育金、創業資金、退休規劃、醫療需求或家庭重大支出，都可依照保單規定進行部分提領，讓財富不只是數字，更在關鍵時刻提供實質協助。`,
+        caution: `規劃提醒：進行部分提領後，保單帳戶價值會相應減少，亦可能影響後續複利累積規模或保障結構，請依條款辦理。`
+      }
+    };
+
+    const CHECKLIST_ITEMS = [
+      {
+        title: `確認家庭保障缺口與槓桿需求`,
+        desc: `評估目前家庭責任（房貸、撫養長輩或子女）需要幾倍年繳保費的人身保障額度才足夠。`
+      },
+      {
+        title: `設定可長期維持的每月固定投入金額`,
+        desc: `定期定額的威力來自不間斷紀律，選擇不影響日常緊急預備金的月投入水位。`
+      },
+      {
+        title: `挑選符合風險屬性的全球配置標的`,
+        desc: `了解全球股票、債券、多重收益與平衡型基金各自在組合中的定位與波動特性。`
+      },
+      {
+        title: `評估加保 1 至 6 級失能豁免附約`,
+        desc: `確保若遭遇重大失能風險導致收入中斷時，原訂 20 年資產累積計畫仍可依契約約定延續。`
+      },
+      {
+        title: `盤點未來 10–20 年資金運用里程碑`,
+        desc: `標記子女教育金、創業資金或退休規劃等可能進行部分提領的時間點，預留彈性空間。`
+      }
+    ];
+
+    // =========================================================================
+    // 3. Utility Functions & Financial Math
+    // =========================================================================
+    function formatWan(num) {
+      const wan = num / 10000;
+      return `NT$ ${wan.toLocaleString('zh-TW', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} 萬`;
+    }
+
+    function formatCurrency(num) {
+      return Math.round(num).toLocaleString('zh-TW');
+    }
+
+    function calcCompoundSeries(monthly, years, annualRatePct, options) {
+      const opts = options || {};
+      const rMonthly = (annualRatePct / 100) / 12;
+      const rSavMonthly = 0.015 / 12; // 1.5% baseline savings reference
+      const totalMonths = years * 12;
+
+      let balance = 0;
+      let baselineBalance = 0;
+      let savBalance = 0;
+      let selfPrincipal = 0;
+
+      const yearly = [];
+
+      for (let m = 1; m <= totalMonths; m++) {
+        const currentYear = Math.ceil(m / 12);
+        let contrib = monthly;
+        const baseContrib = monthly;
+
+        // Scenario A: Flexible Pause
+        if (opts.pauseEnabled) {
+          const pStart = Number(opts.pauseStart) || 6;
+          const pEnd = pStart + (Number(opts.pauseDur) || 2) - 1;
+          if (currentYear >= pStart && currentYear <= pEnd) {
+            contrib = 0;
+          }
+        }
+
+        // Scenario B: Disability Waiver
+        let waivedThisMonth = false;
+        if (opts.waiverEnabled) {
+          const wYear = Number(opts.waiverYear) || 5;
+          if (currentYear >= wYear) {
+            if (opts.waiverMode === `without`) {
+              contrib = 0;
+            } else {
+              // With waiver: insurer handles subsequent premium; self principal stops rising
+              contrib = monthly;
+              waivedThisMonth = true;
+            }
+          }
+        }
+
+        if (!waivedThisMonth) {
+          selfPrincipal += contrib;
+        }
+
+        balance = (balance + contrib) * (1 + rMonthly);
+        baselineBalance = (baselineBalance + baseContrib) * (1 + rMonthly);
+        savBalance = (savBalance + baseContrib) * (1 + rSavMonthly);
+
+        // Scenario C: Partial Withdrawal at end of target year
+        if (opts.wdEnabled && currentYear === Number(opts.wdYear) && m % 12 === 0) {
+          const wdAmt = (Number(opts.wdAmount) || 0) * 10000;
+          balance = Math.max(0, balance - wdAmt);
+        }
+
+        if (m % 12 === 0) {
+          yearly.push({
+            year: currentYear,
+            balance: balance,
+            baselineBalance: baselineBalance,
+            savBalance: savBalance,
+            selfPrincipal: selfPrincipal
+          });
+        }
+      }
+      return yearly;
+    }
+
+    function scrollToSection(id, btnEl) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      document.querySelectorAll(`.nav-jump`).forEach(function (el) {
+        el.classList.remove(`active`);
+      });
+      if (btnEl) btnEl.classList.add(`active`);
+    }
+
+    // =========================================================================
+    // 4. Section 1: Blueprint SVG Interactions
+    // =========================================================================
+    function renderBlueprint() {
+      const yr = appState.blueprintYear;
+      const risk = appState.blueprintRisk;
+      const monthly = 10000;
+      const leverageCover = monthly * 12 * 10; // 120 萬
+
+      const policySeries = calcCompoundSeries(monthly, 20, 10, {});
+      const row = policySeries[yr - 1] || policySeries[0];
+      const savingsVal = row.savBalance;
+      const policyAccVal = row.balance;
+
+      // Update active buttons
+      [1, 5, 10, 20].forEach(function (y) {
+        const b = document.getElementById(`bp-yr-${y}`);
+        if (b) b.classList.toggle(`active`, y === yr);
+      });
+      const riskBtn = document.getElementById(`bp-risk-toggle`);
+      if (riskBtn) {
+        riskBtn.classList.toggle(`active`, risk);
+        riskBtn.textContent = risk ? `已啟動：重大風險情境` : `模擬：遭遇重大風險`;
+      }
+
+      const subEl = document.getElementById(`bp-subtitle-svg`);
+      if (subEl) {
+        subEl.textContent = `目前檢視：第 ${yr} 年 · ${risk ? `突發重大風險事件` : `順遂累積狀態`}`;
+      }
+
+      // Map values to SVG heights (Max reference ~800 萬 -> 222px tall from baseline y=330)
+      const maxRef = 8000000;
+      const maxH = 222;
+      const savH = Math.max(12, Math.min(maxH, (savingsVal / maxRef) * maxH));
+      const accH = Math.max(14, Math.min(maxH, (policyAccVal / maxRef) * maxH));
+      const savY = 330 - savH;
+      const accY = 330 - accH;
+
+      const savBar = document.getElementById(`bp-savings-bar`);
+      const savLbl = document.getElementById(`bp-savings-val`);
+      const gapRect = document.getElementById(`bp-savings-gap`);
+      const gapLbl = document.getElementById(`bp-savings-gap-label`);
+
+      if (savBar) {
+        savBar.setAttribute(`y`, savY);
+        savBar.setAttribute(`height`, savH);
+      }
+      if (savLbl) {
+        savLbl.setAttribute(`y`, Math.max(128, savY - 8));
+        savLbl.textContent = `約 ${(savingsVal / 10000).toFixed(1)} 萬元`;
+      }
+      if (gapRect && gapLbl) {
+        const gapH = Math.max(0, savY - 108);
+        gapRect.setAttribute(`y`, 108);
+        gapRect.setAttribute(`height`, gapH);
+        gapRect.setAttribute(`opacity`, gapH > 16 ? `1` : `0`);
+        gapLbl.setAttribute(`y`, 108 + gapH / 2);
+        gapLbl.setAttribute(`opacity`, gapH > 32 ? `1` : `0`);
+        gapLbl.textContent = risk ? `責任缺口無法彌補` : `風險保障缺口`;
+      }
+
+      const accBar = document.getElementById(`bp-policy-acc`);
+      const accLbl = document.getElementById(`bp-policy-acc-label`);
+      if (accBar) {
+        accBar.setAttribute(`y`, accY);
+        accBar.setAttribute(`height`, accH);
+      }
+      if (accLbl) {
+        accLbl.setAttribute(`y`, Math.max(176, accY - 8));
+        accLbl.textContent = `帳戶價值：${(policyAccVal / 10000).toFixed(1)} 萬`;
+      }
+
+      const domeVal = document.getElementById(`bp-dome-val`);
+      const riskOverlay = document.getElementById(`bp-risk-overlay`);
+      if (domeVal) {
+        const effectiveCover = Math.max(leverageCover, policyAccVal);
+        domeVal.textContent = risk
+          ? `即時給付 ${(effectiveCover / 10000).toFixed(1)} 萬元`
+          : `120 萬以上（數倍～數十倍）`;
+      }
+      if (riskOverlay) {
+        riskOverlay.setAttribute(`opacity`, risk ? `1` : `0`);
+      }
+
+      inspectBlueprintPart(appState.blueprintPart, true);
+    }
+
+    function setBlueprintYear(yr) {
+      appState.blueprintYear = yr;
+      renderBlueprint();
+      persistState();
+    }
+
+    function toggleBlueprintRisk() {
+      appState.blueprintRisk = !appState.blueprintRisk;
+      renderBlueprint();
+      persistState();
+    }
+
+    function inspectBlueprintPart(part, skipSave) {
+      appState.blueprintPart = part;
+      const info = BLUEPRINT_DETAILS[part] || BLUEPRINT_DETAILS.shield;
+      const tagEl = document.getElementById(`bp-inspector-tag`);
+      const titleEl = document.getElementById(`bp-inspector-title`);
+      const bodyEl = document.getElementById(`bp-inspector-body`);
+      if (tagEl) tagEl.textContent = info.tag;
+      if (titleEl) titleEl.textContent = info.title;
+      if (bodyEl) bodyEl.textContent = info.body;
+
+      [`shield`, `compounding`, `savings`].forEach(function (k) {
+        const btn = document.getElementById(`bp-btn-${k}`);
+        if (btn) btn.classList.toggle(`active`, k === part);
+      });
+      if (!skipSave) persistState();
+    }
+
+    // =========================================================================
+    // 5. Section 2: Global Allocation SVG & Compounding Chart
+    // =========================================================================
+    function selectAllocation(profileKey, skipSave) {
+      appState.allocationProfile = profileKey;
+      const p = ALLOCATION_PROFILES[profileKey] || ALLOCATION_PROFILES.growth;
+
+      [`growth`, `balanced`, `income`].forEach(function (k) {
+        const btn = document.getElementById(`alloc-${k}`);
+        if (btn) btn.classList.toggle(`active`, k === profileKey);
+      });
+
+      const hubRate = document.getElementById(`alloc-hub-rate`);
+      const badge = document.getElementById(`alloc-badge`);
+      if (hubRate) hubRate.textContent = p.hubRate;
+      if (badge) badge.textContent = p.badge;
+
+      const eqEl = document.getElementById(`pct-eq`);
+      const balEl = document.getElementById(`pct-bal`);
+      const multiEl = document.getElementById(`pct-multi`);
+      const bondEl = document.getElementById(`pct-bond`);
+      if (eqEl) eqEl.textContent = `${p.eq}%`;
+      if (balEl) balEl.textContent = `${p.bal}%`;
+      if (multiEl) multiEl.textContent = `${p.multi}%`;
+      if (bondEl) bondEl.textContent = `${p.bond}%`;
+
+      // Update SVG connector stroke widths proportionally
+      const fEq = document.getElementById(`flow-eq`);
+      const fBal = document.getElementById(`flow-bal`);
+      const fMulti = document.getElementById(`flow-multi`);
+      const fBond = document.getElementById(`flow-bond`);
+      if (fEq) fEq.setAttribute(`stroke-width`, Math.max(1.5, p.eq / 9));
+      if (fBal) fBal.setAttribute(`stroke-width`, Math.max(1.5, p.bal / 9));
+      if (fMulti) fMulti.setAttribute(`stroke-width`, Math.max(1.5, p.multi / 9));
+      if (fBond) fBond.setAttribute(`stroke-width`, Math.max(1.5, p.bond / 9));
+
+      renderCompoundingChart(p.rate);
+      if (!skipSave) persistState();
+    }
+
+    function inspectFundType(typeKey) {
+      const box = document.getElementById(`fund-inspector`);
+      if (box && FUND_DESCRIPTIONS[typeKey]) {
+        box.innerHTML = FUND_DESCRIPTIONS[typeKey];
+      }
+    }
+
+    function renderCompoundingChart(ratePct) {
+      const canvas = document.getElementById(`chart-compounding`);
+      if (!canvas) return;
+      const series = calcCompoundSeries(10000, 20, ratePct, {});
+
+      const y10 = series[9];
+      const y20 = series[19];
+
+      const cmpY10 = document.getElementById(`cmp-y10`);
+      const cmpY10Diff = document.getElementById(`cmp-y10-diff`);
+      const cmpY20 = document.getElementById(`cmp-y20`);
+      const cmpY20Diff = document.getElementById(`cmp-y20-diff`);
+      const cmpSav20 = document.getElementById(`cmp-sav20`);
+      const cmpGap20 = document.getElementById(`cmp-gap20`);
+
+      if (cmpY10) cmpY10.textContent = formatWan(y10.balance);
+      if (cmpY10Diff) cmpY10Diff.textContent = `投入本金 120 萬 · 複利增益 +${((y10.balance - 1200000) / 10000).toFixed(1)} 萬`;
+      if (cmpY20) cmpY20.textContent = formatWan(y20.balance);
+      if (cmpY20Diff) cmpY20Diff.textContent = `投入本金 240 萬 · 複利增益 +${((y20.balance - 2400000) / 10000).toFixed(1)} 萬`;
+      if (cmpSav20) cmpSav20.textContent = formatWan(y20.savBalance);
+      if (cmpGap20) {
+        const mult = (y20.balance / y20.savBalance).toFixed(2);
+        cmpGap20.textContent = `期末資產為單純儲蓄之 ${mult} 倍`;
+      }
+
+      const labels = series.map(function (d) { return `第 ${d.year} 年`; });
+      const dataTarget = series.map(function (d) { return Math.round(d.balance / 10000 * 10) / 10; });
+      const dataSavings = series.map(function (d) { return Math.round(d.savBalance / 10000 * 10) / 10; });
+      const dataPrincipal = series.map(function (d) { return Math.round(d.selfPrincipal / 10000 * 10) / 10; });
+
+      const styles = getComputedStyle(document.documentElement);
+      const c1 = styles.getPropertyValue(`--data-1`).trim();
+      const c3 = styles.getPropertyValue(`--data-3`).trim();
+      const cCtx = styles.getPropertyValue(`--data-context`).trim();
+      const cGrid = styles.getPropertyValue(`--outline-variant`).trim();
+
+      if (compoundingChart) compoundingChart.destroy();
+      compoundingChart = new Chart(canvas.getContext(`2d`), {
+        type: `line`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `投資型保單目標軌跡（年化 ${ratePct}%）`,
+              data: dataTarget,
+              borderColor: c1,
+              backgroundColor: c1,
+              borderWidth: 2.5,
+              pointRadius: 2,
+              tension: 0.2
+            },
+            {
+              label: `單純儲蓄基準（年化 1.5% 假設）`,
+              data: dataSavings,
+              borderColor: c3,
+              backgroundColor: c3,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              pointRadius: 0,
+              tension: 0.1
+            },
+            {
+              label: `累計投入本金`,
+              data: dataPrincipal,
+              borderColor: cCtx,
+              backgroundColor: cCtx,
+              borderWidth: 1.5,
+              pointRadius: 0,
+              tension: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: `index`, intersect: false },
+          plugins: {
+            legend: {
+              position: `top`,
+              align: `start`,
+              labels: { boxWidth: 14, usePointStyle: false }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return `${ctx.dataset.label}：${ctx.parsed.y.toLocaleString('zh-TW')} 萬元`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              grid: { color: cGrid },
+              title: { display: true, text: `金額（新台幣 萬元）` }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { maxTicksLimit: 8 }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. Section 3: Interactive Calculator & Scenario Tracker
+    // =========================================================================
+    function syncMonthlyFromSlider(val) {
+      const numEl = document.getElementById(`input-monthly`);
+      if (numEl) numEl.value = val;
+      updateCalculator();
+    }
+    function syncMonthlyFromNumber(val) {
+      const sldEl = document.getElementById(`slider-monthly`);
+      const clamped = Math.min(50000, Math.max(3000, Number(val) || 3000));
+      if (sldEl) sldEl.value = clamped;
+      updateCalculator();
+    }
+    function syncYearsFromSlider(val) {
+      const numEl = document.getElementById(`input-years`);
+      if (numEl) numEl.value = val;
+      updateCalculator();
+    }
+    function syncYearsFromNumber(val) {
+      const sldEl = document.getElementById(`slider-years`);
+      const clamped = Math.min(35, Math.max(10, Number(val) || 10));
+      if (sldEl) sldEl.value = clamped;
+      updateCalculator();
+    }
+    function syncRateFromSlider(val) {
+      const numEl = document.getElementById(`input-rate`);
+      if (numEl) numEl.value = val;
+      updateCalculator();
+    }
+    function syncRateFromNumber(val) {
+      const sldEl = document.getElementById(`slider-rate`);
+      const clamped = Math.min(12, Math.max(2, Number(val) || 2));
+      if (sldEl) sldEl.value = clamped;
+      updateCalculator();
+    }
+
+    function loadPresetScenario(key) {
+      const presets = {
+        starter: { monthly: 10000, years: 20, rate: 10, leverage: 15, pauseEnabled: false, waiverEnabled: true, waiverYear: 5, waiverMode: `with`, wdEnabled: false },
+        family: { monthly: 20000, years: 20, rate: 10, leverage: 10, pauseEnabled: false, waiverEnabled: false, wdEnabled: true, wdYear: 12, wdAmount: 80, wdPurpose: `子女教育金` },
+        retire: { monthly: 15000, years: 30, rate: 10, leverage: 10, pauseEnabled: true, pauseStart: 8, pauseDur: 2, waiverEnabled: false, wdEnabled: false }
+      };
+      const p = presets[key];
+      if (!p) return;
+
+      Object.assign(appState.calc, p);
+      applyCalcStateToInputs();
+      updateCalculator();
+    }
+
+    function applyCalcStateToInputs() {
+      const c = appState.calc;
+      const setVal = function (id, v) {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      const setChk = function (id, v) {
+        const el = document.getElementById(id);
+        if (el) el.checked = Boolean(v);
+      };
+
+      setVal(`input-monthly`, c.monthly);
+      setVal(`slider-monthly`, Math.min(50000, Math.max(3000, c.monthly)));
+      setVal(`input-years`, c.years);
+      setVal(`slider-years`, Math.min(35, Math.max(10, c.years)));
+      setVal(`input-rate`, c.rate);
+      setVal(`slider-rate`, Math.min(12, Math.max(2, c.rate)));
+      setVal(`select-leverage`, c.leverage);
+
+      setChk(`chk-pause`, c.pauseEnabled);
+      setVal(`pause-start`, c.pauseStart);
+      setVal(`pause-dur`, c.pauseDur);
+
+      setChk(`chk-waiver`, c.waiverEnabled);
+      setVal(`waiver-year`, c.waiverYear);
+      setVal(`waiver-mode`, c.waiverMode);
+
+      setChk(`chk-withdraw`, c.wdEnabled);
+      setVal(`wd-year`, c.wdYear);
+      setVal(`wd-amount`, c.wdAmount);
+      setVal(`wd-purpose`, c.wdPurpose);
+    }
+
+    function readCalcInputs() {
+      const getNum = function (id, fallback) {
+        const el = document.getElementById(id);
+        return el ? (Number(el.value) || fallback) : fallback;
+      };
+      const getStr = function (id, fallback) {
+        const el = document.getElementById(id);
+        return el ? el.value : fallback;
+      };
+      const getChk = function (id) {
+        const el = document.getElementById(id);
+        return el ? el.checked : false;
+      };
+
+      appState.calc = {
+        monthly: Math.max(1000, getNum(`input-monthly`, 10000)),
+        years: Math.max(5, Math.min(40, getNum(`input-years`, 20))),
+        rate: Math.max(1, Math.min(15, getNum(`input-rate`, 10))),
+        leverage: getNum(`select-leverage`, 10),
+        pauseEnabled: getChk(`chk-pause`),
+        pauseStart: getNum(`pause-start`, 6),
+        pauseDur: getNum(`pause-dur`, 2),
+        waiverEnabled: getChk(`chk-waiver`),
+        waiverYear: getNum(`waiver-year`, 5),
+        waiverMode: getStr(`waiver-mode`, `with`),
+        wdEnabled: getChk(`chk-withdraw`),
+        wdYear: getNum(`wd-year`, 12),
+        wdAmount: getNum(`wd-amount`, 60),
+        wdPurpose: getStr(`wd-purpose`, `子女教育金`)
+      };
+    }
+
+    function updateCalculator(skipSave) {
+      readCalcInputs();
+      const c = appState.calc;
+
+      // Toggle card highlight classes
+      const boxPause = document.getElementById(`box-pause`);
+      const boxWaiver = document.getElementById(`box-waiver`);
+      const boxWithdraw = document.getElementById(`box-withdraw`);
+      if (boxPause) boxPause.classList.toggle(`enabled`, c.pauseEnabled);
+      if (boxWaiver) boxWaiver.classList.toggle(`enabled`, c.waiverEnabled);
+      if (boxWithdraw) boxWithdraw.classList.toggle(`enabled`, c.wdEnabled);
+
+      const series = calcCompoundSeries(c.monthly, c.years, c.rate, c);
+      lastSeriesData = series;
+      const last = series[series.length - 1];
+
+      const annualPremium = c.monthly * 12;
+      const coverAmt = annualPremium * c.leverage;
+
+      const elCover = document.getElementById(`calc-out-cover`);
+      const elCoverNote = document.getElementById(`calc-out-cover-note`);
+      const elPrin = document.getElementById(`calc-out-principal`);
+      const elPrinNote = document.getElementById(`calc-out-principal-note`);
+      const elFinal = document.getElementById(`calc-out-final`);
+      const elFinalNote = document.getElementById(`calc-out-final-note`);
+      const elSav = document.getElementById(`calc-out-savings`);
+      const elMult = document.getElementById(`calc-out-multiplier`);
+      const elSummary = document.getElementById(`calc-chart-summary`);
+
+      if (elCover) elCover.textContent = formatWan(coverAmt);
+      if (elCoverNote) elCoverNote.textContent = `年投入 ${(annualPremium / 10000).toFixed(1)} 萬 × ${c.leverage} 倍保障槓桿`;
+      if (elPrin) elPrin.textContent = formatWan(last.selfPrincipal);
+      if (elPrinNote) {
+        elPrinNote.textContent = c.waiverEnabled && c.waiverMode === `with`
+          ? `第 ${c.waiverYear} 年後保費由豁免機制協助`
+          : `固定月繳 NT$ ${formatCurrency(c.monthly)}`;
+      }
+      if (elFinal) elFinal.textContent = formatWan(last.balance);
+      if (elFinalNote) {
+        const netGain = last.balance - last.selfPrincipal;
+        elFinalNote.textContent = `複利創造增值 ${netGain >= 0 ? `+` : ``}${(netGain / 10000).toFixed(1)} 萬`;
+      }
+      if (elSav) elSav.textContent = formatWan(last.savBalance);
+      if (elMult) {
+        const mult = (last.balance / last.savBalance).toFixed(2);
+        elMult.textContent = `對照單純儲蓄為 ${mult} 倍`;
+      }
+
+      const activeFlags = [];
+      if (c.pauseEnabled) activeFlags.push(`第 ${c.pauseStart} 年暫停 ${c.pauseDur} 年`);
+      if (c.waiverEnabled) {
+        activeFlags.push(c.waiverMode === `with`
+          ? `第 ${c.waiverYear} 年失能豁免續繳`
+          : `第 ${c.waiverYear} 年無豁免中斷`);
+      }
+      if (c.wdEnabled) activeFlags.push(`第 ${c.wdYear} 年提領 ${c.wdAmount} 萬（${c.wdPurpose}）`);
+
+      if (elSummary) {
+        elSummary.textContent = `目前顯示：${c.years} 年期 · 年化 ${c.rate}% · ${activeFlags.length ? activeFlags.join(` / `) : `標準無中斷計畫`}`;
+      }
+
+      renderCalculatorChart(series, c);
+      if (!skipSave) persistState();
+    }
+
+    function renderCalculatorChart(series, c) {
+      const canvas = document.getElementById(`chart-calculator`);
+      if (!canvas) return;
+
+      const labels = series.map(function (d) { return `第 ${d.year} 年`; });
+      const dataScenario = series.map(function (d) { return Math.round(d.balance / 10000 * 10) / 10; });
+      const dataBaseline = series.map(function (d) { return Math.round(d.baselineBalance / 10000 * 10) / 10; });
+      const dataSavings = series.map(function (d) { return Math.round(d.savBalance / 10000 * 10) / 10; });
+      const dataPrincipal = series.map(function (d) { return Math.round(d.selfPrincipal / 10000 * 10) / 10; });
+
+      const styles = getComputedStyle(document.documentElement);
+      const c1 = styles.getPropertyValue(`--data-1`).trim();
+      const c2 = styles.getPropertyValue(`--data-2`).trim();
+      const c3 = styles.getPropertyValue(`--data-3`).trim();
+      const cCtx = styles.getPropertyValue(`--data-context`).trim();
+      const cGrid = styles.getPropertyValue(`--outline-variant`).trim();
+
+      if (calculatorChart) calculatorChart.destroy();
+      calculatorChart = new Chart(canvas.getContext(`2d`), {
+        type: `line`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `本情境預估帳戶價值`,
+              data: dataScenario,
+              borderColor: c1,
+              backgroundColor: c1,
+              borderWidth: 2.5,
+              pointRadius: 2.5,
+              tension: 0.2
+            },
+            {
+              label: `無中斷理想基準（參考線）`,
+              data: dataBaseline,
+              borderColor: c2,
+              backgroundColor: c2,
+              borderWidth: 1.5,
+              borderDash: [4, 4],
+              pointRadius: 0,
+              tension: 0.2
+            },
+            {
+              label: `單純儲蓄（1.5% 基準）`,
+              data: dataSavings,
+              borderColor: c3,
+              backgroundColor: c3,
+              borderWidth: 1.5,
+              borderDash: [2, 3],
+              pointRadius: 0,
+              tension: 0.1
+            },
+            {
+              label: `自付累計本金`,
+              data: dataPrincipal,
+              borderColor: cCtx,
+              backgroundColor: cCtx,
+              borderWidth: 1.5,
+              pointRadius: 0,
+              tension: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: `index`, intersect: false },
+          plugins: {
+            legend: {
+              position: `top`,
+              align: `start`,
+              labels: { boxWidth: 14 }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return `${ctx.dataset.label}：${ctx.parsed.y.toLocaleString('zh-TW')} 萬元`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              grid: { color: cGrid },
+              title: { display: true, text: `金額（新台幣 萬元）` }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { maxTicksLimit: 10 }
+            }
+          }
+        }
+      });
+    }
+
+    function saveCurrentScenario() {
+      readCalcInputs();
+      const c = appState.calc;
+      const last = lastSeriesData[lastSeriesData.length - 1];
+      if (!last) return;
+
+      const tags = [];
+      if (c.pauseEnabled) tags.push(`暫停${c.pauseDur}年`);
+      if (c.waiverEnabled) tags.push(c.waiverMode === `with` ? `含失能豁免` : `失能停繳`);
+      if (c.wdEnabled) tags.push(`${c.wdPurpose}提領${c.wdAmount}萬`);
+      const note = tags.length ? tags.join(` · `) : `標準無中斷`;
+
+      const entry = {
+        id: Date.now(),
+        monthly: c.monthly,
+        years: c.years,
+        rate: c.rate,
+        leverage: c.leverage,
+        coverWan: Number(((c.monthly * 12 * c.leverage) / 10000).toFixed(1)),
+        principalWan: Number((last.selfPrincipal / 10000).toFixed(1)),
+        finalWan: Number((last.balance / 10000).toFixed(1)),
+        note: note,
+        rawCalc: JSON.parse(JSON.stringify(c))
+      };
+
+      appState.savedScenarios.unshift(entry);
+      if (appState.savedScenarios.length > 6) {
+        appState.savedScenarios = appState.savedScenarios.slice(0, 6);
+      }
+      renderSavedScenarios();
+      persistState();
+
+      const msg = document.getElementById(`calc-status-msg`);
+      if (msg) msg.textContent = `已儲存情境「月投 ${formatCurrency(entry.monthly)} 元 / ${entry.years} 年（${entry.note}）」至下方比較清單。`;
+    }
+
+    function applySavedScenario(idx) {
+      const item = appState.savedScenarios[idx];
+      if (!item || !item.rawCalc) return;
+      appState.calc = JSON.parse(JSON.stringify(item.rawCalc));
+      applyCalcStateToInputs();
+      updateCalculator();
+    }
+
+    function deleteSavedScenario(idx) {
+      appState.savedScenarios.splice(idx, 1);
+      renderSavedScenarios();
+      persistState();
+    }
+
+    function clearSavedScenarios(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清空`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `清空比較清單`;
+      }
+      appState.savedScenarios = [];
+      renderSavedScenarios();
+      persistState();
+    }
+
+    function renderSavedScenarios() {
+      const container = document.getElementById(`saved-scenarios-container`);
+      if (!container) return;
+
+      if (!appState.savedScenarios.length) {
+        container.innerHTML = `<div class="inline-notice">尚未儲存比較情境。調整上方試算參數或開啟壓力測試後，點擊「儲存此情境至比較清單」，即可並排比對不同劇本的期末資產與保障額度。</div>`;
+        return;
+      }
+
+      let rowsHtml = ``;
+      appState.savedScenarios.forEach(function (item, idx) {
+        rowsHtml += `
+          <tr>
+            <td><strong>方案 ${idx + 1}</strong><br><span class="field-hint">${item.note}</span></td>
+            <td class="num-col">${formatCurrency(item.monthly)} 元</td>
+            <td class="num-col">${item.years} 年 / ${item.rate}%</td>
+            <td class="num-col">${item.coverWan} 萬</td>
+            <td class="num-col">${item.principalWan} 萬</td>
+            <td class="num-col"><strong>${item.finalWan} 萬</strong></td>
+            <td class="num-col">
+              <div class="btn-row" style="justify-content: flex-end;">
+                <button type="button" class="btn-cream" style="min-height: 44px; padding: var(--space-xs) var(--space-sm);" onclick="applySavedScenario(${idx})">載入</button>
+                <button type="button" class="btn-cream" style="min-height: 44px; padding: var(--space-xs) var(--space-sm);" onclick="deleteSavedScenario(${idx})">移除</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>情境說明</th>
+                <th class="num-col">每月投入</th>
+                <th class="num-col">年期 / 報酬</th>
+                <th class="num-col">保障額度</th>
+                <th class="num-col">自付本金</th>
+                <th class="num-col">預估期末價值</th>
+                <th class="num-col">操作</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function exportCalculatorCSV() {
+      if (!lastSeriesData.length) return;
+      const lines = [`年份,自付累計本金(元),本情境帳戶價值(元),無中斷基準(元),單純儲蓄基準(元)`];
+      lastSeriesData.forEach(function (d) {
+        lines.push(`${d.year},${Math.round(d.selfPrincipal)},${Math.round(d.balance)},${Math.round(d.baselineBalance)},${Math.round(d.savBalance)}`);
+      });
+      const csvContent = `\uFEFF` + lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `定期定額投資型保單試算結果.csv`
+        });
+      }
+      const msg = document.getElementById(`calc-status-msg`);
+      if (msg) msg.textContent = `已觸發逐年試算明細 CSV 匯出（含 UTF-8 編碼）。`;
+    }
+
+    // =========================================================================
+    // 7. Section 4: Resilience SVG Interactions
+    // =========================================================================
+    function inspectResilience(key) {
+      const info = RESILIENCE_DETAILS[key];
+      if (!info) return;
+
+      const tagEl = document.getElementById(`res-tag`);
+      const titleEl = document.getElementById(`res-title`);
+      const bodyEl = document.getElementById(`res-body`);
+      const cautionEl = document.getElementById(`res-caution`);
+
+      if (tagEl) tagEl.textContent = info.tag;
+      if (titleEl) titleEl.textContent = info.title;
+      if (bodyEl) bodyEl.textContent = info.body;
+      if (cautionEl) cautionEl.textContent = info.caution;
+
+      [`flexible`, `waiver`, `legacy`, `withdraw`].forEach(function (k) {
+        const btn = document.getElementById(`res-btn-${k}`);
+        const card = document.getElementById(`res-card-${k}`);
+        if (btn) btn.classList.toggle(`active`, k === key);
+        if (card) {
+          card.setAttribute(`stroke`, k === key ? `var(--primary)` : `var(--outline)`);
+          card.setAttribute(`stroke-width`, k === key ? `2.5` : `1.5`);
+          card.setAttribute(`fill`, k === key ? `var(--primary-container)` : `var(--surface-container-low)`);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 8. Section 5: Interactive Readiness Checklist
+    // =========================================================================
+    function toggleCheckItem(idx) {
+      appState.checklist[idx] = !appState.checklist[idx];
+      renderChecklist();
+      persistState();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-container`);
+      const prog = document.getElementById(`checklist-progress`);
+      if (!container) return;
+
+      let doneCount = 0;
+      let html = ``;
+      CHECKLIST_ITEMS.forEach(function (item, idx) {
+        const checked = Boolean(appState.checklist[idx]);
+        if (checked) doneCount++;
+        html += `
+          <label class="check-card ${checked ? `checked` : ``}">
+            <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleCheckItem(${idx})">
+            <div>
+              <div style="font-weight: 600;">${item.title}</div>
+              <div class="field-hint">${item.desc}</div>
+            </div>
+          </label>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (prog) prog.textContent = `已完成 ${doneCount} / ${CHECKLIST_ITEMS.length} 項`;
+    }
+
+    // =========================================================================
+    // 9. Notebook App API Persistence & Lifecycle Init
+    // =========================================================================
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful fallback inside standalone preview
+        }
+      }
+    }
+
+    function initScrollReveal() {
+      const nodes = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        nodes.forEach(function (el) { el.classList.add(`visible`); });
+        return;
+      }
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`visible`);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach(function (el) { io.observe(el); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+            appState.calc = Object.assign({}, DEFAULT_STATE.calc, saved.calc || {});
+            if (!Array.isArray(appState.savedScenarios)) appState.savedScenarios = [];
+            if (!Array.isArray(appState.checklist) || appState.checklist.length !== 5) {
+              appState.checklist = [false, false, false, false, false];
+            }
+          }
+        } catch (e) {
+          // Fallback to default state
+        }
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      renderBlueprint();
+      selectAllocation(appState.allocationProfile || `growth`, true);
+      applyCalcStateToInputs();
+      updateCalculator(true);
+      renderSavedScenarios();
+      inspectResilience(`waiver`);
+      renderChecklist();
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
