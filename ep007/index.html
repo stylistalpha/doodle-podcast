@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>夫妻離婚時，外遇的一方也能分一半財產嗎？｜高資產家庭財產防火牆互動指南</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', 'IBM Plex Mono', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --title-brass: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-lede: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+      --secondary-tint: color-mix(in srgb, var(--secondary) 10%, var(--surface-container-low));
+      --error-tint: color-mix(in srgb, var(--error) 8%, var(--surface-container-low));
+      --tertiary-tint: color-mix(in srgb, var(--tertiary) 10%, var(--surface-container-low));
+
+      /* Shared semantic & focus tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.25vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .container-main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    /* Title Band (Charter Treatment #1 & #2) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--title-brass);
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-primary);
+      max-width: 24ch;
+    }
+    .title-band h1 .title-emphasis {
+      color: var(--title-brass);
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--title-lede);
+      max-width: 58ch;
+      margin: 0 0 var(--space-lg) 0;
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline);
+    }
+    .title-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      font-size: var(--label-size);
+      color: var(--title-lede);
+    }
+    .title-meta-item strong {
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    /* Top Section Navigation */
+    .toc-bar {
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+    }
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md) var(--space-lg);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-link {
+      display: inline-block;
+      padding: var(--space-xs) 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover, .toc-link.active {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Statement Figure Row (Charter Treatment #3 & #4) */
+    .kpi-band {
+      padding: var(--space-xl) 0 var(--space-lg);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.65rem, 1.35rem + 1vw, 2.25rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+    .figure-delta.positive { color: var(--secondary); }
+    .figure-delta.error { color: var(--error); }
+
+    /* Sections & Charter Section Rule (Treatment #5) */
+    .report-section {
+      padding: var(--space-xl) 0;
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    /* Editorial Grids (Asymmetric flush-left) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-grid-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-grid *, .split-grid-reverse * { min-width: 0; }
+
+    .prose-col { max-width: 65ch; }
+    .prose-col p { margin: 0 0 var(--space-md) 0; }
+    .prose-col h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+      color: var(--primary);
+    }
+
+    /* Leaf Panels & Callouts */
+    .leaf-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .leaf-panel-muted {
+      background: var(--surface-container);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .callout-rule {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .callout-rule.warning {
+      border-left-color: var(--error);
+      background: var(--error-tint);
+    }
+    .callout-rule.positive {
+      border-left-color: var(--secondary);
+      background: var(--secondary-tint);
+    }
+    .callout-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    /* Tags & Stamps (Squared Charter style) */
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+    .stamp-tag.navy {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .stamp-tag.green {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .stamp-tag.red {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Buttons (Charter) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover, .btn-secondary.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-secondary.active {
+      border-color: var(--outline);
+      box-shadow: inset 0 -2px 0 var(--outline);
+    }
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-tint);
+    }
+
+    /* Tables (Charter's natural habitat) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.charter-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+    table.charter-table thead th.num,
+    table.charter-table tbody td.num,
+    table.charter-table tfoot td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+      font-family: var(--font-mono);
+    }
+    table.charter-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    table.charter-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.charter-table tbody tr:hover,
+    table.charter-table tbody tr.selected-row {
+      background: var(--primary-container);
+    }
+    table.charter-table tfoot td {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--brass-rule);
+      font-weight: 700;
+      background: var(--surface-container-low);
+    }
+
+    /* Interactive SVG Frame */
+    .svg-stage {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-interactive-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-interactive-node:hover { opacity: 0.88; }
+
+    /* Charts */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+    }
+    .chart-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .chart-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Calculator Inputs */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .calc-layout * { min-width: 0; }
+    .calc-group {
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0;
+    }
+    .calc-group:last-child { border-bottom: none; }
+    .calc-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .calc-label-row label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .calc-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 124px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .range-input {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 36px;
+      cursor: pointer;
+    }
+    .number-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.45rem 0.65rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .number-input:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+    .sub-control-row {
+      margin-top: var(--space-sm);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-sm);
+      align-items: center;
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .sub-control-row label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Checklist Tracker */
+    .checklist-item {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      border-left: 3px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .checklist-item.is-done {
+      border-left-color: var(--secondary);
+      background: var(--secondary-tint);
+    }
+    .check-box-btn {
+      width: 28px;
+      height: 28px;
+      margin-top: 2px;
+      border: 2px solid var(--primary);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--on-primary);
+    }
+    .checklist-item.is-done .check-box-btn {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .note-input {
+      width: 100%;
+      min-height: 40px;
+      margin-top: var(--space-xs);
+      padding: 0.4rem 0.6rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Comparison Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid * { min-width: 0; }
+
+    /* Footer & Disclaimer */
+    .report-footer {
+      background: var(--surface-container);
+      border-top: var(--brass-rule);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      margin-top: var(--space-xl);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.will-animate {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .reveal.will-animate.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .split-grid, .split-grid-reverse, .calc-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .container-main { padding: 0 var(--space-md); }
+      .title-band { padding: var(--space-xl) 0 var(--space-lg); }
+      .dual-input-row { grid-template-columns: 1fr; }
+      .sub-control-row { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CHARTER TREATMENT #1: FULL-BLEED NAVY TITLE BAND -->
+  <header class="title-band">
+    <div class="container-main">
+      <div class="title-kicker">
+        <span>高資產家庭財產實務簡報</span>
+        <span>•</span>
+        <span>民法第 1030-1 條 × 保險法第 112 條</span>
+      </div>
+      <h1>夫妻離婚時，<span class="title-emphasis">外遇的一方</span>也能分一半財產嗎？</h1>
+      <p class="lede">從房子、保單、父母贈與到身故遺產，拆解台灣法定財產制下的「剩餘財產差額分配」真實演算法，建立高資產家庭的四層資產防火牆。</p>
+      <div class="title-meta-row">
+        <div class="title-meta-item">示範案例：<strong>陳先生（52歲企業主）與林小姐（49歲）</strong></div>
+        <div class="title-meta-item">婚姻存續：<strong>22 年（適用法定財產制）</strong></div>
+        <div class="title-meta-item">核心命題：<strong>事後急迫脫產 vs 事前證據鏈防火牆</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- IN-PAGE NAVIGATION -->
+  <nav class="toc-bar" aria-label="章節導覽">
+    <div class="container-main">
+      <ul class="toc-list">
+        <li><a class="toc-link active" href="#sec-case">1. 一億元案例與拆解天秤</a></li>
+        <li><a class="toc-link" href="#sec-explorer">2. 統計模式與關鍵情境探索</a></li>
+        <li><a class="toc-link" href="#sec-mechanisms">3. 證據鏈、外遇認定與保單分流</a></li>
+        <li><a class="toc-link" href="#sec-calculator">4. 剩餘財產互動計算機</a></li>
+        <li><a class="toc-link" href="#sec-firewall">5. 四層資產防火牆建築圖</a></li>
+        <li><a class="toc-link" href="#sec-checklist">6. 盤點七步驟與脫產地雷</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- STATEMENT FIGURE ROW -->
+  <section class="kpi-band" aria-label="案例關鍵數據摘要">
+    <div class="container-main">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="figure-label">案例對外統稱家庭資產規模</div>
+          <div class="figure-value">1 億元</div>
+          <div class="figure-delta">涵蓋不動產、股權、ETF、現金及壽險保單</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">直覺迷思：直接除以 2</div>
+          <div class="figure-value">5,000 萬</div>
+          <div class="figure-delta error">錯誤算法：忽略婚前財產、無償贈與與債務</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">法定關鍵扣除（民法 §1030-1）</div>
+          <div class="figure-value">婚前 + 無償</div>
+          <div class="figure-delta positive">繼承與贈與取得，依法不列入剩餘財產計算</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">外遇一方之法律分配定位</div>
+          <div class="figure-value">非自動歸零</div>
+          <div class="figure-delta">須舉證「無貢獻或顯失公平」方得由法院酌減或免除</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- SECTION 1: CASE STUDY & MYTH-BUSTING INTERACTIVE SCALE SVG -->
+    <section id="sec-case" class="report-section reveal">
+      <div class="container-main">
+        <div class="section-head">
+          <div class="section-kicker">第一節｜破除直覺迷思與案例盤點</div>
+          <h2>一億元不是直接除以二：先拆解資產性質，再談分配比例</h2>
+          <p class="section-sub">陳先生結婚 22 年來負擔房貸、生活費、子女教育費與投資本金；林小姐無固定工作，長期與第三者交往後主動訴請離婚並要求「依法分一半」。法律上的第一道關卡不是情緒，而是資產盤點。</p>
+        </div>
+
+        <div class="split-grid">
+          <!-- Interactive SVG #1: Myth vs Statutory Balance & Asset Anatomy -->
+          <div class="svg-stage">
+            <div class="btn-row" style="margin-bottom: var(--space-md); justify-content: space-between;">
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary active" id="btn-scale-law" onclick="setScaleMode('law')">法定剩餘財產差額模式</button>
+                <button type="button" class="btn btn-secondary" id="btn-scale-myth" onclick="setScaleMode('myth')">直覺誤區（直接 ÷ 2）</button>
+              </div>
+              <span class="stamp-tag navy" id="scale-mode-badge">民法第 1030-1 條</span>
+            </div>
+
+            <svg id="svg-case-scale" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" role="img" aria-label="夫妻剩餘財產分配機制比較圖">
+              <rect x="0" y="0" width="640" height="390" fill="var(--surface-container-low)"/>
+              <!-- Header bar inside schematic -->
+              <rect x="16" y="14" width="608" height="36" fill="var(--primary)"/>
+              <text id="svg-scale-title" x="30" y="37" fill="var(--on-primary)" font-size="14" font-weight="600" font-family="Noto Sans TC, Inter, sans-serif">民法第 1030-1 條演算法：先扣非婚後與無償，再算差額</text>
+
+              <!-- Formula strip -->
+              <g id="svg-formula-law">
+                <rect x="16" y="64" width="188" height="62" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="28" y="86" fill="var(--tertiary)" font-size="11" font-weight="700" font-family="Noto Sans TC, sans-serif">步驟一：計算現存婚後財產</text>
+                <text x="28" y="108" fill="var(--on-surface)" font-size="13" font-weight="600" font-family="Noto Sans TC, sans-serif">排除婚前 ＋ 繼承 ／ 贈與</text>
+
+                <path d="M 208 95 L 226 95" stroke="var(--outline)" stroke-width="2"/>
+                <polygon points="224,90 232,95 224,100" fill="var(--outline)"/>
+
+                <rect x="234" y="64" width="176" height="62" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="246" y="86" fill="var(--tertiary)" font-size="11" font-weight="700" font-family="Noto Sans TC, sans-serif">步驟二：扣除婚後負債</text>
+                <text x="246" y="108" fill="var(--on-surface)" font-size="13" font-weight="600" font-family="Noto Sans TC, sans-serif">得出雙方「剩餘財產」</text>
+
+                <path d="M 414 95 L 432 95" stroke="var(--outline)" stroke-width="2"/>
+                <polygon points="430,90 438,95 430,100" fill="var(--outline)"/>
+
+                <rect x="440" y="64" width="184" height="62" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+                <text x="452" y="86" fill="var(--primary)" font-size="11" font-weight="700" font-family="Noto Sans TC, sans-serif">步驟三：差額平分與例外調整</text>
+                <text x="452" y="108" fill="var(--primary)" font-size="13" font-weight="600" font-family="Noto Sans TC, sans-serif">差額 ÷ 2（顯失公平可酌減）</text>
+              </g>
+
+              <g id="svg-formula-myth" style="display:none;">
+                <rect x="16" y="64" width="608" height="62" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1.5"/>
+                <text x="32" y="88" fill="var(--error)" font-size="13" font-weight="700" font-family="Noto Sans TC, sans-serif">常見錯誤直覺：將名下所有資產直接 1 億元 ÷ 2 ＝ 5,000 萬元</text>
+                <text x="32" y="110" fill="var(--on-surface-variant)" font-size="12" font-family="Noto Sans TC, sans-serif">盲點：未區分婚前購入不動產、父親贈與資金、保單性質（保價金 vs 身故保額）及無協力減額空間。</text>
+              </g>
+
+              <!-- Interactive Asset Blocks (Click to inspect) -->
+              <text x="16" y="152" fill="var(--on-surface-variant)" font-size="12" font-weight="600" font-family="Noto Sans TC, sans-serif">點擊下方五大資產方塊，檢視法律分類與盤點重點：</text>
+
+              <g class="svg-interactive-node" onclick="selectCaseAsset('house')">
+                <rect id="svg-asset-house" x="16" y="164" width="224" height="96" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="30" y="190" fill="var(--title-brass)" font-size="11" font-weight="600" font-family="Noto Sans TC, sans-serif">不動產｜佔比最大</text>
+                <text x="30" y="216" fill="var(--on-primary)" font-size="18" font-weight="700" font-family="Noto Serif TC, serif">台北房屋 4,000 萬</text>
+                <text x="30" y="242" fill="var(--title-lede)" font-size="11" font-family="Noto Sans TC, sans-serif">關鍵：婚前取得 vs 婚後貸款來源</text>
+              </g>
+
+              <g class="svg-interactive-node" onclick="selectCaseAsset('equity')">
+                <rect id="svg-asset-equity" x="248" y="164" width="184" height="96" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="262" y="190" fill="var(--tertiary)" font-size="11" font-weight="600" font-family="Noto Sans TC, sans-serif">企業核心資產</text>
+                <text x="262" y="216" fill="var(--on-surface)" font-size="17" font-weight="700" font-family="Noto Serif TC, serif">公司股權 3,000 萬</text>
+                <text x="262" y="242" fill="var(--on-surface-variant)" font-size="11" font-family="Noto Sans TC, sans-serif">關鍵：設立時點與出資證明</text>
+              </g>
+
+              <g class="svg-interactive-node" onclick="selectCaseAsset('etf')">
+                <rect id="svg-asset-etf" x="440" y="164" width="184" height="96" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="454" y="190" fill="var(--tertiary)" font-size="11" font-weight="600" font-family="Noto Sans TC, sans-serif">金融投資部位</text>
+                <text x="454" y="216" fill="var(--on-surface)" font-size="17" font-weight="700" font-family="Noto Serif TC, serif">股票 ETF 2,000 萬</text>
+                <text x="454" y="242" fill="var(--on-surface-variant)" font-size="11" font-family="Noto Sans TC, sans-serif">關鍵：多屬婚後工作所得累積</text>
+              </g>
+
+              <g class="svg-interactive-node" onclick="selectCaseAsset('cash')">
+                <rect id="svg-asset-cash" x="16" y="268" width="298" height="78" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="30" y="294" fill="var(--tertiary)" font-size="11" font-weight="600" font-family="Noto Sans TC, sans-serif">流動資金</text>
+                <text x="30" y="318" fill="var(--on-surface)" font-size="16" font-weight="700" font-family="Noto Serif TC, serif">現金及定存 1,000 萬</text>
+                <text x="30" y="336" fill="var(--on-surface-variant)" font-size="11" font-family="Noto Sans TC, sans-serif">若與父親贈與混同，將難以主張排除</text>
+              </g>
+
+              <g class="svg-interactive-node" onclick="selectCaseAsset('insurance')">
+                <rect id="svg-asset-insurance" x="322" y="268" width="302" height="78" fill="var(--secondary-tint)" stroke="var(--secondary)" stroke-width="1.5"/>
+                <text x="336" y="294" fill="var(--secondary)" font-size="11" font-weight="600" font-family="Noto Sans TC, sans-serif">傳承工具（非離婚藏錢）</text>
+                <text x="336" y="318" fill="var(--on-surface)" font-size="16" font-weight="700" font-family="Noto Serif TC, serif">壽險保單 1,000 萬</text>
+                <text x="336" y="336" fill="var(--on-surface-variant)" font-size="11" font-family="Noto Sans TC, sans-serif">須區分「離婚時保價金」與「身故理賠金」</text>
+              </g>
+
+              <text x="16" y="374" fill="var(--on-surface-variant)" font-size="11" font-family="Noto Sans TC, sans-serif">註：實務上壽險保額常與實質資產分開計入保價金；本表依原始案例對外概稱「一億元家族資產結構」呈現。</text>
+            </svg>
+          </div>
+
+          <!-- Right column: Inspection Detail + Original Asset Table -->
+          <div>
+            <div class="leaf-panel" id="asset-inspector-panel" style="margin-bottom: var(--space-lg);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+                <span class="stamp-tag" id="inspector-tag">不動產檢核</span>
+                <span style="font-family:var(--font-mono); font-weight:600; color:var(--primary);" id="inspector-amount">4,000 萬元</span>
+              </div>
+              <h3 id="inspector-title" style="font-family:var(--font-headline); margin:0 0 var(--space-sm) 0; font-size:1.25rem;">台北房屋：最先要查「什麼時候取得」</h3>
+              <p id="inspector-body" style="margin:0 0 var(--space-sm) 0; color:var(--on-surface);">登記誰的名字只是表面問題。若為婚前購入並保有婚前契約、付款紀錄與銀行帳戶證據（情況A），不得將 4,000 萬全額視為婚後財產；若為婚後購買（情況B），仍須追查頭期款與房貸是否含父母贈與。</p>
+              <div class="leaf-panel-muted" id="inspector-evidence">
+                <strong>建議盤點證據：</strong>婚前買賣契約、婚前匯款水單、房貸繳款帳戶明細、父母贈與轉帳紀錄。
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="charter-table" aria-label="陳先生家庭資產盤點表">
+                <thead>
+                  <tr>
+                    <th>資產類別</th>
+                    <th class="num">案例金額</th>
+                    <th>剩餘財產定位關鍵</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="selected-row" data-asset-row="house" onclick="selectCaseAsset('house')">
+                    <td><strong>台北房屋</strong></td>
+                    <td class="num">4,000 萬</td>
+                    <td>取得時點＋資金來源（例：1,500 萬婚前）</td>
+                  </tr>
+                  <tr data-asset-row="equity" onclick="selectCaseAsset('equity')">
+                    <td><strong>公司股權</strong></td>
+                    <td class="num">3,000 萬</td>
+                    <td>確認設立時點與出資是否屬婚後增資</td>
+                  </tr>
+                  <tr data-asset-row="etf" onclick="selectCaseAsset('etf')">
+                    <td><strong>股票、ETF</strong></td>
+                    <td class="num">2,000 萬</td>
+                    <td>多為婚後工作所得累積（原則納入）</td>
+                  </tr>
+                  <tr data-asset-row="cash" onclick="selectCaseAsset('cash')">
+                    <td><strong>現金及定存</strong></td>
+                    <td class="num">1,000 萬</td>
+                    <td>須釐清是否混入父贈或婚前存款</td>
+                  </tr>
+                  <tr data-asset-row="insurance" onclick="selectCaseAsset('insurance')">
+                    <td><strong>壽險保單</strong></td>
+                    <td class="num">1,000 萬</td>
+                    <td>依要保人權利、保價金與保費來源認定</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td>案例統稱規模</td>
+                    <td class="num">1 億元結構</td>
+                    <td>需逐筆拆解，非直接除以二</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DATA EXPLORER / PATTERNS DASHBOARD -->
+    <section id="sec-explorer" class="report-section reveal">
+      <div class="container-main">
+        <div class="section-head">
+          <div class="section-kicker">第二節｜統計模式與法律情境探索主頁</div>
+          <h2>為什麼同樣號稱「一億元」，法定可分配金額卻天差地遠？</h2>
+          <p class="section-sub">透過四種經典法律情境與證據完整度敏感度曲線，觀察「婚前／無償資產隔離」與「民法第 1030-1 條顯失公平酌減」如何層層改變最終分產結果。</p>
+        </div>
+
+        <div class="split-grid" style="margin-bottom: var(--space-lg);">
+          <div class="chart-card">
+            <h3 class="chart-title">四種情境下之「可納入剩餘財產」與「配偶可能分得額」比較</h3>
+            <p class="chart-caption">單位：新台幣萬元。對比「直覺誤區」與「逐筆法律盤點」的實質落差。</p>
+            <div class="chart-box" style="min-height: 330px;">
+              <canvas id="chart-scenarios" aria-label="四種情境金額比較長條圖"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h3 class="chart-title">證據鏈完整度 × §1030-1 顯失公平酌減敏感度曲線</h3>
+            <p class="chart-caption">X 軸為婚前／贈與證據鏈舉證率；三條曲線對應不同法院酌減程度。</p>
+            <div class="chart-box" style="min-height: 330px;">
+              <canvas id="chart-sensitivity" aria-label="證據完整度與法院酌減敏感度折線圖"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pattern Explorer Tabs (Charter Square Stamps) -->
+        <div class="leaf-panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); border-bottom:var(--hairline); padding-bottom:var(--space-md); margin-bottom:var(--space-md);">
+            <div>
+              <div class="figure-label" style="margin-bottom:2px;">法律模式速查</div>
+              <strong style="font-family:var(--font-headline); font-size:1.15rem;">點擊四大核心爭議點，查看判決實務判斷邏輯</strong>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary active" id="pat-btn-property" onclick="selectPattern('property')">不動產取得與貸款</button>
+              <button type="button" class="btn btn-secondary" id="pat-btn-gift" onclick="selectPattern('gift')">父母贈與 2,000 萬隔離</button>
+              <button type="button" class="btn btn-secondary" id="pat-btn-affair" onclick="selectPattern('affair')">外遇與無固定收入</button>
+              <button type="button" class="btn btn-secondary" id="pat-btn-policy" onclick="selectPattern('policy')">保單權利與傳承</button>
+            </div>
+          </div>
+
+          <div id="pattern-detail-grid" class="card-grid">
+            <!-- Populated cleanly via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DEEP DIVE MECHANISMS (EVIDENCE CHAIN SVG + INSURANCE SPLIT SVG) -->
+    <section id="sec-mechanisms" class="report-section reveal">
+      <div class="container-main">
+        <div class="section-head">
+          <div class="section-kicker">第三節｜核心機制深度互動</div>
+          <h2>高資產防禦的雙引擎：「資金來源證據鏈」與「保單雙軌分流」</h2>
+          <p class="section-sub">資產規劃的第一步不是買商品，而是建立經得起法院檢驗的資金流向紀錄；同時必須將「離婚風險」與「死亡傳承」拆開處理。</p>
+        </div>
+
+        <!-- 3A: Interactive Source-of-Funds Evidence Chain SVG -->
+        <div class="split-grid" style="margin-bottom: var(--space-xl);">
+          <div class="svg-stage">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+              <span class="stamp-tag">互動證據鏈模擬｜父親贈與 2,000 萬為例</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary" onclick="setAllChainLinks(true)">全部齊全</button>
+                <button type="button" class="btn btn-secondary" onclick="setAllChainLinks(false)">模擬斷裂混同</button>
+              </div>
+            </div>
+
+            <svg id="svg-evidence-chain" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" role="img" aria-label="資金來源五環證據鏈互動圖">
+              <rect x="0" y="0" width="640" height="245" fill="var(--surface-container-low)"/>
+              <text x="16" y="26" fill="var(--on-surface-variant)" font-size="12" font-weight="600" font-family="Noto Sans TC, sans-serif">點擊任一環節切換「完整保存」或「遺失／混同」，觀察 2,000 萬贈與資產是否成功隔離：</text>
+
+              <!-- Connectors -->
+              <line x1="118" y1="100" x2="142" y2="100" stroke="var(--outline)" stroke-width="2.5"/>
+              <line x1="238" y1="100" x2="262" y2="100" stroke="var(--outline)" stroke-width="2.5"/>
+              <line x1="358" y1="100" x2="382" y2="100" stroke="var(--outline)" stroke-width="2.5"/>
+              <line x1="478" y1="100" x2="502" y2="100" stroke="var(--outline)" stroke-width="2.5"/>
+
+              <!-- 5 Interactive Nodes -->
+              <g class="svg-interactive-node" onclick="toggleChainLink(0)">
+                <rect id="chain-box-0" x="16" y="54" width="102" height="92" fill="var(--secondary-tint)" stroke="var(--secondary)" stroke-width="2"/>
+                <text x="26" y="76" fill="var(--secondary)" font-size="11" font-weight="700" font-family="IBM Plex Mono, monospace">LINK 01</text>
+                <text x="26" y="100" fill="var(--on-surface)" font-size="14" font-weight="700" font-family="Noto Sans TC, sans-serif">贈與契約</text>
+                <text id="chain-state-0" x="26" y="128" fill="var(--secondary)" font-size="11" font-weight="600" font-family="Noto Sans TC, sans-serif">● 證據完整</text>
+              </g>
+
+              <g class="svg-interactive-node" onclick="toggleChainLink(1)">
+                <rect id="chain-box-1" x="142" y="54" width="96" height="92" fill="var(--secondary-tint)" stroke="var(--secondary)" stroke-width="2"/>
+                <text x="152" y="76" fill="var(--secondary)" font-size="11" font-weight="700" font-family="IBM Plex Mono, monospace">LINK 02</text>
+                <text x="152" y="100" fill="var(--on-surface)" font-size="14" font-weight="700" font-family="Noto Sans TC, sans-serif">匯款紀錄</text>
+                <text id="chain-state-1" x="152" y="128" fill="var(--secondary)" font-size="11" font-weight="600" font-family="Noto Sans TC, sans-serif">● 證據完整</text>
+              </g>
+
+              <g class="svg-interactive-node" onclick="toggleChainLink(2)">
+                <rect id="chain-box-2" x="262" y="54" width="96" height="92" fill="var(--secondary-tint)" stroke="var(--secondary)" stroke-width="2"/>
+                <text x="272" y="76" fill="var(--secondary)" font-size="11" font-weight="700" font-family="IBM Plex Mono, monospace">LINK 03</text>
+                <text x="272" y="100" fill="var(--on-surface)" font-size="14" font-weight="700" font-family="Noto Sans TC, sans-serif">贈與稅單</text>
+                <text id="chain-state-2" x="272" y="128" fill="var(--secondary)" font-size="11" font-weight="600" font-family="Noto Sans TC, sans-serif">● 證據完整</text>
+              </g>
+
+              <g class="svg-interactive-node" onclick="toggleChainLink(3)">
+                <rect id="chain-box-3" x="382" y="54" width="96" height="92" fill="var(--secondary-tint)" stroke="var(--secondary)" stroke-width="2"/>
+                <text x="392" y="76" fill="var(--secondary)" font-size="11" font-weight="700" font-family="IBM Plex Mono, monospace">LINK 04</text>
+                <text x="392" y="100" fill="var(--on-surface)" font-size="14" font-weight="700" font-family="Noto Sans TC, sans-serif">專戶流向</text>
+                <text id="chain-state-3" x="392" y="128" fill="var(--secondary)" font-size="11" font-weight="600" font-family="Noto Sans TC, sans-serif">● 證據完整</text>
+              </g>
+
+              <g class="svg-interactive-node" onclick="toggleChainLink(4)">
+                <rect id="chain-box-4" x="502" y="54" width="122" height="92" fill="var(--secondary-tint)" stroke="var(--secondary)" stroke-width="2"/>
+                <text x="512" y="76" fill="var(--secondary)" font-size="11" font-weight="700" font-family="IBM Plex Mono, monospace">LINK 05</text>
+                <text x="512" y="100" fill="var(--on-surface)" font-size="14" font-weight="700" font-family="Noto Sans TC, sans-serif">後續投資紀錄</text>
+                <text id="chain-state-4" x="512" y="128" fill="var(--secondary)" font-size="11" font-weight="600" font-family="Noto Sans TC, sans-serif">● 證據完整</text>
+              </g>
+
+              <!-- Result Verdict Bar -->
+              <rect id="chain-verdict-bg" x="16" y="166" width="608" height="62" fill="var(--secondary-tint)" stroke="var(--secondary)" stroke-width="1.5"/>
+              <text id="chain-verdict-title" x="32" y="191" fill="var(--secondary)" font-size="14" font-weight="700" font-family="Noto Sans TC, sans-serif">證據鏈完整（5/5）：成功主張「無償取得財產」，2,000 萬不計入剩餘財產</text>
+              <text id="chain-verdict-desc" x="32" y="213" fill="var(--on-surface)" font-size="12" font-family="Noto Sans TC, sans-serif">依民法第 1030-1 條，若資金未與婚後薪資混同且轉投資軌跡明確，該資產及其直接轉化標的得以隔離。</text>
+            </svg>
+          </div>
+
+          <div class="prose-col">
+            <h3>「外遇」與「沒工作」為何不是自動歸零的免死金牌？</h3>
+            <p>許多高資產人士最常誤解的一句話是：「她外遇又沒有賺錢，憑什麼分我的錢？」但台灣民法第 1030-1 條並未規定外遇者一律喪失分配權，也明確承認<strong>家事勞動、子女照顧與家庭付出</strong>屬於婚姻協力。</p>
+            <div class="callout-rule">
+              <div class="callout-title">法院審查「平均分配顯失公平」的實務證據清單</div>
+              <p style="margin:0; font-size:0.9375rem;">要向法院主張酌減甚至免除對方分配額，不能只靠一句「她外遇」，而須完整呈現：<strong>婚姻共同生活與分居時間、家庭支出與房貸由誰負擔、子女由誰實際照顧、一方是否長期無正當理由拒絕工作或協力、財產增加的主要原因與雙方經濟能力</strong>。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3B: Interactive SVG #3: Insurance Act §112 Split Architecture -->
+        <div class="split-grid-reverse">
+          <div class="prose-col">
+            <h3>壽險保單 1,000 萬：把「離婚風險」與「死亡風險」分開</h3>
+            <p>保險是強大的傳承工具，但<strong>絕對不能當成離婚藏錢工具</strong>。如果陳先生在離婚前夕才倉促將大筆現金轉買保單意圖脫產，不僅無法免除分配義務，還可能衍生更嚴重的法律爭議。</p>
+            <p>正確的思維是區分兩種截然不同的法律場景：當契約設計為<strong>「要保人：陳先生／被保險人：陳先生／受益人：子女」</strong>時，保單在兩種事件下呈現完全不同的效力——點擊右側結構圖的切換鈕，即可對照差異。</p>
+          </div>
+
+          <div class="svg-stage">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+              <span class="stamp-tag green">保險法第 112 條雙軌視圖</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary active" id="btn-ins-death" onclick="setInsuranceMode('death')">情境 B：身故傳承（死亡風險）</button>
+                <button type="button" class="btn btn-secondary" id="btn-ins-divorce" onclick="setInsuranceMode('divorce')">情境 A：婚姻變故（離婚風險）</button>
+              </div>
+            </div>
+
+            <svg id="svg-insurance-flow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 265" role="img" aria-label="壽險保單離婚風險與身故傳承雙軌架構圖">
+              <rect x="0" y="0" width="640" height="265" fill="var(--surface-container-low)"/>
+
+              <!-- Policy Contract Structure Top -->
+              <rect x="20" y="18" width="180" height="58" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="34" y="40" fill="var(--title-brass)" font-size="11" font-weight="600" font-family="Noto Sans TC, sans-serif">要保人（契約權利人）</text>
+              <text x="34" y="61" fill="var(--on-primary)" font-size="15" font-weight="700" font-family="Noto Serif TC, serif">陳先生</text>
+
+              <line x1="200" y1="47" x2="230" y2="47" stroke="var(--outline)" stroke-width="2"/>
+
+              <rect x="230" y="18" width="180" height="58" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="244" y="40" fill="var(--tertiary)" font-size="11" font-weight="600" font-family="Noto Sans TC, sans-serif">被保險人（風險標的）</text>
+              <text x="244" y="61" fill="var(--on-surface)" font-size="15" font-weight="700" font-family="Noto Serif TC, serif">陳先生（1,000 萬）</text>
+
+              <line x1="410" y1="47" x2="440" y2="47" stroke="var(--outline)" stroke-width="2"/>
+
+              <rect x="440" y="18" width="180" height="58" fill="var(--secondary-tint)" stroke="var(--secondary)" stroke-width="1.5"/>
+              <text x="454" y="40" fill="var(--secondary)" font-size="11" font-weight="600" font-family="Noto Sans TC, sans-serif">指定身故受益人</text>
+              <text x="454" y="61" fill="var(--on-surface)" font-size="15" font-weight="700" font-family="Noto Serif TC, serif">子女（特定現金流）</text>
+
+              <!-- Outcome Box (updates with toggle) -->
+              <line x1="320" y1="76" x2="320" y2="108" stroke="var(--outline)" stroke-width="2"/>
+              <polygon points="315,105 325,105 320,114" fill="var(--outline)"/>
+
+              <rect id="ins-outcome-box" x="20" y="116" width="600" height="132" fill="var(--secondary-tint)" stroke="var(--secondary)" stroke-width="2"/>
+              <text id="ins-outcome-kicker" x="38" y="142" fill="var(--secondary)" font-size="12" font-weight="700" font-family="Noto Sans TC, sans-serif">身故發生時｜保險法第 112 條傳承效力</text>
+              <text id="ins-outcome-headline" x="38" y="168" fill="var(--on-surface)" font-size="16" font-weight="700" font-family="Noto Serif TC, serif">死亡保險金原則上不作為被保險人遺產，依指定直接給付子女</text>
+              <text id="ins-outcome-line1" x="38" y="196" fill="var(--on-surface-variant)" font-size="12.5" font-family="Noto Sans TC, sans-serif">• 回答的核心問題是：「如果我死亡，這筆錢最後要按照我的意思給誰？」</text>
+              <text id="ins-outcome-line2" x="38" y="218" fill="var(--on-surface-variant)" font-size="12.5" font-family="Noto Sans TC, sans-serif">• 保險法 §112 確保特定現金流直達受益人，避免與其他財產傳承發生混同爭議。</text>
+              <text id="ins-outcome-line3" x="38" y="238" fill="var(--tertiary)" font-size="11.5" font-weight="600" font-family="Noto Sans TC, sans-serif">提醒：仍需兼顧實質課稅原則、保費資金來源與保單契約安排。</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE SCENARIO CALCULATOR -->
+    <section id="sec-calculator" class="report-section reveal">
+      <div class="container-main">
+        <div class="section-head">
+          <div class="section-kicker">第四節｜高資產家庭互動情境計算機</div>
+          <h2>模擬不同證據鏈與法院酌減條件下的「實際應分配金額」</h2>
+          <p class="section-sub">調整各項資產金額、婚前／無償排除比例、婚後債務及民法第 1030-1 條法院酌減幅度，即時測試高資產家庭的剩餘財產防火牆效果（數據即時自動儲存）。</p>
+        </div>
+
+        <!-- Scenario Presets -->
+        <div class="leaf-panel" style="margin-bottom: var(--space-lg);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+            <div>
+              <div class="figure-label" style="margin-bottom:2px;">快速載入經典模擬情境</div>
+              <span class="calc-hint">點選預設情境一鍵帶入參數，再微調滑桿測試個人假設</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary active" id="preset-btn-standard" onclick="applyCalcPreset('standard')">1. 原案盤點（第 14 節試算）</button>
+              <button type="button" class="btn btn-secondary" id="preset-btn-isolated" onclick="applyCalcPreset('isolated')">2. 證據鏈完整隔離</button>
+              <button type="button" class="btn btn-secondary" id="preset-btn-commingled" onclick="applyCalcPreset('commingled')">3. 婚後混同無舉證</button>
+              <button type="button" class="btn btn-secondary" id="preset-btn-unfair" onclick="applyCalcPreset('unfair')">4. 顯失公平法院酌減</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-layout">
+          <!-- Inputs Column -->
+          <div class="leaf-panel">
+            <h3 style="font-family:var(--font-headline); margin:0 0 var(--space-sm) 0; border-bottom:var(--hairline); padding-bottom:var(--space-sm);">一、資產盤點與排除參數設定（單位：萬元）</h3>
+
+            <!-- 1. Taipei House -->
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <label for="num-house">台北房屋總價值（萬元）</label>
+                <span class="calc-hint">預設 4,000 萬</span>
+              </div>
+              <div class="dual-input-row">
+                <input type="range" class="range-input" id="slider-house" min="0" max="10000" step="100" value="4000" oninput="syncHouseFromSlider(this.value)">
+                <input type="number" class="number-input" id="num-house" min="0" max="20000" step="50" value="4000" oninput="syncHouseFromNumber(this.value)">
+              </div>
+              <div class="sub-control-row">
+                <label for="num-house-pre">其中「婚前取得／無償部分」金額（萬元）</label>
+                <input type="number" class="number-input" id="num-house-pre" min="0" max="20000" step="50" value="1500" oninput="updateCalculator()">
+              </div>
+            </div>
+
+            <!-- 2. Father Gift -->
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <label for="num-gift">父母贈與／繼承資產（萬元）</label>
+                <span class="calc-hint">案例中父親 10 年前贈與 2,000 萬</span>
+              </div>
+              <div class="dual-input-row">
+                <input type="range" class="range-input" id="slider-gift" min="0" max="6000" step="100" value="2000" oninput="syncGiftFromSlider(this.value)">
+                <input type="number" class="number-input" id="num-gift" min="0" max="10000" step="50" value="2000" oninput="syncGiftFromNumber(this.value)">
+              </div>
+              <div class="sub-control-row">
+                <label for="select-gift-proof">贈與契約、稅單與獨立金流證據狀態</label>
+                <select id="select-gift-proof" class="number-input" style="text-align:left; font-family:var(--font-body);" onchange="updateCalculator()">
+                  <option value="1">完整隔離（100% 排除）</option>
+                  <option value="0.5">部分舉證（50% 排除）</option>
+                  <option value="0">完全混同（0% 視同婚後）</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 3. Company Equity -->
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <label for="num-equity">公司股權價值（萬元）</label>
+                <span class="calc-hint">預設 3,000 萬</span>
+              </div>
+              <div class="dual-input-row">
+                <input type="range" class="range-input" id="slider-equity" min="0" max="10000" step="100" value="3000" oninput="syncEquityFromSlider(this.value)">
+                <input type="number" class="number-input" id="num-equity" min="0" max="20000" step="50" value="3000" oninput="syncEquityFromNumber(this.value)">
+              </div>
+              <div class="sub-control-row">
+                <label for="num-equity-marital-pct">經盤點屬「婚後取得／增值」比例（%）</label>
+                <input type="number" class="number-input" id="num-equity-marital-pct" min="0" max="100" step="5" value="50" oninput="updateCalculator()">
+              </div>
+            </div>
+
+            <!-- 4. ETF & Cash -->
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <label for="num-etf">股票、ETF（婚後累積為主，萬元）</label>
+                <span class="calc-hint">預設 2,000 萬</span>
+              </div>
+              <div class="dual-input-row">
+                <input type="range" class="range-input" id="slider-etf" min="0" max="8000" step="100" value="2000" oninput="syncEtfFromSlider(this.value)">
+                <input type="number" class="number-input" id="num-etf" min="0" max="20000" step="50" value="2000" oninput="syncEtfFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <label for="num-cash">現金及定存（婚後所得為主，萬元）</label>
+                <span class="calc-hint">預設 1,000 萬</span>
+              </div>
+              <div class="dual-input-row">
+                <input type="range" class="range-input" id="slider-cash" min="0" max="6000" step="100" value="1000" oninput="syncCashFromSlider(this.value)">
+                <input type="number" class="number-input" id="num-cash" min="0" max="20000" step="50" value="1000" oninput="syncCashFromNumber(this.value)">
+              </div>
+            </div>
+
+            <!-- 5. Policy Cash Value, Debt & Spouse Assets -->
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <label for="num-policy-cv">壽險保單之「保價金」納入額（萬元）</label>
+                <span class="calc-hint">保額 1,000 萬 ≠ 離婚時保價金</span>
+              </div>
+              <div class="dual-input-row">
+                <input type="range" class="range-input" id="slider-policy-cv" min="0" max="1000" step="50" value="300" oninput="syncPolicyFromSlider(this.value)">
+                <input type="number" class="number-input" id="num-policy-cv" min="0" max="5000" step="10" value="300" oninput="syncPolicyFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <label for="num-debt">婚姻期間所負債務（房貸／融資，萬元）</label>
+                <span class="calc-hint">依法自婚後財產扣除</span>
+              </div>
+              <div class="dual-input-row">
+                <input type="range" class="range-input" id="slider-debt" min="0" max="5000" step="100" value="0" oninput="syncDebtFromSlider(this.value)">
+                <input type="number" class="number-input" id="num-debt" min="0" max="10000" step="50" value="0" oninput="syncDebtFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <label for="num-spouse">配偶（林小姐）名下現存婚後淨財產（萬元）</label>
+                <span class="calc-hint">預設 0 萬（無明顯個人收入）</span>
+              </div>
+              <div class="dual-input-row">
+                <input type="range" class="range-input" id="slider-spouse" min="0" max="3000" step="50" value="0" oninput="syncSpouseFromSlider(this.value)">
+                <input type="number" class="number-input" id="num-spouse" min="0" max="10000" step="50" value="0" oninput="syncSpouseFromNumber(this.value)">
+              </div>
+            </div>
+
+            <!-- 6. Court Adjustment 1030-1 -->
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <label for="num-share-pct">民法 §1030-1 法院酌定分配比例（%）</label>
+                <span class="calc-hint">原則 50%，顯失公平可酌減至 0%</span>
+              </div>
+              <div class="dual-input-row">
+                <input type="range" class="range-input" id="slider-share-pct" min="0" max="50" step="5" value="50" oninput="syncShareFromSlider(this.value)">
+                <input type="number" class="number-input" id="num-share-pct" min="0" max="50" step="5" value="50" oninput="syncShareFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Outputs Column -->
+          <div>
+            <div class="kpi-grid" style="margin-bottom: var(--space-lg);">
+              <div class="figure-card">
+                <div class="figure-label">納入計算之婚後剩餘財產淨額</div>
+                <div class="figure-value" id="out-net-marital">7,300 萬</div>
+                <div class="figure-delta" id="out-excluded-note">已依法排除婚前與無償 3,500 萬</div>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">模擬法院最終應分配給配偶金額</div>
+                <div class="figure-value" id="out-final-payout">3,650 萬</div>
+                <div class="figure-delta positive" id="out-vs-myth">較「直接 ÷ 2」減少 1,350 萬</div>
+              </div>
+            </div>
+
+            <div class="chart-card" style="margin-bottom: var(--space-lg);">
+              <h3 class="chart-title">資產隔離與剩餘財產分配瀑布拆解</h3>
+              <p class="chart-caption">即時對比「家庭帳面總資產」→「依法扣除項目」→「實際差額分配結果」。</p>
+              <div class="chart-box" style="min-height: 290px;">
+                <canvas id="chart-calc-waterfall" aria-label="計算機即時拆解長條圖"></canvas>
+              </div>
+            </div>
+
+            <div class="leaf-panel" id="calc-diagnostic-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+                <span class="stamp-tag navy">即時法律結構診斷</span>
+                <span style="font-family:var(--font-mono); font-size:var(--label-size);" id="out-gross-total">總資產合計 12,300 萬</span>
+              </div>
+              <p id="calc-diagnostic-text" style="margin:0; font-size:0.9375rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FOUR-LAYER ASSET FIREWALL INTERACTIVE ARCHITECTURAL BLUEPRINT -->
+    <section id="sec-firewall" class="report-section reveal">
+      <div class="container-main">
+        <div class="section-head">
+          <div class="section-kicker">第五節｜高資產家庭治本藍圖</div>
+          <h2>婚姻資產四層防火牆：在沒有爭議的時候，把規則訂好</h2>
+          <p class="section-sub">真正的財產規劃不是在準備離婚時研究怎麼搬錢，而是在婚姻正常期間由底層向上建立「財產來源 → 所有權 → 婚姻財產制 → 身故傳承」四道防線。</p>
+        </div>
+
+        <div class="split-grid">
+          <div class="svg-stage">
+            <svg id="svg-firewall" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410" role="img" aria-label="高資產家庭婚姻資產四層防火牆建築藍圖">
+              <rect x="0" y="0" width="640" height="410" fill="var(--surface-container-low)"/>
+              <text x="20" y="28" fill="var(--on-surface-variant)" font-size="12" font-weight="600" font-family="Noto Sans TC, sans-serif">點擊下方任一防火牆樓層，查看法律定位與資產分工設計：</text>
+
+              <!-- Layer 4 (Top) -->
+              <g class="svg-interactive-node" onclick="selectFirewallLayer(4)">
+                <rect id="fw-layer-4" x="48" y="46" width="544" height="74" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                <rect x="48" y="46" width="96" height="74" fill="var(--secondary)"/>
+                <text x="96" y="78" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="700" font-family="IBM Plex Mono, monospace">LAYER 04</text>
+                <text x="96" y="100" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700" font-family="Noto Sans TC, sans-serif">死亡傳承</text>
+                <text x="164" y="76" fill="var(--on-surface)" font-size="16" font-weight="700" font-family="Noto Serif TC, serif">保險指定受益人與遺囑資產分工</text>
+                <text x="164" y="100" fill="var(--on-surface-variant)" font-size="12" font-family="Noto Sans TC, sans-serif">房子留長子 ｜ 公司留次子 ｜ 現金留配偶 ｜ 壽險給子女（保險法 §112）</text>
+              </g>
+
+              <!-- Layer 3 -->
+              <g class="svg-interactive-node" onclick="selectFirewallLayer(3)">
+                <rect id="fw-layer-3" x="40" y="132" width="560" height="74" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                <rect x="40" y="132" width="104" height="74" fill="var(--tertiary)"/>
+                <text x="92" y="164" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="700" font-family="IBM Plex Mono, monospace">LAYER 03</text>
+                <text x="92" y="186" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700" font-family="Noto Sans TC, sans-serif">婚姻關係</text>
+                <text x="164" y="162" fill="var(--on-surface)" font-size="16" font-weight="700" font-family="Noto Serif TC, serif">婚姻正常期評估「夫妻財產制契約」</text>
+                <text x="164" y="186" fill="var(--on-surface-variant)" font-size="12" font-family="Noto Sans TC, sans-serif">在無爭議時把規則訂好（例如分別財產制或共同協議），勝過事後急迫移轉</text>
+              </g>
+
+              <!-- Layer 2 -->
+              <g class="svg-interactive-node" onclick="selectFirewallLayer(2)">
+                <rect id="fw-layer-2" x="32" y="218" width="576" height="74" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                <rect x="32" y="218" width="112" height="74" fill="var(--data-4)"/>
+                <text x="88" y="250" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="700" font-family="IBM Plex Mono, monospace">LAYER 02</text>
+                <text x="88" y="272" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700" font-family="Noto Sans TC, sans-serif">所有權歸屬</text>
+                <text x="164" y="248" fill="var(--on-surface)" font-size="16" font-weight="700" font-family="Noto Serif TC, serif">釐清「到底誰擁有？」讓法律關係透明</text>
+                <text x="164" y="272" fill="var(--on-surface-variant)" font-size="12" font-family="Noto Sans TC, sans-serif">區分陳先生個人帳戶、企業股權、林小姐個人帳戶與保單要保人權利</text>
+              </g>
+
+              <!-- Layer 1 (Foundation) -->
+              <g class="svg-interactive-node" onclick="selectFirewallLayer(1)">
+                <rect id="fw-layer-1" x="20" y="304" width="600" height="86" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+                <rect x="20" y="304" width="124" height="86" fill="var(--primary)"/>
+                <text x="82" y="338" text-anchor="middle" fill="var(--title-brass)" font-size="11" font-weight="700" font-family="IBM Plex Mono, monospace">LAYER 01</text>
+                <text x="82" y="362" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700" font-family="Noto Sans TC, sans-serif">財產來源地基</text>
+                <text x="164" y="334" fill="var(--primary)" font-size="16" font-weight="700" font-family="Noto Serif TC, serif">六大類資產分流與取得時間證據鏈</text>
+                <text x="164" y="358" fill="var(--on-surface)" font-size="12" font-family="Noto Sans TC, sans-serif">A 婚前取得 ｜ B 婚後工作所得 ｜ C 繼承與贈與</text>
+                <text x="164" y="376" fill="var(--on-surface)" font-size="12" font-family="Noto Sans TC, sans-serif">D 保險契約 ｜ E 公司股權 ｜ F 房地產</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="leaf-panel" id="firewall-detail-panel">
+            <!-- Filled dynamically on load & click -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: ACTION TRACKER & ANTI-FRAUD WARNING -->
+    <section id="sec-checklist" class="report-section reveal">
+      <div class="container-main">
+        <div class="section-head">
+          <div class="section-kicker">第六節｜實務行動追蹤與風險避雷</div>
+          <h2>若已面臨離婚準備：七步驟正確盤點清單（切勿突然脫產）</h2>
+          <p class="section-sub">在已經準備離婚或訴訟邊緣時，任何急迫性的財產移轉都可能引發更嚴重的法律反噬。請使用下方互動檢核表逐步整理證據文件，並與家事律師共同評估。</p>
+        </div>
+
+        <div class="callout-rule warning" style="margin-bottom: var(--space-lg);">
+          <div class="callout-title">實務重大警訊：切忌情緒性或急迫性「脫產搬錢」</div>
+          <p style="margin:0;">例如手上原有 <strong>5,000 萬現金</strong>，在離婚前夕突然 <strong>3,000 萬贈與父母、1,000 萬匯給朋友、1,000 萬搶買保單</strong>——若目的被認定為逃避依法應負擔的剩餘財產分配義務，不僅無法當作合法防火牆，反而可能面臨撤銷權或追加計算等更大法律爭議。</p>
+        </div>
+
+        <div class="split-grid">
+          <!-- Interactive 7-Step Checklist -->
+          <div class="leaf-panel">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+              <div>
+                <div class="figure-label" style="margin-bottom:2px;">盤點進度追蹤器</div>
+                <strong id="checklist-progress-label" style="font-family:var(--font-headline); font-size:1.15rem;">已完成 0 / 7 項文件盤點</strong>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" onclick="exportChecklistReport()">匯出盤點摘要</button>
+                <button type="button" class="btn btn-danger-outline" id="btn-reset-checklist" onclick="resetChecklist(this)">重設清單</button>
+              </div>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="checklist-progressbar">
+              <div class="progress-fill" id="checklist-progress-fill"></div>
+            </div>
+            <div id="checklist-export-msg" style="font-size:var(--label-size); color:var(--secondary); min-height:20px; margin-bottom:var(--space-sm);"></div>
+
+            <div id="checklist-container">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Closing Takeaways: Three Core Sentences -->
+          <div>
+            <div class="leaf-panel" style="margin-bottom: var(--space-lg);">
+              <div class="figure-label">最後真正要記住的三句話</div>
+              <div style="display:flex; flex-direction:column; gap:var(--space-md); margin-top:var(--space-sm);">
+                <div style="border-left:3px solid var(--primary); padding-left:var(--space-md);">
+                  <div style="font-family:var(--font-mono); font-size:var(--label-size); color:var(--tertiary); font-weight:600;">PRINCIPLE 01</div>
+                  <strong style="display:block; margin-bottom:2px;">離婚不是把夫妻所有資產直接除以二</strong>
+                  <span style="font-size:0.9375rem; color:var(--on-surface-variant);">而是先依法逐筆拆解婚前財產、無償繼承贈與與婚姻債務，再比較雙方的剩餘財產差額。</span>
+                </div>
+                <div style="border-left:3px solid var(--outline); padding-left:var(--space-md);">
+                  <div style="font-family:var(--font-mono); font-size:var(--label-size); color:var(--tertiary); font-weight:600;">PRINCIPLE 02</div>
+                  <strong style="display:block; margin-bottom:2px;">外遇不等於自動喪失剩餘財產分配權</strong>
+                  <span style="font-size:0.9375rem; color:var(--on-surface-variant);">唯有具體呈現婚姻生活、家務協力、分居時間與經濟貢獻，證明平均分配「顯失公平」，法院始得依民法第 1030-1 條調整或免除。</span>
+                </div>
+                <div style="border-left:3px solid var(--secondary); padding-left:var(--space-md);">
+                  <div style="font-family:var(--font-mono); font-size:var(--label-size); color:var(--tertiary); font-weight:600;">PRINCIPLE 03</div>
+                  <strong style="display:block; margin-bottom:2px;">保險不是藏錢工具，而是傳承工具</strong>
+                  <span style="font-size:0.9375rem; color:var(--on-surface-variant);">依保險法第 112 條，指定受益人的死亡保險金原則上不作為被保險人遺產，用以完成身故後的特定現金流傳承。</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="leaf-panel-muted">
+              <div class="callout-title">成熟的高資產規劃提問框架</div>
+              <p style="margin:0 0 var(--space-sm) 0; font-size:0.9375rem;">不要問：「我要怎麼讓配偶一毛錢都拿不到？」</p>
+              <p style="margin:0; font-size:0.9375rem;">而要問：<strong>「哪些是我依法應該分配的？哪些是我的婚前財產？哪些是父母給我的？哪些是未來要留給孩子的？哪些資產應透過保險完成身故現金流？」</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="report-footer">
+    <div class="container-main">
+      <p style="margin:0 0 var(--space-sm) 0;"><strong>重要法律提醒：</strong>本互動指南之案例與數字試算僅供財產規劃概念示意，不代表外遇、無固定工作或特定資產安排必然導致剩餘財產分配額降低。實際案件仍須依夫妻財產制、財產取得原因與時點、資金流向證據及婚姻生活具體事證，由專業家事律師評估判斷。若已進入離婚訴訟或爭議階段，請勿自行進行大額贈與、資產轉移或保單變更。</p>
+      <p style="margin:0; font-size:var(--label-size);">資料來源依據：〈夫妻離婚時，外遇的一方也能分一半財產嗎？——從房子、保單、贈與到遺產，看懂高資產家庭的財產防火牆〉暨台灣民法第 1030-1 條、保險法第 112 條法理說明整理。</p>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. DESIGN TOKEN HELPERS (No hardcoded hex colors in JS!)
+    // =========================================================================
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // =========================================================================
+    // 2. DATA STORES (Backtick literals throughout)
+    // =========================================================================
+    const CASE_ASSETS = {
+      house: {
+        tag: `不動產檢核`,
+        amount: `4,000 萬元`,
+        title: `台北房屋：最先要查「什麼時候取得」`,
+        body: `房子登記誰的名字只是表面問題。若為婚前買下並具備完整證據（情況A），不能簡單把 4,000 萬全數算入婚後財產；若為婚後購買（情況B），仍須追查購買時點、房貸誰繳，以及是否含有父母贈與資金。`,
+        evidence: `婚前買賣契約、婚前付款紀錄、婚前銀行帳戶明細、房屋權狀取得日期、婚後房貸扣款來源。`
+      },
+      equity: {
+        tag: `企業股權檢核`,
+        amount: `3,000 萬元`,
+        title: `公司股權：釐清創立時點與增資來源`,
+        body: `企業主家庭最常面對股權估值與歸屬問題。必須逐筆釐清公司是否於婚前設立、婚後有無增資，以及出資資金是否來自父母贈與或婚前累積，避免將婚前創業基礎全數計入婚後差額。`,
+        evidence: `公司設立登記表、歷次股本變更登記、股東名簿、出資匯款紀錄與股權評價資料。`
+      },
+      etf: {
+        tag: `投資部位檢核`,
+        amount: `2,000 萬元`,
+        title: `股票與 ETF：多屬婚後工作所得累積`,
+        body: `依實務盤點，這筆 2,000 萬 ETF 若主要來自陳先生婚後經營企業或工作所得累積，原則上屬於「現存婚後財產」，須納入剩餘財產差額計算（除非能舉證特定部位係由婚前帳戶或贈與金流直接轉投資）。`,
+        evidence: `證券交割帳戶對帳單、資金轉入明細、婚前／婚後資產切分紀錄。`
+      },
+      cash: {
+        tag: `流動資金檢核`,
+        amount: `1,000 萬元`,
+        title: `現金及定存：慎防與贈與資金混同`,
+        body: `婚後薪資與盈餘累積的現金及定存通常列入婚後財產。但高資產家庭常見風險是把「父母贈與款」與「日常工作收入」放在同一帳戶反覆進出，一旦資金混同，將大幅提高主張無償排除的舉證難度。`,
+        evidence: `各銀行活存／定存存摺、定存單起息日與資金轉入軌跡。`
+      },
+      insurance: {
+        tag: `保單權利檢核`,
+        amount: `1,000 萬元（保額結構）`,
+        title: `壽險保單：傳承工具，而非離婚藏錢工具`,
+        body: `指定受益人為子女的死亡保險金依保險法第 112 條原則不計入遺產，但這不等於「離婚時配偶對保單完全不能主張權利」。離婚時仍須檢視要保人權利、保單價值準備金（保價金）、投保時點與保費資金來源。`,
+        evidence: `保險單正本（要保人／被保險人／受益人）、歷年保單價值準備金表、繳費帳戶紀錄。`
+      }
+    };
+
+    const LEGAL_PATTERNS = {
+      property: [
+        {
+          badge: `情況 A｜婚前取得`,
+          title: `婚前購入且證據完整`,
+          desc: `若 4,000 萬房屋為陳先生結婚前購買，且備妥婚前買賣契約、婚前付款與銀行帳戶紀錄，即屬婚前財產，不得直接將現值全額列入婚後剩餘財產。`
+        },
+        {
+          badge: `情況 B｜婚後取得`,
+          title: `婚後購屋看資金來源`,
+          desc: `即使婚後才購買，也須拆解頭期款是否來自父母贈與、房貸由誰支付、登記名義與婚後其他資金投入比例，不能只看權狀登記人。`
+        },
+        {
+          badge: `第 14 節實務試算`,
+          title: `混合結構拆分`,
+          desc: `實務盤點常發現 4,000 萬房屋中部分屬婚前基礎（例如 1,500 萬），其餘部分再依婚後貸款清償比例判斷，大幅縮減分產基數。`
+        }
+      ],
+      gift: [
+        {
+          badge: `民法第 1030-1 條但書`,
+          title: `無償取得不列入計算`,
+          desc: `法律明文規定「因繼承或其他無償取得之財產」不列入剩餘財產分配計算。父親 10 年前贈與的 2,000 萬即屬核心隔離資產。`
+        },
+        {
+          badge: `五環證據鏈缺一不可`,
+          title: `贈與稅單與獨立金流`,
+          desc: `必須備妥贈與契約、銀行匯款水單、贈與稅核定資料與後續投資紀錄。高資產規劃看的不是「現在有多少錢」，而是「錢當初怎麼來的」。`
+        },
+        {
+          badge: `常見破功原因`,
+          title: `資金混同風險`,
+          desc: `若將父親贈與的 2,000 萬直接匯入日常家用或企業周轉帳戶，經過多次混同進出，法院可能因難以特定資金流向而無法全數排除。`
+        }
+      ],
+      affair: [
+        {
+          badge: `迷思釐清 01`,
+          title: `外遇 ≠ 自動零分配`,
+          desc: `民法第 1030-1 條並未寫「外遇者不得分財產」。外遇僅是婚姻整體狀況之一環，不能直接等同於剩餘財產歸零。`
+        },
+        {
+          badge: `迷思釐清 02`,
+          title: `沒工作 ≠ 無婚姻協力`,
+          desc: `法律承認家事勞動與子女扶養對婚姻的貢獻。法院真正問的是「她在婚姻中實際做了什麼」，而非單純「有沒有領薪水」。`
+        },
+        {
+          badge: `§1030-1 顯失公平舉證`,
+          title: `以完整事實爭取酌減或免除`,
+          desc: `須整合分居期間、家庭支出及房貸負擔、子女實際照護、有無無正當理由拒絕協力等全套證據，說服法院平均分配顯失公平而酌減或免除。`
+        }
+      ],
+      policy: [
+        {
+          badge: `離婚風險面`,
+          title: `保價金仍可能受檢視`,
+          desc: `保單涉及要保人權利、保單價值準備金、投保時間與保費來源。切勿誤以為把現金買成保單就能在離婚時完全免疫。`
+        },
+        {
+          badge: `死亡傳承面`,
+          title: `保險法第 112 條特定現金流`,
+          desc: `當「要保人＝被保險人＝陳先生、受益人＝子女」時，身故保險金原則上不計入被保險人遺產，可精準落實身故給孩子的傳承意願。`
+        },
+        {
+          badge: `規劃黃金原則`,
+          title: `風險切分與提前佈局`,
+          desc: `離婚前才搶買大額保單容易被視為脫產；應在婚姻正常期即完成保單架構與受益人配置，將離婚與死亡兩種風險徹底分開。`
+        }
+      ]
+    };
+
+    const FIREWALL_LAYERS = {
+      1: {
+        badge: `第一層防火牆｜底層地基`,
+        title: `財產來源分類：六類資產建立時間與金流標籤`,
+        summary: `所有財產盤點的第一步，是在帳冊與證據庫中把每一筆資產明確歸類，徹底避免婚前、無償與婚後工作所得混為一談。`,
+        bullets: [
+          `A 類（婚前取得）：婚前存款、婚前購入房屋與股權基礎`,
+          `B 類（婚後工作所得）：薪資、企業盈餘分配、婚後投資獲利`,
+          `C 類（繼承／贈與取得）：父母贈與現金、繼承不動產（需附稅單與金流）`,
+          `D 類（保險）、E 類（公司股權）、F 類（房地產）：各別建立取得時點與出資來源檔`
+        ]
+      },
+      2: {
+        badge: `第二層防火牆｜權屬透明`,
+        title: `所有權歸屬：讓每一筆財產的法律關係清楚`,
+        summary: `這一步的目的不是「藏財產」，而是讓名義所有權與實質權利歸屬一致，避免親屬間借名登記或保單要保人錯置引發爭議。`,
+        bullets: [
+          `婚前房屋：陳先生（附婚前取得證明）`,
+          `父親贈與資產：陳先生（獨立專戶隔離）`,
+          `公司股權與個人投資帳戶：陳先生`,
+          `妻子個人帳戶：林小姐`,
+          `保險契約：依要保人、被保險人與受益人約定明確區分`
+        ]
+      },
+      3: {
+        badge: `第三層防火牆｜制度約定`,
+        title: `婚姻財產關係：在沒有爭議時把規則訂好`,
+        summary: `如果夫妻雙方在婚姻正常時就理性討論財產安排，可評估依民法約定「夫妻財產制契約」（如分別財產制）並辦理登記。`,
+        bullets: [
+          `事前規劃意義遠勝於離婚前夕才急迫轉移資產`,
+          `分別財產制可讓高風險企業經營與配偶財務獨立，減少未來清算摩擦`,
+          `所有約定須在婚姻無爭議、雙方合意時完成，切忌等到訴訟發生才搬錢`
+        ]
+      },
+      4: {
+        badge: `第四層防火牆｜世代傳承`,
+        title: `死亡傳承架構：遺囑與指定受益人保單分工`,
+        summary: `最後才運用保險與遺囑等工具，針對不同資產屬性與家庭成員需求進行定向傳承，兼顧子女照顧與企業接班。`,
+        bullets: [
+          `不動產（台北房屋）：規劃留給長子，維持家族居住或資產核心`,
+          `企業核心（公司股權）：規劃留給次子，確保經營權穩定`,
+          `流動資產（現金）：規劃留給配偶保障生活`,
+          `人壽保險（死亡給付）：依保險法 §112 指定兩名子女為受益人，形成不入遺產之特定現金流`
+        ]
+      }
+    };
+
+    const CHECKLIST_ITEMS = [
+      {
+        id: `step1`,
+        title: `第一步：立即盤點夫妻雙方名下所有財產`,
+        detail: `完整列出不動產、股票 ETF、現金定存、公司股權與負債，勿情緒性直接匯出資金。`
+      },
+      {
+        id: `step2`,
+        title: `第二步：整理婚前財產證據`,
+        detail: `調閱婚前買賣契約、婚前銀行帳戶餘額證明、婚前設立公司之登記文件與付款水單。`
+      },
+      {
+        id: `step3`,
+        title: `第三步：整理父母贈與與繼承證據`,
+        detail: `彙整贈與契約書、跨行匯款紀錄、贈與稅／遺產稅完稅證明及後續轉投資資金流向。`
+      },
+      {
+        id: `step4`,
+        title: `第四步：整理所有銀行帳戶與投資帳戶`,
+        detail: `印出歷史交易明細，標記專戶與共用帳戶，釐清資金有無與婚後收入混同。`
+      },
+      {
+        id: `step5`,
+        title: `第五步：整理房屋取得與房貸繳納資料`,
+        detail: `確認建物登記謄本取得日期、頭期款出資來源及 22 年來房貸實際扣款帳戶。`
+      },
+      {
+        id: `step6`,
+        title: `第六步：全面盤點壽險與儲蓄保單`,
+        detail: `逐張整理要保人、被保險人、受益人、目前保單價值準備金（保價金）及歷年保費來源。`
+      },
+      {
+        id: `step7`,
+        title: `第七步：委請家事律師依民法 §1030-1 評估`,
+        detail: `提供共同生活與分居時間、家庭支出、子女照顧及外遇事證，評估是否有顯失公平酌減空間。`
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & SHIM PERSISTENCE
+    // =========================================================================
+    let appState = {
+      scaleMode: `law`,
+      selectedAsset: `house`,
+      selectedPattern: `property`,
+      chainLinks: [true, true, true, true, true],
+      insuranceMode: `death`,
+      firewallLayer: 1,
+      calc: {
+        preset: `standard`,
+        house: 4000,
+        housePre: 1500,
+        gift: 2000,
+        giftProof: 1,
+        equity: 3000,
+        equityMaritalPct: 50,
+        etf: 2000,
+        cash: 1000,
+        policyCv: 300,
+        debt: 0,
+        spouse: 0,
+        sharePct: 50
+      },
+      checklistDone: {},
+      checklistNotes: {}
+    };
+
+    let scenarioChart = null;
+    let sensitivityChart = null;
+    let calcWaterfallChart = null;
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors silently in local preview
+      }
+    }
+
+    // =========================================================================
+    // 4. SECTION 1 INTERACTIONS (Scale SVG & Asset Inspector)
+    // =========================================================================
+    function setScaleMode(mode) {
+      appState.scaleMode = mode;
+      const btnLaw = document.getElementById(`btn-scale-law`);
+      const btnMyth = document.getElementById(`btn-scale-myth`);
+      const fLaw = document.getElementById(`svg-formula-law`);
+      const fMyth = document.getElementById(`svg-formula-myth`);
+      const svgTitle = document.getElementById(`svg-scale-title`);
+      const badge = document.getElementById(`scale-mode-badge`);
+
+      if (btnLaw) btnLaw.classList.toggle(`active`, mode === `law`);
+      if (btnMyth) btnMyth.classList.toggle(`active`, mode === `myth`);
+      if (fLaw) fLaw.style.display = mode === `law` ? `` : `none`;
+      if (fMyth) fMyth.style.display = mode === `myth` ? `` : `none`;
+      if (svgTitle) {
+        svgTitle.textContent = mode === `law`
+          ? `民法第 1030-1 條演算法：先扣非婚後與無償，再算差額`
+          : `常見誤區：把一億元統稱資產直接 ÷ 2 ＝ 5,000 萬`;
+      }
+      if (badge) {
+        badge.textContent = mode === `law` ? `民法第 1030-1 條` : `直覺誤區警告`;
+        badge.className = mode === `law` ? `stamp-tag navy` : `stamp-tag red`;
+      }
+      persistState();
+    }
+
+    function selectCaseAsset(key) {
+      const item = CASE_ASSETS[key];
+      if (!item) return;
+      appState.selectedAsset = key;
+
+      const tagEl = document.getElementById(`inspector-tag`);
+      const amtEl = document.getElementById(`inspector-amount`);
+      const titleEl = document.getElementById(`inspector-title`);
+      const bodyEl = document.getElementById(`inspector-body`);
+      const evEl = document.getElementById(`inspector-evidence`);
+
+      if (tagEl) tagEl.textContent = item.tag;
+      if (amtEl) amtEl.textContent = item.amount;
+      if (titleEl) titleEl.textContent = item.title;
+      if (bodyEl) bodyEl.textContent = item.body;
+      if (evEl) evEl.innerHTML = `<strong>建議盤點證據：</strong>${item.evidence}`;
+
+      // Highlight table row
+      const rows = document.querySelectorAll(`[data-asset-row]`);
+      rows.forEach(function(r) {
+        r.classList.toggle(`selected-row`, r.getAttribute(`data-asset-row`) === key);
+      });
+
+      // Highlight SVG box stroke
+      const keys = [`house`, `equity`, `etf`, `cash`, `insurance`];
+      keys.forEach(function(k) {
+        const box = document.getElementById(`svg-asset-${k}`);
+        if (!box) return;
+        box.setAttribute(`stroke-width`, k === key ? `3` : `1.5`);
+      });
+
+      persistState();
+    }
+
+    // =========================================================================
+    // 5. SECTION 2 CHARTS & PATTERN EXPLORER
+    // =========================================================================
+    function initExplorerCharts() {
+      const c1 = document.getElementById(`chart-scenarios`);
+      const c2 = document.getElementById(`chart-sensitivity`);
+      if (typeof Chart === `undefined`) return;
+
+      const colorNavy = getToken(`--data-1`);
+      const colorBrass = getToken(`--data-2`);
+      const colorGreen = getToken(`--data-3`);
+      const colorContext = getToken(`--data-context`);
+      const colorError = getToken(`--error`);
+      const colorGrid = getToken(`--outline-variant`);
+      const colorText = getToken(`--on-surface`);
+      const colorMuted = getToken(`--on-surface-variant`);
+
+      Chart.defaults.font.family = getToken(`--font-body`);
+      Chart.defaults.color = colorText;
+
+      if (c1) {
+        scenarioChart = new Chart(c1, {
+          type: `bar`,
+          data: {
+            labels: [
+              `直覺誤區：總資產 ÷ 2`,
+              `基本盤點：扣婚前房1500+父贈2000`,
+              `進階隔離：股權再認婚前佔50%`,
+              `顯失公平：法院 §1030-1 酌減半數`,
+              `極端案例：法院認定無協力免除`
+            ],
+            datasets: [
+              {
+                label: `依法應納入婚後剩餘財產（萬）`,
+                data: [10000, 8800, 7300, 7300, 7300],
+                backgroundColor: colorContext,
+                borderRadius: 2
+              },
+              {
+                label: `配偶最終可能分得金額（萬）`,
+                data: [5000, 4400, 3650, 1825, 0],
+                backgroundColor: [colorError, colorBrass, colorNavy, colorGreen, colorGreen],
+                borderRadius: 2
+              }
+            ]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: `bottom`,
+                labels: { boxWidth: 12, color: colorMuted }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return `${ctx.dataset.label}：${ctx.parsed.x.toLocaleString()} 萬元`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                grid: { color: colorGrid },
+                ticks: {
+                  callback: function(val) { return `${val} 萬`; }
+                }
+              },
+              y: {
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+
+      if (c2) {
+        const proofRates = [`0% 混同`, `25%`, `50%`, `75%`, `100% 完整`];
+        // Based on 12,300 total (house4000, gift2000, equity3000, etf2000, cash1000, cv300),
+        // excludable pool = 1500 (house pre) + 2000 (father gift) + 1500 (equity pre) = 5000
+        const calcSeries = function(shareRatio) {
+          return [0, 0.25, 0.5, 0.75, 1].map(function(p) {
+            const net = 12300 - 5000 * p;
+            return Math.round(net * shareRatio);
+          });
+        };
+
+        sensitivityChart = new Chart(c2, {
+          type: `line`,
+          data: {
+            labels: proofRates,
+            datasets: [
+              {
+                label: `原則平分（差額 50%）`,
+                data: calcSeries(0.5),
+                borderColor: colorNavy,
+                backgroundColor: colorNavy,
+                borderWidth: 2.5,
+                pointRadius: 4,
+                tension: 0.1
+              },
+              {
+                label: `顯失公平酌減（差額 25%）`,
+                data: calcSeries(0.25),
+                borderColor: colorBrass,
+                backgroundColor: colorBrass,
+                borderWidth: 2.5,
+                pointRadius: 4,
+                tension: 0.1
+              },
+              {
+                label: `無協力完全免除（0%）`,
+                data: calcSeries(0),
+                borderColor: colorGreen,
+                backgroundColor: colorGreen,
+                borderWidth: 2,
+                borderDash: [5, 4],
+                pointRadius: 3,
+                tension: 0.1
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: `bottom`,
+                labels: { boxWidth: 14, color: colorMuted }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return `${ctx.dataset.label}：${ctx.parsed.y.toLocaleString()} 萬元`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: colorGrid },
+                ticks: {
+                  callback: function(val) { return `${val} 萬`; }
+                }
+              },
+              x: {
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function selectPattern(key) {
+      const items = LEGAL_PATTERNS[key];
+      if (!items) return;
+      appState.selectedPattern = key;
+
+      [`property`, `gift`, `affair`, `policy`].forEach(function(k) {
+        const btn = document.getElementById(`pat-btn-${k}`);
+        if (btn) btn.classList.toggle(`active`, k === key);
+      });
+
+      const grid = document.getElementById(`pattern-detail-grid`);
+      if (!grid) return;
+      grid.innerHTML = items.map(function(item) {
+        return `
+          <div class="figure-card">
+            <div>
+              <span class="stamp-tag" style="margin-bottom:var(--space-sm);">${item.badge}</span>
+              <h4 style="font-family:var(--font-headline); font-size:1.1rem; margin:0 0 var(--space-xs) 0;">${item.title}</h4>
+              <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">${item.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      persistState();
+    }
+
+    // =========================================================================
+    // 6. SECTION 3 INTERACTIONS (Evidence Chain SVG & Insurance Split SVG)
+    // =========================================================================
+    function renderChainLinks() {
+      const links = appState.chainLinks;
+      let intactCount = 0;
+
+      links.forEach(function(ok, idx) {
+        if (ok) intactCount += 1;
+        const box = document.getElementById(`chain-box-${idx}`);
+        const txt = document.getElementById(`chain-state-${idx}`);
+        if (box) {
+          box.setAttribute(`fill`, ok ? `var(--secondary-tint)` : `var(--error-tint)`);
+          box.setAttribute(`stroke`, ok ? `var(--secondary)` : `var(--error)`);
+        }
+        if (txt) {
+          txt.textContent = ok ? `● 證據完整` : `✕ 遺失 / 混同`;
+          txt.setAttribute(`fill`, ok ? `var(--secondary)` : `var(--error)`);
+        }
+      });
+
+      const vBg = document.getElementById(`chain-verdict-bg`);
+      const vTitle = document.getElementById(`chain-verdict-title`);
+      const vDesc = document.getElementById(`chain-verdict-desc`);
+
+      if (intactCount === 5) {
+        if (vBg) {
+          vBg.setAttribute(`fill`, `var(--secondary-tint)`);
+          vBg.setAttribute(`stroke`, `var(--secondary)`);
+        }
+        if (vTitle) {
+          vTitle.setAttribute(`fill`, `var(--secondary)`);
+          vTitle.textContent = `證據鏈完整（5/5）：成功主張「無償取得財產」，2,000 萬不計入剩餘財產`;
+        }
+        if (vDesc) {
+          vDesc.textContent = `依民法第 1030-1 條，若資金未與婚後薪資混同且轉投資軌跡明確，該資產及其直接轉化標的得以隔離。`;
+        }
+      } else if (intactCount >= 3) {
+        if (vBg) {
+          vBg.setAttribute(`fill`, `var(--tertiary-tint)`);
+          vBg.setAttribute(`stroke`, `var(--tertiary)`);
+        }
+        if (vTitle) {
+          vTitle.setAttribute(`fill`, `var(--tertiary)`);
+          vTitle.textContent = `證據鏈出現缺口（${intactCount}/5）：面臨部分混同與舉證攻防風險`;
+        }
+        if (vDesc) {
+          vDesc.textContent = `雖有基礎贈與事實，但若專戶或後續投資流向中斷，對方律師可能主張部分資金已與婚後財產混同。`;
+        }
+      } else {
+        if (vBg) {
+          vBg.setAttribute(`fill`, `var(--error-tint)`);
+          vBg.setAttribute(`stroke`, `var(--error)`);
+        }
+        if (vTitle) {
+          vTitle.setAttribute(`fill`, `var(--error)`);
+          vTitle.textContent = `證據鏈斷裂（${intactCount}/5）：恐被視為一般婚後財產納入分配`;
+        }
+        if (vDesc) {
+          vDesc.textContent = `缺乏契約、稅單與匯款軌跡時，僅憑口頭稱「這是父親給的」極難獲法院採信，2,000 萬恐全數併入計算。`;
+        }
+      }
+    }
+
+    function toggleChainLink(idx) {
+      if (idx < 0 || idx >= appState.chainLinks.length) return;
+      appState.chainLinks[idx] = !appState.chainLinks[idx];
+      renderChainLinks();
+      persistState();
+    }
+
+    function setAllChainLinks(val) {
+      appState.chainLinks = [val, val, val, val, val];
+      renderChainLinks();
+      persistState();
+    }
+
+    function setInsuranceMode(mode) {
+      appState.insuranceMode = mode;
+      const btnDeath = document.getElementById(`btn-ins-death`);
+      const btnDivorce = document.getElementById(`btn-ins-divorce`);
+      if (btnDeath) btnDeath.classList.toggle(`active`, mode === `death`);
+      if (btnDivorce) btnDivorce.classList.toggle(`active`, mode === `divorce`);
+
+      const box = document.getElementById(`ins-outcome-box`);
+      const kicker = document.getElementById(`ins-outcome-kicker`);
+      const headline = document.getElementById(`ins-outcome-headline`);
+      const l1 = document.getElementById(`ins-outcome-line1`);
+      const l2 = document.getElementById(`ins-outcome-line2`);
+      const l3 = document.getElementById(`ins-outcome-line3`);
+
+      if (mode === `death`) {
+        if (box) {
+          box.setAttribute(`fill`, `var(--secondary-tint)`);
+          box.setAttribute(`stroke`, `var(--secondary)`);
+        }
+        if (kicker) {
+          kicker.setAttribute(`fill`, `var(--secondary)`);
+          kicker.textContent = `身故發生時｜保險法第 112 條傳承效力`;
+        }
+        if (headline) headline.textContent = `死亡保險金原則上不作為被保險人遺產，依指定直接給付子女`;
+        if (l1) l1.textContent = `• 回答的核心問題是：「如果我死亡，這筆錢最後要按照我的意思給誰？」`;
+        if (l2) l2.textContent = `• 保險法 §112 確保特定現金流直達受益人，避免與其他財產傳承發生混同爭議。`;
+        if (l3) l3.textContent = `提醒：仍需兼顧實質課稅原則、保費資金來源與保單契約安排。`;
+      } else {
+        if (box) {
+          box.setAttribute(`fill`, `var(--tertiary-tint)`);
+          box.setAttribute(`stroke`, `var(--tertiary)`);
+        }
+        if (kicker) {
+          kicker.setAttribute(`fill`, `var(--tertiary)`);
+          kicker.textContent = `離婚發生時｜保險並非「離婚藏錢工具」`;
+        }
+        if (headline) headline.textContent = `要保人若為婚後繳費之陳先生，保單價值準備金仍可能列入婚後財產`;
+        if (l1) l1.textContent = `• 離婚時檢視的是「要保人權利」與「保單價值準備金」，而非 1,000 萬身故保額。`;
+        if (l2) l2.textContent = `• 若用婚後工作收入繳交保費，配偶仍可能主張將保單價值納入剩餘財產計算。`;
+        if (l3) l3.textContent = `警告：切勿在準備離婚階段大額投保或倉促變更要保人，以免衍生脫產爭議。`;
+      }
+
+      persistState();
+    }
+
+    // =========================================================================
+    // 7. SECTION 4 INTERACTIVE CALCULATOR (Dedicated Dual-Sync Handlers!)
+    // =========================================================================
+    const CALC_PRESETS = {
+      standard: {
+        house: 4000, housePre: 1500, gift: 2000, giftProof: 1,
+        equity: 3000, equityMaritalPct: 50, etf: 2000, cash: 1000,
+        policyCv: 300, debt: 0, spouse: 0, sharePct: 50
+      },
+      isolated: {
+        house: 4000, housePre: 4000, gift: 2000, giftProof: 1,
+        equity: 3000, equityMaritalPct: 0, etf: 2000, cash: 1000,
+        policyCv: 200, debt: 0, spouse: 0, sharePct: 50
+      },
+      commingled: {
+        house: 4000, housePre: 0, gift: 2000, giftProof: 0,
+        equity: 3000, equityMaritalPct: 100, etf: 2000, cash: 1000,
+        policyCv: 400, debt: 0, spouse: 0, sharePct: 50
+      },
+      unfair: {
+        house: 4000, housePre: 1500, gift: 2000, giftProof: 1,
+        equity: 3000, equityMaritalPct: 50, etf: 2000, cash: 1000,
+        policyCv: 300, debt: 0, spouse: 0, sharePct: 20
+      }
+    };
+
+    function syncInputsFromState() {
+      const c = appState.calc;
+      const setVal = function(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      setVal(`slider-house`, c.house);
+      setVal(`num-house`, c.house);
+      setVal(`num-house-pre`, c.housePre);
+      setVal(`slider-gift`, c.gift);
+      setVal(`num-gift`, c.gift);
+      setVal(`select-gift-proof`, String(c.giftProof));
+      setVal(`slider-equity`, c.equity);
+      setVal(`num-equity`, c.equity);
+      setVal(`num-equity-marital-pct`, c.equityMaritalPct);
+      setVal(`slider-etf`, c.etf);
+      setVal(`num-etf`, c.etf);
+      setVal(`slider-cash`, c.cash);
+      setVal(`num-cash`, c.cash);
+      setVal(`slider-policy-cv`, c.policyCv);
+      setVal(`num-policy-cv`, c.policyCv);
+      setVal(`slider-debt`, c.debt);
+      setVal(`num-debt`, c.debt);
+      setVal(`slider-spouse`, c.spouse);
+      setVal(`num-spouse`, c.spouse);
+      setVal(`slider-share-pct`, c.sharePct);
+      setVal(`num-share-pct`, c.sharePct);
+
+      [`standard`, `isolated`, `commingled`, `unfair`].forEach(function(p) {
+        const btn = document.getElementById(`preset-btn-${p}`);
+        if (btn) btn.classList.toggle(`active`, p === c.preset);
+      });
+    }
+
+    function applyCalcPreset(key) {
+      const preset = CALC_PRESETS[key];
+      if (!preset) return;
+      appState.calc = Object.assign({ preset: key }, preset);
+      syncInputsFromState();
+      updateCalculator();
+    }
+
+    // Dedicated dual-sync handlers (prevents slider snap-back)
+    function syncHouseFromSlider(val) {
+      const el = document.getElementById(`num-house`);
+      if (el) el.value = val;
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncHouseFromNumber(val) {
+      const el = document.getElementById(`slider-house`);
+      if (el) el.value = Math.min(10000, Math.max(0, Number(val) || 0));
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncGiftFromSlider(val) {
+      const el = document.getElementById(`num-gift`);
+      if (el) el.value = val;
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncGiftFromNumber(val) {
+      const el = document.getElementById(`slider-gift`);
+      if (el) el.value = Math.min(6000, Math.max(0, Number(val) || 0));
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncEquityFromSlider(val) {
+      const el = document.getElementById(`num-equity`);
+      if (el) el.value = val;
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncEquityFromNumber(val) {
+      const el = document.getElementById(`slider-equity`);
+      if (el) el.value = Math.min(10000, Math.max(0, Number(val) || 0));
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncEtfFromSlider(val) {
+      const el = document.getElementById(`num-etf`);
+      if (el) el.value = val;
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncEtfFromNumber(val) {
+      const el = document.getElementById(`slider-etf`);
+      if (el) el.value = Math.min(8000, Math.max(0, Number(val) || 0));
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncCashFromSlider(val) {
+      const el = document.getElementById(`num-cash`);
+      if (el) el.value = val;
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncCashFromNumber(val) {
+      const el = document.getElementById(`slider-cash`);
+      if (el) el.value = Math.min(6000, Math.max(0, Number(val) || 0));
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncPolicyFromSlider(val) {
+      const el = document.getElementById(`num-policy-cv`);
+      if (el) el.value = val;
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncPolicyFromNumber(val) {
+      const el = document.getElementById(`slider-policy-cv`);
+      if (el) el.value = Math.min(1000, Math.max(0, Number(val) || 0));
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncDebtFromSlider(val) {
+      const el = document.getElementById(`num-debt`);
+      if (el) el.value = val;
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncDebtFromNumber(val) {
+      const el = document.getElementById(`slider-debt`);
+      if (el) el.value = Math.min(5000, Math.max(0, Number(val) || 0));
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncSpouseFromSlider(val) {
+      const el = document.getElementById(`num-spouse`);
+      if (el) el.value = val;
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncSpouseFromNumber(val) {
+      const el = document.getElementById(`slider-spouse`);
+      if (el) el.value = Math.min(3000, Math.max(0, Number(val) || 0));
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncShareFromSlider(val) {
+      const el = document.getElementById(`num-share-pct`);
+      if (el) el.value = val;
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+    function syncShareFromNumber(val) {
+      const el = document.getElementById(`slider-share-pct`);
+      if (el) el.value = Math.min(50, Math.max(0, Number(val) || 0));
+      appState.calc.preset = `custom`;
+      updateCalculator();
+    }
+
+    function readNum(id, fallback) {
+      const el = document.getElementById(id);
+      if (!el) return fallback;
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) && v >= 0 ? v : fallback;
+    }
+
+    function updateCalculator() {
+      const house = readNum(`num-house`, 4000);
+      const housePre = Math.min(house, readNum(`num-house-pre`, 1500));
+      const gift = readNum(`num-gift`, 2000);
+      const giftProofEl = document.getElementById(`select-gift-proof`);
+      const giftProof = giftProofEl ? parseFloat(giftProofEl.value) : 1;
+      const equity = readNum(`num-equity`, 3000);
+      const equityMaritalPct = Math.min(100, Math.max(0, readNum(`num-equity-marital-pct`, 50)));
+      const etf = readNum(`num-etf`, 2000);
+      const cash = readNum(`num-cash`, 1000);
+      const policyCv = readNum(`num-policy-cv`, 300);
+      const debt = readNum(`num-debt`, 0);
+      const spouse = readNum(`num-spouse`, 0);
+      const sharePct = Math.min(50, Math.max(0, readNum(`num-share-pct`, 50)));
+
+      appState.calc.house = house;
+      appState.calc.housePre = housePre;
+      appState.calc.gift = gift;
+      appState.calc.giftProof = giftProof;
+      appState.calc.equity = equity;
+      appState.calc.equityMaritalPct = equityMaritalPct;
+      appState.calc.etf = etf;
+      appState.calc.cash = cash;
+      appState.calc.policyCv = policyCv;
+      appState.calc.debt = debt;
+      appState.calc.spouse = spouse;
+      appState.calc.sharePct = sharePct;
+
+      [`standard`, `isolated`, `commingled`, `unfair`].forEach(function(p) {
+        const btn = document.getElementById(`preset-btn-${p}`);
+        if (btn) btn.classList.toggle(`active`, p === appState.calc.preset);
+      });
+
+      const grossTotal = house + gift + equity + etf + cash + policyCv;
+      const houseMarital = Math.max(0, house - housePre);
+      const giftExcluded = Math.round(gift * giftProof);
+      const giftMarital = gift - giftExcluded;
+      const equityMarital = Math.round(equity * (equityMaritalPct / 100));
+      const equityExcluded = equity - equityMarital;
+
+      const grossMarital = houseMarital + giftMarital + equityMarital + etf + cash + policyCv;
+      const netMarital = Math.max(0, grossMarital - debt);
+      const totalExcluded = housePre + giftExcluded + equityExcluded;
+      const diff = Math.max(0, netMarital - spouse);
+
+      const standardPayout = Math.round(diff * 0.5);
+      const adjustedPayout = Math.round(diff * (sharePct / 100));
+      const mythHalf = Math.round(grossTotal * 0.5);
+      const savedVsMyth = mythHalf - adjustedPayout;
+
+      const elNet = document.getElementById(`out-net-marital`);
+      const elExcl = document.getElementById(`out-excluded-note`);
+      const elFinal = document.getElementById(`out-final-payout`);
+      const elMyth = document.getElementById(`out-vs-myth`);
+      const elGross = document.getElementById(`out-gross-total`);
+      const elDiag = document.getElementById(`calc-diagnostic-text`);
+
+      if (elNet) elNet.textContent = `${netMarital.toLocaleString()} 萬`;
+      if (elExcl) elExcl.textContent = `已依法排除婚前與無償 ${totalExcluded.toLocaleString()} 萬（另扣債務 ${debt.toLocaleString()} 萬）`;
+      if (elFinal) elFinal.textContent = `${adjustedPayout.toLocaleString()} 萬`;
+      if (elMyth) {
+        if (savedVsMyth >= 0) {
+          elMyth.textContent = `較「總資產直接 ÷ 2（${mythHalf.toLocaleString()} 萬）」減少 ${savedVsMyth.toLocaleString()} 萬`;
+          elMyth.className = `figure-delta positive`;
+        } else {
+          elMyth.textContent = `較「總資產 ÷ 2」高出 ${Math.abs(savedVsMyth).toLocaleString()} 萬`;
+          elMyth.className = `figure-delta error`;
+        }
+      }
+      if (elGross) elGross.textContent = `盤點資產合計 ${grossTotal.toLocaleString()} 萬元`;
+
+      if (elDiag) {
+        let diag = `雙方剩餘財產差額為 ${diff.toLocaleString()} 萬元（陳先生婚後淨額 ${netMarital.toLocaleString()} 萬 － 配偶 ${spouse.toLocaleString()} 萬）。`;
+        if (sharePct < 50) {
+          diag += ` 若能提出外遇期間對婚姻無協力或分居等完整事證，獲法院依民法 §1030-1 條酌定分配 ${sharePct}%，應給付額可自原則平分 ${standardPayout.toLocaleString()} 萬降至 ${adjustedPayout.toLocaleString()} 萬。`;
+        } else {
+          diag += ` 依原則平分 50% 計算為 ${standardPayout.toLocaleString()} 萬元。`;
+        }
+        if (gift > 0 && giftProof < 1) {
+          diag += ` 注意：目前贈與資產證據不足，有 ${giftMarital.toLocaleString()} 萬元被迫視同婚後財產納入分配！`;
+        }
+        elDiag.textContent = diag;
+      }
+
+      updateCalcChart(grossTotal, totalExcluded + debt, netMarital, adjustedPayout, mythHalf);
+      persistState();
+    }
+
+    function updateCalcChart(grossTotal, deducted, netMarital, adjustedPayout, mythHalf) {
+      const canvas = document.getElementById(`chart-calc-waterfall`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const colorNavy = getToken(`--data-1`);
+      const colorBrass = getToken(`--data-2`);
+      const colorGreen = getToken(`--data-3`);
+      const colorError = getToken(`--error`);
+      const colorGrid = getToken(`--outline-variant`);
+
+      const dataArr = [grossTotal, deducted, netMarital, mythHalf, adjustedPayout];
+
+      if (!calcWaterfallChart) {
+        calcWaterfallChart = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: [`盤點總資產`, `依法排除＋債務`, `婚後剩餘淨額`, `直覺誤區(÷2)`, `模擬法院分配額`],
+            datasets: [{
+              label: `金額（萬元）`,
+              data: dataArr,
+              backgroundColor: [colorNavy, colorGreen, colorBrass, colorError, colorNavy],
+              borderRadius: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return `${ctx.parsed.y.toLocaleString()} 萬元`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: colorGrid },
+                ticks: {
+                  callback: function(v) { return `${v} 萬`; }
+                }
+              },
+              x: {
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      } else {
+        calcWaterfallChart.data.datasets[0].data = dataArr;
+        calcWaterfallChart.update();
+      }
+    }
+
+    // =========================================================================
+    // 8. SECTION 5 INTERACTIONS (Four-Layer Firewall SVG)
+    // =========================================================================
+    function selectFirewallLayer(layerNum) {
+      const info = FIREWALL_LAYERS[layerNum];
+      if (!info) return;
+      appState.firewallLayer = layerNum;
+
+      [1, 2, 3, 4].forEach(function(n) {
+        const rect = document.getElementById(`fw-layer-${n}`);
+        if (!rect) return;
+        const active = n === layerNum;
+        rect.setAttribute(`fill`, active ? `var(--primary-container)` : `var(--surface-container)`);
+        rect.setAttribute(`stroke`, active ? `var(--primary)` : `var(--outline)`);
+        rect.setAttribute(`stroke-width`, active ? `2.5` : `1.5`);
+      });
+
+      const panel = document.getElementById(`firewall-detail-panel`);
+      if (!panel) return;
+      panel.innerHTML = `
+        <span class="stamp-tag navy" style="margin-bottom:var(--space-sm);">${info.badge}</span>
+        <h3 style="font-family:var(--font-headline); font-size:1.3rem; margin:0 0 var(--space-sm) 0;">${info.title}</h3>
+        <p style="margin:0 0 var(--space-md) 0;">${info.summary}</p>
+        <ul style="margin:0; padding-left:1.25rem; display:flex; flex-direction:column; gap:var(--space-xs); color:var(--on-surface);">
+          ${info.bullets.map(function(b) { return `<li>${b}</li>`; }).join(``)}
+        </ul>
+      `;
+
+      persistState();
+    }
+
+    // =========================================================================
+    // 9. SECTION 6 CHECKLIST TRACKER & EXPORT
+    // =========================================================================
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-container`);
+      if (!container) return;
+
+      let doneCount = 0;
+      container.innerHTML = CHECKLIST_ITEMS.map(function(item) {
+        const isDone = Boolean(appState.checklistDone[item.id]);
+        if (isDone) doneCount += 1;
+        const noteVal = (appState.checklistNotes[item.id] || ``).replace(/"/g, `&quot;`);
+        return `
+          <div class="checklist-item ${isDone ? `is-done` : ``}">
+            <button type="button" class="check-box-btn" aria-label="切換 ${item.title} 完成狀態" aria-pressed="${isDone}" onclick="toggleChecklistItem('${item.id}')">
+              ${isDone ? `✓` : ``}
+            </button>
+            <div>
+              <div style="font-weight:700; color:var(--on-surface);">${item.title}</div>
+              <div style="font-size:0.9rem; color:var(--on-surface-variant); margin-top:2px;">${item.detail}</div>
+              <label for="note-${item.id}" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">盤點備註</label>
+              <input type="text" id="note-${item.id}" class="note-input" placeholder="備註文件存放位置或待調閱銀行名稱…" value="${noteVal}" oninput="updateChecklistNote('${item.id}', this.value)">
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      const labelEl = document.getElementById(`checklist-progress-label`);
+      const fillEl = document.getElementById(`checklist-progress-fill`);
+      const barEl = document.getElementById(`checklist-progressbar`);
+      if (labelEl) labelEl.textContent = `已完成 ${doneCount} / ${CHECKLIST_ITEMS.length} 項文件盤點`;
+      if (fillEl) fillEl.style.width = `${Math.round((doneCount / CHECKLIST_ITEMS.length) * 100)}%`;
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(doneCount));
+    }
+
+    function toggleChecklistItem(id) {
+      appState.checklistDone[id] = !appState.checklistDone[id];
+      renderChecklist();
+      persistState();
+    }
+
+    function updateChecklistNote(id, val) {
+      appState.checklistNotes[id] = val;
+      persistState();
+    }
+
+    function resetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設清單`;
+      appState.checklistDone = {};
+      appState.checklistNotes = {};
+      const msg = document.getElementById(`checklist-export-msg`);
+      if (msg) msg.textContent = `已重設所有盤點項目與備註。`;
+      renderChecklist();
+      persistState();
+    }
+
+    function exportChecklistReport() {
+      const lines = [
+        `高資產家庭財產盤點與證據鏈檢核摘要`,
+        `========================================`,
+        `模擬試算參考：`,
+        `- 台北房屋：${appState.calc.house} 萬（婚前／無償 ${appState.calc.housePre} 萬）`,
+        `- 父母贈與：${appState.calc.gift} 萬（證據係數 ${appState.calc.giftProof}）`,
+        `- 公司股權：${appState.calc.equity} 萬（婚後佔比 ${appState.calc.equityMaritalPct}%）`,
+        `- 股票 ETF：${appState.calc.etf} 萬 ｜ 現金定存：${appState.calc.cash} 萬`,
+        `- 保單保價金：${appState.calc.policyCv} 萬 ｜ 婚後債務：${appState.calc.debt} 萬`,
+        `- 模擬 §1030-1 法院分配比例：${appState.calc.sharePct}%`,
+        ``,
+        `七步驟盤點進度：`
+      ];
+
+      CHECKLIST_ITEMS.forEach(function(item) {
+        const mark = appState.checklistDone[item.id] ? `[已完成]` : `[未完成]`;
+        const note = appState.checklistNotes[item.id] ? `｜備註：${appState.checklistNotes[item.id]}` : ``;
+        lines.push(`${mark} ${item.title}${note}`);
+      });
+
+      const content = lines.join(`\n`);
+      const msg = document.getElementById(`checklist-export-msg`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `family-asset-firewall-checklist.txt`
+        });
+        if (msg) msg.textContent = `已觸發下載盤點摘要（family-asset-firewall-checklist.txt）。`;
+      } else {
+        if (msg) msg.textContent = `盤點摘要已就緒（離線預覽模式不支援檔案匯出）。`;
+      }
+    }
+
+    // =========================================================================
+    // 10. SCROLL REVEAL & TOC ACTIVE HIGHLIGHT
+    // =========================================================================
+    function initScrollBehaviors() {
+      const reveals = document.querySelectorAll(`.reveal`);
+      if (`IntersectionObserver` in window) {
+        const io = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add(`is-visible`);
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        reveals.forEach(function(el) {
+          el.classList.add(`will-animate`);
+          io.observe(el);
+        });
+      }
+
+      const tocLinks = document.querySelectorAll(`.toc-link`);
+      tocLinks.forEach(function(link) {
+        link.addEventListener(`click`, function() {
+          tocLinks.forEach(function(l) { l.classList.remove(`active`); });
+          link.classList.add(`active`);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 11. BOOTSTRAP
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.scaleMode) appState.scaleMode = saved.scaleMode;
+            if (saved.selectedAsset) appState.selectedAsset = saved.selectedAsset;
+            if (saved.selectedPattern) appState.selectedPattern = saved.selectedPattern;
+            if (Array.isArray(saved.chainLinks) && saved.chainLinks.length === 5) appState.chainLinks = saved.chainLinks;
+            if (saved.insuranceMode) appState.insuranceMode = saved.insuranceMode;
+            if (saved.firewallLayer) appState.firewallLayer = saved.firewallLayer;
+            if (saved.calc && typeof saved.calc === `object`) {
+              appState.calc = Object.assign(appState.calc, saved.calc);
+            }
+            if (saved.checklistDone && typeof saved.checklistDone === `object`) appState.checklistDone = saved.checklistDone;
+            if (saved.checklistNotes && typeof saved.checklistNotes === `object`) appState.checklistNotes = saved.checklistNotes;
+          }
+        }
+      } catch (e) {
+        // Fallback to defaults if state load fails
+      }
+
+      setScaleMode(appState.scaleMode);
+      selectCaseAsset(appState.selectedAsset);
+      initExplorerCharts();
+      selectPattern(appState.selectedPattern);
+      renderChainLinks();
+      setInsuranceMode(appState.insuranceMode);
+      syncInputsFromState();
+      updateCalculator();
+      selectFirewallLayer(appState.firewallLayer);
+      renderChecklist();
+      initScrollBehaviors();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

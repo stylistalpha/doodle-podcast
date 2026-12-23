@@ -1,0 +1,2626 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>保險契約成立、生效與保險責任之法律解析指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter style tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --secondary-wash: #e5efe9;
+      --tertiary: #8a6a35;
+      --tertiary-wash: #f4ecda;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+      --error-wash: #f8e8e8;
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      --font-headline: 'Libre Caslon Text', 'Noto Serif TC', serif;
+      --font-body: 'Inter', 'Noto Sans TC', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Inter', 'Noto Sans TC', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --brass-on-navy: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --lede-on-navy: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+
+      /* 2. Shared semantic & foundation tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      --display-size: clamp(2rem, 1.35rem + 2.5vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title Band (Charter signature treatment #1 & #2) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .kicker-navy {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--brass-on-navy);
+      margin: 0 0 var(--space-sm) 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-md) 0;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+      max-width: 28ch;
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--lede-on-navy);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding-top: var(--space-sm);
+    }
+    .hero-nav a {
+      color: var(--brass-on-navy);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .hero-nav a:hover {
+      color: var(--on-primary);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Main Layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Statement Figure Row (Charter treatment #3 & #4) */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.2rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .figure-delta {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin: var(--space-xs) 0 0 0;
+      line-height: 1.45;
+    }
+
+    /* Section Headings (Charter treatment #5) */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0;
+      font-size: var(--body-size);
+    }
+
+    /* Asymmetric Editorial Two-Column Layout */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Leaf Panels */
+    .leaf-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .leaf-panel-muted {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Buttons & Stamps (Charter Squared 2px rules) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-surface);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+    .btn-secondary.is-active,
+    .btn-tab.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-danger-outline {
+      background-color: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background-color: var(--error-wash);
+    }
+
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.1875rem 0.5rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      background-color: transparent;
+    }
+    .stamp-tag.is-positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background-color: var(--secondary-wash);
+    }
+    .stamp-tag.is-error {
+      border-color: var(--error);
+      color: var(--error);
+      background-color: var(--error-wash);
+    }
+    .stamp-tag.is-warning {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background-color: var(--tertiary-wash);
+    }
+    .stamp-tag.is-navy {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: var(--primary-container);
+    }
+
+    /* Interactive SVG Diagrams */
+    .svg-stage {
+      width: 100%;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover rect.node-box,
+    .svg-node:focus-visible rect.node-box {
+      stroke: var(--primary);
+      stroke-width: 2.2;
+    }
+    .svg-node.is-selected rect.node-box {
+      fill: var(--primary);
+      stroke: var(--outline);
+      stroke-width: 2.5;
+    }
+    .svg-node.is-selected text.node-title,
+    .svg-node.is-selected text.node-sub {
+      fill: var(--on-primary);
+    }
+    .svg-node.is-selected text.node-code {
+      fill: var(--brass-on-navy);
+    }
+
+    /* Matrix Quadrant SVG */
+    .quad-point {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .quad-point:hover circle.dot-outer {
+      stroke-width: 3;
+    }
+    .quad-point.is-selected circle.dot-core {
+      fill: var(--primary);
+      stroke: var(--outline);
+      stroke-width: 3;
+    }
+
+    /* Controls & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .field-select,
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-select:focus,
+    .field-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+    .range-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Tables (Charter style: no vertical lines, container-high header, hairline rows) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    table.charter-table thead th {
+      background-color: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+    table.charter-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    table.charter-table tbody tr:hover {
+      background-color: var(--surface-container-high);
+    }
+    table.charter-table tbody tr.is-highlighted {
+      background-color: var(--primary-container);
+    }
+    .num-cell {
+      font-variant-numeric: tabular-nums lining-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Verdict & Comparison Cards */
+    .verdict-banner {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--primary);
+      background-color: var(--surface-container-low);
+      border-top: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+    }
+    .verdict-banner.is-positive {
+      border-left-color: var(--secondary);
+      background-color: var(--secondary-wash);
+    }
+    .verdict-banner.is-warning {
+      border-left-color: var(--tertiary);
+      background-color: var(--tertiary-wash);
+    }
+    .verdict-banner.is-error {
+      border-left-color: var(--error);
+      background-color: var(--error-wash);
+    }
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Checklist Tracker */
+    .checklist-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: start;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background-color: var(--surface-container);
+    }
+    .check-item.is-done {
+      border-left: 3px solid var(--secondary);
+      background-color: var(--secondary-wash);
+    }
+    .check-box {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--hairline);
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 330px;
+    }
+
+    /* Inline Disclosure / Details */
+    details.legal-note {
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+    }
+    details.legal-note summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+      padding: var(--space-xs) 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    details.legal-note summary::-webkit-details-marker {
+      display: none;
+    }
+    .prose-body {
+      max-width: 65ch;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+    .muted-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+    .source-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @container (max-width: 540px) {
+      .verdict-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .sim-container {
+      container-type: inline-size;
+    }
+
+    @media (max-width: 860px) {
+      .split-asymmetric,
+      .split-equal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .verdict-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .leaf-panel,
+      .leaf-panel-muted {
+        padding: var(--space-md);
+      }
+      .range-wrap {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full-bleed Navy Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <p class="kicker-navy">
+        <i data-lucide="scale" width="16" height="16" aria-hidden="true"></i>
+        中華民國保險法 × 民法契約理論實務互動指南
+      </p>
+      <h1>保險契約何時成立、生效？保單一定要簽發才有效嗎？</h1>
+      <p class="lede">
+        「契約成立」、「契約生效」與「保險責任開始」屬三個不同層次的法律概念。本互動指南結合民法第153條、保險法第1條至第43條與最高法院實務見解演變，帶您拆解當事人角色、契約分類矩陣、各險種等待期間規範，並透過情境模擬計算機測試實際理賠風險。
+      </p>
+      <nav class="hero-nav" aria-label="章節導覽">
+        <a href="#sec-anatomy">01 當事人與締約架構圖譜</a>
+        <a href="#sec-matrix">02 契約分類矩陣與裁判演變</a>
+        <a href="#sec-timeline">03 各險種責任起點與等待期</a>
+        <a href="#sec-simulator">04 理賠風險情境模擬計算機</a>
+        <a href="#sec-tracker">05 投保權益與證據保存追蹤</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Key Statement Figures -->
+    <section aria-label="核心法律要點摘要" class="figure-grid">
+      <article class="figure-card">
+        <p class="figure-label">核心法律層次</p>
+        <p class="figure-value">3 階段</p>
+        <p class="figure-delta">「成立」、「生效」與「保險責任開始」各自獨立認定，不可混為一談</p>
+      </article>
+      <article class="figure-card">
+        <p class="figure-label">保險契約法律定位</p>
+        <p class="figure-value">諾成・不要式</p>
+        <p class="figure-delta">最高法院76台上595及97台上1950定見：意思表示一致即成立，不以出單或繳費為要件</p>
+      </article>
+      <article class="figure-card">
+        <p class="figure-label">疾病／癌症等待期</p>
+        <p class="figure-value">30 – 91 日</p>
+        <p class="figure-delta">住院醫療常見 30 日；癌症險常見 31、90 或 91 日，防範帶病投保</p>
+      </article>
+      <article class="figure-card">
+        <p class="figure-label">旅平險延誤自動延長</p>
+        <p class="figure-value">24 小時</p>
+        <p class="figure-delta">搭合法交通工具遇非可歸責延誤之延長上限；劫機得延至脫離為止</p>
+      </article>
+    </section>
+
+    <!-- SECTION 1: Interactive SVG Anatomy & Party / Policy Guide -->
+    <section id="sec-anatomy" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">
+          <i data-lucide="git-branch" width="15" height="15" aria-hidden="true"></i>
+          PART 01 · 互動式視覺指南
+        </p>
+        <h2>從「要約引誘」到「保單簽發」：四位當事人與契約成立五步驟</h2>
+        <p class="section-intro">
+          保險契約具有「射倖契約」（Aleatory Contract）與「最大善意原則」之雙重特性。點選下方圖譜中的任一法定角色或締約階段，即可檢視對應條文、權利義務及常見實務誤區。
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="svg-stage">
+          <div class="btn-row" style="margin-bottom: var(--space-sm); justify-content: space-between;">
+            <span class="figure-label" style="margin: 0;">互動法律架構圖譜（點選節點檢視詳情）</span>
+            <span class="stamp-tag">民法第153條 × 保險法第1–5、43條</span>
+          </div>
+
+          <svg id="anatomy-svg" viewBox="0 0 760 400" role="img" aria-label="保險契約四位當事人與五階段締約流程互動圖譜">
+            <!-- Background tier bands -->
+            <rect x="8" y="8" width="744" height="162" rx="2" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+            <text x="22" y="30" font-size="12" font-weight="600" fill="var(--tertiary)" font-family="var(--font-label)">上層：法定四方當事人關係（保險法第2條至第5條）</text>
+
+            <rect x="8" y="186" width="744" height="206" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+            <text x="22" y="208" font-size="12" font-weight="600" fill="var(--tertiary)" font-family="var(--font-label)">下層：契約成立與保險單簽發時序（點擊階段切換法律效力檢視）</text>
+
+            <!-- Connectors Upper Tier -->
+            <line x1="185" y1="95" x2="215" y2="95" stroke="var(--outline)" stroke-width="2"></line>
+            <polygon points="215,91 223,95 215,99" fill="var(--outline)"></polygon>
+            <line x1="365" y1="95" x2="395" y2="95" stroke="var(--outline)" stroke-width="2"></line>
+            <polygon points="395,91 403,95 395,99" fill="var(--outline)"></polygon>
+            <line x1="545" y1="95" x2="575" y2="95" stroke="var(--outline)" stroke-width="2"></line>
+            <polygon points="575,91 583,95 575,99" fill="var(--outline)"></polygon>
+
+            <!-- 4 Parties -->
+            <g class="svg-node is-selected" data-anatomy="applicant" tabindex="0" role="button" aria-label="要保人（保險法第3條）" onclick="selectAnatomyNode('applicant')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnatomyNode('applicant');}">
+              <rect class="node-box" x="24" y="48" width="160" height="102" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <text class="node-code" x="36" y="68" font-size="11" font-family="var(--font-label)" fill="var(--tertiary)">保險法第3條</text>
+              <text class="node-title" x="36" y="92" font-size="17" font-weight="700" font-family="var(--font-headline)" fill="var(--on-surface)">要保人</text>
+              <text class="node-sub" x="36" y="114" font-size="12" fill="var(--on-surface-variant)">具保險利益・申請訂約</text>
+              <text class="node-sub" x="36" y="134" font-size="12" fill="var(--on-surface-variant)">負繳納保險費義務</text>
+            </g>
+
+            <g class="svg-node" data-anatomy="insurer" tabindex="0" role="button" aria-label="保險人（保險法第2條）" onclick="selectAnatomyNode('insurer')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnatomyNode('insurer');}">
+              <rect class="node-box" x="224" y="48" width="140" height="102" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <text class="node-code" x="236" y="68" font-size="11" font-family="var(--font-label)" fill="var(--tertiary)">保險法第2條</text>
+              <text class="node-title" x="236" y="92" font-size="17" font-weight="700" font-family="var(--font-headline)" fill="var(--on-surface)">保險人</text>
+              <text class="node-sub" x="236" y="114" font-size="12" fill="var(--on-surface-variant)">經營保險事業組織</text>
+              <text class="node-sub" x="236" y="134" font-size="12" fill="var(--on-surface-variant)">收保費・負賠償給付</text>
+            </g>
+
+            <g class="svg-node" data-anatomy="insured" tabindex="0" role="button" aria-label="被保險人（保險法第4條）" onclick="selectAnatomyNode('insured')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnatomyNode('insured');}">
+              <rect class="node-box" x="404" y="48" width="140" height="102" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <text class="node-code" x="416" y="68" font-size="11" font-family="var(--font-label)" fill="var(--tertiary)">保險法第4條</text>
+              <text class="node-title" x="416" y="92" font-size="17" font-weight="700" font-family="var(--font-headline)" fill="var(--on-surface)">被保險人</text>
+              <text class="node-sub" x="416" y="114" font-size="12" fill="var(--on-surface-variant)">事故發生遭受損害</text>
+              <text class="node-sub" x="416" y="134" font-size="12" fill="var(--on-surface-variant)">享給付利益（需同意）</text>
+            </g>
+
+            <g class="svg-node" data-anatomy="beneficiary" tabindex="0" role="button" aria-label="受益人（保險法第5條）" onclick="selectAnatomyNode('beneficiary')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnatomyNode('beneficiary');}">
+              <rect class="node-box" x="584" y="48" width="152" height="102" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <text class="node-code" x="596" y="68" font-size="11" font-family="var(--font-label)" fill="var(--tertiary)">保險法第5條</text>
+              <text class="node-title" x="596" y="92" font-size="17" font-weight="700" font-family="var(--font-headline)" fill="var(--on-surface)">受益人</text>
+              <text class="node-sub" x="596" y="114" font-size="12" fill="var(--on-surface-variant)">依約定指定之人</text>
+              <text class="node-sub" x="596" y="134" font-size="12" fill="var(--on-surface-variant)">享有保險金請求權</text>
+            </g>
+
+            <!-- Connectors Lower Tier -->
+            <line x1="156" y1="278" x2="174" y2="278" stroke="var(--outline)" stroke-width="1.8"></line>
+            <line x1="302" y1="278" x2="320" y2="278" stroke="var(--outline)" stroke-width="1.8"></line>
+            <line x1="448" y1="278" x2="466" y2="278" stroke="var(--outline)" stroke-width="1.8"></line>
+            <line x1="594" y1="278" x2="612" y2="278" stroke="var(--outline)" stroke-width="1.8"></line>
+
+            <!-- Formation Milestone Highlight Bracket -->
+            <rect x="464" y="222" width="134" height="150" rx="2" fill="var(--secondary-wash)" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+            <text x="531" y="362" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">▲ 契約於此階段成立</text>
+
+            <!-- 5 Stages -->
+            <g class="svg-node" data-anatomy="stage1" tabindex="0" role="button" aria-label="階段一：業務員招攬與DM（要約引誘）" onclick="selectAnatomyNode('stage1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnatomyNode('stage1');}">
+              <rect class="node-box" x="24" y="232" width="132" height="106" rx="2" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text class="node-code" x="34" y="252" font-size="11" font-family="var(--font-label)" fill="var(--tertiary)">STEP 01</text>
+              <text class="node-title" x="34" y="274" font-size="15" font-weight="700" fill="var(--on-surface)">招攬與 DM</text>
+              <text class="node-sub" x="34" y="296" font-size="12" fill="var(--on-surface-variant)">法律性質：</text>
+              <text class="node-sub" x="34" y="315" font-size="12" font-weight="600" fill="var(--error)">僅屬「要約引誘」</text>
+            </g>
+
+            <g class="svg-node" data-anatomy="stage2" tabindex="0" role="button" aria-label="階段二：提出要保書（要約）" onclick="selectAnatomyNode('stage2')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnatomyNode('stage2');}">
+              <rect class="node-box" x="170" y="232" width="132" height="106" rx="2" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text class="node-code" x="180" y="252" font-size="11" font-family="var(--font-label)" fill="var(--tertiary)">STEP 02</text>
+              <text class="node-title" x="180" y="274" font-size="15" font-weight="700" fill="var(--on-surface)">提出要保書</text>
+              <text class="node-sub" x="180" y="296" font-size="12" fill="var(--on-surface-variant)">法律性質：要約</text>
+              <text class="node-sub" x="180" y="315" font-size="12" fill="var(--on-surface-variant)">須盡據實告知義務</text>
+            </g>
+
+            <g class="svg-node" data-anatomy="stage3" tabindex="0" role="button" aria-label="階段三：保險公司核保審查" onclick="selectAnatomyNode('stage3')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnatomyNode('stage3');}">
+              <rect class="node-box" x="316" y="232" width="132" height="106" rx="2" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text class="node-code" x="326" y="252" font-size="11" font-family="var(--font-label)" fill="var(--tertiary)">STEP 03</text>
+              <text class="node-title" x="326" y="274" font-size="15" font-weight="700" fill="var(--on-surface)">核保審查</text>
+              <text class="node-sub" x="326" y="296" font-size="12" fill="var(--on-surface-variant)">評估健康・職業風險</text>
+              <text class="node-sub" x="326" y="315" font-size="12" fill="var(--on-surface-variant)">決定承保／加費／拒保</text>
+            </g>
+
+            <g class="svg-node" data-anatomy="stage4" tabindex="0" role="button" aria-label="階段四：同意承保（承諾與成立）" onclick="selectAnatomyNode('stage4')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnatomyNode('stage4');}">
+              <rect class="node-box" x="467" y="232" width="128" height="106" rx="2" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"></rect>
+              <text class="node-code" x="477" y="252" font-size="11" font-family="var(--font-label)" fill="var(--secondary)">STEP 04</text>
+              <text class="node-title" x="477" y="274" font-size="15" font-weight="700" fill="var(--on-surface)">同意承保</text>
+              <text class="node-sub" x="477" y="296" font-size="12" font-weight="600" fill="var(--secondary)">法律性質：承諾</text>
+              <text class="node-sub" x="477" y="315" font-size="12" fill="var(--on-surface-variant)">意思合致即告成立</text>
+            </g>
+
+            <g class="svg-node" data-anatomy="stage5" tabindex="0" role="button" aria-label="階段五：簽發保險單（證明文書與歸併效力）" onclick="selectAnatomyNode('stage5')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnatomyNode('stage5');}">
+              <rect class="node-box" x="612" y="232" width="126" height="106" rx="2" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text class="node-code" x="622" y="252" font-size="11" font-family="var(--font-label)" fill="var(--tertiary)">STEP 05</text>
+              <text class="node-title" x="622" y="274" font-size="15" font-weight="700" fill="var(--on-surface)">簽發保險單</text>
+              <text class="node-sub" x="622" y="296" font-size="12" fill="var(--on-surface-variant)">第43條訓示規定</text>
+              <text class="node-sub" x="622" y="315" font-size="12" fill="var(--on-surface-variant)">證明與歸併功能</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Adjacent Inspection Panel -->
+        <aside id="anatomy-detail" class="leaf-panel" aria-live="polite">
+          <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+            <span id="anatomy-badge" class="stamp-tag is-navy">法定角色・保險法第3條</span>
+            <span id="anatomy-index" class="figure-label" style="margin: 0;">01 / 09</span>
+          </div>
+          <h3 id="anatomy-title" class="panel-title">要保人：負有繳費義務與告知義務的締約主體</h3>
+          <p id="anatomy-body" class="prose-body" style="margin: 0 0 var(--space-md) 0;">
+            依保險法第3條規定，要保人係對保險標的具有保險利益，向保險人申請訂立保險契約，並負有交付保險費義務之人。要保人亦得同時兼具被保險人身分，並得指定自己或第三人為受益人。
+          </p>
+          <div class="leaf-panel-muted" style="padding: var(--space-md); margin-bottom: var(--space-md);">
+            <p class="figure-label" style="margin-bottom: var(--space-xs);">實務核心提醒</p>
+            <p id="anatomy-tip" style="margin: 0; font-size: 0.9375rem; line-height: 1.55;">
+              投保時須遵循最大善意原則（Principle of Utmost Good Faith），誠實履行據實告知義務；若故意隱瞞重大病史，即使契約成立並生效，保險人仍得依法解除契約或拒絕理賠。
+            </p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="cycleAnatomy(-1)">上一個節點</button>
+            <button type="button" class="btn btn-primary" onclick="cycleAnatomy(1)">下一個節點</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Policy Legal Nature Comparison: Insurance Policy vs Securities -->
+      <div class="leaf-panel">
+        <div class="split-asymmetric" style="align-items: center;">
+          <div>
+            <p class="figure-label">專題對照・保險單的法律地位</p>
+            <h3 class="panel-title">保險單是「契約本身」或「有價證券」嗎？</h3>
+            <p class="prose-body" style="margin: 0 0 var(--space-sm) 0;">
+              多數民眾誤認「沒拿到保單＝沒保障」或「遺失保單＝無法理賠」。事實上，我國通說及司法實務認為，保險單原則上<strong>非民法上之有價證券</strong>，而係證明保險契約存在與內容之書面文書。保險單一經簽發，先前議定之要保書、暫保單或其他協議均「歸併」於保險單，成為雙方履約之主要依據（施文森《保險法總論》）。
+            </p>
+          </div>
+          <div class="btn-row" role="group" aria-label="切換比較對象">
+            <button type="button" id="btn-doc-policy" class="btn btn-secondary is-active" onclick="setDocMode('policy')">檢視：保險單（通說定位）</button>
+            <button type="button" id="btn-doc-security" class="btn btn-secondary" onclick="setDocMode('security')">對照：典型有價證券（票據／股票）</button>
+          </div>
+        </div>
+
+        <div id="doc-comparison-grid" class="verdict-grid" style="margin-top: var(--space-md);">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Data Explorer - Contract Classification Matrix & Judicial Precedents -->
+    <section id="sec-matrix" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">
+          <i data-lucide="layout-grid" width="15" height="15" aria-hidden="true"></i>
+          PART 02 · 資訊主頁與模式探索
+        </p>
+        <h2>契約分類雙軸矩陣與最高法院見解演變</h2>
+        <p class="section-intro">
+          民法以「諾成契約」與「不要式契約」為原則，以促進交易敏活與貫徹契約自由；「要物」與「要式」則為法律明文例外。探索各類契約在雙軸座標上的定位，並檢視最高法院對保險法第21條、第43條的態度轉折。
+        </p>
+      </div>
+
+      <!-- Interactive Quadrant Explorer -->
+      <div class="split-asymmetric">
+        <div class="svg-stage">
+          <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+            <span class="figure-label" style="margin: 0;">契約成立性質雙軸分類圖（點擊圓點檢視案例）</span>
+            <div class="btn-row">
+              <button type="button" id="filter-all" class="btn btn-secondary is-active" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;" onclick="filterMatrix('all')">全部顯示</button>
+              <button type="button" id="filter-insurance" class="btn btn-secondary" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;" onclick="filterMatrix('insurance')">僅看保險爭議</button>
+              <button type="button" id="filter-civil" class="btn btn-secondary" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;" onclick="filterMatrix('civil')">常見民法契約</button>
+            </div>
+          </div>
+
+          <svg id="matrix-svg" viewBox="0 0 640 420" role="img" aria-label="諾成要物與要式不要式雙軸契約分類矩陣圖">
+            <!-- Quadrant Fills -->
+            <rect x="60" y="36" width="260" height="164" fill="var(--surface-container)" opacity="0.65"></rect>
+            <rect x="320" y="36" width="280" height="164" fill="var(--surface-container)" opacity="0.35"></rect>
+            <rect x="60" y="200" width="260" height="176" fill="var(--secondary-wash)" opacity="0.65"></rect>
+            <rect x="320" y="200" width="280" height="176" fill="var(--tertiary-wash)" opacity="0.55"></rect>
+
+            <!-- Quadrant Labels -->
+            <text x="74" y="58" font-size="12" font-weight="600" fill="var(--on-surface-variant)">象限 II：諾成 × 要式（合意＋法定方式）</text>
+            <text x="334" y="58" font-size="12" font-weight="600" fill="var(--on-surface-variant)">象限 I：要物 × 要式（少見混合要件）</text>
+            <text x="74" y="362" font-size="12" font-weight="700" fill="var(--secondary)">象限 III：諾成 × 不要式（民法與保險法通說原則）</text>
+            <text x="334" y="362" font-size="12" font-weight="700" fill="var(--tertiary)">象限 IV：要物 × 不要式（須交付標的物始成立）</text>
+
+            <!-- Axes -->
+            <line x1="60" y1="200" x2="600" y2="200" stroke="var(--primary)" stroke-width="2"></line>
+            <line x1="320" y1="36" x2="320" y2="376" stroke="var(--primary)" stroke-width="2"></line>
+            <rect x="60" y="36" width="540" height="340" fill="none" stroke="var(--outline)" stroke-width="1.5"></rect>
+
+            <!-- Axis Titles -->
+            <text x="320" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">▲ 要式契約（法律明定須書面或登記，缺之依民法第73條無效）</text>
+            <text x="320" y="402" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">▼ 不要式契約（口頭或任何方式合意即可，書面僅供舉證）</text>
+            <text x="32" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)" transform="rotate(-90 32 204)">諾成（不要物）契約</text>
+            <text x="618" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tertiary)" transform="rotate(90 618 204)">要物（踐成）契約</text>
+
+            <!-- Judicial Shift Arrow: Minority -> Majority -->
+            <path d="M 412 135 Q 275 182 192 246" fill="none" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 4"></path>
+            <polygon points="189,240 185,251 197,248" fill="var(--error)"></polygon>
+            <text x="290" y="168" font-size="11" font-weight="600" fill="var(--error)">最高法院實務演變（70年 → 97年）</text>
+
+            <!-- Data Points (Rendered & bound by IDs) -->
+            <g class="quad-point is-selected" data-cat="insurance" data-case="ins_majority" tabindex="0" role="button" aria-label="保險契約（通說）" onclick="selectMatrixCase('ins_majority')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMatrixCase('ins_majority');}">
+              <circle class="dot-outer" cx="176" cy="258" r="16" fill="var(--secondary-wash)" stroke="var(--secondary)" stroke-width="2"></circle>
+              <circle class="dot-core" cx="176" cy="258" r="9" fill="var(--secondary)"></circle>
+              <text x="176" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">保險契約（通說）</text>
+            </g>
+
+            <g class="quad-point" data-cat="insurance" data-case="ins_minority" tabindex="0" role="button" aria-label="保險契約（少數說／70年見解）" onclick="selectMatrixCase('ins_minority')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMatrixCase('ins_minority');}">
+              <circle class="dot-outer" cx="424" cy="126" r="15" fill="var(--error-wash)" stroke="var(--error)" stroke-width="2"></circle>
+              <circle class="dot-core" cx="424" cy="126" r="8" fill="var(--error)"></circle>
+              <text x="424" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">保險契約（70年少數說）</text>
+            </g>
+
+            <g class="quad-point" data-cat="civil" data-case="sale" tabindex="0" role="button" aria-label="買賣與租賃契約" onclick="selectMatrixCase('sale')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMatrixCase('sale');}">
+              <circle class="dot-outer" cx="116" cy="316" r="13" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"></circle>
+              <circle class="dot-core" cx="116" cy="316" r="7" fill="var(--primary)"></circle>
+              <text x="116" y="340" text-anchor="middle" font-size="12" font-weight="600" fill="var(--on-surface)">買賣・租賃</text>
+            </g>
+
+            <g class="quad-point" data-cat="civil" data-case="gift" tabindex="0" role="button" aria-label="贈與契約（諾成且單務）" onclick="selectMatrixCase('gift')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMatrixCase('gift');}">
+              <circle class="dot-outer" cx="242" cy="316" r="13" fill="var(--primary-container)" stroke="var(--data-4)" stroke-width="1.5"></circle>
+              <circle class="dot-core" cx="242" cy="316" r="7" fill="var(--data-4)"></circle>
+              <text x="242" y="340" text-anchor="middle" font-size="12" font-weight="600" fill="var(--on-surface)">贈與（單務）</text>
+            </g>
+
+            <g class="quad-point" data-cat="civil" data-case="loan_use" tabindex="0" role="button" aria-label="使用借貸與消費借貸" onclick="selectMatrixCase('loan_use')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMatrixCase('loan_use');}">
+              <circle class="dot-outer" cx="468" cy="278" r="15" fill="var(--tertiary-wash)" stroke="var(--tertiary)" stroke-width="2"></circle>
+              <circle class="dot-core" cx="468" cy="278" r="8" fill="var(--tertiary)"></circle>
+              <text x="468" y="308" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">使用／消費借貸・寄託</text>
+            </g>
+
+            <g class="quad-point" data-cat="civil" data-case="marriage" tabindex="0" role="button" aria-label="結婚與兩願離婚" onclick="selectMatrixCase('marriage')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMatrixCase('marriage');}">
+              <circle class="dot-outer" cx="144" cy="112" r="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"></circle>
+              <circle class="dot-core" cx="144" cy="112" r="7" fill="var(--primary)"></circle>
+              <text x="144" y="138" text-anchor="middle" font-size="12" font-weight="600" fill="var(--on-surface)">結婚・兩願離婚</text>
+            </g>
+
+            <g class="quad-point" data-cat="civil" data-case="realestate" tabindex="0" role="button" aria-label="不動產物權移轉與抵押權設定" onclick="selectMatrixCase('realestate')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMatrixCase('realestate');}">
+              <circle class="dot-outer" cx="250" cy="112" r="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"></circle>
+              <circle class="dot-core" cx="250" cy="112" r="7" fill="var(--primary)"></circle>
+              <text x="250" y="138" text-anchor="middle" font-size="12" font-weight="600" fill="var(--on-surface)">不動產物權・抵押登記</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Matrix Case Inspector -->
+        <aside class="leaf-panel" aria-live="polite">
+          <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+            <span id="matrix-tag" class="stamp-tag is-positive">諾成 × 不要式・雙務契約</span>
+            <span id="matrix-statute" class="figure-label" style="margin: 0;">民法第153條・97台上1950</span>
+          </div>
+          <h3 id="matrix-title" class="panel-title">保險契約（現代通說與最高法院定見）</h3>
+          <p id="matrix-desc" class="prose-body" style="margin: 0 0 var(--space-md) 0;">
+            當事人就要保及承保之意思互相表示一致即告成立，不以簽發保險單（第43條）或交付保費（第21條）為成立要件。預繳保費之法律效果，在於使保險責任依約定得溯及自要保並繳費時點起發生效力。
+          </p>
+          <div class="leaf-panel-muted" style="padding: var(--space-md);">
+            <p class="figure-label" style="margin-bottom: var(--space-xs);">具體實例與觀念辨析</p>
+            <p id="matrix-example" style="margin: 0; font-size: 0.9375rem; line-height: 1.55;">
+              須留意「雙務／單務契約」是討論雙方是否互負對價義務，與「諾成／要物契約」討論成立是否須交付標的物屬不同維度。例如贈與與買賣皆為諾成契約，但買賣屬雙務，贈與屬單務。
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Judicial Rulings Table -->
+      <div class="leaf-panel" style="padding: 0; overflow: hidden;">
+        <div style="padding: var(--space-md) var(--space-lg); border-bottom: var(--hairline); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <div>
+            <h3 class="panel-title" style="margin: 0;">司法實務關鍵裁判演變比較表</h3>
+            <p class="muted-note" style="margin: var(--space-xs) 0 0 0;">點擊任一列可反白標記重點見解，對照「訓示規定」與「效力要件」之法理演進。</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" style="min-height: 36px; font-size: 0.8125rem;" onclick="highlightPrecedent('majority')">標記通說里程碑</button>
+            <button type="button" class="btn btn-secondary" style="min-height: 36px; font-size: 0.8125rem;" onclick="highlightPrecedent('minority')">標記早期少數說</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="border-top: none;">
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>裁判字號</th>
+                <th>見解立場</th>
+                <th>保險法第43條（保單）</th>
+                <th>保險法第21條（保費）</th>
+                <th>核心裁判要旨</th>
+              </tr>
+            </thead>
+            <tbody id="precedent-tbody">
+              <tr data-stance="majority" onclick="selectPrecedentRow(this)">
+                <td style="font-family: var(--font-label); white-space: nowrap;">67年度台上字第177號</td>
+                <td><span class="stamp-tag is-positive">不要式傾向</span></td>
+                <td>非契約自始成立所繫</td>
+                <td>未特別限縮</td>
+                <td>當事人就保險條件互相表示意思一致者，契約即為成立，保險單之作成與交付並不自始繫於保險單。</td>
+              </tr>
+              <tr data-stance="minority" onclick="selectPrecedentRow(this)">
+                <td style="font-family: var(--font-label); white-space: nowrap;">70年度台上字第2818號</td>
+                <td><span class="stamp-tag is-error">要式／要物少數說</span></td>
+                <td>須訂立書面保單或暫保單始成立</td>
+                <td>保費交付為契約生效要件</td>
+                <td>縱口頭合致，未訂書面保單或暫保單前仍難認合法成立；尚未繳納保費時契約難謂已生效。</td>
+              </tr>
+              <tr data-stance="majority" onclick="selectPrecedentRow(this)">
+                <td style="font-family: var(--font-label); white-space: nowrap;">76年度台上字第595號</td>
+                <td><span class="stamp-tag is-positive">不要式通說確立</span></td>
+                <td>僅為訓示規定（非要式）</td>
+                <td>同意交付保費即足</td>
+                <td>一方同意交付保費、他方同意承擔危險且意思一致即成立，不以作成保險單或暫保單為要件。</td>
+              </tr>
+              <tr data-stance="majority" onclick="selectPrecedentRow(this)">
+                <td style="font-family: var(--font-label); white-space: nowrap;">97年度台上字第1950號</td>
+                <td><span class="stamp-tag is-positive">近年實務定見</span></td>
+                <td>僅係訓示而非強制規定</td>
+                <td>預繳保費不使契約提前生效</td>
+                <td>保險契約為諾成且不要物契約；預繳保費僅係保險責任依約溯及自要保並繳付保費時點發生效力，仍須保險人承諾承保方成立。</td>
+              </tr>
+              <tr data-stance="majority" onclick="selectPrecedentRow(this)">
+                <td style="font-family: var(--font-label); white-space: nowrap;">高院104年保險上字第2號</td>
+                <td><span class="stamp-tag is-navy">民法總則法理</span></td>
+                <td>不要式為原則</td>
+                <td>保護無償契約之例外始要物</td>
+                <td>基於促進交易敏活與貫徹契約自由宗旨，契約以諾成為原則、要物為例外（民法第153條）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Insurance Products Liability Start & Waiting Period Visualizer -->
+    <section id="sec-timeline" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">
+          <i data-lucide="clock" width="15" height="15" aria-hidden="true"></i>
+          PART 03 · 險種比較與時間軸視覺化
+        </p>
+        <h2>不同保險商品的責任起點與等待期間：何時真正獲得保障？</h2>
+        <p class="section-intro">
+          契約成立後，並非所有險種均立即開始負擔保險責任。拖動下方的「事故發生日數」滑桿，即時觀察人壽險、傷害險、旅平險、住院醫療險及癌症險在同一時間點下的保障狀態差異。
+        </p>
+      </div>
+
+      <div class="leaf-panel">
+        <div class="form-grid" style="margin-bottom: var(--space-lg);">
+          <div class="field-group">
+            <label class="field-label" for="timeline-day-slider">模擬事故發生時間（投保生效日後第 N 日）</label>
+            <div class="range-wrap">
+              <input type="range" id="timeline-day-slider" min="0" max="100" value="15" oninput="syncTimelineDayFromSlider(this.value)">
+              <input type="number" id="timeline-day-number" class="field-input" min="0" max="100" value="15" aria-label="模擬事故發生天數輸入" oninput="syncTimelineDayFromNumber(this.value)">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cancer-wait-select">癌症險條款等待期設定（常見 31 / 90 / 91 日）</label>
+            <select id="cancer-wait-select" class="field-select" onchange="updateTimelineViz()">
+              <option value="31">31 日等待期條款</option>
+              <option value="90" selected>90 日等待期條款</option>
+              <option value="91">91 日等待期條款</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="travel-delay-select">旅平險交通延誤情境（非可歸責被保險人）</label>
+            <select id="travel-delay-select" class="field-select" onchange="updateTimelineViz()">
+              <option value="0">準時返國（無延誤）</option>
+              <option value="18" selected>班機延誤 18 小時（24 小時自動延長內）</option>
+              <option value="30">班機延誤 30 小時（超過 24 小時延長上限）</option>
+              <option value="hijack">遭遇飛機劫持（延長至完全脫離劫持）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Interactive Multi-Lane SVG Timeline -->
+        <div class="svg-stage" style="border-top: none; padding: var(--space-sm);">
+          <svg id="timeline-svg" viewBox="0 0 760 320" role="img" aria-label="五大險種保險責任開始與等待期間動態時間軸">
+            <!-- Header Axis -->
+            <line x1="165" y1="36" x2="725" y2="36" stroke="var(--outline)" stroke-width="1.5"></line>
+            <text x="165" y="24" text-anchor="middle" font-size="11" font-family="var(--font-label)" fill="var(--on-surface-variant)">Day 0</text>
+            <text x="333" y="24" text-anchor="middle" font-size="11" font-family="var(--font-label)" fill="var(--on-surface-variant)">Day 30</text>
+            <text x="501" y="24" text-anchor="middle" font-size="11" font-family="var(--font-label)" fill="var(--on-surface-variant)">Day 60</text>
+            <text x="669" y="24" text-anchor="middle" font-size="11" font-family="var(--font-label)" fill="var(--on-surface-variant)">Day 90</text>
+            <text x="725" y="24" text-anchor="middle" font-size="11" font-family="var(--font-label)" fill="var(--on-surface-variant)">100</text>
+
+            <!-- Gridlines -->
+            <line x1="165" y1="36" x2="165" y2="296" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+            <line x1="333" y1="36" x2="333" y2="296" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+            <line x1="501" y1="36" x2="501" y2="296" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+            <line x1="669" y1="36" x2="669" y2="296" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+
+            <!-- Lane 1: Life -->
+            <text x="12" y="70" font-size="13" font-weight="700" fill="var(--on-surface)">一般人壽保險</text>
+            <text x="12" y="86" font-size="11" fill="var(--on-surface-variant)">核保同意＋繳首期保費</text>
+            <rect x="165" y="58" width="560" height="26" rx="2" fill="var(--secondary-wash)" stroke="var(--secondary)" stroke-width="1"></rect>
+            <text x="176" y="75" font-size="11" font-weight="600" fill="var(--secondary)">完成核保且繳首期保費即負責任（行政延遲且本應承保者亦得溯及）</text>
+
+            <!-- Lane 2: Accident -->
+            <text x="12" y="122" font-size="13" font-weight="700" fill="var(--on-surface)">傷害保險（意外險）</text>
+            <text x="12" y="138" font-size="11" fill="var(--on-surface-variant)">始日午夜十二時／翌日零時</text>
+            <rect x="165" y="110" width="8" height="26" rx="1" fill="var(--tertiary-wash)" stroke="var(--tertiary)" stroke-width="1"></rect>
+            <rect x="173" y="110" width="552" height="26" rx="2" fill="var(--secondary-wash)" stroke="var(--secondary)" stroke-width="1"></rect>
+            <text x="184" y="127" font-size="11" font-weight="600" fill="var(--secondary)">Day 0 投保當日除外，自始日翌日零時起開始負責任</text>
+
+            <!-- Lane 3: Travel -->
+            <text x="12" y="174" font-size="13" font-weight="700" fill="var(--on-surface)">旅行平安保險</text>
+            <text x="12" y="190" font-size="11" fill="var(--on-surface-variant)">中原標準時間起訖＋延誤延長</text>
+            <rect x="165" y="162" width="56" height="26" rx="2" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1"></rect>
+            <rect id="travel-ext-bar" x="221" y="162" width="14" height="26" rx="1" fill="var(--tertiary-wash)" stroke="var(--tertiary)" stroke-width="1.5"></rect>
+            <text id="travel-svg-label" x="244" y="179" font-size="11" font-weight="600" fill="var(--tertiary)">約定期間＋非可歸責交通延誤自動延長（上限 24 小時）</text>
+
+            <!-- Lane 4: Medical -->
+            <text x="12" y="226" font-size="13" font-weight="700" fill="var(--on-surface)">健康住院醫療險</text>
+            <text x="12" y="242" font-size="11" fill="var(--on-surface-variant)">常見 30 日等待期</text>
+            <rect x="165" y="214" width="168" height="26" rx="2" fill="var(--error-wash)" stroke="var(--error)" stroke-width="1"></rect>
+            <text x="249" y="231" text-anchor="middle" font-size="11" font-weight="600" fill="var(--error)">30 日等待期間</text>
+            <rect x="333" y="214" width="392" height="26" rx="2" fill="var(--secondary-wash)" stroke="var(--secondary)" stroke-width="1"></rect>
+            <text x="345" y="231" font-size="11" font-weight="600" fill="var(--secondary)">第 31 日起發生疾病始屬責任範圍</text>
+
+            <!-- Lane 5: Cancer -->
+            <text x="12" y="278" font-size="13" font-weight="700" fill="var(--on-surface)">癌症保險</text>
+            <text id="cancer-sub-label" x="12" y="294" font-size="11" fill="var(--on-surface-variant)">90 日等待期條款</text>
+            <rect id="cancer-wait-bar" x="165" y="266" width="504" height="26" rx="2" fill="var(--error-wash)" stroke="var(--error)" stroke-width="1"></rect>
+            <text id="cancer-wait-text" x="417" y="283" text-anchor="middle" font-size="11" font-weight="600" fill="var(--error)">90 日等待期間（確診通常不賠）</text>
+            <rect id="cancer-cov-bar" x="669" y="266" width="56" height="26" rx="2" fill="var(--secondary-wash)" stroke="var(--secondary)" stroke-width="1"></rect>
+
+            <!-- Playhead Line -->
+            <line id="timeline-playhead" x1="249" y1="32" x2="249" y2="306" stroke="var(--primary)" stroke-width="2.5"></line>
+            <rect id="timeline-playhead-tag" x="219" y="298" width="60" height="20" rx="2" fill="var(--primary)"></rect>
+            <text id="timeline-playhead-text" x="249" y="312" text-anchor="middle" font-size="11" font-weight="700" font-family="var(--font-label)" fill="var(--on-primary)">Day 15</text>
+          </svg>
+        </div>
+
+        <!-- Live Status Summary Grid for the Selected Day -->
+        <div id="timeline-status-cards" class="figure-grid" style="margin-top: var(--space-md);">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Chart.js Analytical Comparison -->
+      <div class="split-equal">
+        <div class="leaf-panel">
+          <h3 class="panel-title">各險種法定／條款等待期天數比較</h3>
+          <p class="muted-note" style="margin: 0 0 var(--space-md) 0;">單位：日數（意外險採翌日零時起計約 0.5–1 日過渡；旅平險自動延長上限 24 小時換算為 1 日）。</p>
+          <div class="chart-box">
+            <canvas id="waitingChart" aria-label="各險種等待期間比較長條圖"></canvas>
+          </div>
+        </div>
+        <div class="leaf-panel-muted">
+          <h3 class="panel-title">為什麼實務上要區分險種與等待期？</h3>
+          <p class="prose-body" style="margin: 0 0 var(--space-md) 0;">
+            保險制度透過危險共同體分散風險。不同險種因事故發生型態與道德危險（如帶病投保）不同，而在條款中設計差異化的責任起點：
+          </p>
+          <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-sm); line-height: 1.6;">
+            <li><strong>傷害保險：</strong>意外事故可能隨時突發，約定「始日午夜十二時」起算，可避免投保當日幾點幾分事故的舉證爭議。</li>
+            <li><strong>旅行平安險：</strong>跨國旅遊涉及時區差異，明確以「中原標準時間」為準，並於非可歸責延誤時自動延長最多 24 小時。</li>
+            <li><strong>健康／癌症險：</strong>等待期間內確診疾病或癌症通常不負給付責任，立法與契約目的在於防止逆選擇並維持保費公平性。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Scenario Simulator & Risk Calculator -->
+    <section id="sec-simulator" class="section-block reveal-section sim-container">
+      <div class="section-head">
+        <p class="section-kicker">
+          <i data-lucide="calculator" width="15" height="15" aria-hidden="true"></i>
+          PART 04 · 互動式情境模擬與風險計算機
+        </p>
+        <h2>契約成立、生效與理賠爭議情境測試機</h2>
+        <p class="section-intro">
+          選擇實務常見爭議情境，或自行調整投保流程、保費繳納、核保進度、告知義務與事故日數，即時計算在「近年最高法院通說」與「早期少數說」下之成立、生效及理賠風險判定。
+        </p>
+      </div>
+
+      <!-- Preset Scenarios -->
+      <div class="leaf-panel-muted" style="padding: var(--space-md) var(--space-lg);">
+        <p class="figure-label" style="margin-bottom: var(--space-sm);">快速載入來源實務測試情境</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="loadSimPreset('auto_incomplete')">汽車險續保漏附信用卡授權書案</button>
+          <button type="button" class="btn btn-secondary" onclick="loadSimPreset('life_admin_delay')">壽險已預繳保費・核保作業期間事故</button>
+          <button type="button" class="btn btn-secondary" onclick="loadSimPreset('cancer_wait')">癌症險投保第 45 日確診爭議</button>
+          <button type="button" class="btn btn-secondary" onclick="loadSimPreset('travel_delay')">旅平險班機延誤 18 小時發生事故</button>
+          <button type="button" class="btn btn-secondary" onclick="loadSimPreset('conceal_history')">已核保出單但故意隱瞞重大病史</button>
+        </div>
+      </div>
+
+      <div class="split-asymmetric">
+        <!-- Controls Panel -->
+        <div class="leaf-panel">
+          <h3 class="panel-title">設定投保條件與事故變數</h3>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="sim-product">1. 保險商品種類</label>
+              <select id="sim-product" class="field-select" onchange="runSimulation()">
+                <option value="life">一般人壽保險</option>
+                <option value="accident">傷害保險（意外險）</option>
+                <option value="travel">旅行平安保險</option>
+                <option value="medical">一般住院醫療保險</option>
+                <option value="cancer">癌症保險</option>
+                <option value="auto">汽車強制／第三人責任保險</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="sim-offer">2. 招攬與要保書狀態</label>
+              <select id="sim-offer" class="field-select" onchange="runSimulation()">
+                <option value="submitted">已提出完整要保書（正式要約）</option>
+                <option value="incomplete">文件缺漏未補正（如漏附刷卡授權書）</option>
+                <option value="invitation">僅業務員口頭說明／DM（要約引誘）</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="sim-underwriting">3. 保險公司核保審查狀態</label>
+              <select id="sim-underwriting" class="field-select" onchange="runSimulation()">
+                <option value="approved">已完成核保並同意承保（承諾）</option>
+                <option value="pending_normal">未完成出單但依正常核保本應承保</option>
+                <option value="pending_review">核保審查中（風險尚未確定）</option>
+                <option value="rejected">保險公司已拒絕承保</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="sim-premium">4. 首期保險費交付狀態</label>
+              <select id="sim-premium" class="field-select" onchange="runSimulation()">
+                <option value="paid">已繳納首期保費／完成扣款</option>
+                <option value="unpaid">尚未繳納保費／授權失敗未扣款</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="sim-policy">5. 正式保險單簽發狀態</label>
+              <select id="sim-policy" class="field-select" onchange="runSimulation()">
+                <option value="issued">已簽發紙本或電子保險單</option>
+                <option value="not_issued">尚未製發正式保險單</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="sim-disclosure">6. 據實告知義務履行狀態</label>
+              <select id="sim-disclosure" class="field-select" onchange="runSimulation()">
+                <option value="honest">誠實履行據實告知義務</option>
+                <option value="concealed">故意隱瞞重大病史／危險事項</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="sim-day-slider">7. 事故發生時間（始日起第 N 日）</label>
+              <div class="range-wrap">
+                <input type="range" id="sim-day-slider" min="0" max="100" value="45" oninput="syncSimDayFromSlider(this.value)">
+                <input type="number" id="sim-day-number" class="field-input" min="0" max="100" value="45" aria-label="模擬計算機事故天數" oninput="syncSimDayFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div id="sim-extra-cancer" class="field-group" style="display: none;">
+              <label class="field-label" for="sim-cancer-wait">癌症險等待期約定</label>
+              <select id="sim-cancer-wait" class="field-select" onchange="runSimulation()">
+                <option value="31">31 日等待期</option>
+                <option value="90" selected>90 日等待期</option>
+                <option value="91">91 日等待期</option>
+              </select>
+            </div>
+
+            <div id="sim-extra-travel" class="field-group" style="display: none;">
+              <label class="field-label" for="sim-travel-delay">旅平險交通延誤情境</label>
+              <select id="sim-travel-delay" class="field-select" onchange="runSimulation()">
+                <option value="ontime">原定保障期間內（中原標準時間）</option>
+                <option value="delay_18">非可歸責班機／交通延誤 18 小時</option>
+                <option value="delay_30">非可歸責交通延誤 30 小時</option>
+                <option value="hijack">遭遇劫機事件（尚未脫離劫持）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-lg);">
+            <button type="button" class="btn btn-primary" onclick="saveScenarioSnapshot()">
+              <i data-lucide="bookmark-plus" width="16" height="16" aria-hidden="true"></i>
+              儲存此情境至比較紀錄
+            </button>
+            <span id="sim-save-feedback" class="muted-note" role="status"></span>
+          </div>
+        </div>
+
+        <!-- Live Verdict Panel -->
+        <div class="leaf-panel" aria-live="polite">
+          <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+            <h3 class="panel-title" style="margin: 0;">法律評估結果（即時運算）</h3>
+            <span id="verdict-overall-tag" class="stamp-tag is-positive">契約成立・具備理賠基礎</span>
+          </div>
+
+          <div class="verdict-grid" style="margin-bottom: var(--space-md);">
+            <div class="figure-card" style="padding: var(--space-sm) var(--space-md);">
+              <p class="figure-label">第一層：契約成立</p>
+              <p id="v-formed" class="figure-value" style="font-size: 1.25rem;">已成立</p>
+            </div>
+            <div class="figure-card" style="padding: var(--space-sm) var(--space-md);">
+              <p class="figure-label">第二層：契約效力</p>
+              <p id="v-effective" class="figure-value" style="font-size: 1.25rem;">有效存續</p>
+            </div>
+            <div class="figure-card" style="padding: var(--space-sm) var(--space-md);">
+              <p class="figure-label">第三層：保險責任</p>
+              <p id="v-liability" class="figure-value" style="font-size: 1.25rem;">已開始</p>
+            </div>
+          </div>
+
+          <div id="verdict-banner" class="verdict-banner is-positive" style="margin-bottom: var(--space-md);">
+            <p id="verdict-summary" style="margin: 0; font-weight: 600; line-height: 1.55;"></p>
+          </div>
+
+          <div class="split-equal" style="gap: var(--space-md);">
+            <div class="leaf-panel-muted" style="padding: var(--space-md);">
+              <p class="figure-label" style="margin-bottom: var(--space-xs);">近年通說／最高法院見解（76台上595・97台上1950）</p>
+              <p id="verdict-majority" style="margin: 0; font-size: 0.9rem; line-height: 1.55;"></p>
+            </div>
+            <div class="leaf-panel-muted" style="padding: var(--space-md);">
+              <p class="figure-label" style="margin-bottom: var(--space-xs);">早期少數說對照（70台上2818）</p>
+              <p id="verdict-minority" style="margin: 0; font-size: 0.9rem; line-height: 1.55;"></p>
+            </div>
+          </div>
+
+          <details class="legal-note" style="margin-top: var(--space-md);">
+            <summary>檢視適用法條與行動建議</summary>
+            <p id="verdict-advice" class="muted-note" style="margin: var(--space-xs) 0 0 0;"></p>
+          </details>
+        </div>
+      </div>
+
+      <!-- Saved Scenario Comparison Log -->
+      <div class="leaf-panel" style="padding: var(--space-md) var(--space-lg);">
+        <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+          <h3 class="panel-title" style="margin: 0;">已儲存的情境測試紀錄</h3>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" style="min-height: 36px; font-size: 0.8125rem;" onclick="exportScenariosCsv()">匯出紀錄 (CSV)</button>
+            <button type="button" id="btn-clear-scenarios" class="btn btn-danger-outline" style="min-height: 36px; font-size: 0.8125rem;" onclick="clearScenarios(this)">清除紀錄</button>
+          </div>
+        </div>
+        <div id="saved-scenarios-container">
+          <p class="muted-note" style="margin: 0;">尚未儲存任何測試情境。調整上方條件並點擊「儲存此情境至比較紀錄」，即可並排比對不同投保條件下的法律結論。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Consumer Evidence & Rights Tracker -->
+    <section id="sec-tracker" class="section-block reveal-section">
+      <div class="section-head">
+        <p class="section-kicker">
+          <i data-lucide="clipboard-check" width="15" height="15" aria-hidden="true"></i>
+          PART 05 · 投保權益與證據保存追蹤器
+        </p>
+        <h2>避免核保空窗與理賠爭議：投保必備證據保存清單</h2>
+        <p class="section-intro">
+          司法實務認定契約是否成立，並非依據「我以為有保」，而是客觀檢視要約、承諾與證據資料。勾選已完成項目或新增個人投保待辦事項，系統會自動保存您的進度。
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="leaf-panel">
+          <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+            <div>
+              <p class="figure-label" style="margin: 0;">證據保存完成度</p>
+              <p id="tracker-progress-label" class="figure-value" style="font-size: 1.5rem; margin: var(--space-xs) 0 0 0;">0 / 6 項已完成</p>
+            </div>
+            <button type="button" id="btn-reset-tracker" class="btn btn-danger-outline" style="min-height: 38px; font-size: 0.8125rem;" onclick="resetChecklist(this)">重設檢核清單</button>
+          </div>
+          <div class="progress-track" style="margin-bottom: var(--space-md);" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tracker-progressbar">
+            <div class="progress-fill" id="tracker-progress-fill"></div>
+          </div>
+
+          <div id="checklist-items" class="checklist-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <aside class="leaf-panel-muted">
+          <h3 class="panel-title">新增個人投保追蹤備忘</h3>
+          <p class="muted-note" style="margin: 0 0 var(--space-md) 0;">
+            例如：追蹤「汽車險續保補件截止日」、「醫療險 30 日等待期屆滿日」或「電子保單核對結果」。
+          </p>
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label class="field-label" for="custom-note-input">備忘事項名稱</label>
+            <input type="text" id="custom-note-input" class="field-input" maxlength="80" placeholder="輸入待追蹤之投保或補件事項">
+          </div>
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label class="field-label" for="custom-note-type">追蹤分類</label>
+            <select id="custom-note-type" class="field-select">
+              <option value="補件與核保確認">補件與核保確認</option>
+              <option value="保費扣款查核">保費扣款查核</option>
+              <option value="等待期與始期備忘">等待期與始期備忘</option>
+              <option value="保單內容核對">保單內容核對</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" style="width: 100%;" onclick="addCustomChecklistItem()">
+            <i data-lucide="plus" width="16" height="16" aria-hidden="true"></i>
+            加入追蹤清單
+          </button>
+          <p id="tracker-form-msg" class="muted-note" style="margin: var(--space-sm) 0 0 0;" role="status"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Plain-text Source Attribution -->
+    <footer class="source-footer">
+      <p style="margin: 0 0 var(--space-xs) 0;">
+        <strong>資料與法規依據說明：</strong>本互動指南內容整理自「債務金融消費爭議律師」之保險契約成立與生效實務解析、「法律百科 Legispedia」（楊舒婷）之要物／諾成與要式／不要式契約比較、「玉鼎法律事務所」保險法問答解析，以及中華民國保險法第1條至第5條、第21條、第43條、民法第73條、第153條、第249條、第464條、第474條、第758條、第982條、第1050條及最高法院67台上177、70台上2818、76台上595、97台上1950號暨臺灣高等法院104保險上2號等民事裁判意旨。
+      </p>
+      <p style="margin: 0;">
+        聲明：本頁模擬計算機僅供一般法律知識教育與邏輯推演參考，具體個案仍應依個別保單條款與專業律師評估為準。
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (Backtick literals to safely handle quotes & newlines)
+    // =========================================================================
+    const ANATOMY_KEYS = ['applicant', 'insurer', 'insured', 'beneficiary', 'stage1', 'stage2', 'stage3', 'stage4', 'stage5'];
+    const ANATOMY_DATA = {
+      applicant: {
+        badge: `法定角色・保險法第3條`,
+        title: `要保人：負有繳費義務與告知義務的締約主體`,
+        body: `依保險法第3條規定，要保人係對保險標的具有保險利益，向保險人申請訂立保險契約，並負有交付保險費義務之人。要保人亦得同時兼具被保險人身分，並得指定自己或第三人為受益人。`,
+        tip: `投保時須遵循最大善意原則（Principle of Utmost Good Faith），誠實履行據實告知義務；若故意隱瞞重大病史或危險職業，即使契約成立並生效，保險人仍得依法解除契約或拒絕理賠。`
+      },
+      insurer: {
+        badge: `法定角色・保險法第2條`,
+        title: `保險人：承擔約定危險並負給付義務之組織`,
+        body: `依保險法第2條規定，保險人係經營保險事業之組織，於契約成立後享有收取保險費之權利，並於約定之不可預料或不可抗力事故發生時，負有依契約給付保險金或賠償之義務。`,
+        tip: `在人身與健康保險中，保險人有權透過核保程序審查健康狀況、職業類別與保險利益，決定承保、加費承保、除外承保或拒絕承保。`
+      },
+      insured: {
+        badge: `法定角色・保險法第4條`,
+        title: `被保險人：危險發生時遭受損害而享保障之人`,
+        body: `依保險法第4條規定，係指於保險事故發生時遭受損害，而依法享有保險給付利益之人。在人壽保險與傷害保險中，常涉及須經被保險人書面同意等特殊法定規範。`,
+        tip: `要保人與被保險人可以為同一人，亦可為不同人；若為不同人，締約時應特別留意被保險人同意權與保險利益是否存在。`
+      },
+      beneficiary: {
+        badge: `法定角色・保險法第5條`,
+        title: `受益人：依約定享有保險金請求權之人`,
+        body: `依保險法第5條規定，係依保險契約約定享有保險金請求權之人。要保人或被保險人均得指定自己或第三人為受益人，於保險事故發生後依契約請求給付。`,
+        tip: `保險金請求權係直接基於保險契約而發生，並非因單純持有「保險單」紙本始取得權利；遺失保單仍可申請補發並依契約主張權利。`
+      },
+      stage1: {
+        badge: `締約階段 01・要約引誘`,
+        title: `業務員招攬與商品 DM：僅屬「要約引誘」`,
+        body: `保險業務員向民眾介紹商品、提供 DM、說明保障或協助填寫要保書，在法律上僅屬「要約引誘」（Invitation to Treat），目的在於誘使消費者提出投保申請，並非保險公司已直接承諾締約。`,
+        tip: `常見誤區：即使業務員口頭保證「一定可以承保」、「沒有問題」，仍須經保險公司正式核保程序審查並承諾，保險契約始能成立。`
+      },
+      stage2: {
+        badge: `締約階段 02・要約`,
+        title: `要保人提出要保書：正式向保險人發出「要約」`,
+        body: `要保人填具要保書並送交保險公司，方屬民法上的「要約」（Offer）。此階段亦須同步履行據實告知義務，並確認隨附文件（如信用卡授權書、體檢資料）是否齊備。`,
+        tip: `實務警示：若寄回續保或投保文件時漏附信用卡授權書且未完成補正，致保險公司無法扣款及審查，雙方尚未形成承保合意，發生事故將無法請求理賠。`
+      },
+      stage3: {
+        badge: `締約階段 03・風險評估`,
+        title: `核保審查：確認風險與是否承諾承保`,
+        body: `保險公司收到要約後，依核保準則評估被保險人健康狀況、既往病史、職業類別及保險利益。若要保人預先繳交首期保費，於正常核保本應承保而行政延遲期間發生事故，實務多認保險人仍可能負保險責任。`,
+        tip: `預繳保費不等於契約提前生效（最高法院97台上1950號）；若保險公司依法最終決定拒絕承保，則自始未成立保險契約，自無保險責任可言。`
+      },
+      stage4: {
+        badge: `締約階段 04・承諾與契約成立`,
+        title: `保險人同意承保：意思表示一致，契約正式成立`,
+        body: `依民法第153條第1項及最高法院76年度台上字第595號、97年度台上字第1950號判決，保險契約屬於「諾成契約」及「不要式契約」。當保險公司承諾承保，要約與承諾合致時，契約即告成立。`,
+        tip: `契約成立後，尚須依商品條款與繳費約定判斷「契約生效」與「保險責任開始」時點（如等待期、翌日零時條款等）。`
+      },
+      stage5: {
+        badge: `締約階段 05・保險法第43條`,
+        title: `簽發保險單：證明文書與「歸併」效力`,
+        body: `契約成立後，保險人出給正式書面「保險單」為完成手續之最後步驟。通說認保險法第43條「應以保險單或暫保單為之」僅為訓示規定，非契約成立要件；保單一經簽發，先前議定條件與暫保單均歸併於保險單。`,
+        tip: `收到紙本或電子保單後，務必立即核對要保人、被保險人、受益人、保額、保險期間與除外責任是否與投保內容一致。`
+      }
+    };
+
+    const DOC_COMPARISON = {
+      policy: [
+        { label: `特徵一：權利之發生`, title: `無須作成證券即可發生`, desc: `保險金請求權直接基於雙方合意成立之保險契約而發生，不以保險單製作完成為前提。`, tag: `非有價證券特徵`, cls: `is-positive` },
+        { label: `特徵二：權利之行使`, title: `不以提示保險單為絕對要件`, desc: `即使保險單遺失，契約關係仍然存在，要保人或受益人仍可申請補發或提出收據等證據主張權利。`, tag: `證明契約之文書`, cls: `is-positive` },
+        { label: `特徵三：權利之移轉`, title: `非因單純交付證券而移轉`, desc: `通說與我國司法實務認保險單原則上非民法之有價證券（僅少數學說認海商或國際財產險具部分流通性）。`, tag: `歸併與舉證功能`, cls: `is-navy` }
+      ],
+      security: [
+        { label: `特徵一：權利之發生`, title: `權利發生須作成證券`, desc: `典型有價證券（如票據、股票、提單、載貨證券）表彰特定財產權，權利之創設與證券作成緊密結合。`, tag: `有價證券要件`, cls: `is-warning` },
+        { label: `特徵二：權利之行使`, title: `權利行使須提示證券`, desc: `持票人或權利人請求兌現或行使權利時，通常必須占有並提示該有價證券正本。`, tag: `占有結合權利`, cls: `is-warning` },
+        { label: `特徵三：權利之移轉`, title: `權利移轉須交付證券`, desc: `財產權之讓與須透過證券之交付（或背書交付）完成移轉，具有高度流通性。`, tag: `高度流通性格`, cls: `is-warning` }
+      ]
+    };
+
+    const MATRIX_CASES = {
+      ins_majority: {
+        tag: `諾成 × 不要式・雙務契約`,
+        tagClass: `is-positive`,
+        statute: `民法第153條・97台上1950`,
+        title: `保險契約（現代通說與最高法院定見）`,
+        desc: `當事人就要保及承保之意思互相表示一致即告成立，不以簽發保險單（第43條）或交付保費（第21條）為成立要件。預繳保費之法律效果，在於使保險責任依約定得溯及自要保並繳費時點起發生效力。`,
+        example: `須留意「雙務／單務契約」是討論雙方是否互負對價義務，與「諾成／要物契約」討論成立是否須交付標的物屬不同維度。例如贈與與買賣皆為諾成契約，但買賣屬雙務，贈與屬單務。`
+      },
+      ins_minority: {
+        tag: `早期少數說・要式／要物傾向`,
+        tagClass: `is-error`,
+        statute: `70年度台上字第2818號`,
+        title: `保險契約（早期少數說見解）`,
+        desc: `早期部分判決將保險法第43條解釋為要式規定，認為縱口頭合致，在未訂書面保險單或暫保單前仍難認合法成立；並依第21條認交付保費為契約生效要件。`,
+        example: `學者亦指出：諾成／要物與不要式／要式原本都是在討論契約如何「成立」，少數說若同時稱「簽書面才成立、繳保費才生效，故屬要物」，在概念分類上會產生混淆（法律百科評析）。`
+      },
+      sale: {
+        tag: `諾成 × 不要式・雙務契約`,
+        tagClass: `is-navy`,
+        statute: `民法第153條・第348/367條`,
+        title: `買賣契約與租賃契約`,
+        desc: `只要雙方就標的物、價金或租金、交付時地等必要之點互相表示意思一致，縱使僅口頭承諾即已成立，不以實際交貨或付錢為成立要件。`,
+        example: `日常案例：顧客在櫃台大喊「我要一杯冰美式」，店員回答「好」，買賣契約即口頭成立；或向 B 購買汽車，談妥車型價格口頭合意即成立，不必等交車才成立。`
+      },
+      gift: {
+        tag: `諾成 × 不要式・單務契約`,
+        tagClass: `is-navy`,
+        statute: `民法贈與規定`,
+        title: `贈與契約（證明諾成不等於雙務）`,
+        desc: `贈與契約不須交付標的物即因合意成立（諾成契約），但僅贈與人負有給付贈與物之義務，受贈人單純取得利益而不負對價給付，因此屬於「單務契約」。`,
+        example: `由此可知，契約的「諾成／要物」分類與「雙務／單務」分類不可混為一談。`
+      },
+      loan_use: {
+        tag: `要物 × 不要式契約`,
+        tagClass: `is-warning`,
+        statute: `民法第464條・第474條第1項`,
+        title: `使用借貸、消費借貸與寄託契約`,
+        desc: `除雙方合意外，法律明文規定必須「以物交付他方」（使用借貸）或「移轉金錢或其他代替物所有權」（消費借貸）後，契約始能成立；但法律未強制須寫書面，故仍屬不要式契約。`,
+        example: `實務案例：A 向 B 借車或祖母口頭借農地給孫子，須實際交付車輛或農地時契約方成立；借 100 元簽「借據」只是為事後舉證，沒有白紙黑字仍可成立（反之，僅交付押金但未交付借貸物，使用借貸仍未成立）。`
+      },
+      marriage: {
+        tag: `諾成 × 要式行為`,
+        tagClass: `is-navy`,
+        statute: `民法第982條・第1050條・第73條`,
+        title: `結婚與兩願離婚`,
+        desc: `結婚及兩願離婚依民法明文規定，應以書面為之、有二人以上證人簽名，並應向戶政機關為登記，始發生效力。欠缺法定方式依民法第73條無效。`,
+        example: `立法目的在於使當事人慎重行事，並確保身分關係具有明確的公示性。`
+      },
+      realestate: {
+        tag: `諾成 × 要式行為（物權行為）`,
+        tagClass: `is-navy`,
+        statute: `民法第758條`,
+        title: `不動產物權移轉與抵押權設定`,
+        desc: `不動產物權（如土地所有權移轉、抵押權設定）依法律行為而取得、設定、喪失及變更者，應以書面為之，且非經地政機關登記，不生效力。`,
+        example: `例如貿易公司將土地向銀行設定抵押後欲出售，透過地政登記公示機制，使買方得以知悉查封拍賣風險；若私下收錢放棄共有物而未登記，僅具債權契約性質，不發生物權變動。`
+      }
+    };
+
+    const CHECKLIST_DEFAULT = [
+      { id: `chk_1`, title: `誠實履行據實告知義務`, desc: `確認要保書健康告知、既往病史與職業類別均如實填寫，遵循最大善意原則。`, done: false },
+      { id: `chk_2`, title: `保留要保書影本與填寫紀錄`, desc: `要保書屬正式「要約」，日後若生核保或條款爭議可作重要佐證。`, done: false },
+      { id: `chk_3`, title: `確認保費收據與信用卡扣款／轉帳紀錄`, desc: `完整保存繳費憑證或授權書簽收紀錄，以確認保險責任得否依約溯及開始。`, done: false },
+      { id: `chk_4`, title: `取得並保存保險人正式核保完成通知`, desc: `網路投保或電子保單亦應留存電子郵件與核保通過證明，勿僅憑業務員口頭承諾。`, done: false },
+      { id: `chk_5`, title: `核對保險單（或電子保單）全數記載內容`, desc: `收到保單立即核對當事人、保額、保險期間、除外責任及等待期間是否與投保一致。`, done: false },
+      { id: `chk_6`, title: `登錄各險種保險責任始期與等待期滿日`, desc: `標註意外險翌日零時、醫療險 30 日、癌症險 31／90／91 日等待期或旅平險中原標準時間起訖。`, done: false }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let appState = {
+      anatomyKey: 'applicant',
+      docMode: 'policy',
+      matrixCase: 'ins_majority',
+      timelineDay: 15,
+      cancerWait: '90',
+      travelDelay: '18',
+      sim: {
+        product: 'life',
+        offer: 'submitted',
+        underwriting: 'approved',
+        premium: 'paid',
+        policy: 'issued',
+        disclosure: 'honest',
+        day: 45,
+        cancerWait: '90',
+        travelDelay: 'ontime'
+      },
+      savedScenarios: [],
+      checklist: CHECKLIST_DEFAULT.map(item => Object.assign({}, item)),
+      customNotes: []
+    };
+
+    let waitingChartInstance = null;
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Safe fallback if payload exceeds bounds or shim unavailable
+        }
+      }
+    }
+
+    // =========================================================================
+    // SECTION 1: ANATOMY & POLICY STATUS INTERACTION
+    // =========================================================================
+    function selectAnatomyNode(key) {
+      const data = ANATOMY_DATA[key];
+      if (!data) return;
+      appState.anatomyKey = key;
+
+      const nodes = document.querySelectorAll('#anatomy-svg .svg-node');
+      nodes.forEach(node => {
+        if (node.dataset.anatomy === key) {
+          node.classList.add('is-selected');
+        } else {
+          node.classList.remove('is-selected');
+        }
+      });
+
+      const idx = ANATOMY_KEYS.indexOf(key);
+      const badgeEl = document.getElementById('anatomy-badge');
+      const idxEl = document.getElementById('anatomy-index');
+      const titleEl = document.getElementById('anatomy-title');
+      const bodyEl = document.getElementById('anatomy-body');
+      const tipEl = document.getElementById('anatomy-tip');
+
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (idxEl) idxEl.textContent = `0${idx + 1} / 0${ANATOMY_KEYS.length}`;
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) bodyEl.textContent = data.body;
+      if (tipEl) tipEl.textContent = data.tip;
+
+      persistState();
+    }
+
+    function cycleAnatomy(delta) {
+      const curIdx = ANATOMY_KEYS.indexOf(appState.anatomyKey);
+      const nextIdx = (curIdx + delta + ANATOMY_KEYS.length) % ANATOMY_KEYS.length;
+      selectAnatomyNode(ANATOMY_KEYS[nextIdx]);
+    }
+
+    function setDocMode(mode) {
+      appState.docMode = mode;
+      const btnP = document.getElementById('btn-doc-policy');
+      const btnS = document.getElementById('btn-doc-security');
+      if (btnP) btnP.classList.toggle('is-active', mode === 'policy');
+      if (btnS) btnS.classList.toggle('is-active', mode === 'security');
+
+      const grid = document.getElementById('doc-comparison-grid');
+      if (!grid) return;
+      const cards = DOC_COMPARISON[mode] || DOC_COMPARISON.policy;
+      grid.innerHTML = cards.map(c => `
+        <article class="leaf-panel-muted" style="padding: var(--space-md);">
+          <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-xs);">
+            <span class="figure-label" style="margin: 0;">${c.label}</span>
+            <span class="stamp-tag ${c.cls}">${c.tag}</span>
+          </div>
+          <h4 class="panel-title" style="font-size: 1.05rem; margin-bottom: var(--space-xs);">${c.title}</h4>
+          <p style="margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--on-surface-variant);">${c.desc}</p>
+        </article>
+      `).join('');
+
+      persistState();
+    }
+
+    // =========================================================================
+    // SECTION 2: MATRIX & PRECEDENTS
+    // =========================================================================
+    function selectMatrixCase(caseKey) {
+      const info = MATRIX_CASES[caseKey];
+      if (!info) return;
+      appState.matrixCase = caseKey;
+
+      const points = document.querySelectorAll('#matrix-svg .quad-point');
+      points.forEach(p => {
+        p.classList.toggle('is-selected', p.dataset.case === caseKey);
+      });
+
+      const tagEl = document.getElementById('matrix-tag');
+      const statEl = document.getElementById('matrix-statute');
+      const titleEl = document.getElementById('matrix-title');
+      const descEl = document.getElementById('matrix-desc');
+      const exEl = document.getElementById('matrix-example');
+
+      if (tagEl) {
+        tagEl.textContent = info.tag;
+        tagEl.className = `stamp-tag ${info.tagClass}`;
+      }
+      if (statEl) statEl.textContent = info.statute;
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+      if (exEl) exEl.textContent = info.example;
+
+      persistState();
+    }
+
+    function filterMatrix(cat) {
+      const btns = ['filter-all', 'filter-insurance', 'filter-civil'];
+      btns.forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.classList.toggle('is-active', id === `filter-${cat}`);
+      });
+
+      const points = document.querySelectorAll('#matrix-svg .quad-point');
+      points.forEach(p => {
+        if (cat === 'all' || p.dataset.cat === cat) {
+          p.style.opacity = '1';
+          p.style.pointerEvents = 'auto';
+        } else {
+          p.style.opacity = '0.18';
+          p.style.pointerEvents = 'none';
+        }
+      });
+    }
+
+    function highlightPrecedent(stance) {
+      const rows = document.querySelectorAll('#precedent-tbody tr');
+      rows.forEach(row => {
+        row.classList.toggle('is-highlighted', row.dataset.stance === stance);
+      });
+    }
+
+    function selectPrecedentRow(rowEl) {
+      if (!rowEl) return;
+      const rows = document.querySelectorAll('#precedent-tbody tr');
+      rows.forEach(r => r.classList.remove('is-highlighted'));
+      rowEl.classList.add('is-highlighted');
+    }
+
+    // =========================================================================
+    // SECTION 3: MULTI-POLICY TIMELINE & CHART.JS
+    // =========================================================================
+    function syncTimelineDayFromSlider(val) {
+      const num = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      const numEl = document.getElementById('timeline-day-number');
+      if (numEl) numEl.value = num;
+      appState.timelineDay = num;
+      updateTimelineViz();
+    }
+
+    function syncTimelineDayFromNumber(val) {
+      const num = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      const sliderEl = document.getElementById('timeline-day-slider');
+      if (sliderEl) sliderEl.value = num;
+      appState.timelineDay = num;
+      updateTimelineViz();
+    }
+
+    function updateTimelineViz() {
+      const sliderEl = document.getElementById('timeline-day-slider');
+      const day = sliderEl ? Math.max(0, Math.min(100, parseInt(sliderEl.value, 10) || 0)) : appState.timelineDay;
+      const cancerSelect = document.getElementById('cancer-wait-select');
+      const cancerWait = cancerSelect ? parseInt(cancerSelect.value, 10) : 90;
+      const travelSelect = document.getElementById('travel-delay-select');
+      const travelMode = travelSelect ? travelSelect.value : '18';
+
+      appState.timelineDay = day;
+      appState.cancerWait = String(cancerWait);
+      appState.travelDelay = travelMode;
+
+      // Update SVG playhead (Day 0 = x 165, Day 100 = x 725 -> 5.6px per day)
+      const xPos = 165 + day * 5.6;
+      const line = document.getElementById('timeline-playhead');
+      const tag = document.getElementById('timeline-playhead-tag');
+      const tagText = document.getElementById('timeline-playhead-text');
+      if (line) {
+        line.setAttribute('x1', xPos);
+        line.setAttribute('x2', xPos);
+      }
+      if (tag) tag.setAttribute('x', Math.min(665, Math.max(135, xPos - 30)));
+      if (tagText) {
+        tagText.setAttribute('x', Math.min(695, Math.max(165, xPos)));
+        tagText.textContent = `Day ${day}`;
+      }
+
+      // Update Cancer Wait Bar in SVG
+      const waitW = cancerWait * 5.6;
+      const covX = 165 + waitW;
+      const covW = 725 - covX;
+      const cSub = document.getElementById('cancer-sub-label');
+      const cWaitBar = document.getElementById('cancer-wait-bar');
+      const cWaitTxt = document.getElementById('cancer-wait-text');
+      const cCovBar = document.getElementById('cancer-cov-bar');
+      if (cSub) cSub.textContent = `${cancerWait} 日等待期條款`;
+      if (cWaitBar) cWaitBar.setAttribute('width', waitW);
+      if (cWaitTxt) {
+        cWaitTxt.setAttribute('x', 165 + waitW / 2);
+        cWaitTxt.textContent = `${cancerWait} 日等待期間（確診通常不賠）`;
+      }
+      if (cCovBar) {
+        cCovBar.setAttribute('x', covX);
+        cCovBar.setAttribute('width', Math.max(8, covW));
+      }
+
+      // Update Travel SVG label
+      const tLabel = document.getElementById('travel-svg-label');
+      const tExt = document.getElementById('travel-ext-bar');
+      if (tLabel && tExt) {
+        if (travelMode === '0') {
+          tExt.setAttribute('width', 0);
+          tLabel.textContent = `依中原標準時間約定起訖返國，保障正常終止`;
+        } else if (travelMode === '18') {
+          tExt.setAttribute('width', 14);
+          tLabel.textContent = `非可歸責延誤 18 小時：於 24 小時上限內自動延長保障`;
+        } else if (travelMode === '30') {
+          tExt.setAttribute('width', 22);
+          tLabel.textContent = `非可歸責延誤 30 小時：逾越 24 小時自動延長上限（後 6 小時恐無保障）`;
+        } else {
+          tExt.setAttribute('width', 40);
+          tLabel.textContent = `遭遇劫機特殊情形：部分條款延長至完全脫離劫持狀態為止`;
+        }
+      }
+
+      // Render 5 live status cards
+      const cardsWrap = document.getElementById('timeline-status-cards');
+      if (cardsWrap) {
+        const travelStatus = travelMode === '0'
+          ? { val: `中原標準時間內`, cls: `is-positive`, note: `依保單記載時刻計算，避免跨時區爭議` }
+          : travelMode === '18'
+            ? { val: `自動延長保障中`, cls: `is-positive`, note: `交通延誤 18 小時未逾 24 小時上限` }
+            : travelMode === '30'
+              ? { val: `逾 24h 延長上限`, cls: `is-error`, note: `一般條款自動延長以 24 小時為限` }
+              : { val: `延長至脫離劫持`, cls: `is-warning`, note: `遇劫機等特殊情形得延長至完全脫離` };
+
+        const statuses = [
+          {
+            name: `一般人壽保險`,
+            val: `責任已開始`,
+            cls: `is-positive`,
+            note: `核保同意並繳交首期保費後開始；行政延遲且本應承保者亦可能溯及`
+          },
+          {
+            name: `傷害保險（意外險）`,
+            val: day === 0 ? `注意當日空窗` : `保障進行中`,
+            cls: day === 0 ? `is-warning` : `is-positive`,
+            note: day === 0 ? `多數保單約定自「始日午夜十二時／翌日零時」起計，投保當日恐尚未涵蓋` : `已過始日翌日零時，意外事故屬保障期間`
+          },
+          {
+            name: `旅行平安保險`,
+            val: travelStatus.val,
+            cls: travelStatus.cls,
+            note: travelStatus.note
+          },
+          {
+            name: `住院醫療保險`,
+            val: day < 30 ? `等待期 (${day}/30日)` : `已過等待期`,
+            cls: day < 30 ? `is-error` : `is-positive`,
+            note: day < 30 ? `生效日起 30 日內罹患之疾病通常不負給付責任` : `第 ${day} 日已過 30 日疾病等待期`
+          },
+          {
+            name: `癌症保險`,
+            val: day < cancerWait ? `等待期 (${day}/${cancerWait}日)` : `已過等待期`,
+            cls: day < cancerWait ? `is-error` : `is-positive`,
+            note: day < cancerWait ? `條款約定 ${cancerWait} 日等待期內確診通常不賠，防止帶病投保` : `第 ${day} 日已超過 ${cancerWait} 日等待期間`
+          }
+        ];
+
+        cardsWrap.innerHTML = statuses.map(s => `
+          <article class="figure-card">
+            <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-xs);">
+              <span class="figure-label" style="margin: 0;">${s.name}</span>
+              <span class="stamp-tag ${s.cls}">${s.val}</span>
+            </div>
+            <p style="margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--on-surface-variant);">${s.note}</p>
+          </article>
+        `).join('');
+      }
+
+      if (waitingChartInstance) {
+        waitingChartInstance.data.datasets[0].data = [0, 1, 1, 30, cancerWait];
+        waitingChartInstance.update();
+      }
+      persistState();
+    }
+
+    function initWaitingChart() {
+      const canvas = document.getElementById('waitingChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      const c1 = cssVar('--data-1');
+      const c2 = cssVar('--data-2');
+      const c3 = cssVar('--data-3');
+      const c4 = cssVar('--data-4');
+      const cGrid = cssVar('--outline-variant');
+      const cText = cssVar('--on-surface');
+
+      waitingChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['人壽保險\n(核保+繳費)', '傷害險\n(翌日零時)', '旅平險\n(延長上限)', '醫療險\n(疾病待機)', '癌症險\n(條款待機)'],
+          datasets: [{
+            label: '等待／延誤門檻天數（日）',
+            data: [0, 1, 1, 30, parseInt(appState.cancerWait, 10) || 90],
+            backgroundColor: [c3, c2, c4, c1, c1],
+            borderRadius: 2,
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  const idx = context.dataIndex;
+                  if (idx === 0) return ' 0 日：核保同意＋繳首期保費起算（得依約溯及）';
+                  if (idx === 1) return ' 約 1 日過渡：始日午夜十二時／翌日零時起算';
+                  if (idx === 2) return ' 24 小時（1 日）：非可歸責交通延誤自動延長上限';
+                  if (idx === 3) return ' 30 日：一般住院醫療險常見疾病等待期';
+                  return ` ${context.raw} 日：癌症險常見等待期（31／90／91 日不等）`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cText, font: { size: 12 } }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: 95,
+              grid: { color: cGrid },
+              ticks: { color: cText },
+              title: { display: true, text: '門檻日數（日）', color: cText }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // SECTION 4: SCENARIO SIMULATOR & CALCULATOR
+    // =========================================================================
+    function syncSimDayFromSlider(val) {
+      const num = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      const numEl = document.getElementById('sim-day-number');
+      if (numEl) numEl.value = num;
+      runSimulation();
+    }
+
+    function syncSimDayFromNumber(val) {
+      const num = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      const sliderEl = document.getElementById('sim-day-slider');
+      if (sliderEl) sliderEl.value = num;
+      runSimulation();
+    }
+
+    function loadSimPreset(presetKey) {
+      const presets = {
+        auto_incomplete: {
+          product: 'auto', offer: 'incomplete', underwriting: 'pending_review',
+          premium: 'unpaid', policy: 'not_issued', disclosure: 'honest',
+          day: 5, cancerWait: '90', travelDelay: 'ontime'
+        },
+        life_admin_delay: {
+          product: 'life', offer: 'submitted', underwriting: 'pending_normal',
+          premium: 'paid', policy: 'not_issued', disclosure: 'honest',
+          day: 3, cancerWait: '90', travelDelay: 'ontime'
+        },
+        cancer_wait: {
+          product: 'cancer', offer: 'submitted', underwriting: 'approved',
+          premium: 'paid', policy: 'issued', disclosure: 'honest',
+          day: 45, cancerWait: '90', travelDelay: 'ontime'
+        },
+        travel_delay: {
+          product: 'travel', offer: 'submitted', underwriting: 'approved',
+          premium: 'paid', policy: 'issued', disclosure: 'honest',
+          day: 4, cancerWait: '90', travelDelay: 'delay_18'
+        },
+        conceal_history: {
+          product: 'medical', offer: 'submitted', underwriting: 'approved',
+          premium: 'paid', policy: 'issued', disclosure: 'concealed',
+          day: 60, cancerWait: '90', travelDelay: 'ontime'
+        }
+      };
+
+      const p = presets[presetKey];
+      if (!p) return;
+
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+      setVal('sim-product', p.product);
+      setVal('sim-offer', p.offer);
+      setVal('sim-underwriting', p.underwriting);
+      setVal('sim-premium', p.premium);
+      setVal('sim-policy', p.policy);
+      setVal('sim-disclosure', p.disclosure);
+      setVal('sim-day-slider', p.day);
+      setVal('sim-day-number', p.day);
+      setVal('sim-cancer-wait', p.cancerWait);
+      setVal('sim-travel-delay', p.travelDelay);
+
+      runSimulation();
+    }
+
+    function evaluateSimulation(s) {
+      let formed = '';
+      let effective = '';
+      let liability = '';
+      let overallTag = '';
+      let overallCls = 'is-positive';
+      let summary = '';
+      let majority = '';
+      let minority = '';
+      let advice = '';
+
+      // 1. Check Offer & Underwriting Formation
+      if (s.offer === 'invitation') {
+        formed = '尚未成立';
+        effective = '無效力';
+        liability = '無保險責任';
+        overallTag = '僅屬要約引誘・無保障';
+        overallCls = 'is-error';
+        summary = '業務員商品介紹與 DM 僅屬「要約引誘」，要保人尚未提出正式要保書（要約），雙方無意思表示合致，契約尚未成立。';
+        majority = '依民法第153條，業務員口頭稱「沒問題」不生承諾效力，仍須提出要約並由保險公司承諾承保始成立。';
+        minority = '亦認契約尚未成立，且未簽發保單、未繳納保費，無從請求理賠。';
+        advice = '請立即確認是否已填寫正式要保書送交保險公司，並取得正式受理或核保通知。';
+        return { formed, effective, liability, overallTag, overallCls, summary, majority, minority, advice };
+      }
+
+      if (s.offer === 'incomplete') {
+        formed = '尚未成立';
+        effective = '未生效';
+        liability = '無保險責任';
+        overallTag = '文件缺漏未補正・拒賠有據';
+        overallCls = 'is-error';
+        summary = '如同來源汽車保險案例：要保文件缺漏未補正（如漏附信用卡授權書），致保險公司無法扣款與完成核保，雙方承保合意尚未達成，拒賠屬合法有據。';
+        majority = '保險契約屬諾成及不要物契約，仍須完成核保與承諾程序；文件缺漏未補件時，尚無承保合意，不得僅以「已寄出」或「原本就有保」主張成立。';
+        minority = '依70年台上2818號見解，既未作成保單亦未交付保費，契約更屬未成立且未生效。';
+        advice = '續保或投保寄出後，務必確認是否已扣款成功及收到核保確認或電子保單，切勿忽略補件通知。';
+        return { formed, effective, liability, overallTag, overallCls, summary, majority, minority, advice };
+      }
+
+      if (s.underwriting === 'rejected') {
+        formed = '不成立';
+        effective = '自始無效';
+        liability = '無保險責任';
+        overallTag = '保險人拒絕承保・契約不成立';
+        overallCls = 'is-error';
+        summary = '即使要保人已提交要保書並預繳首期保費，只要保險公司經核保審查後決定拒絕承保，要約與承諾即未合致，契約自始不成立。';
+        majority = '最高法院97台上1950號明示：保險契約不因預先支付保費而提前生效，仍須保險人同意承保方告成立。';
+        minority = '無承保合意且未簽發保單，同樣認定契約未成立。';
+        advice = '應向保險公司確認退還預繳保費作業，並評估改向其他保險公司投保或調整承保條件。';
+        return { formed, effective, liability, overallTag, overallCls, summary, majority, minority, advice };
+      }
+
+      // Underwriting is pending_review
+      if (s.underwriting === 'pending_review') {
+        formed = '尚未成立';
+        effective = '未定狀態';
+        liability = '風險待審查';
+        overallTag = '核保審查中・高度爭議區';
+        overallCls = 'is-warning';
+        summary = '保險公司尚在審查健康、職業或風險條件，尚未發出承保承諾，原則上契約尚未成立；實務將視最終正常核保標準是否應予承保而定。';
+        majority = '依97台上1950號，未經保險人承諾承保前契約尚未成立；惟若事後證明依正常核保程序本應承保且已繳首期保費，仍可能產生理賠空間。';
+        minority = '依70台上2818號，未簽發保單及未完成繳費前，契約難認合法成立與生效。';
+        advice = '保留要保書送件時間、體檢報告與預繳保費收據，並密切追蹤核保進度。';
+        return { formed, effective, liability, overallTag, overallCls, summary, majority, minority, advice };
+      }
+
+      // Underwriting is approved OR pending_normal
+      const isPendingNormal = (s.underwriting === 'pending_normal');
+      formed = isPendingNormal ? '審查程序進行中' : '已成立';
+
+      // Check disclosure duty first
+      if (s.disclosure === 'concealed') {
+        effective = '得依法解除';
+        liability = '可能拒賠';
+        overallTag = '違反最大善意與告知義務';
+        overallCls = 'is-error';
+        summary = '雖契約已進入承保階段，但因故意隱瞞重大疾病、既往病史或危險事項，違反保險法「最大善意原則」與據實告知義務，保險人仍得依法解除契約或拒絕理賠。';
+        majority = '成立與理賠為不同層次；即使保單已簽發並繳費，違反告知義務仍使契約面臨法定解除風險。';
+        minority = '除契約效力瑕疵外，亦可能因違反誠信與告知義務遭解除並拒絕給付。';
+        advice = '投保時務必完整誠實揭露健康與職業資訊，避免理賠時因解除契約條款喪失保障。';
+        return { formed, effective, liability, overallTag, overallCls, summary, majority, minority, advice };
+      }
+
+      // Check pending_normal without premium
+      if (isPendingNormal && s.premium === 'unpaid') {
+        effective = '尚未生效';
+        liability = '尚未開始';
+        overallTag = '未繳保費且未正式出單';
+        overallCls = 'is-warning';
+        summary = '行政核保尚未正式完成，且尚未繳納首期保費，保險責任尚未依約溯及發生效力，發生事故恐面臨無保障風險。';
+        majority = '97台上1950號指明，交付保費係使保險責任溯及自要保並繳付保費時發生效力之關鍵；未繳費且未承諾時難以主張溯及保障。';
+        minority = '依70台上2818號，未簽發保單且未繳保費，契約既未成立亦未生效。';
+        advice = '應儘速完成首期保費繳付並取得正式核保通知。';
+        return { formed, effective, liability, overallTag, overallCls, summary, majority, minority, advice };
+      }
+
+      // Check premium unpaid while approved
+      if (!isPendingNormal && s.premium === 'unpaid') {
+        effective = '成立但未繳費';
+        liability = '多數約定尚未開始';
+        overallTag = '已承保但欠缺首期保費';
+        overallCls = 'is-warning';
+        summary = '雙方意思表示一致，契約已成立；但實務上各險種條款多約定保險責任自繳交首期保費時始開始，未繳費期間發生事故容易衍生拒賠爭議。';
+        majority = '依76台上595與97台上1950，第21條為訓示規定，不影響契約「成立」，但未交付保費時，保險責任依契約條款可能尚未開始。';
+        minority = '依70台上2818號，因第21條明定保費應於生效前交付，尚未繳納保費時契約本身即難謂已生效。';
+        advice = '請立刻確認信用卡扣款是否失敗或轉帳是否成功，並保留扣款明細。';
+        return { formed, effective, liability, overallTag, overallCls, summary, majority, minority, advice };
+      }
+
+      // Here: premium === 'paid' and underwriting is 'approved' or 'pending_normal'
+      effective = isPendingNormal ? '行政延遲得溯及' : '有效存續';
+
+      // Evaluate product-specific liability start rules
+      if (s.product === 'life') {
+        if (isPendingNormal) {
+          liability = '可能溯及開始';
+          overallTag = '預繳保費＋正常核保本應承保';
+          overallCls = 'is-warning';
+          summary = '雖保險單尚未簽發、核保行政作業未畢，但既已預繳首期保費且依正常核保標準本應承保，實務多認保險公司不得僅以行政作業延遲為由拒絕理賠。';
+          majority = '符合97台上1950號「保險責任依契約約定溯及自要保並繳付保險費之時點開始發生效力」之精神，保障已符合承保條件之要保人。';
+          minority = '若採早期70台上2818號見解，因尚未簽發保單或暫保單，恐主張契約尚未合法成立。';
+          advice = '妥善保存首期保費收據與要保書送件時間證明，作為主張溯及保險責任之關鍵證據。';
+        } else {
+          liability = '已開始';
+          overallTag = s.policy === 'not_issued' ? '已成立且責任開始（未出單亦同）' : '契約成立・責任完整開始';
+          overallCls = 'is-positive';
+          summary = s.policy === 'not_issued'
+            ? '保險人已承諾承保並已繳首期保費，雖正式保單尚在製作寄送中，依通說契約已成立且保險責任已開始，不因未出單而喪失保障。'
+            : '已符合人壽保險契約成立、生效及責任開始之全部要件（核保同意、保單簽發、繳交首期保費），保障已正式生效。';
+          majority = '第43條屬訓示規定，不以保險單簽發為成立要件；合意承保且繳費即負保險責任。';
+          minority = s.policy === 'not_issued'
+            ? '注意：早期70台上2818號曾認未訂書面保單或暫保單前難認成立，幸現代司法實務已不再採此嚴格見解。'
+            : '即便依早期少數說，本案既已簽發保單且已繳納保費，亦同時符合成立與生效要件。';
+          advice = '收到正式或電子保單後，記得逐項核對保額、受益人與除外責任記載。';
+        }
+      } else if (s.product === 'accident') {
+        if (s.day === 0) {
+          liability = '須查明是否過午夜';
+          overallTag = '注意「始日翌日零時」空窗風險';
+          overallCls = 'is-warning';
+          summary = '傷害保險（意外險）為避免投保當日時間認定爭議，多數保單約定自保單所載「始日午夜十二時／翌日零時」起開始負保險責任；Day 0 投保當日事故極易發生保障尚未開始之爭議。';
+          majority = '契約雖因承諾承保而成立，但保險責任開始時點仍須回歸保單條款「始日翌日零時」之特別約定判斷。';
+          minority = '契約成立與責任始期皆須受限於保單書面記載之始期條款。';
+          advice = '檢視保單所載保險期間之起算時刻，若當日即有立即保障需求，應留意是否有即時生效條款或投保旅平險。';
+        } else {
+          liability = '已開始';
+          overallTag = '已過始日翌日零時・保障中';
+          overallCls = 'is-positive';
+          summary = `事故發生於始日後第 ${s.day} 日，已跨越傷害保險「始日午夜十二時／翌日零時」門檻，保險責任已正式開始。`;
+          majority = '契約成立且已逾約定責任始期，符合理賠時間要件。';
+          minority = s.policy === 'not_issued' ? '少數說重視保單簽發形式，惟現代實務已採不要式訓示見解。' : '均認保障已開始。';
+          advice = '保留事故報案紀錄與就醫診斷證明，依條款約定辦理申請。';
+        }
+      } else if (s.product === 'travel') {
+        if (s.travelDelay === 'ontime') {
+          liability = '已開始（中原標準時間）';
+          overallTag = '旅平險約定保障期間內';
+          overallCls = 'is-positive';
+          summary = '旅行平安保險依保單記載起訖日期與時間計算，並統一以「中原標準時間」為準，避免跨國時區爭議；目前位於約定保障期間內。';
+          majority = '契約成立且符合中原標準時間所載保險期間，保險責任正常涵蓋。';
+          minority = s.policy === 'not_issued' ? '網路或機場投保常採電子保單，現代實務不因紙本未寄達而否定效力。' : '均認有效保障中。';
+          advice = '跨時區旅遊請務必換算為中原標準時間核對返程結束時點。';
+        } else if (s.travelDelay === 'delay_18') {
+          liability = '自動延長保障中';
+          overallTag = '24 小時內延誤自動延長有效';
+          overallCls = 'is-positive';
+          summary = '因搭乘領有合法載客執照之交通工具遇班機延誤或交通阻礙（非可歸責被保險人），延誤 18 小時仍在多數保單「自動延長 24 小時」上限內，保險責任持續有效。';
+          majority = '依保單自動延長條款，於 24 小時限度內發生事故仍屬保險責任範圍。';
+          minority = '須以保單確實載有自動延長條款為據，並備妥航空公司延誤證明。';
+          advice = '請保留合法交通工具搭乘憑證及航空公司／運輸業者開立之延誤證明文件。';
+        } else if (s.travelDelay === 'delay_30') {
+          liability = '已逾 24 小時延長上限';
+          overallTag = '超時延誤・後段恐無保障';
+          overallCls = 'is-error';
+          summary = '多數旅平險自動延長期間以「24 小時」為上限；延誤達 30 小時，超出 24 小時之後段時間恐已脫離保險責任期間。';
+          majority = '除契約另有特別約定或屬劫機情形外，超過 24 小時自動延長上限後原則上責任已終止。';
+          minority = '嚴格依保單記載時間與 24 小時延長上限認定，超時部分不負給付責任。';
+          advice = '遇長時滯留時，應儘速聯繫保險公司辦理加保或延長保險期間手續。';
+        } else {
+          liability = '延長至完全脫離為止';
+          overallTag = '劫機特殊條款自動延長';
+          overallCls = 'is-warning';
+          summary = '遇飛機遭劫持等特殊情形，部分旅平險保單約定保障期間得延長至「完全脫離劫持狀態為止」，以維護被保險人權益。';
+          majority = '依保單針對劫持事件之特別延長條款，保險責任持續至脫離劫持狀態為止。';
+          minority = '須檢視個別保單條款是否明文納入劫持延長約定。';
+          advice = '事後應檢具官方或航空單位證明，依該特殊延長條款主張保障。';
+        }
+      } else if (s.product === 'medical') {
+        if (s.day < 30) {
+          liability = '等待期間內（疾病除外）';
+          overallTag = `第 ${s.day} 日・未滿 30 日等待期`;
+          overallCls = 'is-error';
+          summary = `一般住院醫療保險通常約定自生效日起 30 日後發生之疾病始屬責任範圍；第 ${s.day} 日仍在 30 日等待期內，期間罹患疾病通常不負給付責任。`;
+          majority = '契約雖已成立並生效，但等待期間制度旨在防止帶病投保，期間內疾病不屬保險責任範圍。';
+          minority = '同樣依等待期間條款認定保險責任尚未開始。';
+          advice = '確認該就醫原因究屬「疾病」或「意外」（部分綜合醫療對意外無等待期，但仍須依個別條款認定）。';
+        } else {
+          liability = '已開始（過 30 日待機）';
+          overallTag = `第 ${s.day} 日・已過 30 日等待期`;
+          overallCls = 'is-positive';
+          summary = `第 ${s.day} 日已逾越一般住院醫療保險 30 日疾病等待期間，在符合保單條款且無既往症隱匿下，屬保險責任範圍。`;
+          majority = '成立、生效與待機要件均已滿足，保險人應依約負理賠責任。';
+          minority = s.policy === 'not_issued' ? '僅早期70年見解對未製發保單存疑，現代通說已無此障礙。' : '均屬有效保障範圍。';
+          advice = '申請理賠時備妥診斷證明書、醫療費用收據與住院紀錄。';
+        }
+      } else if (s.product === 'cancer') {
+        const wait = parseInt(s.cancerWait, 10) || 90;
+        if (s.day < wait) {
+          liability = '等待期間內（確診不賠）';
+          overallTag = `第 ${s.day} 日・未滿 ${wait} 日等待期`;
+          overallCls = 'is-error';
+          summary = `癌症保險依條款常約定 31、90 或 91 日等待期間；第 ${s.day} 日尚在 ${wait} 日等待期內，此時診斷罹患癌症，保險公司通常不負給付責任。`;
+          majority = '等待期間為契約明文界定之危險承擔起點，目的在維護危險共同體公平性，不因契約已成立而改變。';
+          minority = '亦認保險責任尚未開始，不予理賠。';
+          advice = '詳細核對保單條款約定之等待期日數究竟為 31 日、90 日或 91 日，並確認病理切片確診日。';
+        } else {
+          liability = `已開始（過 ${wait} 日待機）`;
+          overallTag = `第 ${s.day} 日・已過 ${wait} 日等待期`;
+          overallCls = 'is-positive';
+          summary = `確診日為第 ${s.day} 日，已逾越癌症險 ${wait} 日等待期間，符合時間要件。`;
+          majority = '在誠實告知且無帶病投保下，保險公司應依癌症險條款給付保險金。';
+          minority = s.policy === 'not_issued' ? '現代實務已採不要式通說，不因未出單影響保障。' : '均屬有效保障範圍。';
+          advice = '備妥病理切片報告及癌症診斷證明書提出申請。';
+        }
+      } else if (s.product === 'auto') {
+        liability = '已開始';
+        overallTag = '汽車險續保／投保完成合意';
+        overallCls = 'is-positive';
+        summary = '您已完成完整要保文件（含扣款授權）、保險公司核保承保且已繳付保費，符合民法第153條承保合意，汽車保險責任已開始。';
+        majority = '保險契約成立後，即便正式紙本保單尚未寄達，不影響保障效力。';
+        minority = s.policy === 'not_issued' ? '少數說重視保單作成，建議仍保存電子保單或暫保單證明。' : '均屬有效承保。';
+        advice = '行車上路前建議於手機留存電子強制證及任意險保單號碼以備查驗。';
+      }
+
+      return { formed, effective, liability, overallTag, overallCls, summary, majority, minority, advice };
+    }
+
+    function runSimulation() {
+      const getVal = (id, def) => { const el = document.getElementById(id); return el ? el.value : def; };
+      const product = getVal('sim-product', 'life');
+      const extraCancer = document.getElementById('sim-extra-cancer');
+      const extraTravel = document.getElementById('sim-extra-travel');
+      if (extraCancer) extraCancer.style.display = product === 'cancer' ? 'flex' : 'none';
+      if (extraTravel) extraTravel.style.display = product === 'travel' ? 'flex' : 'none';
+
+      appState.sim = {
+        product,
+        offer: getVal('sim-offer', 'submitted'),
+        underwriting: getVal('sim-underwriting', 'approved'),
+        premium: getVal('sim-premium', 'paid'),
+        policy: getVal('sim-policy', 'issued'),
+        disclosure: getVal('sim-disclosure', 'honest'),
+        day: Math.max(0, Math.min(100, parseInt(getVal('sim-day-slider', '45'), 10) || 0)),
+        cancerWait: getVal('sim-cancer-wait', '90'),
+        travelDelay: getVal('sim-travel-delay', 'ontime')
+      };
+
+      const res = evaluateSimulation(appState.sim);
+
+      const tagEl = document.getElementById('verdict-overall-tag');
+      const formedEl = document.getElementById('v-formed');
+      const effEl = document.getElementById('v-effective');
+      const liabEl = document.getElementById('v-liability');
+      const bannerEl = document.getElementById('verdict-banner');
+      const sumEl = document.getElementById('verdict-summary');
+      const majEl = document.getElementById('verdict-majority');
+      const minEl = document.getElementById('verdict-minority');
+      const advEl = document.getElementById('verdict-advice');
+
+      if (tagEl) {
+        tagEl.textContent = res.overallTag;
+        tagEl.className = `stamp-tag ${res.overallCls}`;
+      }
+      if (formedEl) formedEl.textContent = res.formed;
+      if (effEl) effEl.textContent = res.effective;
+      if (liabEl) liabEl.textContent = res.liability;
+      if (bannerEl) bannerEl.className = `verdict-banner ${res.overallCls}`;
+      if (sumEl) sumEl.textContent = res.summary;
+      if (majEl) majEl.textContent = res.majority;
+      if (minEl) minEl.textContent = res.minority;
+      if (advEl) advEl.textContent = res.advice;
+
+      persistState();
+    }
+
+    function saveScenarioSnapshot() {
+      const res = evaluateSimulation(appState.sim);
+      const productNames = {
+        life: `一般人壽保險`, accident: `傷害保險`, travel: `旅行平安險`,
+        medical: `住院醫療險`, cancer: `癌症保險`, auto: `汽車責任險`
+      };
+      const entry = {
+        id: Date.now(),
+        productName: productNames[appState.sim.product] || appState.sim.product,
+        day: appState.sim.day,
+        formed: res.formed,
+        effective: res.effective,
+        liability: res.liability,
+        tag: res.overallTag,
+        cls: res.overallCls
+      };
+      appState.savedScenarios.unshift(entry);
+      if (appState.savedScenarios.length > 8) appState.savedScenarios.pop();
+
+      const fb = document.getElementById('sim-save-feedback');
+      if (fb) fb.textContent = `已儲存「${entry.productName}」測試結果`;
+      renderSavedScenarios();
+      persistState();
+    }
+
+    function renderSavedScenarios() {
+      const container = document.getElementById('saved-scenarios-container');
+      if (!container) return;
+      if (!appState.savedScenarios || appState.savedScenarios.length === 0) {
+        container.innerHTML = `<p class="muted-note" style="margin: 0;">尚未儲存任何測試情境。調整上方條件並點擊「儲存此情境至比較紀錄」，即可並排比對不同投保條件下的法律結論。</p>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="table-wrap" style="border-top: var(--hairline);">
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>險種</th>
+                <th class="num-cell">發生日</th>
+                <th>契約成立</th>
+                <th>契約效力</th>
+                <th>保險責任</th>
+                <th>綜合結論</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${appState.savedScenarios.map(s => `
+                <tr>
+                  <td><strong>${escapeHtml(s.productName)}</strong></td>
+                  <td class="num-cell">Day ${s.day}</td>
+                  <td>${escapeHtml(s.formed)}</td>
+                  <td>${escapeHtml(s.effective)}</td>
+                  <td>${escapeHtml(s.liability)}</td>
+                  <td><span class="stamp-tag ${s.cls}">${escapeHtml(s.tag)}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function clearScenarios(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再次點擊確認清除';
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = '清除紀錄';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '清除紀錄';
+      appState.savedScenarios = [];
+      const fb = document.getElementById('sim-save-feedback');
+      if (fb) fb.textContent = `已清除所有測試紀錄`;
+      renderSavedScenarios();
+      persistState();
+    }
+
+    function exportScenariosCsv() {
+      const rows = [['險種', '事故日數', '契約成立', '契約效力', '保險責任', '綜合判定']];
+      (appState.savedScenarios || []).forEach(s => {
+        rows.push([s.productName, `Day ${s.day}`, s.formed, s.effective, s.liability, s.tag]);
+      });
+      if (rows.length === 1) {
+        const cur = evaluateSimulation(appState.sim);
+        rows.push([appState.sim.product, `Day ${appState.sim.day}`, cur.formed, cur.effective, cur.liability, cur.overallTag]);
+      }
+      const csvContent = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'insurance_contract_scenarios.csv'
+        });
+      } else {
+        const fb = document.getElementById('sim-save-feedback');
+        if (fb) fb.textContent = `CSV 匯出已備妥（共 ${rows.length - 1} 筆情境）`;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 5: EVIDENCE CHECKLIST TRACKER
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderChecklist() {
+      const wrap = document.getElementById('checklist-items');
+      const lbl = document.getElementById('tracker-progress-label');
+      const fill = document.getElementById('tracker-progress-fill');
+      const bar = document.getElementById('tracker-progressbar');
+      if (!wrap) return;
+
+      const allItems = appState.checklist.concat(appState.customNotes || []);
+      const doneCount = allItems.filter(i => i.done).length;
+      const pct = allItems.length > 0 ? Math.round((doneCount / allItems.length) * 100) : 0;
+
+      if (lbl) lbl.textContent = `${doneCount} / ${allItems.length} 項已完成（${pct}%）`;
+      if (fill) fill.style.width = `${pct}%`;
+      if (bar) bar.setAttribute('aria-valuenow', String(pct));
+
+      wrap.innerHTML = allItems.map(item => `
+        <label class="check-item ${item.done ? 'is-done' : ''}" for="chk-box-${escapeHtml(item.id)}">
+          <input type="checkbox" id="chk-box-${escapeHtml(item.id)}" class="check-box" ${item.done ? 'checked' : ''} onchange="toggleCheckItem('${escapeHtml(item.id)}')">
+          <div>
+            <div style="font-weight: 600; color: var(--on-surface);">${escapeHtml(item.title)}</div>
+            <div class="muted-note" style="margin-top: 2px;">${escapeHtml(item.desc)}</div>
+          </div>
+          <span class="stamp-tag ${item.done ? 'is-positive' : ''}">${item.done ? '已備妥' : '待確認'}</span>
+        </label>
+      `).join('');
+    }
+
+    function toggleCheckItem(id) {
+      let target = appState.checklist.find(i => i.id === id);
+      if (!target && appState.customNotes) {
+        target = appState.customNotes.find(i => i.id === id);
+      }
+      if (target) {
+        target.done = !target.done;
+        renderChecklist();
+        persistState();
+      }
+    }
+
+    function addCustomChecklistItem() {
+      const inp = document.getElementById('custom-note-input');
+      const sel = document.getElementById('custom-note-type');
+      const msg = document.getElementById('tracker-form-msg');
+      if (!inp || !sel) return;
+
+      const text = inp.value.trim();
+      if (text.length < 2) {
+        if (msg) msg.textContent = `請輸入至少 2 個字的追蹤事項名稱。`;
+        return;
+      }
+
+      if (!appState.customNotes) appState.customNotes = [];
+      appState.customNotes.push({
+        id: `custom_${Date.now()}`,
+        title: text,
+        desc: `自訂追蹤分類：${sel.value}`,
+        done: false
+      });
+
+      inp.value = '';
+      if (msg) msg.textContent = `已新增至投保追蹤清單。`;
+      renderChecklist();
+      persistState();
+    }
+
+    function resetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再按一次確認重設';
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = '重設檢核清單';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '重設檢核清單';
+      appState.checklist = CHECKLIST_DEFAULT.map(item => Object.assign({}, item));
+      appState.customNotes = [];
+      const msg = document.getElementById('tracker-form-msg');
+      if (msg) msg.textContent = `清單已恢復為預設 6 項檢核項目。`;
+      renderChecklist();
+      persistState();
+    }
+
+    // =========================================================================
+    // INITIALIZATION & SCROLL REVEAL
+    // =========================================================================
+    function applyRestoredState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.anatomyKey && ANATOMY_DATA[saved.anatomyKey]) appState.anatomyKey = saved.anatomyKey;
+      if (saved.docMode && DOC_COMPARISON[saved.docMode]) appState.docMode = saved.docMode;
+      if (saved.matrixCase && MATRIX_CASES[saved.matrixCase]) appState.matrixCase = saved.matrixCase;
+      if (typeof saved.timelineDay === 'number') appState.timelineDay = saved.timelineDay;
+      if (saved.cancerWait) appState.cancerWait = String(saved.cancerWait);
+      if (saved.travelDelay) appState.travelDelay = String(saved.travelDelay);
+      if (saved.sim && typeof saved.sim === 'object') appState.sim = Object.assign({}, appState.sim, saved.sim);
+      if (Array.isArray(saved.savedScenarios)) appState.savedScenarios = saved.savedScenarios;
+      if (Array.isArray(saved.checklist) && saved.checklist.length > 0) appState.checklist = saved.checklist;
+      if (Array.isArray(saved.customNotes)) appState.customNotes = saved.customNotes;
+    }
+
+    function setupScrollReveal() {
+      const els = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => observer.observe(el));
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) applyRestoredState(saved);
+        } catch (err) {
+          // Continue with default state
+        }
+      }
+
+      // Sync UI elements to state
+      const setElVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+      setElVal('timeline-day-slider', appState.timelineDay);
+      setElVal('timeline-day-number', appState.timelineDay);
+      setElVal('cancer-wait-select', appState.cancerWait);
+      setElVal('travel-delay-select', appState.travelDelay);
+
+      setElVal('sim-product', appState.sim.product);
+      setElVal('sim-offer', appState.sim.offer);
+      setElVal('sim-underwriting', appState.sim.underwriting);
+      setElVal('sim-premium', appState.sim.premium);
+      setElVal('sim-policy', appState.sim.policy);
+      setElVal('sim-disclosure', appState.sim.disclosure);
+      setElVal('sim-day-slider', appState.sim.day);
+      setElVal('sim-day-number', appState.sim.day);
+      setElVal('sim-cancer-wait', appState.sim.cancerWait);
+      setElVal('sim-travel-delay', appState.sim.travelDelay);
+
+      selectAnatomyNode(appState.anatomyKey);
+      setDocMode(appState.docMode);
+      selectMatrixCase(appState.matrixCase);
+      initWaitingChart();
+      updateTimelineViz();
+      runSimulation();
+      renderSavedScenarios();
+      renderChecklist();
+      setupScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

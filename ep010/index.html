@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<title>不只是石油：2026 全球化肥斷鏈與糧食「完美風暴」互動情報指南</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing Style Tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* Additional harmonized semantic & map/chip surface tokens */
+  --chip-bg: #f5e6c4;
+  --btn-secondary-border: #c8c4b8;
+  --map-ocean: #e7eef2;
+  --map-land: #efeae0;
+  --map-land-stroke: #c6bfb0;
+  --map-highlight-fill: #f5deb3;
+  --positive: #2b6e52;
+  --warning: #d99000;
+  --focus: #1f4e5f;
+
+  /* Fonts (CJK-first pairing per design_foundation.md) */
+  --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+  --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+  /* Shape */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  /* Style effects */
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.08em;
+
+  /* Narrative Type Scale */
+  --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
+  --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.15rem);
+  --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-2xl);
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Briefing Defining Treatments */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--badge-radius);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  letter-spacing: 0.02em;
+}
+.title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: 0;
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.22;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs) 0;
+}
+.subhead {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.3;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-sm) 0;
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--secondary);
+  margin-top: var(--space-sm);
+  margin-bottom: 0;
+  max-width: 68ch;
+}
+.prose {
+  max-width: 65ch;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-md) 0;
+}
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.figure-card .value {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.1;
+}
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: var(--surface-container);
+  padding: 0.125rem 0.45rem;
+  border-radius: var(--badge-radius);
+  display: inline-block;
+}
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+}
+
+/* Quick Jump Index Bar */
+.chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: var(--card-border);
+}
+.chapter-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  background: var(--surface-container-low);
+  border: 1px solid var(--btn-secondary-border);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.chapter-link:hover {
+  background: var(--surface-container-high);
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-top: 3px solid var(--secondary);
+}
+.kpi-card.kpi-alert {
+  border-top-color: var(--data-4);
+}
+.kpi-card.kpi-gold {
+  border-top-color: var(--data-2);
+}
+.kpi-card.kpi-pine {
+  border-top-color: var(--data-3);
+}
+.kpi-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+.kpi-value {
+  font-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+  color: var(--on-surface);
+}
+.kpi-desc {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Buttons & Tags */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn-primary:hover { opacity: 0.9; }
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--btn-secondary-border);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.btn-secondary:hover { background: var(--surface-container); }
+.btn-secondary.active {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+.btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--chip-bg);
+  color: var(--tertiary);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--rounded);
+}
+.tag-chip.slate {
+  background: var(--surface-container);
+  color: var(--secondary);
+}
+.tag-chip.danger {
+  background: var(--surface-container);
+  color: var(--error);
+}
+
+/* Section Layouts (Asymmetric 2-col for Map, Schematic, Dashboard, Calculator) */
+.split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.split-layout-even {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+.split-layout-calc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Interactive Map Styling */
+.corridor-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.map-frame {
+  position: relative;
+  background: var(--map-ocean);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  min-height: 440px;
+  overflow: hidden;
+}
+.map-svg {
+  width: 100%;
+  height: 440px;
+  display: block;
+}
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border-top: var(--card-border);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.map-hotspot {
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.map-hotspot:hover {
+  transform: scale(1.12);
+}
+
+/* Interactive SVG Schematic (Section 02) */
+.schematic-stage-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.stage-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  min-height: 64px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.stage-btn:hover {
+  background: var(--surface-container);
+}
+.stage-btn.active {
+  background: var(--surface-container);
+  box-shadow: inset 0 -3px 0 var(--primary-container);
+}
+.stage-btn-title {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+}
+.svg-schematic-wrap {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+.schematic-svg {
+  width: 100%;
+  height: auto;
+  min-height: 360px;
+  display: block;
+}
+.svg-node {
+  cursor: pointer;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.svg-node:hover { opacity: 0.92; }
+
+/* Anatomy Split Card inside Section 02 */
+.chokepoint-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+/* Charts & Explorer Controls (Section 03) */
+.chart-box {
+  position: relative;
+  min-height: 320px;
+  height: 340px;
+  margin-top: var(--space-sm);
+}
+.filter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+  padding: var(--space-md);
+  background: var(--surface-container);
+  border-radius: var(--rounded-lg);
+  border: var(--card-border);
+  margin-bottom: var(--space-md);
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1 1 180px;
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.field-input, .field-select {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface-container-low);
+  border: 1px solid var(--btn-secondary-border);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+}
+.field-select {
+  padding-right: 2rem;
+}
+
+/* Table Styling per Briefing */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+}
+.briefing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.briefing-table thead th {
+  text-align: left;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  background: var(--surface-container);
+  border-bottom: var(--section-rule);
+  padding: 0.75rem var(--space-md);
+  white-space: nowrap;
+}
+.briefing-table tbody td {
+  padding: 0.75rem var(--space-md);
+  border-bottom: var(--card-border);
+  vertical-align: top;
+}
+.briefing-table tbody tr {
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.briefing-table tbody tr:hover {
+  background: var(--surface-container);
+}
+.briefing-table tbody tr.selected-row {
+  background: var(--chip-bg);
+}
+.num-cell {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Watchlist Strip */
+.watchlist-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-left: 4px solid var(--primary-container);
+  border-radius: var(--rounded-lg);
+  margin-top: var(--space-md);
+}
+.watchlist-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Simulator Controls (Section 04) */
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+.slider-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px;
+  gap: var(--space-sm);
+  align-items: center;
+}
+input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--secondary);
+  cursor: pointer;
+}
+.alloc-bar-track {
+  display: flex;
+  height: 22px;
+  width: 100%;
+  border-radius: var(--rounded);
+  overflow: hidden;
+  border: 1px solid var(--outline-variant);
+  margin: var(--space-sm) 0;
+}
+.alloc-segment {
+  height: 100%;
+  transition: width var(--dur-short) var(--ease-out);
+}
+.alloc-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+.alloc-item {
+  padding: var(--space-sm);
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  font-size: 0.875rem;
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+.faq-item {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+}
+.faq-trigger {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--on-surface);
+  cursor: pointer;
+}
+.faq-trigger:hover {
+  background: var(--surface-container);
+}
+.faq-body {
+  padding: 0 var(--space-lg) var(--space-md);
+  border-top: var(--card-border);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+}
+.faq-body[hidden] { display: none; }
+
+/* Container Queries */
+.card-wrapper { container-type: inline-size; }
+@container (max-width: 440px) {
+  .kpi-value { font-size: 1.75rem; }
+}
+
+/* Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .split-layout,
+  .split-layout-even,
+  .split-layout-calc {
+    grid-template-columns: 1fr;
+  }
+  .schematic-stage-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md) var(--space-sm) var(--space-2xl);
+    gap: var(--space-xl);
+  }
+  .figure-card {
+    padding: var(--space-md);
+  }
+  .schematic-stage-bar {
+    grid-template-columns: 1fr;
+  }
+  .map-svg {
+    height: 320px;
+  }
+  .map-frame {
+    min-height: 320px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <!-- HERO & BRIEFING SUMMARY -->
+  <header id="sec-overview">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill"><i data-lucide="globe" style="width:14px;height:14px;"></i> BRIEFING 2026–2027</span>
+        <span class="dossier-meta">全球農資供應鏈 ・ 地緣風險 ・ 台美概念股圖譜</span>
+      </div>
+      <span class="dossier-meta">情報彙編：2026 年 3 月—8 月公開研報與 FAO 數據</span>
+    </div>
+
+    <h1 class="title">不只是石油：荷莫茲海峽引爆化肥斷鏈，與 2027 全球糧食「完美風暴」</h1>
+    <p class="standfirst">當全球金融市場緊盯原油與天然氣波動時，一場從波斯灣尿素碼頭與黑海穀物港口擴散的結構性危機，正透過化肥成本、農民融資枯竭與強聖嬰氣候，逐步重塑 2027 年的餐桌通膨與台美資本市場版圖。</p>
+
+    <nav class="chapter-nav" aria-label="章節導覽">
+      <button type="button" class="chapter-link" onclick="scrollToSection('sec-map')"><span class="index-num">01</span> 地緣咽喉互動地圖</button>
+      <button type="button" class="chapter-link" onclick="scrollToSection('sec-chain')"><span class="index-num">02</span> 海峽到餐桌傳導圖解</button>
+      <button type="button" class="chapter-link" onclick="scrollToSection('sec-dashboard')"><span class="index-num">03</span> 數據統計與台美股戰情室</button>
+      <button type="button" class="chapter-link" onclick="scrollToSection('sec-simulator')"><span class="index-num">04</span> 情境模擬與避險配置試算</button>
+      <button type="button" class="chapter-link" onclick="scrollToSection('sec-faq')"><span class="index-num">05</span> 核心問答與研究來源</button>
+    </nav>
+
+    <div class="kpi-grid">
+      <article class="figure-card kpi-card kpi-alert card-wrapper">
+        <div class="kpi-label"><span>荷莫茲海峽／海灣受阻份額</span><i data-lucide="ship" style="width:16px;height:16px;"></i></div>
+        <div class="value kpi-value">33%–49%</div>
+        <p class="kpi-desc">全球逾 1/3 化肥貿易經由荷莫茲海峽；海灣區佔全球尿素出口 45%–49%、硫磺運輸 45%、氨與天然氣約 30%。</p>
+      </article>
+
+      <article class="figure-card kpi-card kpi-gold card-wrapper">
+        <div class="kpi-label"><span>美國進口尿素兩週漲幅</span><i data-lucide="trending-up" style="width:16px;height:16px;"></i></div>
+        <div class="value kpi-value">+30%</div>
+        <p class="kpi-desc">2026 年 2 月底至 3 月初戰事爆發兩週內，美國進口尿素每短噸價格急跳 30%，重擊北半球春耕備貨（備貨率不足 40%）。</p>
+      </article>
+
+      <article class="figure-card kpi-card card-wrapper">
+        <div class="kpi-label"><span>芝加哥小麥期貨夏秋漲幅</span><i data-lucide="wheat" style="width:16px;height:16px;"></i></div>
+        <div class="value kpi-value">+17%</div>
+        <p class="kpi-desc">俄烏持續互襲黑海港口（合計佔全球糧食出口約 1/4），7 月初以來芝加哥小麥期價漲逾 17%，升抵兩年高點。</p>
+      </article>
+
+      <article class="figure-card kpi-card kpi-pine card-wrapper">
+        <div class="kpi-label"><span>2027 H1 全球食品通膨預警</span><i data-lucide="alert-triangle" style="width:16px;height:16px;"></i></div>
+        <div class="value kpi-value">+5.0%</div>
+        <p class="kpi-desc">摩根大通與 FAO 同步警告：若地緣衝突、化肥短缺與強聖嬰疊加，明年恐爆發糧食危機，上半年食品價格將勁揚 5%。</p>
+      </article>
+    </div>
+  </header>
+
+  <!-- SECTION 01: INTERACTIVE VECTOR MAP -->
+  <section id="sec-map" class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">SECTION 01</span>
+        <span class="dossier-meta">空間脆弱度與海運通道中斷地圖</span>
+      </div>
+      <span class="dossier-meta">矢量圖層：Natural Earth 50m</span>
+    </div>
+
+    <h2 class="section-title">兩大海上咽喉同步失血，逼出全球穀物「長航程改道潮」</h2>
+    <p class="prose">危機並非單一事件，而是空間上的多重封鎖：中東戰火卡住化肥原料出口，黑海港口互襲與歐洲內河旱象截斷主糧外運，迫使亞洲買家捨近求遠，同步推高農資成本與散裝海運噸海里需求。點擊下方情境按鈕或地圖熱點，檢視各區衝擊數據。</p>
+
+    <div class="corridor-controls" role="group" aria-label="地圖風險走廊篩選">
+      <button type="button" class="btn-secondary active" id="map-btn-all" onclick="selectCorridor('all')">全部風險走廊總覽</button>
+      <button type="button" class="btn-secondary" id="map-btn-hormuz" onclick="selectCorridor('hormuz')">荷莫茲海峽（化肥咽喉）</button>
+      <button type="button" class="btn-secondary" id="map-btn-blacksea" onclick="selectCorridor('blacksea')">黑海與歐洲水道（糧倉癱瘓）</button>
+      <button type="button" class="btn-secondary" id="map-btn-reroute" onclick="selectCorridor('reroute')">遠洋採購改道（散裝航運）</button>
+      <button type="button" class="btn-secondary" id="map-btn-climate" onclick="selectCorridor('climate')">極端氣候與強聖嬰產區</button>
+    </div>
+
+    <div class="split-layout">
+      <div class="map-frame">
+        <svg id="crisis-map" class="map-svg" role="img" aria-label="全球化肥與糧食供應鏈風險走廊互動地圖"></svg>
+        <div class="map-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--data-4);"></span> 地緣封鎖咽喉（荷莫茲／黑海）</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span> 替代產區／遠洋改道航線</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--data-2);"></span> 聖嬰現象／極端氣候脆弱區</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--data-3);"></span> 亞洲進口與受衝擊終端</span>
+        </div>
+      </div>
+
+      <aside class="figure-card" id="map-detail-panel" aria-live="polite">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="tag-chip danger" id="map-detail-badge">全球疊加危機</span>
+          <span class="dossier-meta" id="map-detail-region">跨區海陸供應鏈</span>
+        </div>
+        <h3 class="subhead" id="map-detail-title">四大風險節點如何形成「完美風暴」？</h3>
+        <p id="map-detail-summary" style="margin-top: 0;">聯合國糧農組織（FAO）指出，全球 20% 至 45% 的關鍵農業投入品高度依賴荷莫茲海峽；同時俄烏兩國合計佔全球糧食出口四分之一（截至 2026 年 6 月出口近 1 億噸）。海運中斷與氣候變異正在同時發生。</p>
+        <div id="map-detail-metrics" style="display:grid; gap: var(--space-sm); margin-top: var(--space-md);"></div>
+        <div class="aside-box" style="margin-top: var(--space-md);">
+          <strong style="font-size:0.875rem; color:var(--secondary);">市場傳導關鍵結論</strong>
+          <p id="map-detail-impact" style="margin: var(--space-xs) 0 0; font-size:0.9rem;">買家轉向北美、澳洲與阿根廷替代黑海小麥，拉高散裝船噸海里需求（支撐 BDI）；但化肥供給缺口正迫使農民面臨減產或減播抉擇。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 02: INTERACTIVE SVG TRANSMISSION SCHEMATIC -->
+  <section id="sec-chain" class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">SECTION 02</span>
+        <span class="dossier-meta">互動式成本傳導與農資結構圖解</span>
+      </div>
+      <span class="dossier-meta">點擊節點探索二階效應</span>
+    </div>
+
+    <h2 class="section-title">從油氣硫磺斷鏈到餐桌通膨：四階段連鎖反應圖譜</h2>
+    <p class="prose">為何原油上漲只是表象？因為化肥（特別是氮肥與磷肥）高度依賴天然氣與硫磺作為原料與能源，且農業市場缺乏短期供給彈性。當農民在播種季面臨現金流枯竭，今天的化肥短缺就會演變成明年的糧食減產。</p>
+
+    <div class="schematic-stage-bar" role="tablist" aria-label="傳導階段步驟">
+      <button type="button" class="stage-btn active" id="stage-btn-0" onclick="selectChainStage(0)">
+        <span class="index-num">STAGE 01</span>
+        <span class="stage-btn-title">原料與航道封鎖</span>
+      </button>
+      <button type="button" class="stage-btn" id="stage-btn-1" onclick="selectChainStage(1)">
+        <span class="index-num">STAGE 02</span>
+        <span class="stage-btn-title">農戶盈利與融資擠壓</span>
+      </button>
+      <button type="button" class="stage-btn" id="stage-btn-2" onclick="selectChainStage(2)">
+        <span class="index-num">STAGE 03</span>
+        <span class="stage-btn-title">生物燃料與政策干擾</span>
+      </button>
+      <button type="button" class="stage-btn" id="stage-btn-3" onclick="selectChainStage(3)">
+        <span class="index-num">STAGE 04</span>
+        <span class="stage-btn-title">糧價與通膨黏性爆發</span>
+      </button>
+    </div>
+
+    <div class="split-layout">
+      <div class="svg-schematic-wrap">
+        <svg id="transmission-svg" class="schematic-svg" viewBox="0 0 760 400" role="img" aria-label="從海峽危機到糧食通膨的四階段傳導流程圖">
+          <defs>
+            <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)"></path>
+            </marker>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-4)"></path>
+            </marker>
+            <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-2)"></path>
+            </marker>
+          </defs>
+
+          <!-- Background Grid Guides -->
+          <rect x="0" y="0" width="760" height="400" fill="var(--background)" rx="6"></rect>
+          <line x1="190" y1="20" x2="190" y2="380" stroke="var(--outline-variant)" stroke-dasharray="4 4"></line>
+          <line x1="380" y1="20" x2="380" y2="380" stroke="var(--outline-variant)" stroke-dasharray="4 4"></line>
+          <line x1="570" y1="20" x2="570" y2="380" stroke="var(--outline-variant)" stroke-dasharray="4 4"></line>
+
+          <!-- Column Headers -->
+          <text x="95" y="32" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="600">01 供給端雙重斷鏈</text>
+          <text x="285" y="32" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="600">02 農田決策瓶頸</text>
+          <text x="475" y="32" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="600">03 產量與政策放大</text>
+          <text x="665" y="32" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="600">04 金融與餐桌衝擊</text>
+
+          <!-- Connecting Arrows -->
+          <path d="M 172 110 C 195 110, 195 145, 206 145" fill="none" stroke="var(--data-4)" stroke-width="2.5" marker-end="url(#arrow-red)"></path>
+          <path d="M 172 230 C 195 230, 195 170, 206 170" fill="none" stroke="var(--secondary)" stroke-width="2.5" marker-end="url(#arrow-slate)"></path>
+          <path d="M 172 330 C 200 330, 340 315, 396 295" fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow-gold)"></path>
+
+          <path d="M 364 155 L 396 125" fill="none" stroke="var(--data-4)" stroke-width="2.5" marker-end="url(#arrow-red)"></path>
+          <path d="M 364 175 L 396 210" fill="none" stroke="var(--secondary)" stroke-width="2.5" marker-end="url(#arrow-slate)"></path>
+          <path d="M 364 285 L 396 285" fill="none" stroke="var(--data-2)" stroke-width="2" marker-end="url(#arrow-gold)"></path>
+
+          <path d="M 554 120 C 575 120, 575 155, 586 155" fill="none" stroke="var(--data-4)" stroke-width="2.5" marker-end="url(#arrow-red)"></path>
+          <path d="M 554 215 C 575 215, 575 180, 586 180" fill="none" stroke="var(--secondary)" stroke-width="2.5" marker-end="url(#arrow-slate)"></path>
+          <path d="M 554 295 L 586 295" fill="none" stroke="var(--data-2)" stroke-width="2.5" marker-end="url(#arrow-gold)"></path>
+
+          <!-- STAGE 1 NODES -->
+          <g class="svg-node" id="node-s1-a" onclick="selectChainStage(0)">
+            <rect x="18" y="60" width="154" height="96" rx="5" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="2"></rect>
+            <rect x="18" y="60" width="154" height="22" rx="4" fill="var(--data-4)"></rect>
+            <text x="95" y="75" text-anchor="middle" fill="var(--on-error)" font-size="11" font-weight="700">荷莫茲海峽停擺</text>
+            <text x="30" y="102" fill="var(--on-surface)" font-size="12" font-weight="700">硫磺 45% ・ 尿素 33%+</text>
+            <text x="30" y="122" fill="var(--on-surface-variant)" font-size="11">海灣尿素佔全球 45–49%</text>
+            <text x="30" y="140" fill="var(--error)" font-family="var(--font-label)" font-size="11" font-weight="600">美進口尿素 2 週 +30%</text>
+          </g>
+
+          <g class="svg-node" id="node-s1-b" onclick="selectChainStage(0)">
+            <rect x="18" y="176" width="154" height="92" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"></rect>
+            <text x="30" y="198" fill="var(--secondary)" font-size="12" font-weight="700">黑海與白俄減產</text>
+            <text x="30" y="218" fill="var(--on-surface-variant)" font-size="11">俄烏佔全球糧食出口 25%</text>
+            <text x="30" y="236" fill="var(--on-surface-variant)" font-size="11">白俄鉀肥減產 10%–11%</text>
+            <text x="30" y="254" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">小麥期貨夏秋 +17%</text>
+          </g>
+
+          <g class="svg-node" id="node-s1-c" onclick="selectChainStage(0)">
+            <rect x="18" y="286" width="154" height="76" rx="5" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.5"></rect>
+            <text x="30" y="308" fill="var(--tertiary)" font-size="12" font-weight="700">歐洲低水位與聖嬰</text>
+            <text x="30" y="328" fill="var(--on-surface-variant)" font-size="11">多瑙／萊茵河水位枯竭</text>
+            <text x="30" y="346" fill="var(--on-surface-variant)" font-size="11">強聖嬰衝擊南半球週期</text>
+          </g>
+
+          <!-- STAGE 2 NODES -->
+          <g class="svg-node" id="node-s2-a" onclick="selectChainStage(1)">
+            <rect x="208" y="92" width="156" height="128" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"></rect>
+            <rect x="208" y="92" width="156" height="24" rx="4" fill="var(--secondary)"></rect>
+            <text x="286" y="108" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="700">農民成本死結</text>
+            <text x="220" y="136" fill="var(--on-surface)" font-size="12" font-weight="700">春耕備貨率 &lt; 40%</text>
+            <text x="220" y="156" fill="var(--on-surface-variant)" font-size="11">化肥、柴油、人工齊飆</text>
+            <text x="220" y="176" fill="var(--on-surface-variant)" font-size="11">現金流枯竭與融資受阻</text>
+            <text x="220" y="198" fill="var(--error)" font-size="11" font-weight="600">減肥＝減產 / 不減＝虧損</text>
+          </g>
+
+          <g class="svg-node" id="node-s2-b" onclick="selectChainStage(1)">
+            <rect x="208" y="242" width="156" height="90" rx="5" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+            <text x="220" y="266" fill="var(--on-surface)" font-size="12" font-weight="700">冬季播種意願下降</text>
+            <text x="220" y="286" fill="var(--on-surface-variant)" font-size="11">俄烏與歐美農戶縮減規模</text>
+            <text x="220" y="306" fill="var(--tertiary)" font-size="11" font-weight="600">歐洲酷熱迫使牲畜提前屠宰</text>
+          </g>
+
+          <!-- STAGE 3 NODES -->
+          <g class="svg-node" id="node-s3-a" onclick="selectChainStage(2)">
+            <rect x="398" y="68" width="156" height="102" rx="5" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.5"></rect>
+            <text x="410" y="92" fill="var(--data-4)" font-size="12" font-weight="700">單位產量與供給收縮</text>
+            <text x="410" y="112" fill="var(--on-surface-variant)" font-size="11">玉米、大豆、小麥單產承壓</text>
+            <text x="410" y="132" fill="var(--on-surface-variant)" font-size="11">緊盯 3 月底 USDA 種植報告</text>
+            <text x="410" y="152" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">花旗玉米目標 475 美分</text>
+          </g>
+
+          <g class="svg-node" id="node-s3-b" onclick="selectChainStage(2)">
+            <rect x="398" y="186" width="156" height="148" rx="5" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="2"></rect>
+            <rect x="398" y="186" width="156" height="24" rx="4" fill="var(--primary-container)"></rect>
+            <text x="476" y="202" text-anchor="middle" fill="var(--on-primary-container)" font-size="11" font-weight="700">生物燃料與出口管制</text>
+            <text x="410" y="230" fill="var(--on-surface)" font-size="12" font-weight="700">美國全年 E15 政策</text>
+            <text x="410" y="250" fill="var(--on-surface-variant)" font-size="11">高油價驅動玉米轉製乙醇</text>
+            <text x="410" y="272" fill="var(--on-surface-variant)" font-size="11">土地資源自糧食移往燃料</text>
+            <text x="410" y="296" fill="var(--error)" font-size="11" font-weight="600">FAO 警：出口禁令將惡化危機</text>
+            <text x="410" y="316" fill="var(--on-surface-variant)" font-size="10">需啟動 IMF 糧食衝擊窗口融資</text>
+          </g>
+
+          <!-- STAGE 4 NODES -->
+          <g class="svg-node" id="node-s4-a" onclick="selectChainStage(3)">
+            <rect x="588" y="96" width="154" height="122" rx="5" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="2"></rect>
+            <rect x="588" y="96" width="154" height="24" rx="4" fill="var(--data-4)"></rect>
+            <text x="665" y="112" text-anchor="middle" fill="var(--on-error)" font-size="11" font-weight="700">2027 餐桌通膨爆發</text>
+            <text x="600" y="140" fill="var(--on-surface)" font-size="12" font-weight="700">食品價格 +5% (2027 H1)</text>
+            <text x="600" y="160" fill="var(--on-surface-variant)" font-size="11">上游化肥股創多年新高</text>
+            <text x="600" y="180" fill="var(--on-surface-variant)" font-size="11">下游食品考驗品牌轉嫁力</text>
+            <text x="600" y="200" fill="var(--data-3)" font-size="11" font-weight="600">農糧板塊展現避險溢價</text>
+          </g>
+
+          <g class="svg-node" id="node-s4-b" onclick="selectChainStage(3)">
+            <rect x="588" y="236" width="154" height="106" rx="5" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"></rect>
+            <text x="600" y="260" fill="var(--on-surface)" font-size="12" font-weight="700">宏觀「通膨黏性」風險</text>
+            <text x="600" y="280" fill="var(--on-surface-variant)" font-size="11">干擾各國央行降息路徑</text>
+            <text x="600" y="300" fill="var(--on-surface-variant)" font-size="11">推升美債無風險利率</text>
+            <text x="600" y="322" fill="var(--error)" font-size="11" font-weight="600">壓制科技與成長股估值</text>
+          </g>
+        </svg>
+      </div>
+
+      <aside class="figure-card" id="chain-detail-panel" aria-live="polite">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="dossier-pill" id="chain-stage-pill">STAGE 01</span>
+          <span class="dossier-meta" id="chain-stage-sub">供給端雙重斷鏈與原料衝擊</span>
+        </div>
+        <h3 class="subhead" id="chain-stage-title">中東不只控石油，更掐住全球磷肥與氮肥命脈</h3>
+        <p id="chain-stage-body" style="margin-top:0;">荷莫茲海峽承擔全球約三分之一的化肥貿易量，包括 45% 的硫磺出口運輸（磷肥核心原料）與 33% 的尿素出口運輸；若計入整個海灣地區，尿素佔全球貿易達 45% 至 49%。同時白俄羅斯計畫削減 10%–11% 鉀肥產量（索利戈爾斯克礦區維護減產約 90–100 萬噸，佔全球 1.5%），使氮、磷、鉀三大肥料同步吃緊。</p>
+        <div class="aside-box">
+          <strong style="font-size:0.875rem; color:var(--secondary);" id="chain-quote-author">機構研判：Wolfe Research &amp; 美國肥料協會</strong>
+          <p id="chain-quote-text" style="margin: var(--space-xs) 0 0; font-size:0.9rem;">「除了能源之外，被忽略的重大風險是肥料短缺推升農產品成本。美國進口尿素價格在戰事爆發前後兩週即跳漲 30%。」</p>
+        </div>
+        <div style="display:flex; justify-content:space-between; gap: var(--space-sm); margin-top: var(--space-md);">
+          <button type="button" class="btn-secondary" id="chain-prev-btn" onclick="stepChainStage(-1)">上一步</button>
+          <button type="button" class="btn-primary" id="chain-next-btn" onclick="stepChainStage(1)">下一步驟</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Rich Vector Diagram 2: Fertilizer Nutrient Breakdown & Crop Dependency -->
+    <div class="chokepoint-visual-grid">
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="tag-chip">化肥三大營養素結構</span>
+          <span class="dossier-meta">氮 (N) ・ 磷 (P) ・ 鉀 (K)</span>
+        </div>
+        <svg viewBox="0 0 420 175" style="width:100%; height:auto; display:block;" role="img" aria-label="氮磷鉀三大化肥供應脆弱度與代表台美受惠廠示意圖">
+          <rect x="0" y="0" width="420" height="175" fill="var(--surface-container-low)"></rect>
+          <!-- Nitrogen -->
+          <rect x="8" y="10" width="128" height="154" rx="5" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="1.5"></rect>
+          <circle cx="34" cy="36" r="14" fill="var(--data-4)"></circle>
+          <text x="34" y="41" text-anchor="middle" fill="var(--on-error)" font-family="var(--font-label)" font-size="13" font-weight="700">N</text>
+          <text x="56" y="40" fill="var(--on-surface)" font-size="13" font-weight="700">氮肥 (尿素/氨)</text>
+          <text x="18" y="70" fill="var(--on-surface-variant)" font-size="11">核心原料：天然氣</text>
+          <text x="18" y="90" fill="var(--error)" font-size="11" font-weight="600">海灣佔全球 45%–49%</text>
+          <text x="18" y="110" fill="var(--on-surface-variant)" font-size="11">用途：玉米/小麥/水稻</text>
+          <line x1="18" y1="124" x2="124" y2="124" stroke="var(--outline-variant)"></line>
+          <text x="18" y="144" fill="var(--secondary)" font-size="11" font-weight="700">指標：CF・台肥(1722)</text>
+
+          <!-- Phosphorus -->
+          <rect x="146" y="10" width="128" height="154" rx="5" fill="var(--surface-container)" stroke="var(--data-2)" stroke-width="1.5"></rect>
+          <circle cx="172" cy="36" r="14" fill="var(--data-2)"></circle>
+          <text x="172" y="41" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="13" font-weight="700">P</text>
+          <text x="194" y="40" fill="var(--on-surface)" font-size="13" font-weight="700">磷肥 (磷酸鹽)</text>
+          <text x="156" y="70" fill="var(--on-surface-variant)" font-size="11">核心原料：硫磺/磷礦</text>
+          <text x="156" y="90" fill="var(--tertiary)" font-size="11" font-weight="600">荷莫茲硫磺運輸 45%</text>
+          <text x="156" y="110" fill="var(--on-surface-variant)" font-size="11">春耕補庫存急需品</text>
+          <line x1="156" y1="124" x2="262" y2="124" stroke="var(--outline-variant)"></line>
+          <text x="156" y="144" fill="var(--secondary)" font-size="11" font-weight="700">指標：MOS・NTR・台肥</text>
+
+          <!-- Potassium -->
+          <rect x="284" y="10" width="128" height="154" rx="5" fill="var(--surface-container)" stroke="var(--data-3)" stroke-width="1.5"></rect>
+          <circle cx="310" cy="36" r="14" fill="var(--data-3)"></circle>
+          <text x="310" y="41" text-anchor="middle" fill="var(--on-error)" font-family="var(--font-label)" font-size="13" font-weight="700">K</text>
+          <text x="332" y="40" fill="var(--on-surface)" font-size="13" font-weight="700">鉀肥 (硫酸鉀)</text>
+          <text x="294" y="70" fill="var(--on-surface-variant)" font-size="11">核心產地：加/白俄</text>
+          <text x="294" y="90" fill="var(--data-3)" font-size="11" font-weight="600">白俄減產 10%–11%</text>
+          <text x="294" y="110" fill="var(--on-surface-variant)" font-size="11">含鹽特種肥與農作抗逆</text>
+          <line x1="294" y1="124" x2="400" y2="124" stroke="var(--outline-variant)"></line>
+          <text x="294" y="144" fill="var(--secondary)" font-size="11" font-weight="700">指標：NTR・東鹼(1708)</text>
+        </svg>
+      </div>
+
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="tag-chip slate">2026–2027 農時與風險窗口</span>
+          <span class="dossier-meta">FAO 種植日曆警告</span>
+        </div>
+        <svg viewBox="0 0 420 175" style="width:100%; height:auto; display:block;" role="img" aria-label="2026春播至2027上半年食品通膨時間軸">
+          <rect x="0" y="0" width="420" height="175" fill="var(--surface-container-low)"></rect>
+          <line x1="24" y1="78" x2="396" y2="78" stroke="var(--outline)" stroke-width="2"></line>
+
+          <!-- Timeline Milestones -->
+          <circle cx="48" cy="78" r="7" fill="var(--data-4)"></circle>
+          <text x="48" y="42" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="10" font-weight="700">2026 Q1</text>
+          <text x="48" y="58" text-anchor="middle" fill="var(--on-surface)" font-size="10" font-weight="600">海峽遇阻</text>
+          <text x="48" y="102" text-anchor="middle" fill="var(--on-surface-variant)" font-size="9.5">尿素兩週 +30%</text>
+          <text x="48" y="116" text-anchor="middle" fill="var(--on-surface-variant)" font-size="9.5">春耕備貨 &lt;40%</text>
+
+          <circle cx="148" cy="78" r="7" fill="var(--data-2)"></circle>
+          <text x="148" y="42" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" font-weight="700">2026 Q2</text>
+          <text x="148" y="58" text-anchor="middle" fill="var(--on-surface)" font-size="10" font-weight="600">種植抉擇</text>
+          <text x="148" y="102" text-anchor="middle" fill="var(--on-surface-variant)" font-size="9.5">USDA 面積報告</text>
+          <text x="148" y="116" text-anchor="middle" fill="var(--on-surface-variant)" font-size="9.5">美多雨+減肥施用</text>
+
+          <circle cx="256" cy="78" r="7" fill="var(--secondary)"></circle>
+          <text x="256" y="42" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="10" font-weight="700">2026 Q3–Q4</text>
+          <text x="256" y="58" text-anchor="middle" fill="var(--on-surface)" font-size="10" font-weight="600">黑海+冬播</text>
+          <text x="256" y="102" text-anchor="middle" fill="var(--on-surface-variant)" font-size="9.5">小麥登兩年高點</text>
+          <text x="256" y="116" text-anchor="middle" fill="var(--on-surface-variant)" font-size="9.5">農戶冬播意願降</text>
+
+          <circle cx="368" cy="78" r="8" fill="var(--data-4)" stroke="var(--primary-container)" stroke-width="3"></circle>
+          <text x="368" y="42" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="10" font-weight="700">2027 H1</text>
+          <text x="368" y="58" text-anchor="middle" fill="var(--on-surface)" font-size="10" font-weight="600">聖嬰與危機</text>
+          <text x="368" y="102" text-anchor="middle" fill="var(--error)" font-size="9.5" font-weight="700">糧食價格估 +5%</text>
+          <text x="368" y="116" text-anchor="middle" fill="var(--on-surface-variant)" font-size="9.5">巴西週期疊加衝擊</text>
+
+          <rect x="24" y="138" width="372" height="26" rx="4" fill="var(--surface-container)"></rect>
+          <text x="210" y="155" text-anchor="middle" fill="var(--secondary)" font-size="10.5" font-weight="600">FAO 警告：若投入品融資未及時到位，2026 減肥效應將於 2027 年集中引爆</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: DATA DASHBOARD & US/TW STOCK EXPLORER -->
+  <section id="sec-dashboard" class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">SECTION 03</span>
+        <span class="dossier-meta">統計數據主頁與台美農業鏈標的戰情室</span>
+      </div>
+      <span class="dossier-meta">僅供產業研究參考・非投資推薦</span>
+    </div>
+
+    <h2 class="section-title">數據解讀與概念股圖譜：定價權在上游，成本考驗在下游</h2>
+    <p class="prose">在供應鏈斷裂與糧價底部支撐墊高的環境中，資金呈現高度分化：掌握低價原料（如北美頁岩氣）與礦產資源的化肥巨頭享有擴張利差；航運業者受惠遠洋改道；下游食品廠則依賴品牌定價權決定能否轉嫁成本。</p>
+
+    <div class="split-layout-even">
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: var(--space-sm);">
+          <h3 class="subhead" style="margin:0;">關鍵斷鏈佔比與價格衝擊統計</h3>
+          <div style="display:flex; gap: var(--space-xs);">
+            <button type="button" class="btn-secondary active" id="chart-mode-share" style="min-height:36px; padding:0 0.65rem; font-size:0.8rem;" onclick="switchStatChart('share')">供應鏈佔比 (%)</button>
+            <button type="button" class="btn-secondary" id="chart-mode-price" style="min-height:36px; padding:0 0.65rem; font-size:0.8rem;" onclick="switchStatChart('price')">價格與減產幅度 (%)</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="macroStatChart"></canvas>
+        </div>
+        <p class="dossier-meta" id="macro-chart-caption" style="margin: var(--space-xs) 0 0;">資料來源：EBC金融集團、口袋學堂、聯合國糧農組織（FAO）、工商時報（2026）。</p>
+      </div>
+
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: var(--space-sm);">
+          <h3 class="subhead" style="margin:0;">美股農業鏈衝擊反應 vs 市值規模</h3>
+          <div style="display:flex; gap: var(--space-xs);">
+            <button type="button" class="btn-secondary active" id="eq-mode-rally" style="min-height:36px; padding:0 0.65rem; font-size:0.8rem;" onclick="switchEquityChart('rally')">3/12 單日漲幅 (%)</button>
+            <button type="button" class="btn-secondary" id="eq-mode-mcap" style="min-height:36px; padding:0 0.65rem; font-size:0.8rem;" onclick="switchEquityChart('mcap')">化肥巨頭市值 (億美元)</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="equityStatChart"></canvas>
+        </div>
+        <p class="dossier-meta" id="equity-chart-caption" style="margin: var(--space-xs) 0 0;">資料來源：CMoney 投資網誌（2026/03/12）、EBC 金融集團整理；台股東鹼 2025 年漲幅為 +15.29%。</p>
+      </div>
+    </div>
+
+    <!-- Interactive Filterable Stock & ETF Matrix -->
+    <div style="margin-top: var(--space-xl);">
+      <h3 class="subhead">台美農糧、化肥、航運與 ETF 互動戰情矩陣</h3>
+      <div class="filter-toolbar">
+        <div class="field-group">
+          <label class="field-label" for="filter-market">市場別</label>
+          <select id="filter-market" class="field-select" onchange="applyAssetFilters()">
+            <option value="all">全部市場（美股 + 台股）</option>
+            <option value="US">美股與全球 ETF</option>
+            <option value="TW">台股相關概念股</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-sector">產業鏈位置</label>
+          <select id="filter-sector" class="field-select" onchange="applyAssetFilters()">
+            <option value="all">全部環節</option>
+            <option value="fertilizer">上游化肥與農化原料</option>
+            <option value="agribiz">農產品貿易、種子與農機</option>
+            <option value="etf">農產品期貨與板塊 ETF</option>
+            <option value="food">下游食品加工與飼料</option>
+            <option value="shipping">散裝航運（長航程受惠）</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-search">關鍵字搜尋（代號／名稱／業務）</label>
+          <input id="filter-search" type="text" class="field-input" placeholder="輸入如 CF、1722、尿素、航運…" oninput="applyAssetFilters()">
+        </div>
+        <button type="button" class="btn-secondary" onclick="resetAssetFilters()">清除篩選</button>
+      </div>
+
+      <div class="split-layout">
+        <div class="table-wrap">
+          <table class="briefing-table" aria-label="台美農糧化肥概念股比較表">
+            <thead>
+              <tr>
+                <th>代號 / 名稱</th>
+                <th>市場</th>
+                <th>鏈條角色</th>
+                <th>核心邏輯 / 觀察指標</th>
+                <th>追蹤</th>
+              </tr>
+            </thead>
+            <tbody id="asset-table-body"></tbody>
+          </table>
+          <div id="asset-empty-state" style="padding: var(--space-lg); text-align:center; color:var(--on-surface-variant);" hidden>
+            查無符合篩選條件的標的。請調整市場別、產業環節或清除搜尋關鍵字。
+          </div>
+        </div>
+
+        <aside class="figure-card" id="asset-detail-card" aria-live="polite">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="dossier-pill" id="asset-detail-ticker">CF</span>
+            <span class="dossier-meta" id="asset-detail-market">美股 ・ 上游化肥</span>
+          </div>
+          <h4 class="subhead" id="asset-detail-name">CF Industries (CF 工業)</h4>
+          <p id="asset-detail-thesis" style="margin-top:0; font-size:0.9375rem;">北美最大氮肥（氨、顆粒尿素、UAN）製造商。受惠美國頁岩氣帶來的低成本天然氣原料優勢，在歐洲天然氣高企與全球尿素跳漲時形成極高利差。</p>
+          <div style="display:grid; gap: var(--space-xs); margin-bottom: var(--space-md); font-size:0.875rem;">
+            <div><strong>關鍵數據：</strong><span id="asset-detail-metric">市值約 135 億美元；2026/03/12 單日大漲 +9.16%</span></div>
+            <div><strong>風險與變數：</strong><span id="asset-detail-risk">若中東航道迅速復航，高利差可能部分回吐；受政策監管與氣價循環影響。</span></div>
+          </div>
+          <button type="button" class="btn-primary" id="asset-pin-btn" onclick="togglePinCurrentAsset()" style="width:100%;">加入個人追蹤清單</button>
+        </aside>
+      </div>
+
+      <div class="watchlist-bar">
+        <div>
+          <strong style="font-size:0.9375rem;">個人追蹤觀察清單（自動儲存）</strong>
+          <div class="dossier-meta" id="watchlist-hint">點擊右側「追蹤」或表格按鈕，收藏至多 6 檔重點觀察標的。</div>
+        </div>
+        <div class="watchlist-pills" id="watchlist-pills"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: INTERACTIVE SCENARIO SIMULATOR & HEDGE CALCULATOR -->
+  <section id="sec-simulator" class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">SECTION 04</span>
+        <span class="dossier-meta">情境壓力測試與避險配置試算工具</span>
+      </div>
+      <span class="dossier-meta">調整參數即時運算 ・ 狀態自動保存</span>
+    </div>
+
+    <h2 class="section-title">2027 完美風暴情境推演計算機：測試您的風險敞口與防禦光譜</h2>
+    <p class="prose">依據 FAO 與摩根大通的模型邏輯，將地緣封鎖時間、氣候強度與農民減肥反應轉化為可測試的壓力參數。此推演工具旨在協助理解不同變數如何連動糧食通膨與各類資產的相對曝險權重（僅供模型教學與情境模擬，不構成投資建議）。</p>
+
+    <div class="corridor-controls" role="group" aria-label="快速情境預設">
+      <button type="button" class="btn-secondary active" id="preset-perfect" onclick="loadSimPreset('perfect')">預設 A：完美風暴（基準警戒）</button>
+      <button type="button" class="btn-secondary" id="preset-deescalate" onclick="loadSimPreset('deescalate')">預設 B：中東緩解但庫存低檔</button>
+      <button type="button" class="btn-secondary" id="preset-extreme" onclick="loadSimPreset('extreme')">預設 C：極端聖嬰＋出口禁令</button>
+    </div>
+
+    <div class="split-layout-calc">
+      <!-- Calculator Inputs -->
+      <div class="figure-card">
+        <h3 class="subhead">危機驅動參數設定</h3>
+
+        <div class="slider-row">
+          <label class="field-label" for="slider-hormuz">荷莫茲海峽航運受阻程度（影響全球 1/3 化肥與 45% 硫磺）：<strong id="lbl-hormuz-val">75%</strong></label>
+          <div class="slider-pair">
+            <input type="range" id="slider-hormuz" min="0" max="100" step="5" value="75" oninput="syncHormuzFromSlider(this.value)">
+            <input type="number" id="input-hormuz" class="field-input" min="0" max="100" step="5" value="75" aria-label="荷莫茲海峽受阻百分比數值" oninput="syncHormuzFromNumber(this.value)">
+          </div>
+        </div>
+
+        <div class="slider-row">
+          <label class="field-label" for="slider-blacksea">黑海與歐洲水道癱瘓程度（俄烏糧倉 25% 與內河乾旱）：<strong id="lbl-blacksea-val">70%</strong></label>
+          <div class="slider-pair">
+            <input type="range" id="slider-blacksea" min="0" max="100" step="5" value="70" oninput="syncBlackseaFromSlider(this.value)">
+            <input type="number" id="input-blacksea" class="field-input" min="0" max="100" step="5" value="70" aria-label="黑海癱瘓百分比數值" oninput="syncBlackseaFromNumber(this.value)">
+          </div>
+        </div>
+
+        <div class="slider-row">
+          <label class="field-label" for="slider-elnino">強聖嬰現象與極端氣候強度（1 = 平穩，10 = 強聖嬰重創南北半球）：<strong id="lbl-elnino-val">7 / 10</strong></label>
+          <div class="slider-pair">
+            <input type="range" id="slider-elnino" min="1" max="10" step="1" value="7" oninput="syncElninoFromSlider(this.value)">
+            <input type="number" id="input-elnino" class="field-input" min="1" max="10" step="1" value="7" aria-label="聖嬰強度數值" oninput="syncElninoFromNumber(this.value)">
+          </div>
+        </div>
+
+        <div class="slider-row">
+          <label class="field-label" for="slider-cut">農民因高成本被迫削減施肥比例（引發 2027 單產下滑）：<strong id="lbl-cut-val">15%</strong></label>
+          <div class="slider-pair">
+            <input type="range" id="slider-cut" min="0" max="30" step="1" value="15" oninput="syncCutFromSlider(this.value)">
+            <input type="number" id="input-cut" class="field-input" min="0" max="30" step="1" value="15" aria-label="施肥削減比例數值" oninput="syncCutFromNumber(this.value)">
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: var(--space-sm); margin-top: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="sim-profile">配置屬性光譜</label>
+            <select id="sim-profile" class="field-select" onchange="recomputeSimulation()">
+              <option value="defensive">穩健防禦型（偏重配息與必需食品）</option>
+              <option value="balanced" selected>均衡避險型（上游化肥＋ETF＋航運）</option>
+              <option value="aggressive">商品彈性型（偏重期貨 ETF 與氮磷鉀龍頭）</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sim-capital">模擬參考金額（新台幣萬元）</label>
+            <input type="number" id="sim-capital" class="field-input" min="10" max="10000" step="10" value="100" oninput="recomputeSimulation()">
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+          <button type="button" class="btn-secondary" id="sim-reset-btn" onclick="resetSimulator(this)">重設預設值</button>
+          <button type="button" class="btn-primary" onclick="exportSimulationCSV()"><i data-lucide="download" style="width:15px;height:15px;"></i> 匯出推演報告 (CSV)</button>
+        </div>
+        <div id="sim-status-msg" class="dossier-meta" style="margin-top: var(--space-sm);" aria-live="polite"></div>
+      </div>
+
+      <!-- Calculator Live Outputs -->
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: var(--space-md); padding-bottom: var(--space-md); border-bottom: var(--card-border);">
+          <div>
+            <span class="dossier-meta">推演結果：2027 全球糧食供應壓力評估</span>
+            <div style="display:flex; align-items:baseline; gap: var(--space-sm); margin-top: var(--space-xs);">
+              <span class="value" id="sim-risk-score" style="font-size:2.4rem;">74</span>
+              <span class="dossier-meta">/ 100 壓力指數</span>
+              <span class="tag-chip danger" id="sim-risk-badge">高度警戒：完美風暴成型</span>
+            </div>
+          </div>
+
+          <!-- Compact SVG Risk Gauge -->
+          <svg viewBox="0 0 150 86" style="width:150px; height:86px; flex-shrink:0;" role="img" aria-label="壓力指數儀表板">
+            <path d="M 15 74 A 60 60 0 0 1 135 74" fill="none" stroke="var(--surface-container-high)" stroke-width="12" stroke-linecap="round"></path>
+            <path id="gauge-arc" d="M 15 74 A 60 60 0 0 1 135 74" fill="none" stroke="var(--data-4)" stroke-width="12" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="49"></path>
+            <text id="gauge-label" x="75" y="68" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="15" font-weight="700">74%</text>
+          </svg>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-md);">
+          <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+            <div class="dossier-meta">預估 2027 H1 食品通膨</div>
+            <div class="value" id="sim-food-cpi" style="font-size:1.5rem; color:var(--data-4);">+5.2%</div>
+          </div>
+          <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+            <div class="dossier-meta">化肥投入成本壓力</div>
+            <div class="value" id="sim-fert-pressure" style="font-size:1.5rem; color:var(--tertiary);">+26%</div>
+          </div>
+          <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+            <div class="dossier-meta">利率／成長股估值逆風</div>
+            <div class="value" id="sim-rate-risk" style="font-size:1.35rem; color:var(--secondary);">偏高</div>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-md);">
+          <div class="dossier-meta">模擬情境下的防禦與對沖權重參考（總計 <span id="sim-cap-display">100</span> 萬元）</div>
+          <div class="alloc-bar-track" id="alloc-bar-track" aria-label="模擬資產配置比例條"></div>
+          <div class="alloc-legend-grid" id="alloc-legend-grid"></div>
+        </div>
+
+        <div class="chart-box" style="min-height:220px; height:230px; margin-top: var(--space-md);">
+          <canvas id="simTrajectoryChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: FAQ & SOURCES -->
+  <section id="sec-faq" class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">SECTION 05</span>
+        <span class="dossier-meta">投資人常見問題與研究報告來源</span>
+      </div>
+      <span class="dossier-meta">風險提示與文獻彙編</span>
+    </div>
+
+    <h2 class="section-title">核心問答：中東停火會立刻跌回原點嗎？ETF 與個股差在哪？</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" aria-expanded="true" onclick="toggleFaq(0)">
+          <span>Q1：投資化肥公司標的（如 CF、NTR、台肥、東鹼）與農產品期貨 ETF（DBA、WEAT、CORN）的主要差異？</span>
+          <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body" id="faq-body-0">
+          <p><strong>化肥企業具備「經營槓桿與原料利差」，期貨 ETF 則直接連動商品價格。</strong>化肥龍頭（如擁有北美廉價天然氣優勢的 CF Industries，或垂直整合零售通路的 Nutrien、台灣具有天然氣長約的台肥與硫酸鉀廠東鹼）在供給短缺時能擴大報價利差並產生現金流；相對地，DBA、WEAT、CORN、SOYB 等以期貨曝險為主，能最直接反應極端氣候或港口遇襲造成的實體糧食短缺跳漲，但需留意期貨轉倉成本與商品循環波動。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(1)">
+          <span>Q2：如果中東緊張局勢緩解、荷莫茲海峽恢復通航，糧價與化肥價格會立刻崩盤嗎？</span>
+          <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body" id="faq-body-1" hidden>
+          <p><strong>短線可能出現獲利回吐與回檔，但結構性支撐仍在。</strong>首先，春節後全球經銷商原就處於低庫存（備貨率不足 40%）；其次，若農民已因春季成本過高或融資困難而減少施肥與冬播面積，2027 年的產量缺口難以立即彌補；再加上美國全年 E15 生物燃料政策支撐玉米乙醇需求，以及即將來襲的強聖嬰現象，使糧價未必能迅速回到危機前的低檔。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(2)">
+          <span>Q3：糧食與化肥危機對非農業板塊（例如科技股與債市）有什麼連動風險？</span>
+          <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body" id="faq-body-2" hidden>
+          <p><strong>「通膨黏性」可能迫使央行延後降息，進而壓制高估值成長股。</strong>聯合國糧農組織首席經濟學家托雷羅警告，食品價格通膨加劇將迫使各國採取干預政策並推高利率水平；摩根大通亦預估 2027 上半年食品價格勁揚 5%。當無風險利率維持高檔時，對折現率敏感的科技股與成長股將面臨較大的估值修正壓力。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(3)">
+          <span>Q4：佈局農糧與化肥概念股時，必須注意哪些政策與基本面風險？</span>
+          <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body" id="faq-body-3" hidden>
+          <p>化肥屬於高度政策敏感型大宗商品，價格過快上漲可能引發出口國管制或進口國價格干預；同時國際新產能投放、匯率波動以及航運保險費率變化都會直接影響企業獲利。此外，台灣下游食品與飼料廠（如大成、卜蜂、聯華、統一）需觀察其在高價原料環境下能否順利將成本轉嫁給終端消費者。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="aside-box" style="margin-top: var(--space-xl);">
+      <div class="dossier-bar" style="margin-bottom: var(--space-xs);">
+        <span class="dossier-meta">SOURCES &amp; DISCLAIMER</span>
+      </div>
+      <p style="margin:0 0 var(--space-xs); font-size:0.875rem;"><strong>參考資料來源：</strong>聯合國糧食及農業組織（FAO）2026 年 4 月《霍爾木茲海峽危機與全球農業糧食體系》報告、口袋學堂《不只石油！荷莫茲海峽引爆化肥危機》、EBC 金融集團《台美股肥料概念股分析》、CMoney 投資網誌《肥料大亂流與美股農業鏈》、工商時報與新浪財經《全球糧食供應恐釀完美風暴》（引述摩根大通、CoBank 杰奎・法特卡、Wolfe Research Stephanie Roth、美國肥料協會 TFI 及農業分析師 Noel Fryer 觀點）。</p>
+      <p style="margin:0; font-size:0.8125rem; color:var(--on-surface-variant);"><strong>免責聲明：</strong>本互動指南所彙整之市場數據、公司業務整理與情境模擬計算僅供產業知識研究與資訊探索參考，不構成任何投資推薦、買賣邀約或財務建議。投資人進行交易前應自行評估市場循環與風險。</p>
+    </div>
+  </section>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// Helper to read CSS tokens for D3 & Chart.js (zero inline hex outside :root)
+function cssToken(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+// ==========================================
+// DATA DEFINITIONS (Backtick literals only)
+// ==========================================
+const CORRIDORS = {
+  all: {
+    badge: `全球疊加危機`,
+    region: `波斯灣・黑海・歐美・南半球`,
+    title: `四大風險節點如何形成「完美風暴」？`,
+    summary: `聯合國糧農組織（FAO）指出，全球 20% 至 45% 的關鍵農業投入品依賴荷莫茲海峽；同時俄烏合計佔全球糧食出口四分之一（截至 2026 年 6 月出口近 1 億噸）。海運斷鏈、內河旱象與強聖嬰正在同步發酵。`,
+    metrics: [
+      { label: `荷莫茲化肥貿易`, val: `> 1/3 全球貿易`, tone: `danger` },
+      { label: `俄烏糧食出口份額`, val: `約 25%（近 1 億噸）`, tone: `slate` },
+      { label: `2027 H1 食品漲幅預估`, val: `+5.0% (JPMorgan)`, tone: `gold` }
+    ],
+    impact: `買家轉向北美、澳洲與阿根廷替代黑海小麥，拉高散裝船噸海里需求；但化肥供給缺口正迫使農民面臨減產或減播抉擇。`
+  },
+  hormuz: {
+    badge: `化肥供應鏈核心咽喉`,
+    region: `荷莫茲海峽 / 波斯灣`,
+    title: `荷莫茲海峽：全球氮肥與硫磺的心臟驟停`,
+    summary: `戰事爆發後商業船運幾乎停擺，恰逢北半球春耕備貨期（節前備貨率不足 40%）。海灣地區尿素出口佔全球 45%–49%，且該海峽承擔全球 45% 硫磺（磷肥原料）與約 30% 氨與天然氣運輸。`,
+    metrics: [
+      { label: `海灣尿素全球佔比`, val: `45%–49%`, tone: `danger` },
+      { label: `荷莫茲硫磺出口運輸`, val: `45%`, tone: `danger` },
+      { label: `美進口尿素兩週漲幅`, val: `+30% (2/27–3/6)`, tone: `gold` }
+    ],
+    impact: `直接推升美股上游化肥巨頭（MOS +10.08%、CF +9.16%、NTR +4.23%）創多年新高，台灣廠商則考驗長期氣源合約與轉價能力。`
+  },
+  blacksea: {
+    badge: `歐洲糧倉外運癱瘓`,
+    region: `黑海港口 / 多瑙河與萊茵河`,
+    title: `港口遇襲＋內河枯水：雙重截斷小麥命脈`,
+    summary: `俄烏相互襲擊港口與糧食碼頭，航運商難以投保而被迫避開黑海；同時多瑙河與萊茵河水位下降、東歐鐵路維護作業，連帶阻斷烏克蘭糧食的陸上替代路線。`,
+    metrics: [
+      { label: `芝加哥小麥期貨漲幅`, val: `逾 +17%（兩年高點）`, tone: `danger` },
+      { label: `烏俄合計年出口量`, val: `近 1 億噸`, tone: `slate` },
+      { label: `替代陸路受阻原因`, val: `多瑙河枯水＋鐵路維護`, tone: `gold` }
+    ],
+    impact: `亞洲買家原定 8 月中抵達的黑海小麥受阻，現貨市場被迫轉單至其他遠洋出口國。`
+  },
+  reroute: {
+    badge: `長航程改道紅利`,
+    region: `北美・澳洲・阿根廷 → 亞洲`,
+    title: `捨近求遠：大宗穀物改道拉升散裝船噸海里`,
+    summary: `當黑海與歐洲水道無法順利出貨，亞洲糧食進口商被迫改向美國、加拿大、澳洲及阿根廷採購小麥與玉米，航程距離大幅拉長。`,
+    metrics: [
+      { label: `替代小麥三大產地`, val: `澳洲 / 北美 / 阿根廷`, tone: `slate` },
+      { label: `航運結構效應`, val: `顯著拉高噸海里需求`, tone: `pine` },
+      { label: `台股觀察指標`, val: `新興・裕民・慧洋-KY`, tone: `slate` }
+    ],
+    impact: `遠洋航程對散裝航運費率（BDI）形成強勁支撐；而擁有自己船隊與硫酸鉀業務的東鹼（1708）亦受惠航運回溫。`
+  },
+  climate: {
+    badge: `極端天氣與聖嬰共振`,
+    region: `歐洲・美國中西部・南半球（巴西/澳洲）`,
+    title: `乾旱、暴雨與強聖嬰：壓垮作物單產的最後一根稻草`,
+    summary: `歐洲今夏酷熱導致草場退化，恐引發牲畜提前出欄屠宰；美國春季多雨疊加農民減少施肥，威脅玉米產量；一場強聖嬰現象即將襲擊南半球，威脅巴西後續作物週期。`,
+    metrics: [
+      { label: `玉米市場預期指標`, val: `花旗傳上看 475 美分`, tone: `gold` },
+      { label: `美國內部需求變數`, val: `全年 E15 生物燃料政策`, tone: `slate` },
+      { label: `關鍵觀察報告`, val: `USDA 種植意向報告`, tone: `pine` }
+    ],
+    impact: `糧農組織強調，若人為封鎖與聖嬰氣候事件在 2026 年底至 2027 年交疊，將演變為全球農業糧食體系的系統性災難。`
+  }
+};
+
+const CHAIN_STAGES = [
+  {
+    pill: `STAGE 01`,
+    sub: `供給端雙重斷鏈與原料衝擊`,
+    title: `中東不只控石油，更掐住全球磷肥與氮肥命脈`,
+    body: `荷莫茲海峽承擔全球約三分之一的化肥貿易量，包括 45% 的硫磺出口運輸（磷肥核心原料）與 33% 的尿素出口運輸；若計入整個海灣地區，尿素佔全球貿易達 45% 至 49%。同時白俄羅斯計畫削減 10%–11% 鉀肥產量（索利戈爾斯克礦區維護減產約 90–100 萬噸，佔全球 1.5%），使氮、磷、鉀三大肥料同步吃緊。`,
+    author: `機構研判：Wolfe Research & 美國肥料協會`,
+    quote: `「除了能源之外，被忽略的重大風險是肥料短缺推升農產品成本。美國進口尿素價格在戰事爆發前後兩週即跳漲 30%。」`
+  },
+  {
+    pill: `STAGE 02`,
+    sub: `農場現金流與種植意願緊縮`,
+    title: `春耕備貨不足 40%：減肥即減產，不減則現金流枯竭`,
+    body: `春節後經銷商補庫存遇上高價觀望造成的低庫存，引爆階段性缺口。美國合作銀行（CoBank）指出，化肥高價已成結構性問題；若農民為省錢減少施肥，作物減產損失將比肥料漲價更慘重，但多數農場現金流已趨緊，在缺乏額外營運貸款下難以鎖定下一季農資，俄烏與歐美農戶冬季播種意願恐大幅下滑。`,
+    author: `機構研判：CoBank 首席經濟學家 杰奎・法特卡`,
+    quote: `「部分種植戶在拿到額外貸款或營運資金之前，已無力為下一個作物週期鎖定生產物資。」`
+  },
+  {
+    pill: `STAGE 03`,
+    sub: `生物燃料爭地與出口保護主義`,
+    title: `高油價誘發 E15 轉向生物燃料，出口管制雪上加霜`,
+    body: `美國全年 E15 與生物燃料政策討論持續升溫，高油價促使農民與政策考量將更多土地與玉米產能配置給乙醇燃料（支撐 ADM 等題材）。聯合國糧農組織特別警示，歷史經驗顯示各國為隔絕國內市場而祭出的「化肥與糧食出口限制」，反而會急劇推升全球價格，呼籲優先動用 IMF「糧食衝擊窗口」為貧困產區融資。`,
+    author: `機構研判：聯合國糧農組織（FAO）托雷羅 & 拉博德`,
+    quote: `「4 月價格壓力上升並在 5 月加劇，農民將決定是否把土地轉給生物燃料。我們絕不能任由投入品危機演變成災難。」`
+  },
+  {
+    pill: `STAGE 04`,
+    sub: `2027 餐桌通膨與金融市場估值衝擊`,
+    title: `食品價格恐勁揚 5%，「通膨黏性」恐打亂降息路徑`,
+    body: `當 2026 年的減肥與減播效應反映至隔年收成，摩根大通預警 2027 年上半年全球食品價格將勁揚 5%。對金融市場而言，食品與能源聯動將強化通膨黏性，干擾各國央行降息節奏；若美債無風險利率長期維持高檔，科技股與高估值成長股將承受估值壓抑，資金因而轉進具備定價權的農糧、化肥與防禦型資產。`,
+    author: `機構研判：摩根大通（JPMorgan）& 歐洲分析師 Noel Fryer`,
+    quote: `「地緣衝突、能源中斷、化肥短缺與強聖嬰同時交織，我們正處於一場完美風暴之中，糧食危機最快明年來臨。」`
+  }
+];
+
+const ASSETS = [
+  {
+    ticker: `CF`, name: `CF Industries (CF 工業)`, market: `US`, sector: `fertilizer`,
+    role: `北美最大氮肥（氨、尿素、UAN）製造商`,
+    metric: `市值約 135 億美元；3/12 單日大漲 +9.16%`,
+    thesis: `擁有北美頁岩氣帶來的廉價天然氣原料優勢。當歐洲天然氣高企且荷莫茲海峽封鎖推升全球尿素報價時，CF 享有極高利差紅利（「利差機器」）。`,
+    risk: `若中東航運迅速恢復或天然氣成本反彈，高利差可能修正。`
+  },
+  {
+    ticker: `NTR`, name: `Nutrien`, market: `US`, sector: `fertilizer`,
+    role: `全球最大鉀肥生產商＋垂直整合零售`,
+    metric: `市值約 366 億美元；3/12 單日上漲 +4.23%`,
+    thesis: `由 Agrium 與 PotashCorp 合併而成，涵蓋鉀、氮、磷三肥並擁有逾 2,000 個農業零售中心，掌握終端定價與農民需求第一手數據。`,
+    risk: `全球鉀肥新增產能變化與北美農民採購季節遞延風險。`
+  },
+  {
+    ticker: `MOS`, name: `Mosaic (美盛)`, market: `US`, sector: `fertilizer`,
+    role: `全球最大磷肥與鉀肥巨頭之一`,
+    metric: `市值約 110 億美元；3/12 單日飆漲 +10.08%`,
+    thesis: `擁有龐大磷礦儲量。受中東 45% 硫磺運輸卡關與春耕補庫存支撐，磷肥與鉀肥報價回升帶動獲利顯著改善。`,
+    risk: `硫磺原料採購成本波動及主要進口國（如巴西/印度）補貼政策調整。`
+  },
+  {
+    ticker: `SQM`, name: `智利礦業化工`, market: `US`, sector: `fertilizer`,
+    role: `特種植物營養素（碘/硝酸鹽）＋鋰化合物雙龍頭`,
+    metric: `市值約 140 億美元`,
+    thesis: `在特種肥料領域具備全球領先地位，同時兼具電動車鋰需求跨週期配置價值。`,
+    risk: `同時受鋰價週期與智利資源稅制政策影響，股價波動度較高。`
+  },
+  {
+    ticker: `IPI`, name: `Intrepid Potash`, market: `US`, sector: `fertilizer`,
+    role: `美國本土唯一鉀肥生產商`,
+    metric: `市值約 5 億美元（小型彈性標的）`,
+    thesis: `具美國本土供給稀缺性，在供應鏈斷鏈題材下具備較高價格彈性。`,
+    risk: `規模較小，對鉀肥現貨報價敏感度與股價波動顯著高於龍頭。`
+  },
+  {
+    ticker: `ADM / BG`, name: `Archer Daniels Midland / Bunge`, market: `US`, sector: `agribiz`,
+    role: `全球四大農產交易商（ABCD）與生物燃料題材`,
+    metric: `全球穀物加工、實體流通與 E15 概念`,
+    thesis: `掌握小麥、黃豆、玉米全球貿易網絡與套期保值能力，供應鏈愈混亂、跨區價差愈大，實體流通商護城河愈穩健；ADM 同時受惠美國 E15 乙醇需求。`,
+    risk: `交易利差波動與各國生質燃料摻混比例政策變數。`
+  },
+  {
+    ticker: `DE / CTVA`, name: `Deere & Co / Corteva`, market: `US`, sector: `agribiz`,
+    role: `精密農業機械龍頭 / 種子與作物保護巨頭`,
+    metric: `高科技農機剛需＋轉基因種子高壁壘定價權`,
+    thesis: `糧價高企時，農民亟需透過精密農機與高產抗逆種子提升單位面積產量，形成抗通膨剛性需求。`,
+    risk: `若農民陷入嚴重融資困境，可能遞延大型資本支出（農機汰換）。`
+  },
+  {
+    ticker: `MOO / VEGI`, name: `VanEck 農業 / iShares 全球農業 ETF`, market: `US`, sector: `etf`,
+    role: `全球農業綜合企業被動配置工具`,
+    metric: `VEGI 3/12 上漲 +1.54%`,
+    thesis: `一籃子涵蓋化肥、農機、種子與食品加工巨頭（如 ADM、Deere 等），分散單一公司或礦區事故風險。`,
+    risk: `屬於股票型 ETF，仍受整體美股大盤系統性回調影響。`
+  },
+  {
+    ticker: `DBA / WEAT / CORN / SOYB`, name: `綜合農產品與單一穀物期貨 ETF`, market: `US`, sector: `etf`,
+    role: `直接追蹤大宗農產品期貨走勢`,
+    metric: `DBA 3/12 上漲 +0.34%；小麥期價自 7 月初 +17%`,
+    thesis: `不經過企業營運槓桿，最直接反映氣候災害與地緣港口封鎖引發的實體商品漲幅，適合作為通膨對沖工具。`,
+    risk: `期貨合約正價差（Contango）轉倉損耗與商品劇烈反轉風險。`
+  },
+  {
+    ticker: `1722`, name: `台肥`, market: `TW`, sector: `fertilizer`,
+    role: `台灣最大化肥生產商（氮/磷/複合肥）`,
+    metric: `具備天然氣進口長期合約＋綠能轉型`,
+    thesis: `長期氣源合約賦予尿素等氮肥成本護城河，確保台灣農資供應安全；同時跨足離岸風電與生技打造第二曲線，具備穩健防禦與配息特質。`,
+    risk: `國內肥料配合穩定物價政策時，轉價彈性可能受限。`
+  },
+  {
+    ticker: `1708`, name: `東鹼`, market: `TW`, sector: `fertilizer`,
+    role: `台灣重要硫酸鉀供應商＋散裝航運雙主軸`,
+    metric: `2025 年股價漲幅 +15.29%（台股化肥最亮眼）`,
+    thesis: `硫酸鉀產能穩定且避開低價競爭，訂單能見度佳；加上旗下散裝航運事業受惠運價回溫，形成雙重業績支撐。`,
+    risk: `硫酸鉀全球報價與散裝運價雙重週期波動。`
+  },
+  {
+    ticker: `1712 / 6508`, name: `興農 / 惠光`, market: `TW`, sector: `fertilizer`,
+    role: `農藥、肥料通路龍頭 / 植物保護外銷製造`,
+    metric: `興農現金流與配息穩健；惠光外銷動能強`,
+    thesis: `興農擁有遍布全台的零售經銷網絡與品牌優勢；惠光專注植物保護產品，近年海外市場成長動能強勁。`,
+    risk: `國內外氣候異常改變用藥頻率與農藥原料進口成本。`
+  },
+  {
+    ticker: `1229 / 1232 / 1216`, name: `聯華 / 大統益 / 統一 / 佳格`, market: `TW`, sector: `food`,
+    role: `麵粉穀物加工・大豆油粉・消費品牌食品龍頭`,
+    metric: `考驗「黃小玉」原料漲價下的品牌轉嫁能力`,
+    thesis: `當小麥、玉米與黃豆成本飆升，僅具備高市佔率與品牌定價權的龍頭（如統一、聯華、大統益、佳格）能透過調價與高週轉率守住毛利率，適合防禦性配置。`,
+    risk: `若終端消費疲軟或面臨平抑物價壓力，成本轉嫁將出現時間差。`
+  },
+  {
+    ticker: `1210 / 1215`, name: `大成 / 卜蜂`, market: `TW`, sector: `food`,
+    role: `台灣飼料與白肉雞／肉品一條龍龍頭`,
+    metric: `高度連動玉米與黃豆進口成本`,
+    thesis: `短期面臨進口玉米與黃豆粉成本上揚壓力，但憑藉垂直整合規模與通路議價力，具備較中小型同業更佳的價格傳導優勢。`,
+    risk: `飼料原料急漲初期對毛利率的短期擠壓。`
+  },
+  {
+    ticker: `2605 / 2606 / 2637`, name: `新興 / 裕民 / 慧洋-KY`, market: `TW`, sector: `shipping`,
+    role: `散裝航運族群（中小型至海岬型船隊）`,
+    metric: `直接受惠亞洲買家捨黑海、轉向美澳南美長航程`,
+    thesis: `黑海港口癱瘓與多瑙河低水位迫使穀物買家轉向澳洲、北美與阿根廷採購，大幅拉長單趟航程與噸海里需求，對 BDI 指數形成強烈支撐。`,
+    risk: `全球景氣放緩對鐵礦砂與煤炭等非穀物貨種運量的影響。`
+  }
+];
+
+// Global state persisted via notebookAppApi
+let appState = {
+  corridor: `all`,
+  chainStage: 0,
+  statMode: `share`,
+  equityMode: `rally`,
+  selectedTicker: `CF`,
+  pinnedTickers: [`CF`, `NTR`, `1722`, `1708`],
+  sim: {
+    hormuz: 75,
+    blacksea: 70,
+    elnino: 7,
+    cut: 15,
+    profile: `balanced`,
+    capital: 100,
+    preset: `perfect`
+  }
+};
+
+let macroChartInstance = null;
+let equityChartInstance = null;
+let simChartInstance = null;
+
+// ==========================================
+// NAVIGATION & REVEAL
+// ==========================================
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+}
+
+function initReveals() {
+  const items = document.querySelectorAll(`.reveal`);
+  if (!(`IntersectionObserver` in window)) {
+    items.forEach(el => el.classList.add(`visible`));
+    return;
+  }
+  const obs = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add(`visible`);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  items.forEach(el => obs.observe(el));
+}
+
+// ==========================================
+// SECTION 01: D3 VECTOR MAP (NATURAL EARTH 50M)
+// ==========================================
+let mapSvg, mapProjection, mapPath, mapOverlayGroup;
+
+const HOTSPOTS = [
+  { id: `hormuz`, name: `荷莫茲海峽`, coords: [56.3, 26.5], color: `--data-4`, r: 9, tag: `33%–49% 化肥/尿素` },
+  { id: `blacksea`, name: `黑海港口`, coords: [31.0, 46.2], color: `--data-4`, r: 8, tag: `25% 全球糧食出口` },
+  { id: `danube`, name: `多瑙/萊茵河`, coords: [15.5, 48.0], color: `--data-2`, r: 6, tag: `枯水阻礙替代運輸` },
+  { id: `usmidwest`, name: `北美產區`, coords: [-93.5, 41.5], color: `--data-1`, r: 7, tag: `多雨/減肥 + E15` },
+  { id: `brazil`, name: `巴西農業帶`, coords: [-52.0, -14.0], color: `--data-2`, r: 7, tag: `強聖嬰 + 化肥缺口` },
+  { id: `argentina`, name: `阿根廷小麥`, coords: [-61.0, -34.0], color: `--data-1`, r: 6, tag: `遠洋替代出口` },
+  { id: `australia`, name: `澳洲小麥`, coords: [134.0, -25.0], color: `--data-1`, r: 7, tag: `遠洋替代出口` },
+  { id: `taiwan`, name: `台灣 / 東亞`, coords: [121.0, 23.7], color: `--data-3`, r: 7, tag: `進口受衝擊/散裝改道` }
+];
+
+const ROUTES = [
+  { group: `hormuz`, from: [56.3, 26.5], to: [121.0, 23.7], color: `--data-4`, dashed: true },
+  { group: `hormuz`, from: [56.3, 26.5], to: [-90.0, 29.9], color: `--data-4`, dashed: true },
+  { group: `blacksea`, from: [31.0, 46.2], to: [121.0, 23.7], color: `--data-4`, dashed: true },
+  { group: `reroute`, from: [134.0, -25.0], to: [121.0, 23.7], color: `--data-1`, dashed: false },
+  { group: `reroute`, from: [-93.5, 41.5], to: [121.0, 23.7], color: `--data-1`, dashed: false },
+  { group: `reroute`, from: [-61.0, -34.0], to: [121.0, 23.7], color: `--data-1`, dashed: false },
+  { group: `climate`, from: [-52.0, -14.0], to: [121.0, 23.7], color: `--data-2`, dashed: true }
+];
+
+function initCrisisMap() {
+  const container = document.getElementById(`crisis-map`);
+  if (!container || typeof d3 === `undefined` || typeof topojson === `undefined`) return;
+
+  const width = 760;
+  const height = 440;
+  mapSvg = d3.select(`#crisis-map`)
+    .attr(`viewBox`, `0 0 ${width} ${height}`)
+    .attr(`preserveAspectRatio`, `xMidYMid meet`);
+
+  mapProjection = d3.geoNaturalEarth1()
+    .scale(142)
+    .translate([width / 2 - 12, height / 2 + 18]);
+
+  mapPath = d3.geoPath(mapProjection);
+
+  // Graticule
+  mapSvg.append(`path`)
+    .datum(d3.geoGraticule10())
+    .attr(`d`, mapPath)
+    .attr(`fill`, `none`)
+    .attr(`stroke`, cssToken(`--outline-variant`))
+    .attr(`stroke-width`, 0.5)
+    .attr(`opacity`, 0.6);
+
+  const landGroup = mapSvg.append(`g`);
+  mapOverlayGroup = mapSvg.append(`g`);
+
+  fetch(`https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json`)
+    .then(r => r.json())
+    .then(topo => {
+      const countries = topojson.feature(topo, topo.objects.countries);
+      landGroup.selectAll(`path`)
+        .data(countries.features)
+        .join(`path`)
+        .attr(`d`, mapPath)
+        .attr(`fill`, d => {
+          const nm = d.properties ? d.properties.name : ``;
+          if ([`Iran`, `Iraq`, `Saudi Arabia`, `Qatar`, `United Arab Emirates`, `Kuwait`, `Ukraine`, `Russia`].includes(nm)) {
+            return cssToken(`--map-highlight-fill`);
+          }
+          return cssToken(`--map-land`);
+        })
+        .attr(`stroke`, cssToken(`--map-land-stroke`))
+        .attr(`stroke-width`, 0.55);
+
+      drawMapOverlays(appState.corridor);
+    })
+    .catch(() => {
+      drawMapOverlays(appState.corridor);
+    });
+}
+
+function drawMapOverlays(corridor) {
+  if (!mapOverlayGroup || !mapPath) return;
+  mapOverlayGroup.selectAll(`*`).remove();
+
+  const visibleRoutes = corridor === `all` ? ROUTES : ROUTES.filter(r => r.group === corridor);
+  visibleRoutes.forEach(rt => {
+    const geoLine = { type: `LineString`, coordinates: [rt.from, rt.to] };
+    mapOverlayGroup.append(`path`)
+      .datum(geoLine)
+      .attr(`d`, mapPath)
+      .attr(`fill`, `none`)
+      .attr(`stroke`, cssToken(rt.color))
+      .attr(`stroke-width`, corridor === `all` ? 1.8 : 2.6)
+      .attr(`stroke-dasharray`, rt.dashed ? `5 4` : `none`)
+      .attr(`opacity`, 0.85);
+  });
+
+  HOTSPOTS.forEach(pt => {
+    const xy = mapProjection(pt.coords);
+    if (!xy) return;
+    const isMatch = corridor === `all`
+      || (corridor === `hormuz` && (pt.id === `hormuz` || pt.id === `taiwan`))
+      || (corridor === `blacksea` && (pt.id === `blacksea` || pt.id === `danube` || pt.id === `taiwan`))
+      || (corridor === `reroute` && (pt.id === `australia` || pt.id === `usmidwest` || pt.id === `argentina` || pt.id === `taiwan`))
+      || (corridor === `climate` && (pt.id === `brazil` || pt.id === `usmidwest` || pt.id === `danube` || pt.id === `australia`));
+
+    const g = mapOverlayGroup.append(`g`)
+      .attr(`class`, `map-hotspot`)
+      .attr(`opacity`, isMatch ? 1 : 0.28)
+      .attr(`tabindex`, `0`)
+      .attr(`role`, `button`)
+      .attr(`aria-label`, `${pt.name}：${pt.tag}`)
+      .on(`click`, () => {
+        const targetCorridor = (pt.id === `danube`) ? `blacksea`
+          : (pt.id === `brazil` || pt.id === `usmidwest`) ? `climate`
+          : (pt.id === `australia` || pt.id === `argentina` || pt.id === `taiwan`) ? `reroute`
+          : pt.id;
+        selectCorridor(targetCorridor);
+      });
+
+    if (isMatch) {
+      g.append(`circle`)
+        .attr(`cx`, xy[0])
+        .attr(`cy`, xy[1])
+        .attr(`r`, pt.r + 5)
+        .attr(`fill`, cssToken(pt.color))
+        .attr(`opacity`, 0.22);
+    }
+
+    g.append(`circle`)
+      .attr(`cx`, xy[0])
+      .attr(`cy`, xy[1])
+      .attr(`r`, pt.r)
+      .attr(`fill`, cssToken(pt.color))
+      .attr(`stroke`, cssToken(`--surface-container-low`))
+      .attr(`stroke-width`, 2);
+
+    const labelY = (pt.id === `danube`) ? xy[1] - 12 : xy[1] + pt.r + 13;
+    g.append(`text`)
+      .attr(`x`, xy[0])
+      .attr(`y`, labelY)
+      .attr(`text-anchor`, `middle`)
+      .attr(`fill`, cssToken(`--on-surface`))
+      .attr(`font-family`, cssToken(`--font-body`))
+      .attr(`font-size`, `11px`)
+      .attr(`font-weight`, `700`)
+      .text(pt.name);
+  });
+}
+
+function selectCorridor(key) {
+  if (!CORRIDORS[key]) return;
+  appState.corridor = key;
+  [`all`, `hormuz`, `blacksea`, `reroute`, `climate`].forEach(k => {
+    const btn = document.getElementById(`map-btn-${k}`);
+    if (btn) btn.classList.toggle(`active`, k === key);
+  });
+
+  const info = CORRIDORS[key];
+  const badge = document.getElementById(`map-detail-badge`);
+  const region = document.getElementById(`map-detail-region`);
+  const title = document.getElementById(`map-detail-title`);
+  const summary = document.getElementById(`map-detail-summary`);
+  const impact = document.getElementById(`map-detail-impact`);
+  const metricsEl = document.getElementById(`map-detail-metrics`);
+
+  if (badge) badge.textContent = info.badge;
+  if (region) region.textContent = info.region;
+  if (title) title.textContent = info.title;
+  if (summary) summary.textContent = info.summary;
+  if (impact) impact.textContent = info.impact;
+
+  if (metricsEl) {
+    metricsEl.innerHTML = info.metrics.map(m => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding: var(--space-xs) var(--space-sm); background: var(--surface-container); border-radius: var(--rounded);">
+        <span style="font-size:0.875rem; color:var(--on-surface-variant);">${m.label}</span>
+        <strong style="font-family:var(--font-label); font-size:0.9rem; color:var(--on-surface);">${m.val}</strong>
+      </div>
+    `).join(``);
+  }
+
+  drawMapOverlays(key);
+  saveAppStateSafe();
+}
+
+// ==========================================
+// SECTION 02: TRANSMISSION CHAIN STEPPER
+// ==========================================
+function selectChainStage(idx) {
+  if (idx < 0 || idx >= CHAIN_STAGES.length) return;
+  appState.chainStage = idx;
+
+  for (let i = 0; i < CHAIN_STAGES.length; i++) {
+    const btn = document.getElementById(`stage-btn-${i}`);
+    if (btn) btn.classList.toggle(`active`, i === idx);
+  }
+
+  // Highlight corresponding SVG node groups
+  const nodeGroups = [
+    [`node-s1-a`, `node-s1-b`, `node-s1-c`],
+    [`node-s2-a`, `node-s2-b`],
+    [`node-s3-a`, `node-s3-b`],
+    [`node-s4-a`, `node-s4-b`]
+  ];
+  nodeGroups.forEach((group, gIdx) => {
+    group.forEach(nid => {
+      const el = document.getElementById(nid);
+      if (el) el.setAttribute(`opacity`, gIdx === idx ? `1` : `0.42`);
+    });
+  });
+
+  const st = CHAIN_STAGES[idx];
+  const pill = document.getElementById(`chain-stage-pill`);
+  const sub = document.getElementById(`chain-stage-sub`);
+  const title = document.getElementById(`chain-stage-title`);
+  const body = document.getElementById(`chain-stage-body`);
+  const qAuth = document.getElementById(`chain-quote-author`);
+  const qText = document.getElementById(`chain-quote-text`);
+  const prevBtn = document.getElementById(`chain-prev-btn`);
+  const nextBtn = document.getElementById(`chain-next-btn`);
+
+  if (pill) pill.textContent = st.pill;
+  if (sub) sub.textContent = st.sub;
+  if (title) title.textContent = st.title;
+  if (body) body.textContent = st.body;
+  if (qAuth) qAuth.textContent = st.author;
+  if (qText) qText.textContent = st.quote;
+  if (prevBtn) prevBtn.disabled = idx === 0;
+  if (nextBtn) nextBtn.disabled = idx === CHAIN_STAGES.length - 1;
+
+  saveAppStateSafe();
+}
+
+function stepChainStage(delta) {
+  selectChainStage(appState.chainStage + delta);
+}
+
+// ==========================================
+// SECTION 03: CHART.JS STATS & ASSET MATRIX
+// ==========================================
+function renderMacroChart(mode) {
+  appState.statMode = mode;
+  const btnShare = document.getElementById(`chart-mode-share`);
+  const btnPrice = document.getElementById(`chart-mode-price`);
+  if (btnShare) btnShare.classList.toggle(`active`, mode === `share`);
+  if (btnPrice) btnPrice.classList.toggle(`active`, mode === `price`);
+
+  const canvas = document.getElementById(`macroStatChart`);
+  if (!canvas || typeof Chart === `undefined`) return;
+
+  if (macroChartInstance) macroChartInstance.destroy();
+
+  const isShare = mode === `share`;
+  const labels = isShare
+    ? [`海灣尿素全球出口佔比(上限)`, `荷莫茲硫磺出口運輸`, `荷莫茲尿素貿易(市場估上限)`, `荷莫茲全球化肥貿易`, `荷莫茲氨與天然氣`, `俄烏合計全球糧食出口`]
+    : [`美國進口尿素兩週跳漲`, `芝加哥小麥夏秋漲幅`, `白俄鉀肥計畫減產比例`, `2027 H1 全球食品漲幅預估`, `白俄減產佔全球產量`];
+  const values = isShare ? [49, 45, 40, 33, 30, 25] : [30, 17, 11, 5, 1.5];
+  const colors = isShare
+    ? [cssToken(`--data-4`), cssToken(`--data-4`), cssToken(`--data-2`), cssToken(`--data-2`), cssToken(`--data-1`), cssToken(`--data-1`)]
+    : [cssToken(`--data-4`), cssToken(`--data-2`), cssToken(`--data-1`), cssToken(`--data-3`), cssToken(`--data-context`)];
+
+  macroChartInstance = new Chart(canvas, {
+    type: `bar`,
+    data: {
+      labels: labels,
+      datasets: [{
+        label: isShare ? `佔全球貿易／運輸份額 (%)` : `價格或產量變動幅度 (%)`,
+        data: values,
+        backgroundColor: colors,
+        borderRadius: 4
+      }]
+    },
+    options: {
+      indexAxis: `y`,
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.parsed.x}%`
+          }
+        }
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          max: isShare ? 55 : 35,
+          ticks: { callback: v => `${v}%` },
+          grid: { color: cssToken(`--outline-variant`) }
+        },
+        y: {
+          grid: { display: false }
+        }
+      }
+    }
+  });
+}
+
+function switchStatChart(mode) {
+  renderMacroChart(mode);
+  saveAppStateSafe();
+}
+
+function renderEquityChart(mode) {
+  appState.equityMode = mode;
+  const btnRally = document.getElementById(`eq-mode-rally`);
+  const btnMcap = document.getElementById(`eq-mode-mcap`);
+  if (btnRally) btnRally.classList.toggle(`active`, mode === `rally`);
+  if (btnMcap) btnMcap.classList.toggle(`active`, mode === `mcap`);
+
+  const canvas = document.getElementById(`equityStatChart`);
+  if (!canvas || typeof Chart === `undefined`) return;
+
+  if (equityChartInstance) equityChartInstance.destroy();
+
+  const isRally = mode === `rally`;
+  const labels = isRally
+    ? [`Mosaic (MOS)`, `CF Industries (CF)`, `Nutrien (NTR)`, `全球農業 ETF (VEGI)`, `綜合農產品 ETF (DBA)`]
+    : [`Nutrien (NTR)`, `智利礦業化工 (SQM)`, `CF Industries (CF)`, `Mosaic (MOS)`, `Intrepid Potash (IPI)`];
+  const values = isRally ? [10.08, 9.16, 4.23, 1.54, 0.34] : [366, 140, 135, 110, 5];
+  const colors = isRally
+    ? [cssToken(`--data-4`), cssToken(`--data-4`), cssToken(`--data-2`), cssToken(`--data-1`), cssToken(`--data-3`)]
+    : [cssToken(`--data-1`), cssToken(`--data-3`), cssToken(`--data-2`), cssToken(`--data-4`), cssToken(`--data-context`)];
+
+  equityChartInstance = new Chart(canvas, {
+    type: `bar`,
+    data: {
+      labels: labels,
+      datasets: [{
+        label: isRally ? `3/12 單日漲幅 (%)` : `市值規模 (億美元)`,
+        data: values,
+        backgroundColor: colors,
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => isRally ? `+${ctx.parsed.y}%` : `約 ${ctx.parsed.y} 億美元`
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { callback: v => isRally ? `+${v}%` : `$${v}B` },
+          grid: { color: cssToken(`--outline-variant`) }
+        },
+        x: {
+          grid: { display: false }
+        }
+      }
+    }
+  });
+}
+
+function switchEquityChart(mode) {
+  renderEquityChart(mode);
+  saveAppStateSafe();
+}
+
+const SECTOR_LABEL = {
+  fertilizer: `上游化肥`,
+  agribiz: `農商/農機`,
+  etf: `期貨/板塊ETF`,
+  food: `下游食品/飼料`,
+  shipping: `散裝航運`
+};
+
+function applyAssetFilters() {
+  const mktEl = document.getElementById(`filter-market`);
+  const secEl = document.getElementById(`filter-sector`);
+  const txtEl = document.getElementById(`filter-search`);
+  const tbody = document.getElementById(`asset-table-body`);
+  const emptyEl = document.getElementById(`asset-empty-state`);
+  if (!tbody) return;
+
+  const mkt = mktEl ? mktEl.value : `all`;
+  const sec = secEl ? secEl.value : `all`;
+  const kw = txtEl ? txtEl.value.trim().toLowerCase() : ``;
+
+  const filtered = ASSETS.filter(a => {
+    if (mkt !== `all` && a.market !== mkt) return false;
+    if (sec !== `all` && a.sector !== sec) return false;
+    if (kw) {
+      const hay = `${a.ticker} ${a.name} ${a.role} ${a.thesis} ${a.metric}`.toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = ``;
+    if (emptyEl) emptyEl.hidden = false;
+    return;
+  }
+  if (emptyEl) emptyEl.hidden = true;
+
+  tbody.innerHTML = filtered.map(a => {
+    const isSel = a.ticker === appState.selectedTicker;
+    const isPinned = appState.pinnedTickers.includes(a.ticker);
+    return `
+      <tr class="${isSel ? `selected-row` : ``}" onclick="selectAsset('${a.ticker}')">
+        <td><strong>${a.ticker}</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">${a.name}</span></td>
+        <td class="num-cell"><span class="tag-chip ${a.market === `US` ? `slate` : ``}">${a.market === `US` ? `美股` : `台股`}</span></td>
+        <td>${SECTOR_LABEL[a.sector] || a.sector}</td>
+        <td style="font-size:0.875rem;">${a.role}</td>
+        <td>
+          <button type="button" class="btn-secondary ${isPinned ? `active` : ``}" style="min-height:36px; padding:0 0.6rem; font-size:0.78rem;" onclick="event.stopPropagation(); togglePinTicker('${a.ticker}')">
+            ${isPinned ? `已追蹤` : `追蹤`}
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join(``);
+}
+
+function resetAssetFilters() {
+  const mktEl = document.getElementById(`filter-market`);
+  const secEl = document.getElementById(`filter-sector`);
+  const txtEl = document.getElementById(`filter-search`);
+  if (mktEl) mktEl.value = `all`;
+  if (secEl) secEl.value = `all`;
+  if (txtEl) txtEl.value = ``;
+  applyAssetFilters();
+}
+
+function selectAsset(ticker) {
+  const found = ASSETS.find(a => a.ticker === ticker);
+  if (!found) return;
+  appState.selectedTicker = ticker;
+
+  const tk = document.getElementById(`asset-detail-ticker`);
+  const mk = document.getElementById(`asset-detail-market`);
+  const nm = document.getElementById(`asset-detail-name`);
+  const th = document.getElementById(`asset-detail-thesis`);
+  const mt = document.getElementById(`asset-detail-metric`);
+  const rk = document.getElementById(`asset-detail-risk`);
+  const btn = document.getElementById(`asset-pin-btn`);
+
+  if (tk) tk.textContent = found.ticker;
+  if (mk) mk.textContent = `${found.market === `US` ? `美股` : `台股`} ・ ${SECTOR_LABEL[found.sector]}`;
+  if (nm) nm.textContent = found.name;
+  if (th) th.textContent = found.thesis;
+  if (mt) mt.textContent = found.metric;
+  if (rk) rk.textContent = found.risk;
+  if (btn) {
+    const pinned = appState.pinnedTickers.includes(found.ticker);
+    btn.textContent = pinned ? `自追蹤清單移除` : `加入個人追蹤清單`;
+  }
+
+  applyAssetFilters();
+  saveAppStateSafe();
+}
+
+function togglePinCurrentAsset() {
+  togglePinTicker(appState.selectedTicker);
+}
+
+function togglePinTicker(ticker) {
+  const idx = appState.pinnedTickers.indexOf(ticker);
+  if (idx >= 0) {
+    appState.pinnedTickers.splice(idx, 1);
+  } else {
+    if (appState.pinnedTickers.length >= 6) {
+      appState.pinnedTickers.shift();
+    }
+    appState.pinnedTickers.push(ticker);
+  }
+  renderWatchlist();
+  selectAsset(appState.selectedTicker);
+  saveAppStateSafe();
+}
+
+function renderWatchlist() {
+  const wrap = document.getElementById(`watchlist-pills`);
+  const hint = document.getElementById(`watchlist-hint`);
+  if (!wrap) return;
+
+  if (appState.pinnedTickers.length === 0) {
+    wrap.innerHTML = `<span class="dossier-meta">目前尚未釘選標的，請從上方表格點選「追蹤」。</span>`;
+    if (hint) hint.textContent = `您的觀察清單目前為空，可追蹤最多 6 檔重點觀察標的。`;
+    return;
+  }
+
+  if (hint) hint.textContent = `已追蹤 ${appState.pinnedTickers.length} / 6 檔標的（點擊標籤快速檢視詳情）。`;
+  wrap.innerHTML = appState.pinnedTickers.map(tk => `
+    <button type="button" class="btn-secondary" style="min-height:36px; padding:0 0.7rem; font-size:0.8rem;" onclick="selectAsset('${tk}')">
+      <strong>${tk}</strong>
+    </button>
+  `).join(``);
+}
+
+// ==========================================
+// SECTION 04: SCENARIO SIMULATOR & CALCULATOR
+// ==========================================
+const SIM_PRESETS = {
+  perfect: { hormuz: 75, blacksea: 70, elnino: 7, cut: 15 },
+  deescalate: { hormuz: 25, blacksea: 45, elnino: 5, cut: 8 },
+  extreme: { hormuz: 95, blacksea: 90, elnino: 9, cut: 24 }
+};
+
+function loadSimPreset(key) {
+  const p = SIM_PRESETS[key];
+  if (!p) return;
+  appState.sim.preset = key;
+  [`perfect`, `deescalate`, `extreme`].forEach(k => {
+    const b = document.getElementById(`preset-${k}`);
+    if (b) b.classList.toggle(`active`, k === key);
+  });
+
+  setSimInputs(p.hormuz, p.blacksea, p.elnino, p.cut);
+  recomputeSimulation();
+}
+
+function setSimInputs(h, b, e, c) {
+  const sh = document.getElementById(`slider-hormuz`);
+  const nh = document.getElementById(`input-hormuz`);
+  const sb = document.getElementById(`slider-blacksea`);
+  const nb = document.getElementById(`input-blacksea`);
+  const se = document.getElementById(`slider-elnino`);
+  const ne = document.getElementById(`input-elnino`);
+  const sc = document.getElementById(`slider-cut`);
+  const nc = document.getElementById(`input-cut`);
+
+  if (sh) sh.value = h;
+  if (nh) nh.value = h;
+  if (sb) sb.value = b;
+  if (nb) nb.value = b;
+  if (se) se.value = e;
+  if (ne) ne.value = e;
+  if (sc) sc.value = c;
+  if (nc) nc.value = c;
+}
+
+// Dedicated dual-input sync handlers (no snap-back bug)
+function syncHormuzFromSlider(val) {
+  const n = document.getElementById(`input-hormuz`);
+  if (n) n.value = val;
+  recomputeSimulation();
+}
+function syncHormuzFromNumber(val) {
+  const v = Math.max(0, Math.min(100, Number(val) || 0));
+  const s = document.getElementById(`slider-hormuz`);
+  if (s) s.value = v;
+  recomputeSimulation();
+}
+function syncBlackseaFromSlider(val) {
+  const n = document.getElementById(`input-blacksea`);
+  if (n) n.value = val;
+  recomputeSimulation();
+}
+function syncBlackseaFromNumber(val) {
+  const v = Math.max(0, Math.min(100, Number(val) || 0));
+  const s = document.getElementById(`slider-blacksea`);
+  if (s) s.value = v;
+  recomputeSimulation();
+}
+function syncElninoFromSlider(val) {
+  const n = document.getElementById(`input-elnino`);
+  if (n) n.value = val;
+  recomputeSimulation();
+}
+function syncElninoFromNumber(val) {
+  const v = Math.max(1, Math.min(10, Number(val) || 1));
+  const s = document.getElementById(`slider-elnino`);
+  if (s) s.value = v;
+  recomputeSimulation();
+}
+function syncCutFromSlider(val) {
+  const n = document.getElementById(`input-cut`);
+  if (n) n.value = val;
+  recomputeSimulation();
+}
+function syncCutFromNumber(val) {
+  const v = Math.max(0, Math.min(30, Number(val) || 0));
+  const s = document.getElementById(`slider-cut`);
+  if (s) s.value = v;
+  recomputeSimulation();
+}
+
+function recomputeSimulation() {
+  const h = Number((document.getElementById(`slider-hormuz`) || {}).value || 75);
+  const b = Number((document.getElementById(`slider-blacksea`) || {}).value || 70);
+  const e = Number((document.getElementById(`slider-elnino`) || {}).value || 7);
+  const c = Number((document.getElementById(`slider-cut`) || {}).value || 15);
+  const prof = (document.getElementById(`sim-profile`) || {}).value || `balanced`;
+  const cap = Math.max(10, Number((document.getElementById(`sim-capital`) || {}).value || 100));
+
+  appState.sim = { hormuz: h, blacksea: b, elnino: e, cut: c, profile: prof, capital: cap, preset: appState.sim.preset };
+
+  const lblH = document.getElementById(`lbl-hormuz-val`);
+  const lblB = document.getElementById(`lbl-blacksea-val`);
+  const lblE = document.getElementById(`lbl-elnino-val`);
+  const lblC = document.getElementById(`lbl-cut-val`);
+  if (lblH) lblH.textContent = `${h}%`;
+  if (lblB) lblB.textContent = `${b}%`;
+  if (lblE) lblE.textContent = `${e} / 10`;
+  if (lblC) lblC.textContent = `${c}%`;
+
+  // Weighted pressure index (0-100)
+  const riskScore = Math.round(
+    Math.min(100, h * 0.34 + b * 0.24 + (e * 10) * 0.22 + (c / 30 * 100) * 0.20)
+  );
+  // Estimated 2027 H1 food CPI (grounded around JPM +5.0% baseline at ~72 score)
+  const foodCpi = (1.2 + (riskScore / 100) * 5.6).toFixed(1);
+  // Fertilizer cost shock (grounded around +30% urea jump)
+  const fertShock = Math.round(h * 0.34 + b * 0.08);
+  const rateRisk = riskScore >= 70 ? `高度警戒` : riskScore >= 45 ? `溫和承壓` : `可控`;
+
+  const scoreEl = document.getElementById(`sim-risk-score`);
+  const badgeEl = document.getElementById(`sim-risk-badge`);
+  const cpiEl = document.getElementById(`sim-food-cpi`);
+  const fertEl = document.getElementById(`sim-fert-pressure`);
+  const rateEl = document.getElementById(`sim-rate-risk`);
+  const capDisp = document.getElementById(`sim-cap-display`);
+
+  if (scoreEl) scoreEl.textContent = riskScore;
+  if (cpiEl) cpiEl.textContent = `+${foodCpi}%`;
+  if (fertEl) fertEl.textContent = `+${fertShock}%`;
+  if (rateEl) rateEl.textContent = rateRisk;
+  if (capDisp) capDisp.textContent = cap;
+
+  if (badgeEl) {
+    if (riskScore >= 75) {
+      badgeEl.textContent = `高度警戒：完美風暴成型`;
+      badgeEl.className = `tag-chip danger`;
+    } else if (riskScore >= 45) {
+      badgeEl.textContent = `中度警戒：結構支撐仍在`;
+      badgeEl.className = `tag-chip`;
+    } else {
+      badgeEl.textContent = `低風險：供應逐步常態化`;
+      badgeEl.className = `tag-chip slate`;
+    }
+  }
+
+  // Update Gauge Arc (total length ~188.5)
+  const arc = document.getElementById(`gauge-arc`);
+  const glbl = document.getElementById(`gauge-label`);
+  if (arc) {
+    const offset = 188.5 * (1 - riskScore / 100);
+    arc.setAttribute(`stroke-dashoffset`, offset.toFixed(1));
+    const arcColor = riskScore >= 75 ? cssToken(`--data-4`) : riskScore >= 45 ? cssToken(`--data-2`) : cssToken(`--data-3`);
+    arc.setAttribute(`stroke`, arcColor);
+  }
+  if (glbl) glbl.textContent = `${riskScore}%`;
+
+  // Dynamic allocation model responsive to risk profile + Hormuz/Blacksea drivers
+  let weights;
+  if (prof === `defensive`) {
+    weights = [
+      { label: `高配息防禦農糧與品牌食品`, tickers: `台肥 1722・興農・統一・聯華`, pct: 40, color: `--data-3` },
+      { label: `低成本資源化肥巨頭`, tickers: `NTR・CF・東鹼 1708`, pct: 20, color: `--data-1` },
+      { label: `農產品期貨分散 ETF`, tickers: `DBA・MOO`, pct: 15, color: `--data-2` },
+      { label: `現金與短期防禦部位`, tickers: `應對利率黏性與回檔緩衝`, pct: 25, color: `--data-context` }
+    ];
+  } else if (prof === `aggressive`) {
+    weights = [
+      { label: `上游氮磷鉀化肥定價權龍頭`, tickers: `CF・MOS・NTR・東鹼 1708`, pct: 40, color: `--data-4` },
+      { label: `單一穀物與綜合期貨 ETF`, tickers: `WEAT・CORN・DBA・SOYB`, pct: 30, color: `--data-2` },
+      { label: `散裝航運與農産貿易商`, tickers: `裕民・慧洋・ADM・DE`, pct: 20, color: `--data-1` },
+      { label: `現金機動緩衝`, tickers: `因應航道突發復航修正`, pct: 10, color: `--data-context` }
+    ];
+  } else {
+    weights = [
+      { label: `上游化肥雙雄與台股領頭羊`, tickers: `CF・NTR・MOS・台肥・東鹼`, pct: 32, color: `--data-1` },
+      { label: `農產品與農業板塊 ETF`, tickers: `DBA・MOO・WEAT・CORN`, pct: 25, color: `--data-2` },
+      { label: `轉嫁型食品與散裝航運`, tickers: `統一・聯華・ADM・慧洋`, pct: 23, color: `--data-3` },
+      { label: `防禦現金部位`, tickers: `因應高利率波動緩衝`, pct: 20, color: `--data-context` }
+    ];
+  }
+
+  // Slight sensitivity shift when Hormuz shock is very high vs low
+  if (h >= 80 && prof !== `defensive`) {
+    weights[0].pct += 5;
+    weights[3].pct = Math.max(5, weights[3].pct - 5);
+  } else if (h <= 30 && prof !== `aggressive`) {
+    weights[3].pct += 5;
+    weights[0].pct = Math.max(15, weights[0].pct - 5);
+  }
+
+  const bar = document.getElementById(`alloc-bar-track`);
+  const grid = document.getElementById(`alloc-legend-grid`);
+  if (bar) {
+    bar.innerHTML = weights.map(w => `
+      <div class="alloc-segment" style="width:${w.pct}%; background: var(${w.color});" title="${w.label}: ${w.pct}%"></div>
+    `).join(``);
+  }
+  if (grid) {
+    grid.innerHTML = weights.map(w => {
+      const amt = ((cap * w.pct) / 100).toFixed(1);
+      return `
+        <div class="alloc-item" style="border-left: 4px solid var(${w.color});">
+          <div style="display:flex; justify-content:space-between; font-weight:700;">
+            <span>${w.label}</span>
+            <span style="font-family:var(--font-label);">${w.pct}% (${amt}萬)</span>
+          </div>
+          <div style="font-size:0.8rem; color:var(--on-surface-variant); margin-top:2px;">${w.tickers}</div>
+        </div>
+      `;
+    }).join(``);
+  }
+
+  renderSimChart(riskScore, Number(foodCpi));
+  saveAppStateSafe();
+}
+
+function renderSimChart(riskScore, foodCpi) {
+  const canvas = document.getElementById(`simTrajectoryChart`);
+  if (!canvas || typeof Chart === `undefined`) return;
+
+  const qLabels = [`2026 Q2`, `2026 Q3`, `2026 Q4`, `2027 Q1`, `2027 Q2`, `2027 Q3`];
+  const baseLine = [1.8, 2.0, 2.1, 2.2, 2.2, 2.1];
+  const simSeries = [
+    2.1,
+    Number((2.2 + (riskScore / 100) * 1.4).toFixed(2)),
+    Number((2.4 + (riskScore / 100) * 2.1).toFixed(2)),
+    Number((foodCpi * 0.92).toFixed(2)),
+    Number(foodCpi.toFixed(2)),
+    Number((foodCpi * 0.88).toFixed(2))
+  ];
+
+  if (simChartInstance) {
+    simChartInstance.data.datasets[0].data = simSeries;
+    simChartInstance.update();
+    return;
+  }
+
+  simChartInstance = new Chart(canvas, {
+    type: `line`,
+    data: {
+      labels: qLabels,
+      datasets: [
+        {
+          label: `模擬情境：全球食品通膨年增率 (%)`,
+          data: simSeries,
+          borderColor: cssToken(`--data-4`),
+          backgroundColor: cssToken(`--data-4`),
+          borderWidth: 2.5,
+          tension: 0.3,
+          pointRadius: 4
+        },
+        {
+          label: `常態基準線（無斷鏈衝擊）`,
+          data: baseLine,
+          borderColor: cssToken(`--data-context`),
+          borderDash: [5, 4],
+          borderWidth: 2,
+          tension: 0.25,
+          pointRadius: 0
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: `top`, align: `start` }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          suggestedMax: 7.5,
+          ticks: { callback: v => `+${v}%` },
+          grid: { color: cssToken(`--outline-variant`) }
+        },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+}
+
+function resetSimulator(btn) {
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `再點一次確認重設`;
+    setTimeout(() => {
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `重設預設值`;
+      }
+    }, 3500);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `重設預設值`;
+  const prof = document.getElementById(`sim-profile`);
+  const cap = document.getElementById(`sim-capital`);
+  if (prof) prof.value = `balanced`;
+  if (cap) cap.value = 100;
+  loadSimPreset(`perfect`);
+  const msg = document.getElementById(`sim-status-msg`);
+  if (msg) msg.textContent = `已重設為預設「完美風暴基準警戒」參數。`;
+}
+
+function exportSimulationCSV() {
+  const s = appState.sim;
+  const rows = [
+    [`參數項目`, `模擬數值`],
+    [`荷莫茲海峽受阻程度`, `${s.hormuz}%`],
+    [`黑海與歐洲水道癱瘓`, `${s.blacksea}%`],
+    [`強聖嬰強度`, `${s.elnino}/10`],
+    [`農民施肥削減比例`, `${s.cut}%`],
+    [`配置屬性光譜`, s.profile],
+    [`模擬參考資金(萬元)`, `${s.capital}`],
+    [`壓力指數`, (document.getElementById(`sim-risk-score`) || {}).textContent || ``],
+    [`預估2027H1食品通膨`, (document.getElementById(`sim-food-cpi`) || {}).textContent || ``],
+    [`個人追蹤清單`, appState.pinnedTickers.join(`; `)]
+  ];
+  const csv = `\uFEFF` + rows.map(r => r.map(c => `"${String(c).replace(/"/g, `""`)}"`).join(`,`)).join(`\n`);
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: csv,
+      contentType: `text/csv`,
+      encoding: `UTF-8`,
+      filename: `2027-food-crisis-simulation.csv`
+    });
+  }
+  const msg = document.getElementById(`sim-status-msg`);
+  if (msg) msg.textContent = `已匯出 2027-food-crisis-simulation.csv 模擬紀錄。`;
+}
+
+// ==========================================
+// SECTION 05: FAQ ACCORDION
+// ==========================================
+function toggleFaq(idx) {
+  const body = document.getElementById(`faq-body-${idx}`);
+  if (!body) return;
+  const btn = body.previousElementSibling;
+  const isHidden = body.hidden;
+  body.hidden = !isHidden;
+  if (btn) btn.setAttribute(`aria-expanded`, isHidden ? `true` : `false`);
+}
+
+// ==========================================
+// STATE PERSISTENCE & INITIALIZATION
+// ==========================================
+async function saveAppStateSafe() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (e) {
+      // Ignore transient host errors
+    }
+  }
+}
+
+async function initApp() {
+  if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+    lucide.createIcons();
+  }
+
+  // Restore saved state if present
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (saved.corridor && CORRIDORS[saved.corridor]) appState.corridor = saved.corridor;
+        if (typeof saved.chainStage === `number`) appState.chainStage = saved.chainStage;
+        if (saved.statMode) appState.statMode = saved.statMode;
+        if (saved.equityMode) appState.equityMode = saved.equityMode;
+        if (saved.selectedTicker) appState.selectedTicker = saved.selectedTicker;
+        if (Array.isArray(saved.pinnedTickers)) appState.pinnedTickers = saved.pinnedTickers;
+        if (saved.sim && typeof saved.sim === `object`) {
+          appState.sim = Object.assign({}, appState.sim, saved.sim);
+        }
+      }
+    } catch (e) {
+      // Fallback to default state
+    }
+  }
+
+  // Apply restored state to UI
+  initCrisisMap();
+  selectCorridor(appState.corridor);
+  selectChainStage(appState.chainStage);
+  renderMacroChart(appState.statMode);
+  renderEquityChart(appState.equityMode);
+  renderWatchlist();
+  selectAsset(appState.selectedTicker);
+
+  setSimInputs(appState.sim.hormuz, appState.sim.blacksea, appState.sim.elnino, appState.sim.cut);
+  const prof = document.getElementById(`sim-profile`);
+  const cap = document.getElementById(`sim-capital`);
+  if (prof) prof.value = appState.sim.profile || `balanced`;
+  if (cap) cap.value = appState.sim.capital || 100;
+  recomputeSimulation();
+
+  initReveals();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

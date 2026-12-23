@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>借錢自救會：把律師費花在刀口上的《支付命令》決策指南</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Soft semantic washes */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #b37400;
+      --warning-soft: #f9eed2;
+      --error-soft: #fceae8;
+      --secondary-soft: #e8f0f3;
+      --tag-bg: #f5e6c4;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.01em;
+      --label-tracking: 0.06em;
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.03em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      line-height: 1.55;
+      max-width: 65ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Cards & Containers */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.25rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .callout-gold {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Quick Jump Nav Bar */
+    .briefing-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.625rem 1.125rem;
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-toggle.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-accent:hover {
+      background: var(--tag-bg);
+      border-color: var(--tertiary);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+
+    /* Section layouts */
+    .split-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .split-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Interactive SVG Frame */
+    .viz-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .viz-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .interactive-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    /* SVG Element Styling via CSS tokens (no inline hex in body) */
+    .svg-paper { fill: var(--background); }
+    .svg-card { fill: var(--surface-container-low); stroke: var(--outline-variant); stroke-width: 1.5; }
+    .svg-sand { fill: var(--surface-container); }
+    .svg-sand-stroke { fill: var(--surface-container); stroke: var(--outline-variant); stroke-width: 1.5; }
+    .svg-ink { fill: var(--on-surface); }
+    .svg-muted { fill: var(--on-surface-variant); }
+    .svg-slate { fill: var(--secondary); }
+    .svg-gold { fill: var(--primary-container); }
+    .svg-tertiary { fill: var(--tertiary); }
+    .svg-positive { fill: var(--positive); }
+    .svg-positive-soft { fill: var(--positive-soft); }
+    .svg-error { fill: var(--error); }
+    .svg-error-soft { fill: var(--error-soft); }
+    .svg-tag-bg { fill: var(--tag-bg); }
+    .svg-slate-soft { fill: var(--secondary-soft); }
+
+    .svg-line-ink { stroke: var(--on-surface); fill: none; }
+    .svg-line-muted { stroke: var(--outline-variant); fill: none; }
+    .svg-line-slate { stroke: var(--secondary); fill: none; }
+    .svg-line-gold { stroke: var(--data-2); fill: none; }
+    .svg-line-positive { stroke: var(--positive); fill: none; }
+    .svg-line-error { stroke: var(--error); fill: none; }
+    .svg-line-context { stroke: var(--data-context); fill: none; }
+
+    /* Interactive hotspots inside SVGs */
+    .svg-hotspot {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-hotspot:hover {
+      opacity: 0.92;
+    }
+    .svg-beam {
+      transition: transform var(--dur-long) var(--ease-out);
+      transform-origin: 260px 158px;
+    }
+    .svg-beam.tilt-left { transform: rotate(-7deg); }
+    .svg-beam.tilt-balanced { transform: rotate(0deg); }
+    .svg-beam.tilt-right { transform: rotate(8deg); }
+
+    .flow-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .flow-node.dimmed { opacity: 0.35; }
+    .flow-node.active rect.node-box {
+      stroke: var(--secondary);
+      stroke-width: 2.5;
+    }
+    .flow-node.active-error rect.node-box {
+      stroke: var(--error);
+      stroke-width: 2.5;
+    }
+    .flow-node.active-positive rect.node-box {
+      stroke: var(--positive);
+      stroke-width: 2.5;
+    }
+    .flow-path {
+      transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .flow-path.dimmed { opacity: 0.22; }
+
+    /* Evidence Desk Gallery */
+    .evidence-desk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .evidence-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .evidence-card:hover {
+      border-color: var(--secondary);
+      transform: translateY(-2px);
+    }
+    .evidence-card.selected {
+      border-color: var(--on-surface);
+      box-shadow: 0 4px 0 var(--primary-container);
+    }
+    .evidence-card.owned {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .evidence-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      width: fit-content;
+    }
+    .evidence-card.owned .evidence-badge {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    /* Evidence Meter Bar */
+    .meter-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Tags & Chips */
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+    }
+    .status-tag.positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .status-tag.error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+    .status-tag.slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    /* Strategy Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    table.dossier-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    table.dossier-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.dossier-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.dossier-table tbody tr.is-highlighted {
+      background: var(--warning-soft);
+    }
+    .num-col {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Simulator Form Controls */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .field-hint {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .input-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    input[type="number"], select {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: 2rem;
+    }
+    input[type="range"] {
+      flex: 1 1 180px;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Checklist items */
+    .checklist {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      border-color: var(--secondary);
+    }
+    .check-item.checked {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0;
+      accent-color: var(--positive);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      min-height: 320px;
+      width: 100%;
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Inline Notification */
+    .inline-status {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--positive);
+      min-height: 1.4em;
+    }
+
+    /* Container query adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 460px) {
+      .inspector-inner {
+        grid-template-columns: 160px minmax(0, 1fr);
+      }
+    }
+    @container (max-width: 459px) {
+      .inspector-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+    .inspector-inner {
+      display: grid;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 820px) {
+      .split-hero,
+      .split-editorial,
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card, .viz-frame {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- ==================== HERO & CORE THESIS ==================== -->
+    <header class="hero-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">LEGAL BRIEFING</span>
+          <span class="dossier-meta">《民事訴訟法》第508條 · 債務追償與法律費用配置指南</span>
+        </div>
+        <span class="dossier-meta" id="saved-status-badge">進度自動同步</span>
+      </div>
+
+      <h1 class="title">借錢自救會：律師費不要省，但也別亂花。</h1>
+      <p class="standfirst">錢已經不夠用了，更不能把剩下的錢花錯地方——先釐清證據、法律關係、時效與管轄，再決定是走 500 元「支付命令」，還是讓律師把關關鍵防線。</p>
+
+      <nav class="briefing-nav" aria-label="章節快速導覽">
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-procedure')">
+          <span class="index-num">01</span> 支付命令與流程沙盤
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-evidence')">
+          <span class="index-num">02</span> 證據檢視桌（互動圖鑑）
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-dashboard')">
+          <span class="index-num">03</span> 策略模式資訊主頁
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-simulator')">
+          <span class="index-num">04</span> 情境模擬計算機與追蹤器
+        </button>
+      </nav>
+
+      <div class="split-hero">
+        <div class="prose-col">
+          <p class="prose">很多人被欠錢之後，第一個念頭往往是：「我現在都沒錢了，哪還有錢請律師？」但實務上真正讓債權人陷入困境的，常常不是「有沒有請律師」，而是<strong>你花了律師費，卻沒有花在真正需要的地方</strong>——或是為了省小錢自己亂寄存證信函、亂提告、錯過時效，最後花更多錢補救。</p>
+          <p class="prose">法律真正有價值的地方，不一定是把官司打得多漂亮，而是知道：<strong>「現在這個階段，我到底應該走哪一條路？」</strong>有些案件，500 元的支付命令程序就可以先處理；有些案件，則需要律師協助整理證據、確認請求權、判斷時效，甚至直接進入民事訴訟。</p>
+
+          <div class="callout-gold" style="margin-top: var(--space-lg);">
+            <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+              <span class="status-tag">核心原則</span>
+              <strong>點擊右側互動天平圖，切換三種常見法律花費模式</strong>
+            </div>
+            <p class="prose" id="balance-insight-text" style="font-size: 0.95rem;">目前檢視：<strong>精準配置策略</strong>。先以「四大關鍵問題」診斷債權體質，證據明確且無高風險時，善用新台幣 500 元支付命令低成本啟動；有爭議或時效疑慮時，把律師費精準投入前期診斷與訴訟布局。</p>
+          </div>
+        </div>
+
+        <!-- Interactive SVG 1: Legal Allocation Scale Illustration -->
+        <div class="viz-frame" aria-label="法律費用配置互動圖解">
+          <div class="viz-caption">
+            <span>互動圖解 · 點擊天平兩端或按鈕比較路線</span>
+            <span id="balance-mode-label" class="status-tag slate">精準配置模式</span>
+          </div>
+
+          <svg id="svg-scale-balance" class="interactive-svg" viewBox="0 0 520 300" role="img" aria-label="律師費與支付命令決策天平插圖">
+            <!-- Blueprint background grid -->
+            <rect x="0" y="0" width="520" height="300" rx="6" class="svg-paper" />
+            <line x1="20" y1="60" x2="500" y2="60" class="svg-line-muted" stroke-dasharray="3 4" stroke-width="1" />
+            <line x1="20" y1="140" x2="500" y2="140" class="svg-line-muted" stroke-dasharray="3 4" stroke-width="1" />
+            <line x1="20" y1="220" x2="500" y2="220" class="svg-line-muted" stroke-dasharray="3 4" stroke-width="1" />
+
+            <!-- Fulcrum Pillar -->
+            <polygon points="242,265 278,265 266,162 254,162" class="svg-sand-stroke" />
+            <rect x="200" y="265" width="120" height="12" rx="2" class="svg-ink" />
+            <circle cx="260" cy="158" r="11" class="svg-gold" stroke="var(--on-surface)" stroke-width="2" />
+            <circle cx="260" cy="158" r="4" class="svg-ink" />
+
+            <!-- Tilting Beam Group -->
+            <g id="scale-beam-group" class="svg-beam tilt-balanced">
+              <line x1="88" y1="158" x2="432" y2="158" class="svg-line-ink" stroke-width="4" stroke-linecap="round" />
+
+              <!-- Left Hotspot: 500元支付命令 -->
+              <g class="svg-hotspot" onclick="setScaleMode('smart')" tabindex="0" role="button" aria-label="檢視 500 元支付命令路徑">
+                <line x1="108" y1="158" x2="80" y2="210" class="svg-line-slate" stroke-width="1.5" />
+                <line x1="108" y1="158" x2="136" y2="210" class="svg-line-slate" stroke-width="1.5" />
+                <rect x="44" y="198" width="128" height="62" rx="4" class="svg-card" />
+                <!-- Stamp Icon inside SVG -->
+                <rect x="54" y="208" width="38" height="40" rx="2" class="svg-slate-soft" stroke="var(--secondary)" stroke-width="1.2" />
+                <text x="73" y="226" text-anchor="middle" font-size="11" font-weight="700" class="svg-slate">500</text>
+                <text x="73" y="241" text-anchor="middle" font-size="9" font-weight="600" class="svg-slate">NTD</text>
+                <text x="102" y="222" font-size="12" font-weight="700" class="svg-ink">支付命令</text>
+                <text x="102" y="238" font-size="10" class="svg-muted">第508條 · 快</text>
+                <text x="102" y="251" font-size="10" class="svg-positive">先試探與施壓</text>
+              </g>
+
+              <!-- Right Hotspot: 律師審閱與訴訟規劃 -->
+              <g class="svg-hotspot" onclick="setScaleMode('lawyer')" tabindex="0" role="button" aria-label="檢視律師事前診斷路徑">
+                <line x1="412" y1="158" x2="384" y2="210" class="svg-line-ink" stroke-width="1.5" />
+                <line x1="412" y1="158" x2="440" y2="210" class="svg-line-ink" stroke-width="1.5" />
+                <rect x="348" y="198" width="128" height="62" rx="4" class="svg-card" />
+                <!-- Magnifier & Dossier SVG -->
+                <circle cx="372" cy="224" r="13" class="svg-tag-bg" stroke="var(--tertiary)" stroke-width="1.5" />
+                <line x1="381" y1="234" x2="389" y2="243" class="svg-line-ink" stroke-width="2.5" stroke-linecap="round" />
+                <text x="398" y="222" font-size="12" font-weight="700" class="svg-ink">律師診斷</text>
+                <text x="398" y="238" font-size="10" class="svg-muted">證據 / 時效</text>
+                <text x="398" y="251" font-size="10" class="svg-tertiary">異議轉訴訟預案</text>
+              </g>
+            </g>
+
+            <!-- Top Interactive Center Card: 盲目DIY陷阱 -->
+            <g class="svg-hotspot" onclick="setScaleMode('blind')" tabindex="0" role="button" aria-label="檢視盲目省錢或亂花錢風險">
+              <rect x="168" y="24" width="184" height="72" rx="4" class="svg-card" />
+              <rect x="168" y="24" width="184" height="8" rx="2" class="svg-gold" />
+              <text x="260" y="50" text-anchor="middle" font-size="12" font-weight="700" class="svg-ink">關鍵分水嶺：先釐清四件事</text>
+              <text x="260" y="68" text-anchor="middle" font-size="10.5" class="svg-muted">證據 · 法律關係 · 時效 · 管轄</text>
+              <text x="260" y="85" text-anchor="middle" font-size="10" font-weight="600" class="svg-error">點此比較：盲目DIY的補救代價</text>
+            </g>
+            <line x1="260" y1="96" x2="260" y2="147" class="svg-line-gold" stroke-width="2" stroke-dasharray="4 3" />
+          </svg>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-toggle active" id="scale-btn-smart" onclick="setScaleMode('smart')">精準配置（平衡模式）</button>
+            <button type="button" class="btn btn-secondary btn-toggle" id="scale-btn-lawyer" onclick="setScaleMode('lawyer')">高爭議需律師把關</button>
+            <button type="button" class="btn btn-secondary btn-toggle" id="scale-btn-blind" onclick="setScaleMode('blind')">盲目省錢／亂提告代價</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== SECTION 01: PROCEDURE & INTERACTIVE FLOW ==================== -->
+    <section id="sec-procedure" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · PROCEDURE</span>
+          <span class="dossier-meta">互動式流程沙盤 · 支付命令怎麼走、哪裡會卡關</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">支付命令不是拿到就贏了：從 500 元聲請到「確定」或「轉入訴訟」的關鍵分支</h2>
+      <p class="standfirst">依照《民事訴訟法》第 508 條，對於一定數量的金錢、代替物或有價證券請求，可請法院通知對方「你欠人家的錢，請你還」。但核發之後對方是否提出異議，決定了接下來是直接查封扣押，還是進入完整官司。</p>
+
+      <div class="split-editorial" style="margin-top: var(--space-lg);">
+        <!-- Interactive SVG 2: Procedural Decision Sandbox -->
+        <div class="viz-frame">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: space-between; align-items: center;">
+            <span class="dossier-meta">沙盤開關 · 切換情境觀看法律路徑變化</span>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+              <button type="button" class="btn btn-secondary btn-toggle active" id="flow-btn-clean" onclick="setFlowScenario('clean')">情境 A：程序無誤＋對方未異議</button>
+              <button type="button" class="btn btn-secondary btn-toggle" id="flow-btn-objection" onclick="setFlowScenario('objection')">情境 B：對方依法提出異議</button>
+              <button type="button" class="btn btn-secondary btn-toggle" id="flow-btn-flaw" onclick="setFlowScenario('flaw')">情境 C：隨便丟法院／證據不足</button>
+            </div>
+          </div>
+
+          <svg id="svg-flow-map" class="interactive-svg" viewBox="0 0 640 390" role="img" aria-label="支付命令與民事訴訟分岐流程互動圖">
+            <rect x="0" y="0" width="640" height="390" rx="6" class="svg-paper" />
+
+            <!-- Connection Paths -->
+            <!-- Start -> Check -->
+            <path id="path-1-2" d="M 150 75 L 215 75" class="flow-path svg-line-slate" stroke-width="3" />
+            <!-- Check -> Court 500 -->
+            <path id="path-2-3" d="M 385 75 L 445 75" class="flow-path svg-line-slate" stroke-width="3" />
+            <!-- Check -> Flaw Trap -->
+            <path id="path-2-flaw" d="M 300 115 L 300 175 L 145 175 L 145 215" class="flow-path svg-line-error" stroke-width="2.5" stroke-dasharray="5 4" />
+            <!-- Court 500 -> Decision Fork -->
+            <path id="path-3-fork" d="M 530 115 L 530 175 L 430 175" class="flow-path svg-line-slate" stroke-width="3" />
+            <!-- Fork -> Positive Execution -->
+            <path id="path-fork-exec" d="M 430 175 L 430 220" class="flow-path svg-line-positive" stroke-width="3" />
+            <!-- Fork -> Objection Litigation -->
+            <path id="path-fork-lit" d="M 430 175 L 560 175 L 560 220" class="flow-path svg-line-gold" stroke-width="3" />
+            <!-- Execution -> Final Asset Recovery -->
+            <path id="path-exec-end" d="M 405 292 L 405 325" class="flow-path svg-line-positive" stroke-width="3" />
+            <!-- Litigation -> Final Court Battle -->
+            <path id="path-lit-end" d="M 555 292 L 555 325" class="flow-path svg-line-gold" stroke-width="3" />
+
+            <!-- Node 1: 準備書狀與證據 -->
+            <g id="fnode-1" class="flow-node active" onclick="inspectFlowNode(1)" tabindex="0" role="button">
+              <rect x="20" y="35" width="130" height="80" rx="4" class="node-box svg-card" />
+              <rect x="20" y="35" width="130" height="20" rx="2" class="svg-sand" />
+              <text x="30" y="49" font-size="10" font-weight="700" class="svg-slate">STEP 01</text>
+              <text x="85" y="76" text-anchor="middle" font-size="12.5" font-weight="700" class="svg-ink">準備聲請書狀</text>
+              <text x="85" y="95" text-anchor="middle" font-size="10.5" class="svg-muted">借據·契約·發票·匯款</text>
+            </g>
+
+            <!-- Node 2: 管轄與時效檢核閘門 -->
+            <g id="fnode-2" class="flow-node active" onclick="inspectFlowNode(2)" tabindex="0" role="button">
+              <rect x="215" y="35" width="170" height="80" rx="4" class="node-box svg-card" />
+              <rect x="215" y="35" width="170" height="20" rx="2" class="svg-tag-bg" />
+              <text x="225" y="49" font-size="10" font-weight="700" class="svg-tertiary">STEP 02 · 關鍵守門</text>
+              <text x="300" y="75" text-anchor="middle" font-size="12.5" font-weight="700" class="svg-ink">確認管轄權與時效</text>
+              <text x="300" y="95" text-anchor="middle" font-size="10.5" class="svg-muted">債務人住所·債權性質</text>
+            </g>
+
+            <!-- Node 3: 繳納500元向法院聲請 -->
+            <g id="fnode-3" class="flow-node active" onclick="inspectFlowNode(3)" tabindex="0" role="button">
+              <rect x="445" y="35" width="175" height="80" rx="4" class="node-box svg-card" />
+              <rect x="445" y="35" width="175" height="20" rx="2" class="svg-slate-soft" />
+              <text x="455" y="49" font-size="10" font-weight="700" class="svg-slate">STEP 03 · 第508條</text>
+              <text x="532" y="75" text-anchor="middle" font-size="12.5" font-weight="700" class="svg-ink">繳費 NT$500 核發</text>
+              <text x="532" y="95" text-anchor="middle" font-size="10.5" class="svg-muted">法院通知對方還錢</text>
+            </g>
+
+            <!-- Node Flaw: 隨便找法院/證據不足 -->
+            <g id="fnode-flaw" class="flow-node dimmed" onclick="inspectFlowNode(6)" tabindex="0" role="button">
+              <rect x="40" y="215" width="210" height="88" rx="4" class="node-box svg-error-soft" stroke="var(--error)" stroke-width="1.5" />
+              <text x="145" y="242" text-anchor="middle" font-size="12.5" font-weight="700" class="svg-error">程序瑕疵／時效補救陷阱</text>
+              <text x="145" y="262" text-anchor="middle" font-size="10.5" class="svg-ink">管轄錯誤或證據不足遭駁回</text>
+              <text x="145" y="280" text-anchor="middle" font-size="10.5" class="svg-muted">亂寄函、拖延反致花更多錢補救</text>
+            </g>
+
+            <!-- Node 4A: 法定期間未異議 -->
+            <g id="fnode-4a" class="flow-node active-positive" onclick="inspectFlowNode(4)" tabindex="0" role="button">
+              <rect x="315" y="220" width="160" height="72" rx="4" class="node-box svg-positive-soft" stroke="var(--positive)" stroke-width="2" />
+              <text x="395" y="245" text-anchor="middle" font-size="12" font-weight="700" class="svg-positive">法定期間未異議</text>
+              <text x="395" y="265" text-anchor="middle" font-size="10.5" class="svg-ink">支付命令確定</text>
+              <text x="395" y="281" text-anchor="middle" font-size="10" class="svg-muted">取得執行名義</text>
+            </g>
+
+            <!-- Node 5A: 強制執行 -->
+            <g id="fnode-5a" class="flow-node active-positive" onclick="inspectFlowNode(4)" tabindex="0" role="button">
+              <rect x="315" y="325" width="160" height="48" rx="4" class="node-box svg-card" stroke="var(--positive)" stroke-width="1.5" />
+              <text x="395" y="347" text-anchor="middle" font-size="12" font-weight="700" class="svg-positive">聲請查封、扣押</text>
+              <text x="395" y="363" text-anchor="middle" font-size="10" class="svg-muted">進入強制執行程序</text>
+            </g>
+
+            <!-- Node 4B: 債務人提出異議 -->
+            <g id="fnode-4b" class="flow-node dimmed" onclick="inspectFlowNode(5)" tabindex="0" role="button">
+              <rect x="490" y="220" width="135" height="72" rx="4" class="node-box svg-tag-bg" stroke="var(--data-2)" stroke-width="1.5" />
+              <text x="557" y="245" text-anchor="middle" font-size="12" font-weight="700" class="svg-tertiary">債務人依法異議</text>
+              <text x="557" y="265" text-anchor="middle" font-size="10.5" class="svg-ink">命令無法直接執行</text>
+              <text x="557" y="281" text-anchor="middle" font-size="10" class="svg-muted">無需附理由即可異議</text>
+            </g>
+
+            <!-- Node 5B: 轉入民事訴訟 -->
+            <g id="fnode-5b" class="flow-node dimmed" onclick="inspectFlowNode(5)" tabindex="0" role="button">
+              <rect x="490" y="325" width="135" height="48" rx="4" class="node-box svg-card" stroke="var(--data-2)" stroke-width="1.5" />
+              <text x="557" y="347" text-anchor="middle" font-size="12" font-weight="700" class="svg-tertiary">轉入民事訴訟程序</text>
+              <text x="557" y="363" text-anchor="middle" font-size="10" class="svg-muted">實質審理·律師關鍵場域</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Adjacent Node Detail Dossier -->
+        <aside class="aside-box" id="flow-detail-panel" aria-live="polite">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <span class="status-tag positive" id="flow-detail-tag">路徑說明 · 情境 A</span>
+            <span class="dossier-meta">點選左側任一節點查看細節</span>
+          </div>
+          <h3 class="subhead" id="flow-detail-title">低成本快速通道：500 元支付命令確定與強制執行</h3>
+          <p class="prose" id="flow-detail-body" style="margin-top: var(--space-sm); font-size: 0.96rem;">當你手上有借據、匯款紀錄等明確證據，且向有管轄權的法院繳納一般聲請費 500 元後，只要法院核發支付命令，而債務人在法定期間內<strong>沒有提出異議</strong>，支付命令即告確定。債權人可直接以確定後的支付命令作為強制執行依據，進一步向法院聲請查封、扣押對方財產，省去漫長民事官司。</p>
+          <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--outline-variant);">
+            <div style="font-weight: 700; font-size: 0.875rem; color: var(--secondary); margin-bottom: var(--space-xs);">本階段自救提醒</div>
+            <p class="prose" id="flow-detail-tip" style="font-size: 0.9rem; color: var(--on-surface-variant);">支付命令最大的價值在於「快且便宜」，適合證據明確、金額確定、債務人未必會正面應戰的案件先進行低成本施壓。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02: INTERACTIVE ILLUSTRATED EVIDENCE DESK ==================== -->
+    <section id="sec-evidence" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · EVIDENCE DESK</span>
+          <span class="dossier-meta">深度圖片互動 · 檢視五類關鍵債權文件</span>
+        </div>
+        <span class="dossier-meta" id="evidence-count-readout">目前持有證據：0 / 5 項</span>
+      </div>
+
+      <h2 class="section-title">證據檢視桌：點開手上的文件圖鑑，測試你的債權證據夠不夠力</h2>
+      <p class="standfirst">聲請支付命令並非「資料丟進法院就好」。點擊下方五張手繪證據憑證，檢視每一類文件在實務上能證明什麼、常有哪些法律關係盲點，並標記你目前手上已掌握的項目。</p>
+
+      <!-- 5 Interactive Illustrated SVG Document Cards -->
+      <div class="evidence-desk-grid" style="margin-top: var(--space-lg);">
+
+        <!-- Card 1: 借據 -->
+        <div class="evidence-card selected" id="ev-card-iou" onclick="selectEvidence('iou')" tabindex="0" role="button" aria-label="檢視借據證據圖鑑">
+          <svg viewBox="0 0 180 118" class="interactive-svg" aria-hidden="true">
+            <rect x="4" y="4" width="172" height="110" rx="4" class="svg-paper" stroke="var(--outline-variant)" stroke-width="1.2" />
+            <rect x="16" y="14" width="52" height="16" rx="2" class="svg-tag-bg" />
+            <text x="42" y="26" text-anchor="middle" font-size="10" font-weight="700" class="svg-tertiary">IOU · 借據</text>
+            <line x1="16" y1="42" x2="156" y2="42" class="svg-line-ink" stroke-width="1.5" />
+            <line x1="16" y1="56" x2="132" y2="56" class="svg-line-muted" stroke-width="2" />
+            <line x1="16" y1="68" x2="112" y2="68" class="svg-line-muted" stroke-width="2" />
+            <!-- Signature & Red Seal -->
+            <path d="M 20 92 Q 36 78 48 90 T 76 86" class="svg-line-slate" stroke-width="2" />
+            <rect x="122" y="74" width="28" height="28" rx="3" class="svg-error-soft" stroke="var(--error)" stroke-width="1.5" />
+            <text x="136" y="92" text-anchor="middle" font-size="10" font-weight="700" class="svg-error">印鑑</text>
+          </svg>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong>01 · 借據</strong>
+            <span class="evidence-badge" id="ev-badge-iou">點擊檢視</span>
+          </div>
+        </div>
+
+        <!-- Card 2: 借款契約 -->
+        <div class="evidence-card" id="ev-card-contract" onclick="selectEvidence('contract')" tabindex="0" role="button" aria-label="檢視借款契約證據圖鑑">
+          <svg viewBox="0 0 180 118" class="interactive-svg" aria-hidden="true">
+            <rect x="12" y="8" width="160" height="104" rx="3" class="svg-sand-stroke" />
+            <rect x="6" y="4" width="160" height="104" rx="3" class="svg-paper" stroke="var(--outline-variant)" stroke-width="1.2" />
+            <rect x="6" y="4" width="160" height="22" rx="2" class="svg-slate-soft" />
+            <text x="86" y="19" text-anchor="middle" font-size="10.5" font-weight="700" class="svg-slate">正式借款契約書</text>
+            <text x="18" y="42" font-size="9" font-weight="700" class="svg-ink">第一條 借款金額與清償期</text>
+            <line x1="18" y1="50" x2="150" y2="50" class="svg-line-muted" stroke-width="2" />
+            <text x="18" y="66" font-size="9" font-weight="700" class="svg-ink">第二條 利息與違約條款</text>
+            <line x1="18" y1="74" x2="140" y2="74" class="svg-line-muted" stroke-width="2" />
+            <rect x="18" y="84" width="56" height="16" rx="2" class="svg-sand" />
+            <rect x="94" y="84" width="56" height="16" rx="2" class="svg-sand" />
+            <text x="46" y="95" text-anchor="middle" font-size="8.5" class="svg-muted">貸與人簽章</text>
+            <text x="122" y="95" text-anchor="middle" font-size="8.5" class="svg-muted">借用人簽章</text>
+          </svg>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong>02 · 借款契約</strong>
+            <span class="evidence-badge" id="ev-badge-contract">點擊檢視</span>
+          </div>
+        </div>
+
+        <!-- Card 3: 發票 -->
+        <div class="evidence-card" id="ev-card-invoice" onclick="selectEvidence('invoice')" tabindex="0" role="button" aria-label="檢視發票證據圖鑑">
+          <svg viewBox="0 0 180 118" class="interactive-svg" aria-hidden="true">
+            <rect x="18" y="4" width="144" height="110" rx="2" class="svg-paper" stroke="var(--outline-variant)" stroke-width="1.2" />
+            <rect x="18" y="4" width="144" height="18" class="svg-gold" />
+            <text x="90" y="16" text-anchor="middle" font-size="9.5" font-weight="700" class="svg-ink">統一發票 / 商業請款單</text>
+            <rect x="28" y="30" width="124" height="44" fill="none" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="28" y1="45" x2="152" y2="45" class="svg-line-muted" stroke-width="1" />
+            <line x1="106" y1="30" x2="106" y2="74" class="svg-line-muted" stroke-width="1" />
+            <text x="34" y="40" font-size="8" class="svg-muted">品名摘要</text>
+            <text x="112" y="40" font-size="8" class="svg-muted">金額</text>
+            <line x1="34" y1="58" x2="94" y2="58" class="svg-line-ink" stroke-width="1.5" />
+            <text x="114" y="61" font-size="9" font-weight="700" class="svg-slate">$85,000</text>
+            <circle cx="132" cy="92" r="14" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3 2" />
+            <text x="132" y="95" text-anchor="middle" font-size="7.5" font-weight="700" class="svg-slate">公司章</text>
+          </svg>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong>03 · 發票</strong>
+            <span class="evidence-badge" id="ev-badge-invoice">點擊檢視</span>
+          </div>
+        </div>
+
+        <!-- Card 4: 匯款紀錄 -->
+        <div class="evidence-card" id="ev-card-transfer" onclick="selectEvidence('transfer')" tabindex="0" role="button" aria-label="檢視匯款紀錄證據圖鑑">
+          <svg viewBox="0 0 180 118" class="interactive-svg" aria-hidden="true">
+            <rect x="6" y="8" width="168" height="102" rx="4" class="svg-paper" stroke="var(--outline-variant)" stroke-width="1.2" />
+            <text x="18" y="26" font-size="9.5" font-weight="700" class="svg-slate">BANK TRANSFER · 匯款明細</text>
+            <rect x="18" y="36" width="54" height="28" rx="3" class="svg-sand" />
+            <text x="45" y="54" text-anchor="middle" font-size="9" font-weight="700" class="svg-ink">債權人帳戶</text>
+            <path d="M 76 50 L 104 50" class="svg-line-positive" stroke-width="2.5" />
+            <polygon points="102,45 110,50 102,55" class="svg-positive" />
+            <rect x="112" y="36" width="52" height="28" rx="3" class="svg-positive-soft" stroke="var(--positive)" stroke-width="1" />
+            <text x="138" y="54" text-anchor="middle" font-size="9" font-weight="700" class="svg-positive">債務人帳戶</text>
+            <line x1="18" y1="78" x2="162" y2="78" class="svg-line-muted" stroke-width="1" stroke-dasharray="2 2" />
+            <text x="18" y="96" font-size="9" class="svg-muted">金流交付事實明確，仍需配合借貸合意</text>
+          </svg>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong>04 · 匯款紀錄</strong>
+            <span class="evidence-badge" id="ev-badge-transfer">點擊檢視</span>
+          </div>
+        </div>
+
+        <!-- Card 5: 其他佐證 -->
+        <div class="evidence-card" id="ev-card-other" onclick="selectEvidence('other')" tabindex="0" role="button" aria-label="檢視其他佐證證據圖鑑">
+          <svg viewBox="0 0 180 118" class="interactive-svg" aria-hidden="true">
+            <rect x="28" y="4" width="124" height="110" rx="10" class="svg-sand-stroke" />
+            <rect x="36" y="14" width="108" height="90" rx="4" class="svg-paper" />
+            <rect x="44" y="24" width="68" height="22" rx="4" class="svg-slate-soft" />
+            <text x="50" y="38" font-size="8.5" class="svg-slate">上次借的20萬何時還?</text>
+            <rect x="64" y="54" width="72" height="26" rx="4" class="svg-tag-bg" />
+            <text x="70" y="69" font-size="8.5" font-weight="700" class="svg-tertiary">下個月發薪先還一半</text>
+            <text x="90" y="96" text-anchor="middle" font-size="8" class="svg-muted">對話紀錄·對帳單·承認訊息</text>
+          </svg>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong>05 · 其他佐證</strong>
+            <span class="evidence-badge" id="ev-badge-other">點擊檢視</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Magnified Evidence Inspector + Readiness Meter -->
+      <div class="card-wrapper" style="margin-top: var(--space-lg);">
+        <div class="figure-card">
+          <div class="inspector-inner">
+            <div style="background: var(--surface-container); border-radius: var(--rounded); padding: var(--space-md); text-align: center;">
+              <div class="dossier-meta">已選憑證</div>
+              <div id="ev-inspector-code" style="font-family: var(--font-headline); font-size: 2rem; font-weight: 700; color: var(--secondary); margin: var(--space-xs) 0;">01</div>
+              <button type="button" class="btn btn-primary" id="ev-toggle-own-btn" onclick="toggleCurrentEvidenceOwned()" style="width: 100%; font-size: 0.875rem;">
+                標記為「我手上有此資料」
+              </button>
+            </div>
+
+            <div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+                <h3 class="subhead" id="ev-inspector-title">借據：直接證明借貸意思表示與金額</h3>
+                <span class="status-tag slate" id="ev-inspector-weight">核心直接證據</span>
+              </div>
+              <p class="prose" id="ev-inspector-desc" style="font-size: 0.96rem;">手寫或列印的借據，若明確記載借款人姓名、借款金額、日期及簽章，是最直觀能向法院釋明債權存在的憑證。</p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-md); margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--outline-variant);">
+                <div>
+                  <div style="font-size: 0.8125rem; font-weight: 700; color: var(--error); margin-bottom: 2px;">常見盲點與風險</div>
+                  <p id="ev-inspector-pitfall" style="margin: 0; font-size: 0.88rem; color: var(--on-surface-variant);">若只有借據但缺乏實際交付金錢（如現金交付無見證或無匯款單），一旦對方異議進入訴訟，對方常抗辯「未實際收到款項」。</p>
+                </div>
+                <div>
+                  <div style="font-size: 0.8125rem; font-weight: 700; color: var(--secondary); margin-bottom: 2px;">律師把關重點</div>
+                  <p id="ev-inspector-lawyer" style="margin: 0; font-size: 0.88rem; color: var(--on-surface-variant);">協助確認簽名真實性、還款期限起算的請求權時效，以及補強交付資金的間接證據。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Evidence Readiness Meter -->
+          <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--outline-variant);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs); flex-wrap: wrap; gap: var(--space-xs);">
+              <strong style="font-size: 0.9375rem;">證據完備度即時診斷</strong>
+              <span id="ev-readiness-label" class="status-tag">尚未選取持有資料 — 點擊上方按鈕標記你的現有憑證</span>
+            </div>
+            <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ev-meter-bar-wrap">
+              <div class="meter-fill" id="ev-meter-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: INFO DASHBOARD & PATTERN EXPLORER ==================== -->
+    <section id="sec-dashboard" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · PATTERN DASHBOARD</span>
+          <span class="dossier-meta">資訊主頁 · 核心指標與策略模式比較</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">資訊主頁：看懂「500 元支付命令」與「民事訴訟、專家診斷」的結構性差異</h2>
+      <p class="standfirst">不是每一個欠錢案件都需要花大錢打官司，但也並非所有案件都適合直接靠自己聲請。透過下方指標與策略比較圖表，看清每種路線的資源配置模式。</p>
+
+      <!-- 4 Key Figures grounded in source -->
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <div class="figure-card">
+          <div class="dossier-meta">法定一般聲請費</div>
+          <div class="value">NT$ 500</div>
+          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">相較完整民事訴訟裁判費與律師委任費，初期門檻極低。</p>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">法律依據條文</div>
+          <div class="value">第 508 條</div>
+          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">《民事訴訟法》規範金錢、代替物或有價證券之確定請求。</p>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">聲請前必問檢核</div>
+          <div class="value">4 大核心</div>
+          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">證據足夠嗎？法律關係？有無逾越時效？管轄與異議預案？</p>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">核發後雙軌結果</div>
+          <div class="value">確定 vs. 異議</div>
+          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">未異議即可強制執行；依法提出異議即轉入民事訴訟程序。</p>
+        </div>
+      </div>
+
+      <!-- Filterable Chart + Strategy Pattern Matrix -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="subhead">四種債務處理路線：成本、時間與誤判風險模式比較</h3>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+              依本文法律程序架構整理之相對模式評估（0–10 分示意指標，反映費用負擔、時間消耗與程序出錯風險，非個案統計值）。
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);" role="group" aria-label="篩選策略類型">
+            <button type="button" class="btn btn-secondary btn-toggle active" id="dash-filter-all" onclick="filterDashboard('all')">全部顯示</button>
+            <button type="button" class="btn btn-secondary btn-toggle" id="dash-filter-efficient" onclick="filterDashboard('efficient')">高效低耗路線</button>
+            <button type="button" class="btn btn-secondary btn-toggle" id="dash-filter-complex" onclick="filterDashboard('complex')">高爭議與錯誤警示</button>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="strategyChart" aria-label="債務追償策略多維度比較圖"></canvas>
+        </div>
+      </div>
+
+      <!-- Structured Comparison Table -->
+      <div class="table-wrap" style="margin-top: var(--space-lg);">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>處理路徑</th>
+              <th>初期現金成本</th>
+              <th>程序速度</th>
+              <th>適用情境與前提</th>
+              <th>潛在陷阱／律師價值點</th>
+            </tr>
+          </thead>
+          <tbody id="strategy-table-body">
+            <tr data-cat="efficient">
+              <td><strong>500 元支付命令（自辦或審閱後送件）</strong></td>
+              <td class="num-col">NT$ 500 起</td>
+              <td>快（無須開庭辯論）</td>
+              <td>金額確定、借據或匯款證據清楚、已確認管轄法院</td>
+              <td>若對方依法提出異議，案件直接進入後續訴訟，事前須有心理與證據準備</td>
+            </tr>
+            <tr data-cat="efficient">
+              <td><strong>律師前置診斷＋精準程序</strong></td>
+              <td class="num-col">單次諮詢／書狀費</td>
+              <td>中快（避免走錯路）</td>
+              <td>只有匯款紀錄（法律關係不明）、接近時效邊緣、不確定管轄權</td>
+              <td>花小筆專業費先鎖定時效與請求權基礎，防止程序失敗造成不可逆損失</td>
+            </tr>
+            <tr data-cat="complex">
+              <td><strong>直接進入完整民事訴訟</strong></td>
+              <td class="num-col">依標的額計算裁判費＋律師費</td>
+              <td>較長（需言詞辯論）</td>
+              <td>債務人已明確否認債權、金額或利息爭執大、請求權複雜</td>
+              <td>程序較繁複，律師專業攻防與舉證責任配置價值最高之階段</td>
+            </tr>
+            <tr data-cat="complex">
+              <td><strong>盲目 DIY（亂寄函／亂提告／拖過時效）</strong></td>
+              <td class="num-col">看似省錢，實則補救成本高</td>
+              <td>反覆拖延</td>
+              <td>想省律師費卻未查明管轄、時效或證據鏈即貿然發動法律程序</td>
+              <td>容易打草驚蛇、管轄錯誤遭駁回或超過請求權時效，後續花更多錢補救</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04: INTERACTIVE SCENARIO SIMULATOR & TRACKER ==================== -->
+    <section id="sec-simulator" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · SIMULATOR & TRACKER</span>
+          <span class="dossier-meta">互動式情境計算機 · 測試你的案件與費用配置</span>
+        </div>
+        <span class="dossier-meta">狀態將自動保存</span>
+      </div>
+
+      <h2 class="section-title">情境測試計算機：這筆錢值得怎麼花？先跑一遍你的案件條件</h2>
+      <p class="standfirst">先點選一個貼近你現況的預設情境，或手動調整請求金額、四大檢核進度與對方異議機率，即時檢視建議採取的步驟與資金配置警示。</p>
+
+      <!-- Presets -->
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); align-items: center;">
+        <span class="dossier-meta" style="font-weight: 700;">快速載入常見情境：</span>
+        <button type="button" class="btn btn-secondary" onclick="applyPreset('clear')">親友借款有借據＋匯款（15萬）</button>
+        <button type="button" class="btn btn-secondary" onclick="applyPreset('transferOnly')">只有轉帳紀錄、拖欠將近時效（30萬）</button>
+        <button type="button" class="btn btn-secondary" onclick="applyPreset('objectionHigh')">貨款糾紛有發票、對方揚言異議（50萬）</button>
+        <button type="button" class="btn btn-secondary" onclick="applyPreset('smallUrgent')">小額借款資料齊全想低成本催收（5萬）</button>
+      </div>
+
+      <div class="sim-grid" style="margin-top: var(--space-lg);">
+        <!-- Left Column: Inputs & 4-Point Self-Check Tracker -->
+        <div class="figure-card" style="display: grid; gap: var(--space-lg);">
+          <div class="field-group">
+            <label for="sim-amount-num" class="field-label">
+              <span>1. 債權請求金額（新台幣）</span>
+              <span class="dossier-meta" id="sim-amount-tier">中額債權</span>
+            </label>
+            <div class="input-row">
+              <input type="range" id="sim-amount-slider" min="10000" max="2000000" step="10000" value="150000" oninput="syncAmountFromSlider(this.value)" aria-label="債權金額滑桿">
+              <input type="number" id="sim-amount-num" min="1000" max="50000000" step="5000" value="150000" oninput="syncAmountFromNumber(this.value)" style="width: 150px;">
+            </div>
+            <span class="field-hint">無論金額大小，一般支付命令聲請費目前為新台幣 500 元；若轉入訴訟則依訴訟標的額計算。</span>
+          </div>
+
+          <div class="field-group">
+            <label for="sim-objection" class="field-label">2. 預估債務人收到法院命令後的反應</label>
+            <select id="sim-objection" onchange="onSimulatorInputChange()">
+              <option value="low">低異議機率（對方理虧、可能沉默或想協商）</option>
+              <option value="medium">不確定（對方避不見面、態度不明）</option>
+              <option value="high">高異議機率（雙方已鬧僵、對方曾否認欠款）</option>
+            </select>
+            <span class="field-hint">債務人在法定期間內只要依法提出異議，支付命令就會轉入後續民事訴訟。</span>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">
+              <span>3. 聲請前四大關鍵問題自檢追蹤</span>
+              <span class="dossier-meta" id="sim-check-count">0 / 4 已確認</span>
+            </div>
+            <div class="checklist">
+              <label class="check-item" id="chk-wrap-evidence">
+                <input type="checkbox" id="chk-evidence" onchange="onChecklistChange()">
+                <div>
+                  <strong>我的證據夠不夠？</strong>
+                  <div class="field-hint">已備妥借據、契約、發票或匯款紀錄等可證明債權存在之資料（上方證據桌已選 <span id="sync-ev-count">0</span> 項）。</div>
+                </div>
+              </label>
+
+              <label class="check-item" id="chk-wrap-relation">
+                <input type="checkbox" id="chk-relation" onchange="onChecklistChange()">
+                <div>
+                  <strong>這筆錢的法律關係到底是什麼？</strong>
+                  <div class="field-hint">已能清楚說明是「借款」、「買賣貨款」或其他特定法律關係，而非單純不明金流。</div>
+                </div>
+              </label>
+
+              <label class="check-item" id="chk-wrap-prescription">
+                <input type="checkbox" id="chk-prescription" onchange="onChecklistChange()">
+                <div>
+                  <strong>請求權有沒有超過時效？</strong>
+                  <div class="field-hint">已確認清償期起算日與請求權時效，尚未因拖延而罹於時效抗辯風險。</div>
+                </div>
+              </label>
+
+              <label class="check-item" id="chk-wrap-jurisdiction">
+                <input type="checkbox" id="chk-jurisdiction" onchange="onChecklistChange()">
+                <div>
+                  <strong>管轄法院與異議後下一步怎麼辦？</strong>
+                  <div class="field-hint">已確認債務人住所與有管轄權之法院，且想好若對方提出異議時的續行策略。</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant);">
+            <button type="button" class="btn btn-accent" onclick="exportSummaryReport()">
+              <i data-lucide="download" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+              匯出我的自救檢核清單 (.txt)
+            </button>
+            <button type="button" class="btn btn-danger-outline" id="btn-reset-sim" onclick="handleResetClick(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+              重置所有測試資料
+            </button>
+            <span class="inline-status" id="sim-action-msg" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Diagnostic Output Panel -->
+        <div class="figure-card" style="border-top: 3px solid var(--secondary); display: grid; gap: var(--space-md);" aria-live="polite">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-xs);">
+            <span class="status-tag slate" id="out-strategy-badge">策略建議報告</span>
+            <span class="dossier-meta" id="out-readiness-score">整備度 0%</span>
+          </div>
+
+          <div>
+            <div class="dossier-meta">建議第一步行動</div>
+            <h3 class="section-title" id="out-headline" style="font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem); margin-top: var(--space-xs);">
+              先補齊四大前置檢核，再決定是否送出 500 元支付命令
+            </h3>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);">
+            <div style="background: var(--surface-container); padding: var(--space-md); border-radius: var(--rounded);">
+              <div class="dossier-meta">支付命令聲請規費</div>
+              <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.35rem; color: var(--on-surface);">NT$ 500</div>
+              <div style="font-size: 0.8rem; color: var(--on-surface-variant);">固定程序門檻（一般標準）</div>
+            </div>
+            <div style="background: var(--surface-container); padding: var(--space-md); border-radius: var(--rounded);">
+              <div class="dossier-meta">律師資源建議投入點</div>
+              <div id="out-lawyer-spot" style="font-family: var(--font-headline); font-weight: 700; font-size: 1.15rem; color: var(--secondary); margin-top: 2px;">前期審閱把關</div>
+              <div id="out-lawyer-sub" style="font-size: 0.8rem; color: var(--on-surface-variant);">避免亂寄函或選錯法院</div>
+            </div>
+          </div>
+
+          <div class="callout-gold" style="margin-top: 0;">
+            <strong style="display: block; margin-bottom: var(--space-xs);" id="out-diagnosis-title">當前情境分析</strong>
+            <p class="prose" id="out-diagnosis-body" style="font-size: 0.94rem;"></p>
+          </div>
+
+          <div>
+            <strong style="font-size: 0.9rem; display: block; margin-bottom: var(--space-xs);">依你目前條件拆解的行動順序：</strong>
+            <ol id="out-action-steps" style="margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-xs); font-size: 0.92rem; color: var(--on-surface);"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLOSING SYNTHESIS & DISCLAIMER ==================== -->
+    <footer class="aside-box reveal-section">
+      <div class="dossier-bar" style="border-bottom-color: var(--outline-variant);">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">TAKEAWAY</span>
+          <span class="dossier-meta">法律與財務的共通原則</span>
+        </div>
+      </div>
+      <h2 class="subhead">先把問題搞清楚，再決定哪一筆錢值得花</h2>
+      <p class="prose" style="margin-top: var(--space-sm);">真正好的法律規劃，不是「有事就找律師」，也不是「什麼都自己來」。法律是如此，財務規劃其實也是如此——錢已經不夠用了，更不能把剩下的錢花錯地方。</p>
+      <p class="prose" style="margin-top: var(--space-md); font-size: 0.875rem; color: var(--on-surface-variant); border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+        資料來源與免責聲明：本指南內容整理自《借錢自救會：律師費不要省，但也別亂花。》公開分享之一般法律知識。支付命令、債權請求及後續訴訟涉及個案事實、證據、管轄及時效等問題，實際處理方式仍應依個案情況諮詢律師或專業人士後決定，避免因程序或時效問題造成額外損失。
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ==================== DATA CONSTANTS (Backticks for safety) ==================== */
+    const SCALE_MODES = {
+      smart: {
+        tilt: `tilt-balanced`,
+        badge: `精準配置模式`,
+        text: `目前檢視：<strong>精準配置策略</strong>。先以「四大關鍵問題」診斷債權體質，證據明確且無高風險時，善用新台幣 500 元支付命令低成本啟動；有爭議或時效疑慮時，把律師費精準投入前期診斷與訴訟布局。`
+      },
+      lawyer: {
+        tilt: `tilt-right`,
+        badge: `專家把關模式`,
+        text: `目前檢視：<strong>律師重點介入策略</strong>。當債權證據零散（例如僅有匯款紀錄）、法律關係複雜、逼近請求權時效，或預判債務人高機率提出異議時，優先花小筆費用請律師梳理證據與預備訴訟攻防，比盲目送件更省錢。`
+      },
+      blind: {
+        tilt: `tilt-left`,
+        badge: `風險警示模式`,
+        text: `目前檢視：<strong>盲目 DIY 風險警示</strong>。因為想省律師費而自己亂寄存證信函、找錯管轄法院亂提告，或誤判時效起算，往往導致支付命令遭駁回或失去先機，事後反而得花更多時間與金錢補救。`
+      }
+    };
+
+    const FLOW_NODES = {
+      1: {
+        tag: `步驟 01 · 憑證彙整`,
+        tagClass: `slate`,
+        title: `準備支付命令聲請書狀與證明文件`,
+        body: `向法院聲請支付命令前，需備齊能證明債權存在的客觀資料，例如借據、借款契約、發票、匯款紀錄或其他足資佐證之文件，連同支付命令聲請書狀一併提出。`,
+        tip: `不是把聊天截圖隨便印一印就夠；應將金額、日期、雙方身分與金流對應關係整理清楚。`
+      },
+      2: {
+        tag: `步驟 02 · 守門關鍵`,
+        tagClass: ``,
+        title: `先確認管轄法院、法律關係與時效`,
+        body: `聲請支付命令不是拿著資料隨便找一間法院丟進去就好。管轄法院、債務人的住所、債權性質，以及請求權是否已經超過法定時效，都會直接決定聲請是否合法有效。`,
+        tip: `這四件事正是律師能幫你「省時間、省冤枉錢」的最關鍵環節。`
+      },
+      3: {
+        tag: `步驟 03 · 第 508 條程序`,
+        tagClass: `slate`,
+        title: `繳納一般聲請費 500 元，請法院核發通知`,
+        body: `依照《民事訴訟法》第 508 條，對於一定數量之金錢、代替物或有價證券請求，可向有管轄權法院聲請支付命令。目前一般聲請費為 500 元，相較完整民事訴訟快且便宜許多。`,
+        tip: `白話來說，就是先請法院通知對方：「你欠人家的錢，請你還。」`
+      },
+      4: {
+        tag: `結果 A · 確定與強制執行`,
+        tagClass: `positive`,
+        title: `法定期間內未提異議 → 取得查封扣押依據`,
+        body: `法院核發支付命令後，若債務人在法定期間內沒有提出異議，支付命令即告確定。債權人可直接拿確定後的支付命令作為強制執行依據，進一步聲請查封、扣押債務人財產。`,
+        tip: `這是 500 元支付命令最具威力的理想結果：無須經過漫長開庭即取得執行名義。`
+      },
+      5: {
+        tag: `結果 B · 異議轉入訴訟`,
+        tagClass: ``,
+        title: `債務人依法提出異議 → 進入後續民事訴訟`,
+        body: `拿到支付命令不代表你已經贏了！只要債務人在法定期間內依法提出異議，支付命令就會失去效力，案件可能轉入後續民事訴訟程序，必須正式面對開庭與舉證責任。`,
+        tip: `事前就必須思考：「對方如果提出異議，我手上的證據撐得住訴訟攻防嗎？」`
+      },
+      6: {
+        tag: `風險警示 · 程序卡關`,
+        tagClass: `error`,
+        title: `隨便送件或誤踩程序地雷，事後補救更花錢`,
+        body: `如果因為想省律師費，未確認管轄權、未釐清法律關係或自己亂寄存證信函、錯過請求權時效，輕則遭法院駁回浪費時間，重則打草驚蛇讓對方脫產或喪失請求優勢。`,
+        tip: `錢已經不夠用了，更不能把剩下的錢與時間浪費在錯誤補救上。`
+      }
+    };
+
+    const EVIDENCE_DATA = {
+      iou: {
+        code: `01`,
+        title: `借據：直接載明借貸合意與金額的基礎憑證`,
+        weight: `核心直接證據`,
+        desc: `由借款人簽署的借據，清楚寫明借款金額、雙方姓名與借款日期，是最直觀能證明債權存在的資料，也是聲請 500 元支付命令時極有力的附件。`,
+        pitfall: `若借據未載明還款期限，或實際交款是用現金而無交付證據，一旦對方異議進入訴訟，對方常會抗辯「未實際收到借款」。`,
+        lawyer: `確認簽名與身分資料是否完整、借據記載有無瑕疵，並協助串聯金流佐證交付事實。`
+      },
+      contract: {
+        code: `02`,
+        title: `借款契約：完整規範利息、分期與違約條件`,
+        weight: `完整法律關係證據`,
+        desc: `相較單張借據，正式借款契約通常載明清償期、約定利息或違約效果，讓法院與對方一眼看清雙方的「法律關係」與確定金額。`,
+        pitfall: `契約條款若有模糊不清（例如約定利率過高或違約金爭議），對方提出異議後容易成為訴訟爭點。`,
+        lawyer: `檢核契約請求權基礎、計算合法利息範圍，確認哪些項目能一併納入支付命令請求。`
+      },
+      invoice: {
+        code: `03`,
+        title: `發票：商業往來與貨款債權的關鍵憑證`,
+        weight: `交易債權憑證`,
+        desc: `若欠款來自買賣貨款或勞務報酬而非單純借貸，發票能佐證交易金額與應收帳款存在，符合第 508 條一定數量金錢之請求前提。`,
+        pitfall: `單憑發票有時不足以證明對方「已驗收貨物且未付款」，對方若否認交貨品質或主張已抵銷，就會異議進入訴訟。`,
+        lawyer: `協助補齊送貨單、驗收單或請款對話，避免僅憑單張發票被異議後舉證不足。`
+      },
+      transfer: {
+        code: `04`,
+        title: `匯款紀錄：證明金流確實交付，但法律關係仍需說明`,
+        weight: `金流交付證據（需搭配合意）`,
+        desc: `銀行匯款單或網銀轉帳明細能鐵證如山證明「錢確實從你帳戶進入對方帳戶」，解決交付事實問題。`,
+        pitfall: `只有匯款紀錄而沒有借據時，對方異議後最常辯稱「那是還我的錢」、「投資款」或「贈與」，導致法律關係模糊。`,
+        lawyer: `釐清這筆錢在法律上到底屬於借貸、投資或不當得利，協助用其他通訊紀錄拼出完整請求權。`
+      },
+      other: {
+        code: `05`,
+        title: `其他佐證：對話紀錄、催告訊息與承認欠款資料`,
+        weight: `補強與中斷時效關鍵`,
+        desc: `包含通訊軟體承認欠款與承諾還款的對話、對帳單或書面承認資料，常在缺少正式借據時扮演「定錨法律關係」的關鍵角色。`,
+        pitfall: `截圖常缺乏雙方真實身分連結或前後文脈絡，若未經整理直接送法院，容易說服力不足。`,
+        lawyer: `篩選具證據力的關鍵對話片段、評估是否能構成時效中斷事由，並整理成法院易讀的證據清單。`
+      }
+    };
+
+    const PRESETS = {
+      clear: {
+        amount: 150000,
+        objection: `low`,
+        checks: { evidence: true, relation: true, prescription: true, jurisdiction: true }
+      },
+      transferOnly: {
+        amount: 300000,
+        objection: `medium`,
+        checks: { evidence: false, relation: false, prescription: false, jurisdiction: true }
+      },
+      objectionHigh: {
+        amount: 500000,
+        objection: `high`,
+        checks: { evidence: true, relation: true, prescription: true, jurisdiction: false }
+      },
+      smallUrgent: {
+        amount: 50000,
+        objection: `low`,
+        checks: { evidence: true, relation: true, prescription: true, jurisdiction: true }
+      }
+    };
+
+    /* ==================== STATE MANAGEMENT ==================== */
+    let appState = {
+      scaleMode: `smart`,
+      flowScenario: `clean`,
+      selectedEvidence: `iou`,
+      ownedEvidence: [],
+      dashboardFilter: `all`,
+      simAmount: 150000,
+      simObjection: `low`,
+      checks: {
+        evidence: false,
+        relation: false,
+        prescription: false,
+        jurisdiction: false
+      }
+    };
+
+    let strategyChartInstance = null;
+
+    /* ==================== PERSISTENCE HELPERS ==================== */
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+          const badge = document.getElementById(`saved-status-badge`);
+          if (badge) badge.textContent = `已保存最新進度`;
+        }
+      } catch (err) {
+        console.warn(`State save skipped:`, err);
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            appState = {
+              ...appState,
+              ...loaded,
+              checks: {
+                ...appState.checks,
+                ...(loaded.checks || {})
+              },
+              ownedEvidence: Array.isArray(loaded.ownedEvidence) ? loaded.ownedEvidence : []
+            };
+          }
+        }
+      } catch (err) {
+        console.warn(`State load skipped:`, err);
+      }
+    }
+
+    /* ==================== NAVIGATION ==================== */
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    /* ==================== HERO SCALE INTERACTION ==================== */
+    function setScaleMode(mode) {
+      if (!SCALE_MODES[mode]) return;
+      appState.scaleMode = mode;
+      const cfg = SCALE_MODES[mode];
+
+      const beam = document.getElementById(`scale-beam-group`);
+      if (beam) {
+        beam.classList.remove(`tilt-left`, `tilt-balanced`, `tilt-right`);
+        beam.classList.add(cfg.tilt);
+      }
+
+      const label = document.getElementById(`balance-mode-label`);
+      if (label) {
+        label.textContent = cfg.badge;
+        label.className = `status-tag ` + (mode === `blind` ? `error` : mode === `lawyer` ? `` : `slate`);
+      }
+
+      const insight = document.getElementById(`balance-insight-text`);
+      if (insight) insight.innerHTML = cfg.text;
+
+      [`smart`, `lawyer`, `blind`].forEach(k => {
+        const btn = document.getElementById(`scale-btn-` + k);
+        if (btn) btn.classList.toggle(`active`, k === mode);
+      });
+
+      saveAppState();
+    }
+
+    /* ==================== SECTION 01: FLOW SANDBOX ==================== */
+    function setFlowScenario(scenario) {
+      appState.flowScenario = scenario;
+
+      [`clean`, `objection`, `flaw`].forEach(s => {
+        const btn = document.getElementById(`flow-btn-` + s);
+        if (btn) btn.classList.toggle(`active`, s === scenario);
+      });
+
+      const nodeIds = [`fnode-1`, `fnode-2`, `fnode-3`, `fnode-4a`, `fnode-5a`, `fnode-4b`, `fnode-5b`, `fnode-flaw`];
+      const pathIds = [`path-1-2`, `path-2-3`, `path-2-flaw`, `path-3-fork`, `path-fork-exec`, `path-fork-lit`, `path-exec-end`, `path-lit-end`];
+
+      nodeIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add(`dimmed`);
+      });
+      pathIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add(`dimmed`);
+      });
+
+      const activate = (ids) => {
+        ids.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.remove(`dimmed`);
+        });
+      };
+
+      if (scenario === `clean`) {
+        activate([`fnode-1`, `fnode-2`, `fnode-3`, `fnode-4a`, `fnode-5a`, `path-1-2`, `path-2-3`, `path-3-fork`, `path-fork-exec`, `path-exec-end`]);
+        inspectFlowNode(4);
+      } else if (scenario === `objection`) {
+        activate([`fnode-1`, `fnode-2`, `fnode-3`, `fnode-4b`, `fnode-5b`, `path-1-2`, `path-2-3`, `path-3-fork`, `path-fork-lit`, `path-lit-end`]);
+        inspectFlowNode(5);
+      } else {
+        activate([`fnode-1`, `fnode-2`, `fnode-flaw`, `path-1-2`, `path-2-flaw`]);
+        inspectFlowNode(6);
+      }
+
+      saveAppState();
+    }
+
+    function inspectFlowNode(nodeNum) {
+      const info = FLOW_NODES[nodeNum];
+      if (!info) return;
+
+      const tagEl = document.getElementById(`flow-detail-tag`);
+      const titleEl = document.getElementById(`flow-detail-title`);
+      const bodyEl = document.getElementById(`flow-detail-body`);
+      const tipEl = document.getElementById(`flow-detail-tip`);
+
+      if (tagEl) {
+        tagEl.textContent = info.tag;
+        tagEl.className = `status-tag ` + info.tagClass;
+      }
+      if (titleEl) titleEl.textContent = info.title;
+      if (bodyEl) bodyEl.textContent = info.body;
+      if (tipEl) tipEl.textContent = info.tip;
+    }
+
+    /* ==================== SECTION 02: EVIDENCE DESK ==================== */
+    function selectEvidence(key) {
+      if (!EVIDENCE_DATA[key]) return;
+      appState.selectedEvidence = key;
+      const item = EVIDENCE_DATA[key];
+
+      Object.keys(EVIDENCE_DATA).forEach(k => {
+        const card = document.getElementById(`ev-card-` + k);
+        if (card) card.classList.toggle(`selected`, k === key);
+      });
+
+      const codeEl = document.getElementById(`ev-inspector-code`);
+      const titleEl = document.getElementById(`ev-inspector-title`);
+      const weightEl = document.getElementById(`ev-inspector-weight`);
+      const descEl = document.getElementById(`ev-inspector-desc`);
+      const pitfallEl = document.getElementById(`ev-inspector-pitfall`);
+      const lawyerEl = document.getElementById(`ev-inspector-lawyer`);
+
+      if (codeEl) codeEl.textContent = item.code;
+      if (titleEl) titleEl.textContent = item.title;
+      if (weightEl) weightEl.textContent = item.weight;
+      if (descEl) descEl.textContent = item.desc;
+      if (pitfallEl) pitfallEl.textContent = item.pitfall;
+      if (lawyerEl) lawyerEl.textContent = item.lawyer;
+
+      renderEvidenceOwnershipUI();
+      saveAppState();
+    }
+
+    function toggleCurrentEvidenceOwned() {
+      const key = appState.selectedEvidence;
+      const idx = appState.ownedEvidence.indexOf(key);
+      if (idx === -1) {
+        appState.ownedEvidence.push(key);
+      } else {
+        appState.ownedEvidence.splice(idx, 1);
+      }
+      renderEvidenceOwnershipUI();
+      updateSimulatorOutput();
+      saveAppState();
+    }
+
+    function renderEvidenceOwnershipUI() {
+      const ownedSet = new Set(appState.ownedEvidence);
+      Object.keys(EVIDENCE_DATA).forEach(k => {
+        const card = document.getElementById(`ev-card-` + k);
+        const badge = document.getElementById(`ev-badge-` + k);
+        const isOwned = ownedSet.has(k);
+        if (card) card.classList.toggle(`owned`, isOwned);
+        if (badge) badge.textContent = isOwned ? `已持有` : `點擊檢視`;
+      });
+
+      const btn = document.getElementById(`ev-toggle-own-btn`);
+      if (btn) {
+        const currentOwned = ownedSet.has(appState.selectedEvidence);
+        btn.textContent = currentOwned ? `已標記持有（點此取消）` : `標記為「我手上有此資料」`;
+        btn.className = currentOwned ? `btn btn-accent` : `btn btn-primary`;
+      }
+
+      const count = appState.ownedEvidence.length;
+      const readout = document.getElementById(`evidence-count-readout`);
+      if (readout) readout.textContent = `目前持有證據：` + count + ` / 5 項`;
+
+      const syncCount = document.getElementById(`sync-ev-count`);
+      if (syncCount) syncCount.textContent = String(count);
+
+      const pct = Math.round((count / 5) * 100);
+      const fill = document.getElementById(`ev-meter-fill`);
+      const wrap = document.getElementById(`ev-meter-bar-wrap`);
+      const label = document.getElementById(`ev-readiness-label`);
+      if (fill) {
+        fill.style.width = pct + `%`;
+        fill.style.backgroundColor = count >= 2 ? `var(--positive)` : count === 1 ? `var(--data-2)` : `var(--secondary)`;
+      }
+      if (wrap) wrap.setAttribute(`aria-valuenow`, String(pct));
+
+      if (label) {
+        if (count === 0) {
+          label.textContent = `尚未選取持有資料 — 點擊上方按鈕標記你的現有憑證`;
+          label.className = `status-tag`;
+        } else if (count === 1 && ownedSet.has(`transfer`) && !ownedSet.has(`iou`) && !ownedSet.has(`contract`)) {
+          label.textContent = `僅有金流紀錄 — 建議補充借據或對話佐證以釐清法律關係`;
+          label.className = `status-tag error`;
+        } else if (count === 1) {
+          label.textContent = `基礎單一憑證 — 可先評估補強交付與時效佐證`;
+          label.className = `status-tag`;
+        } else {
+          label.textContent = `具備複合證據鏈（` + count + ` 項）— 有助於支撐支付命令或訴訟舉證`;
+          label.className = `status-tag positive`;
+        }
+      }
+    }
+
+    /* ==================== SECTION 03: DASHBOARD & CHART.JS ==================== */
+    function getThemeToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function buildStrategyChart(filterCat) {
+      const canvas = document.getElementById(`strategyChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const allRows = [
+        { label: `500元支付命令（條件齊全）`, cat: `efficient`, cost: 1, speed: 9, risk: 2 },
+        { label: `律師前期診斷＋支付命令`, cat: `efficient`, cost: 4, speed: 8, risk: 1 },
+        { label: `直接進入完整民事訴訟`, cat: `complex`, cost: 8, speed: 3, risk: 4 },
+        { label: `盲目DIY（亂寄函／錯時效）`, cat: `complex`, cost: 9, speed: 2, risk: 10 }
+      ];
+
+      const visible = filterCat === `all` ? allRows : allRows.filter(r => r.cat === filterCat);
+
+      const data1 = getThemeToken(`--data-1`);
+      const data2 = getThemeToken(`--data-2`);
+      const data4 = getThemeToken(`--data-4`);
+      const textInk = getThemeToken(`--on-surface`);
+      const gridColor = getThemeToken(`--outline-variant`);
+
+      if (strategyChartInstance) {
+        strategyChartInstance.destroy();
+      }
+
+      strategyChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: visible.map(r => r.label),
+          datasets: [
+            {
+              label: `資金與時間總消耗（越低越省）`,
+              data: visible.map(r => r.cost),
+              backgroundColor: data1,
+              borderRadius: 3
+            },
+            {
+              label: `推進效率與主動權（越高越快）`,
+              data: visible.map(r => r.speed),
+              backgroundColor: data2,
+              borderRadius: 3
+            },
+            {
+              label: `程序踩雷與補救風險（越低越穩）`,
+              data: visible.map(r => r.risk),
+              backgroundColor: data4,
+              borderRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: `y`,
+          plugins: {
+            legend: {
+              position: `top`,
+              labels: {
+                color: textInk,
+                font: { size: 12, weight: `600` }
+              }
+            },
+            tooltip: {
+              mode: `index`,
+              intersect: false
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 10,
+              ticks: { color: textInk, stepSize: 2 },
+              grid: { color: gridColor }
+            },
+            y: {
+              ticks: { color: textInk, font: { size: 12, weight: `600` } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function filterDashboard(cat) {
+      appState.dashboardFilter = cat;
+      [`all`, `efficient`, `complex`].forEach(c => {
+        const btn = document.getElementById(`dash-filter-` + c);
+        if (btn) btn.classList.toggle(`active`, c === cat);
+      });
+
+      const rows = document.querySelectorAll(`#strategy-table-body tr`);
+      rows.forEach(tr => {
+        const rowCat = tr.getAttribute(`data-cat`);
+        if (cat === `all` || rowCat === cat) {
+          tr.style.display = ``;
+          tr.classList.toggle(`is-highlighted`, cat !== `all`);
+        } else {
+          tr.style.display = `none`;
+          tr.classList.remove(`is-highlighted`);
+        }
+      });
+
+      buildStrategyChart(cat);
+      saveAppState();
+    }
+
+    /* ==================== SECTION 04: SIMULATOR & TRACKER ==================== */
+    function syncAmountFromSlider(val) {
+      const numEl = document.getElementById(`sim-amount-num`);
+      if (numEl) numEl.value = val;
+      appState.simAmount = Number(val) || 0;
+      updateSimulatorOutput();
+      saveAppState();
+    }
+
+    function syncAmountFromNumber(val) {
+      const num = Math.max(0, Number(val) || 0);
+      const sliderEl = document.getElementById(`sim-amount-slider`);
+      if (sliderEl) sliderEl.value = Math.min(2000000, Math.max(10000, num));
+      appState.simAmount = num;
+      updateSimulatorOutput();
+      saveAppState();
+    }
+
+    function onSimulatorInputChange() {
+      const objEl = document.getElementById(`sim-objection`);
+      if (objEl) appState.simObjection = objEl.value;
+      updateSimulatorOutput();
+      saveAppState();
+    }
+
+    function onChecklistChange() {
+      [`evidence`, `relation`, `prescription`, `jurisdiction`].forEach(k => {
+        const cb = document.getElementById(`chk-` + k);
+        const wrap = document.getElementById(`chk-wrap-` + k);
+        if (cb) {
+          appState.checks[k] = cb.checked;
+          if (wrap) wrap.classList.toggle(`checked`, cb.checked);
+        }
+      });
+      updateSimulatorOutput();
+      saveAppState();
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+
+      appState.simAmount = p.amount;
+      appState.simObjection = p.objection;
+      appState.checks = { ...p.checks };
+
+      const numEl = document.getElementById(`sim-amount-num`);
+      const sliderEl = document.getElementById(`sim-amount-slider`);
+      const objEl = document.getElementById(`sim-objection`);
+      if (numEl) numEl.value = p.amount;
+      if (sliderEl) sliderEl.value = Math.min(2000000, p.amount);
+      if (objEl) objEl.value = p.objection;
+
+      [`evidence`, `relation`, `prescription`, `jurisdiction`].forEach(k => {
+        const cb = document.getElementById(`chk-` + k);
+        const wrap = document.getElementById(`chk-wrap-` + k);
+        if (cb) {
+          cb.checked = !!p.checks[k];
+          if (wrap) wrap.classList.toggle(`checked`, cb.checked);
+        }
+      });
+
+      const msgEl = document.getElementById(`sim-action-msg`);
+      if (msgEl) msgEl.textContent = `已載入預設情境，右側報告已即時更新。`;
+
+      updateSimulatorOutput();
+      saveAppState();
+    }
+
+    function updateSimulatorOutput() {
+      const amount = appState.simAmount || 0;
+      const obj = appState.simObjection;
+      const checks = appState.checks;
+      const checkedCount = Object.values(checks).filter(Boolean).length;
+      const pct = Math.round((checkedCount / 4) * 100);
+
+      const tierEl = document.getElementById(`sim-amount-tier`);
+      if (tierEl) {
+        tierEl.textContent = amount < 100000 ? `小額請求（NT$ ` + amount.toLocaleString() + `）`
+          : amount < 500000 ? `中額請求（NT$ ` + amount.toLocaleString() + `）`
+          : `高額請求（NT$ ` + amount.toLocaleString() + `）`;
+      }
+
+      const countEl = document.getElementById(`sim-check-count`);
+      if (countEl) countEl.textContent = checkedCount + ` / 4 已確認`;
+
+      const scoreEl = document.getElementById(`out-readiness-score`);
+      if (scoreEl) scoreEl.textContent = `整備度 ` + pct + `%`;
+
+      const badgeEl = document.getElementById(`out-strategy-badge`);
+      const headlineEl = document.getElementById(`out-headline`);
+      const spotEl = document.getElementById(`out-lawyer-spot`);
+      const subEl = document.getElementById(`out-lawyer-sub`);
+      const diagTitleEl = document.getElementById(`out-diagnosis-title`);
+      const diagBodyEl = document.getElementById(`out-diagnosis-body`);
+      const stepsEl = document.getElementById(`out-action-steps`);
+
+      let badgeText = `建議路線`;
+      let badgeClass = `slate`;
+      let headline = ``;
+      let spot = ``;
+      let sub = ``;
+      let diagTitle = ``;
+      let diagBody = ``;
+      let steps = [];
+
+      if (checkedCount < 4) {
+        badgeText = `尚缺前置檢核（` + (4 - checkedCount) + ` 項未完成）`;
+        badgeClass = `error`;
+        headline = `暫緩自行送件！先補齊缺漏的法律檢查點`;
+        spot = `事前諮詢／證據審閱`;
+        sub = `避免管轄錯誤或時效失權`;
+        diagTitle = `為什麼現在不建議直接丢出支付命令？`;
+
+        const missing = [];
+        if (!checks.evidence) missing.push(`證據資料`);
+        if (!checks.relation) missing.push(`法律關係定位`);
+        if (!checks.prescription) missing.push(`請求權時效`);
+        if (!checks.jurisdiction) missing.push(`管轄法院與異議預案`);
+
+        diagBody = `你目前尚未確認：<strong>` + missing.join(`、`) + `</strong>。支付命令雖然只要 500 元，但若沒搞清楚時效或管轄就隨便寄出存證信函或送件，後續反而得花更多時間與金錢補救。`;
+        steps = [
+          `先把尚未勾選的「` + missing.join(`、`) + `」透過上方證據桌或律師諮詢確認清楚。`,
+          `若單純缺少經驗判斷（例如只有匯款紀錄或擔心超過時效），花一筆單次諮詢費請律師檢視，遠比直接打官司省錢。`,
+          `四項皆確認後，再決定是以 500 元支付命令試探，或直接進入訴訟。`
+        ];
+      } else if (obj === `high`) {
+        badgeText = `高異議風險 · 雙軌預備`;
+        badgeClass = ``;
+        headline = `支付命令可作試探，但應同步預備民事訴訟攻防`;
+        spot = `證據攻防與訴訟規劃`;
+        sub = `對方異議後立即銜接開庭`;
+        diagTitle = `提防「支付命令異議後」的無縫銜接`;
+        diagBody = `雖然你的四大前置條件都已確認，但債務人極可能依法提出異議。一旦對方異議，500 元支付命令就會轉入後續民事訴訟程序。此時重點在於你手上的證據能不能在法官面前站得住腳。`;
+        steps = [
+          `若想先測試對方是否真的會花精力異議，仍可先以 500 元支付命令施壓。`,
+          `同步請律師評估後續民事訴訟的舉證清單與裁判費預算，避免轉入訴訟時措手不及。`,
+          `若金額龐大且爭議極深，亦可直接與律師討論是否跳過試探、直接起訴並評估保全程序。`
+        ];
+      } else {
+        badgeText = `理想條件 · 低成本優先`;
+        badgeClass = `positive`;
+        headline = `優先啟動 500 元支付命令！把律師費省在最值得的地方`;
+        spot = `先走 500 元程序（可視需要複核書狀）`;
+        sub = `無須一開始就花大錢打官司`;
+        diagTitle = `最適合發揮《民事訴訟法》第 508 條威力的時刻`;
+        diagBody = `你的請求金額（NT$ ` + amount.toLocaleString() + `）明確、證據與法律關係清楚，且已核對時效與有管轄權之法院。這正是「不必一開始就花大錢打官司」，先用 500 元支付命令通知對方還錢的最佳時機。`;
+        steps = [
+          `備齊支付命令聲請書狀與整理好的證據影本（借據、契約、發票、匯款紀錄）。`,
+          `繳納一般聲請費新台幣 500 元，向有管轄權之法院遞狀聲請。`,
+          `法院核發並送達後，密切留意法定期間：若對方未提出異議，立即持確定證明聲請查封、扣押強制執行。`
+        ];
+      }
+
+      if (badgeEl) {
+        badgeEl.textContent = badgeText;
+        badgeEl.className = `status-tag ` + badgeClass;
+      }
+      if (headlineEl) headlineEl.textContent = headline;
+      if (spotEl) spotEl.textContent = spot;
+      if (subEl) subEl.textContent = sub;
+      if (diagTitleEl) diagTitleEl.textContent = diagTitle;
+      if (diagBodyEl) diagBodyEl.innerHTML = diagBody;
+      if (stepsEl) {
+        stepsEl.innerHTML = steps.map(s => `<li>` + s + `</li>`).join(``);
+      }
+    }
+
+    /* ==================== EXPORT & INLINE RESET ==================== */
+    function exportSummaryReport() {
+      const ownedNames = appState.ownedEvidence.map(k => EVIDENCE_DATA[k] ? EVIDENCE_DATA[k].title.split(`：`)[0] : k);
+      const lines = [
+        `=== 借錢自救會：個人法律檢核與策略摘要 ===`,
+        `請求金額：NT$ ` + (appState.simAmount || 0).toLocaleString(),
+        `預估對方異議機率：` + (appState.simObjection === `low` ? `低` : appState.simObjection === `medium` ? `不確定` : `高`),
+        `已標記持有證據 (` + ownedNames.length + `/5)：` + (ownedNames.length ? ownedNames.join(`、`) : `尚未標記`),
+        ``,
+        `[四大關鍵前置檢核]`,
+        `- 證據是否足夠：` + (appState.checks.evidence ? `已確認` : `待確認`),
+        `- 法律關係釐清：` + (appState.checks.relation ? `已確認` : `待確認`),
+        `- 請求權時效檢核：` + (appState.checks.prescription ? `已確認` : `待確認`),
+        `- 管轄法院與異議預案：` + (appState.checks.jurisdiction ? `已確認` : `待確認`),
+        ``,
+        `提醒：本摘要僅供自我整理使用，實際法律程序請依個案諮詢律師或專業人士。`
+      ];
+      const content = lines.join(`\n`);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: content,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename: `payment-order-checklist.txt`
+          });
+        }
+        const msgEl = document.getElementById(`sim-action-msg`);
+        if (msgEl) msgEl.textContent = `已匯出檢核清單檔案 (payment-order-checklist.txt)。`;
+      } catch (err) {
+        const msgEl = document.getElementById(`sim-action-msg`);
+        if (msgEl) msgEl.textContent = `目前環境無法觸發下載，請確認瀏覽器權限。`;
+      }
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認重置`;
+        const msgEl = document.getElementById(`sim-action-msg`);
+        if (msgEl) msgEl.textContent = `請再按一次重置按鈕以清除勾選紀錄。`;
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `重置所有測試資料`;
+
+      appState.ownedEvidence = [];
+      appState.simAmount = 150000;
+      appState.simObjection = `low`;
+      appState.checks = { evidence: false, relation: false, prescription: false, jurisdiction: false };
+
+      const numEl = document.getElementById(`sim-amount-num`);
+      const sliderEl = document.getElementById(`sim-amount-slider`);
+      const objEl = document.getElementById(`sim-objection`);
+      if (numEl) numEl.value = 150000;
+      if (sliderEl) sliderEl.value = 150000;
+      if (objEl) objEl.value = `low`;
+
+      [`evidence`, `relation`, `prescription`, `jurisdiction`].forEach(k => {
+        const cb = document.getElementById(`chk-` + k);
+        const wrap = document.getElementById(`chk-wrap-` + k);
+        if (cb) cb.checked = false;
+        if (wrap) wrap.classList.remove(`checked`);
+      });
+
+      renderEvidenceOwnershipUI();
+      updateSimulatorOutput();
+      saveAppState();
+
+      const msgEl = document.getElementById(`sim-action-msg`);
+      if (msgEl) msgEl.textContent = `已重置為空白初始狀態。`;
+    }
+
+    /* ==================== SCROLL REVEAL & INIT ==================== */
+    function initScrollReveal() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach(s => s.classList.add(`is-visible`));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      sections.forEach(s => observer.observe(s));
+    }
+
+    async function initApp() {
+      await loadAppState();
+
+      /* Apply loaded state to UI */
+      setScaleMode(appState.scaleMode || `smart`);
+      setFlowScenario(appState.flowScenario || `clean`);
+      selectEvidence(appState.selectedEvidence || `iou`);
+      renderEvidenceOwnershipUI();
+      filterDashboard(appState.dashboardFilter || `all`);
+
+      const numEl = document.getElementById(`sim-amount-num`);
+      const sliderEl = document.getElementById(`sim-amount-slider`);
+      const objEl = document.getElementById(`sim-objection`);
+      if (numEl) numEl.value = appState.simAmount;
+      if (sliderEl) sliderEl.value = Math.min(2000000, Math.max(10000, appState.simAmount));
+      if (objEl) objEl.value = appState.simObjection;
+
+      [`evidence`, `relation`, `prescription`, `jurisdiction`].forEach(k => {
+        const cb = document.getElementById(`chk-` + k);
+        const wrap = document.getElementById(`chk-wrap-` + k);
+        if (cb) {
+          cb.checked = !!appState.checks[k];
+          if (wrap) wrap.classList.toggle(`checked`, cb.checked);
+        }
+      });
+
+      updateSimulatorOutput();
+      initScrollReveal();
+
+      document.querySelectorAll(`[role="button"]`).forEach(el => {
+        el.addEventListener(`keydown`, function(e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            el.click();
+          }
+        });
+      });
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

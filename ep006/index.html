@@ -1,0 +1,3027 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>好債與壞債：互動式財務視覺指南與情境模擬儀表板</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Soft surface tints for semantic states */
+      --good-bg: #ebf4ef;
+      --good-border: #9ec4b2;
+      --bad-bg: #faecea;
+      --bad-border: #e0aba3;
+      --neutral-bg: #f5e6c4;
+      --neutral-border: #dcc38a;
+      --slate-bg: #eaf1f4;
+
+      /* Fonts (Non-Latin TC listed first per Design Foundation) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0em;
+      --label-tracking: 0.04em;
+
+      /* Shared foundation tokens */
+      --positive: #2b6e52;
+      --warning: #b84a39;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography & Briefing Treatments */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: var(--heading-tracking);
+    }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.15;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+
+    .subhead {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.45;
+      margin: var(--space-sm) 0 0;
+      max-width: 62ch;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.125rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Quick Section Jump Nav (inside flow, not sticky) */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .btn-danger {
+      background: var(--bad-bg);
+      color: var(--error);
+      border-color: var(--bad-border);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Filter Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .chip {
+      min-height: 44px;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Semantic Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge-good { background: var(--good-bg); color: var(--positive); border: 1px solid var(--good-border); }
+    .badge-bad { background: var(--bad-bg); color: var(--error); border: 1px solid var(--bad-border); }
+    .badge-neutral { background: var(--neutral-bg); color: var(--tertiary); border: 1px solid var(--neutral-border); }
+
+    /* Hero Section Layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+
+    .hero-quote {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary-container);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+    }
+    .hero-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1rem + 0.55vw, 1.45rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+    .hero-quote cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-style: normal;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive SVG Diagram Containers */
+    .viz-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .viz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+
+    .viz-title {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .viz-sub {
+      font-size: 0.825rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .svg-frame {
+      width: 100%;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      padding: var(--space-sm);
+    }
+
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .svg-hotspot {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-hotspot:hover {
+      opacity: 0.88;
+    }
+    .svg-hotspot.is-selected .hotspot-ring {
+      stroke: var(--primary-container);
+      stroke-width: 3;
+    }
+
+    .hotspot-detail {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Section 01: Anatomy Split & Interactive Scale */
+    .anatomy-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    .trait-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .trait-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .trait-btn:hover {
+      background: var(--surface-container);
+    }
+    .trait-btn.is-active-good {
+      background: var(--good-bg);
+      border-color: var(--positive);
+    }
+    .trait-btn.is-active-bad {
+      background: var(--bad-bg);
+      border-color: var(--error);
+    }
+
+    /* Section 02: 7 Debt Types Grid & Inspector */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      margin: var(--space-lg) 0 var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+
+    .debt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .debt-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      cursor: pointer;
+      height: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .debt-card:hover {
+      border-color: var(--outline);
+      transform: translateY(-2px);
+    }
+    .debt-card.is-selected {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+
+    .debt-illus-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 120px;
+    }
+    .debt-illus-box svg {
+      width: 100%;
+      max-width: 220px;
+      height: 105px;
+    }
+
+    .debt-card-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: var(--card-border);
+      font-size: 0.8rem;
+    }
+
+    .debt-inspector {
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .inspector-dual {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .inspector-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .inspector-box.good {
+      background: var(--good-bg);
+      border: 1px solid var(--good-border);
+    }
+    .inspector-box.bad {
+      background: var(--bad-bg);
+      border: 1px solid var(--bad-border);
+    }
+
+    /* Section 03: Dashboard KPIs & Chart */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .kpi-note {
+      font-size: 0.8rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .form-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mono-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .input-control, .select-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.925rem;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .select-control { padding-right: 2rem; }
+    .input-control:focus, .select-control:focus {
+      border-color: var(--outline);
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .chart-box {
+      position: relative;
+      min-height: 340px;
+      width: 100%;
+    }
+
+    /* Section 04: Personal Debt Tracker & Property Activation Lab */
+    .tracker-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .debt-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+
+    table.debt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.debt-table th {
+      text-align: left;
+      padding: var(--space-sm);
+      border-bottom: var(--section-rule);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+    }
+    table.debt-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--card-border);
+      vertical-align: middle;
+    }
+    table.debt-table td.num, table.debt-table th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      background: var(--surface-container);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-md);
+    }
+
+    .activation-panel {
+      margin-top: var(--space-xl);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .compare-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Section 05: Checklist & Takeaways */
+    .takeaway-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .action-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container);
+    }
+    .check-item.is-done {
+      background: var(--good-bg);
+      border-color: var(--good-border);
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--positive);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: none;
+      margin-top: var(--space-sm);
+    }
+    .status-banner.is-visible { display: block; }
+    .status-banner.info { background: var(--slate-bg); color: var(--secondary); border: 1px solid var(--secondary); }
+    .status-banner.error { background: var(--bad-bg); color: var(--error); border: 1px solid var(--bad-border); }
+    .status-banner.success { background: var(--good-bg); color: var(--positive); border: 1px solid var(--good-border); }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @container (max-width: 399px) {
+      .debt-card-meta { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .anatomy-layout,
+      .debt-inspector,
+      .sim-grid,
+      .tracker-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .inspector-dual {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card, .viz-panel, .debt-inspector, .activation-panel {
+        padding: var(--space-md);
+      }
+      .slider-pair {
+        grid-template-columns: minmax(0, 1fr) 76px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- ==================== HEADER / HERO ==================== -->
+    <header>
+      <div class="dossier-bar">
+        <span class="dossier-pill">財務深度指南 BRIEFING</span>
+        <span class="dossier-meta">好債與壞債的價值創造邏輯 · 個人負債追蹤與房產活化試算</span>
+      </div>
+
+      <h1 class="title">好債與壞債：<br>你的債務是在幫你賺錢，還是讓你為錢工作？</h1>
+      <p class="subhead">
+        不是所有負債都不好。決定債務價值的關鍵，在於它每月是否能為你創造資產與現金流，抑或只帶來持續的支出、高額利息與財務壓力。
+      </p>
+
+      <div class="hero-grid">
+        <div>
+          <p class="prose">
+            多數人聽到「負債」便直覺避之唯恐不及，然而在資產配置與財務規劃的視角裡，債務其實是一把雙面刃的資金槓桿。當你善用低利率資金取得會增值或產生現金流的工具時，負債能加速實現購屋、投資或創業目標；反之，當借貸只用來購買快速貶值的消費品，每個月的還款便會鎖死你的生活彈性。
+          </p>
+
+          <div class="hero-quote">
+            <blockquote>「好債，讓錢幫你賺錢；壞債，讓你一直為錢工作。」</blockquote>
+            <cite>核心財務準則 — 摘自《好債與壞債能幫你的財務做什麼嗎》</cite>
+          </div>
+
+          <nav class="jump-nav" aria-label="章節快速導覽">
+            <button type="button" class="jump-link" onclick="scrollToSection('sec-anatomy')">
+              <span class="index-num">01</span> 四維核心對照
+            </button>
+            <button type="button" class="jump-link" onclick="scrollToSection('sec-taxonomy')">
+              <span class="index-num">02</span> 7 大債務圖解儀表板
+            </button>
+            <button type="button" class="jump-link" onclick="scrollToSection('sec-patterns')">
+              <span class="index-num">03</span> 10 年模式軌跡模擬
+            </button>
+            <button type="button" class="jump-link" onclick="scrollToSection('sec-tracker')">
+              <span class="index-num">04</span> 個人追蹤與房產活化試算
+            </button>
+          </nav>
+        </div>
+
+        <!-- Hero Interactive SVG #1: Dual Wealth Flow Engine -->
+        <div class="viz-panel">
+          <div class="viz-header">
+            <div>
+              <div class="viz-title">互動圖解：雙軌資金流向引擎</div>
+              <div class="viz-sub">點擊圖中任一節點（01–06），檢視債務如何改變你的現金流方向</div>
+            </div>
+            <span class="badge badge-neutral">點擊節點互動</span>
+          </div>
+
+          <div class="svg-frame">
+            <svg viewBox="0 0 640 360" role="img" aria-label="好債與壞債雙軌資金流向互動圖解">
+              <!-- Background divider -->
+              <rect x="8" y="8" width="624" height="164" rx="6" fill="var(--good-bg)" stroke="var(--good-border)" stroke-width="1.2" />
+              <rect x="8" y="188" width="624" height="164" rx="6" fill="var(--bad-bg)" stroke="var(--bad-border)" stroke-width="1.2" />
+
+              <!-- Track labels -->
+              <text x="24" y="34" font-size="13" font-weight="700" fill="var(--positive)">好債循環引擎｜創造資產與現金流（讓錢幫你賺錢）</text>
+              <text x="24" y="214" font-size="13" font-weight="700" fill="var(--error)">壞債消耗漏斗｜侵蝕財富與現金流（讓你一直為錢工作）</text>
+
+              <!-- Connecting flow lines Top (Good Debt) -->
+              <path d="M 148 98 L 236 98" stroke="var(--positive)" stroke-width="3" stroke-dasharray="6 4" />
+              <polygon points="236,92 248,98 236,104" fill="var(--positive)" />
+              <path d="M 392 98 L 468 98" stroke="var(--positive)" stroke-width="3" stroke-dasharray="6 4" />
+              <polygon points="468,92 480,98 468,104" fill="var(--positive)" />
+              <!-- Feedback loop from right to left -->
+              <path d="M 548 134 C 548 164, 86 164, 86 134" fill="none" stroke="var(--data-2)" stroke-width="2.2" />
+              <polygon points="81,138 86,126 91,138" fill="var(--data-2)" />
+              <text x="318" y="158" text-anchor="middle" font-size="11" font-weight="600" fill="var(--tertiary)">正現金流回補資本，提高資金運用效率</text>
+
+              <!-- Connecting flow lines Bottom (Bad Debt) -->
+              <path d="M 148 278 L 236 278" stroke="var(--error)" stroke-width="3" />
+              <polygon points="236,272 248,278 236,284" fill="var(--error)" />
+              <path d="M 392 278 L 468 278" stroke="var(--error)" stroke-width="3" />
+              <polygon points="468,272 480,278 468,284" fill="var(--error)" />
+              <!-- Drain arrow down -->
+              <path d="M 318 312 L 318 342" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="3 3" />
+              <text x="330" y="338" font-size="11" font-weight="600" fill="var(--error)">價值快速折舊流失</text>
+
+              <!-- Node 1: 低利率槓桿 -->
+              <g class="svg-hotspot is-selected" id="hs-1" tabindex="0" role="button" aria-label="節點 01 低利率槓桿" onclick="selectHeroNode(1)" onkeydown="handleSvgKey(event, function(){selectHeroNode(1);})">
+                <rect class="hotspot-ring" x="24" y="60" width="124" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-width="2" />
+                <text x="36" y="82" font-size="11" font-weight="700" fill="var(--secondary)">01 資金起點</text>
+                <text x="36" y="102" font-size="14" font-weight="700" fill="var(--on-surface)">低利率槓桿</text>
+                <text x="36" y="120" font-size="11" fill="var(--on-surface-variant)">房貸 / 學貸 / 投資</text>
+              </g>
+
+              <!-- Node 2: 購屋與生產性資產 -->
+              <g class="svg-hotspot" id="hs-2" tabindex="0" role="button" aria-label="節點 02 累積生產資產" onclick="selectHeroNode(2)" onkeydown="handleSvgKey(event, function(){selectHeroNode(2);})">
+                <rect class="hotspot-ring" x="248" y="60" width="144" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-width="2" />
+                <text x="260" y="82" font-size="11" font-weight="700" fill="var(--secondary)">02 價值載體</text>
+                <text x="260" y="102" font-size="14" font-weight="700" fill="var(--on-surface)">累積生產資產</text>
+                <text x="260" y="120" font-size="11" fill="var(--on-surface-variant)">房產活化 / 創業資本</text>
+              </g>
+
+              <!-- Node 3: 創造現金流 -->
+              <g class="svg-hotspot" id="hs-3" tabindex="0" role="button" aria-label="節點 03 創造現金流" onclick="selectHeroNode(3)" onkeydown="handleSvgKey(event, function(){selectHeroNode(3);})">
+                <rect class="hotspot-ring" x="480" y="60" width="136" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-width="2" />
+                <text x="492" y="82" font-size="11" font-weight="700" fill="var(--secondary)">03 長期成果</text>
+                <text x="492" y="102" font-size="14" font-weight="700" fill="var(--on-surface)">現金流與收入</text>
+                <text x="492" y="120" font-size="11" fill="var(--on-surface-variant)">加速財務目標達成</text>
+              </g>
+
+              <!-- Node 4: 高額利息成本 -->
+              <g class="svg-hotspot" id="hs-4" tabindex="0" role="button" aria-label="節點 04 高額利息成本" onclick="selectHeroNode(4)" onkeydown="handleSvgKey(event, function(){selectHeroNode(4);})">
+                <rect class="hotspot-ring" x="24" y="240" width="124" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="2" />
+                <text x="36" y="262" font-size="11" font-weight="700" fill="var(--error)">04 資金起點</text>
+                <text x="36" y="282" font-size="14" font-weight="700" fill="var(--on-surface)">高額利息負擔</text>
+                <text x="36" y="300" font-size="11" fill="var(--on-surface-variant)">卡循 / 高利信貸</text>
+              </g>
+
+              <!-- Node 5: 貶值或非必要消費 -->
+              <g class="svg-hotspot" id="hs-5" tabindex="0" role="button" aria-label="節點 05 貶值消費品" onclick="selectHeroNode(5)" onkeydown="handleSvgKey(event, function(){selectHeroNode(5);})">
+                <rect class="hotspot-ring" x="248" y="240" width="144" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="2" />
+                <text x="260" y="262" font-size="11" font-weight="700" fill="var(--error)">05 支出漏斗</text>
+                <text x="260" y="282" font-size="14" font-weight="700" fill="var(--on-surface)">快速貶值消費品</text>
+                <text x="260" y="300" font-size="11" fill="var(--on-surface-variant)">落地折舊 / 非必要消費</text>
+              </g>
+
+              <!-- Node 6: 現金流吃緊與惡性循環 -->
+              <g class="svg-hotspot" id="hs-6" tabindex="0" role="button" aria-label="節點 06 以債養債循環" onclick="selectHeroNode(6)" onkeydown="handleSvgKey(event, function(){selectHeroNode(6);})">
+                <rect class="hotspot-ring" x="480" y="240" width="136" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="2" />
+                <text x="492" y="262" font-size="11" font-weight="700" fill="var(--error)">06 財務風險</text>
+                <text x="492" y="282" font-size="14" font-weight="700" fill="var(--on-surface)">以債養債循環</text>
+                <text x="492" y="300" font-size="11" fill="var(--on-surface-variant)">每月現金流吃緊</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="hotspot-detail" id="hero-node-detail" aria-live="polite">
+            <div style="font-weight:700; color:var(--positive); margin-bottom:4px;" id="hero-detail-title">01 低利率槓桿：提高資金運用效率</div>
+            <p style="margin:0; font-size:0.92rem;" id="hero-detail-body">
+              當借款利率低於你的資產預期報酬率或通膨水準時，保留自有現金並運用低利融資，能放大資金運用效率，避免把所有流動性鎖死在單一支出中。
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== SECTION 01: ANATOMY & INTERACTIVE BALANCE SCALE ==================== -->
+    <section id="sec-anatomy" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">01 核心機制</span>
+        <span class="dossier-meta">VALUE CREATION VS. DRAIN · 價值檢驗四維度</span>
+      </div>
+
+      <h2 class="section-title">好債與壞債的最大差別：它是否為你創造價值，而非只增加負擔</h2>
+      <p class="prose">
+        決定一筆借款是否健康，從來不是看借據上的數字大小，而是檢視它對「資產負債表」與「每月現金流」的淨影響。點選下方八項特徵中的任一項目，觀察右側的資產天秤與水庫如何即時反應。
+      </p>
+
+      <div class="anatomy-layout">
+        <div>
+          <div class="chip-row" role="tablist" aria-label="切換好債或壞債特徵">
+            <button type="button" class="chip is-active" id="tab-good-traits" onclick="switchAnatomyMode('good')">好債特徵（創造價值）</button>
+            <button type="button" class="chip" id="tab-bad-traits" onclick="switchAnatomyMode('bad')">壞債特徵（增加支出）</button>
+          </div>
+
+          <div class="trait-list" id="anatomy-trait-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Interactive SVG #2: Wealth Balance Scale & Cashflow Reservoir -->
+        <div class="viz-panel">
+          <div class="viz-header">
+            <div>
+              <div class="viz-title" id="anatomy-viz-title">互動圖解：資產天秤與現金流水庫</div>
+              <div class="viz-sub" id="anatomy-viz-sub">點擊左側特徵，查看該機制對資產端與支出端的力學影響</div>
+            </div>
+            <span class="badge badge-good" id="anatomy-viz-badge">正向槓桿模式</span>
+          </div>
+
+          <div class="svg-frame">
+            <svg viewBox="0 0 540 310" role="img" aria-label="資產天秤與現金流水庫動態示意圖">
+              <!-- Ground / Base -->
+              <line x1="40" y1="278" x2="500" y2="278" stroke="var(--outline-variant)" stroke-width="2" />
+              <!-- Fulcrum Pillar -->
+              <polygon points="270,136 250,278 290,278" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+              <circle cx="270" cy="136" r="8" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+
+              <!-- Tilting Balance Beam Group -->
+              <g id="scale-beam-group" transform="rotate(-7 270 136)" style="transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);">
+                <line x1="95" y1="136" x2="445" y2="136" stroke="var(--outline)" stroke-width="4" stroke-linecap="round" />
+
+                <!-- Left Pan: Asset & Cashflow Creation -->
+                <line x1="95" y1="136" x2="70" y2="200" stroke="var(--outline)" stroke-width="1.5" />
+                <line x1="95" y1="136" x2="120" y2="200" stroke="var(--outline)" stroke-width="1.5" />
+                <rect x="42" y="200" width="106" height="52" rx="4" fill="var(--good-bg)" stroke="var(--positive)" stroke-width="2" />
+                <!-- Liquid Asset Bar inside Left Pan -->
+                <rect id="left-pan-fill" x="46" y="212" width="98" height="36" rx="2" fill="var(--positive)" opacity="0.22" />
+                <text x="95" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="var(--positive)">資產與收入端</text>
+                <text id="left-pan-metric" x="95" y="241" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">+ 淨值持續累積</text>
+
+                <!-- Right Pan: Expense & Interest Drain -->
+                <line x1="445" y1="136" x2="420" y2="200" stroke="var(--outline)" stroke-width="1.5" />
+                <line x1="445" y1="136" x2="470" y2="200" stroke="var(--outline)" stroke-width="1.5" />
+                <rect x="392" y="200" width="106" height="52" rx="4" fill="var(--bad-bg)" stroke="var(--error)" stroke-width="2" />
+                <rect id="right-pan-fill" x="396" y="232" width="98" height="16" rx="2" fill="var(--error)" opacity="0.22" />
+                <text x="445" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">支出與利息端</text>
+                <text id="right-pan-metric" x="445" y="241" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">低利可控負擔</text>
+              </g>
+
+              <!-- Top Status Readout Box inside SVG -->
+              <rect x="32" y="18" width="476" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.2" />
+              <text id="scale-svg-kicker" x="50" y="42" font-size="11" font-weight="700" fill="var(--secondary)">當前檢視重點 · 好債特質 01</text>
+              <text id="scale-svg-headline" x="50" y="66" font-size="15" font-weight="700" fill="var(--on-surface)">幫助累積資產：將未來購買力轉化為可保值或增值標的</text>
+            </svg>
+          </div>
+
+          <div class="aside-box" id="anatomy-explanation">
+            <strong>實務判斷準則：</strong> <span id="anatomy-exp-text">若資金投入後，標的在長期具備保值、增值或配息能力，負債便成為建構資產部位的階梯。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02: 7 DEBT TAXONOMY DASHBOARD ==================== -->
+    <section id="sec-taxonomy" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">02 模式探索資訊主頁</span>
+        <span class="dossier-meta">7 DEBT ARCHETYPES · 債務本質光譜與深度圖解</span>
+      </div>
+
+      <h2 class="section-title">你現在身上有哪些債務？7 種常見貸款的屬性光譜與轉化潛力</h2>
+      <p class="prose">
+        同一種貸款工具，在不同人的財務結構中可能扮演截然不同的角色。以下整理分享會與實務規劃中最常面對的 7 類債務，你可以依「價值屬性」篩選或調整排序，並點擊任一張圖卡深入檢驗它的「好債化」與「壞債化」臨界點。
+      </p>
+
+      <div class="controls-bar">
+        <div>
+          <div style="font-size:0.8rem; font-weight:700; color:var(--on-surface-variant); margin-bottom:6px;">依性質光譜篩選</div>
+          <div class="chip-row" id="taxonomy-filter-row">
+            <button type="button" class="chip is-active" onclick="filterTaxonomy('all', this)">全部 7 種債務</button>
+            <button type="button" class="chip" onclick="filterTaxonomy('good', this)">偏屬好債潛力</button>
+            <button type="button" class="chip" onclick="filterTaxonomy('hybrid', this)">視用途轉化（雙面刃）</button>
+            <button type="button" class="chip" onclick="filterTaxonomy('bad', this)">高風險壞債警示</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="min-width: 210px;">
+          <label for="taxonomy-sort" class="form-label">排列模式</label>
+          <select id="taxonomy-sort" class="select-control" onchange="sortTaxonomy(this.value)">
+            <option value="default">預設順序（分享會引導序）</option>
+            <option value="rate-desc">典型利率壓力（高到低）</option>
+            <option value="asset-desc">資產創造潛力（高到低）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="debt-grid" id="taxonomy-grid">
+        <!-- 7 custom SVG cards rendered dynamically by JS -->
+      </div>
+
+      <!-- Detailed Inspector adjacent to selection -->
+      <div class="debt-inspector" id="taxonomy-inspector" aria-live="polite">
+        <div>
+          <div class="debt-illus-box" id="inspector-svg-wrap" style="min-height: 170px;">
+            <!-- Selected SVG duplicated large -->
+          </div>
+          <div style="margin-top: var(--space-md); display:flex; flex-direction:column; gap: var(--space-xs);">
+            <span class="badge badge-good" id="inspector-badge">屬性分類</span>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);" id="inspector-rate-range">典型年利率區間：—</div>
+            <button type="button" class="btn btn-primary" style="margin-top:var(--space-sm);" onclick="addInspectedToTracker()">
+              <i data-lucide="plus-circle" style="width:16px;height:16px;"></i>
+              帶入我的債務追蹤清單
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3 id="inspector-title" style="font-size:1.4rem;">房貸（房屋抵押貸款）</h3>
+            <span class="index-num" id="inspector-index">TYPE 01</span>
+          </div>
+          <p class="prose" id="inspector-question" style="margin-top: var(--space-sm); font-weight:600; color: var(--secondary);">
+            核心提問：「這筆債務每個月是在幫你創造資產，還是在消耗你的現金流？」
+          </p>
+          <p class="prose" id="inspector-summary" style="margin-top: var(--space-xs);"></p>
+
+          <div class="inspector-dual">
+            <div class="inspector-box good">
+              <div style="font-weight:700; color:var(--positive); margin-bottom:4px;">如何成為「好債」</div>
+              <p style="margin:0; font-size:0.9rem;" id="inspector-good-case"></p>
+            </div>
+            <div class="inspector-box bad">
+              <div style="font-weight:700; color:var(--error); margin-bottom:4px;">何時淪為「壞債」</div>
+              <p style="margin:0; font-size:0.9rem;" id="inspector-bad-case"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: PATTERN DASHBOARD & 10-YEAR SIMULATION ==================== -->
+    <section id="sec-patterns" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">03 統計模式探索</span>
+        <span class="dossier-meta">10-YEAR TRAJECTORY MODEL · 利率槓桿與複利耗損對照</span>
+      </div>
+
+      <h2 class="section-title">同樣借款 100 萬元，十年後的淨資產差距為何會拉開數倍？</h2>
+      <p class="prose">
+        此資訊主頁以標準本息平均攤還數學模型，對照三種常見資金去向在 1 至 10 年間的複利軌跡：<strong>好債配置（低利槓桿投入生息/增值資產）</strong>、<strong>中性償還（無額外收益）</strong>與<strong>壞債消費（高利借款購買貶值品）</strong>。拖動左側參數滑桿，即時探索利差與折舊如何決定財富斜率。
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">10 年期末淨資產差距（好債 vs 壞債）</div>
+          <div class="kpi-value" id="kpi-net-gap" style="color:var(--positive);">+184.2 萬</div>
+          <div class="kpi-note" id="kpi-net-gap-note">含資產複利增值與殘值差異</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">好債 10 年總利息成本</div>
+          <div class="kpi-value" id="kpi-good-interest">12.0 萬</div>
+          <div class="kpi-note" id="kpi-good-monthly">月付金約 9,311 元</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">壞債 10 年總利息成本</div>
+          <div class="kpi-value" id="kpi-bad-interest" style="color:var(--error);">74.1 萬</div>
+          <div class="kpi-note" id="kpi-bad-monthly">月付金約 14,507 元</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">利差與資金效率勝出倍數</div>
+          <div class="kpi-value" id="kpi-efficiency">6.2x</div>
+          <div class="kpi-note">壞債利息占本金之侵蝕比例明顯放大</div>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <div class="figure-card" style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:1.1rem; border-bottom:var(--card-border); padding-bottom:var(--space-xs);">
+            情境基準參數調整
+          </div>
+
+          <div class="form-group">
+            <label for="sim-principal-num" class="form-label">
+              <span>債務本金（萬元）</span>
+              <span class="mono-val" id="lbl-principal">100 萬</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="sim-principal-range" min="20" max="1000" step="10" value="100" oninput="syncSimPrincipalFromRange(this.value)">
+              <input type="number" id="sim-principal-num" class="input-control" min="20" max="1000" step="10" value="100" oninput="syncSimPrincipalFromNum(this.value)">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="sim-good-rate-num" class="form-label">
+              <span>好債年利率（%｜如房貸/低利槓桿）</span>
+              <span class="mono-val" id="lbl-good-rate">2.2%</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="sim-good-rate-range" min="1.0" max="6.0" step="0.1" value="2.2" oninput="syncGoodRateFromRange(this.value)">
+              <input type="number" id="sim-good-rate-num" class="input-control" min="1.0" max="6.0" step="0.1" value="2.2" oninput="syncGoodRateFromNum(this.value)">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="sim-asset-yield-num" class="form-label">
+              <span>好債資產年化報酬／活化效益（%）</span>
+              <span class="mono-val" id="lbl-asset-yield">5.5%</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="sim-asset-yield-range" min="0.0" max="12.0" step="0.2" value="5.5" oninput="syncAssetYieldFromRange(this.value)">
+              <input type="number" id="sim-asset-yield-num" class="input-control" min="0.0" max="12.0" step="0.2" value="5.5" oninput="syncAssetYieldFromNum(this.value)">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="sim-bad-rate-num" class="form-label">
+              <span>壞債年利率（%｜如高利信貸/卡循）</span>
+              <span class="mono-val" id="lbl-bad-rate">12.5%</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="sim-bad-rate-range" min="4.0" max="18.0" step="0.5" value="12.5" oninput="syncBadRateFromRange(this.value)">
+              <input type="number" id="sim-bad-rate-num" class="input-control" min="4.0" max="18.0" step="0.5" value="12.5" oninput="syncBadRateFromNum(this.value)">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="sim-depreciation-num" class="form-label">
+              <span>壞債標的年折舊率（%）</span>
+              <span class="mono-val" id="lbl-depreciation">18%</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="sim-depreciation-range" min="5" max="40" step="1" value="18" oninput="syncDepFromRange(this.value)">
+              <input type="number" id="sim-depreciation-num" class="input-control" min="5" max="40" step="1" value="18" oninput="syncDepFromNum(this.value)">
+            </div>
+          </div>
+
+          <div class="aside-box" style="margin-top:var(--space-xs); padding:var(--space-sm) var(--space-md);">
+            <div style="font-size:0.78rem; color:var(--on-surface-variant);">
+              <strong>模型口徑說明：</strong>假設借款期數皆為 10 年（120 期），採標準本息平均攤還法。淨資產定義為「標的剩餘價值（增值或折舊後）－ 剩餘未償本金 － 累計已付利息」。本工具為財務觀念數學教學模型，實際核貸條件依金融機構為準。
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="viz-header">
+            <div>
+              <div class="viz-title">1–10 年淨資產累積與侵蝕曲線（萬元）</div>
+              <div class="viz-sub">比較好債資產增值、單純清償與高利消費折舊之長期差異</div>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="btn btn-secondary" style="min-height:36px; font-size:0.8rem;" onclick="applyChartPreset('mortgage')">房貸活化基準</button>
+              <button type="button" class="btn btn-secondary" style="min-height:36px; font-size:0.8rem;" onclick="applyChartPreset('revolving')">卡循對照</button>
+            </div>
+          </div>
+
+          <div class="chart-box" style="margin-top: var(--space-md);">
+            <canvas id="trajectory-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04: PERSONAL DEBT TRACKER & PROPERTY ACTIVATION LAB ==================== -->
+    <section id="sec-tracker" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">04 互動追蹤工具與情境計算機</span>
+        <span class="dossier-meta">PERSONAL INVENTORY &amp; PROPERTY ACTIVATION · 個人債務盤點與活化試算</span>
+      </div>
+
+      <h2 class="section-title">建立你的個人債務健檢表，測試「房產活化與債轉資產」情境</h2>
+      <p class="prose">
+        回答這個關鍵問題：<strong>「這筆債務每個月是在幫你創造資產，還是在消耗你的現金流？」</strong>把你目前身上的債務（或選擇下方教學模擬範本）加入清單，系統會自動計算你的好壞債比例、每月現金流淨消耗，並支援將紀錄儲存於本工作區。
+      </p>
+
+      <!-- Preset Starter Buttons -->
+      <div class="controls-bar" style="margin-bottom: var(--space-md);">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <strong style="font-size:0.88rem;">快速載入教學情境範本（模擬不同財務結構）</strong>
+          <span style="font-size:0.8rem; color:var(--on-surface-variant);">載入後可自由新增、修改或刪除任何一筆債務</span>
+        </div>
+        <div class="chip-row">
+          <button type="button" class="btn btn-secondary" onclick="loadScenarioPreset('pressure')">範本 A：高利卡債與車貸壓力</button>
+          <button type="button" class="btn btn-secondary" onclick="loadScenarioPreset('housing')">範本 B：自住購屋＋局部活化</button>
+          <button type="button" class="btn btn-secondary" onclick="loadScenarioPreset('leverage')">範本 C：創業與投資槓桿組合</button>
+        </div>
+      </div>
+
+      <div class="tracker-layout">
+        <!-- Left: Debt Entry Form & Debt Table -->
+        <div class="figure-card">
+          <div class="viz-header">
+            <div>
+              <div class="viz-title">新增一筆債務進行盤點</div>
+              <div class="viz-sub">填入該筆債務的利率、剩餘本金與它每月創造的實際收入（若無填 0）</div>
+            </div>
+          </div>
+
+          <form id="debt-form" onsubmit="handleAddDebt(event)" style="margin-top:var(--space-md);">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="debt-type" class="form-label">債務類型</label>
+                <select id="debt-type" class="select-control" onchange="prefillDebtDefaults(this.value)">
+                  <option value="房貸">房貸</option>
+                  <option value="車貸">車貸</option>
+                  <option value="信用卡循環">信用卡循環</option>
+                  <option value="信用貸款">信用貸款</option>
+                  <option value="學貸">學貸</option>
+                  <option value="投資性貸款">投資性貸款</option>
+                  <option value="其他貸款">其他貸款</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="debt-name" class="form-label">自訂備註名稱</label>
+                <input type="text" id="debt-name" class="input-control" value="自住房貸" maxlength="30" required>
+              </div>
+
+              <div class="form-group">
+                <label for="debt-principal" class="form-label">剩餘本金（萬元）</label>
+                <input type="number" id="debt-principal" class="input-control" min="0.5" max="10000" step="0.5" value="600" required>
+              </div>
+
+              <div class="form-group">
+                <label for="debt-rate" class="form-label">年利率（%）</label>
+                <input type="number" id="debt-rate" class="input-control" min="0" max="30" step="0.05" value="2.2" required>
+              </div>
+
+              <div class="form-group">
+                <label for="debt-years" class="form-label">剩餘年期（年）</label>
+                <input type="number" id="debt-years" class="input-control" min="1" max="40" step="1" value="25" required>
+              </div>
+
+              <div class="form-group">
+                <label for="debt-income" class="form-label">每月創造收入（元）</label>
+                <input type="number" id="debt-income" class="input-control" min="0" max="1000000" step="500" value="0" required>
+              </div>
+
+              <div class="form-group">
+                <label for="debt-asset-nature" class="form-label">標的資產屬性</label>
+                <select id="debt-asset-nature" class="select-control">
+                  <option value="appreciate">可保值／增值（房產、生產性投資、進修）</option>
+                  <option value="depreciate">快速貶值／消耗（汽車、消費品、週轉缺口）</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <button type="submit" class="btn btn-primary" style="width:100%;">
+                  <i data-lucide="plus" style="width:16px;height:16px;"></i>
+                  加入盤點清單
+                </button>
+              </div>
+            </div>
+            <div id="tracker-form-msg" class="status-banner" aria-live="polite"></div>
+          </form>
+
+          <!-- Inventory List / Empty State -->
+          <div id="debt-empty-state" class="empty-state">
+            <div style="font-weight:700; font-size:1.05rem; margin-bottom:6px;">目前尚未建立任何債務紀錄</div>
+            <p style="margin:0 0 var(--space-md); color:var(--on-surface-variant); font-size:0.9rem;">
+              請使用上方表單新增你的第一筆債務，或點擊右上角載入「教學情境範本」，立即檢視你的好壞債比例與現金流結構。
+            </p>
+            <button type="button" class="btn btn-gold" onclick="loadScenarioPreset('pressure')">載入示範案例開始體驗</button>
+          </div>
+
+          <div id="debt-table-container" class="debt-table-wrap" style="display:none;">
+            <table class="debt-table">
+              <thead>
+                <tr>
+                  <th>項目與類型</th>
+                  <th>判定</th>
+                  <th class="num">本金(萬)</th>
+                  <th class="num">利率</th>
+                  <th class="num">月付金(元)</th>
+                  <th class="num">淨現金流(元/月)</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="debt-table-body"></tbody>
+            </table>
+
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-top:var(--space-md);">
+              <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" onclick="exportDebtsCsv()">
+                  <i data-lucide="download" style="width:16px;height:16px;"></i>
+                  匯出盤點表 CSV
+                </button>
+                <button type="button" class="btn btn-danger" id="btn-reset-tracker" onclick="handleResetTracker(this)">
+                  <i data-lucide="trash-2" style="width:16px;height:16px;"></i>
+                  清空全部紀錄
+                </button>
+              </div>
+              <span style="font-size:0.78rem; color:var(--on-surface-variant);" id="persistence-status">紀錄已同步保存</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Visual Gauge SVG #4 & Doughnut Breakdown -->
+        <div class="viz-panel">
+          <div class="viz-header">
+            <div>
+              <div class="viz-title">即時財務診斷：現金流平衡儀表</div>
+              <div class="viz-sub">根據你目前的債務清單即時計算每月流出與創造收益</div>
+            </div>
+            <span class="badge badge-neutral" id="diag-status-badge">等待輸入</span>
+          </div>
+
+          <!-- Interactive SVG #4: Live Cashflow Reservoir -->
+          <div class="svg-frame">
+            <svg viewBox="0 0 460 225" role="img" aria-label="個人每月現金流流出與創造收益視覺儀表">
+              <rect x="10" y="10" width="440" height="205" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+
+              <!-- Outflow Pipe (Left) -->
+              <text x="30" y="36" font-size="12" font-weight="700" fill="var(--error)">每月總還款流出</text>
+              <text id="svg-outflow-val" x="30" y="56" font-size="16" font-weight="700" fill="var(--on-surface)">0 元</text>
+              <rect x="30" y="70" width="160" height="20" rx="3" fill="var(--surface-container-high)" />
+              <rect id="svg-outflow-bar" x="30" y="70" width="0" height="20" rx="3" fill="var(--error)" style="transition: width 350ms ease;" />
+
+              <!-- Inflow Pipe (Right) -->
+              <text x="270" y="36" font-size="12" font-weight="700" fill="var(--positive)">債務資產每月創造收益</text>
+              <text id="svg-inflow-val" x="270" y="56" font-size="16" font-weight="700" fill="var(--on-surface)">0 元</text>
+              <rect x="270" y="70" width="160" height="20" rx="3" fill="var(--surface-container-high)" />
+              <rect id="svg-inflow-bar" x="270" y="70" width="0" height="20" rx="3" fill="var(--positive)" style="transition: width 350ms ease;" />
+
+              <!-- Net Summary Reservoir -->
+              <rect x="30" y="114" width="400" height="84" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.2" />
+              <text x="48" y="138" font-size="12" font-weight="700" fill="var(--on-surface-variant)">每月現金流淨效應（創造收益 － 還款支出）</text>
+              <text id="svg-net-val" x="48" y="166" font-size="22" font-weight="700" fill="var(--secondary)">0 元 / 月</text>
+              <text id="svg-net-sub" x="48" y="186" font-size="11.5" fill="var(--on-surface-variant)">好債佔比 0% · 加權平均利率 0.00%</text>
+            </svg>
+          </div>
+
+          <div class="chart-box" style="min-height: 220px;">
+            <canvas id="portfolio-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Property Activation & Debt Restructuring Simulator -->
+      <div class="activation-panel">
+        <div class="viz-header" style="border-bottom:var(--section-rule);">
+          <div>
+            <div class="viz-title" style="font-size:1.25rem;">情境測試機：把「壞債」轉變成創造財富的工具（房產活化與債務重組模擬）</div>
+            <div class="viz-sub">依照你目前盤點的「壞債」總額，模擬透過低利房產活化或資產配置替換高利支出後的效果</div>
+          </div>
+          <span class="badge badge-good">深度情境互動</span>
+        </div>
+
+        <div class="form-grid" style="margin-top: var(--space-md);">
+          <div class="form-group">
+            <label for="act-rate-num" class="form-label">
+              <span>整合／房產活化低利融資利率（%）</span>
+              <span class="mono-val" id="lbl-act-rate">2.3%</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="act-rate-range" min="1.5" max="5.0" step="0.1" value="2.3" oninput="syncActRateFromRange(this.value)">
+              <input type="number" id="act-rate-num" class="input-control" min="1.5" max="5.0" step="0.1" value="2.3" oninput="syncActRateFromNum(this.value)">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="act-term-num" class="form-label">
+              <span>重組後規劃還款年期（年）</span>
+              <span class="mono-val" id="lbl-act-term">20 年</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="act-term-range" min="5" max="30" step="1" value="20" oninput="syncActTermFromRange(this.value)">
+              <input type="number" id="act-term-num" class="input-control" min="5" max="30" step="1" value="20" oninput="syncActTermFromNum(this.value)">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="act-yield-num" class="form-label">
+              <span>同步建立活化資產／配置年化現金流率（%）</span>
+              <span class="mono-val" id="lbl-act-yield">5.0%</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="act-yield-range" min="0" max="10" step="0.5" value="5.0" oninput="syncActYieldFromRange(this.value)">
+              <input type="number" id="act-yield-num" class="input-control" min="0" max="10" step="0.5" value="5.0" oninput="syncActYieldFromNum(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-cards">
+          <div class="kpi-card" style="background: var(--bad-bg); border-color: var(--bad-border);">
+            <div class="kpi-label">重組前｜目前壞債每月現金流壓力</div>
+            <div class="kpi-value" id="act-before-monthly" style="color: var(--error);">0 元/月</div>
+            <div class="kpi-note" id="act-before-interest">壞債本金 0 萬 · 年度利息約 0 元</div>
+          </div>
+
+          <div class="kpi-card" style="background: var(--good-bg); border-color: var(--good-border);">
+            <div class="kpi-label">重組後｜轉為低利並搭配活化配置</div>
+            <div class="kpi-value" id="act-after-monthly" style="color: var(--positive);">0 元/月</div>
+            <div class="kpi-note" id="act-after-income">活化創造收益：+0 元/月</div>
+          </div>
+
+          <div class="kpi-card" style="border-top: 3px solid var(--primary-container);">
+            <div class="kpi-label">每月可釋放出的自由現金流</div>
+            <div class="kpi-value" id="act-cashflow-saved" style="color: var(--secondary);">+0 元/月</div>
+            <div class="kpi-note" id="act-annual-saved">相當於每年改善 +0 元現金流</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 05: ADVISORY & ACTION CHECKLIST ==================== -->
+    <section id="sec-takeaways" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">05 行動與對話指引</span>
+        <span class="dossier-meta">FINANCIAL PLANNING &amp; ADVISORY · 分享會實踐重點</span>
+      </div>
+
+      <h2 class="section-title">把負債轉變成創造財富的工具：三個分享會核心與檢核清單</h2>
+      <p class="prose">
+        無論是檢視自己的家庭財務，或是作為房產活化與資產配置分享會的互動開場，核心都在於打破「所有負債都等於壞事」的迷思，轉而建立對現金流與資產價值的敏銳度。
+      </p>
+
+      <div class="takeaway-grid">
+        <div class="action-card">
+          <span class="index-num" style="align-self:flex-start;">KEY MESSAGE 01</span>
+          <h3 style="font-size:1.15rem;">分享會引導金句</h3>
+          <p class="prose" style="font-size:0.95rem;">
+            「不是所有負債都不好，重點是這筆債務能不能幫你創造資產、增加收入，還是只帶來持續的支出與壓力。」
+          </p>
+          <div class="aside-box" style="margin-top:auto; font-size:0.85rem;">
+            延伸應用：適合接續說明<strong>房產活化、資產配置與財務規劃</strong>，協助將呆滯負債轉化為現金流工具。
+          </div>
+        </div>
+
+        <div class="action-card">
+          <span class="index-num" style="align-self:flex-start;">KEY QUESTION 02</span>
+          <h3 style="font-size:1.15rem;">自我診斷核心提問</h3>
+          <p class="prose" style="font-size:0.95rem;">
+            先盤點身上 7 種貸款類型，再針對每一筆追問：<br>
+            <strong>「這筆債務每個月是在幫你創造資產，還是在消耗你的現金流？」</strong>
+          </p>
+          <div class="aside-box" style="margin-top:auto; font-size:0.85rem;">
+            對話效果：這個問題能讓人從情緒焦慮轉為理性思考債務本質。
+          </div>
+        </div>
+
+        <div class="action-card">
+          <span class="index-num" style="align-self:flex-start;">ACTION CHECKLIST 03</span>
+          <h3 style="font-size:1.15rem;">負債優化行動清單（可勾選儲存）</h3>
+          <div style="display:flex; flex-direction:column; gap:var(--space-xs); margin-top:var(--space-xs);" id="checklist-container">
+            <label class="check-item">
+              <input type="checkbox" data-check-id="c1" onchange="toggleChecklist('c1', this.checked)">
+              <span style="font-size:0.9rem;">列出目前所有負債（房貸、車貸、卡循、信貸、學貸、投資性貸款等）與真實利率</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="c2" onchange="toggleChecklist('c2', this.checked)">
+              <span style="font-size:0.9rem;">優先處理高利息、加速貶值的壞債，停止以債養債的惡性循環</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="c3" onchange="toggleChecklist('c3', this.checked)">
+              <span style="font-size:0.9rem;">評估是否能透過低利房產活化或資產配置，將資金導向創造正現金流</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <footer style="margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: var(--card-border); font-size:0.85rem; color:var(--on-surface-variant);">
+        內容來源：〈好債與壞債能幫你的財務做什麼嗎〉。本頁面之 10 年期與重組試算為標準本息平均攤還與複利教學模型，僅供財務觀念模擬與比較參考，不構成個別投資或授信建議。
+      </footer>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // ==================== DATA DEFINITIONS (Backtick literals for safety) ====================
+    const HERO_NODES = {
+      1: {
+        title: `01 低利率槓桿：提高資金運用效率`,
+        color: `var(--positive)`,
+        body: `好債善用低利率槓桿，讓你在不動用全部自有資金的前提下取得資源。當資金成本低於資產創造的價值時，每一分錢的運用效率都會顯著放大。`
+      },
+      2: {
+        title: `02 累積生產資產：購屋、投資或創業`,
+        color: `var(--positive)`,
+        body: `借來的資金若投入具備長期保值、增值或產出能力的標的（如合宜不動產、生產性投資、創業設備或房產活化），便能加速實現財務目標。`
+      },
+      3: {
+        title: `03 創造現金流與提升收入：讓錢幫你賺錢`,
+        color: `var(--positive)`,
+        body: `健康的資產部位每月會持續回饋租金、股息或營運收益，不只覆蓋債務利息，更能留下淨現金流，形成正向財富飛輪。`
+      },
+      4: {
+        title: `04 高額利息負擔：無形中侵蝕財富`,
+        color: `var(--error)`,
+        body: `信用卡循環或高利信貸往往伴隨雙位數年利率，高額利息會吃掉你的薪資盈餘，讓本金遲遲無法減少。`
+      },
+      5: {
+        title: `05 快速貶值或非必要消費品：支出有去無回`,
+        color: `var(--error)`,
+        body: `若借錢只為了購買一落地就折舊、或無法帶來任何收入的消費品，債務雖然會隨著還款存在，標的價值卻已不斷縮水。`
+      },
+      6: {
+        title: `06 每月現金流吃緊與以債養債惡性循環`,
+        color: `var(--error)`,
+        body: `當多個消費性還款重疊，每月現金流被壓縮到喘不過氣時，就容易被迫再借新債還舊債，陷入一直為錢工作的迴圈。`
+      }
+    };
+
+    const ANATOMY_TRAITS = {
+      good: [
+        {
+          id: `g1`,
+          num: `01`,
+          title: `幫助累積資產`,
+          summary: `資金轉化為具備保值或長期增值潛力的資產部位`,
+          tilt: -7,
+          leftFill: 44,
+          rightFill: 14,
+          leftText: `+ 資產底座擴大`,
+          rightText: `可控低利成本`,
+          explanation: `與消費不同，用於購屋或優質投資的借款，在償還本金的同時，也把原本的負債逐步沉澱為屬於自己的淨資產。`
+        },
+        {
+          id: `g2`,
+          num: `02`,
+          title: `創造現金流或提升收入`,
+          summary: `資產帶來的收益或職涯加薪能力大於每期利息`,
+          tilt: -9,
+          leftFill: 48,
+          rightFill: 12,
+          leftText: `+ 持續正現金流`,
+          rightText: `利息被收益覆蓋`,
+          explanation: `無論是房產活化帶來的穩定收益、投資配息，或是透過學貸進修提升個人賺錢能力，都在替你打開新的現金流入口。`
+        },
+        {
+          id: `g3`,
+          num: `03`,
+          title: `善用低利率槓桿，提高資金運用效率`,
+          summary: `以低成本資金取代全部自掏腰包，保留流動性`,
+          tilt: -6,
+          leftFill: 40,
+          rightFill: 16,
+          leftText: `+ 資金效率倍增`,
+          rightText: `低利資金成本`,
+          explanation: `保留手邊的緊急預備金與彈性資金，將低利長天期貸款作為工具，能大幅降低單一事件的流動性風險。`
+        },
+        {
+          id: `g4`,
+          num: `04`,
+          title: `加速實現財務目標（購屋、投資或創業）`,
+          summary: `用時間換取複利與機會窗口，不必苦存十年才起步`,
+          tilt: -8,
+          leftFill: 46,
+          rightFill: 15,
+          leftText: `+ 目標提前達陣`,
+          rightText: `按期計畫攤還`,
+          explanation: `合理的好債能讓你提早取得生產工具或居住資產，抓住事業擴張與資產配置的黃金時間點。`
+        }
+      ],
+      bad: [
+        {
+          id: `b1`,
+          num: `01`,
+          title: `讓每月現金流變得吃緊`,
+          summary: `固定還款支出佔據過高收入比例，生活失去緩衝`,
+          tilt: 8,
+          leftFill: 12,
+          rightFill: 44,
+          leftText: `無資產增值回饋`,
+          rightText: `- 月現金流緊縮`,
+          explanation: `一旦薪資收入稍有波動或遇到突發醫療與家庭開銷，吃緊的現金流會立刻演變成財務危機。`
+        },
+        {
+          id: `b2`,
+          num: `02`,
+          title: `支付高額利息，侵蝕財富`,
+          summary: `辛苦工作賺來的錢，大量流向金融機構的利息帳單`,
+          tilt: 9,
+          leftFill: 10,
+          rightFill: 48,
+          leftText: `本金清償緩慢`,
+          rightText: `- 高利複利侵蝕`,
+          explanation: `高利率的複利效應是雙面刃：在好債是朋友，在壞債則是讓總還款額膨脹的無底洞。`
+        },
+        {
+          id: `b3`,
+          num: `03`,
+          title: `購買會快速貶值或非必要的消費品`,
+          summary: `物品折舊的速度比你還清貸款的速度還要快`,
+          tilt: 7,
+          leftFill: 8,
+          rightFill: 42,
+          leftText: `標的迅速折舊`,
+          rightText: `- 帳單持續存在`,
+          explanation: `當消費帶來的短暫滿足感消退、物品殘值大幅下滑時，你卻仍須在未來數年持續為它支付本息。`
+        },
+        {
+          id: `b4`,
+          num: `04`,
+          title: `容易陷入以債養債的惡性循環`,
+          summary: `為了填補缺口不斷申辦高利借貸，債務雪球越滾越大`,
+          tilt: 11,
+          leftFill: 6,
+          rightFill: 50,
+          leftText: `淨資產轉負風險`,
+          rightText: `- 惡性循環擴張`,
+          explanation: `當舊債未清又借新債來維持日常周轉，財務主導權便完全交出，只能被迫不停為錢工作。`
+        }
+      ]
+    };
+
+    const DEBT_TYPES = [
+      {
+        id: `mortgage`,
+        index: `01`,
+        name: `房貸（房屋抵押貸款）`,
+        category: `good`,
+        categoryLabel: `偏屬好債潛力`,
+        rateRange: `約 2.0% – 2.8%`,
+        defaultRate: 2.2,
+        defaultPrincipal: 600,
+        defaultYears: 25,
+        defaultIncome: 0,
+        assetNature: `appreciate`,
+        assetScore: 5,
+        rateScore: 1,
+        cashflowTag: `低利率長期槓桿`,
+        summary: `利率最低、年期最長的標準槓桿工具。搭配房產活化或長期保值增值特性，常是家庭建立核心資產的起點。`,
+        goodCase: `購置具備地段與需求支撐的房產、控制月付比不擠壓生活，或透過「房產活化」釋出低利資金投入穩定收益資產。`,
+        badCase: `超出自身還款能力過度追高買房，導致每月現金流嚴重吃緊，成為壓垮生活品質的「房奴」負擔。`,
+        svg: `<svg viewBox="0 0 220 110" aria-hidden="true">
+          <rect x="16" y="78" width="188" height="10" rx="2" fill="var(--surface-container-high)"/>
+          <polygon points="110,18 46,58 174,58" fill="var(--secondary)"/>
+          <rect x="60" y="58" width="100" height="30" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+          <rect x="96" y="66" width="28" height="22" fill="var(--primary-container)"/>
+          <path d="M 164 62 L 182 32 L 198 40" fill="none" stroke="var(--positive)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="198" cy="40" r="4" fill="var(--positive)"/>
+          <text x="182" y="24" font-size="10" font-weight="700" fill="var(--positive)" text-anchor="middle">資產增值</text>
+        </svg>`
+      },
+      {
+        id: `car`,
+        index: `02`,
+        name: `車貸（汽車分期貸款）`,
+        category: `bad`,
+        categoryLabel: `高風險壞債警示`,
+        rateRange: `約 3.5% – 10.0%`,
+        defaultRate: 4.5,
+        defaultPrincipal: 80,
+        defaultYears: 5,
+        defaultIncome: 0,
+        assetNature: `depreciate`,
+        assetScore: 1,
+        rateScore: 3,
+        cashflowTag: `標的快速折舊`,
+        summary: `車輛自領牌落地起即快速貶值，且伴隨稅金、油資、保險與保養等固定開銷，若無生財用途多屬消耗型負債。`,
+        goodCase: `車輛作為營業工具（如業務跑線、運輸載貨、接案必要交通），能直接創造高於車貸與養車成本的工作收入。`,
+        badCase: `僅為代步或追求面子而申辦高額車貸，每月現金流被本息與養車費雙重消耗，資產價值卻連年遞減。`,
+        svg: `<svg viewBox="0 0 220 110" aria-hidden="true">
+          <path d="M 36 66 L 54 44 L 122 44 L 146 66 Z" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="2"/>
+          <rect x="26" y="64" width="136" height="18" rx="4" fill="var(--bad-bg)" stroke="var(--error)" stroke-width="2"/>
+          <circle cx="58" cy="84" r="9" fill="var(--on-surface)"/>
+          <circle cx="130" cy="84" r="9" fill="var(--on-surface)"/>
+          <path d="M 164 32 L 198 76" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <polygon points="193,78 202,82 200,71" fill="var(--error)"/>
+          <text x="182" y="24" font-size="10" font-weight="700" fill="var(--error)" text-anchor="middle">快速折舊</text>
+        </svg>`
+      },
+      {
+        id: `revolving`,
+        index: `03`,
+        name: `信用卡循環`,
+        category: `bad`,
+        categoryLabel: `高風險壞債警示`,
+        rateRange: `約 6.0% – 15.0%`,
+        defaultRate: 14.5,
+        defaultPrincipal: 15,
+        defaultYears: 3,
+        defaultIncome: 0,
+        assetNature: `depreciate`,
+        assetScore: 0,
+        rateScore: 5,
+        cashflowTag: `高利複利侵蝕`,
+        summary: `典型的壞債代表。只繳最低應繳金額會啟動高額循環利息，將日常消費轉變成長期侵蝕財富的無底洞。`,
+        goodCase: `幾乎不應作為長期負債使用；唯有在「全額準時繳清、完全不產生循環息」時，信用卡才僅是短期延後付款的支付工具。`,
+        badCase: `長期動用循環額度購買非必要消費品，導致高額利息滾雪球，甚至需要借新卡還舊卡，陷入以債養債惡性循環。`,
+        svg: `<svg viewBox="0 0 220 110" aria-hidden="true">
+          <rect x="28" y="28" width="112" height="64" rx="6" fill="var(--bad-bg)" stroke="var(--error)" stroke-width="2"/>
+          <rect x="28" y="42" width="112" height="12" fill="var(--on-surface)"/>
+          <rect x="40" y="66" width="38" height="10" rx="2" fill="var(--primary-container)"/>
+          <path d="M 152 74 A 22 22 0 1 1 186 48" fill="none" stroke="var(--error)" stroke-width="3"/>
+          <polygon points="182,52 192,52 187,42" fill="var(--error)"/>
+          <text x="172" y="92" font-size="10" font-weight="700" fill="var(--error)" text-anchor="middle">15% 循環</text>
+        </svg>`
+      },
+      {
+        id: `personal`,
+        index: `04`,
+        name: `信用貸款（個人無擔保信貸）`,
+        category: `hybrid`,
+        categoryLabel: `視用途轉化（雙面刃）`,
+        rateRange: `約 2.5% – 12.0%`,
+        defaultRate: 6.5,
+        defaultPrincipal: 50,
+        defaultYears: 5,
+        defaultIncome: 0,
+        assetNature: `depreciate`,
+        assetScore: 2,
+        rateScore: 4,
+        cashflowTag: `取決於利率與用途`,
+        summary: `不需抵押品即可取得現金，利率跨度極大。它的好壞完全取決於「取得利率」與「資金最終流向資產還是消費」。`,
+        goodCase: `信用評等極佳取得極低利率（如 2%–3%），用來「整合並消滅」15% 以上的卡循壞債，或投入明確高把握度的創業/生財計畫。`,
+        badCase: `高利借款來彌補生活透支、旅遊或奢侈消費，不但沒有任何資產產出，還要背負沉重的 5–7 年固定本息。`,
+        svg: `<svg viewBox="0 0 220 110" aria-hidden="true">
+          <rect x="26" y="42" width="56" height="36" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+          <text x="54" y="64" font-size="11" font-weight="700" fill="var(--secondary)" text-anchor="middle">信貸資金</text>
+          <path d="M 86 52 L 132 32" stroke="var(--positive)" stroke-width="2.5"/>
+          <path d="M 86 68 L 132 88" stroke="var(--error)" stroke-width="2.5"/>
+          <rect x="134" y="18" width="66" height="26" rx="4" fill="var(--good-bg)" stroke="var(--positive)"/>
+          <text x="167" y="35" font-size="10" font-weight="700" fill="var(--positive)" text-anchor="middle">整合降息</text>
+          <rect x="134" y="74" width="66" height="26" rx="4" fill="var(--bad-bg)" stroke="var(--error)"/>
+          <text x="167" y="91" font-size="10" font-weight="700" fill="var(--error)" text-anchor="middle">透支消費</text>
+        </svg>`
+      },
+      {
+        id: `student`,
+        index: `05`,
+        name: `學貸（就學與進修貸款）`,
+        category: `good`,
+        categoryLabel: `偏屬好債潛力`,
+        rateRange: `約 1.1% – 2.0%`,
+        defaultRate: 1.6,
+        defaultPrincipal: 30,
+        defaultYears: 8,
+        defaultIncome: 4000,
+        assetNature: `appreciate`,
+        assetScore: 4,
+        rateScore: 1,
+        cashflowTag: `投資人力資本`,
+        summary: `利率極低且具寬限期設計，本質是把資金投資在個人專業技能與學歷，預期帶來未來數十年的收入跳升。`,
+        goodCase: `透過低利學貸完成關鍵專業訓練或學位，畢業後顯著提高薪資級距與職場競爭力，輕鬆覆蓋極低的還款金額。`,
+        badCase: `借貸取得與職涯毫無連結的學習支出，或畢業後未積極規劃職涯轉換，使低利貸款仍變成漫長的固定消耗。`,
+        svg: `<svg viewBox="0 0 220 110" aria-hidden="true">
+          <polygon points="110,20 52,40 110,60 168,40" fill="var(--secondary)"/>
+          <path d="M 74 48 L 74 72 C 74 82, 146 82, 146 72 L 146 48" fill="var(--slate-bg)" stroke="var(--secondary)" stroke-width="1.8"/>
+          <path d="M 32 88 L 62 76 L 96 80 L 188 34" fill="none" stroke="var(--positive)" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="182,30 194,30 190,41" fill="var(--positive)"/>
+          <text x="160" y="92" font-size="10" font-weight="700" fill="var(--positive)" text-anchor="middle">收入成長</text>
+        </svg>`
+      },
+      {
+        id: `investment`,
+        index: `06`,
+        name: `投資性貸款（股權／理財／創業融資）`,
+        category: `hybrid`,
+        categoryLabel: `視用途轉化（雙面刃）`,
+        rateRange: `約 2.2% – 5.5%`,
+        defaultRate: 2.8,
+        defaultPrincipal: 150,
+        defaultYears: 10,
+        defaultIncome: 7500,
+        assetNature: `appreciate`,
+        assetScore: 5,
+        rateScore: 2,
+        cashflowTag: `正利差套利核心`,
+        summary: `直接連結資產配置的槓桿工具。當投資標的產生的現金流與報酬穩定高於借款成本，即為「讓錢幫你賺錢」的典範。`,
+        goodCase: `嚴控槓桿成數與維持率，投入具穩定現金流之資產或成熟創業模式，達成正利差且保有安全邊際。`,
+        badCase: `無風險控管地追高波動標的或過度融資，一旦市場反轉面臨追繳斷頭，資產與信用將遭受雙重打擊。`,
+        svg: `<svg viewBox="0 0 220 110" aria-hidden="true">
+          <circle cx="72" cy="56" r="24" fill="var(--good-bg)" stroke="var(--positive)" stroke-width="2.5"/>
+          <circle cx="144" cy="56" r="20" fill="var(--neutral-bg)" stroke="var(--data-2)" stroke-width="2.5"/>
+          <text x="72" y="60" font-size="11" font-weight="700" fill="var(--positive)" text-anchor="middle">報酬 6%</text>
+          <text x="144" y="60" font-size="10" font-weight="700" fill="var(--tertiary)" text-anchor="middle">利率 2.5%</text>
+          <path d="M 98 56 L 122 56" stroke="var(--outline)" stroke-width="2" stroke-dasharray="3 2"/>
+          <text x="110" y="96" font-size="10" font-weight="700" fill="var(--secondary)" text-anchor="middle">利差決定安全邊際</text>
+        </svg>`
+      },
+      {
+        id: `other`,
+        index: `07`,
+        name: `其他貸款（保單借款／親友周轉／分期）`,
+        category: `hybrid`,
+        categoryLabel: `視用途轉化（雙面刃）`,
+        rateRange: `約 0% – 15.0%`,
+        defaultRate: 5.0,
+        defaultPrincipal: 20,
+        defaultYears: 3,
+        defaultIncome: 0,
+        assetNature: `depreciate`,
+        assetScore: 2,
+        rateScore: 3,
+        cashflowTag: `隱性成本需盤點`,
+        summary: `包含保單質借、百貨無卡分期、親友週轉金等。常因單筆金額看似不大而被忽略，卻是盤點總現金流時不可遺漏的拼圖。`,
+        goodCase: `短期應急調度且有明確還款來源，並迅速結清，避免因臨時資金缺口而賤賣長期核心資產。`,
+        badCase: `習慣使用「零利率分期」或「無卡分期」購買過多非必要消費品，多筆小額分期疊加後嚴重擠壓每月可支配所得。`,
+        svg: `<svg viewBox="0 0 220 110" aria-hidden="true">
+          <rect x="36" y="24" width="44" height="28" rx="3" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <rect x="88" y="24" width="44" height="28" rx="3" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <rect x="140" y="24" width="44" height="28" rx="3" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <path d="M 58 56 L 110 74 L 162 56" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+          <rect x="66" y="74" width="88" height="22" rx="3" fill="var(--neutral-bg)" stroke="var(--neutral-border)"/>
+          <text x="110" y="89" font-size="10" font-weight="700" fill="var(--tertiary)" text-anchor="middle">小額疊加效應</text>
+        </svg>`
+      }
+    ];
+
+    const PRESET_SCENARIOS = {
+      pressure: [
+        { id: `p1`, type: `信用卡循環`, name: `百貨與日常卡循`, principal: 22, rate: 14.5, years: 3, income: 0, nature: `depreciate` },
+        { id: `p2`, type: `車貸`, name: `自用休旅車分期`, principal: 75, rate: 4.8, years: 5, income: 0, nature: `depreciate` },
+        { id: `p3`, type: `信用貸款`, name: `高利週轉信貸`, principal: 45, rate: 8.5, years: 5, income: 0, nature: `depreciate` }
+      ],
+      housing: [
+        { id: `h1`, type: `房貸`, name: `自住房貸（含部分空間出租/活化）`, principal: 650, rate: 2.2, years: 25, income: 16000, nature: `appreciate` },
+        { id: `h2`, type: `學貸`, name: `碩士在職進修貸款`, principal: 25, rate: 1.6, years: 6, income: 5000, nature: `appreciate` },
+        { id: `h3`, type: `信用卡循環`, name: `未清消費分期餘額`, principal: 12, rate: 12.0, years: 2, income: 0, nature: `depreciate` }
+      ],
+      leverage: [
+        { id: `l1`, type: `房貸`, name: `原屋增貸房產活化`, principal: 400, rate: 2.3, years: 20, income: 20000, nature: `appreciate` },
+        { id: `l2`, type: `投資性貸款`, name: `低利股息資產配置`, principal: 150, rate: 2.6, years: 10, income: 7500, nature: `appreciate` },
+        { id: `l3`, type: `車貸`, name: `營業用商用車貸`, principal: 60, rate: 3.5, years: 4, income: 12000, nature: `appreciate` }
+      ]
+    };
+
+    // ==================== APPLICATION STATE ====================
+    let appState = {
+      anatomyMode: `good`,
+      selectedTraitId: `g1`,
+      taxonomyFilter: `all`,
+      taxonomySort: `default`,
+      selectedDebtTypeId: `mortgage`,
+      simParams: {
+        principal: 100,
+        goodRate: 2.2,
+        assetYield: 5.5,
+        badRate: 12.5,
+        depreciation: 18
+      },
+      activationParams: {
+        rate: 2.3,
+        term: 20,
+        yield: 5.0
+      },
+      trackedDebts: [],
+      checklist: { c1: false, c2: false, c3: false }
+    };
+
+    let trajectoryChart = null;
+    let portfolioChart = null;
+
+    // ==================== HELPERS & MATH ====================
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function formatCurrency(num) {
+      return Math.round(num).toLocaleString(`zh-Hant`);
+    }
+
+    function calcMonthlyPayment(principalWan, annualRatePct, years) {
+      const P = principalWan * 10000;
+      const n = Math.max(1, Math.round(years * 12));
+      const r = (annualRatePct / 100) / 12;
+      if (r <= 0) return P / n;
+      const factor = Math.pow(1 + r, n);
+      return P * (r * factor) / (factor - 1);
+    }
+
+    function calcRemainingPrincipalAfterMonths(principalWan, annualRatePct, totalYears, elapsedMonths) {
+      const P = principalWan * 10000;
+      const n = Math.max(1, Math.round(totalYears * 12));
+      const k = Math.min(n, Math.max(0, elapsedMonths));
+      const r = (annualRatePct / 100) / 12;
+      if (r <= 0) return P * (1 - k / n);
+      const factorN = Math.pow(1 + r, n);
+      const factorK = Math.pow(1 + r, k);
+      return P * (factorN - factorK) / (factorN - 1);
+    }
+
+    function classifyDebt(debt) {
+      const monthlyPay = calcMonthlyPayment(debt.principal, debt.rate, debt.years);
+      const netMonthly = debt.income - monthlyPay;
+      if (debt.nature === `appreciate` && (debt.income > 0 || debt.rate <= 3.5)) {
+        return { status: `good`, label: `好債（創造價值）`, monthlyPay, netMonthly };
+      }
+      if (debt.rate >= 7.0 || (debt.nature === `depreciate` && debt.income < monthlyPay * 0.5)) {
+        return { status: `bad`, label: `壞債（消耗現金流）`, monthlyPay, netMonthly };
+      }
+      return { status: `hybrid`, label: `中性／視效率而定`, monthlyPay, netMonthly };
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function handleSvgKey(e, fn) {
+      if (e.key === `Enter` || e.key === ` `) {
+        e.preventDefault();
+        fn();
+      }
+    }
+
+    // ==================== PERSISTENCE ====================
+    async function persistState() {
+      const statusEl = document.getElementById(`persistence-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) statusEl.textContent = `紀錄已即時儲存於本筆記本`;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `暫時無法寫入遠端狀態`;
+        }
+      }
+    }
+
+    // ==================== HERO INTERACTION ====================
+    function selectHeroNode(nodeId) {
+      const data = HERO_NODES[nodeId];
+      if (!data) return;
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById(`hs-${i}`);
+        if (el) el.classList.toggle(`is-selected`, i === nodeId);
+      }
+      const titleEl = document.getElementById(`hero-detail-title`);
+      const bodyEl = document.getElementById(`hero-detail-body`);
+      if (titleEl) {
+        titleEl.textContent = data.title;
+        titleEl.style.color = data.color;
+      }
+      if (bodyEl) bodyEl.textContent = data.body;
+    }
+
+    // ==================== SECTION 01: ANATOMY & BALANCE SCALE ====================
+    function switchAnatomyMode(mode) {
+      appState.anatomyMode = mode;
+      appState.selectedTraitId = mode === `good` ? `g1` : `b1`;
+      const tabGood = document.getElementById(`tab-good-traits`);
+      const tabBad = document.getElementById(`tab-bad-traits`);
+      if (tabGood) tabGood.classList.toggle(`is-active`, mode === `good`);
+      if (tabBad) tabBad.classList.toggle(`is-active`, mode === `bad`);
+      renderAnatomy();
+      persistState();
+    }
+
+    function selectAnatomyTrait(id) {
+      appState.selectedTraitId = id;
+      renderAnatomy();
+      persistState();
+    }
+
+    function renderAnatomy() {
+      const listEl = document.getElementById(`anatomy-trait-list`);
+      if (!listEl) return;
+      const mode = appState.anatomyMode;
+      const items = ANATOMY_TRAITS[mode] || ANATOMY_TRAITS.good;
+      let activeItem = items.find(function (t) { return t.id === appState.selectedTraitId; });
+      if (!activeItem) activeItem = items[0];
+
+      listEl.innerHTML = items.map(function (t) {
+        const isActive = t.id === activeItem.id;
+        const activeClass = isActive ? (mode === `good` ? `is-active-good` : `is-active-bad`) : ``;
+        return `
+          <button type="button" class="trait-btn ${activeClass}" onclick="selectAnatomyTrait('${t.id}')">
+            <span class="index-num">${t.num}</span>
+            <div>
+              <div style="font-weight:700; color:var(--on-surface);">${t.title}</div>
+              <div style="font-size:0.84rem; color:var(--on-surface-variant);">${t.summary}</div>
+            </div>
+            <span style="font-size:0.8rem; font-weight:700; color:${mode === `good` ? `var(--positive)` : `var(--error)`};">
+              ${isActive ? `檢視中` : `查看`}
+            </span>
+          </button>
+        `;
+      }).join(``);
+
+      // Update SVG Balance Scale
+      const beam = document.getElementById(`scale-beam-group`);
+      if (beam) beam.setAttribute(`transform`, `rotate(${activeItem.tilt} 270 136)`);
+
+      const leftFill = document.getElementById(`left-pan-fill`);
+      const rightFill = document.getElementById(`right-pan-fill`);
+      if (leftFill) {
+        leftFill.setAttribute(`height`, activeItem.leftFill);
+        leftFill.setAttribute(`y`, 248 - activeItem.leftFill);
+      }
+      if (rightFill) {
+        rightFill.setAttribute(`height`, activeItem.rightFill);
+        rightFill.setAttribute(`y`, 248 - activeItem.rightFill);
+      }
+
+      const leftMetric = document.getElementById(`left-pan-metric`);
+      const rightMetric = document.getElementById(`right-pan-metric`);
+      if (leftMetric) leftMetric.textContent = activeItem.leftText;
+      if (rightMetric) rightMetric.textContent = activeItem.rightText;
+
+      const kicker = document.getElementById(`scale-svg-kicker`);
+      const headline = document.getElementById(`scale-svg-headline`);
+      const expText = document.getElementById(`anatomy-exp-text`);
+      const badge = document.getElementById(`anatomy-viz-badge`);
+
+      if (kicker) kicker.textContent = `當前檢視重點 · ${mode === `good` ? `好債特質` : `壞債特質`} ${activeItem.num}`;
+      if (headline) headline.textContent = `${activeItem.title}：${activeItem.summary}`;
+      if (expText) expText.textContent = activeItem.explanation;
+      if (badge) {
+        badge.className = `badge ${mode === `good` ? `badge-good` : `badge-bad`}`;
+        badge.textContent = mode === `good` ? `正向槓桿模式` : `支出侵蝕模式`;
+      }
+    }
+
+    // ==================== SECTION 02: 7 DEBT TAXONOMY DASHBOARD ====================
+    function filterTaxonomy(category, btnEl) {
+      appState.taxonomyFilter = category;
+      const row = document.getElementById(`taxonomy-filter-row`);
+      if (row) {
+        const chips = row.querySelectorAll(`.chip`);
+        chips.forEach(function (c) { c.classList.remove(`is-active`); });
+      }
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderTaxonomy();
+    }
+
+    function sortTaxonomy(sortBy) {
+      appState.taxonomySort = sortBy;
+      renderTaxonomy();
+    }
+
+    function selectDebtType(id) {
+      appState.selectedDebtTypeId = id;
+      renderTaxonomy();
+      persistState();
+    }
+
+    function renderTaxonomy() {
+      const grid = document.getElementById(`taxonomy-grid`);
+      if (!grid) return;
+
+      let list = DEBT_TYPES.slice();
+      if (appState.taxonomyFilter !== `all`) {
+        list = list.filter(function (d) { return d.category === appState.taxonomyFilter; });
+      }
+      if (appState.taxonomySort === `rate-desc`) {
+        list.sort(function (a, b) { return b.rateScore - a.rateScore; });
+      } else if (appState.taxonomySort === `asset-desc`) {
+        list.sort(function (a, b) { return b.assetScore - a.assetScore; });
+      }
+
+      if (!list.some(function (d) { return d.id === appState.selectedDebtTypeId; }) && list.length > 0) {
+        appState.selectedDebtTypeId = list[0].id;
+      }
+
+      grid.innerHTML = list.map(function (d) {
+        const isSel = d.id === appState.selectedDebtTypeId;
+        const badgeCls = d.category === `good` ? `badge-good` : (d.category === `bad` ? `badge-bad` : `badge-neutral`);
+        return `
+          <div class="card-wrapper">
+            <article class="debt-card ${isSel ? `is-selected` : ``}" tabindex="0" role="button" onclick="selectDebtType('${d.id}')" onkeydown="handleSvgKey(event, function(){selectDebtType('${d.id}');})">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+                <span class="index-num">${d.index}</span>
+                <span class="badge ${badgeCls}">${d.categoryLabel}</span>
+              </div>
+              <div class="debt-illus-box">${d.svg}</div>
+              <div>
+                <h3 style="font-size:1.05rem; margin-bottom:4px;">${d.name}</h3>
+                <p style="margin:0; font-size:0.84rem; color:var(--on-surface-variant);">${d.summary}</p>
+              </div>
+              <div class="debt-card-meta">
+                <div>
+                  <span style="color:var(--on-surface-variant);">參考利率</span><br>
+                  <strong style="font-family:var(--font-mono);">${d.rateRange}</strong>
+                </div>
+                <div>
+                  <span style="color:var(--on-surface-variant);">模式特徵</span><br>
+                  <strong>${d.cashflowTag}</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join(``);
+
+      // Update Inspector Panel
+      const selected = DEBT_TYPES.find(function (d) { return d.id === appState.selectedDebtTypeId; }) || DEBT_TYPES[0];
+      const wrap = document.getElementById(`inspector-svg-wrap`);
+      const badge = document.getElementById(`inspector-badge`);
+      const rateEl = document.getElementById(`inspector-rate-range`);
+      const titleEl = document.getElementById(`inspector-title`);
+      const indexEl = document.getElementById(`inspector-index`);
+      const sumEl = document.getElementById(`inspector-summary`);
+      const goodEl = document.getElementById(`inspector-good-case`);
+      const badEl = document.getElementById(`inspector-bad-case`);
+
+      if (wrap) wrap.innerHTML = selected.svg;
+      if (badge) {
+        badge.className = `badge ${selected.category === `good` ? `badge-good` : (selected.category === `bad` ? `badge-bad` : `badge-neutral`)}`;
+        badge.textContent = selected.categoryLabel;
+      }
+      if (rateEl) rateEl.textContent = `參考利率區間：${selected.rateRange}`;
+      if (titleEl) titleEl.textContent = selected.name;
+      if (indexEl) indexEl.textContent = `TYPE ${selected.index}`;
+      if (sumEl) sumEl.textContent = selected.summary;
+      if (goodEl) goodEl.textContent = selected.goodCase;
+      if (badEl) badEl.textContent = selected.badCase;
+    }
+
+    function addInspectedToTracker() {
+      const selected = DEBT_TYPES.find(function (d) { return d.id === appState.selectedDebtTypeId; });
+      if (!selected) return;
+
+      const shortType = selected.name.split(`（`)[0];
+      const typeSelect = document.getElementById(`debt-type`);
+      if (typeSelect) typeSelect.value = shortType;
+      prefillDebtDefaults(shortType);
+      scrollToSection(`sec-tracker`);
+
+      const msgEl = document.getElementById(`tracker-form-msg`);
+      if (msgEl) {
+        msgEl.className = `status-banner info is-visible`;
+        msgEl.textContent = `已帶入「${shortType}」的標準參考參數，請確認你的實際本金與利率後按下「加入盤點清單」。`;
+      }
+    }
+
+    // ==================== SECTION 03: 10-YEAR PATTERN SIMULATION ====================
+    function syncSimPrincipalFromRange(v) {
+      const num = document.getElementById(`sim-principal-num`);
+      if (num) num.value = v;
+      appState.simParams.principal = parseFloat(v) || 100;
+      updatePatternDashboard();
+      persistState();
+    }
+    function syncSimPrincipalFromNum(v) {
+      const rng = document.getElementById(`sim-principal-range`);
+      if (rng) rng.value = v;
+      appState.simParams.principal = Math.max(20, Math.min(1000, parseFloat(v) || 100));
+      updatePatternDashboard();
+      persistState();
+    }
+
+    function syncGoodRateFromRange(v) {
+      const num = document.getElementById(`sim-good-rate-num`);
+      if (num) num.value = v;
+      appState.simParams.goodRate = parseFloat(v) || 2.2;
+      updatePatternDashboard();
+      persistState();
+    }
+    function syncGoodRateFromNum(v) {
+      const rng = document.getElementById(`sim-good-rate-range`);
+      if (rng) rng.value = v;
+      appState.simParams.goodRate = Math.max(0.5, Math.min(10, parseFloat(v) || 2.2));
+      updatePatternDashboard();
+      persistState();
+    }
+
+    function syncAssetYieldFromRange(v) {
+      const num = document.getElementById(`sim-asset-yield-num`);
+      if (num) num.value = v;
+      appState.simParams.assetYield = parseFloat(v) || 0;
+      updatePatternDashboard();
+      persistState();
+    }
+    function syncAssetYieldFromNum(v) {
+      const rng = document.getElementById(`sim-asset-yield-range`);
+      if (rng) rng.value = v;
+      appState.simParams.assetYield = Math.max(0, Math.min(15, parseFloat(v) || 0));
+      updatePatternDashboard();
+      persistState();
+    }
+
+    function syncBadRateFromRange(v) {
+      const num = document.getElementById(`sim-bad-rate-num`);
+      if (num) num.value = v;
+      appState.simParams.badRate = parseFloat(v) || 12.5;
+      updatePatternDashboard();
+      persistState();
+    }
+    function syncBadRateFromNum(v) {
+      const rng = document.getElementById(`sim-bad-rate-range`);
+      if (rng) rng.value = v;
+      appState.simParams.badRate = Math.max(1, Math.min(20, parseFloat(v) || 12.5));
+      updatePatternDashboard();
+      persistState();
+    }
+
+    function syncDepFromRange(v) {
+      const num = document.getElementById(`sim-depreciation-num`);
+      if (num) num.value = v;
+      appState.simParams.depreciation = parseFloat(v) || 18;
+      updatePatternDashboard();
+      persistState();
+    }
+    function syncDepFromNum(v) {
+      const rng = document.getElementById(`sim-depreciation-range`);
+      if (rng) rng.value = v;
+      appState.simParams.depreciation = Math.max(0, Math.min(50, parseFloat(v) || 18));
+      updatePatternDashboard();
+      persistState();
+    }
+
+    function applyChartPreset(presetKey) {
+      if (presetKey === `mortgage`) {
+        appState.simParams = { principal: 300, goodRate: 2.2, assetYield: 5.0, badRate: 9.5, depreciation: 15 };
+      } else {
+        appState.simParams = { principal: 50, goodRate: 2.4, assetYield: 6.0, badRate: 15.0, depreciation: 25 };
+      }
+      applySimInputsFromState();
+      updatePatternDashboard();
+      persistState();
+    }
+
+    function applySimInputsFromState() {
+      const p = appState.simParams;
+      const pairs = [
+        [`sim-principal-range`, `sim-principal-num`, p.principal],
+        [`sim-good-rate-range`, `sim-good-rate-num`, p.goodRate],
+        [`sim-asset-yield-range`, `sim-asset-yield-num`, p.assetYield],
+        [`sim-bad-rate-range`, `sim-bad-rate-num`, p.badRate],
+        [`sim-depreciation-range`, `sim-depreciation-num`, p.depreciation]
+      ];
+      pairs.forEach(function (pair) {
+        const rEl = document.getElementById(pair[0]);
+        const nEl = document.getElementById(pair[1]);
+        if (rEl) rEl.value = pair[2];
+        if (nEl) nEl.value = pair[2];
+      });
+    }
+
+    function updatePatternDashboard() {
+      const p = appState.simParams;
+      const lblP = document.getElementById(`lbl-principal`);
+      const lblGR = document.getElementById(`lbl-good-rate`);
+      const lblAY = document.getElementById(`lbl-asset-yield`);
+      const lblBR = document.getElementById(`lbl-bad-rate`);
+      const lblDep = document.getElementById(`lbl-depreciation`);
+
+      if (lblP) lblP.textContent = `${p.principal} 萬`;
+      if (lblGR) lblGR.textContent = `${p.goodRate.toFixed(1)}%`;
+      if (lblAY) lblAY.textContent = `${p.assetYield.toFixed(1)}%`;
+      if (lblBR) lblBR.textContent = `${p.badRate.toFixed(1)}%`;
+      if (lblDep) lblDep.textContent = `${p.depreciation}%`;
+
+      const goodMonthly = calcMonthlyPayment(p.principal, p.goodRate, 10);
+      const badMonthly = calcMonthlyPayment(p.principal, p.badRate, 10);
+      const goodTotalInterestWan = (goodMonthly * 120 / 10000) - p.principal;
+      const badTotalInterestWan = (badMonthly * 120 / 10000) - p.principal;
+
+      const labels = [];
+      const goodSeries = [];
+      const neutralSeries = [];
+      const badSeries = [];
+
+      for (let yr = 0; yr <= 10; yr++) {
+        labels.push(`第 ${yr} 年`);
+        const months = yr * 12;
+
+        // Remaining unpaid principal (in 萬)
+        const remGoodWan = calcRemainingPrincipalAfterMonths(p.principal, p.goodRate, 10, months) / 10000;
+        const remBadWan = calcRemainingPrincipalAfterMonths(p.principal, p.badRate, 10, months) / 10000;
+
+        const paidPrinGood = p.principal - remGoodWan;
+        const paidIntGood = (goodMonthly * months / 10000) - paidPrinGood;
+
+        const paidPrinBad = p.principal - remBadWan;
+        const paidIntBad = (badMonthly * months / 10000) - paidPrinBad;
+
+        // Good debt: Asset appreciates at assetYield, net wealth = Asset - RemDebt - CumulativeInterestPaid
+        const assetVal = p.principal * Math.pow(1 + p.assetYield / 100, yr);
+        const netGood = assetVal - remGoodWan - paidIntGood;
+
+        // Neutral: holds constant nominal value (no yield, no depreciation) under good rate
+        const netNeutral = p.principal - remGoodWan - paidIntGood;
+
+        // Bad debt: Asset depreciates at depreciation rate, net wealth = DepreciatedVal - RemDebt - CumulativeInterestPaid
+        const depVal = p.principal * Math.pow(Math.max(0, 1 - p.depreciation / 100), yr);
+        const netBad = depVal - remBadWan - paidIntBad;
+
+        goodSeries.push(Number(netGood.toFixed(1)));
+        neutralSeries.push(Number(netNeutral.toFixed(1)));
+        badSeries.push(Number(netBad.toFixed(1)));
+      }
+
+      const netGap = goodSeries[10] - badSeries[10];
+      const efficiencyRatio = goodTotalInterestWan > 0 ? (badTotalInterestWan / goodTotalInterestWan) : 1;
+
+      const kpiGap = document.getElementById(`kpi-net-gap`);
+      const kpiGoodInt = document.getElementById(`kpi-good-interest`);
+      const kpiGoodMo = document.getElementById(`kpi-good-monthly`);
+      const kpiBadInt = document.getElementById(`kpi-bad-interest`);
+      const kpiBadMo = document.getElementById(`kpi-bad-monthly`);
+      const kpiEff = document.getElementById(`kpi-efficiency`);
+
+      if (kpiGap) kpiGap.textContent = `${netGap >= 0 ? `+` : ``}${netGap.toFixed(1)} 萬`;
+      if (kpiGoodInt) kpiGoodInt.textContent = `${goodTotalInterestWan.toFixed(1)} 萬`;
+      if (kpiGoodMo) kpiGoodMo.textContent = `月付金約 ${formatCurrency(goodMonthly)} 元`;
+      if (kpiBadInt) kpiBadInt.textContent = `${badTotalInterestWan.toFixed(1)} 萬`;
+      if (kpiBadMo) kpiBadMo.textContent = `月付金約 ${formatCurrency(badMonthly)} 元`;
+      if (kpiEff) kpiEff.textContent = `${efficiencyRatio.toFixed(1)}x`;
+
+      renderTrajectoryChart(labels, goodSeries, neutralSeries, badSeries);
+    }
+
+    function renderTrajectoryChart(labels, goodSeries, neutralSeries, badSeries) {
+      const canvas = document.getElementById(`trajectory-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const cGood = cssVar(`--data-3`);
+      const cNeutral = cssVar(`--data-1`);
+      const cBad = cssVar(`--data-4`);
+      const cGrid = cssVar(`--outline-variant`);
+      const cInk = cssVar(`--on-surface-variant`);
+
+      if (trajectoryChart) {
+        trajectoryChart.data.labels = labels;
+        trajectoryChart.data.datasets[0].data = goodSeries;
+        trajectoryChart.data.datasets[1].data = neutralSeries;
+        trajectoryChart.data.datasets[2].data = badSeries;
+        trajectoryChart.update();
+        return;
+      }
+
+      trajectoryChart = new Chart(canvas.getContext(`2d`), {
+        type: `line`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `好債槓桿（低利投入增值資產）`,
+              data: goodSeries,
+              borderColor: cGood,
+              backgroundColor: cGood,
+              borderWidth: 3,
+              tension: 0.25,
+              pointRadius: 3
+            },
+            {
+              label: `中性清償（無收益／無折舊基準）`,
+              data: neutralSeries,
+              borderColor: cNeutral,
+              backgroundColor: cNeutral,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              tension: 0.25,
+              pointRadius: 2
+            },
+            {
+              label: `壞債循環（高利借貸購買貶值品）`,
+              data: badSeries,
+              borderColor: cBad,
+              backgroundColor: cBad,
+              borderWidth: 3,
+              tension: 0.25,
+              pointRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: `index`, intersect: false },
+          plugins: {
+            legend: {
+              position: `top`,
+              labels: { color: cInk, boxWidth: 14, font: { weight: `600` } }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return `${ctx.dataset.label}：${ctx.parsed.y} 萬元`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cInk }
+            },
+            y: {
+              grid: { color: cGrid },
+              ticks: {
+                color: cInk,
+                callback: function (val) { return `${val} 萬`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // ==================== SECTION 04: PERSONAL DEBT TRACKER & ACTIVATION LAB ====================
+    function prefillDebtDefaults(shortType) {
+      const match = DEBT_TYPES.find(function (d) { return d.name.indexOf(shortType) === 0; });
+      if (!match) return;
+      const nameEl = document.getElementById(`debt-name`);
+      const prinEl = document.getElementById(`debt-principal`);
+      const rateEl = document.getElementById(`debt-rate`);
+      const yrsEl = document.getElementById(`debt-years`);
+      const incEl = document.getElementById(`debt-income`);
+      const natEl = document.getElementById(`debt-asset-nature`);
+
+      if (nameEl) nameEl.value = shortType;
+      if (prinEl) prinEl.value = match.defaultPrincipal;
+      if (rateEl) rateEl.value = match.defaultRate;
+      if (yrsEl) yrsEl.value = match.defaultYears;
+      if (incEl) incEl.value = match.defaultIncome;
+      if (natEl) natEl.value = match.assetNature;
+    }
+
+    function handleAddDebt(e) {
+      e.preventDefault();
+      const typeEl = document.getElementById(`debt-type`);
+      const nameEl = document.getElementById(`debt-name`);
+      const prinEl = document.getElementById(`debt-principal`);
+      const rateEl = document.getElementById(`debt-rate`);
+      const yrsEl = document.getElementById(`debt-years`);
+      const incEl = document.getElementById(`debt-income`);
+      const natEl = document.getElementById(`debt-asset-nature`);
+      const msgEl = document.getElementById(`tracker-form-msg`);
+
+      const principal = parseFloat(prinEl ? prinEl.value : 0);
+      const rate = parseFloat(rateEl ? rateEl.value : 0);
+      const years = parseFloat(yrsEl ? yrsEl.value : 1);
+      const income = parseFloat(incEl ? incEl.value : 0);
+      const name = nameEl ? nameEl.value.trim() : ``;
+
+      if (!name || isNaN(principal) || principal <= 0 || isNaN(rate) || rate < 0 || isNaN(years) || years <= 0) {
+        if (msgEl) {
+          msgEl.className = `status-banner error is-visible`;
+          msgEl.textContent = `輸入格式有誤：請填寫債務名稱，並確保剩餘本金與年期大於 0。`;
+        }
+        return;
+      }
+
+      appState.trackedDebts.push({
+        id: `d_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+        type: typeEl ? typeEl.value : `其他貸款`,
+        name: name,
+        principal: principal,
+        rate: rate,
+        years: years,
+        income: isNaN(income) ? 0 : income,
+        nature: natEl ? natEl.value : `depreciate`
+      });
+
+      if (msgEl) {
+        msgEl.className = `status-banner success is-visible`;
+        msgEl.textContent = `已新增「${name}」，下方圖表與房產活化模擬已同步更新。`;
+      }
+
+      renderTracker();
+      persistState();
+    }
+
+    function removeDebt(id) {
+      appState.trackedDebts = appState.trackedDebts.filter(function (d) { return d.id !== id; });
+      renderTracker();
+      persistState();
+    }
+
+    function loadScenarioPreset(presetKey) {
+      const data = PRESET_SCENARIOS[presetKey];
+      if (!data) return;
+      appState.trackedDebts = data.map(function (item) {
+        return {
+          id: `${item.id}_${Date.now()}`,
+          type: item.type,
+          name: item.name,
+          principal: item.principal,
+          rate: item.rate,
+          years: item.years,
+          income: item.income,
+          nature: item.nature
+        };
+      });
+      const msgEl = document.getElementById(`tracker-form-msg`);
+      if (msgEl) {
+        msgEl.className = `status-banner info is-visible`;
+        msgEl.textContent = `已載入教學模擬情境範本，你可以自由調整或刪除各筆債務。`;
+      }
+      renderTracker();
+      persistState();
+    }
+
+    function handleResetTracker(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清空`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="trash-2" style="width:16px;height:16px;"></i> 清空全部紀錄`;
+      if (typeof lucide !== `undefined`) lucide.createIcons();
+      appState.trackedDebts = [];
+      renderTracker();
+      persistState();
+    }
+
+    function renderTracker() {
+      const emptyEl = document.getElementById(`debt-empty-state`);
+      const tableWrap = document.getElementById(`debt-table-container`);
+      const tbody = document.getElementById(`debt-table-body`);
+      const list = appState.trackedDebts;
+
+      if (!list || list.length === 0) {
+        if (emptyEl) emptyEl.style.display = `block`;
+        if (tableWrap) tableWrap.style.display = `none`;
+        updateTrackerVisuals([]);
+        return;
+      }
+
+      if (emptyEl) emptyEl.style.display = `none`;
+      if (tableWrap) tableWrap.style.display = `block`;
+
+      if (tbody) {
+        tbody.innerHTML = list.map(function (d) {
+          const res = classifyDebt(d);
+          const badgeCls = res.status === `good` ? `badge-good` : (res.status === `bad` ? `badge-bad` : `badge-neutral`);
+          const netColor = res.netMonthly >= 0 ? `var(--positive)` : `var(--error)`;
+          return `
+            <tr>
+              <td>
+                <strong>${d.name}</strong><br>
+                <span style="font-size:0.75rem; color:var(--on-surface-variant);">${d.type} · ${d.years}年期</span>
+              </td>
+              <td><span class="badge ${badgeCls}">${res.label}</span></td>
+              <td class="num">${d.principal}</td>
+              <td class="num">${d.rate.toFixed(1)}%</td>
+              <td class="num">${formatCurrency(res.monthlyPay)}</td>
+              <td class="num" style="font-weight:700; color:${netColor};">
+                ${res.netMonthly >= 0 ? `+` : ``}${formatCurrency(res.netMonthly)}
+              </td>
+              <td>
+                <button type="button" class="btn btn-secondary" style="min-height:34px; padding:0.25rem 0.6rem; font-size:0.78rem;" onclick="removeDebt('${d.id}')">移除</button>
+              </td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      updateTrackerVisuals(list);
+    }
+
+    function updateTrackerVisuals(list) {
+      let totalPrincipal = 0;
+      let goodPrincipal = 0;
+      let badPrincipal = 0;
+      let hybridPrincipal = 0;
+      let totalOutflow = 0;
+      let totalInflow = 0;
+      let weightedRateSum = 0;
+
+      let badOnlyPrincipal = 0;
+      let badOnlyMonthly = 0;
+      let badOnlyAnnualInt = 0;
+
+      list.forEach(function (d) {
+        const res = classifyDebt(d);
+        totalPrincipal += d.principal;
+        totalOutflow += res.monthlyPay;
+        totalInflow += d.income;
+        weightedRateSum += d.principal * d.rate;
+
+        if (res.status === `good`) {
+          goodPrincipal += d.principal;
+        } else if (res.status === `bad`) {
+          badPrincipal += d.principal;
+          badOnlyPrincipal += d.principal;
+          badOnlyMonthly += res.monthlyPay;
+          badOnlyAnnualInt += d.principal * 10000 * (d.rate / 100);
+        } else {
+          hybridPrincipal += d.principal;
+        }
+      });
+
+      const netCashflow = totalInflow - totalOutflow;
+      const goodShare = totalPrincipal > 0 ? Math.round((goodPrincipal / totalPrincipal) * 100) : 0;
+      const avgRate = totalPrincipal > 0 ? (weightedRateSum / totalPrincipal) : 0;
+
+      // Update SVG #4 Reservoir
+      const outVal = document.getElementById(`svg-outflow-val`);
+      const inVal = document.getElementById(`svg-inflow-val`);
+      const outBar = document.getElementById(`svg-outflow-bar`);
+      const inBar = document.getElementById(`svg-inflow-bar`);
+      const netVal = document.getElementById(`svg-net-val`);
+      const netSub = document.getElementById(`svg-net-sub`);
+      const diagBadge = document.getElementById(`diag-status-badge`);
+
+      const maxFlow = Math.max(1, totalOutflow, totalInflow);
+      if (outVal) outVal.textContent = `${formatCurrency(totalOutflow)} 元`;
+      if (inVal) inVal.textContent = `${formatCurrency(totalInflow)} 元`;
+      if (outBar) outBar.setAttribute(`width`, list.length ? Math.max(8, Math.round((totalOutflow / maxFlow) * 160)) : 0);
+      if (inBar) inBar.setAttribute(`width`, (list.length && totalInflow > 0) ? Math.max(8, Math.round((totalInflow / maxFlow) * 160)) : 0);
+
+      if (netVal) {
+        netVal.textContent = `${netCashflow >= 0 ? `+` : ``}${formatCurrency(netCashflow)} 元 / 月`;
+        netVal.setAttribute(`fill`, netCashflow >= 0 ? cssVar(`--positive`) : cssVar(`--error`));
+      }
+      if (netSub) {
+        netSub.textContent = `好債本金佔比 ${goodShare}% · 加權平均利率 ${avgRate.toFixed(2)}%`;
+      }
+
+      if (diagBadge) {
+        if (list.length === 0) {
+          diagBadge.className = `badge badge-neutral`;
+          diagBadge.textContent = `等待輸入`;
+        } else if (netCashflow >= 0 || goodShare >= 65) {
+          diagBadge.className = `badge badge-good`;
+          diagBadge.textContent = `資產創造體質`;
+        } else if (badPrincipal > goodPrincipal) {
+          diagBadge.className = `badge badge-bad`;
+          diagBadge.textContent = `現金流耗損警戒`;
+        } else {
+          diagBadge.className = `badge badge-neutral`;
+          diagBadge.textContent = `結構調整過渡期`;
+        }
+      }
+
+      renderPortfolioChart(goodPrincipal, hybridPrincipal, badPrincipal);
+      updateActivationLab(badOnlyPrincipal, badOnlyMonthly, badOnlyAnnualInt);
+    }
+
+    function renderPortfolioChart(goodP, hybridP, badP) {
+      const canvas = document.getElementById(`portfolio-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const cGood = cssVar(`--data-3`);
+      const cHyb = cssVar(`--data-2`);
+      const cBad = cssVar(`--data-4`);
+      const cEmpty = cssVar(`--data-context`);
+      const cInk = cssVar(`--on-surface-variant`);
+
+      const isEmpty = (goodP + hybridP + badP) <= 0;
+      const chartData = isEmpty ? [1] : [goodP, hybridP, badP];
+      const chartLabels = isEmpty ? [`尚未輸入債務`] : [`好債（創造資產）`, `中性過渡債務`, `壞債（消耗現金流）`];
+      const chartColors = isEmpty ? [cEmpty] : [cGood, cHyb, cBad];
+
+      if (portfolioChart) {
+        portfolioChart.data.labels = chartLabels;
+        portfolioChart.data.datasets[0].data = chartData;
+        portfolioChart.data.datasets[0].backgroundColor = chartColors;
+        portfolioChart.update();
+        return;
+      }
+
+      portfolioChart = new Chart(canvas.getContext(`2d`), {
+        type: `doughnut`,
+        data: {
+          labels: chartLabels,
+          datasets: [{
+            data: chartData,
+            backgroundColor: chartColors,
+            borderWidth: 2,
+            borderColor: cssVar(`--surface-container-low`)
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: `62%`,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: { color: cInk, boxWidth: 12, font: { size: 12, weight: `600` } }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  if (isEmpty) return `請新增或載入債務資料`;
+                  return `${ctx.label}：${ctx.parsed} 萬元`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // ==================== ACTIVATION LAB SYNC & CALCULATION ====================
+    function syncActRateFromRange(v) {
+      const n = document.getElementById(`act-rate-num`);
+      if (n) n.value = v;
+      appState.activationParams.rate = parseFloat(v) || 2.3;
+      renderTracker();
+      persistState();
+    }
+    function syncActRateFromNum(v) {
+      const r = document.getElementById(`act-rate-range`);
+      if (r) r.value = v;
+      appState.activationParams.rate = Math.max(1, Math.min(10, parseFloat(v) || 2.3));
+      renderTracker();
+      persistState();
+    }
+
+    function syncActTermFromRange(v) {
+      const n = document.getElementById(`act-term-num`);
+      if (n) n.value = v;
+      appState.activationParams.term = parseInt(v, 10) || 20;
+      renderTracker();
+      persistState();
+    }
+    function syncActTermFromNum(v) {
+      const r = document.getElementById(`act-term-range`);
+      if (r) r.value = v;
+      appState.activationParams.term = Math.max(1, Math.min(40, parseInt(v, 10) || 20));
+      renderTracker();
+      persistState();
+    }
+
+    function syncActYieldFromRange(v) {
+      const n = document.getElementById(`act-yield-num`);
+      if (n) n.value = v;
+      appState.activationParams.yield = parseFloat(v) || 0;
+      renderTracker();
+      persistState();
+    }
+    function syncActYieldFromNum(v) {
+      const r = document.getElementById(`act-yield-range`);
+      if (r) r.value = v;
+      appState.activationParams.yield = Math.max(0, Math.min(15, parseFloat(v) || 0));
+      renderTracker();
+      persistState();
+    }
+
+    function updateActivationLab(badPrincipal, badMonthly, badAnnualInt) {
+      const ap = appState.activationParams;
+      const lblR = document.getElementById(`lbl-act-rate`);
+      const lblT = document.getElementById(`lbl-act-term`);
+      const lblY = document.getElementById(`lbl-act-yield`);
+      if (lblR) lblR.textContent = `${ap.rate.toFixed(1)}%`;
+      if (lblT) lblT.textContent = `${ap.term} 年`;
+      if (lblY) lblY.textContent = `${ap.yield.toFixed(1)}%`;
+
+      const beforeMoEl = document.getElementById(`act-before-monthly`);
+      const beforeIntEl = document.getElementById(`act-before-interest`);
+      const afterMoEl = document.getElementById(`act-after-monthly`);
+      const afterIncEl = document.getElementById(`act-after-income`);
+      const savedMoEl = document.getElementById(`act-cashflow-saved`);
+      const savedYrEl = document.getElementById(`act-annual-saved`);
+
+      if (badPrincipal <= 0) {
+        if (beforeMoEl) beforeMoEl.textContent = `0 元/月`;
+        if (beforeIntEl) beforeIntEl.textContent = `目前清單中無高利壞債`;
+        if (afterMoEl) afterMoEl.textContent = `0 元/月`;
+        if (afterIncEl) afterIncEl.textContent = `若想測試轉型效果，可載入「範本 A」`;
+        if (savedMoEl) savedMoEl.textContent = `+0 元/月`;
+        if (savedYrEl) savedYrEl.textContent = `每年改善 +0 元現金流`;
+        return;
+      }
+
+      // After restructuring badPrincipal into low-rate mortgage/activation facility
+      const restructuredPay = calcMonthlyPayment(badPrincipal, ap.rate, ap.term);
+      // Assume equivalent activated asset allocation produces yield on restructured capital
+      const activatedIncomeMonthly = (badPrincipal * 10000 * (ap.yield / 100)) / 12;
+      const netAfterPay = restructuredPay - activatedIncomeMonthly; // positive means net outflow, negative means net surplus
+      const monthlyImprovement = badMonthly - netAfterPay;
+
+      if (beforeMoEl) beforeMoEl.textContent = `-${formatCurrency(badMonthly)} 元/月`;
+      if (beforeIntEl) beforeIntEl.textContent = `壞債本金 ${badPrincipal} 萬 · 年利息約 ${formatCurrency(badAnnualInt)} 元`;
+      if (afterMoEl) {
+        afterMoEl.textContent = netAfterPay <= 0
+          ? `+${formatCurrency(Math.abs(netAfterPay))} 元/月`
+          : `-${formatCurrency(netAfterPay)} 元/月`;
+      }
+      if (afterIncEl) afterIncEl.textContent = `重組月付 ${formatCurrency(restructuredPay)} 元 · 活化收益 +${formatCurrency(activatedIncomeMonthly)} 元/月`;
+      if (savedMoEl) savedMoEl.textContent = `${monthlyImprovement >= 0 ? `+` : ``}${formatCurrency(monthlyImprovement)} 元/月`;
+      if (savedYrEl) savedYrEl.textContent = `相當於每年改善 ${monthlyImprovement >= 0 ? `+` : ``}${formatCurrency(monthlyImprovement * 12)} 元現金流`;
+    }
+
+    function exportDebtsCsv() {
+      const list = appState.trackedDebts;
+      if (!list || list.length === 0) return;
+      const header = `名稱,類型,判定結果,剩餘本金(萬),年利率(%),剩餘年期(年),每月月付金(元),每月創造收益(元),每月淨現金流(元)\n`;
+      const rows = list.map(function (d) {
+        const res = classifyDebt(d);
+        return `${d.name},${d.type},${res.label},${d.principal},${d.rate},${d.years},${Math.round(res.monthlyPay)},${Math.round(d.income)},${Math.round(res.netMonthly)}`;
+      }).join(`\n`);
+
+      const csvContent = `\uFEFF` + header + rows;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `good-bad-debt-inventory.csv`
+        });
+      }
+    }
+
+    // ==================== SECTION 05: CHECKLIST ====================
+    function toggleChecklist(id, checked) {
+      appState.checklist[id] = checked;
+      applyChecklistUI();
+      persistState();
+    }
+
+    function applyChecklistUI() {
+      const container = document.getElementById(`checklist-container`);
+      if (!container) return;
+      const inputs = container.querySelectorAll(`input[type="checkbox"]`);
+      inputs.forEach(function (inp) {
+        const key = inp.dataset.checkId;
+        const val = Boolean(appState.checklist[key]);
+        inp.checked = val;
+        if (inp.parentElement) {
+          inp.parentElement.classList.toggle(`is-done`, val);
+        }
+      });
+    }
+
+    // ==================== SCROLL REVEAL & INIT ====================
+    function initScrollReveal() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach(function (s) { s.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function (s) { obs.observe(s); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.anatomyMode) appState.anatomyMode = saved.anatomyMode;
+            if (saved.selectedTraitId) appState.selectedTraitId = saved.selectedTraitId;
+            if (saved.selectedDebtTypeId) appState.selectedDebtTypeId = saved.selectedDebtTypeId;
+            if (saved.simParams) appState.simParams = saved.simParams;
+            if (saved.activationParams) appState.activationParams = saved.activationParams;
+            if (Array.isArray(saved.trackedDebts)) appState.trackedDebts = saved.trackedDebts;
+            if (saved.checklist) appState.checklist = saved.checklist;
+          }
+        } catch (err) {
+          // Proceed with clean defaults if state unavailable
+        }
+      }
+
+      // Apply loaded state to UI controls
+      const tabGood = document.getElementById(`tab-good-traits`);
+      const tabBad = document.getElementById(`tab-bad-traits`);
+      if (tabGood) tabGood.classList.toggle(`is-active`, appState.anatomyMode === `good`);
+      if (tabBad) tabBad.classList.toggle(`is-active`, appState.anatomyMode === `bad`);
+
+      applySimInputsFromState();
+
+      const actPairs = [
+        [`act-rate-range`, `act-rate-num`, appState.activationParams.rate],
+        [`act-term-range`, `act-term-num`, appState.activationParams.term],
+        [`act-yield-range`, `act-yield-num`, appState.activationParams.yield]
+      ];
+      actPairs.forEach(function (pair) {
+        const r = document.getElementById(pair[0]);
+        const n = document.getElementById(pair[1]);
+        if (r) r.value = pair[2];
+        if (n) n.value = pair[2];
+      });
+
+      renderAnatomy();
+      renderTaxonomy();
+      updatePatternDashboard();
+      renderTracker();
+      applyChecklistUI();
+      initScrollReveal();
+
+      if (typeof lucide !== `undefined`) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

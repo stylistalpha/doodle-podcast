@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>生意人，到底有什麼不好？— 保險專業價值、信任複利與情境決策指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Core Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-1-alpha: rgba(31, 78, 95, 0.12);
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-4-alpha: rgba(184, 74, 57, 0.12);
+      --data-context: #c4bfb2;
+      --btn-hover-tint: rgba(23, 24, 26, 0.08);
+
+      /* Fonts (CJK listed first per non-Latin guidelines) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e7f2ec;
+      --warning: #9a6700;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography & Briefing Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .prose strong {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .highlight-mark {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      padding: 0 var(--space-xs);
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+    .highlight-slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      padding: 0 var(--space-xs);
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+
+    /* Quick section jump nav (inside flow, not fixed header) */
+    .briefing-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-lg);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--surface-container-high);
+    }
+    .nav-chip .index-num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Cards & Containers */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .figure-card .kpi-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .kpi-note {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .quote-band {
+      border-left: 4px solid var(--primary-container);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--card-border);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      margin: var(--space-lg) 0;
+    }
+    .quote-band p {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary.active,
+    .btn-toggle.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-gold:hover:not(:disabled) {
+      box-shadow: inset 0 0 0 999px var(--btn-hover-tint);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-soft);
+    }
+
+    /* Grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-grid-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Interactive SVG Stage */
+    .svg-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .svg-stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .svg-stage-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0;
+    }
+    .svg-canvas-wrap {
+      width: 100%;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      overflow: hidden;
+    }
+    .svg-canvas-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-interactive-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-interactive-node:hover {
+      opacity: 0.9;
+    }
+    .svg-detail-panel {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .svg-detail-panel h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .svg-detail-panel p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Segmented toggle group */
+    .toggle-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+    .toggle-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: none;
+      border-radius: var(--badge-radius);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+    .toggle-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Calculator & Controls */
+    .calc-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .control-hint {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    input[type="number"],
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--secondary);
+      outline: 2px solid var(--secondary);
+      outline-offset: 1px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .chart-box {
+      position: relative;
+      min-height: 360px;
+      width: 100%;
+    }
+
+    /* Comparison Table */
+    .dossier-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.dossier-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+    table.dossier-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.9375rem;
+    }
+    table.dossier-table tr:last-child td {
+      border-bottom: none;
+    }
+    .tag-good {
+      display: inline-block;
+      background: var(--positive-soft);
+      color: var(--positive);
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .tag-bad {
+      display: inline-block;
+      background: var(--error-soft);
+      color: var(--error);
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .tag-gold {
+      display: inline-block;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Scenario Tester */
+    .scenario-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .scenario-tab {
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .scenario-tab:hover {
+      background: var(--surface-container);
+    }
+    .scenario-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .scenario-tab.active .scenario-tab-num {
+      color: var(--primary-container);
+    }
+    .scenario-tab-num {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .scenario-tab-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .choice-btn {
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .choice-btn.selected-good {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .choice-btn.selected-bad {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+    .choice-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+    }
+    .choice-feedback.is-good {
+      border-left-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .choice-feedback.is-bad {
+      border-left-color: var(--error);
+      background: var(--error-soft);
+    }
+
+    /* Checklist Tracker */
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .audit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .audit-item:hover {
+      background: var(--surface-container);
+    }
+    .audit-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--positive);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .audit-progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .audit-progress-fill {
+      height: 100%;
+      background: var(--positive);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 880px) {
+      .split-grid,
+      .split-grid-reverse,
+      .calc-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card, .svg-stage {
+        padding: var(--space-md);
+      }
+      .dual-input-row {
+        grid-template-columns: minmax(0, 1fr) 82px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HERO / DOSSIER MASTHEAD -->
+    <header class="reveal-section" id="sec-hero">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">深度視覺指南 // BRIEFING</span>
+          <span class="dossier-meta">商業倫理 × 保險專業價值重估</span>
+        </div>
+        <span class="dossier-meta" id="save-status-badge">已連結即時狀態儲存</span>
+      </div>
+
+      <h1 class="title">生意人，到底有什麼不好？</h1>
+      <p class="standfirst">
+        保險不是慈善，業務員也不是聖人。真正需要被檢討的，從來不是「生意人」這三個字，而是你到底是用什麼方式在做生意——以「信任複利」換取長久共存，還是把客戶當作一次性的提款機？
+      </p>
+
+      <nav class="briefing-nav" aria-label="章節快速導覽">
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-equilibrium')">
+          <span class="index-num">00</span> 價值交集羅盤
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-causality')">
+          <span class="index-num">01</span> 因果鏈與急診室考驗
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-dashboard')">
+          <span class="index-num">02</span> 百萬佣金雙軌資訊主頁
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-sequence')">
+          <span class="index-num">03</span> 專業診斷順序圖譜
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-scenarios')">
+          <span class="index-num">04</span> 實戰情境測試與自我檢核
+        </button>
+      </nav>
+
+      <!-- INTERACTIVE SVG #1: THE TRI-PARTY EQUILIBRIUM COMPASS -->
+      <section class="svg-stage" id="sec-equilibrium" aria-label="三方利益交集互動圖解">
+        <div class="svg-stage-header">
+          <div>
+            <h2 class="svg-stage-title">互動圖解 01：三方價值交換與「利益交集」羅盤</h2>
+            <span class="dossier-meta">點擊切換模式，或點選圖中節點檢視每一方的真實交換籌碼</span>
+          </div>
+          <div class="toggle-group" role="group" aria-label="切換商業模式視角">
+            <button type="button" class="toggle-btn active" id="mode-btn-trade" onclick="setEquilibriumMode('trade')">
+              良性交易：三方共存交集
+            </button>
+            <button type="button" class="toggle-btn" id="mode-btn-exploit" onclick="setEquilibriumMode('exploit')">
+              失衡剝削：透支信任收割
+            </button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="svg-canvas-wrap">
+            <svg id="svg-equilibrium" viewBox="0 0 640 420" role="img" aria-label="客戶、業務員、保險公司三方利益交集圖">
+              <defs>
+                <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+                </marker>
+                <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-2)" />
+                </marker>
+                <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+                </marker>
+              </defs>
+
+              <!-- Subtle grid backdrop -->
+              <rect x="0" y="0" width="640" height="420" fill="var(--background)" />
+              <line x1="320" y1="24" x2="320" y2="396" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1" />
+              <line x1="30" y1="215" x2="610" y2="215" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1" />
+
+              <!-- Venn / Relationship Zones -->
+              <g id="eq-circles">
+                <!-- Client circle (Top) -->
+                <circle id="circle-client" cx="320" cy="148" r="108" fill="var(--secondary-soft)" fill-opacity="0.72" stroke="var(--secondary)" stroke-width="2" />
+                <!-- Agent circle (Bottom Left) -->
+                <circle id="circle-agent" cx="242" cy="272" r="108" fill="var(--tertiary-soft)" fill-opacity="0.7" stroke="var(--tertiary)" stroke-width="2" />
+                <!-- Insurer circle (Bottom Right) -->
+                <circle id="circle-insurer" cx="398" cy="272" r="108" fill="var(--positive-soft)" fill-opacity="0.65" stroke="var(--positive)" stroke-width="2" />
+              </g>
+
+              <!-- Center Intersection Core -->
+              <g class="svg-interactive-node" id="node-core" onclick="inspectEquilibriumNode('core')" tabindex="0" role="button" aria-label="檢視核心交集">
+                <polygon id="core-diamond" points="320,188 362,230 320,272 278,230" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <text x="320" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)" id="core-label-top">長期共存</text>
+                <text x="320" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)" id="core-label-bot">價值交集</text>
+              </g>
+
+              <!-- Client Node -->
+              <g class="svg-interactive-node" onclick="inspectEquilibriumNode('client')" tabindex="0" role="button" aria-label="檢視客戶角色">
+                <rect x="245" y="64" width="150" height="58" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+                <text x="320" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="var(--secondary)">客戶（起點與核心）</text>
+                <text x="320" y="108" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)" id="client-subtext">提供信任與合理報酬</text>
+              </g>
+
+              <!-- Agent Node -->
+              <g class="svg-interactive-node" onclick="inspectEquilibriumNode('agent')" tabindex="0" role="button" aria-label="檢視業務員角色">
+                <rect x="86" y="266" width="166" height="64" rx="6" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2" />
+                <text x="169" y="292" text-anchor="middle" font-size="15" font-weight="700" fill="var(--tertiary)">保險生意人（業務）</text>
+                <text x="169" y="313" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)" id="agent-subtext">提供專業、理賠與承諾</text>
+              </g>
+
+              <!-- Insurer Node -->
+              <g class="svg-interactive-node" onclick="inspectEquilibriumNode('insurer')" tabindex="0" role="button" aria-label="檢視保險公司角色">
+                <rect x="388" y="266" width="166" height="64" rx="6" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-width="2" />
+                <text x="471" y="292" text-anchor="middle" font-size="15" font-weight="700" fill="var(--positive)">保險公司（平台工具）</text>
+                <text x="471" y="313" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)" id="insurer-subtext">承擔契約約定之保障</text>
+              </g>
+
+              <!-- Flow Arrows -->
+              <path id="flow-1" d="M 248 124 Q 178 180 169 260" fill="none" stroke="var(--secondary)" stroke-width="2.2" marker-end="url(#arrow-slate)" />
+              <path id="flow-2" d="M 256 298 L 382 298" fill="none" stroke="var(--data-2)" stroke-width="2.2" marker-end="url(#arrow-gold)" />
+              <path id="flow-3" d="M 471 260 Q 462 180 392 124" fill="none" stroke="var(--positive)" stroke-width="2.2" marker-end="url(#arrow-slate)" />
+
+              <!-- Edge Labels -->
+              <text x="135" y="182" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--secondary)" id="edge-label-1">信任委託 → 佣金報酬</text>
+              <text x="320" y="320" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--tertiary)" id="edge-label-2">核保簽約 → 契約保費</text>
+              <text x="505" y="182" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--positive)" id="edge-label-3">保障槓桿 → 風險轉移</text>
+            </svg>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="svg-detail-panel" id="eq-detail-box">
+              <h4 id="eq-detail-title">交易本質：三方各取所需，這有什麼不能承認？</h4>
+              <p id="eq-detail-body">
+                坐下來為客戶分析保障、資產、退休、傳承與稅務風險，最後簽下要保書、保險公司承保、業務員拿到佣金。這本就是一筆專業交易，不必把自己包裝成不食人間煙火的觀世音菩薩。
+              </p>
+            </div>
+
+            <div class="figure-card">
+              <div class="kpi-label">核心衡量尺度</div>
+              <div class="value" id="eq-metric-headline" style="color: var(--positive);">雙贏平衡</div>
+              <p class="kpi-note" id="eq-metric-sub">
+                好的生意人當然追求利益最大化，但前提是：交易對方也覺得自己得到最大化的價值。
+              </p>
+            </div>
+
+            <div class="aside-box">
+              <p class="prose" style="margin: 0; font-size: 0.9375rem;">
+                <strong>黃金秩序：</strong>
+                <span class="highlight-mark">客戶好 → 我才會好 → 同仁有機會好 → 團隊與公司才有機會好</span>。
+                順序一旦顛倒，為了團隊業績或高額佣金硬塞不適合的商品，實際上是在透支整個行業的信用。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- SECTION 01: CAUSALITY & HOSPITAL MOMENT OF TRUTH -->
+    <section class="reveal-section" id="sec-causality">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 // 忠誠對象與現實考驗</span>
+          <span class="dossier-meta">CAUSALITY CHAIN &amp; MOMENT OF TRUTH</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">不要搞錯因果關係：到底誰才是給你錢的人？</h2>
+      <p class="standfirst">
+        在承攬制度下，許多業務員最容易迷失的不是不夠努力，而是不知道自己到底在替誰服務。
+      </p>
+
+      <div class="split-grid">
+        <div>
+          <p class="prose">
+            公司只是平台，商品只是工具，制度只是遊戲規則，主管是合作夥伴，同仁是一起打拼的人。真正讓你可以持續存在於這個市場上的，既不是上級的施捨，也不是保險公司的恩賜，而是<strong>客戶對你的信任</strong>。
+          </p>
+          <p class="prose">
+            客戶願意把自己的家庭、資產、未來，甚至死亡之後的安排交給你一起討論，最後簽下要保書，你才有後面的佣金。所以：<span class="highlight-slate">先取得信任 → 完成專業服務 → 創造交易 → 佣金才因此產生</span>。
+          </p>
+
+          <div class="quote-band">
+            <p>「到了半夜醫院電話響起的那一刻，你才會真正知道：當初自己賣出去的，到底是一張保單，還是一個承諾。」</p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE SVG #2: HOSPITAL MOMENT OF TRUTH -->
+        <div class="svg-stage">
+          <div class="svg-stage-header">
+            <div>
+              <h3 class="svg-stage-title">互動情境插畫：凌晨兩點的家屬來電</h3>
+              <span class="dossier-meta">點擊對話泡泡，檢視專業生意人與收割型業務的真實結局</span>
+            </div>
+          </div>
+
+          <div class="svg-canvas-wrap">
+            <svg viewBox="0 0 560 320" role="img" aria-label="醫院急診室與家屬來電互動插畫">
+              <!-- Night hospital background -->
+              <rect x="0" y="0" width="560" height="320" fill="var(--primary)" />
+              <!-- Subtle window light -->
+              <rect x="24" y="24" width="140" height="170" rx="4" fill="var(--secondary)" fill-opacity="0.55" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="94" y1="24" x2="94" y2="194" stroke="var(--outline-variant)" stroke-opacity="0.4" stroke-width="1" />
+              <line x1="24" y1="109" x2="164" y2="109" stroke="var(--outline-variant)" stroke-opacity="0.4" stroke-width="1" />
+              <!-- Heart monitor line -->
+              <path d="M 34 150 L 72 150 L 82 128 L 92 172 L 102 142 L 112 150 L 154 150" fill="none" stroke="var(--primary-container)" stroke-width="2" />
+
+              <!-- Silhouette of Phone & Agent Desk on right -->
+              <rect x="330" y="220" width="210" height="82" rx="6" fill="var(--surface-container-low)" fill-opacity="0.1" stroke="var(--outline-variant)" stroke-opacity="0.35" />
+              <!-- Phone icon -->
+              <rect x="466" y="182" width="54" height="94" rx="8" fill="var(--surface-container-low)" stroke="var(--primary-container)" stroke-width="2.5" />
+              <circle cx="493" cy="260" r="4" fill="var(--primary)" />
+              <rect x="474" y="194" width="38" height="54" rx="2" fill="var(--secondary)" />
+              <!-- Ring waves -->
+              <path d="M 454 196 Q 444 210 454 224" fill="none" stroke="var(--primary-container)" stroke-width="2" />
+              <path d="M 444 188 Q 430 210 444 232" fill="none" stroke="var(--primary-container)" stroke-width="1.5" stroke-opacity="0.7" />
+              <text x="415" y="290" text-anchor="middle" font-size="11.5" fill="var(--on-primary)" font-weight="600">第一時間被找的人：是你</text>
+
+              <!-- Interactive Question Bubbles -->
+              <g class="svg-interactive-node" onclick="selectHospitalQuestion(0)" tabindex="0" role="button" aria-label="問題一：這個可以賠嗎">
+                <rect x="190" y="28" width="228" height="40" rx="6" fill="var(--surface-container-low)" stroke="var(--primary-container)" stroke-width="2" id="hq-box-0" />
+                <text x="206" y="53" font-size="13.5" font-weight="700" fill="var(--on-surface)">「哥，這個住院狀況可以賠嗎？」</text>
+              </g>
+
+              <g class="svg-interactive-node" onclick="selectHospitalQuestion(1)" tabindex="0" role="button" aria-label="問題二：爸爸這個狀況怎麼辦">
+                <rect x="190" y="80" width="248" height="40" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" id="hq-box-1" />
+                <text x="206" y="105" font-size="13.5" font-weight="700" fill="var(--on-surface)">「姐，我爸爸這個狀況怎麼辦？」</text>
+              </g>
+
+              <g class="svg-interactive-node" onclick="selectHospitalQuestion(2)" tabindex="0" role="button" aria-label="問題三：醫院要準備什麼文件">
+                <rect x="190" y="132" width="248" height="40" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" id="hq-box-2" />
+                <text x="206" y="157" font-size="13.5" font-weight="700" fill="var(--on-surface)">「診斷證明跟收據醫院要準備什麼？」</text>
+              </g>
+
+              <g class="svg-interactive-node" onclick="selectHospitalQuestion(3)" tabindex="0" role="button" aria-label="問題四：為什麼這張保單沒賠">
+                <rect x="190" y="184" width="248" height="40" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" id="hq-box-3" />
+                <text x="206" y="209" font-size="13.5" font-weight="700" fill="var(--on-surface)">「當初說什麼都賠，這筆錢何時下來？」</text>
+              </g>
+
+              <!-- Bottom label -->
+              <text x="24" y="246" font-size="12" fill="var(--primary-container)" font-weight="700">事故發生時：</text>
+              <text x="24" y="268" font-size="12" fill="var(--on-primary)">保險公司依契約理賠；</text>
+              <text x="24" y="288" font-size="12" fill="var(--on-primary)">但站在家屬面前扛住情緒與信任的人，不是主管，是你。</text>
+            </svg>
+          </div>
+
+          <div class="svg-detail-panel" id="hq-detail-panel">
+            <h4 id="hq-detail-title">「哥，這個住院狀況可以賠嗎？」</h4>
+            <p id="hq-detail-body">
+              <strong>專業生意人：</strong>當初投保時就已針對醫療缺口與條款限制說清楚，此刻能迅速核對保單整理表、安撫家屬並啟動理賠流程。<br>
+              <strong>收割型業務：</strong>當初只顧著賣高佣金儲蓄險而忽略實支實付醫療保障，此時只能支吾其詞，甚至不敢接電話。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: THE TWO PATHS DASHBOARD & SIMULATOR -->
+    <section class="reveal-section" id="sec-dashboard">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 // 數據模式探索主頁</span>
+          <span class="dossier-meta">TWO PATHS TO NT$1M &amp; TRUST COMPOUND SIMULATOR</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">同樣賺進 100 萬佣金，為什麼兩人的職業生命截然不同？</h2>
+      <p class="standfirst">
+        業績不是不能賺，問題是「你怎麼賺」。透過下方模式對比與「信任複利計算機」，測試不同客群策略在 1 至 10 年後的職涯分化曲線。
+      </p>
+
+      <!-- Structural Pattern Comparison Table -->
+      <div class="dossier-table-wrap" style="margin-bottom: var(--space-xl);">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>比較維度</th>
+              <th>路徑 A：專業生意人（100 位客戶 × 解決真問題）</th>
+              <th>路徑 B：收割型業務（10 位客戶 × 硬塞高佣商品）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>第一年帳面佣金</strong></td>
+              <td>NT$ 1,000,000（單客合理配置、槓桿極大化）</td>
+              <td>NT$ 1,000,000（單客高保費榨取、充斥不需要的商品）</td>
+            </tr>
+            <tr>
+              <td><strong>核心作業邏輯</strong></td>
+              <td><span class="tag-good">客戶問題優先</span> 該買醫療就配醫療，不適合直接說不</td>
+              <td><span class="tag-bad">佣金導向包裝</span> 「這張很好、不買會後悔」恐懼逼單</td>
+            </tr>
+            <tr>
+              <td><strong>三年後累積資產</strong></td>
+              <td>信任、口碑、高比例轉介紹、跨資產與稅務長期顧問關係</td>
+              <td>客訴、退保解約、抱怨、親友黑名單、高情緒內耗</td>
+            </tr>
+            <tr>
+              <td><strong>職業生命轉折點</strong></td>
+              <td>越做越輕鬆，不需靠單一案件救命，擁有拒絕的自由</td>
+              <td>客戶醒悟「原來這張佣金最高」那天，過去專業<strong>全部歸零</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Simulator & Chart Dashboard -->
+      <div class="figure-card">
+        <div class="svg-stage-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="svg-stage-title">互動式計算機：職涯「信任複利」與「信用透支」情境模擬器</h3>
+            <span class="dossier-meta">調整參數或點選預設情境，觀察五年至十年的永續收入與專業歸零風險</span>
+          </div>
+          <span class="tag-gold" id="sim-archetype-tag">目前模式：穩健口碑複利型</span>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="預設情境測試">
+          <button type="button" class="btn btn-secondary active" id="preset-100" onclick="applySimPreset('balanced100')">
+            情境一：100 位客戶解決真問題
+          </button>
+          <button type="button" class="btn btn-secondary" id="preset-10" onclick="applySimPreset('harvest10')">
+            情境二：10 位客戶硬塞高佣保單
+          </button>
+          <button type="button" class="btn btn-secondary" id="preset-desperate" onclick="applySimPreset('desperate')">
+            情境三：太缺錢焦慮逼單型
+          </button>
+          <button type="button" class="btn btn-secondary" id="preset-advisor" onclick="applySimPreset('advisor')">
+            情境四：跨領域多元專業顧問
+          </button>
+        </div>
+
+        <div class="calc-shell">
+          <!-- Controls -->
+          <div>
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="input-target-comm">首年目標佣金收入（萬元）</label>
+                <span class="control-hint">來源基準：100 萬</span>
+              </div>
+              <div class="dual-input-row">
+                <input type="range" id="slider-target-comm" min="50" max="300" step="10" value="100" oninput="syncCommFromSlider(this.value)">
+                <input type="number" id="input-target-comm" min="50" max="300" step="10" value="100" oninput="syncCommFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="input-problem-ratio">「先找問題」vs「先看佣金」純度（%）</label>
+                <span class="control-hint">100% = 完全對症下藥</span>
+              </div>
+              <div class="dual-input-row">
+                <input type="range" id="slider-problem-ratio" min="0" max="100" step="5" value="90" oninput="syncRatioFromSlider(this.value)">
+                <input type="number" id="input-problem-ratio" min="0" max="100" step="5" value="90" oninput="syncRatioFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="input-runway">財務與跨領域能力底氣（個月）</label>
+                <span class="control-hint">決定是否怕客戶說不要</span>
+              </div>
+              <div class="dual-input-row">
+                <input type="range" id="slider-runway" min="1" max="24" step="1" value="12" oninput="syncRunwayFromSlider(this.value)">
+                <input type="number" id="input-runway" min="1" max="24" step="1" value="12" oninput="syncRunwayFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="input-horizon">模擬觀察年期（年）</label>
+                <span class="control-hint">1 – 10 年複利效應</span>
+              </div>
+              <div class="dual-input-row">
+                <input type="range" id="slider-horizon" min="3" max="10" step="1" value="6" oninput="syncHorizonFromSlider(this.value)">
+                <input type="number" id="input-horizon" min="3" max="10" step="1" value="6" oninput="syncHorizonFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="aside-box" style="margin-top: var(--space-md);">
+              <p class="prose" style="margin: 0; font-size: 0.9rem;" id="sim-diagnosis-text">
+                <strong>診斷解析：</strong>在此參數下，你每年穩健服務約 90–100 位家庭與企業客戶，轉介紹飛輪啟動，即便拒接不適合案件也不影響生計。
+              </p>
+            </div>
+          </div>
+
+          <!-- Outputs & Chart -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="kpi-grid">
+              <div class="figure-card" style="padding: var(--space-md);">
+                <div class="kpi-label">第 N 年永續年收入預估</div>
+                <div class="value" id="kpi-final-income">NT$ 248 萬</div>
+                <div class="kpi-note" id="kpi-income-delta">含轉介紹與續期信任複利</div>
+              </div>
+              <div class="figure-card" style="padding: var(--space-md);">
+                <div class="kpi-label">累積實質信任客群</div>
+                <div class="value" id="kpi-client-base">420 戶</div>
+                <div class="kpi-note" id="kpi-client-note">客訴與退保率極低</div>
+              </div>
+              <div class="figure-card" style="padding: var(--space-md);">
+                <div class="kpi-label">「專業歸零」危機指數</div>
+                <div class="value" id="kpi-collapse-risk">6%</div>
+                <div class="kpi-note" id="kpi-collapse-note">安全區：問心無愧的生意</div>
+              </div>
+            </div>
+
+            <div class="figure-card" style="padding: var(--space-md);">
+              <div class="svg-stage-header" style="margin-bottom: var(--space-sm);">
+                <h4 style="margin: 0; font-family: var(--font-headline); font-size: 1rem;">年收入軌跡對比：當前策略 vs. 短視收割歸零線</h4>
+                <span class="dossier-meta">單位：新台幣萬元</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="trustCompoundChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: THE PROFESSIONAL ORDER & PROBLEM SPLITTER -->
+    <section class="reveal-section" id="sec-sequence">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 // 專業診斷與需求拆解</span>
+          <span class="dossier-meta">PROBLEM → SOLUTION → PRODUCT ARCHITECTURE</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">先找問題，再找解法，最後才找商品</h2>
+      <p class="standfirst">
+        外表可能一樣穿西裝、拿公事包、每天拜訪客戶，但頂尖業務與透支型業務腦中出現的第一個念頭完全不同。
+      </p>
+
+      <!-- INTERACTIVE SVG #3: PROFESSIONAL ORDER & 5 PROBLEM DOMAINS -->
+      <div class="svg-stage">
+        <div class="svg-stage-header">
+          <div>
+            <h3 class="svg-stage-title">互動圖解 02：專業作業順序與五大財務風險拆解儀</h3>
+            <span class="dossier-meta">切換作業視角，並點選五大客戶場景檢視「該做什麼」與「何時該說不」</span>
+          </div>
+          <div class="toggle-group" role="group" aria-label="切換思維順序">
+            <button type="button" class="toggle-btn active" id="order-btn-pro" onclick="setOrderMode('pro')">
+              專業正序：問題 → 解法 → 商品
+            </button>
+            <button type="button" class="toggle-btn" id="order-btn-trap" onclick="setOrderMode('trap')">
+              佣金逆序：佣金 → 商品 → 話術
+            </button>
+          </div>
+        </div>
+
+        <div class="split-grid-reverse">
+          <div class="svg-canvas-wrap">
+            <svg viewBox="0 0 580 390" role="img" aria-label="專業三階流程與五大客戶需求拆解互動圖">
+              <rect x="0" y="0" width="580" height="390" fill="var(--background)" />
+
+              <!-- Top 3-Step Pipeline -->
+              <g id="pipeline-steps">
+                <rect x="20" y="24" width="160" height="72" rx="6" fill="var(--secondary)" id="step-box-1" />
+                <text x="100" y="50" text-anchor="middle" font-size="11.5" fill="var(--primary-container)" font-weight="700" id="step-kicker-1">STEP 01 // 核心起點</text>
+                <text x="100" y="74" text-anchor="middle" font-size="16" fill="var(--on-primary)" font-weight="700" id="step-title-1">先找問題</text>
+
+                <line x1="184" y1="60" x2="206" y2="60" stroke="var(--outline)" stroke-width="2" />
+                <polygon points="204,55 212,60 204,65" fill="var(--outline)" />
+
+                <rect x="212" y="24" width="156" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" id="step-box-2" />
+                <text x="290" y="50" text-anchor="middle" font-size="11.5" fill="var(--secondary)" font-weight="700" id="step-kicker-2">STEP 02 // 策略規劃</text>
+                <text x="290" y="74" text-anchor="middle" font-size="16" fill="var(--on-surface)" font-weight="700" id="step-title-2">再找解法</text>
+
+                <line x1="372" y1="60" x2="394" y2="60" stroke="var(--outline)" stroke-width="2" />
+                <polygon points="392,55 400,60 392,65" fill="var(--outline)" />
+
+                <rect x="400" y="24" width="160" height="72" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="2" id="step-box-3" />
+                <text x="480" y="50" text-anchor="middle" font-size="11.5" fill="var(--tertiary)" font-weight="700" id="step-kicker-3">STEP 03 // 只是工具</text>
+                <text x="480" y="74" text-anchor="middle" font-size="16" fill="var(--on-surface)" font-weight="700" id="step-title-3">最後找商品</text>
+              </g>
+
+              <!-- Splitter trunk lines -->
+              <line x1="290" y1="96" x2="290" y2="132" stroke="var(--outline-variant)" stroke-width="2" />
+              <line x1="66" y1="132" x2="514" y2="132" stroke="var(--outline-variant)" stroke-width="2" />
+
+              <!-- 5 Clickable Problem Domain Cards inside SVG -->
+              <g class="svg-interactive-node" onclick="selectDomain(0)" tabindex="0" role="button" aria-label="醫療風險問題">
+                <line x1="66" y1="132" x2="66" y2="156" stroke="var(--secondary)" stroke-width="2" />
+                <rect x="16" y="156" width="100" height="106" rx="6" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2" id="dom-rect-0" />
+                <text x="66" y="186" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">01. 醫療</text>
+                <text x="66" y="208" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">大病意外</text>
+                <text x="66" y="226" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">高保障槓桿</text>
+                <text x="66" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--secondary)">點擊拆解</text>
+              </g>
+
+              <g class="svg-interactive-node" onclick="selectDomain(1)" tabindex="0" role="button" aria-label="壽險家庭責任">
+                <line x1="178" y1="132" x2="178" y2="156" stroke="var(--outline-variant)" stroke-width="2" />
+                <rect x="128" y="156" width="100" height="106" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" id="dom-rect-1" />
+                <text x="178" y="186" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">02. 壽險</text>
+                <text x="178" y="208" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">家庭責任</text>
+                <text x="178" y="226" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">收入替代</text>
+                <text x="178" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--secondary)">點擊拆解</text>
+              </g>
+
+              <g class="svg-interactive-node" onclick="selectDomain(2)" tabindex="0" role="button" aria-label="退休現金流">
+                <line x1="290" y1="132" x2="290" y2="156" stroke="var(--outline-variant)" stroke-width="2" />
+                <rect x="240" y="156" width="100" height="106" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" id="dom-rect-2" />
+                <text x="290" y="186" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">03. 退休</text>
+                <text x="290" y="208" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">長壽風險</text>
+                <text x="290" y="226" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">現金流配置</text>
+                <text x="290" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--secondary)">點擊拆解</text>
+              </g>
+
+              <g class="svg-interactive-node" onclick="selectDomain(3)" tabindex="0" role="button" aria-label="資產與稅務">
+                <line x1="402" y1="132" x2="402" y2="156" stroke="var(--outline-variant)" stroke-width="2" />
+                <rect x="352" y="156" width="100" height="106" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" id="dom-rect-3" />
+                <text x="402" y="186" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">04. 資產</text>
+                <text x="402" y="208" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">家庭財務</text>
+                <text x="402" y="226" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">稅務觀念</text>
+                <text x="402" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--secondary)">點擊拆解</text>
+              </g>
+
+              <g class="svg-interactive-node" onclick="selectDomain(4)" tabindex="0" role="button" aria-label="企業與傳承">
+                <line x1="514" y1="132" x2="514" y2="156" stroke="var(--outline-variant)" stroke-width="2" />
+                <rect x="464" y="156" width="100" height="106" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" id="dom-rect-4" />
+                <text x="514" y="186" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">05. 企業</text>
+                <text x="514" y="208" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">房產負債</text>
+                <text x="514" y="226" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">跨代傳承</text>
+                <text x="514" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--secondary)">點擊拆解</text>
+              </g>
+
+              <!-- Bottom Commission Result Bar -->
+              <rect x="16" y="294" width="548" height="72" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" id="commission-footer-box" />
+              <text x="34" y="324" font-size="13.5" font-weight="700" fill="var(--on-surface)" id="commission-footer-title">專業結論：佣金是結果，不是目的</text>
+              <text x="34" y="348" font-size="12" fill="var(--on-surface-variant)" id="commission-footer-sub">你花十年研究條款、整理幾十張保單、處理理賠，解決問題後收取合理報酬，天經地義。</text>
+            </svg>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="figure-card" id="domain-detail-card">
+              <span class="dossier-pill" id="dom-badge">領域 01 // 醫療風險管理</span>
+              <h4 style="font-family: var(--font-headline); font-size: 1.25rem; margin: var(--space-sm) 0;" id="dom-title">客戶需要醫療，就解決醫療問題</h4>
+              <p class="prose" style="font-size: 0.95rem;" id="dom-problem">
+                <strong>核心痛點：</strong>突發大病或長期自費醫療可能瞬間擊垮家庭現金流。專業在於幫客戶用合理成本取得足夠的實支實付與重疾轉移槓桿。
+              </p>
+              <div class="aside-box" style="margin-top: var(--space-sm);">
+                <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface);" id="dom-say-no">
+                  <strong>何時該說「不要買」：</strong>若客戶預算極有限，應先刪減高保費終身型附約或儲蓄險，把有限預算全數鎖定在最致命的醫療槓桿上，不該為了衝業績把預算塞滿。
+                </p>
+              </div>
+            </div>
+
+            <div class="quote-band" style="margin: 0;">
+              <p style="font-size: 1rem;">「真正的自由，是你不需要靠這一筆佣金救命；所以多學一點東西，不要把收入綁死在單一商品或單月業績數字上。」</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: REAL-WORLD SCENARIOS & SELF-AUDIT TRACKER -->
+    <section class="reveal-section" id="sec-scenarios">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 // 實戰情境測試與專業檢核</span>
+          <span class="dossier-meta">THE FREEDOM TO SAY NO &amp; INTEGRITY AUDIT</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">最好的業務，是最知道什麼時候不該成交的人</h2>
+      <p class="standfirst">
+        很多人敗在「太缺錢」，為了幾萬元佣金賣掉人格。試著在以下四個真實考驗中做出選擇，並完成你的「問心無愧」專業自我檢核。
+      </p>
+
+      <!-- Interactive 4-Scenario Decision Tester -->
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <div class="svg-stage-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="svg-stage-title">情境測試儀：四道業務現場的誠信分岔路</h3>
+            <span class="dossier-meta">點選情境並做出決策，結果會自動累積至你的信任存摺</span>
+          </div>
+          <span class="status-banner" id="quiz-score-banner">已完成 0 / 4 題｜信任純度：—</span>
+        </div>
+
+        <div class="scenario-tabs" role="tablist" aria-label="實戰情境列表">
+          <button type="button" class="scenario-tab active" id="stab-0" onclick="selectScenario(0)">
+            <span class="scenario-tab-num">SCENARIO 01</span>
+            <span class="scenario-tab-title">預算不足卻想全包</span>
+          </button>
+          <button type="button" class="scenario-tab" id="stab-1" onclick="selectScenario(1)">
+            <span class="scenario-tab-num">SCENARIO 02</span>
+            <span class="scenario-tab-title">月底衝排名推高佣商品</span>
+          </button>
+          <button type="button" class="scenario-tab" id="stab-2" onclick="selectScenario(2)">
+            <span class="scenario-tab-num">SCENARIO 03</span>
+            <span class="scenario-tab-title">客戶猶豫聽不懂想拒絕</span>
+          </button>
+          <button type="button" class="scenario-tab" id="stab-3" onclick="selectScenario(3)">
+            <span class="scenario-tab-num">SCENARIO 04</span>
+            <span class="scenario-tab-title">發現客戶早年買錯保單</span>
+          </button>
+        </div>
+
+        <div id="scenario-stage">
+          <h4 id="sc-title" style="font-family: var(--font-headline); font-size: 1.2rem; margin: 0 0 var(--space-xs) 0;">情境一：年輕家庭預算有限，卻看上高保費儲蓄方案</h4>
+          <p id="sc-prompt" class="prose" style="margin-bottom: var(--space-md);">
+            一對剛有新生兒的夫妻年預算只有 4 萬元，保障幾乎空白，但聽朋友說某張高佣金儲蓄險很划算想問你怎麼買。你的第一個反應與建議是？
+          </p>
+
+          <div class="choice-grid" id="sc-choices"></div>
+          <div class="choice-feedback" id="sc-feedback" style="display: none;"></div>
+        </div>
+      </div>
+
+      <!-- Persistent Self-Audit Checklist & Commitment Tracker -->
+      <div class="figure-card">
+        <div class="svg-stage-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="svg-stage-title">個人專業檢核與「問心無愧」行動追蹤器</h3>
+            <span class="dossier-meta">勾選你已落實的專業標準，系統會自動保存紀錄並提供報告匯出</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="exportAuditReport()">
+              <i data-lucide="download" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+              <span>匯出檢核報告 (.txt)</span>
+            </button>
+            <button type="button" class="btn btn-danger-outline" id="btn-reset-state" onclick="handleResetState(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+              <span class="btn-label">重設紀錄</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <strong style="font-size: 0.95rem;">專業守則落實進度</strong>
+              <span class="dossier-meta" id="audit-progress-text">0 / 6 項已落實（0%）</span>
+            </div>
+            <div class="audit-progress-bar">
+              <div class="audit-progress-fill" id="audit-progress-fill"></div>
+            </div>
+
+            <div class="audit-list" id="audit-list-container">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="control-group" style="margin-bottom: 0;">
+              <label class="control-label" for="input-personal-line">寫下你絕不跨越的那條專業底線（個人備忘）</label>
+              <textarea id="input-personal-line" rows="4" placeholder="例如：絕不為了單月排名，向預算不足的家庭推薦不適合的高佣金保單…" oninput="savePersonalNote(this.value)"></textarea>
+              <span class="control-hint" id="note-save-hint">輸入後自動儲存至您的工作區狀態</span>
+            </div>
+
+            <div class="aside-box">
+              <h4 style="margin: 0 0 var(--space-xs) 0; font-family: var(--font-headline); font-size: 1.05rem;">寫給多年後的自己與客戶</h4>
+              <p class="prose" style="margin: 0; font-size: 0.9375rem;">
+                業績會消失，佣金會花掉，排名會重新計算，獎盃會落灰；但你在這個行業裡留下來的名字會一直存在。
+                拿到佣金的那一天，你能坦然告訴自己：<strong>「這筆錢，我值得。」</strong>
+                而客戶在多年後回頭，也能坦然說出：<strong>「當初找你，是對的。」</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCE NOTE -->
+    <footer class="aside-box" style="margin-top: var(--space-md);">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="dossier-meta">資料來源與編按說明 // SOURCE ATTRIBUTION</span>
+      </div>
+      <p class="prose" style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+        本互動式視覺指南之核心觀點、業務對話情境、百萬佣金雙軌比較模型與專業順序架構，均取材並轉譯自原文〈生意人，到底有什麼不好？〉。其中模擬計算機之數值軌跡為依據原文邏輯（「百人解決問題口碑複利」對比「十人強推高佣歸零效應」）所建構之教學推演模型，供情境思考與職涯規劃參考。
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    const appState = {
+      eqMode: 'trade',
+      orderMode: 'pro',
+      selectedHospitalQ: 0,
+      selectedDomain: 0,
+      sim: {
+        comm: 100,
+        ratio: 90,
+        runway: 12,
+        horizon: 6,
+        preset: 'balanced100'
+      },
+      currentScenario: 0,
+      scenarioAnswers: {},
+      auditChecks: [false, false, false, false, false, false],
+      personalNote: ``
+    };
+
+    let trustChartInstance = null;
+    let saveTimer = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState() {
+      const badge = document.getElementById('save-status-badge');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+          if (badge) badge.textContent = `已儲存最新狀態`;
+        }
+      } catch (e) {
+        if (badge) badge.textContent = `暫存於當前視窗`;
+      }
+    }
+
+    function schedulePersist() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        persistState();
+      }, 250);
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // =========================================================================
+    // HERO SVG #1: EQUILIBRIUM COMPASS
+    // =========================================================================
+    const eqNodeData = {
+      trade: {
+        core: {
+          title: `長期共存交集：客戶、自己與公司的三贏平衡`,
+          body: `這才是一個保險生意人真正應該追求的「利益最大化」：不是只最大化自己的佣金，而是讓客戶的保障需求、自己的專業報酬、公司的承保利益形成長期共存的交集。`
+        },
+        client: {
+          title: `客戶：整個交易真正的起點與忠誠對象`,
+          body: `客戶把自己的家庭、資產、未來甚至身後安排交給你討論。他們付出的不是施捨，而是信任與保費；換取的是更合理的成本、更高的保障槓桿與完整的風險轉移。`
+        },
+        agent: {
+          title: `業務員（好生意人）：靠專業吃飯，不神格化也不卑微`,
+          body: `你花十年研究條款、整理幾十張保單、協助資產配置與理賠。既然提供真實價值，收取佣金天經地義——「對，我有賺你的錢，但我也確實替你解決了一個問題。」`
+        },
+        insurer: {
+          title: `保險公司：平台與契約承諾的履行者`,
+          body: `公司是平台、商品是工具、制度是規則。保險公司依照契約承保與理賠，但真正先取得客戶信任、讓交易成立的起點，是你的專業服務。`
+        }
+      },
+      exploit: {
+        core: {
+          title: `交集崩解：透支整個團隊與行業的信用`,
+          body: `當你為了自己的高佣金、團隊業績或公司排名，硬把不適合的商品包裝成「最適合客戶」，表面上成交了，實際上是在透支信任——客戶會說「保險業務員都只想賺佣金」。`
+        },
+        client: {
+          title: `客戶淪為提款機：被恐懼與話術逼單`,
+          body: `面對「這張一定要買」「現在不買以後會後悔」「這個月不做就來不及」的壓力成交後，一旦發現高佣金真相，過往信任瞬間清零，只剩客訴與退保。`
+        },
+        agent: {
+          title: `人格被幾萬元佣金買斷的業務`,
+          body: `因為太缺錢、太焦慮業績，客戶拒絕就情緒勒索說「我都是為你好」。其實說穿了不是為你好，只是「我想成交」。這筆佣金成了未來一定回頭找你的帳。`
+        },
+        insurer: {
+          title: `被誤用的平台與工具`,
+          body: `當商品工具變成收割手段，高退保率、理賠爭議與申訴隨之而來，公司與整個團隊都必須承擔長期的聲譽成本。`
+        }
+      }
+    };
+
+    function setEquilibriumMode(mode) {
+      appState.eqMode = mode;
+      const btnTrade = document.getElementById('mode-btn-trade');
+      const btnExploit = document.getElementById('mode-btn-exploit');
+      if (btnTrade) btnTrade.classList.toggle('active', mode === 'trade');
+      if (btnExploit) btnExploit.classList.toggle('active', mode === 'exploit');
+
+      const coreDiamond = document.getElementById('core-diamond');
+      const coreTop = document.getElementById('core-label-top');
+      const coreBot = document.getElementById('core-label-bot');
+      const clientSub = document.getElementById('client-subtext');
+      const agentSub = document.getElementById('agent-subtext');
+      const edge1 = document.getElementById('edge-label-1');
+      const edge3 = document.getElementById('edge-label-3');
+      const flow1 = document.getElementById('flow-1');
+      const metricHead = document.getElementById('eq-metric-headline');
+      const metricSub = document.getElementById('eq-metric-sub');
+
+      if (mode === 'trade') {
+        if (coreDiamond) coreDiamond.setAttribute('fill', 'var(--primary-container)');
+        if (coreTop) { coreTop.textContent = `長期共存`; coreTop.setAttribute('fill', 'var(--on-primary-container)'); }
+        if (coreBot) { coreBot.textContent = `價值交集`; coreBot.setAttribute('fill', 'var(--on-primary-container)'); }
+        if (clientSub) clientSub.textContent = `提供信任與合理報酬`;
+        if (agentSub) agentSub.textContent = `提供專業、理賠與承諾`;
+        if (edge1) { edge1.textContent = `信任委託 → 佣金報酬`; edge1.setAttribute('fill', 'var(--secondary)'); }
+        if (edge3) { edge3.textContent = `保障槓桿 → 風險轉移`; edge3.setAttribute('fill', 'var(--positive)'); }
+        if (flow1) { flow1.setAttribute('stroke', 'var(--secondary)'); flow1.setAttribute('marker-end', 'url(#arrow-slate)'); }
+        if (metricHead) { metricHead.textContent = `雙贏平衡`; metricHead.style.color = 'var(--positive)'; }
+        if (metricSub) metricSub.textContent = `好的生意人當然追求利益最大化，但前提是：交易對方也覺得自己得到最大化的價值。`;
+      } else {
+        if (coreDiamond) coreDiamond.setAttribute('fill', 'var(--error)');
+        if (coreTop) { coreTop.textContent = `信任透支`; coreTop.setAttribute('fill', 'var(--on-error)'); }
+        if (coreBot) { coreBot.textContent = `交集歸零`; coreBot.setAttribute('fill', 'var(--on-error)'); }
+        if (clientSub) clientSub.textContent = `被當作提款機與收割對象`;
+        if (agentSub) agentSub.textContent = `只看高佣與單月排名`;
+        if (edge1) { edge1.textContent = `恐懼逼單 → 反噬客訴`; edge1.setAttribute('fill', 'var(--error)'); }
+        if (edge3) { edge3.textContent = `保費錯置 → 保障缺口`; edge3.setAttribute('fill', 'var(--error)'); }
+        if (flow1) { flow1.setAttribute('stroke', 'var(--error)'); flow1.setAttribute('marker-end', 'url(#arrow-red)'); }
+        if (metricHead) { metricHead.textContent = `信任歸零風險`; metricHead.style.color = 'var(--error)'; }
+        if (metricSub) metricSub.textContent = `為了自己利益犧牲客戶原本可得的利益，賺到的不是佣金，而是一筆未來一定回頭找你的帳。`;
+      }
+      inspectEquilibriumNode('core');
+      schedulePersist();
+    }
+
+    function inspectEquilibriumNode(nodeKey) {
+      const data = eqNodeData[appState.eqMode][nodeKey];
+      if (!data) return;
+      const titleEl = document.getElementById('eq-detail-title');
+      const bodyEl = document.getElementById('eq-detail-body');
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) bodyEl.textContent = data.body;
+    }
+
+    // =========================================================================
+    // SECTION 01 SVG #2: HOSPITAL MOMENT OF TRUTH
+    // =========================================================================
+    const hospitalQuestions = [
+      {
+        title: `「哥，這個住院狀況可以賠嗎？」`,
+        body: `<strong>專業生意人：</strong>投保前就已逐條說明醫療實支實付與除外責任，此刻立刻核對保單整理表、精準告知理賠條件並協助啟動申請。<br><strong>收割型業務：</strong>當初只顧著推佣金高的儲蓄型或終身型商品，真正關鍵的住院醫療額度卻嚴重不足，此刻只能焦慮逃避。`
+      },
+      {
+        title: `「姐，我爸爸這個狀況怎麼辦？」`,
+        body: `<strong>專業生意人：</strong>不只是賣一張紙，而是熟知跨險種條款與家庭財務資源調度，能冷靜協助家屬盤點長照、重大傷病與急用現金流。<br><strong>收割型業務：</strong>平時只談「愛與責任」的宏大口號，真遇上重大事故卻缺乏處理實戰能力，把難題丟回給客戶。`
+      },
+      {
+        title: `「診斷證明跟收據醫院要準備什麼？」`,
+        body: `<strong>專業生意人：</strong>清楚告訴家屬出院前須申請幾份正本/副本收據、診斷書關鍵字句該如何確認，大幅降低客戶來回奔波的煎熬。<br><strong>收割型業務：</strong>把業務員工作簡化成「成交即結束」，理賠細節一問三不知，讓客戶在最無助時徹底失望。`
+      },
+      {
+        title: `「當初說什麼都賠，這筆錢何時下來？」`,
+        body: `<strong>專業生意人：</strong>從不誇大話術，理賠進度透明追蹤，多年後家屬反而主動為你轉介紹：「還好當初找你規劃。」<br><strong>收割型業務：</strong>為了成交而過度承諾的代價在此刻引爆——客戶徹底看清這張保單只是你的高佣工具，專業信譽全面歸零。`
+      }
+    ];
+
+    function selectHospitalQuestion(idx) {
+      appState.selectedHospitalQ = idx;
+      for (let i = 0; i < 4; i++) {
+        const box = document.getElementById(`hq-box-${i}`);
+        if (box) {
+          box.setAttribute('stroke', i === idx ? 'var(--primary-container)' : 'var(--outline-variant)');
+          box.setAttribute('stroke-width', i === idx ? '2.5' : '1.5');
+        }
+      }
+      const q = hospitalQuestions[idx];
+      const titleEl = document.getElementById('hq-detail-title');
+      const bodyEl = document.getElementById('hq-detail-body');
+      if (titleEl && q) titleEl.textContent = q.title;
+      if (bodyEl && q) bodyEl.innerHTML = q.body;
+      schedulePersist();
+    }
+
+    // =========================================================================
+    // SECTION 02: TRUST COMPOUND SIMULATOR & CHART.JS
+    // =========================================================================
+    function syncCommFromSlider(val) {
+      const n = document.getElementById('input-target-comm');
+      if (n) n.value = val;
+      appState.sim.comm = Number(val) || 100;
+      clearActivePresets();
+      updateSimulation();
+    }
+    function syncCommFromNumber(val) {
+      const clamped = Math.max(50, Math.min(300, Number(val) || 100));
+      const s = document.getElementById('slider-target-comm');
+      if (s) s.value = clamped;
+      appState.sim.comm = clamped;
+      clearActivePresets();
+      updateSimulation();
+    }
+
+    function syncRatioFromSlider(val) {
+      const n = document.getElementById('input-problem-ratio');
+      if (n) n.value = val;
+      appState.sim.ratio = Number(val);
+      clearActivePresets();
+      updateSimulation();
+    }
+    function syncRatioFromNumber(val) {
+      const clamped = Math.max(0, Math.min(100, Number(val) || 0));
+      const s = document.getElementById('slider-problem-ratio');
+      if (s) s.value = clamped;
+      appState.sim.ratio = clamped;
+      clearActivePresets();
+      updateSimulation();
+    }
+
+    function syncRunwayFromSlider(val) {
+      const n = document.getElementById('input-runway');
+      if (n) n.value = val;
+      appState.sim.runway = Number(val) || 1;
+      clearActivePresets();
+      updateSimulation();
+    }
+    function syncRunwayFromNumber(val) {
+      const clamped = Math.max(1, Math.min(24, Number(val) || 1));
+      const s = document.getElementById('slider-runway');
+      if (s) s.value = clamped;
+      appState.sim.runway = clamped;
+      clearActivePresets();
+      updateSimulation();
+    }
+
+    function syncHorizonFromSlider(val) {
+      const n = document.getElementById('input-horizon');
+      if (n) n.value = val;
+      appState.sim.horizon = Number(val) || 6;
+      updateSimulation();
+    }
+    function syncHorizonFromNumber(val) {
+      const clamped = Math.max(3, Math.min(10, Number(val) || 6));
+      const s = document.getElementById('slider-horizon');
+      if (s) s.value = clamped;
+      appState.sim.horizon = clamped;
+      updateSimulation();
+    }
+
+    function clearActivePresets() {
+      appState.sim.preset = 'custom';
+      const ids = ['preset-100', 'preset-10', 'preset-desperate', 'preset-advisor'];
+      ids.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+    }
+
+    function applySimPreset(key) {
+      const presets = {
+        balanced100: { comm: 100, ratio: 90, runway: 12, btn: 'preset-100' },
+        harvest10: { comm: 100, ratio: 15, runway: 4, btn: 'preset-10' },
+        desperate: { comm: 80, ratio: 25, runway: 1, btn: 'preset-desperate' },
+        advisor: { comm: 150, ratio: 95, runway: 20, btn: 'preset-advisor' }
+      };
+      const p = presets[key];
+      if (!p) return;
+      appState.sim.comm = p.comm;
+      appState.sim.ratio = p.ratio;
+      appState.sim.runway = p.runway;
+      appState.sim.preset = key;
+
+      const sComm = document.getElementById('slider-target-comm');
+      const nComm = document.getElementById('input-target-comm');
+      const sRatio = document.getElementById('slider-problem-ratio');
+      const nRatio = document.getElementById('input-problem-ratio');
+      const sRun = document.getElementById('slider-runway');
+      const nRun = document.getElementById('input-runway');
+
+      if (sComm) sComm.value = p.comm;
+      if (nComm) nComm.value = p.comm;
+      if (sRatio) sRatio.value = p.ratio;
+      if (nRatio) nRatio.value = p.ratio;
+      if (sRun) sRun.value = p.runway;
+      if (nRun) nRun.value = p.runway;
+
+      ['preset-100', 'preset-10', 'preset-desperate', 'preset-advisor'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', id === p.btn);
+      });
+      updateSimulation();
+    }
+
+    function updateSimulation() {
+      const comm = appState.sim.comm;
+      const ratio = appState.sim.ratio;
+      const runway = appState.sim.runway;
+      const horizon = appState.sim.horizon;
+
+      const labels = [];
+      const userSeries = [];
+      const harvestBenchmark = [];
+
+      // Model grounded in source logic:
+      // High problem-first ratio + runway builds referral flywheel & low lapse.
+      // Low problem-first ratio & low runway pushes over-selling -> Year 3+ trust collapse toward zero.
+      const trustFactor = (ratio / 100) * 0.78 + (Math.min(runway, 18) / 18) * 0.22;
+      const clientsPerYear = Math.round((comm / 100) * (10 + 90 * (ratio / 100)));
+
+      let cumulativeTrustClients = 0;
+      for (let y = 1; y <= horizon; y++) {
+        labels.push(`第 ${y} 年`);
+
+        // User path calculation
+        let annualIncome;
+        if (trustFactor >= 0.55) {
+          const growthRate = 0.08 + (trustFactor - 0.55) * 0.38;
+          annualIncome = Math.round(comm * Math.pow(1 + growthRate, y - 1));
+          cumulativeTrustClients += Math.round(clientsPerYear * (0.7 + trustFactor * 0.45));
+        } else {
+          // Exploitation erosion curve
+          const peakFactor = y === 1 ? 1 : (y === 2 ? 0.92 : Math.max(0.08, 1 - (y - 1.7) * (0.28 + (0.55 - trustFactor) * 0.6)));
+          annualIncome = Math.round(comm * peakFactor);
+          cumulativeTrustClients = Math.max(0, Math.round(clientsPerYear * y * peakFactor * 0.6));
+        }
+        userSeries.push(annualIncome);
+
+        // Benchmark "10-client oversell" collapse curve for direct comparison
+        const benchVal = y === 1 ? comm : (y === 2 ? Math.round(comm * 0.85) : Math.round(comm * Math.max(0.06, 0.85 - (y - 2) * 0.24)));
+        harvestBenchmark.push(benchVal);
+      }
+
+      const finalIncome = userSeries[userSeries.length - 1];
+      const collapseRisk = Math.min(98, Math.max(4, Math.round((1 - trustFactor) * 105)));
+
+      // Update KPI Cards & Diagnosis Text
+      const tagEl = document.getElementById('sim-archetype-tag');
+      const kpiInc = document.getElementById('kpi-final-income');
+      const kpiDelta = document.getElementById('kpi-income-delta');
+      const kpiClients = document.getElementById('kpi-client-base');
+      const kpiClientNote = document.getElementById('kpi-client-note');
+      const kpiRisk = document.getElementById('kpi-collapse-risk');
+      const kpiRiskNote = document.getElementById('kpi-collapse-note');
+      const diagEl = document.getElementById('sim-diagnosis-text');
+
+      if (kpiInc) kpiInc.textContent = `NT$ ${finalIncome} 萬`;
+      if (kpiClients) kpiClients.textContent = `${cumulativeTrustClients} 戶`;
+      if (kpiRisk) {
+        kpiRisk.textContent = `${collapseRisk}%`;
+        kpiRisk.style.color = collapseRisk >= 50 ? 'var(--error)' : (collapseRisk >= 25 ? 'var(--tertiary)' : 'var(--positive)');
+      }
+
+      if (trustFactor >= 0.72) {
+        if (tagEl) tagEl.textContent = `目前模式：長期共存・信任複利型`;
+        if (kpiDelta) kpiDelta.textContent = `較首年成長 +${Math.round(((finalIncome - comm) / comm) * 100)}%，轉介紹持續發酵`;
+        if (kpiClientNote) kpiClientNote.textContent = `每年穩健服務約 ${clientsPerYear} 戶，累積口碑資產`;
+        if (kpiRiskNote) kpiRiskNote.textContent = `問心無愧區：客戶多年後仍慶幸當初找你`;
+        if (diagEl) diagEl.innerHTML = `<strong>診斷解析：</strong>你擁有 <strong>${runway} 個月</strong> 的底氣且堅持 <strong>${ratio}%</strong> 問題導向，不需靠單一高佣案件救命。這讓你有勇氣拒絕不適合的商品，轉介紹將取代焦慮開發。`;
+      } else if (trustFactor >= 0.55) {
+        if (tagEl) tagEl.textContent = `目前模式：過渡拉鋸・需強化拒絕底氣`;
+        if (kpiDelta) kpiDelta.textContent = `維持平緩成長，但仍受業績壓力牽動`;
+        if (kpiClientNote) kpiClientNote.textContent = `每年約 ${clientsPerYear} 戶，需注意避免短期衝業績稀釋口碑`;
+        if (kpiRiskNote) kpiRiskNote.textContent = `警戒觀察：偶爾妥協商品結構會消耗信任`;
+        if (diagEl) diagEl.innerHTML = `<strong>診斷解析：</strong>你的專業方向正確，但若財務底氣（${runway} 個月）偏短或問題導向降到 60% 以下，月底面對排名壓力時很容易開始向高佣商品傾斜。`;
+      } else {
+        if (tagEl) tagEl.textContent = `目前模式：短視收割・專業歸零倒數`;
+        if (kpiDelta) kpiDelta.textContent = `較首年衰退 ${Math.round(((finalIncome - comm) / comm) * 100)}%，客源枯竭`;
+        if (kpiClientNote) kpiClientNote.textContent = `每年僅靠約 ${clientsPerYear} 位高保費客戶硬塞商品`;
+        if (kpiRiskNote) kpiRiskNote.textContent = `高度危險：一旦客戶察覺高佣真相，信任瞬間歸零`;
+        if (diagEl) diagEl.innerHTML = `<strong>診斷解析：</strong>這正是原文警示的狀態——表面上首年一樣賺進 ${comm} 萬，但後面累積的是客訴、退保與黑名單。當客戶發現你只是為了佣金而推薦，一切專業全部歸零。`;
+      }
+
+      renderTrustChart(labels, userSeries, harvestBenchmark);
+      schedulePersist();
+    }
+
+    function renderTrustChart(labels, userSeries, harvestBenchmark) {
+      const canvas = document.getElementById('trustCompoundChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const cPrimary = getCssToken('--data-1');
+      const cPrimaryAlpha = getCssToken('--data-1-alpha');
+      const cGold = getCssToken('--data-2');
+      const cRed = getCssToken('--data-4');
+      const cRedAlpha = getCssToken('--data-4-alpha');
+      const cGrid = getCssToken('--outline-variant');
+      const cText = getCssToken('--on-surface-variant');
+      const isRisky = (appState.sim.ratio < 50);
+
+      if (trustChartInstance) {
+        trustChartInstance.data.labels = labels;
+        trustChartInstance.data.datasets[0].data = userSeries;
+        trustChartInstance.data.datasets[0].borderColor = isRisky ? cRed : cPrimary;
+        trustChartInstance.data.datasets[0].backgroundColor = isRisky ? cRedAlpha : cPrimaryAlpha;
+        trustChartInstance.data.datasets[1].data = harvestBenchmark;
+        trustChartInstance.update();
+        return;
+      }
+
+      trustChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `你的策略年收入推估（萬元）`,
+              data: userSeries,
+              borderColor: isRisky ? cRed : cPrimary,
+              backgroundColor: isRisky ? cRedAlpha : cPrimaryAlpha,
+              borderWidth: 3,
+              pointRadius: 4,
+              pointHoverRadius: 6,
+              fill: true,
+              tension: 0.25
+            },
+            {
+              label: `對照組：10 位客戶強推高佣歸零曲線（萬元）`,
+              data: harvestBenchmark,
+              borderColor: cGold,
+              borderDash: [6, 5],
+              borderWidth: 2,
+              pointRadius: 3,
+              fill: false,
+              tension: 0.25
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: {
+                color: cText,
+                font: { family: `'Noto Sans TC', 'Plus Jakarta Sans', sans-serif`, size: 12, weight: '600' },
+                boxWidth: 16
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  return `${context.dataset.label}: NT$ ${context.parsed.y} 萬元`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cText, font: { family: `'Geist Mono', 'Noto Sans TC', monospace`, size: 11 } }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: cGrid },
+              ticks: {
+                color: cText,
+                font: { family: `'Geist Mono', monospace`, size: 11 },
+                callback: function (value) { return value + '萬'; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // SECTION 03 SVG #3: PROFESSIONAL ORDER & 5 PROBLEM DOMAINS
+    // =========================================================================
+    const problemDomains = [
+      {
+        badge: `領域 01 // 醫療風險管理`,
+        title: `客戶需要醫療，就解決醫療問題`,
+        problem: `<strong>核心痛點：</strong>突發大病或長期自費醫療可能瞬間擊垮家庭現金流。專業在於幫客戶用合理成本取得足夠的實支實付與重疾轉移槓桿。`,
+        sayNo: `<strong>何時該說「不要買」：</strong>若客戶預算極有限，應先刪減高保費終身型附約或儲蓄險，把有限預算全數鎖定在最致命的醫療槓桿上，不該為了衝業績把預算塞滿。`
+      },
+      {
+        badge: `領域 02 // 家庭責任與壽險`,
+        title: `客戶需要壽險，就處理家庭責任與資產傳承`,
+        problem: `<strong>核心痛點：</strong>經濟支柱若發生意外或身故，房貸、子女教育與父母扶養費將頓失依靠。應先計算責任額度與年期，再挑選最高性價比的定壽或資產工具。`,
+        sayNo: `<strong>何時該說「不要買」：</strong>單身無扶養責任的年輕人，不需要被硬推高額終身壽險；應把資源留給他現階段真正需要的失能、醫療與投資蓄水池。`
+      },
+      {
+        badge: `領域 03 // 退休現金流規劃`,
+        title: `客戶需要退休現金流，就處理退休現金流`,
+        problem: `<strong>核心痛點：</strong>長壽風險不是「太早走」，而是「活太久卻沒錢花」。必須盤點既有勞保、勞退與投資資產缺口，建立穩定可預期的現金流結構。`,
+        sayNo: `<strong>何時該說「不要買」：</strong>如果客戶手上還有高利率負債、或連基本緊急預備金都還沒存夠，現在談長年期鎖死資金的退休保單就是不負責任。`
+      },
+      {
+        badge: `領域 04 // 資產配置與稅務觀念`,
+        title: `客戶需要資產配置，就討論跨工具配置`,
+        problem: `<strong>核心痛點：</strong>保險不該是唯一的理財工具。真正有能力的生意人懂市場、懂家庭財務、懂稅務觀念，能把保險放到整體資產配置中對的位置。`,
+        sayNo: `<strong>何時該說「不要買」：</strong>當客戶追求的是高流動性或積極資本成長時，不該把低報酬保單包裝成高獲利投資商品來誤導客戶。`
+      },
+      {
+        badge: `領域 05 // 企業主風險與傳承`,
+        title: `企業、房產、負債與傳承，把問題拆開處理`,
+        problem: `<strong>核心痛點：</strong>企業主面對公司連帶保證、稅源預留、股權分配與不動產繼承僵局，需要的是把複雜風險拆解成可執行的結構化方案。`,
+        sayNo: `<strong>何時該說「不要買」：</strong>若未先釐清會計師與法律架構、只盲目推銷大額保單避稅，反而可能觸動實質課稅原則，讓客戶暴露在更大風險中。`
+      }
+    ];
+
+    function setOrderMode(mode) {
+      appState.orderMode = mode;
+      const btnPro = document.getElementById('order-btn-pro');
+      const btnTrap = document.getElementById('order-btn-trap');
+      if (btnPro) btnPro.classList.toggle('active', mode === 'pro');
+      if (btnTrap) btnTrap.classList.toggle('active', mode === 'trap');
+
+      const box1 = document.getElementById('step-box-1');
+      const k1 = document.getElementById('step-kicker-1');
+      const t1 = document.getElementById('step-title-1');
+      const box2 = document.getElementById('step-box-2');
+      const k2 = document.getElementById('step-kicker-2');
+      const t2 = document.getElementById('step-title-2');
+      const box3 = document.getElementById('step-box-3');
+      const k3 = document.getElementById('step-kicker-3');
+      const t3 = document.getElementById('step-title-3');
+      const fTitle = document.getElementById('commission-footer-title');
+      const fSub = document.getElementById('commission-footer-sub');
+
+      if (mode === 'pro') {
+        if (box1) box1.setAttribute('fill', 'var(--secondary)');
+        if (k1) { k1.textContent = `STEP 01 // 核心起點`; k1.setAttribute('fill', 'var(--primary-container)'); }
+        if (t1) { t1.textContent = `先找問題`; t1.setAttribute('fill', 'var(--on-primary)'); }
+        if (box2) { box2.setAttribute('fill', 'var(--surface-container-low)'); box2.setAttribute('stroke', 'var(--secondary)'); }
+        if (k2) { k2.textContent = `STEP 02 // 策略規劃`; k2.setAttribute('fill', 'var(--secondary)'); }
+        if (t2) { t2.textContent = `再找解法`; t2.setAttribute('fill', 'var(--on-surface)'); }
+        if (box3) { box3.setAttribute('fill', 'var(--surface-container)'); box3.setAttribute('stroke', 'var(--outline-variant)'); }
+        if (k3) { k3.textContent = `STEP 03 // 只是工具`; k3.setAttribute('fill', 'var(--tertiary)'); }
+        if (t3) { t3.textContent = `最後找商品`; t3.setAttribute('fill', 'var(--on-surface)'); }
+        if (fTitle) fTitle.textContent = `專業結論：佣金是結果，不是目的`;
+        if (fSub) fSub.textContent = `你花十年研究條款、整理幾十張保單、處理理賠，解決問題後收取合理報酬，天經地義。`;
+      } else {
+        if (box1) box1.setAttribute('fill', 'var(--error)');
+        if (k1) { k1.textContent = `TRAP 01 // 利益優先`; k1.setAttribute('fill', 'var(--on-error)'); }
+        if (t1) { t1.textContent = `先看佣金`; t1.setAttribute('fill', 'var(--on-error)'); }
+        if (box2) { box2.setAttribute('fill', 'var(--error-soft)'); box2.setAttribute('stroke', 'var(--error)'); }
+        if (k2) { k2.textContent = `TRAP 02 // 倒果為因`; k2.setAttribute('fill', 'var(--error)'); }
+        if (t2) { t2.textContent = `硬找商品`; t2.setAttribute('fill', 'var(--on-surface)'); }
+        if (box3) { box3.setAttribute('fill', 'var(--error-soft)'); box3.setAttribute('stroke', 'var(--error)'); }
+        if (k3) { k3.textContent = `TRAP 03 // 恐懼包裝`; k3.setAttribute('fill', 'var(--error)'); }
+        if (t3) { t3.textContent = `強迫成交`; t3.setAttribute('fill', 'var(--on-surface)'); }
+        if (fTitle) fTitle.textContent = `逆序陷阱：看到客戶只想到「他今天可以買多少？」`;
+        if (fSub) fSub.textContent = `一樣穿西裝拿公事包，但你把高佣商品包裝成「最適合客戶」，換來的是未來的退保與信任破產。`;
+      }
+      schedulePersist();
+    }
+
+    function selectDomain(idx) {
+      appState.selectedDomain = idx;
+      for (let i = 0; i < 5; i++) {
+        const rect = document.getElementById(`dom-rect-${i}`);
+        if (rect) {
+          rect.setAttribute('fill', i === idx ? 'var(--secondary-soft)' : 'var(--surface-container-low)');
+          rect.setAttribute('stroke', i === idx ? 'var(--secondary)' : 'var(--outline-variant)');
+          rect.setAttribute('stroke-width', i === idx ? '2.5' : '1.5');
+        }
+      }
+      const d = problemDomains[idx];
+      if (!d) return;
+      const badge = document.getElementById('dom-badge');
+      const title = document.getElementById('dom-title');
+      const prob = document.getElementById('dom-problem');
+      const sayNo = document.getElementById('dom-say-no');
+      if (badge) badge.textContent = d.badge;
+      if (title) title.textContent = d.title;
+      if (prob) prob.innerHTML = d.problem;
+      if (sayNo) sayNo.innerHTML = d.sayNo;
+      schedulePersist();
+    }
+
+    // =========================================================================
+    // SECTION 04: 4 SCENARIO TESTER & SELF-AUDIT TRACKER
+    // =========================================================================
+    const scenarios = [
+      {
+        title: `情境一：年輕家庭預算有限，卻看上高保費儲蓄方案`,
+        prompt: `一對剛有新生兒的夫妻年預算只有 4 萬元，醫療與壽險保障幾乎空白，但聽親友說某張高佣金儲蓄險很划算想問你怎麼買。你的第一個專業決策是？`,
+        choices: [
+          {
+            label: `先勸退儲蓄險，把 4 萬元優先配在醫療與定期壽險`,
+            desc: `坦白告知現在不適合存錢鎖單，先把最致命的家庭責任與住院風險轉移掉。`,
+            isGood: true,
+            feedback: `<strong>專業且問心無愧的選擇：</strong>「客戶預算不足，就先把最重要的風險處理掉。」你少賺了這張高佣儲蓄險，但替這對夫妻守住了真正的家庭防護網，他們五年後資產增加時第一個想到的還是你。`
+          },
+          {
+            label: `順著客戶意願成交高佣儲蓄險，醫療之後再說`,
+            desc: `心想「客戶自己想買的，而且這張佣金比較高，先衝這月業績再說。」`,
+            isGood: false,
+            feedback: `<strong>信用透支陷阱：</strong>表面上是滿足客戶意願，實際上是把專業責任讓渡給佣金誘因。一旦小孩或家長發生重大住院，沒有實支實付的痛苦將由客戶承擔，而第一通電話會直接打給你。`
+          }
+        ]
+      },
+      {
+        title: `情境二：月底團隊衝刺排名，主管大力主推特定高佣專案`,
+        prompt: `距離月底結算只剩三天，團隊只差兩件就能拿冠軍獎盃，主管希望你把手上一位原本只需要基礎醫療險的客戶，改成交專案中的高保費套裝商品。你怎麼做？`,
+        choices: [
+          {
+            label: `堅守「客戶好 → 我好 → 團隊好」順序，拒絕硬塞案件`,
+            desc: `只遞交真正符合該客戶需求的醫療規劃，告訴主管不足的業績自己另行開發。`,
+            isGood: true,
+            feedback: `<strong>分清忠誠對象：</strong>「你存在這個行業的最終理由，就是客戶。」主管是合作夥伴，獎盃會落灰，但為了團隊業績硬塞不合適的保單，是在透支整個團隊的信用。`
+          },
+          {
+            label: `為了團隊榮譽與獎金，話術包裝成「限時最划算專案」促成`,
+            desc: `跟客戶說「這個月不做就來不及，以後會後悔」，幫團隊把業績數字補齊。`,
+            isGood: false,
+            feedback: `<strong>秩序顛倒的代價：</strong>為了公司或團隊利益犧牲客戶利益，客戶一旦失望，他不會只記得你的名字，而是說「保險都是這樣」。這才是整個行業最大的成本。`
+          }
+        ]
+      },
+      {
+        title: `情境三：解釋完方案後，客戶皺眉說「我還是不太想買」`,
+        prompt: `你花了一整個下午整理保單並做完需求分析，但客戶猶豫了許久，最後委婉表示「我還不太懂，也暫時不想花這筆錢」。面對拒絕，你的反應是？`,
+        choices: [
+          {
+            label: `大方接受「不要」，再次確認哪裡沒聽懂，把決定權留給客戶`,
+            desc: `「沒關係，不急著現在決定，有疑問我再為你解釋一次。」轉身服務下一位合適客戶。`,
+            isGood: true,
+            feedback: `<strong>不缺錢的真正自由：</strong>「最好的業務，不是最會成交的人，而是最知道什麼時候不該成交的人。」因為你不用靠這一筆佣金救命，你才能維持從容與專業尊嚴。`
+          },
+          {
+            label: `情緒勒索並用恐懼逼單：「你不懂風險，以後出事一定後悔」`,
+            desc: `強調「我花了這麼多時間都是為你好」，持續追問直到對方勉強簽字。`,
+            isGood: false,
+            feedback: `<strong>敗在「太缺錢」的焦慮：</strong>說穿了不是為客戶好，只是「我想成交」。為了一筆佣金賣掉人格與氣度，這筆交易在簽字那天就埋下了未來解約與反感的種子。`
+          }
+        ]
+      },
+      {
+        title: `情境四：健檢時發現客戶早年跟別人買了一堆高保費卻低保障的保單`,
+        prompt: `客戶拿出一疊厚厚的舊保單請你健檢，你發現裡面有幾張是他當年被強迫推銷的高佣金但保障極差的保單，每年繳費讓他喘不過氣。你會怎麼做？`,
+        choices: [
+          {
+            label: `誠實拆解保單結構，清楚指出哪些買錯了以及如何調整減壓`,
+            desc: `不怕得罪同業或讓對話變複雜，客觀呈現條款與保費槓桿比，提供理性止損與替代解法。`,
+            isGood: true,
+            feedback: `<strong>實踐真正的專業：</strong>「客戶買錯了，你有沒有告訴他？」真正的專業不是每天把自己講得多偉大，而是敢講真話、能幫客戶整理幾十張保單並解決真實財務壓力。`
+          },
+          {
+            label: `多一事不如少一事，只順著加賣一張自己的商品疊上去`,
+            desc: `避免碰觸舊保單爭議，直接再推一張新保單說這樣保障才完整。`,
+            isGood: false,
+            feedback: `<strong>錯失建立深度信任的契機：</strong>在客戶原本保費已過重的情況下繼續疊加商品，只是複製了同一套問題。你沒有在解決問題，只是在收割剩餘的繳費能力。`
+          }
+        ]
+      }
+    ];
+
+    function selectScenario(idx) {
+      appState.currentScenario = idx;
+      for (let i = 0; i < scenarios.length; i++) {
+        const tab = document.getElementById(`stab-${i}`);
+        if (tab) tab.classList.toggle('active', i === idx);
+      }
+      renderScenarioStage();
+      schedulePersist();
+    }
+
+    function renderScenarioStage() {
+      const idx = appState.currentScenario;
+      const sc = scenarios[idx];
+      if (!sc) return;
+
+      const titleEl = document.getElementById('sc-title');
+      const promptEl = document.getElementById('sc-prompt');
+      const choicesEl = document.getElementById('sc-choices');
+      const fbEl = document.getElementById('sc-feedback');
+
+      if (titleEl) titleEl.textContent = sc.title;
+      if (promptEl) promptEl.textContent = sc.prompt;
+      if (!choicesEl) return;
+
+      const chosenIdx = appState.scenarioAnswers[idx];
+      let html = ``;
+      sc.choices.forEach(function (c, cIdx) {
+        let extraCls = ``;
+        if (chosenIdx === cIdx) {
+          extraCls = c.isGood ? ` selected-good` : ` selected-bad`;
+        }
+        html += `<button type="button" class="choice-btn${extraCls}" onclick="chooseScenarioOption(${idx}, ${cIdx})">
+          <strong style="font-size: 0.95rem; color: var(--on-surface);">${c.label}</strong>
+          <span style="font-size: 0.875rem; color: var(--on-surface-variant);">${c.desc}</span>
+        </button>`;
+      });
+      choicesEl.innerHTML = html;
+
+      if (fbEl) {
+        if (typeof chosenIdx === 'number' && sc.choices[chosenIdx]) {
+          const picked = sc.choices[chosenIdx];
+          fbEl.style.display = 'block';
+          fbEl.className = `choice-feedback ${picked.isGood ? 'is-good' : 'is-bad'}`;
+          fbEl.innerHTML = picked.feedback;
+        } else {
+          fbEl.style.display = 'none';
+          fbEl.innerHTML = ``;
+        }
+      }
+      updateQuizBanner();
+    }
+
+    function chooseScenarioOption(sIdx, cIdx) {
+      appState.scenarioAnswers[sIdx] = cIdx;
+      renderScenarioStage();
+      schedulePersist();
+    }
+
+    function updateQuizBanner() {
+      const banner = document.getElementById('quiz-score-banner');
+      if (!banner) return;
+      const keys = Object.keys(appState.scenarioAnswers);
+      const answeredCount = keys.length;
+      if (answeredCount === 0) {
+        banner.textContent = `已完成 0 / 4 題｜信任純度：尚未測試`;
+        return;
+      }
+      let goodCount = 0;
+      keys.forEach(function (k) {
+        const s = scenarios[Number(k)];
+        const ans = appState.scenarioAnswers[k];
+        if (s && s.choices[ans] && s.choices[ans].isGood) {
+          goodCount += 1;
+        }
+      });
+      const pct = Math.round((goodCount / answeredCount) * 100);
+      banner.textContent = `已完成 ${answeredCount} / 4 題｜信任純度：${pct}%`;
+    }
+
+    // Audit Checklist
+    const auditCriteria = [
+      { title: `客戶需要理賠時，我會親自協助整理文件與追蹤進度`, sub: `賣出去的不只是一張保單，而是一份現場承諾。` },
+      { title: `客戶看不懂保單條款時，我會耐心用白話解釋到懂`, sub: `讓客戶清楚知道自己買了什麼、不賠什麼。` },
+      { title: `發現客戶過去買錯了，我有勇氣坦白告訴他並提出解法`, sub: `不為省事沉默，真正站在客戶資產配置立場思考。` },
+      { title: `商品不適合或現在不需要時，我會直接勸客戶「不要買」`, sub: `不靠單一佣金救命，擁有拒絕不當成交的底氣。` },
+      { title: `當客戶預算有限時，我會先幫他處理最致命的風險缺口`, sub: `先找問題、再找解法、最後才找商品工具。` },
+      { title: `我持續學習稅務、退休、企業與家庭財務，不把價值綁死在單月業績`, sub: `累積多元專業能力，讓適合你的人願意長期合作。` }
+    ];
+
+    function renderAuditChecklist() {
+      const container = document.getElementById('audit-list-container');
+      if (!container) return;
+      let html = ``;
+      auditCriteria.forEach(function (item, idx) {
+        const checked = appState.auditChecks[idx] ? `checked` : ``;
+        html += `<label class="audit-item">
+          <input type="checkbox" ${checked} onchange="toggleAuditItem(${idx}, this.checked)">
+          <div>
+            <div style="font-weight: 700; font-size: 0.9375rem; color: var(--on-surface);">${item.title}</div>
+            <div style="font-size: 0.85rem; color: var(--on-surface-variant); margin-top: 2px;">${item.sub}</div>
+          </div>
+        </label>`;
+      });
+      container.innerHTML = html;
+      updateAuditProgress();
+    }
+
+    function toggleAuditItem(idx, isChecked) {
+      appState.auditChecks[idx] = Boolean(isChecked);
+      updateAuditProgress();
+      schedulePersist();
+    }
+
+    function updateAuditProgress() {
+      const total = auditCriteria.length;
+      const done = appState.auditChecks.filter(Boolean).length;
+      const pct = Math.round((done / total) * 100);
+      const txt = document.getElementById('audit-progress-text');
+      const fill = document.getElementById('audit-progress-fill');
+      if (txt) txt.textContent = `${done} / ${total} 項已落實（${pct}%）`;
+      if (fill) fill.style.width = `${pct}%`;
+    }
+
+    function savePersonalNote(val) {
+      appState.personalNote = val;
+      const hint = document.getElementById('note-save-hint');
+      if (hint) hint.textContent = `已更新備忘（將自動儲存）`;
+      schedulePersist();
+    }
+
+    function exportAuditReport() {
+      const done = appState.auditChecks.filter(Boolean).length;
+      let report = `=== 生意人，到底有什麼不好？— 個人專業自我檢核報告 ===\n`;
+      report += `產出時間：${new Date().toLocaleDateString('zh-TW')}\n`;
+      report += `模擬參數：首年目標佣金 ${appState.sim.comm} 萬｜問題導向純度 ${appState.sim.ratio}%｜財務能力底氣 ${appState.sim.runway} 個月\n`;
+      report += `守則落實進度：${done} / ${auditCriteria.length}\n\n`;
+      auditCriteria.forEach(function (item, idx) {
+        const mark = appState.auditChecks[idx] ? `[已完成]` : `[待強化]`;
+        report += `${mark} ${item.title}\n`;
+      });
+      report += `\n我的專業底線備忘：\n${appState.personalNote || '（尚未填寫）'}\n`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: report,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'insurance-professional-audit.txt'
+        });
+      } else {
+        const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'insurance-professional-audit.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function handleResetState(btn) {
+      if (!btn) return;
+      const lbl = btn.querySelector('.btn-label');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        if (lbl) lbl.textContent = `再次點擊確認重設`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            if (lbl) lbl.textContent = `重設紀錄`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      if (lbl) lbl.textContent = `重設紀錄`;
+
+      appState.scenarioAnswers = {};
+      appState.auditChecks = [false, false, false, false, false, false];
+      appState.personalNote = ``;
+      const noteEl = document.getElementById('input-personal-line');
+      if (noteEl) noteEl.value = ``;
+
+      applySimPreset('balanced100');
+      setEquilibriumMode('trade');
+      setOrderMode('pro');
+      selectHospitalQuestion(0);
+      selectDomain(0);
+      selectScenario(0);
+      renderAuditChecklist();
+      persistState();
+    }
+
+    // =========================================================================
+    // INITIALIZATION & SCROLL REVEAL
+    // =========================================================================
+    function restoreFromSavedState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.eqMode === 'trade' || saved.eqMode === 'exploit') appState.eqMode = saved.eqMode;
+      if (saved.orderMode === 'pro' || saved.orderMode === 'trap') appState.orderMode = saved.orderMode;
+      if (typeof saved.selectedHospitalQ === 'number') appState.selectedHospitalQ = saved.selectedHospitalQ;
+      if (typeof saved.selectedDomain === 'number') appState.selectedDomain = saved.selectedDomain;
+      if (saved.sim && typeof saved.sim === 'object') {
+        appState.sim.comm = Number(saved.sim.comm) || 100;
+        appState.sim.ratio = typeof saved.sim.ratio === 'number' ? saved.sim.ratio : 90;
+        appState.sim.runway = Number(saved.sim.runway) || 12;
+        appState.sim.horizon = Number(saved.sim.horizon) || 6;
+        appState.sim.preset = saved.sim.preset || 'custom';
+      }
+      if (typeof saved.currentScenario === 'number') appState.currentScenario = saved.currentScenario;
+      if (saved.scenarioAnswers && typeof saved.scenarioAnswers === 'object') appState.scenarioAnswers = saved.scenarioAnswers;
+      if (Array.isArray(saved.auditChecks) && saved.auditChecks.length === 6) appState.auditChecks = saved.auditChecks;
+      if (typeof saved.personalNote === 'string') appState.personalNote = saved.personalNote;
+    }
+
+    function applyUIState() {
+      const sComm = document.getElementById('slider-target-comm');
+      const nComm = document.getElementById('input-target-comm');
+      const sRatio = document.getElementById('slider-problem-ratio');
+      const nRatio = document.getElementById('input-problem-ratio');
+      const sRun = document.getElementById('slider-runway');
+      const nRun = document.getElementById('input-runway');
+      const sHor = document.getElementById('slider-horizon');
+      const nHor = document.getElementById('input-horizon');
+      const noteEl = document.getElementById('input-personal-line');
+
+      if (sComm) sComm.value = appState.sim.comm;
+      if (nComm) nComm.value = appState.sim.comm;
+      if (sRatio) sRatio.value = appState.sim.ratio;
+      if (nRatio) nRatio.value = appState.sim.ratio;
+      if (sRun) sRun.value = appState.sim.runway;
+      if (nRun) nRun.value = appState.sim.runway;
+      if (sHor) sHor.value = appState.sim.horizon;
+      if (nHor) nHor.value = appState.sim.horizon;
+      if (noteEl) noteEl.value = appState.personalNote;
+
+      setEquilibriumMode(appState.eqMode);
+      setOrderMode(appState.orderMode);
+      selectHospitalQuestion(appState.selectedHospitalQ);
+      selectDomain(appState.selectedDomain);
+      selectScenario(appState.currentScenario);
+      renderAuditChecklist();
+      updateSimulation();
+    }
+
+    function setupScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) return;
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-pending');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function (sec, idx) {
+        if (idx > 0) {
+          sec.classList.add('is-pending');
+          observer.observe(sec);
+        }
+      });
+    }
+
+    function setupKeyboardSvgNodes() {
+      const nodes = document.querySelectorAll('.svg-interactive-node');
+      nodes.forEach(function (node) {
+        node.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            node.click();
+          }
+        });
+      });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreFromSavedState(saved);
+          }
+        }
+      } catch (err) {
+        // Fallback silently to default state
+      }
+
+      applyUIState();
+      setupScrollReveal();
+      setupKeyboardSvgNodes();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

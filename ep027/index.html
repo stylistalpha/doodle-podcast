@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>五人平均值理論｜財富思維與社交圈層互動指南</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-soft: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+
+      /* 2. Shared semantic & foundation tokens */
+      --positive: #2b6e52;
+      --warning: #9a6700;
+      --focus: #1f4e5f;
+
+      --badge-warm-bg: #f5e6c4;
+      --tint-secondary: #eef4f6;
+      --tint-positive: #eaf3ef;
+      --tint-error: #fbeceb;
+      --tint-gold: #fdf5dc;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.14;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.2;
+    }
+
+    .subhead {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      line-height: 1.45;
+      margin-top: var(--space-sm);
+      max-width: 62ch;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 0;
+    }
+
+    .prose-muted {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin: var(--space-sm) 0 0;
+    }
+
+    .tabular-num {
+      font-family: var(--font-label);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Briefing Dossier Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Quick Jump Nav Bar (non-sticky static inside header) */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .nav-jump:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Cards & Containers */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Asymmetric Layout Grids */
+    .split-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    .split-anatomy {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: stretch;
+      margin-top: var(--space-lg);
+    }
+
+    .split-calc {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-soft);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-gold:hover {
+      background: var(--badge-warm-bg);
+      border-color: var(--tertiary);
+    }
+
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--tint-error);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tags / Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .tag-warm {
+      background: var(--badge-warm-bg);
+      color: var(--tertiary);
+    }
+    .tag-positive {
+      background: var(--tint-positive);
+      color: var(--positive);
+    }
+    .tag-secondary {
+      background: var(--tint-secondary);
+      color: var(--secondary);
+    }
+    .tag-error {
+      background: var(--tint-error);
+      color: var(--error);
+    }
+
+    /* Interactive SVG Containers */
+    .svg-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .svg-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-node-btn {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-node-btn:hover {
+      opacity: 0.92;
+    }
+
+    .pulse-ring {
+      transition: r var(--dur-long) var(--ease-out), stroke var(--dur-short) var(--ease-out), fill var(--dur-short) var(--ease-out);
+    }
+
+    /* KPI Figure Value */
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.65rem, 1.3rem + 1.1vw, 2.25rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .kpi-note {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+      font-weight: 500;
+    }
+
+    /* Layer Buttons (Anatomy Section) */
+    .layer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .layer-btn {
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .layer-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .layer-btn.is-active {
+      background: var(--tint-secondary);
+      border-color: var(--secondary);
+      border-left-color: var(--secondary);
+    }
+
+    .layer-btn-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Pattern Archetype Cards */
+    .archetype-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .archetype-card {
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .archetype-card:hover {
+      background: var(--surface-container);
+    }
+
+    .archetype-card.is-active {
+      background: var(--tint-gold);
+      border-color: var(--outline);
+      box-shadow: inset 0 3px 0 var(--primary-container);
+    }
+
+    /* Chart Container */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 330px;
+      height: 340px;
+    }
+
+    .chart-wrap-compact {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      height: 300px;
+    }
+
+    /* Data Table */
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+    }
+
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+
+    table.dossier-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+
+    table.dossier-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    table.dossier-table tr.is-row-active {
+      background: var(--tint-gold);
+    }
+
+    table.dossier-table tr.clickable-row {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.dossier-table tr.clickable-row:hover {
+      background: var(--surface-container);
+    }
+
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Topic Spectrum Pills */
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .topic-pill.is-growth.is-selected {
+      background: var(--tint-positive);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    .topic-pill.is-noise.is-selected {
+      background: var(--tint-error);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    /* Inputs & Sliders */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .input-box, .select-box {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-box {
+      padding-right: 2rem;
+    }
+
+    .input-box:focus, .select-box:focus {
+      border-color: var(--outline);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .friend-row-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .friend-row-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .slider-number-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 88px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Container Queries for Friend Cards */
+    .calc-panel-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .friend-row-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Tracker Items */
+    .tracker-form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 180px) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .tracker-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+
+    .tracker-item.is-done {
+      background: var(--surface-container);
+      opacity: 0.85;
+    }
+
+    .tracker-item.is-done .tracker-title {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+
+    .check-btn {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .check-btn.is-checked {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--positive);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Inline Notice Banner */
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .status-banner-info {
+      background: var(--tint-secondary);
+      color: var(--secondary);
+      border-left: 3px solid var(--secondary);
+    }
+    .status-banner-warn {
+      background: var(--tint-error);
+      color: var(--error);
+      border-left: 3px solid var(--error);
+    }
+
+    /* Reveal Animations */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .split-hero,
+      .split-anatomy,
+      .split-calc {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .tracker-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page-grid">
+
+    <!-- ==================== HERO & INTERACTIVE VISUAL GUIDE ==================== -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOSSIER · 財富思維專題</span>
+          <span class="dossier-meta">五人平均值理論 · 互動視覺指南與情境儀表板</span>
+        </div>
+        <span class="dossier-meta" id="sync-status-label">狀態就緒</span>
+      </div>
+
+      <h1 class="hero-title">你最親近的五個人，正在悄悄定價你的未來</h1>
+      <p class="subhead">一個人的收入水平，往往等於五位親密友人的平均收入。但真正拉開差距的，不只是數字的平均，而是日常對話中「思維方式」與「財富眼光」的共振。</p>
+
+      <nav class="section-nav" aria-label="章節導覽">
+        <a class="nav-jump" href="#sec-anatomy"><span class="index-num">01</span> 思維雙層解剖</a>
+        <a class="nav-jump" href="#sec-patterns"><span class="index-num">02</span> 圈層模式儀表板</a>
+        <a class="nav-jump" href="#sec-spectrum"><span class="index-num">03</span> 話題訊號濾鏡</a>
+        <a class="nav-jump" href="#sec-calculator"><span class="index-num">04</span> 五人平均計算機</a>
+        <a class="nav-jump" href="#sec-tracker"><span class="index-num">05</span> 破圈行動追蹤</a>
+      </nav>
+
+      <div class="split-hero">
+        <div>
+          <p class="prose">
+            親密友人之間頻繁討論的話題、看世界的觀點與目前的收入水平，會日復一日地滲透進你的日常決策。當周遭朋友都在談論<strong>投資配置、創業機會與退休生活規劃</strong>時，這股環境動能會自然激勵你尋找增加收入的方法；反之，若身邊充斥著漫無目的的八卦與抱怨，我們的視野與自我要求也會在無形中向均值收斂。
+          </p>
+
+          <div class="card-grid" style="margin-top: var(--space-lg);">
+            <div class="figure-card">
+              <div class="kpi-label">互動引力場目前狀態</div>
+              <div class="kpi-value" id="hero-growth-count">3 / 5 位</div>
+              <div class="kpi-note" id="hero-growth-note">理財成長型節點佔多數（60% 正向共振）</div>
+            </div>
+            <div class="figure-card">
+              <div class="kpi-label">模擬財富視野半徑</div>
+              <div class="kpi-value" id="hero-vision-index">74 分</div>
+              <div class="kpi-note" id="hero-vision-note">思維擴張期：具備主動增收動能</div>
+            </div>
+          </div>
+
+          <div class="aside-box" style="margin-top: var(--space-lg);">
+            <strong style="display:block; margin-bottom: var(--space-xs);">直接點擊右側圖解中的「友人節點」測試共振變化：</strong>
+            <p class="prose-muted" style="margin:0;">
+              每一次點擊節點，都能切換該友人的核心特質（<strong>理財成長型</strong> vs. <strong>八卦消耗型</strong>），即時觀察你的中心視野半徑、引力連線張力與話題磁場如何重組。
+            </p>
+            <div class="btn-row" style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-secondary" onclick="applyHeroPreset('balanced')">平衡轉型 (3:2)</button>
+              <button type="button" class="btn btn-secondary" onclick="applyHeroPreset('elite')">理財領航圈 (5:0)</button>
+              <button type="button" class="btn btn-secondary" onclick="applyHeroPreset('gossip')">八卦消耗圈 (1:4)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bespoke Interactive SVG 1: Five-Person Resonance Field -->
+        <div class="svg-stage">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <div>
+              <strong style="font-family:var(--font-headline); font-size:1.05rem;">圖解 01｜五人共振引力場模型</strong>
+              <div class="dossier-meta">點擊任意衛星節點，切換「理財成長型」或「八卦消耗型」</div>
+            </div>
+            <span class="tag tag-warm" id="hero-stage-badge">正處於正向拉升軌道</span>
+          </div>
+
+          <svg id="hero-resonance-svg" class="svg-canvas" viewBox="0 0 560 440" role="img" aria-label="五人共振引力場互動圖解">
+            <defs>
+              <marker id="arrow-growth" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--data-3)"></path>
+              </marker>
+              <marker id="arrow-noise" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--data-4)"></path>
+              </marker>
+            </defs>
+
+            <!-- Background concentric reference grid -->
+            <rect x="0" y="0" width="560" height="440" rx="6" fill="var(--background)"></rect>
+            <circle cx="280" cy="220" r="178" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></circle>
+            <circle cx="280" cy="220" r="126" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"></circle>
+            <circle cx="280" cy="220" r="76" fill="none" stroke="var(--outline-variant)" stroke-width="1"></circle>
+
+            <!-- Crosshair guides -->
+            <line x1="280" y1="24" x2="280" y2="416" stroke="var(--outline-variant)" stroke-width="1" opacity="0.6"></line>
+            <line x1="50" y1="220" x2="510" y2="220" stroke="var(--outline-variant)" stroke-width="1" opacity="0.6"></line>
+
+            <!-- Dynamic Vision Aura Ring (updates radius via JS) -->
+            <circle id="hero-aura-ring" class="pulse-ring" cx="280" cy="220" r="110" fill="var(--tint-secondary)" stroke="var(--data-1)" stroke-width="2" opacity="0.7"></circle>
+
+            <!-- Dynamic Connector Splines -->
+            <g id="hero-links-layer"></g>
+
+            <!-- Central Self Node -->
+            <g transform="translate(280,220)">
+              <circle r="44" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"></circle>
+              <circle r="37" fill="var(--primary-container)" opacity="0.28"></circle>
+              <text x="0" y="-6" text-anchor="middle" font-family="var(--font-headline)" font-weight="700" font-size="16" fill="var(--on-surface)">你 (Self)</text>
+              <text id="hero-center-sub" x="0" y="14" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">視野半徑 74</text>
+            </g>
+
+            <!-- 5 Interactive Friend Nodes -->
+            <g id="hero-nodes-layer"></g>
+
+            <!-- Legend footer inside SVG -->
+            <g transform="translate(18, 412)">
+              <circle cx="8" cy="0" r="5" fill="var(--data-3)"></circle>
+              <text x="19" y="4" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">理財成長型（投資・創業・退休規劃）</text>
+              <circle cx="255" cy="0" r="5" fill="var(--data-4)"></circle>
+              <text x="266" y="4" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">日常消耗型（八卦瑣事・盲從消費）</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== SECTION 01: DUAL-LAYER ANATOMY ==================== -->
+    <section id="sec-anatomy" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">MECHANISM · 為何「思維與眼光」才是決定收入的真正變數</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">經濟收入只是表層投影，思維與眼光的平均才是底層引擎</h2>
+      <p class="prose">
+        五人平均值理論最常被誤解的地方，在於以為「只要認識有錢人，收入就會自動變高」。事實上，<strong>直接的經濟數字只是表層現象</strong>；真正推動一個人跨越財務階梯的，是近距離觀察優秀友人如何思考風險、配置資源與規劃未來，進而校準你自己的眼光。
+      </p>
+
+      <div class="split-anatomy">
+        <!-- Bespoke Interactive SVG 2: Dual-Layer Structural Cross-Section -->
+        <div class="svg-stage">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <strong style="font-family:var(--font-headline); font-size:1.05rem;">圖解 02｜五人影響力雙層解剖結構</strong>
+            <span class="tag tag-secondary" id="anatomy-active-tag">顯性層 01</span>
+          </div>
+
+          <svg id="anatomy-svg" class="svg-canvas" viewBox="0 0 540 380" role="img" aria-label="五人影響力表層與深層結構互動解剖圖">
+            <rect x="0" y="0" width="540" height="380" rx="6" fill="var(--background)"></rect>
+
+            <!-- Waterline / Surface Divider -->
+            <line x1="20" y1="128" x2="520" y2="128" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="6 4"></line>
+            <text x="28" y="118" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface-variant)">▲ 表層現象（可見的帳面收入與生活消費水平）</text>
+            <text x="28" y="146" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">▼ 深層結構（決定未來收入上限的思維與話題迴路）</text>
+
+            <!-- Layer 1: Surface Income -->
+            <g class="svg-node-btn" onclick="selectAnatomyLayer(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnatomyLayer(0);}" role="button" tabindex="0" aria-label="檢視第一層：顯性平均" id="anat-svg-0">
+              <rect x="44" y="34" width="452" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="2"></rect>
+              <text x="64" y="62" font-family="var(--font-headline)" font-weight="700" font-size="15" fill="var(--on-surface)">L1 顯性平均：五位親密友人的目前收入水位</text>
+              <text x="64" y="84" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">心理定錨效應：定義你認為「合理且觸手可及」的收入標準</text>
+              <rect x="414" y="48" width="66" height="24" rx="3" fill="var(--primary-container)"></rect>
+              <text x="447" y="64" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary-container)">表層錨點</text>
+            </g>
+
+            <!-- Layer 2: Conversation Topics -->
+            <g class="svg-node-btn" onclick="selectAnatomyLayer(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnatomyLayer(1);}" role="button" tabindex="0" aria-label="檢視第二層：話題頻譜" id="anat-svg-1">
+              <rect x="44" y="164" width="452" height="58" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="64" y="189" font-family="var(--font-headline)" font-weight="700" font-size="15" fill="var(--on-surface)">L2 話題頻譜：投資、創業與退休規劃 vs. 瑣事八卦</text>
+              <text x="64" y="209" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">注意力流向：每週聚會談論的焦點，塑造大腦預設的思考課題</text>
+            </g>
+
+            <!-- Layer 3: Mindset & Vision -->
+            <g class="svg-node-btn" onclick="selectAnatomyLayer(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnatomyLayer(2);}" role="button" tabindex="0" aria-label="檢視第三層：思維與眼光" id="anat-svg-2">
+              <rect x="44" y="234" width="452" height="58" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="64" y="259" font-family="var(--font-headline)" font-weight="700" font-size="15" fill="var(--on-surface)">L3 思維與眼光：風險判讀、資產意識與長線視野</text>
+              <text x="64" y="279" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">認知升級：與更優秀的人互動，看見原本不在視野內的增收路徑</text>
+            </g>
+
+            <!-- Layer 4: Motivation & Action -->
+            <g class="svg-node-btn" onclick="selectAnatomyLayer(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAnatomyLayer(3);}" role="button" tabindex="0" aria-label="檢視第四層：行動飛輪" id="anat-svg-3">
+              <rect x="44" y="304" width="452" height="58" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="64" y="329" font-family="var(--font-headline)" font-weight="700" font-size="15" fill="var(--on-surface)">L4 行動飛輪：激勵尋求增收方式、改善財務狀況</text>
+              <text x="64" y="349" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">正向循環：行為改變推動實質產出，最終反饋為更高的收入曲線</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Layer Controls + Detailed Explanation -->
+        <div style="display:flex; flex-direction:column; gap:var(--space-md); justify-content:space-between;">
+          <div class="layer-stack" role="tablist" aria-label="理論層級切換">
+            <button type="button" class="layer-btn is-active" id="anat-btn-0" onclick="selectAnatomyLayer(0)">
+              <div class="layer-btn-head">
+                <span>01｜顯性收入錨定效應</span>
+                <span class="tag tag-warm">表層結果</span>
+              </div>
+              <p class="prose-muted">環境平均收入會成為你的「心理常態」，決定你滿足於現況還是渴望突破。</p>
+            </button>
+            <button type="button" class="layer-btn" id="anat-btn-1" onclick="selectAnatomyLayer(1)">
+              <div class="layer-btn-head">
+                <span>02｜對話話題的潛移默化</span>
+                <span class="tag tag-secondary">關鍵媒介</span>
+              </div>
+              <p class="prose-muted">常聊投資、創業、退休規劃，會刺激大腦尋找方法；整天八卦則消耗時間與專注。</p>
+            </button>
+            <button type="button" class="layer-btn" id="anat-btn-2" onclick="selectAnatomyLayer(2)">
+              <div class="layer-btn-head">
+                <span>03｜財富視野與眼光提升</span>
+                <span class="tag tag-positive">核心引擎</span>
+              </div>
+              <p class="prose-muted">與優秀者互動的真正紅利，在於吸收他們分析決策與判斷價值的思維框架。</p>
+            </button>
+            <button type="button" class="layer-btn" id="anat-btn-3" onclick="selectAnatomyLayer(3)">
+              <div class="layer-btn-head">
+                <span>04｜增收行動的自發啟動</span>
+                <span class="tag tag-secondary">實踐閉環</span>
+              </div>
+              <p class="prose-muted">審視並調整五人圈層的成長思維，才能把視野轉化為長期可持續的收入成長。</p>
+            </button>
+          </div>
+
+          <div class="figure-card" id="anatomy-detail-card" style="border-left: 4px solid var(--secondary);">
+            <div class="kpi-label" id="anatomy-detail-kicker">L1 深度解讀｜顯性收入平均</div>
+            <h3 id="anatomy-detail-title" style="font-size:1.2rem; margin-bottom:var(--space-xs);">收入水平只是「過去思維總和」的外部鏡像</h3>
+            <p id="anatomy-detail-body" class="prose-muted" style="margin:0; color:var(--on-surface);">
+              當身邊五位最親密的朋友月收入集中在某個區間，你對生活成本、薪資談判底線與副業必要性的認知都會被自然校準到該水位。若想打破停滯，不能只盯著收入數字羨慕，而要往下追問：他們平常在討論什麼？
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02: PATTERN & STATISTICS EXPLORER ==================== -->
+    <section id="sec-patterns" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">EXPLORER · 四種五人圈層的統計模式與結構張力比較</span>
+        </div>
+        <span class="tag tag-warm">數學基準模擬模型</span>
+      </div>
+
+      <h2 class="section-title">同樣是五個朋友，為什麼「算術平均」有時會說謊？</h2>
+      <p class="prose">
+        透過五人平均值模型的數學模擬，我們可以觀察四種常見的社交圈層結構模式。特別值得注意的是<strong>「單點破局圈」</strong>與<strong>「轉型臨界圈」</strong>的差異：僅有一位高收入離群值雖然能拉高算術平均，但若其餘四位仍停留在八卦與保守思維，中位數與日常話題密度依然會把你拉回原地。
+      </p>
+
+      <!-- Archetype Pattern Selector -->
+      <div class="archetype-grid" role="group" aria-label="選擇五人圈層模式">
+        <button type="button" class="archetype-card is-active" id="arch-btn-0" onclick="selectArchetype(0)">
+          <span class="dossier-meta">模式 A</span>
+          <strong style="font-size:1.02rem;">同溫八卦消耗圈</strong>
+          <span class="tag tag-error" style="align-self:flex-start;">成長話題 16%</span>
+        </button>
+        <button type="button" class="archetype-card" id="arch-btn-1" onclick="selectArchetype(1)">
+          <span class="dossier-meta">模式 B</span>
+          <strong style="font-size:1.02rem;">單點高收離群圈</strong>
+          <span class="tag tag-warm" style="align-self:flex-start;">均數高・中位偏低</span>
+        </button>
+        <button type="button" class="archetype-card" id="arch-btn-2" onclick="selectArchetype(2)">
+          <span class="dossier-meta">模式 C</span>
+          <strong style="font-size:1.02rem;">成長轉型臨界圈</strong>
+          <span class="tag tag-secondary" style="align-self:flex-start;">成長話題 58%</span>
+        </button>
+        <button type="button" class="archetype-card" id="arch-btn-3" onclick="selectArchetype(3)">
+          <span class="dossier-meta">模式 D</span>
+          <strong style="font-size:1.02rem;">理財領航共振圈</strong>
+          <span class="tag tag-positive" style="align-self:flex-start;">成長話題 88%</span>
+        </button>
+      </div>
+
+      <!-- KPI Summary Row -->
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <div class="figure-card">
+          <div class="kpi-label">五人算術平均月收</div>
+          <div class="kpi-value" id="pat-kpi-mean">4.6 萬</div>
+          <div class="kpi-note" id="pat-kpi-mean-note">基準參考自身月收：5.0 萬</div>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">五人收入中位數</div>
+          <div class="kpi-value" id="pat-kpi-median">4.5 萬</div>
+          <div class="kpi-note" id="pat-kpi-skew-note">分佈集中，無顯著離群拉抬</div>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">投資/創業/退休話題佔比</div>
+          <div class="kpi-value" id="pat-kpi-topic">16%</div>
+          <div class="kpi-note" id="pat-kpi-topic-note">多數互動時間耗散於日常八卦</div>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">綜合思維與眼光評級</div>
+          <div class="kpi-value" id="pat-kpi-mindset">32 / 100</div>
+          <div class="kpi-note" id="pat-kpi-mindset-note">對個人財務成長呈負向或停滯牽引</div>
+        </div>
+      </div>
+
+      <!-- Chart Explorer Panel -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <h3 id="pat-chart-title" style="font-size:1.15rem;">模式 A｜五位友人月收入與成長思維分數分佈</h3>
+            <div class="dossier-meta" id="pat-chart-sub">單位：新台幣萬元/月（左軸）與思維分數 0–100（右軸）· 範例模型推演</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary is-active" id="view-mode-income" onclick="setPatternChartMode('income')">收入與均值線視角</button>
+            <button type="button" class="btn btn-secondary" id="view-mode-mindset" onclick="setPatternChartMode('mindset')">話題權重結構視角</button>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="pattern-chart"></canvas>
+        </div>
+
+        <div class="aside-box" style="margin-top: var(--space-md); padding: var(--space-md);">
+          <strong id="pat-insight-title" style="color:var(--secondary);">結構洞察：低密度成長話題造成的舒適圈陷阱</strong>
+          <p id="pat-insight-body" class="prose-muted" style="margin-top:var(--space-xs);">
+            在模式 A 中，五位友人的月收入與中位數幾乎重疊，聚會多半圍繞職場抱怨與娛樂八卦。即便你想嘗試研究投資或副業，也會因缺乏同頻回饋而容易放棄。
+          </p>
+        </div>
+      </div>
+
+      <!-- Pattern Comparison Table -->
+      <div class="table-scroll" style="margin-top: var(--space-lg);">
+        <table class="dossier-table" aria-label="四種五人圈層模式比較表">
+          <thead>
+            <tr>
+              <th>圈層模式</th>
+              <th class="num-col">平均月收</th>
+              <th class="num-col">中位數</th>
+              <th class="num-col">成長話題佔比</th>
+              <th>核心思維特徵</th>
+              <th>對財務狀況的結構影響</th>
+            </tr>
+          </thead>
+          <tbody id="pattern-table-body">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: CONVERSATION SPECTRUM PRISM ==================== -->
+    <section id="sec-spectrum" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">SIGNAL VS. NOISE · 日常對話品質如何決定你的增收動能</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">整天八卦瑣事，還是與理財能手對話？濾鏡決定你的眼光</h2>
+      <p class="prose">
+        時間與注意力是最稀缺的資本。點選下方日常對話中常見的主題標籤，並調整「高價值話題每週佔比」，觀察這組社交訊號經過思考稜鏡後，會為你的財務行為帶來什麼樣的折射結果。
+      </p>
+
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-lg); align-items:start;">
+          <div>
+            <div class="field-label" style="margin-bottom: var(--space-sm);">點選切換你們圈子最常出現的話題（可複選）：</div>
+            <div class="btn-row" id="topic-pills-container">
+              <button type="button" class="topic-pill is-growth is-selected" data-topic="invest" onclick="toggleSpectrumTopic('invest')">投資與資產配置</button>
+              <button type="button" class="topic-pill is-growth is-selected" data-topic="venture" onclick="toggleSpectrumTopic('venture')">創業與第二曲線</button>
+              <button type="button" class="topic-pill is-growth" data-topic="retire" onclick="toggleSpectrumTopic('retire')">退休生活與財務自由規劃</button>
+              <button type="button" class="topic-pill is-noise is-selected" data-topic="gossip" onclick="toggleSpectrumTopic('gossip')">職場與名人八卦</button>
+              <button type="button" class="topic-pill is-noise" data-topic="spending" onclick="toggleSpectrumTopic('spending')">盲目跟風與攀比消費</button>
+              <button type="button" class="topic-pill is-noise" data-topic="vent" onclick="toggleSpectrumTopic('vent')">情緒抱怨與無效消耗</button>
+            </div>
+
+            <div class="field-group" style="margin-top: var(--space-lg);">
+              <label class="field-label" for="spectrum-ratio-slider">每週聚會中「正向成長話題」的時間佔比（%）</label>
+              <div class="slider-number-pair">
+                <input type="range" id="spectrum-ratio-slider" min="0" max="100" step="5" value="60" oninput="syncSpectrumFromSlider(this.value)">
+                <input type="number" id="spectrum-ratio-number" class="input-box tabular-num" min="0" max="100" step="5" value="60" oninput="syncSpectrumFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="card-grid" style="margin-top: var(--space-lg);">
+              <div class="figure-card" style="background:var(--surface-container);">
+                <div class="kpi-label">增收動機激勵指數</div>
+                <div class="kpi-value" id="spec-kpi-drive">68%</div>
+              </div>
+              <div class="figure-card" style="background:var(--surface-container);">
+                <div class="kpi-label">財富視野純淨度</div>
+                <div class="kpi-value" id="spec-kpi-clarity">72%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bespoke Interactive SVG 3: Topic Prism Refraction -->
+          <div class="svg-stage" style="background:var(--background);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-family:var(--font-headline); font-size:1.02rem;">圖解 03｜對話訊號折射稜鏡</strong>
+              <span class="tag tag-positive" id="spec-status-tag">財富訊號主導</span>
+            </div>
+            <svg id="spectrum-svg" class="svg-canvas" viewBox="0 0 500 300" role="img" aria-label="話題訊號與雜訊折射稜鏡互動圖解">
+              <rect x="0" y="0" width="500" height="300" rx="6" fill="var(--surface-container-low)"></rect>
+
+              <!-- Incoming Signals (Left) -->
+              <g id="prism-in-lines"></g>
+              <text x="16" y="42" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--positive)">正向成長話題流</text>
+              <text x="16" y="268" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--error)">八卦消耗雜訊流</text>
+
+              <!-- Central Prism Triangle -->
+              <polygon points="215,65 215,235 305,150" fill="var(--tint-secondary)" stroke="var(--outline)" stroke-width="2"></polygon>
+              <text x="245" y="145" text-anchor="middle" font-family="var(--font-headline)" font-weight="700" font-size="13" fill="var(--on-surface)">認知</text>
+              <text x="245" y="164" text-anchor="middle" font-family="var(--font-headline)" font-weight="700" font-size="13" fill="var(--on-surface)">稜鏡</text>
+
+              <!-- Refracted Beams (Right) -->
+              <g id="prism-out-lines"></g>
+
+              <!-- Output Metric Boxes inside SVG -->
+              <g transform="translate(345, 36)">
+                <rect width="140" height="58" rx="4" fill="var(--tint-positive)" stroke="var(--positive)" stroke-width="1.5"></rect>
+                <text x="12" y="23" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--positive)">增收方法探索</text>
+                <text id="svg-spec-drive" x="12" y="45" font-family="var(--font-label)" font-size="16" font-weight="700" fill="var(--on-surface)">68% 動能</text>
+              </g>
+
+              <g transform="translate(345, 112)">
+                <rect width="140" height="58" rx="4" fill="var(--tint-secondary)" stroke="var(--secondary)" stroke-width="1.5"></rect>
+                <text x="12" y="23" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--secondary)">長期退休與投資視野</text>
+                <text id="svg-spec-vision" x="12" y="45" font-family="var(--font-label)" font-size="16" font-weight="700" fill="var(--on-surface)">72% 清晰</text>
+              </g>
+
+              <g transform="translate(345, 198)">
+                <rect width="140" height="58" rx="4" fill="var(--tint-error)" stroke="var(--error)" stroke-width="1.5"></rect>
+                <text x="12" y="23" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--error)">注意力耗散風險</text>
+                <text id="svg-spec-noise" x="12" y="45" font-family="var(--font-label)" font-size="16" font-weight="700" fill="var(--on-surface)">40% 耗損</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04: INTERACTIVE CALCULATOR & SCENARIO SIMULATOR ==================== -->
+    <section id="sec-calculator" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">CALCULATOR · 五人平均值計算機與「What-If」情境模擬器</span>
+        </div>
+        <span class="tag tag-secondary">自動儲存工作階段</span>
+      </div>
+
+      <h2 class="section-title">盤點你最親近的五位友人，測試不同破圈情境的拉升效果</h2>
+      <p class="prose">
+        目前欄位載入一組<strong>「參考基準情境（可隨時修改或一鍵清空）」</strong>。請調整你的目前月收入，以及五位最常互動友人的收入水平、主要聊天話題與成長思維分數，立即計算你的五人平均收入、中位數與思維眼光指數。
+      </p>
+
+      <!-- Preset Buttons & Benchmark Notice -->
+      <div class="status-banner status-banner-info" style="margin-top: var(--space-md);">
+        <span id="calc-mode-notice">目前顯示：參考基準設定（可直接拖曳數值或套用下方情境測試）</span>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="loadCalcPreset('benchmark')">參考基準值</button>
+          <button type="button" class="btn btn-gold" onclick="loadCalcPreset('mentor')">情境：引入兩位理財能手</button>
+          <button type="button" class="btn btn-secondary" onclick="loadCalcPreset('clear')">清空歸零自行填寫</button>
+        </div>
+      </div>
+
+      <div class="split-calc">
+        <!-- Left: Inputs -->
+        <div class="calc-panel-wrapper" style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <!-- Self Income Card -->
+          <div class="figure-card" style="background:var(--surface-container); border-top:var(--section-rule);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <strong style="font-size:1.05rem;">你的目前基準月收入（新台幣萬元）</strong>
+              <span class="tag tag-warm">基準點 Self</span>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="self-income-slider">調整你的月收入（2 萬 – 50 萬元）</label>
+              <div class="slider-number-pair">
+                <input type="range" id="self-income-slider" min="2" max="50" step="0.5" value="6" oninput="syncSelfFromSlider(this.value)">
+                <input type="number" id="self-income-number" class="input-box tabular-num" min="0" max="200" step="0.5" value="6" oninput="syncSelfFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Friends Input Rows -->
+          <div id="friends-inputs-container" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Right: Live Results & What-If Chart -->
+        <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div class="figure-card" style="border-top: 4px solid var(--secondary);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+              <h3 style="font-size:1.2rem;">即時盤點診斷結果</h3>
+              <span class="tag tag-positive" id="calc-diagnosis-badge">正向拉升區間</span>
+            </div>
+
+            <div class="card-grid">
+              <div>
+                <div class="kpi-label">五人平均月收</div>
+                <div class="kpi-value" id="calc-out-mean">8.8 萬</div>
+                <div class="kpi-note" id="calc-out-delta">+2.8 萬（高於你目前收入 46.7%）</div>
+              </div>
+              <div>
+                <div class="kpi-label">五人收入中位數</div>
+                <div class="kpi-value" id="calc-out-median">7.5 萬</div>
+                <div class="kpi-note" id="calc-out-skew">均值與中位數結構健康</div>
+              </div>
+              <div>
+                <div class="kpi-label">圈層思維眼光指數</div>
+                <div class="kpi-value" id="calc-out-mindset">72 分</div>
+                <div class="kpi-note" id="calc-out-mindset-note">具備良好的成長討論氛圍</div>
+              </div>
+              <div>
+                <div class="kpi-label">成長型話題密度</div>
+                <div class="kpi-value" id="calc-out-growth-pct">60%</div>
+                <div class="kpi-note" id="calc-out-growth-note">3 位友人聚焦投資/創業/退休</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- What-If Scenario Simulator Card -->
+          <div class="figure-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+              <div>
+                <h3 style="font-size:1.1rem;">What-If 情境模擬對比</h3>
+                <div class="dossier-meta">比較「目前五人組合」vs.「升級最低思維節點為理財能手」</div>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom: var(--space-md);">
+              <label class="field-label" for="whatif-scenario-select">選擇要測試的模擬情境：</label>
+              <select id="whatif-scenario-select" class="select-box" onchange="updateCalculatorOutputs()">
+                <option value="upgrade_one">情境一：結交 1 位月收 18 萬的理財能手（取代思維最低者）</option>
+                <option value="shift_topics">情境二：引導現有 2 位八卦型友人轉向討論投資與退休規劃</option>
+                <option value="upgrade_two">情境三：深度破圈，引入 2 位創業/投資導師（月收 20 萬與 15 萬）</option>
+              </select>
+            </div>
+
+            <div class="chart-wrap-compact">
+              <canvas id="calc-comparison-chart"></canvas>
+            </div>
+
+            <div class="aside-box" style="margin-top: var(--space-md); padding: var(--space-md);">
+              <strong id="whatif-summary-title" style="color:var(--secondary);">模擬結果摘要</strong>
+              <p id="whatif-summary-body" class="prose-muted" style="margin-top:var(--space-xs);">
+                調整右側任一情境選項，即可即時比對平均收入與思維眼光指數的雙維度躍升幅度。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 05: ACTION TRACKER (WITH PERSISTENCE) ==================== -->
+    <section id="sec-tracker" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">ACTION TRACKER · 個人「財富視野升級」行動追蹤工作台</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="exportReportCsv()">
+            <i data-lucide="download" style="width:16px;height:16px;"></i> 匯出盤點報告 (CSV)
+          </button>
+          <button type="button" class="btn btn-danger-outline" id="reset-all-btn" onclick="handleResetWorkspace(this)">
+            <i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i> <span id="reset-btn-label">重置工作台</span>
+          </button>
+        </div>
+      </div>
+
+      <h2 class="section-title">選擇你想要的圈層：把審視化為具體的互動行動</h2>
+      <p class="prose">
+        「想改善自身財務狀況，應先審視身邊的親密朋友們，是否具備積極的成長思維與價值觀。」在這裡記錄你接下來打算展開的破圈行動或話題引導計畫，資料將透過工作階段自動保存。
+      </p>
+
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <strong style="font-size:1.1rem;">行動執行進度</strong>
+            <div class="dossier-meta" id="tracker-progress-label">尚未新增任何追蹤行動（0 / 0 完成）</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-gold" onclick="importSuggestedActions()">匯入 3 項推薦破圈行動</button>
+          </div>
+        </div>
+
+        <div class="progress-track" style="margin-bottom: var(--space-lg);">
+          <div class="progress-fill" id="tracker-progress-bar" style="width: 0%;"></div>
+        </div>
+
+        <!-- Add Action Form -->
+        <div class="tracker-form-grid" style="margin-bottom: var(--space-lg);">
+          <div class="field-group">
+            <label class="field-label" for="new-action-text">新增破圈或對話升級行動</label>
+            <input type="text" id="new-action-text" class="input-box" placeholder="例如：本週約理財前輩喝咖啡，請教退休資產配置邏輯">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="new-action-cat">行動維度</label>
+            <select id="new-action-cat" class="select-box">
+              <option value="結交理財能手">結交理財能手</option>
+              <option value="升級聚會話題">升級聚會話題</option>
+              <option value="減少八卦消耗">減少八卦消耗</option>
+              <option value="拓展創業視野">拓展創業視野</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="addTrackerItem()">
+            <i data-lucide="plus" style="width:16px;height:16px;"></i> 加入追蹤
+          </button>
+        </div>
+
+        <div id="tracker-form-msg" class="status-banner status-banner-warn" style="display:none; margin-bottom: var(--space-md);"></div>
+
+        <!-- Tracker List or Empty State -->
+        <div id="tracker-list-container" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER & SOURCES ==================== -->
+    <footer class="aside-box" style="margin-top: var(--space-lg);">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="dossier-pill">METHODOLOGY & SOURCES</span>
+        <span class="dossier-meta">資料接地與模型說明</span>
+      </div>
+      <p class="prose-muted" style="margin:0;">
+        <strong>核心來源：</strong>使用者筆記〈五人平均值理論〉（指出一個人的收入水平常接近五位親密友人之平均，且周遭對話主題如投資、創業、退休規劃或日常八卦，會透過「思維方式」與「眼光」潛移默化影響個人增收動能與財務狀況）。
+      </p>
+      <p class="prose-muted" style="margin-top: var(--space-xs);">
+        <strong>模型說明：</strong>本指南第二節之四種圈層統計模式、第三節話題折射指標與第四節計算機之參考基準值，皆為依循五人平均值理論機制所建構之數學示範模型，非外部抽樣調查報告；使用者可於計算機與追蹤台輸入自身真實情境以進行個人化推演。
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // ==================== STATE & CONSTANTS ====================
+    const DEFAULT_HERO_NODES = [
+      { id: 0, label: `友人 01`, role: `投資理財`, isGrowth: true, topic: `ETF 與現金流` },
+      { id: 1, label: `友人 02`, role: `創業拓展`, isGrowth: true, topic: `副業與定價策略` },
+      { id: 2, label: `友人 03`, role: `日常八卦`, isGrowth: false, topic: `娛樂新聞與抱怨` },
+      { id: 3, label: `友人 04`, role: `退休規劃`, isGrowth: true, topic: `長期複利佈局` },
+      { id: 4, label: `友人 05`, role: `日常八卦`, isGrowth: false, topic: `跟風消費攀比` }
+    ];
+
+    const ANATOMY_LAYERS = [
+      {
+        tag: `顯性層 01`,
+        kicker: `L1 深度解讀｜顯性收入平均`,
+        title: `收入水平只是「過去思維總和」的外部鏡像`,
+        body: `當身邊五位最親密的朋友月收入集中在某個區間，你對生活成本、薪資談判底線與副業必要性的認知都會被自然校準到該水位。若想打破停滯，不能只盯著收入數字羨慕，而要往下追問：他們平常在討論什麼？`
+      },
+      {
+        tag: `互動層 02`,
+        kicker: `L2 深度解讀｜對話主題的潛移默化`,
+        title: `高頻談論投資、創業與退休規劃，會重塑你的問題意識`,
+        body: `周遭朋友若頻繁分享市場觀察、創業試錯或退休財務規劃，你會自然開始搜尋方法並採取行動；反之，若每次見面都在談論八卦與情緒發洩，大腦就會把精力留在原地打轉。`
+      },
+      {
+        tag: `認知層 03`,
+        kicker: `L3 深度解讀｜思維方式與財富眼光`,
+        title: `真正需要平均的，是優秀朋友看待機會與風險的眼光`,
+        body: `這不僅是直接的經濟數字平均，更重要的是「思維方式」與「眼光」的平均。透過參與更優秀的人互動，你能借用他們的視野看見更長遠的佈局，這才是增長自己最關鍵的元素。`
+      },
+      {
+        tag: `行動層 04`,
+        kicker: `L4 深度解讀｜自主選擇與破圈行動`,
+        title: `改善財務的第一步，是誠實審視並主動更新五人名單`,
+        body: `你喜歡整天八卦亂七八糟事物的朋友，還是能引領你正確價值觀的理財能手，決定權永遠在自己手裡。有意識地調整互動時間分配，就會啟動全新的收入成長飛輪。`
+      }
+    ];
+
+    const ARCHETYPES = [
+      {
+        name: `模式 A · 同溫八卦消耗圈`,
+        members: [`友人 1`, `友人 2`, `友人 3`, `友人 4`, `友人 5`],
+        incomes: [4.5, 4.2, 4.8, 5.0, 4.5],
+        mindsets: [30, 28, 35, 38, 29],
+        topicWeights: { growth: 16, neutral: 24, gossip: 60 },
+        insightTitle: `結構洞察：低密度成長話題造成的舒適圈陷阱`,
+        insightBody: `在模式 A 中，五位友人的月收入與中位數幾乎重疊（4.6 萬 vs 4.5 萬），聚會高達六成時間圍繞八卦與情緒抱怨。即便你想研究投資或副業，也缺乏同頻回饋。`
+      },
+      {
+        name: `模式 B · 單點高收離群圈`,
+        members: [`友人 1`, `友人 2`, `友人 3`, `友人 4`, `高收友`],
+        incomes: [4.5, 4.8, 5.0, 5.2, 24.5],
+        mindsets: [35, 40, 42, 44, 88],
+        topicWeights: { growth: 28, neutral: 32, gossip: 40 },
+        insightTitle: `結構洞察：算術平均被單一離群值拉高，但中位數揭示真實距離`,
+        insightBody: `雖然一位高收入友人將五人平均拉高到 8.8 萬，但中位數僅 5.0 萬。如果你只跟這位高收友吃飯卻沒吸收他的「思維方式與眼光」，其餘四位的日常慣性仍會把你留在原地。`
+      },
+      {
+        name: `模式 C · 成長轉型臨界圈`,
+        members: [`友人 1`, `友人 2`, `友人 3`, `理財友`, `創業友`],
+        incomes: [6.0, 6.5, 7.5, 11.5, 13.5],
+        mindsets: [56, 62, 68, 84, 88],
+        topicWeights: { growth: 58, neutral: 28, gossip: 14 },
+        insightTitle: `結構洞察：成長型話題跨越 50% 門檻，開始產生正向牽引`,
+        insightBody: `當圈層內出現兩位以上頻繁討論投資與創業的理財能手，整體平均月收來到 9.0 萬、思維均值達 72 分，正向對話成為聚會主軸，大幅激勵自身尋找增收途徑。`
+      },
+      {
+        name: `模式 D · 理財領航共振圈`,
+        members: [`領航 1`, `領航 2`, `領航 3`, `領航 4`, `領航 5`],
+        incomes: [12.0, 14.5, 16.0, 18.5, 22.0],
+        mindsets: [82, 86, 90, 92, 95],
+        topicWeights: { growth: 88, neutral: 10, gossip: 2 },
+        insightTitle: `結構洞察：高純度財富視野共振，形成複利型增收飛輪`,
+        insightBody: `全員皆具備積極的成長思維與長期規劃眼光（思維均值 89 分、成長話題 88%），日常交流直接交換投資研究、創業資源與退休策略，推升每個人持續突破上限。`
+      }
+    ];
+
+    const BENCHMARK_FRIENDS = [
+      { name: `友人 A（大學同學）`, income: 5.5, topic: `日常八卦`, mindset: 4 },
+      { name: `友人 B（前同事）`, income: 7.5, topic: `穩健本業`, mindset: 6 },
+      { name: `友人 C（讀書會友）`, income: 10.0, topic: `投資理財`, mindset: 8 },
+      { name: `友人 D（同業夥伴）`, income: 8.0, topic: `退休規劃`, mindset: 7 },
+      { name: `友人 E（創業前輩）`, income: 13.0, topic: `創業拓展`, mindset: 9 }
+    ];
+
+    const MENTOR_PRESET_FRIENDS = [
+      { name: `友人 A（投資同好）`, income: 9.5, topic: `投資理財`, mindset: 8 },
+      { name: `友人 B（前同事）`, income: 7.5, topic: `穩健本業`, mindset: 6 },
+      { name: `友人 C（理財導師）`, income: 18.0, topic: `投資理財`, mindset: 9 },
+      { name: `友人 D（退休規劃師）`, income: 12.5, topic: `退休規劃`, mindset: 8 },
+      { name: `友人 E（創業前輩）`, income: 20.0, topic: `創業拓展`, mindset: 10 }
+    ];
+
+    const EMPTY_FRIENDS = [
+      { name: `友人 A`, income: 0, topic: `穩健本業`, mindset: 5 },
+      { name: `友人 B`, income: 0, topic: `穩健本業`, mindset: 5 },
+      { name: `友人 C`, income: 0, topic: `穩健本業`, mindset: 5 },
+      { name: `友人 D`, income: 0, topic: `穩健本業`, mindset: 5 },
+      { name: `友人 E`, income: 0, topic: `穩健本業`, mindset: 5 }
+    ];
+
+    const SUGGESTED_ACTIONS = [
+      { id: `sug_1`, text: `主動約一位在投資或事業上表現優秀的朋友深談 1 小時，請教他的決策框架`, category: `結交理財能手`, done: false },
+      { id: `sug_2`, text: `在下次好友聚會中，主動發起「未來五年退休或資產配置規劃」的討論`, category: `升級聚會話題`, done: false },
+      { id: `sug_3`, text: `盤點過去一週花在群組八卦與抱怨的時間，刻意減少 50% 無效消耗`, category: `減少八卦消耗`, done: false }
+    ];
+
+    let appState = {
+      heroNodes: JSON.parse(JSON.stringify(DEFAULT_HERO_NODES)),
+      anatomyLayer: 0,
+      archetypeIdx: 0,
+      patternChartMode: `income`,
+      spectrumTopics: { invest: true, venture: true, retire: false, gossip: true, spending: false, vent: false },
+      spectrumRatio: 60,
+      selfIncome: 6.0,
+      friends: JSON.parse(JSON.stringify(BENCHMARK_FRIENDS)),
+      whatIfScenario: `upgrade_one`,
+      calcPresetMode: `benchmark`,
+      trackerItems: []
+    };
+
+    let patternChartInstance = null;
+    let calcChartInstance = null;
+
+    // ==================== HELPER UTILITIES ====================
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function calcMedian(arr) {
+      if (!arr || arr.length === 0) return 0;
+      const sorted = [...arr].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    }
+
+    function isGrowthTopic(topic) {
+      return topic === `投資理財` || topic === `創業拓展` || topic === `退休規劃`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function persistState() {
+      const statusEl = document.getElementById(`sync-status-label`);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        if (statusEl) statusEl.textContent = `已自動儲存`;
+      } catch (e) {
+        if (statusEl) statusEl.textContent = `本機工作階段運行中`;
+      }
+    }
+
+    // ==================== SECTION 0: HERO RESONANCE SVG ====================
+    function renderHeroResonance() {
+      const linksLayer = document.getElementById(`hero-links-layer`);
+      const nodesLayer = document.getElementById(`hero-nodes-layer`);
+      const auraRing = document.getElementById(`hero-aura-ring`);
+      const centerSub = document.getElementById(`hero-center-sub`);
+      const growthCountEl = document.getElementById(`hero-growth-count`);
+      const growthNoteEl = document.getElementById(`hero-growth-note`);
+      const visionIdxEl = document.getElementById(`hero-vision-index`);
+      const visionNoteEl = document.getElementById(`hero-vision-note`);
+      const stageBadgeEl = document.getElementById(`hero-stage-badge`);
+
+      if (!linksLayer || !nodesLayer) return;
+
+      const cx = 280;
+      const cy = 220;
+      const coords = [
+        { x: 280, y: 62 },
+        { x: 438, y: 158 },
+        { x: 382, y: 348 },
+        { x: 178, y: 348 },
+        { x: 122, y: 158 }
+      ];
+
+      let growthCount = 0;
+      appState.heroNodes.forEach((n) => { if (n.isGrowth) growthCount++; });
+      const visionScore = Math.round(28 + growthCount * 14);
+      const auraRadius = 64 + growthCount * 16;
+
+      if (auraRing) {
+        auraRing.setAttribute(`r`, String(auraRadius));
+        if (growthCount >= 3) {
+          auraRing.setAttribute(`fill`, `var(--tint-positive)`);
+          auraRing.setAttribute(`stroke`, `var(--data-3)`);
+        } else if (growthCount === 2) {
+          auraRing.setAttribute(`fill`, `var(--tint-secondary)`);
+          auraRing.setAttribute(`stroke`, `var(--data-1)`);
+        } else {
+          auraRing.setAttribute(`fill`, `var(--tint-error)`);
+          auraRing.setAttribute(`stroke`, `var(--data-4)`);
+        }
+      }
+
+      if (centerSub) centerSub.textContent = `視野半徑 ${visionScore}`;
+      if (growthCountEl) growthCountEl.textContent = `${growthCount} / 5 位`;
+      if (growthNoteEl) {
+        growthNoteEl.textContent = growthCount >= 3
+          ? `理財成長型節點佔多數（${growthCount * 20}% 正向共振）`
+          : `成長節點偏少（僅 ${growthCount * 20}%，易受雜訊牽引）`;
+      }
+      if (visionIdxEl) visionIdxEl.textContent = `${visionScore} 分`;
+      if (visionNoteEl) {
+        visionNoteEl.textContent = growthCount >= 4
+          ? `高能共振期：財富視野與增收動機同步躍升`
+          : (growthCount >= 3 ? `思維擴張期：具備主動增收動能` : `視野收斂警訊：建議引入高價值對話對象`);
+      }
+      if (stageBadgeEl) {
+        stageBadgeEl.className = growthCount >= 3 ? `tag tag-positive` : `tag tag-error`;
+        stageBadgeEl.textContent = growthCount >= 3 ? `正向拉升軌道（${growthCount}/5）` : `消耗牽引風險（${growthCount}/5）`;
+      }
+
+      let linksHtml = ``;
+      let nodesHtml = ``;
+
+      appState.heroNodes.forEach((node, idx) => {
+        const pt = coords[idx];
+        const strokeColor = node.isGrowth ? `var(--data-3)` : `var(--data-4)`;
+        const strokeDash = node.isGrowth ? `none` : `5 4`;
+        const strokeWidth = node.isGrowth ? `2.8` : `1.8`;
+        const markerAttr = node.isGrowth ? `marker-end="url(#arrow-growth)"` : `marker-end="url(#arrow-noise)"`;
+
+        const dx = cx - pt.x;
+        const dy = cy - pt.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const startX = pt.x + (dx / dist) * 34;
+        const startY = pt.y + (dy / dist) * 34;
+        const endX = cx - (dx / dist) * 48;
+        const endY = cy - (dy / dist) * 48;
+
+        linksHtml += `<line x1="${startX.toFixed(1)}" y1="${startY.toFixed(1)}" x2="${endX.toFixed(1)}" y2="${endY.toFixed(1)}" stroke="${strokeColor}" stroke-width="${strokeWidth}" stroke-dasharray="${strokeDash}" ${markerAttr} opacity="0.88"></line>`;
+
+        const fillCard = node.isGrowth ? `var(--tint-positive)` : `var(--tint-error)`;
+        const roleLabel = node.isGrowth ? node.role : `日常八卦`;
+        const topicLabel = node.isGrowth ? node.topic : `瑣事與情緒耗損`;
+
+        nodesHtml += `
+          <g class="svg-node-btn" transform="translate(${pt.x}, ${pt.y})" onclick="toggleHeroNode(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleHeroNode(${idx});}" role="button" tabindex="0" aria-label="切換${node.label}特質">
+            <circle r="31" fill="var(--surface-container-low)" stroke="${strokeColor}" stroke-width="2.5"></circle>
+            <circle r="26" fill="${fillCard}"></circle>
+            <text x="0" y="-4" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="12" fill="var(--on-surface)">${node.label}</text>
+            <text x="0" y="13" text-anchor="middle" font-family="var(--font-label)" font-weight="600" font-size="10" fill="${strokeColor}">${roleLabel}</text>
+            <rect x="-54" y="36" width="108" height="22" rx="3" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+            <text x="0" y="51" text-anchor="middle" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">${topicLabel}</text>
+          </g>
+        `;
+      });
+
+      linksLayer.innerHTML = linksHtml;
+      nodesLayer.innerHTML = nodesHtml;
+    }
+
+    function toggleHeroNode(idx) {
+      const target = appState.heroNodes[idx];
+      if (!target) return;
+      target.isGrowth = !target.isGrowth;
+      if (target.isGrowth) {
+        const roles = [`投資理財`, `創業拓展`, `退休規劃`, `資產配置`, `商業策略`];
+        const topics = [`ETF 與現金流`, `副業與定價策略`, `長期複利佈局`, `價值投資研究`, `跨界合作機會`];
+        target.role = roles[idx % roles.length];
+        target.topic = topics[idx % topics.length];
+      }
+      renderHeroResonance();
+      persistState();
+    }
+
+    function applyHeroPreset(preset) {
+      const growthFlags = preset === `elite`
+        ? [true, true, true, true, true]
+        : (preset === `gossip` ? [false, false, false, true, false] : [true, true, false, true, false]);
+      const roles = [`投資理財`, `創業拓展`, `資產配置`, `退休規劃`, `商業思維`];
+      const topics = [`ETF 與現金流`, `副業與定價策略`, `跨界資源整合`, `長期複利佈局`, `財務自由模型`];
+      appState.heroNodes.forEach((n, i) => {
+        n.isGrowth = growthFlags[i];
+        n.role = roles[i];
+        n.topic = topics[i];
+      });
+      renderHeroResonance();
+      persistState();
+    }
+
+    // ==================== SECTION 01: ANATOMY LAYER SELECTOR ====================
+    function selectAnatomyLayer(idx) {
+      appState.anatomyLayer = idx;
+      const data = ANATOMY_LAYERS[idx];
+      if (!data) return;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`anat-btn-${i}`);
+        const svgGroup = document.getElementById(`anat-svg-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === idx);
+        if (svgGroup) {
+          const rect = svgGroup.querySelector(`rect`);
+          if (rect) {
+            rect.setAttribute(`fill`, i === idx ? `var(--tint-secondary)` : `var(--surface-container-low)`);
+            rect.setAttribute(`stroke`, i === idx ? `var(--secondary)` : `var(--outline-variant)`);
+            rect.setAttribute(`stroke-width`, i === idx ? `2.5` : `1.5`);
+          }
+        }
+      }
+
+      const tagEl = document.getElementById(`anatomy-active-tag`);
+      const kickerEl = document.getElementById(`anatomy-detail-kicker`);
+      const titleEl = document.getElementById(`anatomy-detail-title`);
+      const bodyEl = document.getElementById(`anatomy-detail-body`);
+
+      if (tagEl) tagEl.textContent = data.tag;
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) bodyEl.textContent = data.body;
+    }
+
+    // ==================== SECTION 02: ARCHETYPE PATTERN EXPLORER ====================
+    function selectArchetype(idx) {
+      appState.archetypeIdx = idx;
+      updatePatternExplorer();
+      persistState();
+    }
+
+    function setPatternChartMode(mode) {
+      appState.patternChartMode = mode;
+      const btnInc = document.getElementById(`view-mode-income`);
+      const btnMind = document.getElementById(`view-mode-mindset`);
+      if (btnInc) btnInc.classList.toggle(`is-active`, mode === `income`);
+      if (btnMind) btnMind.classList.toggle(`is-active`, mode === `mindset`);
+      updatePatternExplorer();
+      persistState();
+    }
+
+    function updatePatternExplorer() {
+      const idx = appState.archetypeIdx;
+      const arch = ARCHETYPES[idx] || ARCHETYPES[0];
+
+      for (let i = 0; i < ARCHETYPES.length; i++) {
+        const card = document.getElementById(`arch-btn-${i}`);
+        if (card) card.classList.toggle(`is-active`, i === idx);
+      }
+
+      const mean = arch.incomes.reduce((a, b) => a + b, 0) / arch.incomes.length;
+      const median = calcMedian(arch.incomes);
+      const mindsetAvg = Math.round(arch.mindsets.reduce((a, b) => a + b, 0) / arch.mindsets.length);
+
+      const meanEl = document.getElementById(`pat-kpi-mean`);
+      const meanNoteEl = document.getElementById(`pat-kpi-mean-note`);
+      const medEl = document.getElementById(`pat-kpi-median`);
+      const skewNoteEl = document.getElementById(`pat-kpi-skew-note`);
+      const topicEl = document.getElementById(`pat-kpi-topic`);
+      const topicNoteEl = document.getElementById(`pat-kpi-topic-note`);
+      const mindEl = document.getElementById(`pat-kpi-mindset`);
+      const mindNoteEl = document.getElementById(`pat-kpi-mindset-note`);
+      const insTitleEl = document.getElementById(`pat-insight-title`);
+      const insBodyEl = document.getElementById(`pat-insight-body`);
+      const chartTitleEl = document.getElementById(`pat-chart-title`);
+      const chartSubEl = document.getElementById(`pat-chart-sub`);
+
+      if (meanEl) meanEl.textContent = `${mean.toFixed(1)} 萬`;
+      if (meanNoteEl) meanNoteEl.textContent = `相較基準月收 5.0 萬：${mean >= 5 ? `+` : ``}${(mean - 5).toFixed(1)} 萬`;
+      if (medEl) medEl.textContent = `${median.toFixed(1)} 萬`;
+      if (skewNoteEl) {
+        const diff = Math.abs(mean - median);
+        skewNoteEl.textContent = diff >= 2.0 ? `警告：均數受單一離群值拉高 +${diff.toFixed(1)} 萬` : `中位數貼近均值，圈層結構同步`;
+      }
+      if (topicEl) topicEl.textContent = `${arch.topicWeights.growth}%`;
+      if (topicNoteEl) topicNoteEl.textContent = `日常八卦耗散佔比：${arch.topicWeights.gossip}%`;
+      if (mindEl) mindEl.textContent = `${mindsetAvg} / 100`;
+      if (mindNoteEl) {
+        mindNoteEl.textContent = mindsetAvg >= 70 ? `強力帶動個人視野與增收動機` : (mindsetAvg >= 50 ? `處於轉型過渡，尚待鞏固` : `成長思維薄弱，易原地踏步`);
+      }
+      if (insTitleEl) insTitleEl.textContent = arch.insightTitle;
+      if (insBodyEl) insBodyEl.textContent = arch.insightBody;
+
+      renderPatternTable(idx);
+      renderPatternChart(arch, mean, median, chartTitleEl, chartSubEl);
+    }
+
+    function renderPatternTable(activeIdx) {
+      const tbody = document.getElementById(`pattern-table-body`);
+      if (!tbody) return;
+
+      const summaries = [
+        { core: `情緒抒發、八卦瑣事、現狀抱怨`, impact: `自我要求向下收斂，缺乏增收刺激` },
+        { core: `僅 1 位高收友談事業，其餘 4 位安逸守舊`, impact: `容易誤判自身位置，行動仍被多數人拖慢` },
+        { core: `2 位理財能手引進投資與退休議題`, impact: `跨過 50% 臨界點，開始主動研究副業與投資` },
+        { core: `全員高頻交流投資、創業與財務配置`, impact: `視野同步擴張，收入上限被持續推高` }
+      ];
+
+      let rowsHtml = ``;
+      ARCHETYPES.forEach((a, i) => {
+        const mean = (a.incomes.reduce((s, v) => s + v, 0) / 5).toFixed(1);
+        const med = calcMedian(a.incomes).toFixed(1);
+        const activeClass = i === activeIdx ? `clickable-row is-row-active` : `clickable-row`;
+        rowsHtml += `
+          <tr class="${activeClass}" onclick="selectArchetype(${i})">
+            <td><strong>${a.name}</strong></td>
+            <td class="num-col">${mean} 萬</td>
+            <td class="num-col">${med} 萬</td>
+            <td class="num-col">${a.topicWeights.growth}%</td>
+            <td>${summaries[i].core}</td>
+            <td>${summaries[i].impact}</td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = rowsHtml;
+    }
+
+    function renderPatternChart(arch, mean, median, titleEl, subEl) {
+      const canvas = document.getElementById(`pattern-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      if (patternChartInstance) {
+        patternChartInstance.destroy();
+      }
+
+      const c1 = cssVar(`--data-1`);
+      const c2 = cssVar(`--data-2`);
+      const c3 = cssVar(`--data-3`);
+      const c4 = cssVar(`--data-4`);
+      const cCtx = cssVar(`--data-context`);
+      const cInk = cssVar(`--on-surface`);
+
+      if (appState.patternChartMode === `income`) {
+        if (titleEl) titleEl.textContent = `${arch.name}｜五位友人月收入與思維分數分佈`;
+        if (subEl) subEl.textContent = `長條為月收入（萬元），折線標示五人算術平均線（${mean.toFixed(1)}萬）與中位數（${median.toFixed(1)}萬）`;
+
+        patternChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: arch.members,
+            datasets: [
+              {
+                label: `月收入（萬元）`,
+                data: arch.incomes,
+                backgroundColor: arch.incomes.map((v) => v >= 12 ? c3 : c1),
+                borderRadius: 3,
+                yAxisID: `y`
+              },
+              {
+                label: `五人算術平均 (${mean.toFixed(1)}萬)`,
+                data: [mean, mean, mean, mean, mean],
+                type: `line`,
+                borderColor: c2,
+                borderWidth: 2.5,
+                borderDash: [6, 4],
+                pointRadius: 0,
+                yAxisID: `y`
+              },
+              {
+                label: `五人中位數 (${median.toFixed(1)}萬)`,
+                data: [median, median, median, median, median],
+                type: `line`,
+                borderColor: c4,
+                borderWidth: 2,
+                pointRadius: 0,
+                yAxisID: `y`
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: `bottom`, labels: { color: cInk, font: { family: `Noto Sans TC` } } }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                suggestedMax: 26,
+                title: { display: true, text: `月收入（萬元 NTD）`, color: cInk },
+                grid: { color: cssVar(`--outline-variant`) }
+              },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      } else {
+        if (titleEl) titleEl.textContent = `${arch.name}｜聚會對話主題時間結構比較`;
+        if (subEl) subEl.textContent = `比較四種圈層中「投資創業退休話題」、「日常事務」與「八卦雜訊」的時間佔比（%）`;
+
+        patternChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: ARCHETYPES.map((a) => a.name.split(` · `)[1]),
+            datasets: [
+              {
+                label: `投資・創業・退休話題 (%)`,
+                data: ARCHETYPES.map((a) => a.topicWeights.growth),
+                backgroundColor: c3,
+                borderRadius: 2
+              },
+              {
+                label: `穩健日常交流 (%)`,
+                data: ARCHETYPES.map((a) => a.topicWeights.neutral),
+                backgroundColor: cCtx,
+                borderRadius: 2
+              },
+              {
+                label: `八卦與情緒消耗 (%)`,
+                data: ARCHETYPES.map((a) => a.topicWeights.gossip),
+                backgroundColor: c4,
+                borderRadius: 2
+              }
+            ]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: `bottom`, labels: { color: cInk, font: { family: `Noto Sans TC` } } }
+            },
+            scales: {
+              x: { stacked: true, max: 100, title: { display: true, text: `話題佔比 (%)` } },
+              y: { stacked: true }
+            }
+          }
+        });
+      }
+    }
+
+    // ==================== SECTION 03: CONVERSATION SPECTRUM PRISM ====================
+    function toggleSpectrumTopic(key) {
+      appState.spectrumTopics[key] = !appState.spectrumTopics[key];
+      const btn = document.querySelector(`[data-topic="${key}"]`);
+      if (btn) btn.classList.toggle(`is-selected`, appState.spectrumTopics[key]);
+      renderSpectrumPrism();
+      persistState();
+    }
+
+    function syncSpectrumFromSlider(val) {
+      const numEl = document.getElementById(`spectrum-ratio-number`);
+      const v = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.spectrumRatio = v;
+      if (numEl) numEl.value = v;
+      renderSpectrumPrism();
+      persistState();
+    }
+
+    function syncSpectrumFromNumber(val) {
+      const sliderEl = document.getElementById(`spectrum-ratio-slider`);
+      const v = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.spectrumRatio = v;
+      if (sliderEl) sliderEl.value = v;
+      renderSpectrumPrism();
+      persistState();
+    }
+
+    function renderSpectrumPrism() {
+      const t = appState.spectrumTopics;
+      const growthSel = (t.invest ? 1 : 0) + (t.venture ? 1 : 0) + (t.retire ? 1 : 0);
+      const noiseSel = (t.gossip ? 1 : 0) + (t.spending ? 1 : 0) + (t.vent ? 1 : 0);
+
+      const baseRatio = appState.spectrumRatio;
+      const driveScore = Math.max(5, Math.min(98, Math.round(baseRatio * 0.72 + growthSel * 11 - noiseSel * 5)));
+      const visionScore = Math.max(8, Math.min(98, Math.round(baseRatio * 0.68 + growthSel * 13 - noiseSel * 4)));
+      const noiseRisk = Math.max(2, Math.min(96, Math.round((100 - baseRatio) * 0.75 + noiseSel * 9 - growthSel * 4)));
+
+      const kpiDrive = document.getElementById(`spec-kpi-drive`);
+      const kpiClarity = document.getElementById(`spec-kpi-clarity`);
+      const svgDrive = document.getElementById(`svg-spec-drive`);
+      const svgVision = document.getElementById(`svg-spec-vision`);
+      const svgNoise = document.getElementById(`svg-spec-noise`);
+      const statusTag = document.getElementById(`spec-status-tag`);
+
+      if (kpiDrive) kpiDrive.textContent = `${driveScore}%`;
+      if (kpiClarity) kpiClarity.textContent = `${visionScore}%`;
+      if (svgDrive) svgDrive.textContent = `${driveScore}% 動能`;
+      if (svgVision) svgVision.textContent = `${visionScore}% 清晰`;
+      if (svgNoise) svgNoise.textContent = `${noiseRisk}% 耗損`;
+
+      if (statusTag) {
+        if (driveScore >= 60) {
+          statusTag.className = `tag tag-positive`;
+          statusTag.textContent = `財富訊號主導`;
+        } else if (driveScore >= 40) {
+          statusTag.className = `tag tag-warm`;
+          statusTag.textContent = `訊號與雜訊拉鋸`;
+        } else {
+          statusTag.className = `tag tag-error`;
+          statusTag.textContent = `八卦雜訊過載`;
+        }
+      }
+
+      const inLayer = document.getElementById(`prism-in-lines`);
+      const outLayer = document.getElementById(`prism-out-lines`);
+      if (!inLayer || !outLayer) return;
+
+      const gWidth = (1.5 + (baseRatio / 100) * 5).toFixed(1);
+      const nWidth = (1.5 + ((100 - baseRatio) / 100) * 5).toFixed(1);
+
+      inLayer.innerHTML = `
+        <path d="M 20 75 Q 115 95, 215 118" fill="none" stroke="var(--data-3)" stroke-width="${gWidth}" opacity="0.88"></path>
+        <path d="M 20 112 Q 115 125, 215 138" fill="none" stroke="var(--data-1)" stroke-width="${Math.max(1.2, gWidth - 1)}" opacity="0.75"></path>
+        <path d="M 20 225 Q 115 198, 215 178" fill="none" stroke="var(--data-4)" stroke-width="${nWidth}" stroke-dasharray="6 4" opacity="0.85"></path>
+      `;
+
+      outLayer.innerHTML = `
+        <path d="M 280 125 L 345 65" fill="none" stroke="var(--data-3)" stroke-width="${(1.5 + driveScore / 22).toFixed(1)}"></path>
+        <path d="M 295 148 L 345 142" fill="none" stroke="var(--data-1)" stroke-width="${(1.5 + visionScore / 22).toFixed(1)}"></path>
+        <path d="M 272 182 L 345 228" fill="none" stroke="var(--data-4)" stroke-width="${(1.5 + noiseRisk / 22).toFixed(1)}" stroke-dasharray="5 3"></path>
+      `;
+
+      // Ensure topic pill classes stay synced on restore
+      Object.keys(t).forEach((k) => {
+        const el = document.querySelector(`[data-topic="${k}"]`);
+        if (el) el.classList.toggle(`is-selected`, Boolean(t[k]));
+      });
+    }
+
+    // ==================== SECTION 04: INTERACTIVE CALCULATOR ====================
+    function renderFriendsInputs() {
+      const container = document.getElementById(`friends-inputs-container`);
+      if (!container) return;
+
+      let html = ``;
+      appState.friends.forEach((f, idx) => {
+        const isG = isGrowthTopic(f.topic);
+        const badgeClass = isG ? `tag-positive` : (f.topic === `日常八卦` ? `tag-error` : `tag-secondary`);
+        html += `
+          <div class="friend-row-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <strong style="font-size:0.98rem;">親密友人 0${idx + 1}</strong>
+              <span class="tag ${badgeClass}" id="friend-badge-${idx}">${f.topic}</span>
+            </div>
+            <div class="friend-row-grid">
+              <div class="field-group">
+                <label class="field-label" for="friend-name-${idx}">稱呼標籤</label>
+                <input type="text" id="friend-name-${idx}" class="input-box" value="${escapeHtml(f.name)}" oninput="updateFriendField(${idx}, 'name', this.value)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="friend-topic-${idx}">主要討論話題</label>
+                <select id="friend-topic-${idx}" class="select-box" onchange="updateFriendField(${idx}, 'topic', this.value)">
+                  <option value="投資理財" ${f.topic === `投資理財` ? `selected` : ``}>投資理財（成長型）</option>
+                  <option value="創業拓展" ${f.topic === `創業拓展` ? `selected` : ``}>創業拓展（成長型）</option>
+                  <option value="退休規劃" ${f.topic === `退休規劃` ? `selected` : ``}>退休規劃（成長型）</option>
+                  <option value="穩健本業" ${f.topic === `穩健本業` ? `selected` : ``}>穩健本業（中性）</option>
+                  <option value="日常八卦" ${f.topic === `日常八卦` ? `selected` : ``}>日常八卦（消耗型）</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="friend-mindset-${idx}">成長思維分數 (1–10)</label>
+                <input type="number" id="friend-mindset-${idx}" class="input-box tabular-num" min="1" max="10" step="1" value="${f.mindset}" oninput="updateFriendField(${idx}, 'mindset', this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="friend-inc-slider-${idx}">月收入（新台幣萬元）</label>
+              <div class="slider-number-pair">
+                <input type="range" id="friend-inc-slider-${idx}" min="0" max="50" step="0.5" value="${f.income}" oninput="syncFriendIncomeFromSlider(${idx}, this.value)">
+                <input type="number" id="friend-inc-num-${idx}" class="input-box tabular-num" min="0" max="300" step="0.5" value="${f.income}" oninput="syncFriendIncomeFromNumber(${idx}, this.value)">
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function syncSelfFromSlider(val) {
+      const v = Math.max(0, Number(val) || 0);
+      appState.selfIncome = v;
+      const numEl = document.getElementById(`self-income-number`);
+      if (numEl) numEl.value = v;
+      updateCalculatorOutputs();
+      persistState();
+    }
+
+    function syncSelfFromNumber(val) {
+      const v = Math.max(0, Number(val) || 0);
+      appState.selfIncome = v;
+      const sliderEl = document.getElementById(`self-income-slider`);
+      if (sliderEl) sliderEl.value = Math.min(50, v);
+      updateCalculatorOutputs();
+      persistState();
+    }
+
+    function syncFriendIncomeFromSlider(idx, val) {
+      const v = Math.max(0, Number(val) || 0);
+      if (!appState.friends[idx]) return;
+      appState.friends[idx].income = v;
+      const numEl = document.getElementById(`friend-inc-num-${idx}`);
+      if (numEl) numEl.value = v;
+      updateCalculatorOutputs();
+      persistState();
+    }
+
+    function syncFriendIncomeFromNumber(idx, val) {
+      const v = Math.max(0, Number(val) || 0);
+      if (!appState.friends[idx]) return;
+      appState.friends[idx].income = v;
+      const sliderEl = document.getElementById(`friend-inc-slider-${idx}`);
+      if (sliderEl) sliderEl.value = Math.min(50, v);
+      updateCalculatorOutputs();
+      persistState();
+    }
+
+    function updateFriendField(idx, field, val) {
+      const f = appState.friends[idx];
+      if (!f) return;
+      if (field === `mindset`) {
+        f.mindset = Math.max(1, Math.min(10, Number(val) || 1));
+      } else {
+        f[field] = val;
+      }
+      if (field === `topic`) {
+        const badge = document.getElementById(`friend-badge-${idx}`);
+        if (badge) {
+          badge.textContent = val;
+          badge.className = isGrowthTopic(val)
+            ? `tag tag-positive`
+            : (val === `日常八卦` ? `tag tag-error` : `tag tag-secondary`);
+        }
+      }
+      updateCalculatorOutputs();
+      persistState();
+    }
+
+    function loadCalcPreset(mode) {
+      appState.calcPresetMode = mode;
+      const notice = document.getElementById(`calc-mode-notice`);
+      if (mode === `benchmark`) {
+        appState.selfIncome = 6.0;
+        appState.friends = JSON.parse(JSON.stringify(BENCHMARK_FRIENDS));
+        if (notice) notice.textContent = `目前顯示：參考基準設定（可直接拖曳數值或套用下方情境測試）`;
+      } else if (mode === `mentor`) {
+        appState.selfIncome = 6.0;
+        appState.friends = JSON.parse(JSON.stringify(MENTOR_PRESET_FRIENDS));
+        if (notice) notice.textContent = `目前顯示：引入兩位理財能手之進階情境`;
+      } else {
+        appState.selfIncome = 0;
+        appState.friends = JSON.parse(JSON.stringify(EMPTY_FRIENDS));
+        if (notice) notice.textContent = `已清空數值：請輸入你與五位友人的真實數據`;
+      }
+      const selfS = document.getElementById(`self-income-slider`);
+      const selfN = document.getElementById(`self-income-number`);
+      if (selfS) selfS.value = Math.min(50, appState.selfIncome);
+      if (selfN) selfN.value = appState.selfIncome;
+
+      renderFriendsInputs();
+      updateCalculatorOutputs();
+      persistState();
+    }
+
+    function computeCircleMetrics(friendsArr) {
+      const incomes = friendsArr.map((f) => Number(f.income) || 0);
+      const mean = incomes.reduce((a, b) => a + b, 0) / 5;
+      const median = calcMedian(incomes);
+      let growthCount = 0;
+      let mindsetSum = 0;
+
+      friendsArr.forEach((f) => {
+        const g = isGrowthTopic(f.topic);
+        if (g) growthCount++;
+        const topicBonus = g ? 1.5 : (f.topic === `日常八卦` ? -1.5 : 0);
+        mindsetSum += Math.max(1, Math.min(10, (Number(f.mindset) || 5) + topicBonus));
+      });
+
+      const mindsetScore = Math.round((mindsetSum / 5) * 10);
+      const growthPct = Math.round((growthCount / 5) * 100);
+      return { mean, median, growthCount, growthPct, mindsetScore };
+    }
+
+    function buildWhatIfFriends(scenario) {
+      const cloned = JSON.parse(JSON.stringify(appState.friends));
+      if (scenario === `upgrade_one`) {
+        let minIdx = 0;
+        cloned.forEach((f, i) => { if (f.mindset < cloned[minIdx].mindset) minIdx = i; });
+        cloned[minIdx] = { name: `新結交理財能手`, income: 18.0, topic: `投資理財`, mindset: 9 };
+      } else if (scenario === `shift_topics`) {
+        let shifted = 0;
+        cloned.forEach((f) => {
+          if (!isGrowthTopic(f.topic) && shifted < 2) {
+            f.topic = shifted === 0 ? `投資理財` : `退休規劃`;
+            f.mindset = Math.min(10, Number(f.mindset) + 2);
+            shifted++;
+          }
+        });
+      } else {
+        const indices = [0, 1, 2, 3, 4].sort((a, b) => cloned[a].income - cloned[b].income);
+        cloned[indices[0]] = { name: `創業導師`, income: 20.0, topic: `創業拓展`, mindset: 10 };
+        cloned[indices[1]] = { name: `投資能手`, income: 15.0, topic: `投資理財`, mindset: 9 };
+      }
+      return cloned;
+    }
+
+    function updateCalculatorOutputs() {
+      const selectEl = document.getElementById(`whatif-scenario-select`);
+      if (selectEl) appState.whatIfScenario = selectEl.value;
+
+      const cur = computeCircleMetrics(appState.friends);
+      const simFriends = buildWhatIfFriends(appState.whatIfScenario);
+      const sim = computeCircleMetrics(simFriends);
+
+      const meanEl = document.getElementById(`calc-out-mean`);
+      const deltaEl = document.getElementById(`calc-out-delta`);
+      const medEl = document.getElementById(`calc-out-median`);
+      const skewEl = document.getElementById(`calc-out-skew`);
+      const mindEl = document.getElementById(`calc-out-mindset`);
+      const mindNoteEl = document.getElementById(`calc-out-mindset-note`);
+      const gPctEl = document.getElementById(`calc-out-growth-pct`);
+      const gNoteEl = document.getElementById(`calc-out-growth-note`);
+      const diagBadge = document.getElementById(`calc-diagnosis-badge`);
+
+      const selfInc = Number(appState.selfIncome) || 0;
+      const diff = cur.mean - selfInc;
+      const pctDiff = selfInc > 0 ? ((diff / selfInc) * 100).toFixed(1) : `0.0`;
+
+      if (meanEl) meanEl.textContent = `${cur.mean.toFixed(1)} 萬`;
+      if (deltaEl) {
+        deltaEl.textContent = diff >= 0
+          ? `+${diff.toFixed(1)} 萬（高於自身 ${pctDiff}% 向上拉力）`
+          : `${diff.toFixed(1)} 萬（低於自身 ${Math.abs(Number(pctDiff))}% 向下牽引）`;
+        deltaEl.style.color = diff >= 0 ? cssVar(`--positive`) : cssVar(`--error`);
+      }
+
+      if (medEl) medEl.textContent = `${cur.median.toFixed(1)} 萬`;
+      if (skewEl) {
+        const skew = cur.mean - cur.median;
+        skewEl.textContent = Math.abs(skew) >= 2.5
+          ? `均數與中位數落差 ${Math.abs(skew).toFixed(1)} 萬，留意離群效應`
+          : `均值與中位數結構貼近`;
+      }
+
+      if (mindEl) mindEl.textContent = `${cur.mindsetScore} 分`;
+      if (mindNoteEl) {
+        mindNoteEl.textContent = cur.mindsetScore >= 70
+          ? `具備高密度成長思維與財務視野`
+          : (cur.mindsetScore >= 50 ? `中等思維氛圍，可再提升討論深度` : `成長刺激偏弱，建議主動破圈`);
+      }
+
+      if (gPctEl) gPctEl.textContent = `${cur.growthPct}%`;
+      if (gNoteEl) gNoteEl.textContent = `${cur.growthCount} 位友人聚焦投資 / 創業 / 退休`;
+
+      if (diagBadge) {
+        if (diff >= 0 && cur.mindsetScore >= 65) {
+          diagBadge.className = `tag tag-positive`;
+          diagBadge.textContent = `正向拉升與視野同步`;
+        } else if (diff >= 0 || cur.mindsetScore >= 60) {
+          diagBadge.className = `tag tag-warm`;
+          diagBadge.textContent = `結構待強化區間`;
+        } else {
+          diagBadge.className = `tag tag-error`;
+          diagBadge.textContent = `需啟動破圈調整`;
+        }
+      }
+
+      const sumTitle = document.getElementById(`whatif-summary-title`);
+      const sumBody = document.getElementById(`whatif-summary-body`);
+      const meanGain = sim.mean - cur.mean;
+      const mindGain = sim.mindsetScore - cur.mindsetScore;
+      if (sumTitle) sumTitle.textContent = `模擬對比：平均收入 ${meanGain >= 0 ? `+` : ``}${meanGain.toFixed(1)} 萬 ／ 思維指數 ${mindGain >= 0 ? `+` : ``}${mindGain} 分`;
+      if (sumBody) {
+        sumBody.textContent = `在此模擬情境下，你的五人平均月收將由 ${cur.mean.toFixed(1)} 萬移動至 ${sim.mean.toFixed(1)} 萬，成長型話題密度來到 ${sim.growthPct}%，帶來更強的財務突破動能。`;
+      }
+
+      renderCalcChart(cur, sim);
+    }
+
+    function renderCalcChart(cur, sim) {
+      const canvas = document.getElementById(`calc-comparison-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      if (calcChartInstance) {
+        calcChartInstance.destroy();
+      }
+
+      const c1 = cssVar(`--data-1`);
+      const c2 = cssVar(`--data-2`);
+      const c3 = cssVar(`--data-3`);
+      const cInk = cssVar(`--on-surface`);
+
+      calcChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`五人平均月收 (萬元)`, `思維眼光指數 (÷10)`, `成長話題佔比 (÷10)`],
+          datasets: [
+            {
+              label: `目前圈層設定`,
+              data: [
+                Number(cur.mean.toFixed(1)),
+                Number((cur.mindsetScore / 10).toFixed(1)),
+                Number((cur.growthPct / 10).toFixed(1))
+              ],
+              backgroundColor: c1,
+              borderRadius: 3
+            },
+            {
+              label: `模擬調整後情境`,
+              data: [
+                Number(sim.mean.toFixed(1)),
+                Number((sim.mindsetScore / 10).toFixed(1)),
+                Number((sim.growthPct / 10).toFixed(1))
+              ],
+              backgroundColor: c2,
+              borderRadius: 3
+            },
+            {
+              label: `自身目前月收 (${appState.selfIncome} 萬)`,
+              data: [Number(appState.selfIncome), null, null],
+              backgroundColor: c3,
+              borderRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: `bottom`, labels: { color: cInk, font: { family: `Noto Sans TC` } } }
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: cssVar(`--outline-variant`) } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // ==================== SECTION 05: PERSISTENT ACTION TRACKER ====================
+    function renderTracker() {
+      const container = document.getElementById(`tracker-list-container`);
+      const labelEl = document.getElementById(`tracker-progress-label`);
+      const barEl = document.getElementById(`tracker-progress-bar`);
+      if (!container) return;
+
+      const items = appState.trackerItems;
+      const doneCount = items.filter((it) => it.done).length;
+      const pct = items.length > 0 ? Math.round((doneCount / items.length) * 100) : 0;
+
+      if (labelEl) labelEl.textContent = `已完成 ${doneCount} / ${items.length} 項行動（達成率 ${pct}%）`;
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="aside-box" style="text-align:center; padding: var(--space-xl);">
+            <strong style="display:block; margin-bottom: var(--space-xs);">尚未建立個人破圈行動項目</strong>
+            <p class="prose-muted" style="margin:0 auto var(--space-md); max-width:48ch;">
+              您可以點擊上方「匯入 3 項推薦破圈行動」快速開始，或填寫一項本週想與理財能手討論的具體計畫。
+            </p>
+            <button type="button" class="btn btn-primary" onclick="importSuggestedActions()">立即匯入推薦行動</button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = ``;
+      items.forEach((item, idx) => {
+        const doneClass = item.done ? `tracker-item is-done` : `tracker-item`;
+        const checkClass = item.done ? `check-btn is-checked` : `check-btn`;
+        html += `
+          <div class="${doneClass}">
+            <div style="display:flex; align-items:flex-start; gap:var(--space-md); flex:1;">
+              <button type="button" class="${checkClass}" onclick="toggleTrackerItem(${idx})" aria-label="切換完成狀態">
+                ${item.done ? `✓` : ``}
+              </button>
+              <div>
+                <span class="tag tag-secondary" style="margin-bottom:var(--space-xs);">${escapeHtml(item.category)}</span>
+                <div class="tracker-title" style="font-weight:600;">${escapeHtml(item.text)}</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" style="min-height:44px;" onclick="removeTrackerItem(${idx})" aria-label="移除項目">移除</button>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function addTrackerItem() {
+      const textEl = document.getElementById(`new-action-text`);
+      const catEl = document.getElementById(`new-action-cat`);
+      const msgEl = document.getElementById(`tracker-form-msg`);
+
+      if (!textEl || !catEl) return;
+      const val = textEl.value.trim();
+
+      if (val.length < 3) {
+        if (msgEl) {
+          msgEl.style.display = `flex`;
+          msgEl.textContent = `請輸入至少 3 個字的具體破圈行動內容，再點擊「加入追蹤」。`;
+        }
+        return;
+      }
+      if (msgEl) msgEl.style.display = `none`;
+
+      appState.trackerItems.unshift({
+        id: `act_${Date.now()}`,
+        text: val,
+        category: catEl.value,
+        done: false
+      });
+      textEl.value = ``;
+      renderTracker();
+      persistState();
+    }
+
+    function importSuggestedActions() {
+      const existingTexts = new Set(appState.trackerItems.map((it) => it.text));
+      SUGGESTED_ACTIONS.forEach((s) => {
+        if (!existingTexts.has(s.text)) {
+          appState.trackerItems.push({ ...s });
+        }
+      });
+      const msgEl = document.getElementById(`tracker-form-msg`);
+      if (msgEl) msgEl.style.display = `none`;
+      renderTracker();
+      persistState();
+    }
+
+    function toggleTrackerItem(idx) {
+      if (!appState.trackerItems[idx]) return;
+      appState.trackerItems[idx].done = !appState.trackerItems[idx].done;
+      renderTracker();
+      persistState();
+    }
+
+    function removeTrackerItem(idx) {
+      appState.trackerItems.splice(idx, 1);
+      renderTracker();
+      persistState();
+    }
+
+    function handleResetWorkspace(btn) {
+      if (!btn) return;
+      const lbl = document.getElementById(`reset-btn-label`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        if (lbl) lbl.textContent = `再次點擊確認重置`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            if (lbl) lbl.textContent = `重置工作台`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      if (lbl) lbl.textContent = `重置工作台`;
+
+      appState.heroNodes = JSON.parse(JSON.stringify(DEFAULT_HERO_NODES));
+      appState.anatomyLayer = 0;
+      appState.archetypeIdx = 0;
+      appState.patternChartMode = `income`;
+      appState.spectrumTopics = { invest: true, venture: true, retire: false, gossip: true, spending: false, vent: false };
+      appState.spectrumRatio = 60;
+      appState.selfIncome = 6.0;
+      appState.friends = JSON.parse(JSON.stringify(BENCHMARK_FRIENDS));
+      appState.trackerItems = [];
+
+      syncSpectrumFromSlider(60);
+      loadCalcPreset(`benchmark`);
+      selectAnatomyLayer(0);
+      selectArchetype(0);
+      renderHeroResonance();
+      renderTracker();
+      persistState();
+    }
+
+    function exportReportCsv() {
+      const cur = computeCircleMetrics(appState.friends);
+      const lines = [
+        `項目,數值/內容,備註`,
+        `自身目前月收入,${appState.selfIncome} 萬元,基準點`,
+        `五人算術平均月收,${cur.mean.toFixed(1)} 萬元,與自身差距 ${(cur.mean - appState.selfIncome).toFixed(1)} 萬`,
+        `五人收入中位數,${cur.median.toFixed(1)} 萬元,檢視離群值偏差`,
+        `圈層思維眼光指數,${cur.mindsetScore} / 100,綜合話題與思維評分`,
+        `成長型話題密度,${cur.growthPct}%,投資/創業/退休規劃佔比`,
+        ``,
+        `親密友人稱呼,月收入(萬元),主要話題,成長思維分數(1-10)`
+      ];
+      appState.friends.forEach((f) => {
+        lines.push(`${f.name},${f.income},${f.topic},${f.mindset}`);
+      });
+      lines.push(``);
+      lines.push(`追蹤行動項目,行動維度,完成狀態`);
+      appState.trackerItems.forEach((it) => {
+        lines.push(`${it.text.replace(/,/g, `；`)},${it.category},${it.done ? `已完成` : `進行中`}`);
+      });
+
+      const csvContent = `\uFEFF` + lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `five-person-average-report.csv`
+        });
+      }
+    }
+
+    // ==================== SCROLL REVEAL & INITIALIZATION ====================
+    function setupRevealObserver() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach((s) => s.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach((s) => obs.observe(s));
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.heroNodes) && saved.heroNodes.length === 5) appState.heroNodes = saved.heroNodes;
+            if (typeof saved.anatomyLayer === `number`) appState.anatomyLayer = saved.anatomyLayer;
+            if (typeof saved.archetypeIdx === `number`) appState.archetypeIdx = saved.archetypeIdx;
+            if (typeof saved.patternChartMode === `string`) appState.patternChartMode = saved.patternChartMode;
+            if (saved.spectrumTopics) appState.spectrumTopics = saved.spectrumTopics;
+            if (typeof saved.spectrumRatio === `number`) appState.spectrumRatio = saved.spectrumRatio;
+            if (typeof saved.selfIncome === `number`) appState.selfIncome = saved.selfIncome;
+            if (Array.isArray(saved.friends) && saved.friends.length === 5) appState.friends = saved.friends;
+            if (typeof saved.whatIfScenario === `string`) appState.whatIfScenario = saved.whatIfScenario;
+            if (Array.isArray(saved.trackerItems)) appState.trackerItems = saved.trackerItems;
+          }
+        }
+      } catch (err) {
+        // Fallback silently to default state
+      }
+
+      // Sync UI elements to restored/initial state
+      const specSlider = document.getElementById(`spectrum-ratio-slider`);
+      const specNum = document.getElementById(`spectrum-ratio-number`);
+      if (specSlider) specSlider.value = appState.spectrumRatio;
+      if (specNum) specNum.value = appState.spectrumRatio;
+
+      const selfS = document.getElementById(`self-income-slider`);
+      const selfN = document.getElementById(`self-income-number`);
+      if (selfS) selfS.value = Math.min(50, appState.selfIncome);
+      if (selfN) selfN.value = appState.selfIncome;
+
+      const whatIfEl = document.getElementById(`whatif-scenario-select`);
+      if (whatIfEl) whatIfEl.value = appState.whatIfScenario;
+
+      const btnInc = document.getElementById(`view-mode-income`);
+      const btnMind = document.getElementById(`view-mode-mindset`);
+      if (btnInc) btnInc.classList.toggle(`is-active`, appState.patternChartMode === `income`);
+      if (btnMind) btnMind.classList.toggle(`is-active`, appState.patternChartMode === `mindset`);
+
+      renderHeroResonance();
+      selectAnatomyLayer(appState.anatomyLayer);
+      updatePatternExplorer();
+      renderSpectrumPrism();
+      renderFriendsInputs();
+      updateCalculatorOutputs();
+      renderTracker();
+      setupRevealObserver();
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

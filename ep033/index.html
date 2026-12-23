@@ -1,0 +1,3147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>存了上千萬元養老，卻留下滿滿遺憾 — 財富累積與人生體驗平衡互動指南</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln Style Tokens: unbleached linen, sumi ink, lichen moss, cinnabar seal */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Traditional Chinese + Kiln serif & mono voices) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Effects & Rules */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-cinnabar: 1px solid var(--tertiary);
+      --rule-moss: 2px solid var(--secondary);
+      --label-tracking: 0.08em;
+
+      /* Semantic & Focus */
+      --positive: #3e5c3a;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+      --cinnabar-tint: color-mix(in srgb, var(--tertiary) 10%, var(--background));
+      --moss-tint: color-mix(in srgb, var(--secondary) 11%, var(--background));
+      --ochre-tint: color-mix(in srgb, var(--data-4) 14%, var(--background));
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.35vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus Accessibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography & Editorial Voices */
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    .kicker-label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .tabular-num {
+      font-family: var(--font-headline);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Dividers & Anchors */
+    .section-band {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Top Monograph Header */
+    .hero-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-top: var(--space-md);
+    }
+
+    .seal-stamp {
+      border: var(--rule-cinnabar);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.4;
+      user-select: none;
+      background: var(--background);
+    }
+
+    /* Quick Jump Index Bar */
+    .monograph-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Washi Cards (Kiln Signature Component) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .washi-card.cinnabar-spine {
+      border-left: 2px solid var(--tertiary);
+    }
+
+    .washi-card.moss-spine {
+      border-left: 2px solid var(--secondary);
+    }
+
+    .washi-card .card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+    }
+
+    .washi-card .card-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .washi-card .card-note {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .washi-card.cinnabar-spine .card-note {
+      color: var(--tertiary);
+    }
+
+    /* Quote / Callout Band */
+    .monograph-quote {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .monograph-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .monograph-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-tertiary {
+      background: var(--cinnabar-tint);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .btn-tertiary:hover {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Section 1: Interactive Visual Scenes (4 Chapters) */
+    .scene-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .scene-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .scene-tab:hover {
+      background: var(--surface-container);
+    }
+    .scene-tab.is-active {
+      background: var(--surface-container);
+      border-color: var(--outline-variant);
+      border-left: 3px solid var(--tertiary);
+    }
+    .scene-tab .tab-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .scene-tab.is-active .tab-index {
+      color: var(--tertiary);
+    }
+    .scene-tab .tab-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.3;
+    }
+
+    .scene-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    .illustration-frame {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .illustration-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .layer-toggle-group {
+      display: inline-flex;
+      gap: var(--space-xs);
+    }
+
+    .svg-canvas-wrap {
+      position: relative;
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      min-height: 340px;
+    }
+
+    .scene-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 340px;
+    }
+
+    .hotspot-group {
+      cursor: pointer;
+    }
+    .hotspot-ring {
+      fill: var(--background);
+      stroke: var(--tertiary);
+      stroke-width: 2;
+      transition: fill var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .hotspot-group:hover .hotspot-ring,
+    .hotspot-group.is-selected .hotspot-ring {
+      fill: var(--tertiary);
+    }
+    .hotspot-num {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+      fill: var(--tertiary);
+      pointer-events: none;
+    }
+    .hotspot-group:hover .hotspot-num,
+    .hotspot-group.is-selected .hotspot-num {
+      fill: var(--on-primary);
+    }
+
+    .xray-overlay {
+      opacity: 0;
+      transition: opacity var(--dur-long) var(--ease-out);
+      pointer-events: none;
+    }
+    .xray-active .xray-overlay {
+      opacity: 1;
+    }
+
+    .scene-narrative-pane {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .hotspot-inspector {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-left: 2px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .hotspot-inspector.is-xray {
+      border-left-color: var(--tertiary);
+      background: var(--cinnabar-tint);
+    }
+
+    .hotspot-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .hotspot-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .hotspot-chip:hover {
+      background: var(--surface-container);
+    }
+    .hotspot-chip.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Section 2: Data Explorer Dashboard */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .panel-span-6 { grid-column: span 6; }
+    .panel-span-12 { grid-column: span 12; }
+
+    .explorer-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      height: 300px;
+      background: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .chart-box-tall {
+      min-height: 340px;
+      height: 350px;
+    }
+
+    /* Interactive Asset Table */
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+    }
+    .kiln-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-align: left;
+      padding: var(--space-sm) var(--space-xs);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      color: var(--on-surface-variant);
+    }
+    .kiln-table td {
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: var(--rule-linen);
+      vertical-align: middle;
+    }
+    .kiln-table tr.is-clickable {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .kiln-table tr.is-clickable:hover,
+    .kiln-table tr.is-selected {
+      background: var(--surface-container-high);
+    }
+    .kiln-table .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 2x2 Behavioral Quadrant Matrix */
+    .quadrant-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .quadrant-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quadrant-cell {
+      min-height: 132px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .quadrant-cell:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quadrant-cell.is-selected {
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+    }
+    .quadrant-cell.is-cinnabar.is-selected {
+      border-color: var(--tertiary);
+      background: var(--cinnabar-tint);
+    }
+    .quadrant-cell.is-moss.is-selected {
+      border-color: var(--secondary);
+      background: var(--moss-tint);
+    }
+
+    .quadrant-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .quadrant-cell.is-cinnabar .quadrant-tag {
+      color: var(--tertiary);
+    }
+
+    .quadrant-detail-card {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .quadrant-detail-card.is-cinnabar {
+      border-left-color: var(--tertiary);
+    }
+
+    /* Section 3: Simulator & Tracker */
+    .simulator-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .controls-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+    .control-field:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .control-sub {
+      color: var(--on-surface-variant);
+      font-size: 0.75rem;
+    }
+
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .num-input, .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+    }
+    .select-input {
+      padding-right: var(--space-lg);
+      font-family: var(--font-body);
+    }
+
+    .outputs-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .sim-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .diagnosis-banner {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .diagnosis-banner.is-warning {
+      border-left-color: var(--tertiary);
+      background: var(--cinnabar-tint);
+    }
+    .diagnosis-banner.is-balanced {
+      border-left-color: var(--secondary);
+      background: var(--moss-tint);
+    }
+
+    /* Bucket List / Experience Tracker */
+    .tracker-shell {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .tracker-form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr) minmax(0, 0.7fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-stack label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .tracker-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .tracker-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 220px;
+      flex: 1;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .memory-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .memory-item {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-left: 2px solid var(--data-4);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .memory-item.is-done {
+      border-left-color: var(--secondary);
+      background: var(--moss-tint);
+    }
+
+    .memory-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .memory-tier-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px var(--space-xs);
+      border: var(--rule-linen);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    .memory-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--rule-linen);
+    }
+
+    .empty-state-box {
+      background: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-xl);
+      text-align: center;
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Section 4: Four Soul Questions Accordion / Reflection */
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .reflection-card {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .reflection-btn {
+      align-self: flex-start;
+    }
+
+    .reflection-answer {
+      margin-top: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .reflection-answer[hidden] {
+      display: none;
+    }
+
+    /* Status Message Inline */
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.25em;
+    }
+    .inline-feedback.is-error {
+      color: var(--error);
+    }
+
+    /* Footer / Sources Note */
+    .monograph-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container Query Adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .sim-kpi-grid { grid-template-columns: 1fr; }
+      .quadrant-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .scene-stage,
+      .quadrant-layout,
+      .simulator-shell {
+        grid-template-columns: 1fr;
+      }
+      .panel-span-6 {
+        grid-column: span 12;
+      }
+      .tracker-form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+      .scene-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .sim-kpi-grid,
+      .reflection-grid,
+      .tracker-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .dual-input-row {
+        grid-template-columns: 1fr 84px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO HEADER -->
+    <header class="hero-header">
+      <div>
+        <span class="kicker-label">
+          <i data-lucide="book-open" aria-hidden="true" width="15" height="15"></i>
+          財富與人生平衡互動視覺指南
+        </span>
+        <h1 class="display-title">存了上千萬元養老，卻留下滿滿遺憾</h1>
+        <p class="subhead-moss">
+          「錢是為了過生活，不是為了變成數字。」從一位日本省錢達人 66 歲的轉折，探索儲蓄本事與花錢智慧的平衡點。
+        </p>
+        <p class="prose" style="margin-top: var(--space-md);">
+          大家都知道養老要有錢，但若拼命省錢的背後，是犧牲了人生中與家人相伴的重要時刻，存下來的數字還值得嗎？本指南結合故事圖解、資產結構探索與情境模擬工具，陪你校準自己的「存錢與花錢」座標。
+        </p>
+      </div>
+      <div class="seal-stamp" aria-label="專題編號：第六十六歲轉折">
+        人生餘裕誌・六六
+      </div>
+    </header>
+
+    <!-- QUICK INDEX -->
+    <nav class="monograph-nav" aria-label="章節快速導覽">
+      <button type="button" class="nav-pill" onclick="scrollToSection('sec-story')">
+        <i data-lucide="image" aria-hidden="true" width="15" height="15"></i>
+        一、四幕互動圖解
+      </button>
+      <button type="button" class="nav-pill" onclick="scrollToSection('sec-dashboard')">
+        <i data-lucide="bar-chart-3" aria-hidden="true" width="15" height="15"></i>
+        二、資產與模式資訊主頁
+      </button>
+      <button type="button" class="nav-pill" onclick="scrollToSection('sec-simulator')">
+        <i data-lucide="sliders-horizontal" aria-hidden="true" width="15" height="15"></i>
+        三、平衡情境模擬計算機
+      </button>
+      <button type="button" class="nav-pill" onclick="scrollToSection('sec-tracker')">
+        <i data-lucide="compass" aria-hidden="true" width="15" height="15"></i>
+        四、趁走得動體驗追蹤器
+      </button>
+      <button type="button" class="nav-pill" onclick="scrollToSection('sec-questions')">
+        <i data-lucide="sparkles" aria-hidden="true" width="15" height="15"></i>
+        五、四個核心叩問
+      </button>
+    </nav>
+
+    <!-- OPENING KEY METRICS -->
+    <section aria-label="故事核心數據摘要">
+      <div class="card-grid">
+        <article class="washi-card">
+          <span class="card-label">退休前總資產</span>
+          <div class="card-value">7,000 萬日圓+</div>
+          <span class="card-note">約台幣 1,400 萬元，另加每月穩定年金收入</span>
+        </article>
+
+        <article class="washi-card cinnabar-spine">
+          <span class="card-label">遺憾轉折點</span>
+          <div class="card-value">66 歲生日當天</div>
+          <span class="card-note">計畫退休搭郵輪看世界前，太太突然病逝</span>
+        </article>
+
+        <article class="washi-card moss-spine">
+          <span class="card-label">行為失衡核心</span>
+          <div class="card-value">只存錢 × 單一花法</div>
+          <span class="card-note">有多種生財管道，卻只用極端省錢一種方式過活</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE ILLUSTRATED STORY GUIDE -->
+    <section id="sec-story" class="section-band reveal-section">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker-label">第一部分・互動式視覺故事指南</span>
+          <h2 class="section-title">從極致自律到 66 歲的醒悟：四幕人生切片</h2>
+          <p class="prose-muted">
+            點擊下方四個章節切換插畫場景；點擊畫中標記點 <strong class="mono-num">[01–04]</strong> 探索故事細節，或切換「真實代價透視」看見省錢背後的時間成本。
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Chapter Tabs -->
+      <div class="scene-tabs" role="tablist" aria-label="故事四幕切換">
+        <button type="button" class="scene-tab is-active" role="tab" aria-selected="true" id="tab-scene-0" onclick="selectScene(0)">
+          <span class="tab-index">ACT 01 / 青年時期</span>
+          <span class="tab-title">豆芽菜與不開的冷氣</span>
+        </button>
+        <button type="button" class="scene-tab" role="tab" aria-selected="false" id="tab-scene-1" onclick="selectScene(1)">
+          <span class="tab-index">ACT 02 / 成家歲月</span>
+          <span class="tab-title">公園便當與無聲陪伴</span>
+        </button>
+        <button type="button" class="scene-tab" role="tab" aria-selected="false" id="tab-scene-2" onclick="selectScene(2)">
+          <span class="tab-index">ACT 03 / 66 歲生日</span>
+          <span class="tab-title">七千萬資產與空白船票</span>
+        </button>
+        <button type="button" class="scene-tab" role="tab" aria-selected="false" id="tab-scene-3" onclick="selectScene(3)">
+          <span class="tab-index">ACT 04 / 新的解法</span>
+          <span class="tab-title">趁走得動時的遠方航線</span>
+        </button>
+      </div>
+
+      <!-- Stage: Interactive SVG + Narrative Inspector -->
+      <div class="scene-stage">
+        <div class="illustration-frame">
+          <div class="illustration-toolbar">
+            <span class="kicker-label" style="margin:0;" id="scene-toolbar-caption">互動插畫圖層：點擊圓點檢視細節</span>
+            <div class="layer-toggle-group" role="group" aria-label="插畫視角切換">
+              <button type="button" class="btn btn-secondary btn-sm is-active" id="btn-layer-surface" onclick="setXrayMode(false)">
+                日常表象
+              </button>
+              <button type="button" class="btn btn-tertiary btn-sm" id="btn-layer-xray" onclick="setXrayMode(true)">
+                真實代價透視
+              </button>
+            </div>
+          </div>
+
+          <div class="svg-canvas-wrap" id="svg-stage-wrap">
+            <!-- Dynamic SVG injected cleanly via JS from structured templates -->
+          </div>
+
+          <div class="hotspot-chip-row" id="hotspot-chips" aria-label="插畫熱點快速選擇">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="scene-narrative-pane">
+          <div>
+            <span class="kicker-label" id="scene-act-kicker">ACT 01・極度自律的起點</span>
+            <h3 class="section-title" style="font-size: var(--subhead-size);" id="scene-heading"></h3>
+            <p class="prose" id="scene-body" style="margin-top: var(--space-sm);"></p>
+          </div>
+
+          <div class="hotspot-inspector" id="hotspot-inspector">
+            <span class="kicker-label" id="hotspot-tag" style="margin-bottom: var(--space-xs);">點擊圖中 [01] 探索細節</span>
+            <h4 style="margin: 0 0 var(--space-xs) 0; font-family: var(--font-headline); font-size: 1.1rem;" id="hotspot-title"></h4>
+            <p style="margin: 0; font-size: 0.9375rem; line-height: 1.6;" id="hotspot-desc"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="monograph-quote" style="margin-top: var(--space-lg);">
+        <blockquote>
+          「當年那麼努力存錢，到底是為了什麼？我們可以更早一點享受彼此的健康時光，不是嗎？」
+        </blockquote>
+        <cite>—— 日本老先生在 66 歲生日失去太太後的醒悟</cite>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DATA DASHBOARD & PATTERN EXPLORER -->
+    <section id="sec-dashboard" class="section-band reveal-section">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker-label">第二部分・統計資料與行為模式資訊主頁</span>
+          <h2 class="section-title">拆解七千萬資產結構，看見時間與健康窗口的交會</h2>
+          <p class="prose-muted">
+            問題從來不是「不該存錢」，而是資產持續複利成長的同時，我們與家人「還走得動」的黃金歲月卻在單向遞減。
+          </p>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Panel A: 70M JPY Asset Breakdown -->
+        <div class="explorer-panel panel-span-6">
+          <div class="panel-header">
+            <div>
+              <span class="kicker-label" style="margin:0;">退休前資產大豐收</span>
+              <h3 class="panel-title">7,000 萬日圓（約 1,400 萬台幣）組成探索</h3>
+            </div>
+            <div class="layer-toggle-group" role="group" aria-label="貨幣單位切換">
+              <button type="button" class="btn btn-secondary btn-sm is-active" id="btn-unit-jpy" onclick="setAssetUnit('jpy')">
+                日圓 (萬)
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-unit-twd" onclick="setAssetUnit('twd')">
+                約當台幣 (萬)
+              </button>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="assetBreakdownChart" aria-label="日本老先生退休前資產結構長條圖"></canvas>
+          </div>
+
+          <table class="kiln-table" aria-label="資產明細表">
+            <thead>
+              <tr>
+                <th>資產類別</th>
+                <th class="num-col" id="th-asset-amount">金額 (萬日圓)</th>
+                <th class="num-col">佔比</th>
+              </tr>
+            </thead>
+            <tbody id="asset-table-body">
+              <tr class="is-clickable is-selected" data-asset-idx="0" onclick="selectAssetRow(0)">
+                <td>證券帳戶資產</td>
+                <td class="num-col" id="val-asset-0">2,900</td>
+                <td class="num-col">41.4%</td>
+              </tr>
+              <tr class="is-clickable" data-asset-idx="1" onclick="selectAssetRow(1)">
+                <td>投資增值後資產</td>
+                <td class="num-col" id="val-asset-1">2,700</td>
+                <td class="num-col">38.6%</td>
+              </tr>
+              <tr class="is-clickable" data-asset-idx="2" onclick="selectAssetRow(2)">
+                <td>銀行現金存款</td>
+                <td class="num-col" id="val-asset-2">1,400</td>
+                <td class="num-col">20.0%</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="washi-card moss-spine" style="padding: var(--space-sm) var(--space-md);" id="asset-insight-box">
+            <span class="card-label" id="asset-insight-title">點擊上方資產列查看結構意涵</span>
+            <p style="margin: 0; font-size: 0.9rem;" id="asset-insight-text">
+              證券帳戶佔總資產 41.4%（2,900 萬日圓），顯示老先生具備多元投資與理財能力，並非單靠死薪水儲蓄，而是懂得讓錢生錢——唯獨忘了讓錢為當下的生活服務。
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel B: Wealth vs Mobility / Companion Window Curve -->
+        <div class="explorer-panel panel-span-6">
+          <div class="panel-header">
+            <div>
+              <span class="kicker-label" style="margin:0;">時間與體力交叉模型</span>
+              <h3 class="panel-title">資產累積曲線 vs. 家人共遊健康窗口</h3>
+            </div>
+            <div class="layer-toggle-group" role="group" aria-label="生命路徑切換">
+              <button type="button" class="btn btn-tertiary btn-sm is-active" id="btn-curve-regret" onclick="setLifeCurveMode('regret')">
+                只存不花路徑
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-curve-balance" onclick="setLifeCurveMode('balance')">
+                邊存邊活路徑
+              </button>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="lifeWindowChart" aria-label="資產累積與健康共遊窗口對比折線圖"></canvas>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center;">
+            <span class="kicker-label" style="margin: 0 var(--space-xs) 0 0;">檢視人生年齡節點：</span>
+            <button type="button" class="btn btn-secondary btn-sm is-active" data-age-btn="30" onclick="selectAgeNode(30)">30歲</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-age-btn="45" onclick="selectAgeNode(45)">45歲</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-age-btn="60" onclick="selectAgeNode(60)">60歲</button>
+            <button type="button" class="btn btn-tertiary btn-sm" data-age-btn="66" onclick="selectAgeNode(66)">66歲轉折</button>
+          </div>
+
+          <div class="washi-card cinnabar-spine" style="padding: var(--space-sm) var(--space-md);" id="age-node-box">
+            <span class="card-label" id="age-node-label">30 歲節點狀態</span>
+            <p style="margin: 0; font-size: 0.9rem;" id="age-node-text">
+              體力與陪伴窗口處於巔峰（95分），但「只存不花路徑」把所有餘裕壓縮成租金與存款，錯過與伴侶、年輕父母輕鬆同遊的輕盈時光。
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel C: 4-Quadrant Behavioral Pattern Matrix -->
+        <div class="explorer-panel panel-span-12">
+          <div class="panel-header">
+            <div>
+              <span class="kicker-label" style="margin:0;">原文核心模式解析</span>
+              <h3 class="panel-title">「賺錢能力 × 花錢智慧」四象限行為探索</h3>
+            </div>
+            <span class="kicker-label" style="margin:0; color: var(--on-surface-variant);">點擊四種典型象限比較對自己與家人的影響</span>
+          </div>
+
+          <div class="quadrant-layout">
+            <div class="quadrant-grid" role="group" aria-label="四象限行為模式選擇">
+              <button type="button" class="quadrant-cell is-cinnabar is-selected" data-quad="0" onclick="selectQuadrant(0)">
+                <span class="quadrant-tag">象限 A・日本老先生原型</span>
+                <strong style="font-family: var(--font-headline); font-size: 1.05rem;">多種生財 × 單一花法</strong>
+                <span style="font-size: 0.85rem; color: var(--on-surface-variant);">資產豐收 7,000 萬，卻苦了自己也連累身邊人</span>
+              </button>
+
+              <button type="button" class="quadrant-cell is-moss" data-quad="1" onclick="selectQuadrant(1)">
+                <span class="quadrant-tag">象限 B・理想平衡目標</span>
+                <strong style="font-family: var(--font-headline); font-size: 1.05rem;">穩健存錢 × 智慧花錢</strong>
+                <span style="font-size: 0.85rem; color: var(--on-surface-variant);">兼具存錢本事與花錢智慧，趁走得動看世界</span>
+              </button>
+
+              <button type="button" class="quadrant-cell" data-quad="2" onclick="selectQuadrant(2)">
+                <span class="quadrant-tag">象限 C・過度焦慮型</span>
+                <strong style="font-family: var(--font-headline); font-size: 1.05rem;">單一收入 × 百種省錢</strong>
+                <span style="font-size: 0.85rem; color: var(--on-surface-variant);">有一百種省錢法卻只有一種賺錢法，內耗且壓抑</span>
+              </button>
+
+              <button type="button" class="quadrant-cell" data-quad="3" onclick="selectQuadrant(3)">
+                <span class="quadrant-tag">象限 D・無規劃消費型</span>
+                <strong style="font-family: var(--font-headline); font-size: 1.05rem;">及時享樂 × 忽略安全墊</strong>
+                <span style="font-size: 0.85rem; color: var(--on-surface-variant);">當下回憶充足，但晚年面臨醫療與養老焦慮</span>
+              </button>
+            </div>
+
+            <div class="quadrant-detail-card is-cinnabar" id="quadrant-detail">
+              <span class="kicker-label" id="quad-kicker">象限 A・日本老先生案例剖析</span>
+              <h4 style="margin: 0 0 var(--space-sm) 0; font-family: var(--font-headline); font-size: 1.2rem;" id="quad-title"></h4>
+              <p style="margin: 0 0 var(--space-md) 0; font-size: 0.95rem;" id="quad-desc"></p>
+              <div style="border-top: var(--rule-linen); padding-top: var(--space-sm); display: grid; gap: var(--space-xs);">
+                <div style="font-size: 0.9rem;"><strong>對自身的影響：</strong><span id="quad-self"></span></div>
+                <div style="font-size: 0.9rem;"><strong>對家人與伴侶的影響：</strong><span id="quad-family"></span></div>
+                <div style="font-size: 0.9rem; color: var(--secondary);"><strong>校準建議：</strong><span id="quad-advice"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE BALANCE SIMULATOR -->
+    <section id="sec-simulator" class="section-band reveal-section">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker-label">第三部分・互動式平衡計算機</span>
+          <h2 class="section-title">測試你的「財富安全 × 人生體驗」配置情境</h2>
+          <p class="prose-muted">
+            調整你的儲蓄比例與「趁還走得動」體驗基金提撥比例，即時觀察退休資產與黃金共遊預算之間的消長，避免成為「錢還在、時間沒了」的劇本。
+          </p>
+        </div>
+      </div>
+
+      <div class="simulator-shell card-wrapper">
+        <!-- Left: Controls -->
+        <div class="controls-panel">
+          <div>
+            <span class="kicker-label" style="margin-bottom: var(--space-xs);">快速套用典型劇本</span>
+            <div class="preset-row">
+              <button type="button" class="btn btn-tertiary btn-sm" onclick="applySimPreset('ascetic')">極致苦行劇本</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="applySimPreset('balanced')">平衡共遊劇本</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="applySimPreset('starter')">小資優先配置</button>
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="input-age-now">
+              <span>目前年齡（歲）</span>
+              <span class="control-sub">22–64 歲</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-age-now" aria-label="目前年齡滑桿" min="22" max="64" step="1" value="35" oninput="syncAgeNowFromSlider(this.value)">
+              <input type="number" id="input-age-now" class="num-input" min="22" max="64" step="1" value="35" oninput="syncAgeNowFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="input-age-retire">
+              <span>預計退休年齡（歲）</span>
+              <span class="control-sub">50–75 歲</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-age-retire" aria-label="預計退休年齡滑桿" min="50" max="75" step="1" value="65" oninput="syncAgeRetireFromSlider(this.value)">
+              <input type="number" id="input-age-retire" class="num-input" min="50" max="75" step="1" value="65" oninput="syncAgeRetireFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="input-monthly-income">
+              <span>每月家庭／個人淨收入（萬台幣）</span>
+              <span class="control-sub">3–30 萬</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-monthly-income" aria-label="每月淨收入滑桿" min="3" max="30" step="0.5" value="8" oninput="syncIncomeFromSlider(this.value)">
+              <input type="number" id="input-monthly-income" class="num-input" min="3" max="30" step="0.5" value="8" oninput="syncIncomeFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="input-save-rate">
+              <span>長期儲蓄與投資比例（%）</span>
+              <span class="control-sub">存錢本事</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-save-rate" aria-label="長期儲蓄與投資比例滑桿" min="5" max="70" step="1" value="35" oninput="syncSaveRateFromSlider(this.value)">
+              <input type="number" id="input-save-rate" class="num-input" min="5" max="70" step="1" value="35" oninput="syncSaveRateFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="input-exp-rate">
+              <span>「趁走得動」體驗與孝親提撥（%）</span>
+              <span class="control-sub">花錢智慧</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-exp-rate" aria-label="體驗與孝親提撥比例滑桿" min="0" max="30" step="1" value="12" oninput="syncExpRateFromSlider(this.value)">
+              <input type="number" id="input-exp-rate" class="num-input" min="0" max="30" step="1" value="12" oninput="syncExpRateFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="input-return-rate">
+              <span>預期年化投資報酬率（%）</span>
+              <span class="control-sub">1%–9%</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-return-rate" aria-label="預期年化投資報酬率滑桿" min="1" max="9" step="0.5" value="5" oninput="syncReturnFromSlider(this.value)">
+              <input type="number" id="input-return-rate" class="num-input" min="1" max="9" step="0.5" value="5" oninput="syncReturnFromNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Outputs -->
+        <div class="outputs-panel">
+          <div class="sim-kpi-grid">
+            <article class="washi-card">
+              <span class="card-label">退休時預估資產</span>
+              <div class="card-value" id="sim-out-wealth">—</div>
+              <span class="card-note" id="sim-out-wealth-jpy">約當日圓換算</span>
+            </article>
+
+            <article class="washi-card moss-spine">
+              <span class="card-label">退休前黃金體驗總基金</span>
+              <div class="card-value" id="sim-out-exp">—</div>
+              <span class="card-note" id="sim-out-annual-exp">每年可支配體驗預算</span>
+            </article>
+
+            <article class="washi-card cinnabar-spine">
+              <span class="card-label">可實現共遊層級</span>
+              <div class="card-value" style="font-size: 1.35rem;" id="sim-out-tier">—</div>
+              <span class="card-note" id="sim-out-living">剩餘日常彈性比例</span>
+            </article>
+          </div>
+
+          <div class="diagnosis-banner is-balanced" id="sim-diagnosis-box">
+            <span class="kicker-label" id="sim-diagnosis-kicker" style="margin-bottom: var(--space-xs);">情境平衡診斷</span>
+            <p style="margin: 0; font-size: 0.95rem;" id="sim-diagnosis-text"></p>
+          </div>
+
+          <div class="explorer-panel" style="padding: var(--space-md);">
+            <div class="panel-header" style="margin-bottom: 0;">
+              <h3 class="panel-title" style="font-size: 1.05rem;">模擬資產複利 vs. 累積人生體驗預算軌跡</h3>
+              <span class="kicker-label" style="margin:0;">單位：萬台幣</span>
+            </div>
+            <div class="chart-box chart-box-tall" style="border: none; padding: var(--space-xs);">
+              <canvas id="simulatorChart" aria-label="模擬退休資產與累積體驗基金折線圖"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE MEMORY & BUCKET LIST TRACKER -->
+    <section id="sec-tracker" class="section-band reveal-section">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker-label">第四部分・互動式體驗追蹤工具</span>
+          <h2 class="section-title">「趁還走得動的時候」家人與人生回憶清單</h2>
+          <p class="prose-muted">
+            別把旅行與陪伴全部存到 66 歲以後。寫下你想在父母與自己依然健康時一起完成的事，你的設定與清單將自動保存於目前工作階段中。
+          </p>
+        </div>
+      </div>
+
+      <div class="tracker-shell">
+        <!-- Add Experience Form -->
+        <form class="tracker-form-grid" onsubmit="addMemoryItem(event)">
+          <div class="field-stack">
+            <label for="mem-title">想一起完成的體驗或陪伴計畫</label>
+            <input type="text" id="mem-title" class="text-input" placeholder="例如：帶爸媽去北海道看楓葉、升等舒適艙位" maxlength="60">
+          </div>
+
+          <div class="field-stack">
+            <label for="mem-tier">體驗層級（參考原文進階航線）</label>
+            <select id="mem-tier" class="select-input">
+              <option value="日常與近程陪伴">日常與近程陪伴（便當、聚餐、國內）</option>
+              <option value="東北亞與南亞旅行">東北亞與南亞旅行（自費起點）</option>
+              <option value="歐美澳長程圓夢">歐美澳長程圓夢（升等或郵輪）</option>
+            </select>
+          </div>
+
+          <div class="field-stack">
+            <label for="mem-budget">預估預算（萬台幣）</label>
+            <input type="number" id="mem-budget" class="num-input" min="0" max="500" step="0.5" value="5">
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <i data-lucide="plus" aria-hidden="true" width="16" height="16"></i>
+            加入清單
+          </button>
+        </form>
+
+        <div id="tracker-feedback" class="inline-feedback" role="status" aria-live="polite"></div>
+
+        <!-- Toolbar & Progress -->
+        <div class="tracker-toolbar">
+          <div class="tracker-progress-wrap">
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-label); font-size: var(--label-size);">
+              <span id="tracker-progress-label">回憶實現進度：0 / 0 項</span>
+              <span id="tracker-budget-label">已投入意義預算：0 萬台幣</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tracker-progressbar">
+              <div class="progress-fill" id="tracker-progress-fill"></div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+            <button type="button" class="btn btn-secondary btn-sm is-active" id="filter-all" onclick="setMemoryFilter('all')">全部</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="filter-planned" onclick="setMemoryFilter('planned')">計畫中</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="filter-done" onclick="setMemoryFilter('done')">已實現</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadStarterMemories()">載入靈感範例</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportBalancePlan()">
+              <i data-lucide="download" aria-hidden="true" width="14" height="14"></i>
+              匯出計畫 CSV
+            </button>
+            <button type="button" class="btn btn-tertiary btn-sm" id="btn-reset-tracker" onclick="resetTracker(this)">重設清單</button>
+          </div>
+        </div>
+
+        <!-- List / Empty State -->
+        <div id="memory-list-container"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FOUR SOUL QUESTIONS -->
+    <section id="sec-questions" class="section-band reveal-section">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker-label">第五部分・帶回日常的四個叩問</span>
+          <h2 class="section-title">願我們都不會成為「錢還在、時間沒了」的故事</h2>
+          <p class="prose-muted">
+            點擊每個問題展開具體的日常微調練習——包含如何溫柔化解長輩「刻在骨子裡的節儉」。
+          </p>
+        </div>
+      </div>
+
+      <div class="reflection-grid">
+        <article class="reflection-card">
+          <span class="kicker-label" style="margin:0;">叩問 01</span>
+          <h3 class="panel-title">「錢夠了嗎？」—— 設定明確的安全邊界，而非無止盡的數字</h3>
+          <p class="prose-muted" style="font-size: 0.925rem;">
+            當沒有定義「多少算夠」，省錢就會變成一種改不了的慣性，數字永遠少一塊。
+          </p>
+          <button type="button" class="btn btn-secondary btn-sm reflection-btn" aria-expanded="false" onclick="toggleReflection(0, this)">
+            展開平衡練習
+          </button>
+          <div class="reflection-answer" id="refl-0" hidden>
+            先計算出基本生活與緊急預備金的「安全底線」，一旦每月固定提撥達標，剩下的餘裕就專款專用，授權自己安心花在體驗與健康上。
+          </div>
+        </article>
+
+        <article class="reflection-card">
+          <span class="kicker-label" style="margin:0;">叩問 02</span>
+          <h3 class="panel-title">「回憶夠了嗎？」—— 把時間複利也納入資產負債表</h3>
+          <p class="prose-muted" style="font-size: 0.925rem;">
+            金錢可以靠投資再賺回來，但 35 歲、50 歲與父母同行的體力與記憶一旦錯過便無法複利。
+          </p>
+          <button type="button" class="btn btn-secondary btn-sm reflection-btn" aria-expanded="false" onclick="toggleReflection(1, this)">
+            展開平衡練習
+          </button>
+          <div class="reflection-answer" id="refl-1" hidden>
+            每年年底檢視的不只是一張對帳單，還應該包含「今年我們一起拍了幾張新合照、去了哪個未曾看過的地方」。
+          </div>
+        </article>
+
+        <article class="reflection-card">
+          <span class="kicker-label" style="margin:0;">叩問 03</span>
+          <h3 class="panel-title">「有沒有在還走得動的時候，帶家人出去看看世界？」</h3>
+          <p class="prose-muted" style="font-size: 0.925rem;">
+            家中兩老若還健在，節儉常已刻在骨子裡，直接勸他們花錢反而容易被罵「太過浪費」。
+          </p>
+          <button type="button" class="btn btn-secondary btn-sm reflection-btn" aria-expanded="false" onclick="toggleReflection(2, this)">
+            展開平衡練習
+          </button>
+          <div class="reflection-answer" id="refl-2" hidden>
+            善用「善意的制度框架」：就像原文作者藉助公司招待、升等艙位或不可退費的預付套票，減少長輩對價格的心理負擔，讓他們安心同行。
+          </div>
+        </article>
+
+        <article class="reflection-card">
+          <span class="kicker-label" style="margin:0;">叩問 04</span>
+          <h3 class="panel-title">「能存錢是本事，能花錢讓人生更有意義是智慧」</h3>
+          <p class="prose-muted" style="font-size: 0.925rem;">
+            不要只用一種極端省錢的方法對待自己與身邊愛你的人，同時提升賺錢與有意識花錢的能力。
+          </p>
+          <button type="button" class="btn btn-secondary btn-sm reflection-btn" aria-expanded="false" onclick="toggleReflection(3, this)">
+            展開平衡練習
+          </button>
+          <div class="reflection-answer" id="refl-3" hidden>
+            將「自掏腰包的小旅行」視為起點，隨著職涯與財務成長，逐步升級陪伴的舒適度，在每個人生階段都保留呼吸與慶祝的空間。
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="monograph-footer">
+      <div>
+        <strong>資料來源與模型說明：</strong>
+        本互動視覺指南改編整理自筆記文章《存了上千萬元養老，卻留下滿滿遺憾》。故事中之資產數據（投資增值 2,700 萬日圓、證券帳戶 2,900 萬日圓、銀行存款 1,400 萬日圓、總資產突破 7,000 萬日圓約當台幣 1,400 萬元，以及 66 歲生日轉折情節）均忠實取自原文。
+      </div>
+      <div>
+        <strong>模擬假設註記：</strong>
+        日圓與台幣換算採用約當比例 1 日圓 ≈ 0.20 台幣；「健康共遊窗口曲線」為視覺化教學示意模型，用以對照複利時間與生理行動力的反向趨勢；情境計算機採每月複利估算，未計入通膨與個別稅負差異，僅供財務與生活規劃思考參考。
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. DATA MODELS (Backtick template literals everywhere per Defensive JS)
+    // =========================================================================
+    const SCENES = [
+      {
+        id: 0,
+        kicker: `ACT 01・青年時期的極致自律`,
+        heading: `豆芽菜、腳踏車與幾乎不開的冷氣`,
+        body: `他從年輕時就極度自律：努力打工存錢、選擇最便宜的租屋處、以腳踏車代步通勤，夏天幾乎不開冷氣，連三餐也多半以廉價的豆芽菜與雞肉為主。每一分錢都被精準鎖進存摺裡。`,
+        hotspots: [
+          {
+            num: `01`,
+            x: 110, y: 215,
+            title: `通勤腳踏車與無冷氣夏夜`,
+            surface: `省下交通費與高額電費，每月固定存下最大比例的薪水。`,
+            xray: `代價：把青春的舒適度壓到最低，習慣將「忍耐」等同於「美德」，卻也讓身體長期處於緊繃狀態。`
+          },
+          {
+            num: `02`,
+            x: 270, y: 225,
+            title: `豆芽菜與雞肉的餐桌`,
+            surface: `極簡飲食控制伙食費，用最低成本維持基本熱量與蛋白質。`,
+            xray: `代價：飲食成為純粹的燃料補給，失去品嚐美食與慶祝日常的樂趣。`
+          },
+          {
+            num: `03`,
+            x: 410, y: 120,
+            title: `最便宜的租屋處與數字存摺`,
+            surface: `居住成本壓縮至極限，銀行數字穩定向上堆疊。`,
+            xray: `代價：建立起「花錢即罪惡」的底層信念，這個信念後來也延伸到未來的婚姻生活。`
+          }
+        ]
+      },
+      {
+        id: 1,
+        kicker: `ACT 02・婚後的樸素與家庭影子`,
+        heading: `沒車沒房，假日只在公園吃便當`,
+        body: `結婚後他依然堅持高度節省的生活：不買車、不買房，帶家人孩子出遊也只是帶著便當在公園野餐。他的太太一路體諒陪伴，卻也默默承受了這種接近「遭罪」般的生活方式。這也映照出許多家庭兩老「刻在骨子裡的節儉」——多勸一句都會被罵浪費。`,
+        hotspots: [
+          {
+            num: `01`,
+            x: 175, y: 210,
+            title: `公園長椅上的家庭便當`,
+            surface: `不花門票與餐廳費用的免費假日行程，看起來樸實無華。`,
+            xray: `代價：孩子與伴侶幾乎沒有機會體驗更寬廣的世界，連日常小確幸都被視為多餘支出。`
+          },
+          {
+            num: `02`,
+            x: 340, y: 185,
+            title: `無聲陪伴的太太`,
+            surface: `太太一路順從他的節儉步調，沒有抱怨地陪他走過數十年。`,
+            xray: `代價：你有多種省錢方式，卻苦了自己之外，也連帶讓最親近的人一起過著匱乏的日子。`
+          },
+          {
+            num: `03`,
+            x: 455, y: 110,
+            title: `兩老刻在骨子裡的節儉`,
+            surface: `如同許多家庭的長輩，一輩子省吃儉用已經成為無法更改的習慣。`,
+            xray: `洞察：直接要長輩別省往往無效；需要子女主動創造「不用看價格」的同行契機。`
+          }
+        ]
+      },
+      {
+        id: 2,
+        kicker: `ACT 03・退休大豐收與 66 歲的驟變`,
+        heading: `坐擁 7,000 萬日圓，郵輪卻永遠少了一個人`,
+        body: `退休前他的財富迎來「大豐收」：投資增值 2,700 萬、證券帳戶 2,900 萬、銀行存款 1,400 萬，總資產突破 7,000 萬日圓（約台幣 1,400 萬）外加每月年金。正當他準備帶太太搭郵輪、吃大餐享受人生時，太太卻在他 66 歲生日當天突然病逝。`,
+        hotspots: [
+          {
+            num: `01`,
+            x: 135, y: 170,
+            title: `三本帳合計 7,000 萬日圓`,
+            surface: `投資、證券、存款加上年金，財務安全無虞，完全不愁吃穿。`,
+            xray: `醒悟：只看數字的豐收，卻忽略了「生命剩餘時間」正在帳戶背後悄悄歸零。`
+          },
+          {
+            num: `02`,
+            x: 295, y: 155,
+            title: `66 歲生日月曆與郵輪手冊`,
+            surface: `以為退休後才是享受人生的起點，把所有夢想都延後到 66 歲以後。`,
+            xray: `劇變：生日當天成為天人永隔之日——「我們明明可以更早一點享受彼此的健康時光，不是嗎？」`
+          },
+          {
+            num: `03`,
+            x: 440, y: 220,
+            title: `桌邊未喝完的兩杯茶`,
+            surface: `原本約定好一起環遊世界、吃遍大餐的兩個座位。`,
+            xray: `警鐘：成為那個「錢還在、時間沒了、身邊人也走了」的最痛遺憾。`
+          }
+        ]
+      },
+      {
+        id: 3,
+        kicker: `ACT 04・邊存邊活的智慧解法`,
+        heading: `在兩老還走得動時，航向歐、美、澳的遠方`,
+        body: `還好作者家中兩老依然健在。作者雖自謙無法時常自掏腰包環遊世界，但從過去自費同遊東北亞、南亞起家，到現在透過公司一年兩次的海外招待，帶著父母直飛歐、美、澳航線並升等艙位——把握健康的現在，把錢花在最有意義的共處時光。`,
+        hotspots: [
+          {
+            num: `01`,
+            x: 120, y: 195,
+            title: `自費東北、南亞的起點`,
+            surface: `年輕打拼時能力有限，先從距離近、負擔得起的亞洲旅行開始。`,
+            xray: `智慧：不需要等到存夠上千萬才出發，每個階段都有屬於當下的陪伴規模。`
+          },
+          {
+            num: `02`,
+            x: 285, y: 135,
+            title: `歐、美、澳長程航線與升等`,
+            surface: `透過公司一年兩次的招待與升等，讓長輩不必心疼花費又能舒適遠行。`,
+            xray: `智慧：用更聰明的機制化解長輩的節儉焦慮，把「賺錢能力」轉換成「高質感回憶」。`
+          },
+          {
+            num: `03`,
+            x: 430, y: 205,
+            title: `健在且走得動的雙親背影`,
+            surface: `父母體力尚可，能夠一起看風景、留下共同話題。`,
+            xray: `核心信念：能存錢是一種本事，能花錢讓人生更有意義，是一種智慧。`
+          }
+        ]
+      }
+    ];
+
+    const ASSET_ITEMS = [
+      {
+        name: `證券帳戶資產`,
+        jpy: 2900,
+        twd: 580,
+        share: `41.4%`,
+        insight: `證券帳戶佔總資產 41.4%（2,900 萬日圓），顯示老先生具備多元投資與理財能力，並非單靠死薪水儲蓄，而是懂得讓錢生錢——唯獨忘了讓錢為當下的生活服務。`
+      },
+      {
+        name: `投資增值後資產`,
+        jpy: 2700,
+        twd: 540,
+        share: `38.6%`,
+        insight: `長期自律與複利效應為他滾出 2,700 萬日圓的增值資產。時間對金融複利極度友善，但對人體健康與伴侶相伴的壽命卻是不可逆的消耗。`
+      },
+      {
+        name: `銀行現金存款`,
+        jpy: 1400,
+        twd: 280,
+        share: `20.0%`,
+        insight: `1,400 萬日圓現金加上每月年金收入，足以支應數十趟豪華郵輪或長程旅行。可惜高流動性的現金，卻在最需要創造回憶的青壯年時期被凍結。`
+      }
+    ];
+
+    const AGE_NODES = {
+      30: {
+        label: `30 歲節點狀態`,
+        regret: `體力與陪伴窗口處於巔峰（95 分），但「只存不花路徑」把所有餘裕壓縮成最便宜租屋與豆芽菜，錯過與伴侶輕盈探索世界的時光。`,
+        balance: `體力處於巔峰（95 分）。「邊存邊活路徑」已開始建立投資紀律，同時每年提撥固定體驗預算，從近程亞洲與家庭小旅行開始累積回憶。`
+      },
+      45: {
+        label: `45 歲節點狀態`,
+        regret: `資產逐步攀升，但成家後依然沒車沒房、假日只在公園吃便當。伴侶與孩子的成長回憶單薄，節儉逐漸固化成難以改變的慣性。`,
+        balance: `事業與投資進入加速期，健康與行動力仍維持高檔（80 分）。開始有能力帶年邁父母出國看看世界，在「他們還走得動」時留下重要合照。`
+      },
+      60: {
+        label: `60 歲節點狀態`,
+        regret: `總資產逼近 6,000 萬日圓大關，但長期省吃儉用消耗了彼此的身心彈性，健康窗口已從巔峰降至 55 分，卻仍在等待「退休那一天」。`,
+        balance: `累積資產雖略低於苦行者，但早已足夠安穩養老；過去二十年累積的家族旅行與日常陪伴記憶，讓退休生活沒有遺憾的包袱。`
+      },
+      66: {
+        label: `66 歲轉折時刻`,
+        regret: `資產突破 7,000 萬日圓大豐收，卻在 66 歲生日當天面臨太太驟逝。「錢還在、時間沒了、身邊人也走了」，郵輪與大餐永遠無法啟程。`,
+        balance: `即使生命充滿無常，因為早年已經把健康時光換成真實相處與旅行記憶，財務安穩之餘，內心擁有充實而無愧的餘韻。`
+      }
+    };
+
+    const QUADRANTS = [
+      {
+        kicker: `象限 A・日本老先生案例剖析`,
+        title: `多種生財管道 × 單一極端花法`,
+        isCinnabar: true,
+        desc: `原文指出：老先生「不只一種賺錢方式」（打工、存款、證券、投資增值、年金），卻「只有一種花錢方法」（極致節省）。他把儲蓄本事發揮到極限，卻在花錢智慧上交了白卷。`,
+        self: `晚年財務極度安全，卻在 66 歲失去伴侶後陷入「當年到底為何而存」的巨大虛無與悔恨。`,
+        family: `伴侶一路承受遭罪般的生活方式，無法在健康時共享辛苦打拼的成果。`,
+        advice: `將「延後享樂」改為「分段享樂」：設定儲蓄上限或比例，強制每年將部分投資收益轉化為家人體驗預算。`
+      },
+      {
+        kicker: `象限 B・原文倡議的理想座標`,
+        title: `穩健存錢本事 × 有意義的花錢智慧`,
+        isCinnabar: false,
+        desc: `「能存錢是一種本事，能花錢讓人生更有意義，是一種智慧。」在確保退休安全墊的前提下，主動規劃每年與父母、伴侶同行的預算，讓錢成為過生活的工具而非冰冷數字。`,
+        self: `財務焦慮低，同時保有生活的豐富度、期待感與心理滿足。`,
+        family: `把握長輩與伴侶「還走得動」的窗口，創造東北亞、南亞乃至於歐美澳航線的共同記憶。`,
+        advice: `維持雙軌紀律：投資帳戶自動扣款，體驗帳戶也同樣自動提撥，兩者互不挪用。`
+      },
+      {
+        kicker: `象限 C・常見的焦慮陷阱`,
+        title: `只有一種賺錢法 × 卻有一百種省錢法`,
+        isCinnabar: false,
+        desc: `原文點出：「你有一百種省錢方式，卻只有一種賺錢的方法，那是不是苦了自己之外，還苦了身邊人。」過度執著於小額節流，反而耗盡心力、忽略開源與生活品質。`,
+        self: `每天為幾十元精打細算，精神高度內耗，資產成長依然受限於單一主動收入。`,
+        family: `家人常因價格爭執或過度壓抑日常需求而感到緊繃。`,
+        advice: `把時間從「研究極限省錢」抽回 30%，用來提升本業競爭力、探索多元收入，同時允許適度且有計畫的放鬆。`
+      },
+      {
+        kicker: `象限 D・另一端失衡`,
+        title: `及時行樂 × 忽略養老安全底線`,
+        isCinnabar: false,
+        desc: `原文開宗明義提醒：「不是說叫你不要存錢，而是不要『只存錢』。」若完全放棄儲蓄與退休準備，晚年面對醫療與長照需求時，同樣會把壓力轉嫁給家人。`,
+        self: `年輕時體驗豐富，但接近退休年齡時缺乏底氣與選擇權。`,
+        family: `可能讓下一代或伴侶在老年階段承擔沉重經濟風險。`,
+        advice: `至少建立 15%–25% 的自動化長期儲蓄底線，先守住基本養老尊嚴，再盡情配置剩餘的體驗預算。`
+      }
+    ];
+
+    const REFLECTIONS = [
+      `先計算出基本生活與緊急預備金的「安全底線」，一旦每月固定提撥達標，剩下的餘裕就專款專用，授權自己安心花在體驗與健康上。`,
+      `每年年底檢視的不只是一張對帳單，還應該包含「今年我們一起拍了幾張新合照、去了哪個未曾看過的地方」。`,
+      `善用「善意的制度框架」：就像原文作者藉助公司招待、升等艙位或不可退費的預付套票，減少長輩對價格的心理負擔，讓他們安心同行。`,
+      `將「自掏腰包的小旅行」視為起點，隨著職涯與財務成長，逐步升級陪伴的舒適度，在每個人生階段都保留呼吸與慶祝的空間。`
+    ];
+
+    const STARTER_MEMORIES = [
+      { id: `m-1`, title: `請爸媽吃一頓不用看菜單價格的紀念日大餐`, tier: `日常與近程陪伴`, budget: 0.8, done: true },
+      { id: `m-2`, title: `帶家人自費同遊東北亞賞楓或南亞海島放鬆`, tier: `東北亞與南亞旅行`, budget: 8, done: false },
+      { id: `m-3`, title: `安排歐美澳長程航線並升級舒適艙位，減少長輩疲憊`, tier: `歐美澳長程圓夢`, budget: 24, done: false }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let appState = {
+      sceneIdx: 0,
+      xrayMode: false,
+      hotspotIdx: 0,
+      assetUnit: `jpy`,
+      selectedAssetIdx: 0,
+      lifeCurveMode: `regret`,
+      selectedAgeNode: 30,
+      selectedQuadIdx: 0,
+      sim: {
+        ageNow: 35,
+        ageRetire: 65,
+        monthlyIncome: 8,
+        saveRate: 35,
+        expRate: 12,
+        returnRate: 5
+      },
+      memories: [],
+      memoryFilter: `all`
+    };
+
+    let assetChart = null;
+    let lifeChart = null;
+    let simChart = null;
+
+    // Read CSS tokens dynamically so JS charts never hardcode hex colors
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // =========================================================================
+    // 3. STATE PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent resilience if sandbox shim is temporarily unavailable
+      }
+    }
+
+    function sanitizeLoadedState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.sceneIdx === `number`) appState.sceneIdx = Math.min(3, Math.max(0, saved.sceneIdx));
+      if (typeof saved.xrayMode === `boolean`) appState.xrayMode = saved.xrayMode;
+      if (typeof saved.hotspotIdx === `number`) appState.hotspotIdx = Math.max(0, saved.hotspotIdx);
+      if (saved.assetUnit === `jpy` || saved.assetUnit === `twd`) appState.assetUnit = saved.assetUnit;
+      if (typeof saved.selectedAssetIdx === `number`) appState.selectedAssetIdx = Math.min(2, Math.max(0, saved.selectedAssetIdx));
+      if (saved.lifeCurveMode === `regret` || saved.lifeCurveMode === `balance`) appState.lifeCurveMode = saved.lifeCurveMode;
+      if ([30, 45, 60, 66].includes(saved.selectedAgeNode)) appState.selectedAgeNode = saved.selectedAgeNode;
+      if (typeof saved.selectedQuadIdx === `number`) appState.selectedQuadIdx = Math.min(3, Math.max(0, saved.selectedQuadIdx));
+      if (saved.sim && typeof saved.sim === `object`) {
+        appState.sim = {
+          ageNow: Number(saved.sim.ageNow) || 35,
+          ageRetire: Number(saved.sim.ageRetire) || 65,
+          monthlyIncome: Number(saved.sim.monthlyIncome) || 8,
+          saveRate: typeof saved.sim.saveRate === `number` ? saved.sim.saveRate : 35,
+          expRate: typeof saved.sim.expRate === `number` ? saved.sim.expRate : 12,
+          returnRate: Number(saved.sim.returnRate) || 5
+        };
+      }
+      if (Array.isArray(saved.memories)) {
+        appState.memories = saved.memories.slice(0, 50);
+      }
+      if ([`all`, `planned`, `done`].includes(saved.memoryFilter)) {
+        appState.memoryFilter = saved.memoryFilter;
+      }
+    }
+
+    // =========================================================================
+    // 4. SVG SCENE ILLUSTRATIONS (Editorial Woodblock / Washi-Ink Style)
+    // =========================================================================
+    function buildSceneSvg(sceneIdx, xrayMode, selectedHotspotIdx) {
+      const scene = SCENES[sceneIdx];
+      let artwork = ``;
+
+      if (sceneIdx === 0) {
+        // ACT 01: Small room, bicycle, off AC, bean sprouts bowl
+        artwork = `
+          <!-- Paper grain & horizon wash -->
+          <rect x="0" y="0" width="560" height="320" fill="var(--background)"/>
+          <rect x="0" y="245" width="560" height="75" fill="var(--surface-container-low)"/>
+          <line x1="0" y1="245" x2="560" y2="245" stroke="var(--outline)" stroke-width="1.5"/>
+
+          <!-- Window with moonlight / evening solitude -->
+          <rect x="330" y="34" width="160" height="125" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="410" y1="34" x2="410" y2="159" stroke="var(--outline)" stroke-width="1"/>
+          <line x1="330" y1="96" x2="490" y2="96" stroke="var(--outline)" stroke-width="1"/>
+          <circle cx="452" cy="64" r="14" fill="var(--background)" stroke="var(--data-4)" stroke-width="1.2"/>
+
+          <!-- Unplugged Wall Air Conditioner -->
+          <rect x="40" y="42" width="135" height="44" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="52" y1="74" x2="163" y2="74" stroke="var(--outline-variant)" stroke-width="2"/>
+          <path d="M 162 86 L 162 135 L 146 135" fill="none" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="50" y="61" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">冷氣：電源關閉</text>
+
+          <!-- Commuter Bicycle -->
+          <g stroke="var(--outline)" stroke-width="1.8" fill="none">
+            <circle cx="88" cy="222" r="30"/>
+            <circle cx="172" cy="222" r="30"/>
+            <path d="M 88 222 L 122 182 L 156 182 L 172 222 M 122 182 L 130 222 L 88 222 M 156 182 L 130 222"/>
+            <line x1="115" y1="174" x2="132" y2="174" stroke-width="2.5"/>
+            <path d="M 156 182 L 150 166 L 164 166"/>
+          </g>
+
+          <!-- Low Chabu-dai Table & Bean Sprouts Bowl -->
+          <rect x="225" y="218" width="130" height="8" fill="var(--data-4)" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="242" y1="226" x2="236" y2="255" stroke="var(--outline)" stroke-width="2.5"/>
+          <line x1="338" y1="226" x2="344" y2="255" stroke="var(--outline)" stroke-width="2.5"/>
+          <!-- Bowl -->
+          <path d="M 262 200 Q 290 222 318 200 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <!-- Bean sprouts & chicken -->
+          <path d="M 273 199 Q 282 188 294 196 M 283 199 Q 296 186 308 197 M 292 200 Q 302 192 310 198" fill="none" stroke="var(--secondary)" stroke-width="1.8"/>
+          <line x1="322" y1="205" x2="348" y2="195" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="324" y1="209" x2="350" y2="201" stroke="var(--outline)" stroke-width="1.5"/>
+
+          <!-- Savings Ledger Stack -->
+          <rect x="388" y="215" width="76" height="14" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.2"/>
+          <rect x="392" y="201" width="76" height="14" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2"/>
+          <rect x="396" y="187" width="76" height="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="404" y="198" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">儲蓄存摺</text>
+
+          <!-- X-Ray Cost Overlay -->
+          <g class="xray-overlay">
+            <rect x="34" y="96" width="168" height="32" rx="2" fill="var(--cinnabar-tint)" stroke="var(--tertiary)" stroke-width="1.2"/>
+            <text x="44" y="116" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">長期高壓忍耐成為慣性</text>
+
+            <rect x="218" y="148" width="150" height="32" rx="2" fill="var(--cinnabar-tint)" stroke="var(--tertiary)" stroke-width="1.2"/>
+            <text x="228" y="168" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">花錢＝浪費的內化罪惡感</text>
+
+            <path d="M 434 182 L 434 166" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="366" y="160" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">數字↑ 但生活體驗＝0</text>
+          </g>
+        `;
+      } else if (sceneIdx === 1) {
+        // ACT 02: Park bench, two bento boxes, wife sitting beside, empty driveway/no house
+        artwork = `
+          <rect x="0" y="0" width="560" height="320" fill="var(--background)"/>
+          <!-- Park canopy trees -->
+          <circle cx="95" cy="95" r="56" fill="var(--moss-tint)" stroke="var(--secondary)" stroke-width="1.2"/>
+          <circle cx="145" cy="110" r="42" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.2"/>
+          <line x1="115" y1="145" x2="115" y2="250" stroke="var(--outline)" stroke-width="3"/>
+
+          <!-- Distant modest apartment silhouette + no car/house mark -->
+          <rect x="370" y="65" width="145" height="90" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+          <rect x="392" y="85" width="22" height="22" fill="var(--background)" stroke="var(--outline-variant)"/>
+          <rect x="428" y="85" width="22" height="22" fill="var(--background)" stroke="var(--outline-variant)"/>
+          <rect x="464" y="85" width="22" height="22" fill="var(--background)" stroke="var(--outline-variant)"/>
+          <text x="382" y="142" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">無車・無房・父母同款節儉</text>
+
+          <!-- Ground -->
+          <path d="M 0 250 Q 280 238 560 250 L 560 320 L 0 320 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+
+          <!-- Park Bench -->
+          <rect x="135" y="198" width="220" height="12" fill="var(--data-4)" stroke="var(--outline)" stroke-width="1.5"/>
+          <rect x="135" y="176" width="220" height="12" fill="var(--data-4)" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="155" y1="210" x2="155" y2="252" stroke="var(--outline)" stroke-width="2.5"/>
+          <line x1="335" y1="210" x2="335" y2="252" stroke="var(--outline)" stroke-width="2.5"/>
+
+          <!-- Two Bento Boxes -->
+          <rect x="180" y="186" width="38" height="20" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.4"/>
+          <line x1="199" y1="186" x2="199" y2="206" stroke="var(--outline-variant)"/>
+          <circle cx="190" cy="196" r="4" fill="var(--tertiary)"/>
+
+          <rect x="232" y="186" width="38" height="20" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.4"/>
+          <line x1="251" y1="186" x2="251" y2="206" stroke="var(--outline-variant)"/>
+          <circle cx="242" cy="196" r="4" fill="var(--secondary)"/>
+
+          <!-- Couple silhouettes sitting quietly -->
+          <circle cx="305" cy="155" r="14" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+          <path d="M 285 198 Q 305 170 325 198" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+          <circle cx="340" cy="160" r="12" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+          <path d="M 323 198 Q 340 174 357 198" fill="var(--moss-tint)" stroke="var(--outline)" stroke-width="1.5"/>
+
+          <!-- X-Ray Cost Overlay -->
+          <g class="xray-overlay">
+            <rect x="128" y="264" width="215" height="34" rx="2" fill="var(--cinnabar-tint)" stroke="var(--tertiary)" stroke-width="1.2"/>
+            <text x="140" y="285" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">假日的全部預算：公園與自備便當</text>
+
+            <rect x="295" y="110" width="215" height="34" rx="2" fill="var(--cinnabar-tint)" stroke="var(--tertiary)" stroke-width="1.2"/>
+            <text x="307" y="131" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">「苦了自己之外，還苦了身邊人」</text>
+          </g>
+        `;
+      } else if (sceneIdx === 2) {
+        // ACT 03: Desk with 70M assets, untouched cruise tickets, age 66 calendar, two teacups
+        artwork = `
+          <rect x="0" y="0" width="560" height="320" fill="var(--background)"/>
+          <!-- Table surface -->
+          <rect x="0" y="205" width="560" height="115" fill="var(--surface-container-low)"/>
+          <line x1="0" y1="205" x2="560" y2="205" stroke="var(--outline)" stroke-width="1.5"/>
+
+          <!-- Wall Calendar: Age 66 -->
+          <rect x="235" y="32" width="120" height="132" fill="var(--background)" stroke="var(--outline)" stroke-width="1.6"/>
+          <rect x="235" y="32" width="120" height="28" fill="var(--tertiary)"/>
+          <text x="255" y="51" font-family="var(--font-label)" font-size="12" fill="var(--on-primary)">BIRTHDAY</text>
+          <text x="260" y="116" font-family="var(--font-headline)" font-size="44" font-weight="600" fill="var(--on-surface)">66</text>
+          <circle cx="295" cy="103" r="36" fill="none" stroke="var(--tertiary)" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+          <!-- Three Asset Passbooks / Portfolios -->
+          <g transform="translate(48, 128)">
+            <rect x="0" y="0" width="142" height="26" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.3"/>
+            <text x="10" y="17" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">證券帳戶 2,900萬</text>
+            <rect x="8" y="30" width="142" height="26" fill="var(--moss-tint)" stroke="var(--secondary)" stroke-width="1.3"/>
+            <text x="18" y="47" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">投資增值 2,700萬</text>
+            <rect x="16" y="60" width="142" height="26" fill="var(--background)" stroke="var(--outline)" stroke-width="1.3"/>
+            <text x="26" y="77" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">銀行存款 1,400萬</text>
+          </g>
+
+          <!-- Untouched Cruise Ship Tickets -->
+          <g transform="translate(230, 224)">
+            <rect x="0" y="0" width="148" height="58" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <path d="M 18 34 L 58 34 L 66 24 L 22 24 Z" fill="var(--secondary)"/>
+            <rect x="28" y="15" width="22" height="9" fill="var(--surface-container)"/>
+            <text x="76" y="25" font-family="var(--font-headline)" font-size="12" font-weight="600" fill="var(--on-surface)">郵輪雙人票</text>
+            <text x="76" y="44" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">尚未啟程</text>
+          </g>
+
+          <!-- Two Teacups (one empty/fallen leaf) -->
+          <g transform="translate(415, 200)">
+            <rect x="0" y="18" width="32" height="26" rx="2" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+            <rect x="48" y="18" width="32" height="26" rx="2" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <path d="M 62 12 Q 74 4 82 14 Q 70 20 62 12 Z" fill="var(--tertiary)" opacity="0.8"/>
+          </g>
+
+          <!-- X-Ray Cost Overlay -->
+          <g class="xray-overlay">
+            <rect x="42" y="76" width="170" height="36" rx="2" fill="var(--cinnabar-tint)" stroke="var(--tertiary)" stroke-width="1.2"/>
+            <text x="52" y="98" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">7,000萬日圓・數字滿分</text>
+
+            <rect x="374" y="94" width="164" height="52" rx="2" fill="var(--cinnabar-tint)" stroke="var(--tertiary)" stroke-width="1.2"/>
+            <text x="384" y="116" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">錢還在・時間沒了</text>
+            <text x="384" y="134" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">身邊最重要的人也走了</text>
+          </g>
+        `;
+      } else {
+        // ACT 04: Flight route from NE/SE Asia to Europe/Americas/Australia, upgraded seats, parents walking
+        artwork = `
+          <rect x="0" y="0" width="560" height="320" fill="var(--background)"/>
+          <!-- Sky & horizon mountain contour -->
+          <path d="M 0 235 Q 110 190 215 225 T 420 205 T 560 230 L 560 320 L 0 320 Z" fill="var(--moss-tint)" stroke="var(--secondary)" stroke-width="1.2"/>
+
+          <!-- Flight Arcs -->
+          <path d="M 75 210 Q 150 135 235 155" fill="none" stroke="var(--data-4)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <path d="M 75 210 Q 250 55 445 110" fill="none" stroke="var(--tertiary)" stroke-width="2.4"/>
+
+          <!-- Origin / Near Asia Node -->
+          <circle cx="75" cy="210" r="6" fill="var(--data-4)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="32" y="232" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">自費：東北・南亞</text>
+
+          <!-- Mid Node -->
+          <circle cx="235" cy="155" r="5" fill="var(--data-4)"/>
+
+          <!-- Upgraded Global Destinations -->
+          <circle cx="445" cy="110" r="8" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="366" y="88" font-family="var(--font-label)" font-size="11" font-weight="500" fill="var(--tertiary)">招待升等：歐・美・澳</text>
+
+          <!-- Stylized Airplane on Arc -->
+          <g transform="translate(278, 86) rotate(-14)">
+            <path d="M 0 8 L 32 0 L 24 14 L 30 22 L 16 17 L 6 24 L 8 13 Z" fill="var(--on-surface)"/>
+          </g>
+
+          <!-- Two healthy parents walking together -->
+          <g transform="translate(385, 195)">
+            <circle cx="20" cy="16" r="11" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <path d="M 6 58 L 14 30 L 26 30 L 34 58 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <circle cx="58" cy="20" r="10" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <path d="M 45 58 L 52 33 L 64 33 L 71 58 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="30" y1="42" x2="48" y2="42" stroke="var(--secondary)" stroke-width="1.8"/>
+          </g>
+
+          <!-- X-Ray Wisdom Overlay -->
+          <g class="xray-overlay">
+            <rect x="34" y="34" width="225" height="48" rx="2" fill="var(--moss-tint)" stroke="var(--secondary)" stroke-width="1.2"/>
+            <text x="46" y="54" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">把「一年兩次共遊」當作優先預算</text>
+            <text x="46" y="72" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">趁家人還走得動，兌現生活意義</text>
+          </g>
+        `;
+      }
+
+      // Render clickable hotspot pins on top
+      const hotspotsSvg = scene.hotspots.map((hs, idx) => {
+        const isSel = idx === selectedHotspotIdx;
+        return `
+          <g class="hotspot-group ${isSel ? `is-selected` : ``}"
+             tabindex="0"
+             role="button"
+             aria-label="檢視細節 ${hs.num}：${hs.title}"
+             onclick="selectHotspot(${idx})"
+             onkeydown="handleHotspotKey(event, ${idx})">
+            <circle cx="${hs.x}" cy="${hs.y}" r="22" fill="transparent"/>
+            <circle class="hotspot-ring" cx="${hs.x}" cy="${hs.y}" r="14"/>
+            <text class="hotspot-num" x="${hs.x}" y="${hs.y + 4}" text-anchor="middle">${hs.num}</text>
+          </g>
+        `;
+      }).join(``);
+
+      return `
+        <svg class="scene-svg ${xrayMode ? `xray-active` : ``}" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${scene.heading}">
+          ${artwork}
+          ${hotspotsSvg}
+        </svg>
+      `;
+    }
+
+    function renderScene() {
+      const scene = SCENES[appState.sceneIdx];
+      const stageWrap = document.getElementById(`svg-stage-wrap`);
+      if (stageWrap) {
+        stageWrap.innerHTML = buildSceneSvg(appState.sceneIdx, appState.xrayMode, appState.hotspotIdx);
+      }
+
+      // Update tabs
+      for (let i = 0; i < 4; i++) {
+        const tab = document.getElementById(`tab-scene-${i}`);
+        if (tab) {
+          const active = i === appState.sceneIdx;
+          tab.classList.toggle(`is-active`, active);
+          tab.setAttribute(`aria-selected`, active ? `true` : `false`);
+        }
+      }
+
+      // Update layer buttons
+      const btnSurf = document.getElementById(`btn-layer-surface`);
+      const btnXray = document.getElementById(`btn-layer-xray`);
+      if (btnSurf) btnSurf.classList.toggle(`is-active`, !appState.xrayMode);
+      if (btnXray) btnXray.classList.toggle(`is-active`, appState.xrayMode);
+
+      // Update prose
+      const kicker = document.getElementById(`scene-act-kicker`);
+      const heading = document.getElementById(`scene-heading`);
+      const body = document.getElementById(`scene-body`);
+      if (kicker) kicker.textContent = scene.kicker;
+      if (heading) heading.textContent = scene.heading;
+      if (body) body.textContent = scene.body;
+
+      // Update hotspot chips
+      const chipsWrap = document.getElementById(`hotspot-chips`);
+      if (chipsWrap) {
+        chipsWrap.innerHTML = scene.hotspots.map((hs, idx) => `
+          <button type="button" class="hotspot-chip ${idx === appState.hotspotIdx ? `is-selected` : ``}" onclick="selectHotspot(${idx})">
+            [${hs.num}] ${hs.title}
+          </button>
+        `).join(``);
+      }
+
+      // Update inspector box
+      const hs = scene.hotspots[appState.hotspotIdx] || scene.hotspots[0];
+      const inspector = document.getElementById(`hotspot-inspector`);
+      const hsTag = document.getElementById(`hotspot-tag`);
+      const hsTitle = document.getElementById(`hotspot-title`);
+      const hsDesc = document.getElementById(`hotspot-desc`);
+      if (inspector) inspector.classList.toggle(`is-xray`, appState.xrayMode);
+      if (hsTag) hsTag.textContent = appState.xrayMode ? `真實代價透視・標記 [${hs.num}]` : `日常表象・標記 [${hs.num}]`;
+      if (hsTitle) hsTitle.textContent = hs.title;
+      if (hsDesc) hsDesc.textContent = appState.xrayMode ? hs.xray : hs.surface;
+    }
+
+    function selectScene(idx) {
+      appState.sceneIdx = idx;
+      appState.hotspotIdx = 0;
+      renderScene();
+      persistState();
+    }
+
+    function selectHotspot(idx) {
+      appState.hotspotIdx = idx;
+      renderScene();
+      persistState();
+    }
+
+    function handleHotspotKey(e, idx) {
+      if (e.key === `Enter` || e.key === ` `) {
+        e.preventDefault();
+        selectHotspot(idx);
+      }
+    }
+
+    function setXrayMode(enabled) {
+      appState.xrayMode = enabled;
+      renderScene();
+      persistState();
+    }
+
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    // =========================================================================
+    // 5. DASHBOARD: ASSET BREAKDOWN & LIFE WINDOW CHARTS + QUADRANTS
+    // =========================================================================
+    function renderAssetDashboard() {
+      const isTwd = appState.assetUnit === `twd`;
+      const btnJpy = document.getElementById(`btn-unit-jpy`);
+      const btnTwd = document.getElementById(`btn-unit-twd`);
+      if (btnJpy) btnJpy.classList.toggle(`is-active`, !isTwd);
+      if (btnTwd) btnTwd.classList.toggle(`is-active`, isTwd);
+
+      const thAmount = document.getElementById(`th-asset-amount`);
+      if (thAmount) thAmount.textContent = isTwd ? `約當金額 (萬台幣)` : `金額 (萬日圓)`;
+
+      ASSET_ITEMS.forEach((item, idx) => {
+        const cell = document.getElementById(`val-asset-${idx}`);
+        if (cell) {
+          cell.textContent = (isTwd ? item.twd : item.jpy).toLocaleString(`zh-Hant`);
+        }
+        const row = document.querySelector(`tr[data-asset-idx="${idx}"]`);
+        if (row) row.classList.toggle(`is-selected`, idx === appState.selectedAssetIdx);
+      });
+
+      const activeItem = ASSET_ITEMS[appState.selectedAssetIdx] || ASSET_ITEMS[0];
+      const insightTitle = document.getElementById(`asset-insight-title`);
+      const insightText = document.getElementById(`asset-insight-text`);
+      if (insightTitle) insightTitle.textContent = `${activeItem.name}（佔比 ${activeItem.share}）`;
+      if (insightText) insightText.textContent = activeItem.insight;
+
+      // Update or initialize Chart.js Bar Chart
+      const canvas = document.getElementById(`assetBreakdownChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const values = ASSET_ITEMS.map(item => isTwd ? item.twd : item.jpy);
+      const colors = ASSET_ITEMS.map((_, idx) =>
+        idx === appState.selectedAssetIdx ? getToken(`--data-2`) : getToken(`--data-1`)
+      );
+
+      if (assetChart) {
+        assetChart.data.datasets[0].data = values;
+        assetChart.data.datasets[0].backgroundColor = colors;
+        assetChart.data.datasets[0].label = isTwd ? `約當台幣（萬元）` : `日圓金額（萬元）`;
+        assetChart.update();
+      } else {
+        assetChart = new Chart(canvas.getContext(`2d`), {
+          type: `bar`,
+          data: {
+            labels: ASSET_ITEMS.map(i => i.name),
+            datasets: [{
+              label: isTwd ? `約當台幣（萬元）` : `日圓金額（萬元）`,
+              data: values,
+              backgroundColor: colors,
+              borderRadius: 2,
+              barPercentage: 0.58
+            }]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: function(_, elements) {
+              if (elements && elements.length > 0) {
+                selectAssetRow(elements[0].index);
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    const unit = appState.assetUnit === `twd` ? `萬台幣` : `萬日圓`;
+                    return `${ctx.parsed.x.toLocaleString(`zh-Hant`)} ${unit}（${ASSET_ITEMS[ctx.dataIndex].share}）`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                grid: { color: getToken(`--outline-variant`) },
+                ticks: { color: getToken(`--on-surface-variant`), font: { family: getToken(`--font-label`) } }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: getToken(`--on-surface`), font: { family: getToken(`--font-body`), size: 13 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function setAssetUnit(unit) {
+      appState.assetUnit = unit;
+      renderAssetDashboard();
+      persistState();
+    }
+
+    function selectAssetRow(idx) {
+      appState.selectedAssetIdx = idx;
+      renderAssetDashboard();
+      persistState();
+    }
+
+    function renderLifeWindowChart() {
+      const isRegret = appState.lifeCurveMode === `regret`;
+      const btnRegret = document.getElementById(`btn-curve-regret`);
+      const btnBalance = document.getElementById(`btn-curve-balance`);
+      if (btnRegret) btnRegret.classList.toggle(`is-active`, isRegret);
+      if (btnBalance) btnBalance.classList.toggle(`is-active`, !isRegret);
+
+      // Update age buttons & card
+      const ageBtns = document.querySelectorAll(`[data-age-btn]`);
+      ageBtns.forEach(btn => {
+        const ageVal = Number(btn.getAttribute(`data-age-btn`));
+        btn.classList.toggle(`is-active`, ageVal === appState.selectedAgeNode);
+      });
+
+      const nodeInfo = AGE_NODES[appState.selectedAgeNode] || AGE_NODES[30];
+      const nodeLabel = document.getElementById(`age-node-label`);
+      const nodeText = document.getElementById(`age-node-text`);
+      if (nodeLabel) nodeLabel.textContent = `${nodeInfo.label}（${isRegret ? `只存不花路徑` : `邊存邊活路徑`}）`;
+      if (nodeText) nodeText.textContent = isRegret ? nodeInfo.regret : nodeInfo.balance;
+
+      const ages = [`25歲`, `30歲`, `35歲`, `45歲`, `55歲`, `60歲`, `66歲`, `75歲`];
+      const mobilitySeries = [98, 95, 90, 80, 68, 55, 38, 22];
+      const wealthRegret = [8, 16, 26, 48, 72, 86, 100, 108];
+      const wealthBalance = [6, 13, 21, 38, 56, 68, 78, 84];
+      const memoryBalance = [25, 42, 58, 76, 86, 92, 95, 96];
+      const memoryRegret = [8, 10, 12, 16, 18, 20, 22, 22];
+
+      const canvas = document.getElementById(`lifeWindowChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const wealthSeries = isRegret ? wealthRegret : wealthBalance;
+      const memorySeries = isRegret ? memoryRegret : memoryBalance;
+
+      if (lifeChart) {
+        lifeChart.data.datasets[0].data = wealthSeries;
+        lifeChart.data.datasets[0].label = isRegret ? `金融資產累積指數（高儲蓄）` : `金融資產累積指數（平衡儲蓄）`;
+        lifeChart.data.datasets[0].borderColor = isRegret ? getToken(`--data-3`) : getToken(`--data-1`);
+        lifeChart.data.datasets[2].data = memorySeries;
+        lifeChart.data.datasets[2].label = isRegret ? `累積共遊回憶指數（極低）` : `累積共遊回憶指數（持續成長）`;
+        lifeChart.data.datasets[2].borderColor = isRegret ? getToken(`--data-context`) : getToken(`--data-4`);
+        lifeChart.update();
+      } else {
+        lifeChart = new Chart(canvas.getContext(`2d`), {
+          type: `line`,
+          data: {
+            labels: ages,
+            datasets: [
+              {
+                label: isRegret ? `金融資產累積指數（高儲蓄）` : `金融資產累積指數（平衡儲蓄）`,
+                data: wealthSeries,
+                borderColor: isRegret ? getToken(`--data-3`) : getToken(`--data-1`),
+                borderWidth: 2.5,
+                tension: 0.3,
+                pointRadius: 3
+              },
+              {
+                label: `體力與家人共遊黃金窗口`,
+                data: mobilitySeries,
+                borderColor: getToken(`--data-2`),
+                borderWidth: 2.5,
+                borderDash: [5, 4],
+                tension: 0.3,
+                pointRadius: 3
+              },
+              {
+                label: isRegret ? `累積共遊回憶指數（極低）` : `累積共遊回憶指數（持續成長）`,
+                data: memorySeries,
+                borderColor: isRegret ? getToken(`--data-context`) : getToken(`--data-4`),
+                borderWidth: 2,
+                tension: 0.3,
+                pointRadius: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: `index`, intersect: false },
+            plugins: {
+              legend: {
+                position: `bottom`,
+                labels: {
+                  boxWidth: 14,
+                  color: getToken(`--on-surface`),
+                  font: { family: getToken(`--font-body`), size: 12 }
+                }
+              }
+            },
+            scales: {
+              y: {
+                min: 0,
+                max: 115,
+                grid: { color: getToken(`--outline-variant`) },
+                ticks: {
+                  color: getToken(`--on-surface-variant`),
+                  font: { family: getToken(`--font-label`), size: 11 }
+                }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: getToken(`--on-surface-variant`), font: { family: getToken(`--font-label`), size: 11 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function setLifeCurveMode(mode) {
+      appState.lifeCurveMode = mode;
+      renderLifeWindowChart();
+      persistState();
+    }
+
+    function selectAgeNode(age) {
+      appState.selectedAgeNode = age;
+      renderLifeWindowChart();
+      persistState();
+    }
+
+    function renderQuadrant() {
+      const q = QUADRANTS[appState.selectedQuadIdx] || QUADRANTS[0];
+      document.querySelectorAll(`.quadrant-cell`).forEach(cell => {
+        const idx = Number(cell.getAttribute(`data-quad`));
+        cell.classList.toggle(`is-selected`, idx === appState.selectedQuadIdx);
+      });
+
+      const detailCard = document.getElementById(`quadrant-detail`);
+      const kicker = document.getElementById(`quad-kicker`);
+      const title = document.getElementById(`quad-title`);
+      const desc = document.getElementById(`quad-desc`);
+      const selfEl = document.getElementById(`quad-self`);
+      const famEl = document.getElementById(`quad-family`);
+      const advEl = document.getElementById(`quad-advice`);
+
+      if (detailCard) detailCard.classList.toggle(`is-cinnabar`, q.isCinnabar);
+      if (kicker) kicker.textContent = q.kicker;
+      if (title) title.textContent = q.title;
+      if (desc) desc.textContent = q.desc;
+      if (selfEl) selfEl.textContent = q.self;
+      if (famEl) famEl.textContent = q.family;
+      if (advEl) advEl.textContent = q.advice;
+    }
+
+    function selectQuadrant(idx) {
+      appState.selectedQuadIdx = idx;
+      renderQuadrant();
+      persistState();
+    }
+
+    // =========================================================================
+    // 6. SIMULATOR CALCULATOR (Dedicated slider/number sync handlers)
+    // =========================================================================
+    function clamp(val, min, max) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return min;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function syncSimInputsToDom() {
+      const s = appState.sim;
+      const pairs = [
+        [`age-now`, s.ageNow],
+        [`age-retire`, s.ageRetire],
+        [`monthly-income`, s.monthlyIncome],
+        [`save-rate`, s.saveRate],
+        [`exp-rate`, s.expRate],
+        [`return-rate`, s.returnRate]
+      ];
+      pairs.forEach(([key, val]) => {
+        const sl = document.getElementById(`slider-${key}`);
+        const num = document.getElementById(`input-${key}`);
+        if (sl) sl.value = val;
+        if (num) num.value = val;
+      });
+    }
+
+    function syncAgeNowFromSlider(val) {
+      appState.sim.ageNow = clamp(val, 22, 64);
+      if (appState.sim.ageRetire <= appState.sim.ageNow) {
+        appState.sim.ageRetire = Math.min(75, appState.sim.ageNow + 1);
+      }
+      const num = document.getElementById(`input-age-now`);
+      if (num) num.value = appState.sim.ageNow;
+      const retSl = document.getElementById(`slider-age-retire`);
+      const retNum = document.getElementById(`input-age-retire`);
+      if (retSl) retSl.value = appState.sim.ageRetire;
+      if (retNum) retNum.value = appState.sim.ageRetire;
+      updateSimulator();
+    }
+    function syncAgeNowFromNumber(val) {
+      appState.sim.ageNow = clamp(val, 22, 64);
+      if (appState.sim.ageRetire <= appState.sim.ageNow) {
+        appState.sim.ageRetire = Math.min(75, appState.sim.ageNow + 1);
+      }
+      const sl = document.getElementById(`slider-age-now`);
+      if (sl) sl.value = appState.sim.ageNow;
+      const retSl = document.getElementById(`slider-age-retire`);
+      const retNum = document.getElementById(`input-age-retire`);
+      if (retSl) retSl.value = appState.sim.ageRetire;
+      if (retNum) retNum.value = appState.sim.ageRetire;
+      updateSimulator();
+    }
+
+    function syncAgeRetireFromSlider(val) {
+      appState.sim.ageRetire = Math.max(appState.sim.ageNow + 1, clamp(val, 50, 75));
+      const num = document.getElementById(`input-age-retire`);
+      if (num) num.value = appState.sim.ageRetire;
+      updateSimulator();
+    }
+    function syncAgeRetireFromNumber(val) {
+      appState.sim.ageRetire = Math.max(appState.sim.ageNow + 1, clamp(val, 50, 75));
+      const sl = document.getElementById(`slider-age-retire`);
+      if (sl) sl.value = appState.sim.ageRetire;
+      updateSimulator();
+    }
+
+    function syncIncomeFromSlider(val) {
+      appState.sim.monthlyIncome = clamp(val, 3, 30);
+      const num = document.getElementById(`input-monthly-income`);
+      if (num) num.value = appState.sim.monthlyIncome;
+      updateSimulator();
+    }
+    function syncIncomeFromNumber(val) {
+      appState.sim.monthlyIncome = clamp(val, 3, 30);
+      const sl = document.getElementById(`slider-monthly-income`);
+      if (sl) sl.value = appState.sim.monthlyIncome;
+      updateSimulator();
+    }
+
+    function syncSaveRateFromSlider(val) {
+      appState.sim.saveRate = clamp(val, 5, 70);
+      const num = document.getElementById(`input-save-rate`);
+      if (num) num.value = appState.sim.saveRate;
+      updateSimulator();
+    }
+    function syncSaveRateFromNumber(val) {
+      appState.sim.saveRate = clamp(val, 5, 70);
+      const sl = document.getElementById(`slider-save-rate`);
+      if (sl) sl.value = appState.sim.saveRate;
+      updateSimulator();
+    }
+
+    function syncExpRateFromSlider(val) {
+      appState.sim.expRate = clamp(val, 0, 30);
+      const num = document.getElementById(`input-exp-rate`);
+      if (num) num.value = appState.sim.expRate;
+      updateSimulator();
+    }
+    function syncExpRateFromNumber(val) {
+      appState.sim.expRate = clamp(val, 0, 30);
+      const sl = document.getElementById(`slider-exp-rate`);
+      if (sl) sl.value = appState.sim.expRate;
+      updateSimulator();
+    }
+
+    function syncReturnFromSlider(val) {
+      appState.sim.returnRate = clamp(val, 1, 9);
+      const num = document.getElementById(`input-return-rate`);
+      if (num) num.value = appState.sim.returnRate;
+      updateSimulator();
+    }
+    function syncReturnFromNumber(val) {
+      appState.sim.returnRate = clamp(val, 1, 9);
+      const sl = document.getElementById(`slider-return-rate`);
+      if (sl) sl.value = appState.sim.returnRate;
+      updateSimulator();
+    }
+
+    function applySimPreset(presetName) {
+      if (presetName === `ascetic`) {
+        appState.sim = { ageNow: 30, ageRetire: 66, monthlyIncome: 7, saveRate: 62, expRate: 2, returnRate: 5 };
+      } else if (presetName === `balanced`) {
+        appState.sim = { ageNow: 35, ageRetire: 65, monthlyIncome: 9, saveRate: 35, expRate: 12, returnRate: 5 };
+      } else if (presetName === `starter`) {
+        appState.sim = { ageNow: 28, ageRetire: 65, monthlyIncome: 5.5, saveRate: 25, expRate: 10, returnRate: 4.5 };
+      }
+      syncSimInputsToDom();
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const s = appState.sim;
+      const years = Math.max(1, s.ageRetire - s.ageNow);
+      const monthlySave = s.monthlyIncome * (s.saveRate / 100);
+      const annualExpBudget = s.monthlyIncome * 12 * (s.expRate / 100);
+      const rMonthly = (s.returnRate / 100) / 12;
+
+      const labels = [];
+      const wealthSeries = [];
+      const expCumSeries = [];
+
+      let currentWealth = 0;
+      let currentExpCum = 0;
+
+      for (let y = 0; y <= years; y++) {
+        labels.push(`${s.ageNow + y}歲`);
+        wealthSeries.push(Math.round(currentWealth));
+        expCumSeries.push(Math.round(currentExpCum));
+        for (let m = 0; m < 12; m++) {
+          currentWealth = (currentWealth + monthlySave) * (1 + rMonthly);
+        }
+        currentExpCum += annualExpBudget;
+      }
+
+      const finalWealth = wealthSeries[wealthSeries.length - 1];
+      const finalExp = expCumSeries[expCumSeries.length - 1];
+      const livingRemainPct = Math.max(0, 100 - s.saveRate - s.expRate);
+
+      // Update KPI cards
+      const outWealth = document.getElementById(`sim-out-wealth`);
+      const outWealthJpy = document.getElementById(`sim-out-wealth-jpy`);
+      const outExp = document.getElementById(`sim-out-exp`);
+      const outAnnualExp = document.getElementById(`sim-out-annual-exp`);
+      const outTier = document.getElementById(`sim-out-tier`);
+      const outLiving = document.getElementById(`sim-out-living`);
+
+      if (outWealth) outWealth.textContent = `${finalWealth.toLocaleString(`zh-Hant`)} 萬`;
+      if (outWealthJpy) outWealthJpy.textContent = `約當 ${(finalWealth * 5).toLocaleString(`zh-Hant`)} 萬日圓`;
+      if (outExp) outExp.textContent = `${finalExp.toLocaleString(`zh-Hant`)} 萬`;
+      if (outAnnualExp) outAnnualExp.textContent = `每年 ${annualExpBudget.toFixed(1)} 萬體驗金（持續 ${years} 年）`;
+
+      let tierText = `日常公園陪伴`;
+      if (annualExpBudget >= 20) tierText = `歐美澳遠程共遊`;
+      else if (annualExpBudget >= 6) tierText = `東北亞・南亞旅行`;
+      else if (annualExpBudget >= 2) tierText = `國內小旅行與聚餐`;
+
+      if (outTier) outTier.textContent = tierText;
+      if (outLiving) outLiving.textContent = `基本生活費佔比：${livingRemainPct}%`;
+
+      // Diagnosis feedback
+      const diagBox = document.getElementById(`sim-diagnosis-box`);
+      const diagKicker = document.getElementById(`sim-diagnosis-kicker`);
+      const diagText = document.getElementById(`sim-diagnosis-text`);
+
+      let diagStatus = `balanced`;
+      let diagMsg = ``;
+      let diagTitle = `平衡路徑診斷`;
+
+      if (s.saveRate + s.expRate > 85) {
+        diagStatus = `warning`;
+        diagTitle = `生活餘裕過度緊縮警報`;
+        diagMsg = `儲蓄與體驗提撥合計達 ${s.saveRate + s.expRate}%，僅留 ${livingRemainPct}% 給日常基本開銷，現實執行壓力過高，建議將日常保留比例調回 35% 以上。`;
+      } else if (s.saveRate >= 50 && s.expRate <= 4) {
+        diagStatus = `warning`;
+        diagTitle = `小心落入「66歲遺憾劇本」`;
+        diagMsg = `你的退休儲蓄高達 ${finalWealth.toLocaleString(`zh-Hant`)} 萬台幣，但每年僅留 ${annualExpBudget.toFixed(1)} 萬給當下的體驗與孝親。小心成為只有數字豐收、卻讓自己與身邊人忍耐太久的故事。`;
+      } else if (s.saveRate < 15) {
+        diagStatus = `warning`;
+        diagTitle = `養老安全底線偏低`;
+        diagMsg = `體驗雖然豐富，但儲蓄率低於 15% 可能讓退休後資產累積不足（目前預估 ${finalWealth.toLocaleString(`zh-Hant`)} 萬），建議同步提升儲蓄比例或開源能力，守住晚年尊嚴。`;
+      } else {
+        diagStatus = `balanced`;
+        diagTitle = `兼顧本事與智慧的平衡配置`;
+        diagMsg = `你能在 ${s.ageRetire} 歲累積約 ${finalWealth.toLocaleString(`zh-Hant`)} 萬退休資產，同時在未來 ${years} 年健康窗口中，投入總計 ${finalExp.toLocaleString(`zh-Hant`)} 萬創造家人共遊與生活回憶。`;
+      }
+
+      if (diagBox) {
+        diagBox.classList.toggle(`is-warning`, diagStatus === `warning`);
+        diagBox.classList.toggle(`is-balanced`, diagStatus === `balanced`);
+      }
+      if (diagKicker) diagKicker.textContent = diagTitle;
+      if (diagText) diagText.textContent = diagMsg;
+
+      // Update Simulator Chart
+      const canvas = document.getElementById(`simulatorChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      if (simChart) {
+        simChart.data.labels = labels;
+        simChart.data.datasets[0].data = wealthSeries;
+        simChart.data.datasets[1].data = expCumSeries;
+        simChart.update();
+      } else {
+        simChart = new Chart(canvas.getContext(`2d`), {
+          type: `line`,
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: `累積金融資產（萬台幣）`,
+                data: wealthSeries,
+                borderColor: getToken(`--data-1`),
+                backgroundColor: getToken(`--moss-tint`),
+                fill: true,
+                borderWidth: 2.5,
+                tension: 0.25,
+                pointRadius: 2
+              },
+              {
+                label: `累積已兌現之體驗與陪伴基金（萬台幣）`,
+                data: expCumSeries,
+                borderColor: getToken(`--data-2`),
+                borderWidth: 2.5,
+                borderDash: [4, 3],
+                tension: 0.1,
+                pointRadius: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: `index`, intersect: false },
+            plugins: {
+              legend: {
+                position: `bottom`,
+                labels: {
+                  boxWidth: 14,
+                  color: getToken(`--on-surface`),
+                  font: { family: getToken(`--font-body`), size: 12 }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: getToken(`--outline-variant`) },
+                ticks: { color: getToken(`--on-surface-variant`), font: { family: getToken(`--font-label`), size: 11 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: {
+                  maxTicksLimit: 8,
+                  color: getToken(`--on-surface-variant`),
+                  font: { family: getToken(`--font-label`), size: 11 }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      persistState();
+    }
+
+    // =========================================================================
+    // 7. MEMORY TRACKER ("趁還走得動" 清單)
+    // =========================================================================
+    function setTrackerFeedback(msg, isError) {
+      const el = document.getElementById(`tracker-feedback`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle(`is-error`, Boolean(isError));
+    }
+
+    function renderMemories() {
+      const container = document.getElementById(`memory-list-container`);
+      if (!container) return;
+
+      // Update filter buttons
+      [`all`, `planned`, `done`].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (btn) btn.classList.toggle(`is-active`, appState.memoryFilter === f);
+      });
+
+      const total = appState.memories.length;
+      const doneItems = appState.memories.filter(m => m.done);
+      const doneCount = doneItems.length;
+      const doneBudget = doneItems.reduce((sum, m) => sum + Number(m.budget || 0), 0);
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      const progLabel = document.getElementById(`tracker-progress-label`);
+      const budgetLabel = document.getElementById(`tracker-budget-label`);
+      const progBar = document.getElementById(`tracker-progressbar`);
+      const progFill = document.getElementById(`tracker-progress-fill`);
+
+      if (progLabel) progLabel.textContent = `回憶實現進度：${doneCount} / ${total} 項 (${pct}%)`;
+      if (budgetLabel) budgetLabel.textContent = `已投入意義預算：${doneBudget.toLocaleString(`zh-Hant`)} 萬台幣`;
+      if (progBar) progBar.setAttribute(`aria-valuenow`, String(pct));
+      if (progFill) progFill.style.width = `${pct}%`;
+
+      const filtered = appState.memories.filter(m => {
+        if (appState.memoryFilter === `done`) return m.done;
+        if (appState.memoryFilter === `planned`) return !m.done;
+        return true;
+      });
+
+      if (total === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <p class="prose" style="margin:0;">目前尚未建立任何體驗計畫。</p>
+            <p class="prose-muted" style="margin:0; font-size:0.9rem;">
+              從一頓安心的家庭聚餐或一趟亞洲旅行開始，寫下第一件「趁走得動時」想陪伴家人完成的事。
+            </p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadStarterMemories()">
+              載入 3 個靈感範例
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <p class="prose-muted" style="margin:0;">此篩選條件下目前沒有項目。</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="memory-list">
+          ${filtered.map(item => `
+            <article class="memory-item ${item.done ? `is-done` : ``}">
+              <div class="memory-item-top">
+                <div>
+                  <span class="memory-tier-tag">${escapeHtml(item.tier)}</span>
+                  <h4 style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline); font-size: 1.05rem;">
+                    ${escapeHtml(item.title)}
+                  </h4>
+                </div>
+                <span class="mono-num" style="font-size: 0.9rem; font-weight: 500; white-space: nowrap;">
+                  ${Number(item.budget).toLocaleString(`zh-Hant`)} 萬
+                </span>
+              </div>
+              <div class="memory-actions">
+                <button type="button" class="btn ${item.done ? `btn-primary` : `btn-secondary`} btn-sm" onclick="toggleMemoryDone('${item.id}')">
+                  ${item.done ? `已實現回憶` : `標記為已實現`}
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" aria-label="刪除此項目" onclick="removeMemoryItem('${item.id}')">
+                  移除
+                </button>
+              </div>
+            </article>
+          `).join(``)}
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function addMemoryItem(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById(`mem-title`);
+      const tierSelect = document.getElementById(`mem-tier`);
+      const budgetInput = document.getElementById(`mem-budget`);
+
+      if (!titleInput || !tierSelect || !budgetInput) return;
+
+      const title = titleInput.value.trim();
+      if (!title) {
+        setTrackerFeedback(`請輸入想與家人或自己完成的體驗名稱再加入清單。`, true);
+        titleInput.focus();
+        return;
+      }
+
+      const budget = clamp(budgetInput.value, 0, 500);
+      appState.memories.unshift({
+        id: `m-${Date.now()}`,
+        title: title,
+        tier: tierSelect.value,
+        budget: budget,
+        done: false
+      });
+
+      titleInput.value = ``;
+      setTrackerFeedback(`已加入清單：「${title}」`, false);
+      renderMemories();
+      persistState();
+    }
+
+    function toggleMemoryDone(id) {
+      const target = appState.memories.find(m => m.id === id);
+      if (target) {
+        target.done = !target.done;
+        setTrackerFeedback(target.done ? `已將「${target.title}」標記為已實現回憶。` : `已改回計畫中。`, false);
+        renderMemories();
+        persistState();
+      }
+    }
+
+    function removeMemoryItem(id) {
+      appState.memories = appState.memories.filter(m => m.id !== id);
+      setTrackerFeedback(`已從清單移除該項目。`, false);
+      renderMemories();
+      persistState();
+    }
+
+    function setMemoryFilter(filter) {
+      appState.memoryFilter = filter;
+      renderMemories();
+      persistState();
+    }
+
+    function loadStarterMemories() {
+      const existingTitles = new Set(appState.memories.map(m => m.title));
+      let added = 0;
+      STARTER_MEMORIES.forEach(sample => {
+        if (!existingTitles.has(sample.title)) {
+          appState.memories.push({ ...sample, id: `${sample.id}-${Date.now()}` });
+          added++;
+        }
+      });
+      setTrackerFeedback(added > 0 ? `已載入 ${added} 個靈感範例。` : `範例項目皆已在清單中。`, false);
+      renderMemories();
+      persistState();
+    }
+
+    function resetTracker(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清空`;
+        setTrackerFeedback(`若確定要清空所有體驗清單，請再點擊一次「再次點擊確認清空」。`, false);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設清單`;
+      appState.memories = [];
+      setTrackerFeedback(`已清空體驗清單。`, false);
+      renderMemories();
+      persistState();
+    }
+
+    function exportBalancePlan() {
+      const s = appState.sim;
+      const lines = [
+        `欄位,數值`,
+        `目前年齡,${s.ageNow}`,
+        `預計退休年齡,${s.ageRetire}`,
+        `每月淨收入(萬台幣),${s.monthlyIncome}`,
+        `儲蓄與投資比例(%),${s.saveRate}`,
+        `趁走得動體驗提撥(%),${s.expRate}`,
+        ``,
+        `體驗項目,層級,預估預算(萬台幣),狀態`
+      ];
+      appState.memories.forEach(m => {
+        const cleanTitle = String(m.title).replace(/,/g, `、`);
+        lines.push(`${cleanTitle},${m.tier},${m.budget},${m.done ? `已實現` : `計畫中`}`);
+      });
+      const csv = `\uFEFF` + lines.join(`\n`);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: csv,
+            contentType: `text/csv`,
+            encoding: `UTF-8`,
+            filename: `人生與財富平衡計畫.csv`
+          });
+          setTrackerFeedback(`已匯出「人生與財富平衡計畫.csv」。`, false);
+          return;
+        }
+      } catch (err) {
+        // Fallback below
+      }
+
+      const blob = new Blob([csv], { type: `text/csv;charset=utf-8;` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `人生與財富平衡計畫.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setTrackerFeedback(`已匯出「人生與財富平衡計畫.csv」。`, false);
+    }
+
+    // =========================================================================
+    // 8. REFLECTION CARDS & SCROLL REVEAL
+    // =========================================================================
+    function toggleReflection(idx, btn) {
+      const panel = document.getElementById(`refl-${idx}`);
+      if (!panel || !btn) return;
+      const isHidden = panel.hasAttribute(`hidden`);
+      if (isHidden) {
+        panel.removeAttribute(`hidden`);
+        btn.setAttribute(`aria-expanded`, `true`);
+        btn.textContent = `收合練習`;
+      } else {
+        panel.setAttribute(`hidden`, ``);
+        btn.setAttribute(`aria-expanded`, `false`);
+        btn.textContent = `展開平衡練習`;
+      }
+    }
+
+    function initScrollReveal() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach(s => s.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      sections.forEach(s => obs.observe(s));
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            sanitizeLoadedState(saved);
+          }
+        }
+      } catch (err) {
+        // Proceed with defaults
+      }
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+
+      syncSimInputsToDom();
+      renderScene();
+      renderAssetDashboard();
+      renderLifeWindowChart();
+      renderQuadrant();
+      updateSimulator();
+      renderMemories();
+      initScrollReveal();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Safe ignore
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

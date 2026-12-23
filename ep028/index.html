@@ -1,0 +1,2861 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>到底是保單錯了，還是沒人為你把關？｜投資型保單風險控管與現金流視覺指南</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --secondary-container: #e3ece8;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --error-container: #f5e6e6;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Title band derived tones */
+      --title-brass: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      --title-lede: color-mix(in srgb, var(--on-primary) 80%, var(--primary));
+      --navy-panel-tint: color-mix(in srgb, var(--primary) 88%, var(--on-primary));
+
+      /* Fonts (Non-Latin first) */
+      --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Shared tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Narrative Type Scale (adapted cleanly for Traditional Chinese) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .title-band :focus-visible {
+      outline: 2px solid var(--title-brass);
+      outline-offset: 2px;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Title Band (Charter #1) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--brass-rule-thick);
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--title-brass);
+      margin: 0 0 var(--space-md);
+      letter-spacing: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-md);
+      max-width: 24ch;
+    }
+    .title-band .title-accent {
+      color: var(--title-brass);
+    }
+    .title-band .lede {
+      color: var(--title-lede);
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      max-width: 58ch;
+      margin: 0 0 var(--space-xl);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+    }
+
+    /* Section Navigation inside Title Band */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: center;
+    }
+    .toc-link {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--title-lede);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) 0;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover, .toc-link.active {
+      color: var(--on-primary);
+      border-bottom-color: var(--title-brass);
+    }
+
+    /* Charter Section Headings (#2 & #5) */
+    .narrative-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-summary {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+    }
+
+    /* Asymmetric Editorial Grid */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+      max-width: 62ch;
+    }
+    .prose-col strong {
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .pull-quote {
+      border-left: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-lg) 0;
+      background: var(--surface-container-low);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--primary);
+    }
+
+    /* Charter Figure Cards (#3 & #4) */
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+    .figure-delta.positive { color: var(--positive); }
+    .figure-delta.negative { color: var(--error); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Tags (squared stamp, Charter) */
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .stamp-tag.navy {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .stamp-tag.positive {
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .stamp-tag.error {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Culprits List */
+    .culprit-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .culprit-item {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .culprit-num {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .culprit-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .culprit-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Buttons (Charter) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--navy-panel-tint);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-secondary.active, .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--error);
+      border: 1px solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-container);
+    }
+    .btn-danger-outline[data-armed="true"] {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Interactive Visual Plates (SVG Showcase + Side Log) */
+    .visual-plate {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .plate-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .plate-title-group h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+    .plate-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .svg-stage {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-top: var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* SVG Hotspot Buttons */
+    .hotspot-group {
+      cursor: pointer;
+    }
+    .hotspot-group:focus-visible {
+      outline: 2px solid var(--focus);
+    }
+    .hotspot-badge {
+      transition: transform var(--dur-short) var(--ease-out);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .hotspot-group:hover .hotspot-badge,
+    .hotspot-group.active .hotspot-badge {
+      transform: scale(1.12);
+    }
+
+    .inspector-panel {
+      background: var(--background);
+      border-left: 2px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .inspector-panel h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: var(--space-xs) 0 var(--space-sm);
+      color: var(--primary);
+    }
+    .inspector-body {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.96rem;
+    }
+    .inspector-action {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Hotspot Selector Bar (Keyboard & Mobile friendly parity) */
+    .hotspot-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .hotspot-pill-btn {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .hotspot-pill-btn:hover {
+      background: var(--surface-container);
+    }
+    .hotspot-pill-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* RR1-RR5 Spectrum Explorer */
+    .rr-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .rr-tile {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-sm);
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .rr-tile.safe-zone {
+      border-top-color: var(--secondary);
+    }
+    .rr-tile.caution-zone {
+      border-top-color: var(--error);
+    }
+    .rr-tile.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-top-color: var(--primary);
+    }
+    .rr-code {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+    }
+    .rr-name {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Chart containers (explicit min-height per defensive_js) */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+      padding: var(--space-sm) 0;
+    }
+
+    /* Comparison Table (Charter) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .charter-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+    .charter-table thead th.num,
+    .charter-table tbody td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .charter-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .charter-table tbody tr.highlight-row {
+      background: var(--primary-container);
+    }
+
+    /* Calculator / Simulator Panel */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .calc-controls {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .field-hint {
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 104px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    input[type="number"],
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .toggle-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+    }
+    .toggle-card.active {
+      border-color: var(--secondary);
+      background: var(--secondary-container);
+    }
+    .toggle-switch {
+      width: 48px;
+      height: 26px;
+      background: var(--data-context);
+      border-radius: var(--rounded);
+      position: relative;
+      flex-shrink: 0;
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+    .toggle-card.active .toggle-switch {
+      background: var(--secondary);
+    }
+    .toggle-knob {
+      width: 20px;
+      height: 20px;
+      background: var(--surface-container-low);
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .toggle-card.active .toggle-knob {
+      transform: translateX(22px);
+    }
+
+    .calc-outputs {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Tracker & Checklist */
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .checklist-item:hover {
+      background: var(--surface-container);
+    }
+    .checklist-item.checked {
+      border-left: 3px solid var(--secondary);
+      background: var(--secondary-container);
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .log-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .log-entry {
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .log-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      gap: var(--space-sm);
+    }
+    .empty-state {
+      background: var(--background);
+      border: 1px dashed var(--outline);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .form-row-end {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .inline-status {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      min-height: 1.25rem;
+    }
+    .inline-status.error {
+      color: var(--error);
+    }
+
+    /* Footer */
+    .charter-footer {
+      border-top: var(--brass-rule);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Container Queries for Cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .plate-grid { grid-template-columns: 1fr; }
+    }
+
+    /* SVG Motion Helpers */
+    .svg-anim {
+      transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .editorial-split,
+      .plate-grid,
+      .calc-layout,
+      .tracker-grid {
+        grid-template-columns: 1fr;
+      }
+      .rr-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md);
+        gap: var(--space-lg);
+      }
+      .title-band {
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
+      .form-row-end {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+      .dual-input-row {
+        grid-template-columns: minmax(0, 1fr) 88px;
+      }
+      .visual-plate, .calc-controls, .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Full-bleed Navy Title Band -->
+  <header class="title-band">
+    <div class="container">
+      <p class="title-kicker">
+        <i data-lucide="compass" aria-hidden="true" width="16" height="16"></i>
+        <span>風險控管與資產配置視覺指南・互動式分析及試算報告</span>
+      </p>
+      <h1>到底是保單錯了，<br><span class="title-accent">還是沒人為你把關？</span></h1>
+      <p class="lede">
+        許多人一聽到「投資型保險」便聯想到虧損，寧可承受股市與高波動 ETF 的劇烈震盪，也對兼顧保障與月配息的工具卻步。本指南拆解「賠錢印象」的三個真正成因，並透過互動圖解、風險儀表板與情境試算，驗證專業把關如何建立穩健的現金流護城河。
+      </p>
+      <nav class="toc-strip" aria-label="章節導覽">
+        <button type="button" class="toc-link active" onclick="scrollToSection('sec-myth', this)">01 破除迷思與航海圖</button>
+        <button type="button" class="toc-link" onclick="scrollToSection('sec-dashboard', this)">02 風險與現金流儀表板</button>
+        <button type="button" class="toc-link" onclick="scrollToSection('sec-calculator', this)">03 現金流護城河試算機</button>
+        <button type="button" class="toc-link" onclick="scrollToSection('sec-bridge', this)">04 生涯配置與把關追蹤</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- CHAPTER 1: NARRATIVE + INTERACTIVE SHIP/HELM SVG -->
+    <section id="sec-myth" class="narrative-section">
+      <div class="section-head">
+        <span class="section-kicker">第一章・集體潛意識背後的真相</span>
+        <h2>保單本身沒有錯：導致虧損印象的三大真實成因</h2>
+        <p class="section-summary">投資型保險並非天生高風險的洪水猛獸；真正讓保戶蒙受損失的，往往是配置失衡與缺乏持續守望。</p>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <p>
+            在理財的世界裡，「投資型保單不是會賠錢嗎？」幾乎已成了一種集體潛意識。許多人因此寧願什麼都不做，甚至明明每天緊盯大盤、承受股票與高波動 ETF 本金大幅上下震盪，卻對「有保障、有規劃、還能穩定領月配息」的工具望而卻步。
+          </p>
+          <p>
+            然而，<strong>投資從來不只是單純追逐報酬率，而是在風險與收益之間，找到一個能讓你安心入睡的位置。</strong>保單本身只是承載策略的結構，真正決定成敗的，是操盤者的專業度與長期責任心。
+          </p>
+          <blockquote class="pull-quote">
+            「這就像是一艘造得再精良的船，若沒有船長掌舵，再好的船也可能迷航。投資型保險是工具，操盤者的專業度和責任心，才是決定你能否穩穩抵達財富彼岸的關鍵。」
+          </blockquote>
+        </div>
+
+        <aside aria-label="造成賠錢印象的三大根源">
+          <div class="figure-label">診斷清單・集體負面印象的三個真正來源</div>
+          <div class="culprit-list">
+            <div class="culprit-item">
+              <span class="culprit-num">成因 01・配置失衡</span>
+              <span class="culprit-title">一開始的標的配置過於激進</span>
+              <p class="culprit-desc">過度追求高報酬而納入 RR4–RR5 高風險係數標的，使帳戶承受超出心理負荷的波動。</p>
+            </div>
+            <div class="culprit-item">
+              <span class="culprit-num">成因 02・無人掌舵</span>
+              <span class="culprit-title">沒有人幫忙持續追蹤與調整</span>
+              <p class="culprit-desc">經濟循環與市場方向轉變時，未能即時修正策略或轉換標的，錯失防禦先機。</p>
+            </div>
+            <div class="culprit-item">
+              <span class="culprit-num">成因 03・放任吞蝕</span>
+              <span class="culprit-title">缺乏風控概念，淪為「買了就放」</span>
+              <p class="culprit-desc">把需要動態管理的資產當作靜態存單，任憑市場劇烈回檔逐步吞蝕保單價值。</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bespoke Interactive SVG #1: The Ship & The Captain's Helm -->
+      <div class="card-wrapper">
+        <div class="visual-plate">
+          <div class="plate-header">
+            <div class="plate-title-group">
+              <span class="stamp-tag navy">互動視覺隱喻 01</span>
+              <h3>《精良之船與掌舵者》互動航海圖</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="切換航行把關狀態">
+              <button type="button" id="btn-ship-unmanaged" class="btn-secondary" onclick="setShipMode('unmanaged')">
+                <i data-lucide="alert-triangle" aria-hidden="true" width="16" height="16"></i>
+                無人掌舵（買了就放）
+              </button>
+              <button type="button" id="btn-ship-guided" class="btn-secondary active" onclick="setShipMode('guided')">
+                <i data-lucide="shield-check" aria-hidden="true" width="16" height="16"></i>
+                風險控管員掌舵（RR3 把關）
+              </button>
+            </div>
+          </div>
+
+          <div class="plate-grid">
+            <div class="svg-stage">
+              <svg id="svg-ship" viewBox="0 0 680 390" role="img" aria-label="投資型保單精良之船與掌舵者互動圖解">
+                <!-- Background sky & chart grid -->
+                <rect x="0" y="0" width="680" height="390" fill="var(--surface-container-low)"/>
+                <g stroke="var(--outline-variant)" stroke-width="0.75" opacity="0.65">
+                  <line x1="0" y1="75" x2="680" y2="75"/>
+                  <line x1="0" y1="150" x2="680" y2="150"/>
+                  <line x1="0" y1="225" x2="680" y2="225"/>
+                  <line x1="170" y1="0" x2="170" y2="390"/>
+                  <line x1="340" y1="0" x2="340" y2="390"/>
+                  <line x1="510" y1="0" x2="510" y2="390"/>
+                </g>
+
+                <!-- Compass Rose (top right) -->
+                <g transform="translate(590, 68)">
+                  <circle cx="0" cy="0" r="42" fill="none" stroke="var(--outline)" stroke-width="1.2"/>
+                  <circle cx="0" cy="0" r="34" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+                  <polygon points="0,-36 5,-7 0,0 -5,-7" fill="var(--primary)"/>
+                  <polygon points="0,36 5,7 0,0 -5,7" fill="var(--outline)"/>
+                  <polygon points="-36,0 -7,5 0,0 -7,-5" fill="var(--outline-variant)"/>
+                  <polygon points="36,0 7,5 0,0 7,-5" fill="var(--outline-variant)"/>
+                  <g id="ship-compass-needle" class="svg-anim" style="transform-origin: 0px 0px; transform: rotate(0deg);">
+                    <line x1="0" y1="22" x2="0" y2="-28" stroke="var(--secondary)" stroke-width="2.5"/>
+                    <circle cx="0" cy="0" r="4" fill="var(--primary)"/>
+                  </g>
+                  <text x="0" y="54" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)" font-weight="600">RR3 風控羅盤</text>
+                </g>
+
+                <!-- Course Line (Target Shore: Wealth & Legacy) -->
+                <g>
+                  <path id="ship-course-ideal" d="M 90 265 Q 320 230 615 190" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="6 4"/>
+                  <path id="ship-course-drift" d="M 90 265 Q 250 320 430 335 T 610 345" fill="none" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 4" opacity="0.25"/>
+                  <circle cx="615" cy="190" r="7" fill="var(--secondary)"/>
+                  <text x="615" y="174" text-anchor="end" font-size="12" fill="var(--secondary)" font-weight="700">財富彼岸：退休・傳承</text>
+                </g>
+
+                <!-- RR3 Buoy Line -->
+                <g id="ship-buoy-line">
+                  <line x1="60" y1="215" x2="540" y2="215" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="2 4"/>
+                  <text x="64" y="207" font-size="11" fill="var(--tertiary)" font-weight="600">RR3 風險警戒線（建議控管上限）</text>
+                </g>
+
+                <!-- Sea Waves -->
+                <path id="ship-waves-back" class="svg-anim" d="M 0 285 Q 85 268 170 285 T 340 285 T 510 285 T 680 285 L 680 390 L 0 390 Z" fill="var(--primary-container)" opacity="0.7"/>
+                <path id="ship-waves-front" class="svg-anim" d="M 0 305 Q 85 292 170 305 T 340 305 T 510 305 T 680 305 L 680 390 L 0 390 Z" fill="var(--primary)" opacity="0.14"/>
+
+                <!-- Vessel Group (tilts when unmanaged) -->
+                <g id="ship-vessel" class="svg-anim" style="transform-origin: 295px 270px; transform: rotate(0deg) translateY(0px);">
+                  <!-- Mast & Twin Sails (Protection & Yield) -->
+                  <line x1="295" y1="245" x2="295" y2="95" stroke="var(--primary)" stroke-width="4"/>
+                  <!-- Main Sail: 收益配息帆 -->
+                  <path d="M 300 104 Q 375 145 365 215 L 300 215 Z" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.75"/>
+                  <text x="328" y="178" font-size="12" fill="var(--primary)" font-weight="700" text-anchor="middle">穩定收益</text>
+                  <!-- Fore Sail: 保障守護帆 -->
+                  <path d="M 289 112 L 222 212 L 289 212 Z" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="1.75"/>
+                  <text x="263" y="186" font-size="12" fill="var(--secondary)" font-weight="700" text-anchor="middle">壽險保障</text>
+                  <!-- Flag: RR3 -->
+                  <polygon points="295,95 335,103 295,112" fill="var(--outline)"/>
+                  <text x="309" y="107" font-size="10" fill="var(--on-primary)" font-weight="700">RR3</text>
+
+                  <!-- Hull (保單精良船身) -->
+                  <path d="M 175 242 L 420 242 L 392 288 L 205 288 Z" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+                  <line x1="190" y1="258" x2="408" y2="258" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="297" y="278" font-size="13" fill="var(--on-primary)" font-weight="600" text-anchor="middle">投資型保險結構（可轉換・可調整）</text>
+
+                  <!-- Helm & Captain Indicator -->
+                  <g id="ship-captain-figure">
+                    <circle cx="205" cy="222" r="11" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+                    <line x1="205" y1="208" x2="205" y2="236" stroke="var(--secondary)" stroke-width="1.5"/>
+                    <line x1="191" y1="222" x2="219" y2="222" stroke="var(--secondary)" stroke-width="1.5"/>
+                    <circle cx="205" cy="222" r="3" fill="var(--primary)"/>
+                  </g>
+                </g>
+
+                <!-- Monthly Cashflow Wake Badges -->
+                <g id="ship-cashflow-wake">
+                  <rect x="65" y="325" width="138" height="26" rx="2" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.2"/>
+                  <text x="134" y="342" text-anchor="middle" font-size="11" fill="var(--secondary)" font-weight="600">月配息現金流護城河</text>
+                </g>
+
+                <!-- Interactive Hotspots (clickable nodes) -->
+                <g class="hotspot-group active" id="hs-ship-1" tabindex="0" role="button" aria-label="節點一：保單船身架構" onclick="selectShipHotspot(1)" onkeydown="handleHotspotKey(event, selectShipHotspot, 1)">
+                  <circle class="hotspot-badge" cx="297" cy="264" r="15" fill="var(--outline)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                  <text x="297" y="269" text-anchor="middle" font-size="13" fill="var(--on-primary)" font-weight="700">1</text>
+                </g>
+                <g class="hotspot-group" id="hs-ship-2" tabindex="0" role="button" aria-label="節點二：激進標的風暴" onclick="selectShipHotspot(2)" onkeydown="handleHotspotKey(event, selectShipHotspot, 2)">
+                  <circle class="hotspot-badge" cx="468" cy="272" r="15" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                  <text x="468" y="277" text-anchor="middle" font-size="13" fill="var(--on-primary)" font-weight="700">2</text>
+                </g>
+                <g class="hotspot-group" id="hs-ship-3" tabindex="0" role="button" aria-label="節點三：船長掌舵輪" onclick="selectShipHotspot(3)" onkeydown="handleHotspotKey(event, selectShipHotspot, 3)">
+                  <circle class="hotspot-badge" cx="205" cy="222" r="15" fill="var(--secondary)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                  <text x="205" y="227" text-anchor="middle" font-size="13" fill="var(--on-primary)" font-weight="700">3</text>
+                </g>
+                <g class="hotspot-group" id="hs-ship-4" tabindex="0" role="button" aria-label="節點四：動態轉換航道" onclick="selectShipHotspot(4)" onkeydown="handleHotspotKey(event, selectShipHotspot, 4)">
+                  <circle class="hotspot-badge" cx="475" cy="195" r="15" fill="var(--tertiary)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                  <text x="475" y="200" text-anchor="middle" font-size="13" fill="var(--on-primary)" font-weight="700">4</text>
+                </g>
+              </svg>
+              <div class="svg-caption">
+                <span>提示：點擊圖上編號節點或下方標籤，檢視各部位在風險控管中的角色。</span>
+                <span id="ship-status-readout" class="stamp-tag positive">目前模式：船長掌舵・航線穩定</span>
+              </div>
+            </div>
+
+            <div class="inspector-panel">
+              <div>
+                <div class="hotspot-nav" aria-label="航海圖節點選擇">
+                  <button type="button" class="hotspot-pill-btn active" id="pill-ship-1" onclick="selectShipHotspot(1)">1. 精良船身（保單工具）</button>
+                  <button type="button" class="hotspot-pill-btn" id="pill-ship-2" onclick="selectShipHotspot(2)">2. 外部風浪（激進波動）</button>
+                  <button type="button" class="hotspot-pill-btn" id="pill-ship-3" onclick="selectShipHotspot(3)">3. 舵輪掌舵（顧問追蹤）</button>
+                  <button type="button" class="hotspot-pill-btn" id="pill-ship-4" onclick="selectShipHotspot(4)">4. 航道修正（即時轉換）</button>
+                </div>
+                <h4 id="ship-info-title">1. 精良船身：投資型保險的本質是工具</h4>
+                <p id="ship-info-body" class="inspector-body">
+                  保單本身同時融合「壽險保障」與「投資收益」兩面風帆，並具備高度靈活性。它不是冷冰冰的賭桌，而是一艘設計精良、能依天候調整吃水與帆面的船隻。
+                </p>
+              </div>
+              <div id="ship-info-action" class="inspector-action">
+                把關關鍵：不要因害怕風浪而棄船不用，而是要為這艘船配置合適的風險等級與負責任的掌舵者。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: DATA DASHBOARD & RISK EXPLORER -->
+    <section id="sec-dashboard" class="narrative-section">
+      <div class="section-head">
+        <span class="section-kicker">第二章・關鍵模式與統計探索儀表板</span>
+        <h2>為什麼選擇 RR3 以下？解析「波動控制」與「現金流護城河」</h2>
+        <p class="section-summary">把高波動 ETF 與「RR3 以下控管型投資型保單」並列對照，探索風險等級光譜與月配息防禦機制。</p>
+      </div>
+
+      <!-- 4 Charter Statement KPI Cards -->
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="figure-label">核心風控界線</div>
+          <div class="figure-value">RR3 以下</div>
+          <div class="figure-delta positive">波動溫和・讓保戶安心入睡的防線</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">防禦性收益結構</div>
+          <div class="figure-value">每月穩定配息</div>
+          <div class="figure-delta positive">持續現金流入，構築財務護城河</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">保單最大結構優勢</div>
+          <div class="figure-value">三維度可調整</div>
+          <div class="figure-delta">市場波動・經濟循環・人生階段</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">風險控管員角色</div>
+          <div class="figure-value">守門員與設計師</div>
+          <div class="figure-delta">多想一步，代替客戶承擔追蹤責任</div>
+        </div>
+      </div>
+
+      <!-- Interactive RR1 - RR5 Spectrum Explorer -->
+      <div class="visual-plate">
+        <div class="plate-header">
+          <div class="plate-title-group">
+            <span class="stamp-tag">風險等級光譜探索</span>
+            <h3>RR1–RR5 風險報酬等級互動檢視</h3>
+          </div>
+          <span class="stamp-tag positive">原則堅持：客戶保單標的建議控制在 RR3 以下</span>
+        </div>
+
+        <div class="rr-grid" role="tablist" aria-label="風險等級選擇">
+          <button type="button" class="rr-tile safe-zone" id="rr-btn-1" onclick="selectRR(1)">
+            <span class="rr-code">RR1</span>
+            <span class="rr-name">保守型（低波動）</span>
+          </button>
+          <button type="button" class="rr-tile safe-zone" id="rr-btn-2" onclick="selectRR(2)">
+            <span class="rr-code">RR2</span>
+            <span class="rr-name">穩健保守型</span>
+          </button>
+          <button type="button" class="rr-tile safe-zone active" id="rr-btn-3" onclick="selectRR(3)">
+            <span class="rr-code">RR3</span>
+            <span class="rr-name">穩健平衡（控管上限）</span>
+          </button>
+          <button type="button" class="rr-tile caution-zone" id="rr-btn-4" onclick="selectRR(4)">
+            <span class="rr-code">RR4</span>
+            <span class="rr-name">成長積極（偏高波動）</span>
+          </button>
+          <button type="button" class="rr-tile caution-zone" id="rr-btn-5" onclick="selectRR(5)">
+            <span class="rr-code">RR5</span>
+            <span class="rr-name">高風險（賠錢印象主因）</span>
+          </button>
+        </div>
+
+        <div class="editorial-split" style="gap: var(--space-lg);">
+          <div class="inspector-panel">
+            <div>
+              <span id="rr-zone-badge" class="stamp-tag positive">安心入睡區間・建議控管範圍</span>
+              <h4 id="rr-detail-title">RR3 穩健平衡型：風險可控與月配息收益的最佳甜蜜點</h4>
+              <p id="rr-detail-desc" class="inspector-body">
+                將保單標的控制在 RR3 以下，代表波動相對溫和且具備良好收益支撐，能每月穩定提供現金配息，在追求穩健累積的同時，不讓夜間淨值起伏干擾生活品質。
+              </p>
+            </div>
+            <div id="rr-detail-note" class="inspector-action">
+              風控守門員筆記：當經濟循環過熱或市場波動加劇時，可將部分 RR3 標的即時轉換至 RR2 或 RR1 避險。
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="charter-table" aria-label="RR 等級對照參數">
+              <thead>
+                <tr>
+                  <th>評估維度</th>
+                  <th class="num">目前選定等級特徵</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>風險控管員建議</td>
+                  <td id="rr-tbl-advice" class="num">納入核心推薦上限</td>
+                </tr>
+                <tr>
+                  <td>模擬年化波動區間</td>
+                  <td id="rr-tbl-vol" class="num">約 5% – 8%（溫和可控）</td>
+                </tr>
+                <tr>
+                  <td>回檔壓力測試忍受度</td>
+                  <td id="rr-tbl-dd" class="num">高（易於透過配息緩衝）</td>
+                </tr>
+                <tr>
+                  <td>安心入睡指數</td>
+                  <td id="rr-tbl-sleep" class="num">88 / 100</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Chart.js Pattern Dashboard: 3 Archetypes over a Market Cycle -->
+      <div class="visual-plate">
+        <div class="plate-header">
+          <div class="plate-title-group">
+            <span class="stamp-tag navy">情境模式對照儀表板</span>
+            <h3>十年景氣循環模擬：三種投資行為的淨值與心理壓力軌跡</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="切換儀表板聚焦系列">
+            <button type="button" class="btn-secondary active" id="dash-btn-all" onclick="setDashFocus('all')">顯示三組完整對照</button>
+            <button type="button" class="btn-secondary" id="dash-btn-etf" onclick="setDashFocus('etf')">對照高波動 ETF</button>
+            <button type="button" class="btn-secondary" id="dash-btn-unmanaged" onclick="setDashFocus('unmanaged')">對照 RR5 無人把關</button>
+          </div>
+        </div>
+
+        <p class="section-summary" style="margin-top: 0;">
+          圖表以 100 作為期初基準淨值（模擬包含第 4–5 年市場回檔與第 7–8 年景氣轉換的情境模型）。觀察「RR3 以下控管＋第 4 年即時轉換標的」如何平緩下檔缺口，並維持現金流不中斷。
+        </p>
+
+        <div class="chart-box" style="min-height: 360px;">
+          <canvas id="dashboardPatternChart" aria-label="十年景氣循環模擬對照圖表"></canvas>
+        </div>
+
+        <div class="table-wrap">
+          <table class="charter-table" aria-label="高波動 ETF 與風控型投資型保單結構對照">
+            <thead>
+              <tr>
+                <th>比較面向</th>
+                <th>單純追逐高波動 ETF</th>
+                <th>RR5 激進保單（買了就放）</th>
+                <th>RR3 以下控管保單（有把關）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>風險係數定位</td>
+                <td>隨大盤或主題劇烈起伏</td>
+                <td>初始配置過高，超出負荷</td>
+                <td>嚴格控管於 RR3 以下</td>
+              </tr>
+              <tr>
+                <td>市場波動應對</td>
+                <td>每日承受本金大幅波動</td>
+                <td>無人追蹤，任憑波動吞蝕</td>
+                <td>可立馬轉換標的、修正策略</td>
+              </tr>
+              <tr>
+                <td>保障與傳承機能</td>
+                <td>無壽險保障機制</td>
+                <td>結構具備但價值易受損</td>
+                <td>融合保障與收益，雙重防護</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>現金流與心理感受</td>
+                <td>易受市場情緒追高殺低</td>
+                <td>形成「保單會賠錢」的陰影</td>
+                <td>月配息護城河，安心入睡</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bespoke Interactive SVG #2: Cashflow Moat & Defense Shield -->
+      <div class="card-wrapper">
+        <div class="visual-plate">
+          <div class="plate-header">
+            <div class="plate-title-group">
+              <span class="stamp-tag navy">互動視覺隱喻 02</span>
+              <h3>《現金流護城河與安心之盾》資產防禦剖面圖</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="模擬市場天候壓力">
+              <button type="button" class="btn-secondary active" id="moat-calm" onclick="setMoatWeather('calm')">平穩市場</button>
+              <button type="button" class="btn-secondary" id="moat-choppy" onclick="setMoatWeather('choppy')">景氣震盪</button>
+              <button type="button" class="btn-secondary" id="moat-storm" onclick="setMoatWeather('storm')">劇烈回檔衝擊</button>
+            </div>
+          </div>
+
+          <div class="plate-grid">
+            <div class="svg-stage">
+              <svg id="svg-moat" viewBox="0 0 680 370" role="img" aria-label="現金流護城河與資產防禦盾互動圖解">
+                <rect x="0" y="0" width="680" height="370" fill="var(--surface-container-low)"/>
+
+                <!-- Outer Market Volatility Arrows -->
+                <g id="moat-storm-arrows" class="svg-anim" opacity="0.35">
+                  <path d="M 30 95 L 145 140" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 3"/>
+                  <polygon points="145,140 132,139 138,129" fill="var(--error)"/>
+                  <path d="M 30 165 L 142 182" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 3"/>
+                  <polygon points="142,182 130,185 132,174" fill="var(--error)"/>
+                  <path d="M 30 235 L 145 222" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 3"/>
+                  <polygon points="145,222 134,228 133,217" fill="var(--error)"/>
+                  <text x="30" y="75" font-size="12" fill="var(--error)" font-weight="700">外部市場波動與景氣雜訊</text>
+                </g>
+
+                <!-- RR3 Shield Barrier -->
+                <g id="moat-shield-wall" class="svg-anim">
+                  <path d="M 162 85 L 210 105 L 210 245 Q 186 270 162 285 Z" fill="var(--primary)" opacity="0.92"/>
+                  <path d="M 162 85 L 210 105 L 210 245 Q 186 270 162 285 Z" fill="none" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="186" y="180" text-anchor="middle" font-size="12" fill="var(--on-primary)" font-weight="700" transform="rotate(-90, 186, 180)">RR3 風控防禦盾牌</text>
+                </g>
+
+                <!-- Cashflow Moat Water Channel -->
+                <g id="moat-water-channel">
+                  <rect x="225" y="255" width="420" height="62" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+                  <path d="M 225 275 Q 277 265 330 275 T 435 275 T 540 275 T 645 275" fill="none" stroke="var(--secondary)" stroke-width="2"/>
+                  <path d="M 225 295 Q 277 285 330 295 T 435 295 T 540 295 T 645 295" fill="none" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="6 4"/>
+                  <text x="435" y="310" text-anchor="middle" font-size="12" fill="var(--secondary)" font-weight="700">每月穩定配息 → 財務「現金流護城河」</text>
+                </g>
+
+                <!-- Central Citadel: Family Promise & Lifestyle -->
+                <g>
+                  <rect x="260" y="110" width="350" height="145" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+                  <rect x="260" y="110" width="350" height="10" fill="var(--outline)"/>
+                  <line x1="376" y1="120" x2="376" y2="255" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="493" y1="120" x2="493" y2="255" stroke="var(--outline-variant)" stroke-width="1"/>
+
+                  <text x="318" y="168" text-anchor="middle" font-size="13" fill="var(--primary)" font-weight="700">未來規劃</text>
+                  <text x="318" y="190" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">退休與長遠藍圖</text>
+
+                  <text x="435" y="168" text-anchor="middle" font-size="13" fill="var(--primary)" font-weight="700">家人承諾</text>
+                  <text x="435" y="190" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">壽險保障底氣</text>
+
+                  <text x="552" y="168" text-anchor="middle" font-size="13" fill="var(--primary)" font-weight="700">生活品質</text>
+                  <text x="552" y="190" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">安心入睡不焦慮</text>
+                </g>
+
+                <!-- Adjustment Gate -->
+                <g>
+                  <rect x="505" y="62" width="128" height="32" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="569" y="82" text-anchor="middle" font-size="11" fill="var(--primary)" font-weight="700">動態標的轉換閘門</text>
+                  <line x1="569" y1="94" x2="569" y2="110" stroke="var(--outline)" stroke-width="1.5"/>
+                </g>
+
+                <!-- Clickable Hotspots -->
+                <g class="hotspot-group active" id="hs-moat-1" tabindex="0" role="button" aria-label="防線一：RR3 防禦盾牌" onclick="selectMoatHotspot(1)" onkeydown="handleHotspotKey(event, selectMoatHotspot, 1)">
+                  <circle class="hotspot-badge" cx="186" cy="112" r="14" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                  <text x="186" y="117" text-anchor="middle" font-size="12" fill="var(--on-primary)" font-weight="700">A</text>
+                </g>
+                <g class="hotspot-group" id="hs-moat-2" tabindex="0" role="button" aria-label="防線二：現金流護城河" onclick="selectMoatHotspot(2)" onkeydown="handleHotspotKey(event, selectMoatHotspot, 2)">
+                  <circle class="hotspot-badge" cx="275" cy="285" r="14" fill="var(--secondary)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                  <text x="275" y="290" text-anchor="middle" font-size="12" fill="var(--on-primary)" font-weight="700">B</text>
+                </g>
+                <g class="hotspot-group" id="hs-moat-3" tabindex="0" role="button" aria-label="防線三：動態轉換閘門" onclick="selectMoatHotspot(3)" onkeydown="handleHotspotKey(event, selectMoatHotspot, 3)">
+                  <circle class="hotspot-badge" cx="505" cy="78" r="14" fill="var(--tertiary)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                  <text x="505" y="83" text-anchor="middle" font-size="12" fill="var(--on-primary)" font-weight="700">C</text>
+                </g>
+                <g class="hotspot-group" id="hs-moat-4" tabindex="0" role="button" aria-label="核心：財務背後的人生意義" onclick="selectMoatHotspot(4)" onkeydown="handleHotspotKey(event, selectMoatHotspot, 4)">
+                  <circle class="hotspot-badge" cx="435" cy="135" r="14" fill="var(--outline)" stroke="var(--surface-container-low)" stroke-width="2"/>
+                  <text x="435" y="140" text-anchor="middle" font-size="12" fill="var(--on-primary)" font-weight="700">D</text>
+                </g>
+              </svg>
+              <div class="svg-caption">
+                <span>上方按鈕可模擬不同市場天候壓力，點擊 A–D 探索各層防護意義。</span>
+                <span id="moat-weather-status" class="stamp-tag positive">環境狀態：平穩順風・護城河充沛</span>
+              </div>
+            </div>
+
+            <div class="inspector-panel">
+              <div>
+                <div class="hotspot-nav" aria-label="護城河圖層選擇">
+                  <button type="button" class="hotspot-pill-btn active" id="pill-moat-1" onclick="selectMoatHotspot(1)">A. RR3 資產盾牌</button>
+                  <button type="button" class="hotspot-pill-btn" id="pill-moat-2" onclick="selectMoatHotspot(2)">B. 月配息護城河</button>
+                  <button type="button" class="hotspot-pill-btn" id="pill-moat-3" onclick="selectMoatHotspot(3)">C. 動態轉換閘門</button>
+                  <button type="button" class="hotspot-pill-btn" id="pill-moat-4" onclick="selectMoatHotspot(4)">D. 核心生活承諾</button>
+                </div>
+                <h4 id="moat-info-title">A. RR3 資產盾牌：先守住下檔，才談長期成長</h4>
+                <p id="moat-info-body" class="inspector-body">
+                  將標的風險嚴格限制在 RR3 以下，就像在核心資產外圍築起一道厚實石牆。面對市場短期劇烈修正時，能避免本金出現難以回復的深淵，給予保戶繼續持有的底氣。
+                </p>
+              </div>
+              <div id="moat-info-action" class="inspector-action">
+                核心心法：與其追逐會讓人失眠的紙上高報酬，不如選擇風險更低、具主動防衛力的穩健結構。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: INTERACTIVE SCENARIO CALCULATOR -->
+    <section id="sec-calculator" class="narrative-section">
+      <div class="section-head">
+        <span class="section-kicker">第三章・互動式現金流與風險把關試算機</span>
+        <h2>測試不同情境：有把關的「月配息護城河」與無人把關的長期差距</h2>
+        <p class="section-summary">調整投入資產、風險等級、市場壓力情境與「風險控管員把關」開關，即時計算每月現金流與長期帳戶價值差異。</p>
+      </div>
+
+      <!-- Preset Quick Scenarios -->
+      <div class="btn-row" role="group" aria-label="快速套用預設情境">
+        <span class="figure-label" style="margin: 0 var(--space-sm) 0 0;">快速情境預設：</span>
+        <button type="button" class="btn-secondary" onclick="applyCalcPreset('steady')">情境 1：RR3 穩健護城河（建議）</button>
+        <button type="button" class="btn-secondary" onclick="applyCalcPreset('aggressive_unmanaged')">情境 2：RR5 激進無人把關</button>
+        <button type="button" class="btn-secondary" onclick="applyCalcPreset('etf_compare')">情境 3：高波動 ETF 單純持有</button>
+        <button type="button" class="btn-secondary" onclick="applyCalcPreset('legacy')">情境 4：800萬 傳承長期規劃</button>
+      </div>
+
+      <div class="calc-layout">
+        <!-- Left: Inputs -->
+        <div class="calc-controls">
+          <div class="field-group">
+            <label for="calc-capital-num" class="field-label">
+              <span>投入資產規模（新台幣萬元）</span>
+              <span class="field-hint">50 – 3,000 萬</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="calc-capital-slider" min="50" max="3000" step="10" value="300" aria-label="投入資產規模滑桿" oninput="syncCapitalFromSlider(this.value)">
+              <input type="number" id="calc-capital-num" min="50" max="3000" step="10" value="300" oninput="syncCapitalFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="calc-strategy" class="field-label">
+              <span>標的配置風險策略</span>
+              <span class="field-hint">風控核心變數</span>
+            </label>
+            <select id="calc-strategy" onchange="onCalcInputChange()">
+              <option value="rr2">RR2 保守防禦配置（年化波動約 4%）</option>
+              <option value="rr3" selected>RR3 穩健控管配置（建議上限，波動約 6.5%）</option>
+              <option value="rr5">RR5 激進配置（風險係數過高，波動約 18%）</option>
+              <option value="etf">高波動大盤/主題 ETF 對照（波動約 20%）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="calc-yield-num" class="field-label">
+              <span>目標年化配息／現金流率（%）</span>
+              <span class="field-hint">2.0% – 8.0%</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="calc-yield-slider" min="2.0" max="8.0" step="0.2" value="5.2" aria-label="目標年化配息率滑桿" oninput="syncYieldFromSlider(this.value)">
+              <input type="number" id="calc-yield-num" min="2.0" max="8.0" step="0.2" value="5.2" oninput="syncYieldFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="calc-years-num" class="field-label">
+              <span>規劃持有與陪伴年期（年）</span>
+              <span class="field-hint">5 – 30 年</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="calc-years-slider" min="5" max="30" step="1" value="15" aria-label="規劃持有年期滑桿" oninput="syncYearsFromSlider(this.value)">
+              <input type="number" id="calc-years-num" min="5" max="30" step="1" value="15" oninput="syncYearsFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="calc-scenario" class="field-label">
+              <span>景氣循環與壓力情境</span>
+              <span class="field-hint">測試抗波動韌性</span>
+            </label>
+            <select id="calc-scenario" onchange="onCalcInputChange()">
+              <option value="normal">平穩溫和成長循環</option>
+              <option value="volatile" selected>多空震盪盤整（多次景氣轉折）</option>
+              <option value="crash">週期性深幅回檔（-25% 壓力測試）</option>
+            </select>
+          </div>
+
+          <!-- Active Stewardship Toggle -->
+          <div class="field-group">
+            <span class="field-label"><span>風險控管員「持續追蹤與動態轉換」</span></span>
+            <button type="button" id="btn-steward-toggle" class="toggle-card active" role="switch" aria-checked="true" onclick="toggleStewardship()">
+              <div style="text-align: left;">
+                <div id="steward-toggle-title" style="font-weight: 600; color: var(--secondary);">已啟用：有人為你把關</div>
+                <div id="steward-toggle-sub" style="font-size: var(--label-size); color: var(--on-surface-variant);">遇波動即時轉換標的，避開深跌吞蝕</div>
+              </div>
+              <div class="toggle-switch" aria-hidden="true">
+                <div class="toggle-knob"></div>
+              </div>
+            </button>
+          </div>
+
+          <div id="calc-error-msg" class="inline-status" role="status"></div>
+        </div>
+
+        <!-- Right: Outputs & Chart -->
+        <div class="calc-outputs">
+          <div class="kpi-grid">
+            <div class="figure-card">
+              <div class="figure-label">預估每月現金流（月配息護城河）</div>
+              <div id="out-monthly-cash" class="figure-value">NT$ 13,000</div>
+              <div id="out-monthly-note" class="figure-delta positive">每年穩定約 NT$ 15.6 萬現金流入</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">期滿模擬總價值（含累計領息）</div>
+              <div id="out-total-wealth" class="figure-value">NT$ 518 萬</div>
+              <div id="out-steward-diff" class="figure-delta positive">較「買了就放」多守住 +NT$ 74 萬</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">模擬最大回檔（風險壓力指標）</div>
+              <div id="out-max-dd" class="figure-value">-7.2%</div>
+              <div id="out-sleep-index" class="figure-delta positive">安心入睡評級：優（波動溫和可控）</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">期間累計領息總額</div>
+              <div id="out-cum-yield" class="figure-value">NT$ 234 萬</div>
+              <div id="out-yield-share" class="figure-delta">佔投入本金 78% 現金流回收</div>
+            </div>
+          </div>
+
+          <div class="visual-plate" style="padding: var(--space-md) var(--space-lg);">
+            <div class="plate-header" style="padding-bottom: var(--space-sm);">
+              <div class="plate-title-group">
+                <span class="stamp-tag navy">情境軌跡對照</span>
+                <h3>「有風控把關」vs「無人把關（買了就放）」模擬曲線</h3>
+              </div>
+            </div>
+            <div class="chart-box" style="min-height: 310px;">
+              <canvas id="calcTrajectoryChart" aria-label="投資型保單把關與未把關長期模擬曲線"></canvas>
+            </div>
+            <div id="calc-narrative-verdict" class="inspector-action">
+              試算診斷：在「RR3 穩健控管」並啟用把關的條件下，即使經歷多空震盪，顧問於景氣轉折啟動標的轉換，使最大回檔收斂至 -7.2%，同時維持穩定的月配息護城河。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: BRIDGE ILLUSTRATION & LIFECYCLE TRACKER -->
+    <section id="sec-bridge" class="narrative-section">
+      <div class="section-head">
+        <span class="section-kicker">第四章・長期陪伴與動態調整追蹤器</span>
+        <h2>一座連接今天與未來的橋：全生涯配置與個人把關紀錄</h2>
+        <p class="section-summary">財務不只是數字，它背後藏著對未來的規劃、對家人的承諾與生活品質。點擊橋樑拱門探索生涯階段，並紀錄你的把關檢核。</p>
+      </div>
+
+      <!-- Bespoke Interactive SVG #3: The Bridge Between Today & Future -->
+      <div class="card-wrapper">
+        <div class="visual-plate">
+          <div class="plate-header">
+            <div class="plate-title-group">
+              <span class="stamp-tag navy">互動視覺隱喻 03</span>
+              <h3>《連接今天與未來的橋》全生涯三大目標與調整機制</h3>
+            </div>
+            <span class="stamp-tag">點擊三個橋拱，檢視對應的動態調整策略</span>
+          </div>
+
+          <div class="plate-grid">
+            <div class="svg-stage">
+              <svg id="svg-bridge" viewBox="0 0 680 340" role="img" aria-label="連接今天與未來的橋三大生涯階段互動圖解">
+                <rect x="0" y="0" width="680" height="340" fill="var(--surface-container-low)"/>
+
+                <!-- Horizon & River -->
+                <rect x="0" y="255" width="680" height="85" fill="var(--primary-container)" opacity="0.6"/>
+                <line x1="0" y1="255" x2="680" y2="255" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="340" y="302" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">時間之河・經濟循環與市場變動</text>
+
+                <!-- Bridge Deck -->
+                <rect x="40" y="135" width="600" height="14" fill="var(--primary)"/>
+                <line x1="40" y1="135" x2="640" y2="135" stroke="var(--outline)" stroke-width="2.5"/>
+
+                <!-- Left & Right Piers -->
+                <rect x="36" y="135" width="24" height="120" fill="var(--primary)"/>
+                <rect x="620" y="135" width="24" height="120" fill="var(--primary)"/>
+                <text x="48" y="122" text-anchor="middle" font-size="12" fill="var(--primary)" font-weight="700">今天</text>
+                <text x="632" y="122" text-anchor="middle" font-size="12" fill="var(--secondary)" font-weight="700">未來彼岸</text>
+
+                <!-- Three Arches -->
+                <g class="hotspot-group active" id="hs-bridge-1" tabindex="0" role="button" aria-label="階段一：安心致富與積累" onclick="selectBridgeStage(1)" onkeydown="handleHotspotKey(event, selectBridgeStage, 1)">
+                  <path id="arch-path-1" d="M 70 255 L 70 190 Q 150 148 230 190 L 230 255" fill="var(--secondary-container)" stroke="var(--primary)" stroke-width="2"/>
+                  <text x="150" y="205" text-anchor="middle" font-size="13" fill="var(--primary)" font-weight="700">01 安心致富</text>
+                  <text x="150" y="225" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">市場波動・轉換標的</text>
+                </g>
+
+                <g class="hotspot-group" id="hs-bridge-2" tabindex="0" role="button" aria-label="階段二：退休規劃" onclick="selectBridgeStage(2)" onkeydown="handleHotspotKey(event, selectBridgeStage, 2)">
+                  <path id="arch-path-2" d="M 260 255 L 260 190 Q 340 148 420 190 L 420 255" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="340" y="205" text-anchor="middle" font-size="13" fill="var(--primary)" font-weight="700">02 退休規劃</text>
+                  <text x="340" y="225" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">景氣循環・修正策略</text>
+                </g>
+
+                <g class="hotspot-group" id="hs-bridge-3" tabindex="0" role="button" aria-label="階段三：積累傳承" onclick="selectBridgeStage(3)" onkeydown="handleHotspotKey(event, selectBridgeStage, 3)">
+                  <path id="arch-path-3" d="M 450 255 L 450 190 Q 530 148 610 190 L 610 255" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="530" y="205" text-anchor="middle" font-size="13" fill="var(--primary)" font-weight="700">03 積累傳承</text>
+                  <text x="530" y="225" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">人生階段・重組配置</text>
+                </g>
+
+                <!-- Pillars -->
+                <rect x="234" y="149" width="22" height="106" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1"/>
+                <rect x="424" y="149" width="22" height="106" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1"/>
+
+                <!-- Top Flexibility Callout -->
+                <text x="150" y="92" text-anchor="middle" font-size="11" fill="var(--tertiary)" font-weight="600">科學化策略</text>
+                <text x="340" y="92" text-anchor="middle" font-size="11" fill="var(--tertiary)" font-weight="600">動態風險控管</text>
+                <text x="530" y="92" text-anchor="middle" font-size="11" fill="var(--tertiary)" font-weight="600">長期顧問陪伴</text>
+                <line x1="150" y1="100" x2="150" y2="135" stroke="var(--outline-variant)" stroke-width="1.2"/>
+                <line x1="340" y1="100" x2="340" y2="135" stroke="var(--outline-variant)" stroke-width="1.2"/>
+                <line x1="530" y1="100" x2="530" y2="135" stroke="var(--outline-variant)" stroke-width="1.2"/>
+              </svg>
+              <div class="svg-caption">
+                <span>理財不是一夜致富的賭局，而是一次次審慎抉擇堆疊的成果。</span>
+                <span id="bridge-stage-tag" class="stamp-tag navy">第一拱：安心致富與積累</span>
+              </div>
+            </div>
+
+            <div class="inspector-panel">
+              <div>
+                <div class="hotspot-nav" aria-label="橋樑階段選擇">
+                  <button type="button" class="hotspot-pill-btn active" id="pill-bridge-1" onclick="selectBridgeStage(1)">01 安心致富</button>
+                  <button type="button" class="hotspot-pill-btn" id="pill-bridge-2" onclick="selectBridgeStage(2)">02 退休規劃</button>
+                  <button type="button" class="hotspot-pill-btn" id="pill-bridge-3" onclick="selectBridgeStage(3)">03 積累傳承</button>
+                </div>
+                <h4 id="bridge-info-title">第一拱・安心致富：在市場波動時即時轉換標的</h4>
+                <p id="bridge-info-body" class="inspector-body">
+                  在財富累積初期，許多投資人容易被高報酬誘惑而承受過高風險。透過顧問把關與 RR3 以下的紀律配置，當市場劇烈波動時立即啟動標的轉換，才能守住本金並穩步前行。
+                </p>
+              </div>
+              <div id="bridge-info-action" class="inspector-action">
+                核心彈性：市場有波動時「標的可以立馬轉換」，免於獨自面對市場恐慌而做出錯誤決策。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Stewardship Checklist & Adjustment Log (Persisted via notebookAppApi) -->
+      <div class="tracker-grid">
+        <div class="visual-plate" style="padding: var(--space-lg);">
+          <div class="plate-header" style="padding-bottom: var(--space-sm);">
+            <div class="plate-title-group">
+              <span class="stamp-tag positive">互動式追蹤工具</span>
+              <h3>自我保單風控把關檢核清單</h3>
+            </div>
+            <span id="checklist-progress-badge" class="stamp-tag navy">已完成 0 / 6 項</span>
+          </div>
+
+          <div class="field-group">
+            <label for="tracker-lifestage" class="field-label">
+              <span>目前所處人生階段</span>
+              <span class="field-hint">隨階段重組配置</span>
+            </label>
+            <select id="tracker-lifestage" onchange="onTrackerStageChange(this.value)">
+              <option value="accumulation">年輕積累期（建立穩健現金流起點）</option>
+              <option value="family">成家責任期（強化家人保障與抗波動護城河）</option>
+              <option value="retirement">壯年退休規劃期（RR3 以下鎖定穩定月配息）</option>
+              <option value="legacy">成熟積累傳承期（資產保全與跨代傳承安排）</option>
+            </select>
+          </div>
+
+          <div id="checklist-container" style="display: grid; gap: var(--space-sm);">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="visual-plate" style="padding: var(--space-lg);">
+          <div class="plate-header" style="padding-bottom: var(--space-sm);">
+            <div class="plate-title-group">
+              <span class="stamp-tag">動態調整紀錄本</span>
+              <h3>顧問檢視與配置調整日誌</h3>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" onclick="exportStewardshipCSV()" style="min-height: 44px; padding: var(--space-xs) var(--space-sm); font-size: var(--label-size);">
+                <i data-lucide="download" aria-hidden="true" width="14" height="14"></i>
+                匯出 CSV
+              </button>
+              <button type="button" id="btn-reset-tracker" class="btn-danger-outline" data-armed="false" onclick="resetTracker(this)" style="min-height: 44px; padding: var(--space-xs) var(--space-sm); font-size: var(--label-size);">
+                <i data-lucide="rotate-ccw" aria-hidden="true" width="14" height="14"></i>
+                <span id="reset-tracker-label">重設紀錄</span>
+              </button>
+            </div>
+          </div>
+
+          <form onsubmit="addAdjustmentLog(event)" style="display: grid; gap: var(--space-sm);">
+            <div class="form-row-end">
+              <div class="field-group">
+                <label for="log-trigger" class="field-label"><span>調整觸發原因</span></label>
+                <select id="log-trigger">
+                  <option value="市場波動・標的轉換">市場波動・標的轉換</option>
+                  <option value="景氣循環・策略修正">景氣循環・策略修正</option>
+                  <option value="人生階段・配置重組">人生階段・配置重組</option>
+                  <option value="定期檢視・風控確認">定期檢視・風控確認</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="log-note" class="field-label"><span>把關備忘或顧問討論重點</span></label>
+                <input type="text" id="log-note" maxlength="120" placeholder="例如：將部分高波動標的轉入 RR2 債券配息型">
+              </div>
+              <button type="submit" class="btn-primary">新增紀錄</button>
+            </div>
+            <div id="log-form-status" class="inline-status" role="status"></div>
+          </form>
+
+          <div id="log-list-container" class="log-list">
+            <!-- Empty state or populated entries rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="charter-footer">
+      <div class="editorial-split" style="gap: var(--space-lg);">
+        <div>
+          <strong style="color: var(--primary);">資料來源與說明</strong>
+          <p style="margin: var(--space-xs) 0 0;">
+            本互動指南之核心論述、三大成因分析、RR3 以下風險控管原則、「現金流護城河」概念與財務顧問三維角色，均整理自專論《到底是保單錯了，還是沒人為你把關？》。儀表板中之十年模擬軌跡與試算機數值為依據上述風控邏輯所建構之教學模擬模型，實際商品條款、費用與投資表現仍應依個別保單契約及投資人風險屬性評估為準。
+          </p>
+        </div>
+        <div>
+          <strong style="color: var(--primary);">核心結語</strong>
+          <p style="margin: var(--space-xs) 0 0;">
+            最好的理財方式，不是追求暴利，而是用現代科學化的策略與長期陪伴，幫你實現「退休規劃」、「安心致富」與「積累傳承」。
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       1. STATE & CONSTANTS (Template literals for safety)
+       ========================================================================= */
+    const CHECKLIST_ITEMS = [
+      { id: `chk-rr3`, text: `確認目前保單投資標的風險報酬等級皆控制在 RR3 以下` },
+      { id: `chk-moat`, text: `檢視每月配息金額與頻率，確認是否形成穩定的現金流護城河` },
+      { id: `chk-trigger`, text: `與顧問約定市場波動時的標的轉換紀律，避免「買了就放」` },
+      { id: `chk-cycle`, text: `當總體經濟循環改變時，主動啟動策略修正檢視` },
+      { id: `chk-protect`, text: `確認保單內的壽險保障額度符合目前對家人的承諾` },
+      { id: `chk-stage`, text: `依據目前人生階段（致富／退休／傳承）完成最新配置評估` }
+    ];
+
+    const SHIP_HOTSPOTS = {
+      1: {
+        title: `1. 精良船身：投資型保險的本質是工具`,
+        body: `保單本身同時融合「壽險保障」與「投資收益」兩面風帆，並具備高度靈活性。它不是冷冰冰的賭桌，而是一艘設計精良、能依天候調整吃水與帆面的船隻。`,
+        action: `把關關鍵：不要因害怕風浪而棄船不用，而是要為這艘船配置合適的風險等級與負責任的掌舵者。`
+      },
+      2: {
+        title: `2. 外部風浪：激進標的與無人理會的波動`,
+        body: `多數保單之所以留下「會賠錢」的印象，正是因為起初選擇了過於激進的高風險標的（RR4–RR5），且在市場劇烈震盪時任憑波動吞蝕帳戶價值。`,
+        action: `把關關鍵：拒絕把需要風控的資產暴露在過度震盪中，守住「安心入睡」的波動邊界。`
+      },
+      3: {
+        title: `3. 舵輪掌舵：財務顧問是你的風險守門員`,
+        body: `財務顧問的價值從來不只是賣商品，而是作為財富計畫設計師、風險守門員與心理支持者。在你最需要提醒與決定的時刻，多想一步、少走彎路。`,
+        action: `把關關鍵：選擇具備風控思維、願意持續追蹤與長期陪伴的顧問，比盲目避開某類產品更重要。`
+      },
+      4: {
+        title: `4. 航道修正：市場轉折時的即時轉換優勢`,
+        body: `投資型保險最大的結構優勢在於「可調整」：市場有波動時標的可以立馬轉換；經濟循環改變時策略可以修正；人生階段不同時配置可以重組。`,
+        action: `把關關鍵：善用保單內建的轉換彈性，讓船隻在景氣逆風前提前轉舵，平穩駛向彼岸。`
+      }
+    };
+
+    const RR_PROFILES = {
+      1: {
+        badge: `安心入睡區間・極低波動防禦`,
+        badgeClass: `positive`,
+        title: `RR1 保守型：本金防禦優先的避風港`,
+        desc: `以貨幣市場或極高評等短期防禦工具為主，波動極微。適合在市場出現重大系統性風險時作為「暫時停泊與轉換避險」的資金池。`,
+        note: `風控守門員筆記：當市場恐慌蔓延時，把部位暫時轉入 RR1 可有效鎖住既有戰果，等待下一波安全進場點。`,
+        advice: `納入（避險停泊層）`,
+        vol: `約 1.5% – 3.0%（極低）`,
+        dd: `極高（幾乎不受股市衝擊）`,
+        sleep: `96 / 100`
+      },
+      2: {
+        badge: `安心入睡區間・穩健防禦核心`,
+        badgeClass: `positive`,
+        title: `RR2 穩健保守型：防禦與收益兼顧的壓艙石`,
+        desc: `波動溫和且具備良好債息支撐，適合納入退休準備期或保守型保戶的核心配置，讓每月配息穩穩入帳，不受單日大盤漲跌干擾。`,
+        note: `風控守門員筆記：RR2 常與 RR3 搭配組成雙層護城河，強化下檔支撐力。`,
+        advice: `納入（核心穩健層）`,
+        vol: `約 3.0% – 5.0%（溫和）`,
+        dd: `高（具強健利息緩衝）`,
+        sleep: `92 / 100`
+      },
+      3: {
+        badge: `安心入睡區間・建議控管上限`,
+        badgeClass: `positive`,
+        title: `RR3 穩健平衡型：風險可控與月配息收益的最佳甜蜜點`,
+        desc: `將保單標的嚴格控制在 RR3 以下，代表風險可控、波動相對溫和且收益穩定，讓你能每月持續收到配息，形成一個財務上的「現金流護城河」。`,
+        note: `風控守門員筆記：這是自我要求下的最高風險上限，能在收益與心理安定感之間取得成熟平衡。`,
+        advice: `核心推薦上限（RR3 以下）`,
+        vol: `約 5.0% – 8.0%（溫和可控）`,
+        dd: `高（易於透過配息與轉換緩衝）`,
+        sleep: `88 / 100`
+      },
+      4: {
+        badge: `偏高波動警戒區・超出建議上限`,
+        badgeClass: `error`,
+        title: `RR4 成長積極型：淨值起伏顯著放大`,
+        desc: `多數包含高比重股票或單一區域市場風險。若沒有專人緊密盯盤與嚴格停利停損紀律，遇到景氣循環反轉時，帳戶可能出現令人焦慮的回檔。`,
+        note: `風控守門員筆記：若想參與高波動成長，需審慎評估是否放在保單核心，以免破壞「安心致富」初衷。`,
+        advice: `不建議作為保單主要配置`,
+        vol: `約 12% – 16%（顯著起伏）`,
+        dd: `中低（回檔易動搖長期持有信心）`,
+        sleep: `58 / 100`
+      },
+      5: {
+        badge: `高波動警戒區・「賠錢印象」的主要來源`,
+        badgeClass: `error`,
+        title: `RR5 高風險型：大起大落如賭桌，違背保單穩健初衷`,
+        desc: `高度集中或高波動市場標的。過去許多投資型保單之所以「賠錢」，正是因為一開始就誤配了 RR5 標的，加上「買了就放」無人追蹤，使價值遭波動嚴重吞蝕。`,
+        note: `風控守門員筆記：財富不該是一夜致富的賭局。避開 RR5，才能真正發揮保單「長期守護」的價值。`,
+        advice: `明確排除於保單配置之外`,
+        vol: `約 18% – 26% 以上（劇烈波動）`,
+        dd: `低（深跌後極難靠單純持有回本）`,
+        sleep: `32 / 100`
+      }
+    };
+
+    const MOAT_HOTSPOTS = {
+      1: {
+        title: `A. RR3 資產盾牌：先守住下檔，才談長期成長`,
+        body: `將標的風險嚴格限制在 RR3 以下，就像在核心資產外圍築起一道厚實石牆。面對市場短期劇烈修正時，能避免本金出現難以回復的深淵，給予保戶繼續持有的底氣。`,
+        action: `核心心法：與其追逐會讓人失眠的紙上高報酬，不如選擇風險更低、具主動防衛力的穩健結構。`
+      },
+      2: {
+        title: `B. 月配息護城河：持續流入的財務安全感`,
+        body: `每月穩定領取的配息，不只是數字上的報酬，更是家庭日常現金流的護城河。當股市大跌讓人焦慮時，持續入帳的月配息能穩定軍心，讓你不必在低點被迫賣出資產。`,
+        action: `核心心法：用「可預期、可支配的月現金流」取代每天猜測股價漲跌的心理消耗。`
+      },
+      3: {
+        title: `C. 動態轉換閘門：在景氣轉彎前主動調整`,
+        body: `不像單純買進並死守單一商品，投資型保單在市場波動與經濟循環改變時，可以立即開啟轉換閘門、切換防禦性標的，把外部衝擊降到最低。`,
+        action: `核心心法：工具本身具有極佳彈性，關鍵在於有沒有一位盡責的守門員幫你按時開關閘門。`
+      },
+      4: {
+        title: `D. 核心生活承諾：財務背後的溫度與底氣`,
+        body: `財務規劃不只是冰冷的報酬率百分比，它背後承載著你對未來的想像、對家人的責任承諾，以及對退休生活品質的期待。`,
+        action: `核心心法：投資型保單融合保障與收益，讓你在不確定的時代裡多一層安心保障。`
+      }
+    };
+
+    const BRIDGE_STAGES = {
+      1: {
+        tag: `第一拱：安心致富與積累`,
+        title: `第一拱・安心致富：在市場波動時即時轉換標的`,
+        body: `在財富累積初期，許多投資人容易被高報酬誘惑而承受過高風險。透過顧問把關與 RR3 以下的紀律配置，當市場劇烈波動時立即啟動標的轉換，才能守住本金並穩步前行。`,
+        action: `核心彈性：市場有波動時「標的可以立馬轉換」，免於獨自面對市場恐慌而做出錯誤決策。`
+      },
+      2: {
+        tag: `第二拱：壯年退休規劃`,
+        title: `第二拱・退休規劃：當經濟循環改變時修正策略`,
+        body: `步入中年與退休準備期，最重要的是將積累的資產轉化為可靠的每月現金流護城河。顧問會隨總體經濟循環與利率環境變化修正配息與防禦策略，確保退休金流穩健不斷鏈。`,
+        action: `核心彈性：經濟循環改變時「策略可以修正」，為即將到來的退休生活打造安穩底氣。`
+      },
+      3: {
+        tag: `第三拱：成熟積累傳承`,
+        title: `第三拱・積累傳承：依人生階段重組保障與配置`,
+        body: `在資產成熟與守護家人的階段，投資型保單融合壽險保障與資產收益的雙重特質更顯珍貴。透過重組配置比例，讓資產穩健保全，把對家人的愛與承諾順利傳承。`,
+        action: `核心彈性：人生階段不同時「配置可以重組」，讓保單成為陪伴一輩子的長期夥伴。`
+      }
+    };
+
+    /* Persisted App State */
+    let appState = {
+      capital: 300,
+      strategy: `rr3`,
+      yieldRate: 5.2,
+      years: 15,
+      scenario: `volatile`,
+      stewardship: true,
+      lifeStage: `retirement`,
+      checkedIds: [],
+      logs: []
+    };
+
+    let dashFocus = `all`;
+    let dashboardChart = null;
+    let calcChart = null;
+
+    /* =========================================================================
+       2. CSS TOKEN READER FOR CHARTS (No inline hex in JS!)
+       ========================================================================= */
+    function getToken(name) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name);
+      return val ? val.trim() : ``;
+    }
+
+    /* =========================================================================
+       3. NAVIGATION & SCROLL HELPERS
+       ========================================================================= */
+    function scrollToSection(id, btn) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      const links = document.querySelectorAll(`.toc-link`);
+      links.forEach(function (el) { el.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+    }
+
+    function handleHotspotKey(evt, fn, arg) {
+      if (evt.key === `Enter` || evt.key === ` `) {
+        evt.preventDefault();
+        fn(arg);
+      }
+    }
+
+    /* =========================================================================
+       4. SVG #1: SHIP & CAPTAIN'S HELM INTERACTIONS
+       ========================================================================= */
+    function setShipMode(mode) {
+      const btnUn = document.getElementById(`btn-ship-unmanaged`);
+      const btnGu = document.getElementById(`btn-ship-guided`);
+      const vessel = document.getElementById(`ship-vessel`);
+      const needle = document.getElementById(`ship-compass-needle`);
+      const idealPath = document.getElementById(`ship-course-ideal`);
+      const driftPath = document.getElementById(`ship-course-drift`);
+      const wavesBack = document.getElementById(`ship-waves-back`);
+      const captain = document.getElementById(`ship-captain-figure`);
+      const wake = document.getElementById(`ship-cashflow-wake`);
+      const readout = document.getElementById(`ship-status-readout`);
+
+      if (mode === `unmanaged`) {
+        if (btnUn) btnUn.classList.add(`active`);
+        if (btnGu) btnGu.classList.remove(`active`);
+        if (vessel) vessel.style.transform = `rotate(9deg) translateY(10px)`;
+        if (needle) needle.style.transform = `rotate(52deg)`;
+        if (idealPath) idealPath.setAttribute(`opacity`, `0.25`);
+        if (driftPath) driftPath.setAttribute(`opacity`, `0.95`);
+        if (wavesBack) wavesBack.setAttribute(`d`, `M 0 285 Q 55 245 110 285 T 220 285 T 330 285 T 440 285 T 550 285 T 680 285 L 680 390 L 0 390 Z`);
+        if (captain) captain.setAttribute(`opacity`, `0.15`);
+        if (wake) wake.setAttribute(`opacity`, `0.25`);
+        if (readout) {
+          readout.textContent = `目前模式：無人掌舵・偏離航道與波動吞蝕`;
+          readout.className = `stamp-tag error`;
+        }
+      } else {
+        if (btnGu) btnGu.classList.add(`active`);
+        if (btnUn) btnUn.classList.remove(`active`);
+        if (vessel) vessel.style.transform = `rotate(0deg) translateY(0px)`;
+        if (needle) needle.style.transform = `rotate(0deg)`;
+        if (idealPath) idealPath.setAttribute(`opacity`, `1`);
+        if (driftPath) driftPath.setAttribute(`opacity`, `0.2`);
+        if (wavesBack) wavesBack.setAttribute(`d`, `M 0 285 Q 85 268 170 285 T 340 285 T 510 285 T 680 285 L 680 390 L 0 390 Z`);
+        if (captain) captain.setAttribute(`opacity`, `1`);
+        if (wake) wake.setAttribute(`opacity`, `1`);
+        if (readout) {
+          readout.textContent = `目前模式：船長掌舵・航線穩定`;
+          readout.className = `stamp-tag positive`;
+        }
+      }
+    }
+
+    function selectShipHotspot(idx) {
+      for (let i = 1; i <= 4; i++) {
+        const hs = document.getElementById(`hs-ship-${i}`);
+        const pill = document.getElementById(`pill-ship-${i}`);
+        if (hs) hs.classList.toggle(`active`, i === idx);
+        if (pill) pill.classList.toggle(`active`, i === idx);
+      }
+      const data = SHIP_HOTSPOTS[idx];
+      if (!data) return;
+      const t = document.getElementById(`ship-info-title`);
+      const b = document.getElementById(`ship-info-body`);
+      const a = document.getElementById(`ship-info-action`);
+      if (t) t.textContent = data.title;
+      if (b) b.textContent = data.body;
+      if (a) a.textContent = data.action;
+    }
+
+    /* =========================================================================
+       5. CHAPTER 2: RR1-RR5 EXPLORER + DASHBOARD CHART + MOAT SVG
+       ========================================================================= */
+    function selectRR(level) {
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById(`rr-btn-${i}`);
+        if (btn) btn.classList.toggle(`active`, i === level);
+      }
+      const p = RR_PROFILES[level];
+      if (!p) return;
+
+      const badge = document.getElementById(`rr-zone-badge`);
+      if (badge) {
+        badge.textContent = p.badge;
+        badge.className = `stamp-tag ${p.badgeClass}`;
+      }
+      const title = document.getElementById(`rr-detail-title`);
+      const desc = document.getElementById(`rr-detail-desc`);
+      const note = document.getElementById(`rr-detail-note`);
+      const adv = document.getElementById(`rr-tbl-advice`);
+      const vol = document.getElementById(`rr-tbl-vol`);
+      const dd = document.getElementById(`rr-tbl-dd`);
+      const slp = document.getElementById(`rr-tbl-sleep`);
+
+      if (title) title.textContent = p.title;
+      if (desc) desc.textContent = p.desc;
+      if (note) note.textContent = p.note;
+      if (adv) adv.textContent = p.advice;
+      if (vol) vol.textContent = p.vol;
+      if (dd) dd.textContent = p.dd;
+      if (slp) slp.textContent = p.sleep;
+    }
+
+    function setDashFocus(mode) {
+      dashFocus = mode;
+      const bAll = document.getElementById(`dash-btn-all`);
+      const bEtf = document.getElementById(`dash-btn-etf`);
+      const bUn = document.getElementById(`dash-btn-unmanaged`);
+      if (bAll) bAll.classList.toggle(`active`, mode === `all`);
+      if (bEtf) bEtf.classList.toggle(`active`, mode === `etf`);
+      if (bUn) bUn.classList.toggle(`active`, mode === `unmanaged`);
+      renderDashboardChart();
+    }
+
+    function renderDashboardChart() {
+      const canvas = document.getElementById(`dashboardPatternChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const labels = [`第0年`, `第1年`, `第2年`, `第3年`, `第4年(轉折)`, `第5年(回檔)`, `第6年`, `第7年`, `第8年`, `第9年`, `第10年`];
+      const rr3Guided = [100, 105, 111, 117, 115, 112, 118, 125, 132, 140, 148];
+      const etfVolatile = [100, 112, 126, 135, 108, 92, 106, 128, 114, 130, 141];
+      const rr5Unmanaged = [100, 110, 120, 124, 96, 79, 84, 91, 87, 94, 99];
+
+      const c1 = getToken(`--data-1`);
+      const c2 = getToken(`--data-2`);
+      const c3 = getToken(`--data-3`);
+      const cErr = getToken(`--error`);
+      const cCtx = getToken(`--data-context`);
+      const cInk = getToken(`--on-surface-variant`);
+      const cGrid = getToken(`--outline-variant`);
+
+      const datasets = [
+        {
+          label: `RR3 以下控管＋動態調整（含累計月配息保護）`,
+          data: rr3Guided,
+          borderColor: c1,
+          backgroundColor: c1,
+          borderWidth: 2.5,
+          tension: 0.25,
+          pointRadius: 3.5
+        },
+        {
+          label: `單純持有高波動 ETF（缺乏風控轉換）`,
+          data: etfVolatile,
+          borderColor: dashFocus === `unmanaged` ? cCtx : c2,
+          backgroundColor: c2,
+          borderWidth: dashFocus === `etf` ? 2.5 : 1.75,
+          borderDash: [4, 3],
+          tension: 0.2,
+          pointRadius: 2.5,
+          hidden: dashFocus === `unmanaged`
+        },
+        {
+          label: `RR5 激進配置・無人把關（買了就放）`,
+          data: rr5Unmanaged,
+          borderColor: dashFocus === `etf` ? cCtx : cErr,
+          backgroundColor: cErr,
+          borderWidth: dashFocus === `unmanaged` ? 2.5 : 1.75,
+          tension: 0.2,
+          pointRadius: 2.5,
+          hidden: dashFocus === `etf`
+        }
+      ];
+
+      if (dashboardChart) {
+        dashboardChart.destroy();
+      }
+      dashboardChart = new Chart(canvas.getContext(`2d`), {
+        type: `line`,
+        data: { labels: labels, datasets: datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: `index`, intersect: false },
+          plugins: {
+            legend: {
+              position: `top`,
+              align: `start`,
+              labels: { color: getToken(`--on-surface`), boxWidth: 16, font: { size: 12 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return `${ctx.dataset.label}：${ctx.parsed.y}（基準 100）`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: cGrid, drawTicks: false },
+              ticks: { color: cInk, font: { size: 11 } }
+            },
+            y: {
+              min: 70,
+              max: 160,
+              grid: { color: cGrid },
+              ticks: { color: cInk, font: { size: 11 } },
+              title: { display: true, text: `總價值模擬指數（期初 = 100）`, color: cInk, font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function setMoatWeather(weather) {
+      const bCalm = document.getElementById(`moat-calm`);
+      const bChoppy = document.getElementById(`moat-choppy`);
+      const bStorm = document.getElementById(`moat-storm`);
+      const arrows = document.getElementById(`moat-storm-arrows`);
+      const shield = document.getElementById(`moat-shield-wall`);
+      const status = document.getElementById(`moat-weather-status`);
+
+      if (bCalm) bCalm.classList.toggle(`active`, weather === `calm`);
+      if (bChoppy) bChoppy.classList.toggle(`active`, weather === `choppy`);
+      if (bStorm) bStorm.classList.toggle(`active`, weather === `storm`);
+
+      if (weather === `calm`) {
+        if (arrows) arrows.setAttribute(`opacity`, `0.25`);
+        if (shield) shield.style.transform = `translateX(0px)`;
+        if (status) {
+          status.textContent = `環境狀態：平穩順風・護城河充沛`;
+          status.className = `stamp-tag positive`;
+        }
+      } else if (weather === `choppy`) {
+        if (arrows) arrows.setAttribute(`opacity`, `0.65`);
+        if (shield) shield.style.transform = `translateX(-4px)`;
+        if (status) {
+          status.textContent = `環境狀態：景氣震盪・RR3 盾牌吸收波動`;
+          status.className = `stamp-tag`;
+        }
+      } else {
+        if (arrows) arrows.setAttribute(`opacity`, `1`);
+        if (shield) shield.style.transform = `translateX(-8px)`;
+        if (status) {
+          status.textContent = `環境狀態：劇烈回檔・啟動閘門轉換保衛現金流`;
+          status.className = `stamp-tag navy`;
+        }
+      }
+    }
+
+    function selectMoatHotspot(idx) {
+      for (let i = 1; i <= 4; i++) {
+        const hs = document.getElementById(`hs-moat-${i}`);
+        const pill = document.getElementById(`pill-moat-${i}`);
+        if (hs) hs.classList.toggle(`active`, i === idx);
+        if (pill) pill.classList.toggle(`active`, i === idx);
+      }
+      const data = MOAT_HOTSPOTS[idx];
+      if (!data) return;
+      const t = document.getElementById(`moat-info-title`);
+      const b = document.getElementById(`moat-info-body`);
+      const a = document.getElementById(`moat-info-action`);
+      if (t) t.textContent = data.title;
+      if (b) b.textContent = data.body;
+      if (a) a.textContent = data.action;
+    }
+
+    /* =========================================================================
+       6. CHAPTER 3: INTERACTIVE SCENARIO CALCULATOR
+       ========================================================================= */
+    function clampNum(val, min, max, fallback) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function syncCapitalFromSlider(val) {
+      const v = clampNum(val, 50, 3000, 300);
+      appState.capital = v;
+      const numEl = document.getElementById(`calc-capital-num`);
+      if (numEl) numEl.value = v;
+      runCalculatorAndSave();
+    }
+
+    function syncCapitalFromNumber(val) {
+      const v = clampNum(val, 50, 3000, 300);
+      appState.capital = v;
+      const sldEl = document.getElementById(`calc-capital-slider`);
+      if (sldEl) sldEl.value = v;
+      runCalculatorAndSave();
+    }
+
+    function syncYieldFromSlider(val) {
+      const v = clampNum(val, 2.0, 8.0, 5.2);
+      appState.yieldRate = v;
+      const numEl = document.getElementById(`calc-yield-num`);
+      if (numEl) numEl.value = v;
+      runCalculatorAndSave();
+    }
+
+    function syncYieldFromNumber(val) {
+      const v = clampNum(val, 2.0, 8.0, 5.2);
+      appState.yieldRate = v;
+      const sldEl = document.getElementById(`calc-yield-slider`);
+      if (sldEl) sldEl.value = v;
+      runCalculatorAndSave();
+    }
+
+    function syncYearsFromSlider(val) {
+      const v = Math.round(clampNum(val, 5, 30, 15));
+      appState.years = v;
+      const numEl = document.getElementById(`calc-years-num`);
+      if (numEl) numEl.value = v;
+      runCalculatorAndSave();
+    }
+
+    function syncYearsFromNumber(val) {
+      const v = Math.round(clampNum(val, 5, 30, 15));
+      appState.years = v;
+      const sldEl = document.getElementById(`calc-years-slider`);
+      if (sldEl) sldEl.value = v;
+      runCalculatorAndSave();
+    }
+
+    function onCalcInputChange() {
+      const stratEl = document.getElementById(`calc-strategy`);
+      const scenEl = document.getElementById(`calc-scenario`);
+      if (stratEl) appState.strategy = stratEl.value;
+      if (scenEl) appState.scenario = scenEl.value;
+      runCalculatorAndSave();
+    }
+
+    function toggleStewardship() {
+      appState.stewardship = !appState.stewardship;
+      updateStewardToggleUI();
+      runCalculatorAndSave();
+    }
+
+    function updateStewardToggleUI() {
+      const btn = document.getElementById(`btn-steward-toggle`);
+      const title = document.getElementById(`steward-toggle-title`);
+      const sub = document.getElementById(`steward-toggle-sub`);
+      if (btn) {
+        btn.classList.toggle(`active`, appState.stewardship);
+        btn.setAttribute(`aria-checked`, appState.stewardship ? `true` : `false`);
+      }
+      if (title) {
+        title.textContent = appState.stewardship ? `已啟用：有人為你把關` : `未啟用：買了就放、無人追蹤`;
+        title.style.color = appState.stewardship ? `var(--secondary)` : `var(--error)`;
+      }
+      if (sub) {
+        sub.textContent = appState.stewardship
+          ? `遇波動即時轉換標的，避開深跌吞蝕`
+          : `任憑景氣反轉與市場波動吞蝕本金`;
+      }
+    }
+
+    function applyCalcPreset(key) {
+      if (key === `steady`) {
+        appState.capital = 300;
+        appState.strategy = `rr3`;
+        appState.yieldRate = 5.2;
+        appState.years = 15;
+        appState.scenario = `volatile`;
+        appState.stewardship = true;
+      } else if (key === `aggressive_unmanaged`) {
+        appState.capital = 300;
+        appState.strategy = `rr5`;
+        appState.yieldRate = 6.6;
+        appState.years = 15;
+        appState.scenario = `crash`;
+        appState.stewardship = false;
+      } else if (key === `etf_compare`) {
+        appState.capital = 300;
+        appState.strategy = `etf`;
+        appState.yieldRate = 4.2;
+        appState.years = 15;
+        appState.scenario = `volatile`;
+        appState.stewardship = false;
+      } else if (key === `legacy`) {
+        appState.capital = 800;
+        appState.strategy = `rr2`;
+        appState.yieldRate = 4.6;
+        appState.years = 25;
+        appState.scenario = `volatile`;
+        appState.stewardship = true;
+      }
+      syncCalcDomFromState();
+      runCalculatorAndSave();
+    }
+
+    function syncCalcDomFromState() {
+      const capS = document.getElementById(`calc-capital-slider`);
+      const capN = document.getElementById(`calc-capital-num`);
+      const yldS = document.getElementById(`calc-yield-slider`);
+      const yldN = document.getElementById(`calc-yield-num`);
+      const yrsS = document.getElementById(`calc-years-slider`);
+      const yrsN = document.getElementById(`calc-years-num`);
+      const strat = document.getElementById(`calc-strategy`);
+      const scen = document.getElementById(`calc-scenario`);
+
+      if (capS) capS.value = appState.capital;
+      if (capN) capN.value = appState.capital;
+      if (yldS) yldS.value = appState.yieldRate;
+      if (yldN) yldN.value = appState.yieldRate;
+      if (yrsS) yrsS.value = appState.years;
+      if (yrsN) yrsN.value = appState.years;
+      if (strat) strat.value = appState.strategy;
+      if (scen) scen.value = appState.scenario;
+      updateStewardToggleUI();
+    }
+
+    function simulateTrajectory(capitalWan, strategy, yieldPct, years, scenario, hasSteward) {
+      /* Educational simulation model grounded in source principles:
+         - RR2/RR3 have lower volatility and higher resilience under RR3 stewardship
+         - RR5/ETF carry higher cyclical drawdown when unmanaged
+         - Active stewardship dampens crash years (-45% to -60% shock reduction via timely switching) */
+      const stratParams = {
+        rr2: { baseGrowth: 0.012, vol: 0.04, shockMult: 0.45 },
+        rr3: { baseGrowth: 0.018, vol: 0.065, shockMult: 0.65 },
+        rr5: { baseGrowth: 0.024, vol: 0.18, shockMult: 1.35 },
+        etf: { baseGrowth: 0.026, vol: 0.20, shockMult: 1.45 }
+      };
+      const p = stratParams[strategy] || stratParams.rr3;
+      const yRate = yieldPct / 100;
+
+      let nav = capitalWan;
+      let cumYield = 0;
+      let peakTotal = capitalWan;
+      let maxDd = 0;
+
+      const labels = [`第0年`];
+      const totalSeries = [Math.round(capitalWan)];
+      const yieldSeries = [0];
+
+      for (let yr = 1; yr <= years; yr++) {
+        let cycleShock = 0;
+        if (scenario === `normal`) {
+          cycleShock = (yr % 6 === 4) ? -0.04 : 0.006;
+        } else if (scenario === `volatile`) {
+          if (yr % 5 === 3) cycleShock = -0.10;
+          else if (yr % 5 === 4) cycleShock = -0.05;
+          else if (yr % 5 === 0) cycleShock = 0.07;
+          else cycleShock = 0.015;
+        } else if (scenario === `crash`) {
+          if (yr % 7 === 4) cycleShock = -0.25;
+          else if (yr % 7 === 5) cycleShock = -0.07;
+          else if (yr % 7 === 6) cycleShock = 0.11;
+          else cycleShock = 0.018;
+        }
+
+        let effectiveShock = cycleShock * p.shockMult;
+        if (hasSteward) {
+          if (effectiveShock < 0) {
+            effectiveShock = effectiveShock * 0.42; /* timely switch to RR1/RR2 dampens crash */
+          } else {
+            effectiveShock = effectiveShock * 0.92;
+          }
+        } else {
+          if (effectiveShock < 0 && (strategy === `rr5` || strategy === `etf`)) {
+            effectiveShock = effectiveShock * 1.1; /* unmanaged panic / drag */
+          }
+        }
+
+        /* Excessive yield payout beyond sustainable return slightly erodes NAV if unmanaged */
+        const sustainableDrag = (!hasSteward && yieldPct > 6.0) ? -0.012 : 0;
+        const annualNavReturn = p.baseGrowth + effectiveShock + sustainableDrag;
+        const annualCash = nav * yRate * (hasSteward ? 1.0 : (effectiveShock < -0.12 ? 0.85 : 1.0));
+
+        nav = Math.max(capitalWan * 0.25, nav * (1 + annualNavReturn));
+        cumYield += annualCash;
+
+        const totalVal = nav + cumYield;
+        if (nav > peakTotal) peakTotal = nav;
+        const dd = ((nav - peakTotal) / peakTotal) * 100;
+        if (dd < maxDd) maxDd = dd;
+
+        labels.push(`第${yr}年`);
+        totalSeries.push(Math.round(totalVal));
+        yieldSeries.push(Math.round(cumYield));
+      }
+
+      const avgAnnualYield = cumYield / years;
+      const monthlyCashNtd = Math.round((avgAnnualYield * 10000) / 12);
+
+      return {
+        labels: labels,
+        totalSeries: totalSeries,
+        yieldSeries: yieldSeries,
+        finalTotal: Math.round(nav + cumYield),
+        finalNav: Math.round(nav),
+        cumYield: Math.round(cumYield),
+        monthlyCashNtd: monthlyCashNtd,
+        maxDd: Math.round(maxDd * 10) / 10
+      };
+    }
+
+    function runCalculator() {
+      const guidedRes = simulateTrajectory(
+        appState.capital, appState.strategy, appState.yieldRate, appState.years, appState.scenario, true
+      );
+      const unmanagedRes = simulateTrajectory(
+        appState.capital, appState.strategy, appState.yieldRate, appState.years, appState.scenario, false
+      );
+
+      const activeRes = appState.stewardship ? guidedRes : unmanagedRes;
+      const diff = guidedRes.finalTotal - unmanagedRes.finalTotal;
+
+      const elMonthly = document.getElementById(`out-monthly-cash`);
+      const elMonthlyNote = document.getElementById(`out-monthly-note`);
+      const elTotal = document.getElementById(`out-total-wealth`);
+      const elDiff = document.getElementById(`out-steward-diff`);
+      const elDd = document.getElementById(`out-max-dd`);
+      const elSleep = document.getElementById(`out-sleep-index`);
+      const elCum = document.getElementById(`out-cum-yield`);
+      const elShare = document.getElementById(`out-yield-share`);
+      const elVerdict = document.getElementById(`calc-narrative-verdict`);
+
+      if (elMonthly) elMonthly.textContent = `NT$ ${activeRes.monthlyCashNtd.toLocaleString(`zh-Hant`)}`;
+      if (elMonthlyNote) {
+        const annualWan = ((activeRes.monthlyCashNtd * 12) / 10000).toFixed(1);
+        elMonthlyNote.textContent = `每年穩定約 NT$ ${annualWan} 萬現金流入`;
+      }
+      if (elTotal) elTotal.textContent = `NT$ ${activeRes.finalTotal.toLocaleString(`zh-Hant`)} 萬`;
+      if (elDiff) {
+        if (appState.stewardship) {
+          elDiff.textContent = `較「買了就放」多守住 +NT$ ${diff.toLocaleString(`zh-Hant`)} 萬`;
+          elDiff.className = `figure-delta positive`;
+        } else {
+          elDiff.textContent = `若改由風控員把關可多守住 +NT$ ${diff.toLocaleString(`zh-Hant`)} 萬`;
+          elDiff.className = `figure-delta negative`;
+        }
+      }
+
+      if (elDd) elDd.textContent = `${activeRes.maxDd}%`;
+      if (elSleep) {
+        const absDd = Math.abs(activeRes.maxDd);
+        if (absDd <= 8 && (appState.strategy === `rr2` || appState.strategy === `rr3`)) {
+          elSleep.textContent = `安心入睡評級：優（波動溫和可控）`;
+          elSleep.className = `figure-delta positive`;
+        } else if (absDd <= 15) {
+          elSleep.textContent = `安心入睡評級：良（仍有景氣震盪感受）`;
+          elSleep.className = `figure-delta`;
+        } else {
+          elSleep.textContent = `安心入睡評級：警戒（大幅回檔易致焦慮）`;
+          elSleep.className = `figure-delta negative`;
+        }
+      }
+
+      if (elCum) elCum.textContent = `NT$ ${activeRes.cumYield.toLocaleString(`zh-Hant`)} 萬`;
+      if (elShare) {
+        const pct = Math.round((activeRes.cumYield / appState.capital) * 100);
+        elShare.textContent = `佔投入本金 ${pct}% 現金流回收`;
+      }
+
+      if (elVerdict) {
+        const isSafeStrat = appState.strategy === `rr2` || appState.strategy === `rr3`;
+        if (appState.stewardship && isSafeStrat) {
+          elVerdict.textContent = `試算診斷：維持「RR3 以下」配置並啟用風險控管員把關，在 ${appState.years} 年期間即使面臨市場震盪，最大帳戶淨值回檔控制在 ${activeRes.maxDd}%，且每月平均領取 NT$ ${activeRes.monthlyCashNtd.toLocaleString(`zh-Hant`)}，充分展現現金流護城河的防守力。`;
+        } else if (!appState.stewardship && !isSafeStrat) {
+          elVerdict.textContent = `試算診斷：此情境重現了「保單賠錢印象」的三大成因——過高風險配置加上買了就放無人追蹤，在壓力測試下淨值回檔達 ${activeRes.maxDd}%。問題並不在保單工具，而是缺乏 RR3 把關與動態轉換機制。`;
+        } else if (!appState.stewardship) {
+          elVerdict.textContent = `試算診斷：雖然選擇了較穩健的標的，但因關閉了「持續追蹤與轉換」機制，遇景氣反轉時仍承受較大修正，${appState.years} 年期滿總價值少守住了 NT$ ${diff.toLocaleString(`zh-Hant`)} 萬。`;
+        } else {
+          elVerdict.textContent = `試算診斷：雖然有顧問把關可降低部分衝擊，但因初始標的選擇高波動（RR5 / ETF），帳戶仍存在 ${activeRes.maxDd}% 的波動幅度。建議將標的調整回 RR3 以下，才能兼顧收益與睡眠品質。`;
+        }
+      }
+
+      renderCalcChart(guidedRes, unmanagedRes);
+    }
+
+    function renderCalcChart(guidedRes, unmanagedRes) {
+      const canvas = document.getElementById(`calcTrajectoryChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const c1 = getToken(`--data-1`);
+      const c3 = getToken(`--data-3`);
+      const cErr = getToken(`--error`);
+      const cCtx = getToken(`--data-context`);
+      const cInk = getToken(`--on-surface-variant`);
+      const cGrid = getToken(`--outline-variant`);
+
+      if (calcChart) {
+        calcChart.destroy();
+      }
+
+      calcChart = new Chart(canvas.getContext(`2d`), {
+        type: `line`,
+        data: {
+          labels: guidedRes.labels,
+          datasets: [
+            {
+              label: `有風控員把關・總價值含息（萬元）`,
+              data: guidedRes.totalSeries,
+              borderColor: c1,
+              backgroundColor: c1,
+              borderWidth: appState.stewardship ? 2.8 : 1.75,
+              tension: 0.25,
+              pointRadius: 2.5
+            },
+            {
+              label: `無人把關買了就放・總價值（萬元）`,
+              data: unmanagedRes.totalSeries,
+              borderColor: appState.stewardship ? cCtx : cErr,
+              backgroundColor: cErr,
+              borderWidth: appState.stewardship ? 1.75 : 2.8,
+              borderDash: [5, 4],
+              tension: 0.25,
+              pointRadius: 2.5
+            },
+            {
+              label: `累計現金流護城河（萬元）`,
+              data: (appState.stewardship ? guidedRes : unmanagedRes).yieldSeries,
+              borderColor: c3,
+              backgroundColor: c3,
+              borderWidth: 2,
+              tension: 0.2,
+              pointRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: `index`, intersect: false },
+          plugins: {
+            legend: {
+              position: `top`,
+              align: `start`,
+              labels: { color: getToken(`--on-surface`), boxWidth: 16, font: { size: 12 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return `${ctx.dataset.label}：NT$ ${ctx.parsed.y.toLocaleString(`zh-Hant`)} 萬`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: cGrid, drawTicks: false },
+              ticks: { color: cInk, font: { size: 11 } }
+            },
+            y: {
+              grid: { color: cGrid },
+              ticks: { color: cInk, font: { size: 11 } },
+              title: { display: true, text: `新台幣（萬元）`, color: cInk, font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function runCalculatorAndSave() {
+      runCalculator();
+      persistState();
+    }
+
+    /* =========================================================================
+       7. CHAPTER 4: BRIDGE SVG & PERSISTED STEWARDSHIP TRACKER
+       ========================================================================= */
+    function selectBridgeStage(stage) {
+      for (let i = 1; i <= 3; i++) {
+        const hs = document.getElementById(`hs-bridge-${i}`);
+        const pill = document.getElementById(`pill-bridge-${i}`);
+        const arch = document.getElementById(`arch-path-${i}`);
+        if (hs) hs.classList.toggle(`active`, i === stage);
+        if (pill) pill.classList.toggle(`active`, i === stage);
+        if (arch) {
+          arch.setAttribute(`fill`, i === stage ? `var(--secondary-container)` : `var(--background)`);
+          arch.setAttribute(`stroke`, i === stage ? `var(--primary)` : `var(--outline)`);
+        }
+      }
+      const data = BRIDGE_STAGES[stage];
+      if (!data) return;
+      const tag = document.getElementById(`bridge-stage-tag`);
+      const t = document.getElementById(`bridge-info-title`);
+      const b = document.getElementById(`bridge-info-body`);
+      const a = document.getElementById(`bridge-info-action`);
+      if (tag) tag.textContent = data.tag;
+      if (t) t.textContent = data.title;
+      if (b) b.textContent = data.body;
+      if (a) a.textContent = data.action;
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-container`);
+      const badge = document.getElementById(`checklist-progress-badge`);
+      if (!container) return;
+
+      container.innerHTML = ``;
+      let doneCount = 0;
+
+      CHECKLIST_ITEMS.forEach(function (item) {
+        const isChecked = appState.checkedIds.indexOf(item.id) !== -1;
+        if (isChecked) doneCount++;
+
+        const label = document.createElement(`label`);
+        label.className = `checklist-item${isChecked ? ` checked` : ``}`;
+
+        const cb = document.createElement(`input`);
+        cb.type = `checkbox`;
+        cb.checked = isChecked;
+        cb.onchange = function () { toggleChecklistItem(item.id); };
+
+        const span = document.createElement(`span`);
+        span.textContent = item.text;
+
+        label.appendChild(cb);
+        label.appendChild(span);
+        container.appendChild(label);
+      });
+
+      if (badge) {
+        badge.textContent = `已完成 ${doneCount} / ${CHECKLIST_ITEMS.length} 項`;
+        badge.className = doneCount === CHECKLIST_ITEMS.length ? `stamp-tag positive` : `stamp-tag navy`;
+      }
+    }
+
+    function toggleChecklistItem(id) {
+      const idx = appState.checkedIds.indexOf(id);
+      if (idx === -1) {
+        appState.checkedIds.push(id);
+      } else {
+        appState.checkedIds.splice(idx, 1);
+      }
+      renderChecklist();
+      persistState();
+    }
+
+    function onTrackerStageChange(val) {
+      appState.lifeStage = val;
+      persistState();
+    }
+
+    function renderLogs() {
+      const container = document.getElementById(`log-list-container`);
+      if (!container) return;
+
+      container.innerHTML = ``;
+      if (!appState.logs || appState.logs.length === 0) {
+        const empty = document.createElement(`div`);
+        empty.className = `empty-state`;
+        empty.textContent = `目前尚未建立個人調整與把關日誌。請在上方選擇觸發原因並填寫筆記（例如與顧問檢視 RR3 配置或市場轉換記錄），系統將自動為您保存進度。`;
+        container.appendChild(empty);
+        return;
+      }
+
+      appState.logs.forEach(function (entry, index) {
+        const card = document.createElement(`div`);
+        card.className = `log-entry`;
+
+        const meta = document.createElement(`div`);
+        meta.className = `log-meta`;
+
+        const tag = document.createElement(`span`);
+        tag.className = `stamp-tag navy`;
+        tag.textContent = entry.trigger;
+
+        const rightMeta = document.createElement(`div`);
+        rightMeta.style.display = `flex`;
+        rightMeta.style.alignItems = `center`;
+        rightMeta.style.gap = `var(--space-sm)`;
+
+        const dateSpan = document.createElement(`span`);
+        dateSpan.textContent = entry.date;
+
+        const delBtn = document.createElement(`button`);
+        delBtn.type = `button`;
+        delBtn.className = `btn-secondary`;
+        delBtn.style.minHeight = `44px`;
+        delBtn.style.padding = `var(--space-xs) var(--space-sm)`;
+        delBtn.style.fontSize = `var(--label-size)`;
+        delBtn.textContent = `刪除`;
+        delBtn.onclick = function () { deleteLogEntry(index); };
+
+        rightMeta.appendChild(dateSpan);
+        rightMeta.appendChild(delBtn);
+
+        meta.appendChild(tag);
+        meta.appendChild(rightMeta);
+
+        const body = document.createElement(`div`);
+        body.textContent = entry.note;
+
+        card.appendChild(meta);
+        card.appendChild(body);
+        container.appendChild(card);
+      });
+    }
+
+    function addAdjustmentLog(evt) {
+      evt.preventDefault();
+      const triggerEl = document.getElementById(`log-trigger`);
+      const noteEl = document.getElementById(`log-note`);
+      const statusEl = document.getElementById(`log-form-status`);
+
+      const noteVal = noteEl ? noteEl.value.trim() : ``;
+      if (noteVal.length < 3) {
+        if (statusEl) {
+          statusEl.textContent = `請輸入至少 3 個字的把關重點或調整備忘後再新增。`;
+          statusEl.className = `inline-status error`;
+        }
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, `0`)}-${String(now.getDate()).padStart(2, `0`)}`;
+      appState.logs.unshift({
+        date: dateStr,
+        trigger: triggerEl ? triggerEl.value : `定期檢視・風控確認`,
+        note: noteVal
+      });
+
+      if (noteEl) noteEl.value = ``;
+      if (statusEl) {
+        statusEl.textContent = `已新增把關調整紀錄並保存。`;
+        statusEl.className = `inline-status`;
+      }
+
+      renderLogs();
+      persistState();
+    }
+
+    function deleteLogEntry(index) {
+      appState.logs.splice(index, 1);
+      renderLogs();
+      persistState();
+    }
+
+    function resetTracker(btn) {
+      if (!btn) return;
+      const lbl = document.getElementById(`reset-tracker-label`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        if (lbl) lbl.textContent = `點擊第二次確認重設`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      if (lbl) lbl.textContent = `重設紀錄`;
+      appState.checkedIds = [];
+      appState.logs = [];
+      const statusEl = document.getElementById(`log-form-status`);
+      if (statusEl) {
+        statusEl.textContent = `已清除檢核與日誌紀錄。`;
+        statusEl.className = `inline-status`;
+      }
+      renderChecklist();
+      renderLogs();
+      persistState();
+    }
+
+    function exportStewardshipCSV() {
+      const lines = [
+        `\uFEFF類別,項目或日期,數值或內容`,
+        `試算參數,投入資產（萬元）,${appState.capital}`,
+        `試算參數,配置策略,${appState.strategy}`,
+        `試算參數,目標年化配息率（%）,${appState.yieldRate}`,
+        `試算參數,持有年期,${appState.years}`,
+        `試算參數,市場情境,${appState.scenario}`,
+        `試算參數,風控員把關狀態,${appState.stewardship ? `已啟用` : `未啟用`}`,
+        `檢核進度,已完成項目數,${appState.checkedIds.length} / ${CHECKLIST_ITEMS.length}`
+      ];
+      appState.logs.forEach(function (entry) {
+        const cleanNote = entry.note.replace(/"/g, `""`);
+        lines.push(`調整日誌,${entry.date} [${entry.trigger}],"${cleanNote}"`);
+      });
+
+      const csvContent = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `policy_stewardship_report.csv`
+        });
+      }
+      const statusEl = document.getElementById(`log-form-status`);
+      if (statusEl) {
+        statusEl.textContent = `已產生並匯出試算與把關紀錄 CSV。`;
+        statusEl.className = `inline-status`;
+      }
+    }
+
+    /* =========================================================================
+       8. PERSISTENCE & INITIALIZATION (notebookAppApi)
+       ========================================================================= */
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* ignore transient save errors */
+        }
+      }
+    }
+
+    function restoreState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.capital === `number`) appState.capital = clampNum(saved.capital, 50, 3000, 300);
+      if (typeof saved.strategy === `string`) appState.strategy = saved.strategy;
+      if (typeof saved.yieldRate === `number`) appState.yieldRate = clampNum(saved.yieldRate, 2.0, 8.0, 5.2);
+      if (typeof saved.years === `number`) appState.years = Math.round(clampNum(saved.years, 5, 30, 15));
+      if (typeof saved.scenario === `string`) appState.scenario = saved.scenario;
+      if (typeof saved.stewardship === `boolean`) appState.stewardship = saved.stewardship;
+      if (typeof saved.lifeStage === `string`) appState.lifeStage = saved.lifeStage;
+      if (Array.isArray(saved.checkedIds)) appState.checkedIds = saved.checkedIds;
+      if (Array.isArray(saved.logs)) appState.logs = saved.logs;
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreState(saved);
+        } catch (err) {
+          /* fallback to defaults */
+        }
+      }
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+
+      syncCalcDomFromState();
+      const stageSel = document.getElementById(`tracker-lifestage`);
+      if (stageSel) stageSel.value = appState.lifeStage;
+
+      setShipMode(`guided`);
+      selectShipHotspot(1);
+      selectRR(3);
+      renderDashboardChart();
+      setMoatWeather(`calm`);
+      selectMoatHotspot(1);
+      runCalculator();
+      selectBridgeStage(1);
+      renderChecklist();
+      renderLogs();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

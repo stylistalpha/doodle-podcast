@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>股市生存 8 條鐵律｜量價結構、時間週期與人性紀律互動指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Taiwanese K-line market semantics mapped from palette */
+      --k-bull: #b84a39;
+      --k-bull-soft: #f6e4e1;
+      --k-bull-text: #8c2d1f;
+      --k-bear: #2b6e52;
+      --k-bear-soft: #e2efe9;
+      --k-bear-text: #1c4f3a;
+      --k-gold-soft: #f5e6c4;
+      --k-slate-soft: #e4eef2;
+      --input-border: #b8b3a6;
+
+      /* Fonts (Non-Latin TC listed first in headline & body; added to label before monospace) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Shared semantic tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.25vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+      --space-3xl: 5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.24;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    h3.card-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .prose-col {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Quick Jump Index Bar */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline-variant);
+    }
+    .toc-link .index-num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    /* Figure cards & grids */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin: var(--space-xs) 0;
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Tags & badges */
+    .tag-amber {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--k-gold-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+
+    .tag-bull {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--k-bull-soft);
+      color: var(--k-bull-text);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+
+    .tag-bear {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--k-bear-soft);
+      color: var(--k-bear-text);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+
+    .tag-slate {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--k-slate-soft);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid var(--input-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-tab {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-tab:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .field-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .input-control, .select-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--input-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-control {
+      padding-right: 2rem;
+    }
+    .input-control:focus, .select-control:focus {
+      border-color: var(--secondary);
+      outline: none;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--secondary) 20%, transparent);
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Section 1: Interactive Cycle Canvas Layout */
+    .cycle-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .svg-stage-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      position: relative;
+    }
+
+    .chart-canvas-wrap {
+      width: 100%;
+      min-height: 360px;
+    }
+
+    .chart-canvas-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .layer-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .toggle-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .candle-interactive {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .candle-interactive:hover {
+      opacity: 0.8;
+    }
+
+    /* Section 2: Pattern Explorer */
+    .pattern-explorer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .pattern-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .pattern-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pattern-card:hover {
+      background: var(--surface-container);
+    }
+    .pattern-card.is-selected {
+      background: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--primary), 0 0 0 1px var(--primary);
+    }
+
+    .pattern-thumb {
+      width: 64px;
+      height: 56px;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .microscope-dual {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Section 3: Timeframe Cascade */
+    .timeframe-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .tf-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .tf-card:hover {
+      background: var(--surface-container);
+    }
+    .tf-card.is-selected {
+      box-shadow: inset 0 4px 0 var(--secondary), 0 0 0 1px var(--secondary);
+    }
+
+    .tf-svg-box {
+      min-height: 150px;
+      margin: var(--space-sm) 0;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+    }
+
+    /* Section 4: Stop-loss Simulator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-md);
+      font-size: 0.9rem;
+    }
+    .data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: var(--section-rule);
+    }
+    .data-table th.num, .data-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: var(--card-border);
+    }
+    .data-table tr.row-highlight td {
+      background: var(--k-gold-soft);
+      font-weight: 600;
+    }
+
+    /* Section 5: Discipline Tracker */
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .checklist-item:hover {
+      background: var(--surface-container);
+    }
+    .checklist-item.is-checked {
+      background: var(--k-bear-soft);
+      border-color: var(--k-bear);
+    }
+    .checklist-item.is-danger-checked {
+      background: var(--k-bull-soft);
+      border-color: var(--k-bull);
+    }
+    .checklist-item input {
+      margin-top: 0.25rem;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .meter-track {
+      height: 10px;
+      width: 100%;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .log-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .log-entry {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--secondary);
+      background: var(--background);
+      border-top: var(--card-border);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .empty-state {
+      padding: var(--space-lg);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      text-align: left;
+    }
+
+    .quote-band {
+      border-top: var(--section-rule);
+      border-bottom: var(--section-rule);
+      padding: var(--space-lg) 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .quote-cell {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .inline-status {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 600;
+      min-height: 1.25rem;
+    }
+
+    /* Container queries for adaptive internal panels */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 560px) {
+      .microscope-dual {
+        grid-template-columns: 1fr;
+      }
+      .slider-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .cycle-layout,
+      .pattern-explorer-grid,
+      .calc-grid,
+      .tracker-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeframe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .timeframe-grid {
+        grid-template-columns: 1fr;
+      }
+      .microscope-dual {
+        grid-template-columns: 1fr;
+      }
+      .slider-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HEADER / MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <span class="dossier-pill">實戰交易指南</span>
+        <span class="dossier-meta">08 條股市生存鐵律｜量價結構 × 時間週期 × 人性紀律</span>
+      </div>
+
+      <h1 class="title">活得久，永遠比曾經賺得多更重要</h1>
+      <p class="standfirst">
+        從戒掉「太急」、學會「空手等待」的右側節奏，到看懂起漲轉折、高檔反轉警訊、多週期洗盤與 3%–5% 鐵血停損——一套結合量價圖解與情境推演的散戶實戰手冊。
+      </p>
+
+      <nav class="toc-strip" aria-label="章節導覽">
+        <a class="toc-link" href="#sec-cycle"><span class="index-num">01–02</span><span>底層邏輯與空手等待</span></a>
+        <a class="toc-link" href="#sec-patterns"><span class="index-num">03 &amp; 05</span><span>多空轉折模式探索</span></a>
+        <a class="toc-link" href="#sec-timeframes"><span class="index-num">04 &amp; 07</span><span>四大時間週期與洗盤</span></a>
+        <a class="toc-link" href="#sec-stoploss"><span class="index-num">06</span><span>停損計算機與凹單代價</span></a>
+        <a class="toc-link" href="#sec-tracker"><span class="index-num">08</span><span>人性紀律追蹤儀表板</span></a>
+      </nav>
+
+      <div class="card-grid-3">
+        <div class="figure-card">
+          <div class="kpi-label">01｜三大底層邏輯</div>
+          <div class="kpi-value">資金 × 量 × 趨勢</div>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+            資金決定推升力道，成交量決定突破真假，趨勢決定你能不能活下來。
+          </p>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">03 &amp; 05｜關鍵轉折訊號</div>
+          <div class="kpi-value">3 轉強 / 3 警訊</div>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+            買在還沒漲但快發動的右側轉折；看見高檔爆天量收黑與長上影線，先跑再說。
+          </p>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">06｜無情拔管停損線</div>
+          <div class="kpi-value">3% – 5% 破線即砍</div>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+            停損不是怕虧錢，而是「當初買進的理由不見了」。帶量摜破均線絕不凹單。
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: RULES 01 & 02 - MARKET CYCLE & WAITING IN CASH -->
+    <section id="sec-cycle">
+      <div class="dossier-bar">
+        <span class="dossier-pill">章節 01</span>
+        <span class="dossier-meta">鐵律 01–02｜市場節奏與空手等待</span>
+      </div>
+      <h2 class="section-heading">戒掉「太急」：等待量縮價穩的右側買點，與無聊和平相處</h2>
+      <div class="prose-col">
+        <p>
+          多數散戶輸在一個「急」字——急著賺回本、急著怕踏空。與其每天猜主力要拉誰，不如看懂量價：你不需要每次都買在最低的阿呆谷，短線最頂級的耐心是<strong>「空手等待」</strong>，直到籌碼沉澱乾淨、趨勢扭轉的右側起漲點出現。
+        </p>
+      </div>
+
+      <div class="btn-row" style="margin-bottom: var(--space-md);" role="tablist" aria-label="市場生命週期四階段">
+        <button type="button" class="btn-tab is-active" id="stage-btn-0" onclick="selectCycleStage(0)">
+          <span class="index-num">階段 1</span> 空手等待：量縮價穩
+        </button>
+        <button type="button" class="btn-tab" id="stage-btn-1" onclick="selectCycleStage(1)">
+          <span class="index-num">階段 2</span> 右側發動：帶量突破
+        </button>
+        <button type="button" class="btn-tab" id="stage-btn-2" onclick="selectCycleStage(2)">
+          <span class="index-num">階段 3</span> 抱股續航：洗盤不破線
+        </button>
+        <button type="button" class="btn-tab" id="stage-btn-3" onclick="selectCycleStage(3)">
+          <span class="index-num">階段 4</span> 高檔反轉：爆量收黑破線
+        </button>
+      </div>
+
+      <div class="cycle-layout">
+        <div class="svg-stage-box">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <strong style="font-family: var(--font-headline); font-size: 1.05rem;">一檔強勢股的完整量價生命週期（日 K 線模擬圖）</strong>
+              <div class="dossier-meta">點擊上方階段或圖中任一根 K 棒，即時檢視量價結構與均線位置</div>
+            </div>
+            <div style="display: flex; gap: var(--space-sm); align-items: center;">
+              <span class="tag-bull">紅 K（收漲）</span>
+              <span class="tag-bear">黑 K（收跌）</span>
+            </div>
+          </div>
+
+          <div id="cycle-svg-container" class="chart-canvas-wrap"></div>
+
+          <div class="layer-toggles">
+            <label class="toggle-check">
+              <input type="checkbox" id="toggle-ma" checked onchange="renderCycleChart()">
+              <span>顯示 5 / 10 / 20 日均線</span>
+            </label>
+            <label class="toggle-check">
+              <input type="checkbox" id="toggle-zones" checked onchange="renderCycleChart()">
+              <span>顯示整理區間與支撐壓力帶</span>
+            </label>
+            <label class="toggle-check">
+              <input type="checkbox" id="toggle-traps" checked onchange="renderCycleChart()">
+              <span>標記散戶情緒陷阱點</span>
+            </label>
+          </div>
+        </div>
+
+        <aside class="figure-card" aria-live="polite">
+          <div id="cycle-stage-badge" class="tag-slate" style="margin-bottom: var(--space-sm);">階段 1｜鐵律 02</div>
+          <h3 id="cycle-stage-title" class="card-heading">空手等待期：量縮價穩、籌碼沉澱</h3>
+          <p id="cycle-stage-desc" style="margin: 0 0 var(--space-md) 0; font-size: 0.95rem;"></p>
+
+          <div class="aside-box" style="margin-bottom: var(--space-md);">
+            <div class="kpi-label" style="margin-bottom: var(--space-xs);">選中 K 棒即時診斷（第 <span id="bar-idx-label">6</span> 交易日）</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); font-family: var(--font-label); font-size: 0.85rem;">
+              <div>收盤型態：<strong id="bar-type-val">縮量小紅</strong></div>
+              <div>量能倍率：<strong id="bar-vol-val">0.55× 均量</strong></div>
+              <div>5/10MA 關係：<strong id="bar-ma-val">均線收斂</strong></div>
+              <div>操作指令：<strong id="bar-action-val">空手觀察</strong></div>
+            </div>
+            <p id="bar-note-val" style="margin: var(--space-sm) 0 0 0; font-size: 0.875rem; color: var(--on-surface-variant);"></p>
+          </div>
+
+          <div style="display: grid; gap: var(--space-xs); font-size: 0.9rem;">
+            <div><strong>散戶常見誤區：</strong><span id="cycle-mistake" style="color: var(--k-bull-text);"></span></div>
+            <div><strong>老手應對紀律：</strong><span id="cycle-pro" style="color: var(--k-bear-text);"></span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: RULES 03 & 05 - PATTERN EXPLORER & INTRADAY MICROSCOPE -->
+    <section id="sec-patterns">
+      <div class="dossier-bar">
+        <span class="dossier-pill">章節 02</span>
+        <span class="dossier-meta">鐵律 03 vs 05｜模式探索主頁與 K 線顯微鏡</span>
+      </div>
+      <h2 class="section-heading">辨識 6 種決定勝負的型態：起漲的 3 個轉強訊號 vs 高檔 3 個致命警訊</h2>
+      <div class="prose-col">
+        <p>
+          真正舒服的買點，從來不是新聞大肆報導、已噴出三根漲停板的天花板；相反地，當波段翻倍的高檔出現「利多滿天飛卻不漲」或「爆歷史天量卻收黑」，管它基本面多好都得先跑。點選下方任一模式，利用<strong>盤中時間軸滑桿</strong>觀察 K 線與成交量是如何從 09:00 走到 13:30 成形的。
+        </p>
+      </div>
+
+      <div class="btn-row" style="margin-bottom: var(--space-md);">
+        <button type="button" class="btn-tab is-active" id="pat-filter-all" onclick="filterPatterns('all')">全部關鍵型態 (6)</button>
+        <button type="button" class="btn-tab" id="pat-filter-bull" onclick="filterPatterns('bull')">鐵律 03｜右側轉強買點 (3)</button>
+        <button type="button" class="btn-tab" id="pat-filter-bear" onclick="filterPatterns('bear')">鐵律 05｜高檔反轉警訊 (3)</button>
+      </div>
+
+      <div class="pattern-explorer-grid">
+        <div id="pattern-list-container" class="pattern-list" role="listbox" aria-label="多空轉折型態清單"></div>
+
+        <div class="figure-card card-wrapper">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-sm); flex-wrap: wrap;">
+            <div>
+              <span id="pat-detail-tag" class="tag-bull">鐵律 03｜轉強買點</span>
+              <h3 id="pat-detail-title" class="card-heading" style="margin-top: var(--space-xs);"></h3>
+            </div>
+            <div style="text-align: right;">
+              <div class="kpi-label">盤中進度時間</div>
+              <div id="intraday-clock-readout" class="kpi-value" style="font-size: 1.25rem; margin: 0;">13:30 收盤</div>
+            </div>
+          </div>
+
+          <p id="pat-detail-summary" style="margin: var(--space-sm) 0; font-size: 0.95rem;"></p>
+
+          <div class="field-group" style="background: var(--surface-container); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded);">
+            <label class="field-label" for="intraday-scrubber">
+              <span>拖曳盤中時間軸（模擬主力作價與收盤型態成形）</span>
+              <span class="field-hint">09:00 開盤 → 13:30 收盤</span>
+            </label>
+            <div style="display: flex; gap: var(--space-sm); align-items: center;">
+              <input type="range" id="intraday-scrubber" min="1" max="10" step="1" value="10" oninput="updateIntradayStep(this.value)">
+              <button type="button" class="btn" id="btn-play-intraday" onclick="toggleIntradayPlay()" style="white-space: nowrap;">
+                <i data-lucide="play" style="width:16px;height:16px;"></i>
+                <span id="play-intraday-label">重播形成</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="microscope-dual">
+            <div class="svg-stage-box" style="padding: var(--space-sm);">
+              <div class="kpi-label" style="margin-bottom: var(--space-xs);">盤中分時走勢與量能脈衝</div>
+              <div id="intraday-svg-box" style="min-height: 210px;"></div>
+            </div>
+            <div class="svg-stage-box" style="padding: var(--space-sm);">
+              <div class="kpi-label" style="margin-bottom: var(--space-xs);">即時合成日 K 棒與量柱</div>
+              <div id="daily-morph-svg-box" style="min-height: 210px;"></div>
+            </div>
+          </div>
+
+          <div id="pat-metrics-strip" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--card-border);">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: RULES 04 & 07 - MULTI-TIMEFRAME EXPLORER -->
+    <section id="sec-timeframes">
+      <div class="dossier-bar">
+        <span class="dossier-pill">章節 03</span>
+        <span class="dossier-meta">鐵律 04、06 &amp; 07｜多週期聯動與洗盤分辨</span>
+      </div>
+      <h2 class="section-heading">看懂大戶吃散戶的時間週期：月看水位、週看方向、日看浪花、分 K 只是泡沫</h2>
+      <div class="prose-col">
+        <p>
+          盯著 5 分 K 的跳動忽喜忽悲，是散戶被主力洗下車的主因。切換下方三種實戰市場格局，觀察同一個時間點下，四個週期如何講出完全不同的故事——分辨什麼是「多頭洗盤（抱住）」，什麼是「空頭誘多（陷阱）」，以及什麼是「無量錯殺 vs 帶量破線」。
+        </p>
+      </div>
+
+      <div class="btn-row" style="margin-bottom: var(--space-md);">
+        <button type="button" class="btn-tab is-active" id="tf-scen-0" onclick="selectTimeframeScenario(0)">
+          情境 A｜多頭排列：盤中急殺洗盤（鐵律 04）
+        </button>
+        <button type="button" class="btn-tab" id="tf-scen-1" onclick="selectTimeframeScenario(1)">
+          情境 B｜空頭反壓：盤中急拉誘多（鐵律 07）
+        </button>
+        <button type="button" class="btn-tab" id="tf-scen-2" onclick="selectTimeframeScenario(2)">
+          情境 C｜大盤恐慌無量錯殺 vs 個股破線（鐵律 06）
+        </button>
+      </div>
+
+      <div id="timeframe-grid" class="timeframe-grid"></div>
+
+      <div class="figure-card" style="margin-top: var(--space-md); border-left: 4px solid var(--secondary);">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+          <h3 id="tf-verdict-title" class="card-heading"></h3>
+          <span id="tf-verdict-badge" class="tag-slate"></span>
+        </div>
+        <p id="tf-verdict-body" style="margin: var(--space-xs) 0 0 0;"></p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: RULE 06 - STOP LOSS & AVERAGING DOWN CALCULATOR -->
+    <section id="sec-stoploss">
+      <div class="dossier-bar">
+        <span class="dossier-pill">章節 04</span>
+        <span class="dossier-meta">鐵律 06｜停損情境計算機與凹單代價推演</span>
+      </div>
+      <h2 class="section-heading">停損的真相是「買進理由消失」：測試 3%–5% 拔管 vs 凹單大賠的數學代價</h2>
+      <div class="prose-col">
+        <p>
+          如果你是因為突破均線買進，一旦帶量摜破均線，不管虧 3% 還是 5%，一秒鐘都不要留戀。在股市裡，虧損與回本所需漲幅並非線性對稱——輸入你的進場條件與部位資金，測試「紀律停損」與「猶豫凹單」的驚人差距。
+        </p>
+      </div>
+
+      <div class="calc-grid">
+        <div class="figure-card card-wrapper">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md); flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 class="card-heading" style="margin: 0;">交易情境參數設定</h3>
+            <div class="btn-row">
+              <button type="button" class="btn" onclick="applyCalcPreset(500000, 100, 4, 20, 'breakout', 'volume_break')" style="min-height: 36px; padding: 0.25rem 0.65rem; font-size: 0.8rem;">標準：4% vs 凹20%</button>
+              <button type="button" class="btn" onclick="applyCalcPreset(1000000, 150, 5, 50, 'ma_cross', 'volume_break')" style="min-height: 36px; padding: 0.25rem 0.65rem; font-size: 0.8rem;">慘痛：5% vs 腰斬50%</button>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="input-capital">
+                <span>單筆投入本金（新台幣元）</span>
+                <span class="field-hint">10 萬 – 500 萬</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="slider-capital" min="100000" max="5000000" step="50000" value="500000" oninput="syncCapitalFromSlider(this.value)">
+                <input type="number" class="input-control" id="input-capital" min="10000" max="50000000" step="10000" value="500000" oninput="syncCapitalFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-entry">
+                <span>進場買進價格（元）</span>
+                <span class="field-hint">計算停損觸發價位</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="slider-entry" min="20" max="500" step="1" value="100" oninput="syncEntryFromSlider(this.value)">
+                <input type="number" class="input-control" id="input-entry" min="1" max="5000" step="0.5" value="100" oninput="syncEntryFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-stop-pct">
+                <span>鐵律紀律停損幅度（%）</span>
+                <span class="field-hint">鐵律建議：3% – 5%</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="slider-stop-pct" min="2" max="10" step="0.5" value="4" oninput="syncStopFromSlider(this.value)">
+                <input type="number" class="input-control" id="input-stop-pct" min="1" max="20" step="0.5" value="4" oninput="syncStopFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-hold-pct">
+                <span>如果「凹單不砍」續跌幅度（%）</span>
+                <span class="field-hint">測試人性不甘心放手的後果</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="slider-hold-pct" min="5" max="60" step="1" value="25" oninput="syncHoldFromSlider(this.value)">
+                <input type="number" class="input-control" id="input-hold-pct" min="5" max="80" step="1" value="25" oninput="syncHoldFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="select-reason">當初買進的理由</label>
+                <select id="select-reason" class="select-control" onchange="updateStopLossCalculator()">
+                  <option value="ma_cross">突破關鍵均線買進</option>
+                  <option value="breakout">帶量實體紅 K 突破區間</option>
+                  <option value="base">量縮價穩右側試單</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="select-market-state">目前盤面破線性質</label>
+                <select id="select-market-state" class="select-control" onchange="updateStopLossCalculator()">
+                  <option value="volume_break">個股帶量摜破均線 / 區間</option>
+                  <option value="panic_dry">大盤恐慌引發無量錯殺</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); padding-bottom: var(--space-md); border-bottom: var(--card-border);">
+            <div>
+              <div class="kpi-label">紀律停損出場價 / 虧損額</div>
+              <div id="out-stop-price" class="kpi-value" style="color: var(--k-bear-text);">96.0 元</div>
+              <div id="out-stop-loss-amt" style="font-family: var(--font-label); font-size: 0.9rem; color: var(--on-surface-variant);"></div>
+              <div id="out-stop-recover" class="tag-bear" style="margin-top: var(--space-xs);"></div>
+            </div>
+            <div>
+              <div class="kpi-label">凹單不砍假設價 / 虧損額</div>
+              <div id="out-hold-price" class="kpi-value" style="color: var(--k-bull-text);">75.0 元</div>
+              <div id="out-hold-loss-amt" style="font-family: var(--font-label); font-size: 0.9rem; color: var(--on-surface-variant);"></div>
+              <div id="out-hold-recover" class="tag-bull" style="margin-top: var(--space-xs);"></div>
+            </div>
+          </div>
+
+          <div id="out-reason-verdict" class="aside-box" style="margin: var(--space-md) 0; border-radius: var(--rounded);"></div>
+
+          <div>
+            <div class="kpi-label" style="margin-bottom: var(--space-xs);">虧損幅度 vs 回本所需漲幅（非對稱指數陷阱曲線）</div>
+            <div id="recovery-svg-container" style="min-height: 205px;"></div>
+          </div>
+
+          <table class="data-table" aria-label="虧損與回本對照表">
+            <thead>
+              <tr>
+                <th>情境級距</th>
+                <th class="num">本金虧損</th>
+                <th class="num">剩餘資金</th>
+                <th class="num">回本需漲幅</th>
+              </tr>
+            </thead>
+            <tbody id="recovery-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: RULE 08 - HUMAN PSYCHOLOGY & PERSISTENT DISCIPLINE TRACKER -->
+    <section id="sec-tracker">
+      <div class="dossier-bar">
+        <span class="dossier-pill">章節 05</span>
+        <span class="dossier-meta">鐵律 08｜人性紀律追蹤儀表板（自動儲存進度）</span>
+      </div>
+      <h2 class="section-heading">技術分析學再多，最後拚的都是人性：交易前中後防呆檢核</h2>
+
+      <div class="quote-band" style="margin-bottom: var(--space-lg);">
+        <div class="quote-cell">「買在市場分歧時，賣在群眾一致時。」</div>
+        <div class="quote-cell">「高檔爆量是最大警訊，量縮打底是安全溫床。」</div>
+        <div class="quote-cell">「寧願少賺看錯，也絕對不要凹單大賠。」</div>
+      </div>
+
+      <div class="tracker-grid">
+        <div class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <h3 class="card-heading" style="margin: 0;">目前交易階段與紀律檢查清單</h3>
+            <span id="tracker-save-status" class="inline-status" aria-live="polite">已連線至儲存狀態</span>
+          </div>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn-tab is-active" id="phase-btn-entry" onclick="setTrackerPhase('entry')">準備空手進場</button>
+            <button type="button" class="btn-tab" id="phase-btn-hold" onclick="setTrackerPhase('hold')">盤中抱股抗洗盤</button>
+            <button type="button" class="btn-tab" id="phase-btn-exit" onclick="setTrackerPhase('exit')">高檔警戒 / 停損評估</button>
+          </div>
+
+          <div id="checklist-items-container" style="display: grid; gap: var(--space-sm);"></div>
+
+          <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--card-border); display: grid; gap: var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="tracker-note-input">
+                <span>本次觀察標的代號或情境備忘</span>
+                <span class="field-hint">僅記錄紀律判讀，自動保存</span>
+              </label>
+              <div style="display: flex; gap: var(--space-sm); align-items: stretch; flex-wrap: wrap;">
+                <input type="text" id="tracker-note-input" class="input-control" style="flex: 1 1 200px;" placeholder="例：某半導體股｜底部出量突破月線" maxlength="60">
+                <button type="button" class="btn btn-primary" onclick="logDisciplineDecision()">紀錄本次紀律檢核</button>
+              </div>
+              <div id="tracker-form-msg" class="inline-status" style="color: var(--error);"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="kpi-label">當前階段紀律就緒度</div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div id="tracker-score-val" class="kpi-value">0 / 4 項符合</div>
+            <span id="tracker-verdict-badge" class="tag-amber">請先完成檢核</span>
+          </div>
+          <div class="meter-track">
+            <div id="tracker-meter-fill" class="meter-fill" style="width: 0%;"></div>
+          </div>
+          <p id="tracker-guidance-text" style="margin: var(--space-xs) 0 var(--space-md) 0; font-size: 0.9375rem;"></p>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); border-top: var(--card-border); padding-top: var(--space-md);">
+            <strong style="font-size: 0.95rem;">個人紀律檢核紀錄（最近 8 筆）</strong>
+            <div class="btn-row">
+              <button type="button" class="btn" onclick="exportDisciplineCsv()" style="min-height: 36px; padding: 0.25rem 0.65rem; font-size: 0.82rem;">匯出 CSV</button>
+              <button type="button" class="btn" id="btn-reset-tracker" onclick="resetTrackerHistory(this)" style="min-height: 36px; padding: 0.25rem 0.65rem; font-size: 0.82rem;">清除紀錄</button>
+            </div>
+          </div>
+
+          <div id="tracker-log-container" class="log-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.875rem;">
+      <p style="margin: 0;">
+        資料與實戰架構整理自來源筆記《01｜先看懂市場的規則，戒掉「太急」》至《08｜技術分析學再多，最後拚的都是人性》。本頁面所有 K 線走勢與停損計算均為教學模擬推演，旨在訓練量價判讀與交易紀律，不構成任何個別證券之投資建議。
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================
+       1. DATA MODELS (Grounded strictly in Rules 01-08)
+       ========================================================= */
+
+    const CYCLE_STAGES = [
+      {
+        id: 0,
+        badge: `階段 1｜鐵律 02`,
+        tagClass: `tag-slate`,
+        title: `空手等待期：量縮價穩、籌碼沉澱`,
+        desc: `短線最頂級的耐心不是滿倉殺進殺出，而是「空手等待」。不需要買在最低阿呆谷，只要耐心等到量縮到極致、價格不再破底且籌碼沉澱乾淨的右側前夕。`,
+        mistake: `因為帳面空手整晚睡不著，或看到別檔在漲就亂拋竿進場接刀，耗損本金與心態。`,
+        pro: `和無聊和平相處，把這段時間用來篩選均線收斂、成交量萎縮的觀察清單。`,
+        range: [0, 7]
+      },
+      {
+        id: 1,
+        badge: `階段 2｜鐵律 03`,
+        tagClass: `tag-bull`,
+        title: `右側轉折點：出量收紅與均線翻揚`,
+        desc: `買在「還沒漲，但快要發動」的轉折！同時觀察三個轉強訊號：底部量縮後突然出量收紅（資金進駐）、均線糾結後翻揚（趨勢扭轉）、帶量實體紅 K 突破整理區間（方向表態）。`,
+        mistake: `等新聞大肆報導、已經連拉三根漲停板才去追天花板，把風險極大化。`,
+        pro: `在整理區間突破的第一根帶量實體紅 K 果斷切入，把利潤極大化、風險極小化。`,
+        range: [8, 13]
+      },
+      {
+        id: 2,
+        badge: `階段 3｜鐵律 04`,
+        tagClass: `tag-bear`,
+        title: `抱股抗洗盤：踩穩 5 / 10 日線多頭排列`,
+        desc: `買到剛發動的強勢股後，只要股價穩穩踩在 5 日線或 10 日線之上、均線多頭排列，盤中突如其來的急殺或短線利空，多半只是主力在清洗浮額。`,
+        mistake: `盯著 5 分 K 被一天盤中急殺嚇到賣飛，事後看著股票繼續創高扼腕。`,
+        pro: `專注日線趨勢與量價結構，守住 5/10 日線紀律，不被雜訊甩下車。`,
+        range: [14, 20]
+      },
+      {
+        id: 3,
+        badge: `階段 4｜鐵律 05 & 06`,
+        tagClass: `tag-bull`,
+        title: `高檔反轉與破線拔管：看見警訊先跑再說`,
+        desc: `股價波段翻倍後，出現利多滿天飛卻不漲、高檔爆歷史天量收黑、頻留長上影線即代表大戶結帳。一旦帶量摜破均線，買進理由消失，不管虧 3% 或 5% 立刻無情拔管。`,
+        mistake: `因為拉回幾天覺得「比以前便宜」衝進去接刀，或破線後凹單抱成大賠。`,
+        pro: `賣在群眾一致樂觀時；買進理由不見一秒不留戀，保住本金活下來。`,
+        range: [21, 27]
+      }
+    ];
+
+    // 28 realistic simulated bars for the Cycle Chart (index 0..27)
+    // Fields: o, c, h, l (price scale ~30..100), vol (0..100), note, action, trap
+    const CYCLE_BARS = [
+      { o: 42, c: 39, h: 43, l: 38, vol: 45, action: `空手觀望`, note: `前波修正尾聲，量能尚未完全沉澱。`, trap: false },
+      { o: 39, c: 37, h: 40, l: 36, vol: 34, action: `空手觀望`, note: `阿呆谷探底階段，切忌急著猜底摸刀。`, trap: true, trapText: `猜底陷阱` },
+      { o: 37, c: 36.5, h: 38, l: 35.5, vol: 24, action: `空手等待`, note: `成交量大幅萎縮，浮額逐步清洗。`, trap: false },
+      { o: 36.5, c: 37.5, h: 38.5, l: 36, vol: 18, action: `加入觀察`, note: `量縮價穩，價格不再創低，籌碼開始沉澱。`, trap: false },
+      { o: 37.5, c: 37.2, h: 38.5, l: 36.5, vol: 16, action: `空手等待`, note: `極致窒息量，均線開始靠攏糾結。`, trap: false },
+      { o: 37.2, c: 38.2, h: 39, l: 37, vol: 19, action: `空手等待`, note: `量縮打底是安全溫床，耐心等待表態紅 K。`, trap: false },
+      { o: 38.2, c: 38.0, h: 39.2, l: 37.4, vol: 17, action: `預備右側`, note: `多條均線糾結如麻花，變盤前夕。`, trap: false },
+      { o: 38.0, c: 39.2, h: 39.8, l: 37.8, vol: 22, action: `預備右側`, note: `收盤緊貼整理區間上緣，靜待放量點火。`, trap: false },
+      { o: 39.2, c: 43.0, h: 43.5, l: 39.0, vol: 52, action: `觀察進場`, note: `底部量縮後突然出量收紅，資金開始進駐！`, trap: false },
+      { o: 43.0, c: 48.5, h: 49.0, l: 42.6, vol: 68, action: `右側買點`, note: `帶量實體紅 K 正式突破整理區間，均線翻揚！`, trap: false },
+      { o: 48.5, c: 47.8, h: 50.0, l: 46.8, vol: 35, action: `量縮守穩`, note: `突破後良性縮量回測，未跌破起漲紅 K 中值。`, trap: false },
+      { o: 47.8, c: 53.0, h: 53.8, l: 47.5, vol: 64, action: `趨勢確認`, note: `再次出量上攻，5/10/20 日線呈多頭排列。`, trap: false },
+      { o: 53.0, c: 56.5, h: 57.5, l: 52.5, vol: 58, action: `抱股續行`, note: `沿 5 日線強勢推升，買進理由完全成立。`, trap: false },
+      { o: 56.5, c: 61.0, h: 62.0, l: 56.0, vol: 66, action: `抱股續行`, note: `量價配合得宜，切忌看到紅K就急著獲利了結。`, trap: false },
+      { o: 61.0, c: 60.2, h: 63.0, l: 57.0, vol: 46, action: `續抱觀察`, note: `盤中急殺回測 10 日線後留長下影線，主力清洗浮額！`, trap: true, trapText: `洗盤別賣飛` },
+      { o: 60.2, c: 65.5, h: 66.2, l: 60.0, vol: 62, action: `抱股續行`, note: `洗盤後迅速站回 5 日線，證明多頭結構強健。`, trap: false },
+      { o: 65.5, c: 70.0, h: 71.0, l: 65.0, vol: 65, action: `抱股續行`, note: `波段穩步走高，持續以 5/10 日線作為移動停利參考。`, trap: false },
+      { o: 70.0, c: 74.5, h: 75.5, l: 69.5, vol: 70, action: `抱股續行`, note: `均線多頭排列穩固，不受盤中情緒干擾。`, trap: false },
+      { o: 74.5, c: 73.8, h: 77.5, l: 71.2, vol: 52, action: `續抱觀察`, note: `高檔震盪踩穩 10 日線，量能未失控爆出天量。`, trap: false },
+      { o: 73.8, c: 79.5, h: 80.5, l: 73.5, vol: 72, action: `進入警戒`, note: `股價已接近翻倍，媒體開始大肆報導利多。`, trap: false },
+      { o: 79.5, c: 84.0, h: 86.0, l: 79.0, vol: 76, action: `提高警覺`, note: `群眾趨於一致樂觀，切記「賣在群眾一致時」。`, trap: true, trapText: `追高天花板` },
+      { o: 84.0, c: 84.8, h: 91.5, l: 83.2, vol: 84, action: `減碼警戒`, note: `高檔頻留長上影線！上方賣壓極重，利多不漲。`, trap: false },
+      { o: 84.8, c: 85.2, h: 92.5, l: 84.0, vol: 88, action: `分批獲利`, note: `連續上影線顯示主力逢利多派發籌碼。`, trap: false },
+      { o: 85.2, c: 79.0, h: 89.5, l: 78.2, vol: 98, action: `立即撤退`, note: `致命警訊：高檔爆出歷史天量卻收長黑！大戶結帳。`, trap: false },
+      { o: 79.0, c: 74.5, h: 81.0, l: 73.8, vol: 82, action: `無情拔管`, note: `帶量摜破 5/10 日線！買進理由已消失，一秒不留戀。`, trap: false },
+      { o: 74.5, c: 76.0, h: 78.0, l: 73.0, vol: 54, action: `勿搶反彈`, note: `均線開始蓋頭反壓，反彈是誘多逃命波，別當便宜接刀！`, trap: true, trapText: `高檔接刀陷阱` },
+      { o: 76.0, c: 69.5, h: 76.5, l: 68.5, vol: 74, action: `空手觀望`, note: `趨勢正式轉空，證明鐵律 05/06 提早撤退的價值。`, trap: false },
+      { o: 69.5, c: 65.0, h: 70.5, l: 64.0, vol: 60, action: `空手保護`, note: `絕不凹單，保留資金等待下一次量縮打底循環。`, trap: false }
+    ];
+
+    const PATTERNS_DATA = [
+      {
+        id: `bull-vol-red`,
+        side: `bull`,
+        rule: `鐵律 03｜轉強訊號 01`,
+        title: `底部量縮後，突然出量收紅`,
+        shortLabel: `資金進駐`,
+        summary: `經歷長段窒息量打底後，主力不再隱身，盤中穩步承接賣壓並放量拉抬，代表真實資金正式進駐，是右側行情的第一聲槍響。`,
+        intraday: [50, 50.5, 51, 51.5, 53, 55, 57, 60, 63, 66],
+        intradayVol: [15, 18, 22, 26, 48, 55, 65, 72, 85, 92],
+        metrics: [
+          { label: `成交量變化`, val: `2.4× 5日均量` },
+          { label: `主力意圖`, val: `試探後正式點火` },
+          { label: `紀律動作`, val: `建立右側基本單` }
+        ],
+        annotations: [
+          `09:00–10:30 量縮測盤穩守平盤`,
+          `11:00 主力大單進駐推升過前高`,
+          `13:30 帶量收在當日最高附近`
+        ]
+      },
+      {
+        id: `bull-ma-fan`,
+        side: `bull`,
+        rule: `鐵律 03｜轉強訊號 02`,
+        title: `均線糾結後，開始同步翻揚`,
+        shortLabel: `趨勢扭轉`,
+        summary: `短中長期持有者的平均成本趨於一致（均線糾結），一旦價格放量站上所有糾結均線，代表原先套牢賣壓已被消化，趨勢正式由空轉多。`,
+        intraday: [50, 49.5, 50.8, 52.2, 53.5, 54.8, 56.2, 57.5, 59.0, 60.5],
+        intradayVol: [22, 25, 34, 42, 52, 50, 58, 60, 66, 70],
+        metrics: [
+          { label: `均線乖離`, val: `糾結 < 1.5% 後發散` },
+          { label: `主力意圖`, val: `成本歸一後拉升` },
+          { label: `紀律動作`, val: `沿 5/10 日線抱股` }
+        ],
+        annotations: [
+          `開盤小幅洗測糾結均線支撐`,
+          `盤中放量一舉突破 5/10/20MA`,
+          `尾盤站穩均線上方，斜率翻正`
+        ]
+      },
+      {
+        id: `bull-breakout`,
+        side: `bull`,
+        rule: `鐵律 03｜轉強訊號 03`,
+        title: `帶量實體紅 K，突破整理區間`,
+        shortLabel: `方向表態`,
+        summary: `盤整箱型上緣累積了大量解套與獲利賣壓。唯有「實體飽滿且伴隨成交量」的紅 K 突破箱頂，才能確認這是真突破而非假誘多。`,
+        intraday: [50, 52, 54, 57.5, 59.8, 61.5, 63.0, 64.5, 66.8, 68.5],
+        intradayVol: [35, 48, 62, 85, 90, 74, 68, 72, 80, 88],
+        metrics: [
+          { label: `實體佔比`, val: `> 85% 無長上影` },
+          { label: `主力意圖`, val: `強勢吃貨不回頭` },
+          { label: `紀律動作`, val: `順勢加碼、設區間頂為防線` }
+        ],
+        annotations: [
+          `開盤直接強攻箱型壓力上緣`,
+          `盤中突破瞬間爆量消化賣單`,
+          `尾盤鎖住強勢實體紅 K 表態`
+        ]
+      },
+      {
+        id: `bear-good-news`,
+        side: `bear`,
+        rule: `鐵律 05｜致命警訊 01`,
+        title: `高檔利多滿天飛，股價卻不漲`,
+        shortLabel: `主力出貨`,
+        summary: `股價已經翻倍，新聞突然狂發財報創高或大單利多。若早盤開高後反而一路走低、無法再創新高，就是主力利用好消息把貨倒給散戶。`,
+        intraday: [66, 67.5, 65.0, 62.5, 60.0, 58.2, 56.5, 55.0, 53.8, 52.5],
+        intradayVol: [95, 88, 72, 65, 58, 52, 48, 54, 62, 70],
+        metrics: [
+          { label: `新聞情緒`, val: `極度樂觀一致性` },
+          { label: `主力意圖`, val: `藉利多掩護倒貨` },
+          { label: `紀律動作`, val: `不聽故事，立即減碼撤退` }
+        ],
+        annotations: [
+          `09:00 利多開高引誘散戶追價`,
+          `10:00 主力順勢逢高派發籌碼`,
+          `13:30 利多出盡收低，套牢大量買盤`
+        ]
+      },
+      {
+        id: `bear-max-vol-black`,
+        side: `bear`,
+        rule: `鐵律 05｜致命警訊 02`,
+        title: `高檔爆出歷史天量，卻收長黑 K`,
+        shortLabel: `大戶結帳`,
+        summary: `高檔爆歷史天量意味著籌碼進行極大規模的換手：散戶在最高點接手，而大戶趁巨量流動性充足時全面結帳。收黑代表空方完全壓倒買盤。`,
+        intraday: [64, 65.5, 63.0, 58.5, 54.0, 51.5, 49.0, 46.5, 44.5, 43.0],
+        intradayVol: [92, 98, 95, 90, 82, 76, 70, 78, 88, 96],
+        metrics: [
+          { label: `成交量極值`, val: `波段歷史天量` },
+          { label: `主力意圖`, val: `不計代價全面結帳` },
+          { label: `紀律動作`, val: `清倉離場，絕不接刀` }
+        ],
+        annotations: [
+          `早盤巨量換手，高點瞬間失守`,
+          `盤中連環停損與主力倒貨交織`,
+          `尾盤殺低收實體長黑，頭部成形`
+        ]
+      },
+      {
+        id: `bear-upper-wick`,
+        side: `bear`,
+        rule: `鐵律 05｜致命警訊 03`,
+        title: `高檔頻頻留長上影線（避雷針）`,
+        shortLabel: `賣壓極重`,
+        summary: `盤中屢次急拉看似要再創高，但每次衝高都被龐大賣單狠狠砸回平盤附近。連續出現長上影線，證明上方套牢或主力派發賣壓極為沉重。`,
+        intraday: [55, 61.5, 67.0, 68.5, 64.0, 60.5, 58.0, 56.5, 55.2, 54.2],
+        intradayVol: [45, 76, 90, 86, 68, 55, 48, 44, 46, 52],
+        metrics: [
+          { label: `上影線比例`, val: `> 2.5× K棒實體` },
+          { label: `主力意圖`, val: `拉高誘多、逢高出貨` },
+          { label: `紀律動作`, val: `管它基本面多好，先跑再說` }
+        ],
+        annotations: [
+          `早盤急拉突破引誘追高買盤`,
+          `高檔遭遇巨量賣壓瞬間反轉`,
+          `收盤跌回起點附近，留下長上影線`
+        ]
+      }
+    ];
+
+    const TIMEFRAME_SCENARIOS = [
+      {
+        id: 0,
+        verdictTitle: `判讀結論：大趨勢多頭排列完好，盤中急殺只是洗盤，抱緊別被甩下車！`,
+        verdictBadge: `鐵律 04｜續抱強勢股`,
+        verdictClass: `tag-bear`,
+        verdictBody: `月線與週線水位皆呈現健康向上；日線穩穩踩在 5 日線與 10 日線之上。此時 5 分 K 出現的盤中急殺，在更高週期眼中只是一個小小下影線的雜訊。看不懂日線結構而盯著 5 分 K 殺出，正是散戶最可惜的賣飛。`,
+        cards: [
+          {
+            tf: `月線｜大趨勢水位`,
+            role: `決定市場整體水位與多空大環境`,
+            signal: `多頭水位上升`,
+            statusClass: `tag-bear`,
+            bars: [30, 36, 44, 54, 66, 78],
+            ma: [28, 32, 38, 45, 53, 62],
+            note: `長線水位充沛，大環境站在多方。`
+          },
+          {
+            tf: `週線｜波段方向`,
+            role: `確認中期波段主升軌跡`,
+            signal: `波段穩步走高`,
+            statusClass: `tag-bear`,
+            bars: [42, 46, 52, 50, 62, 72],
+            ma: [38, 42, 46, 49, 54, 60],
+            note: `週線格局向上，波段尚未結束。`
+          },
+          {
+            tf: `日線｜進出浪花`,
+            role: `檢驗 5/10 日線多頭排列與量價結構`,
+            signal: `穩踩 5/10 日線`,
+            statusClass: `tag-bear`,
+            bars: [55, 61, 65, 63, 68, 70],
+            ma: [52, 56, 60, 62, 65, 67],
+            note: `回測 10 日線即止穩，結構完全沒壞。`
+          },
+          {
+            tf: `5 分 K｜盤中情緒泡沫`,
+            role: `最容易讓散戶誤判洗盤的雜訊視窗`,
+            signal: `盤中急殺誘空`,
+            statusClass: `tag-amber`,
+            bars: [72, 70, 58, 54, 62, 69],
+            ma: [71, 69, 65, 62, 63, 66],
+            note: `早盤嚇唬散戶砍單，尾盤又拉回均價。`
+          }
+        ]
+      },
+      {
+        id: 1,
+        verdictTitle: `判讀結論：大趨勢均線蓋頭反壓，盤中急拉反彈是「誘多陷阱」，勿進場接刀！`,
+        verdictBadge: `鐵律 07｜大趨勢退潮警訊`,
+        verdictClass: `tag-bull`,
+        verdictBody: `月線與週線均已彎頭向下，日線面臨層層套牢均線蓋頭反壓。當大趨勢退潮時，5 分 K 突然出現兇猛的盤中急拉反彈，往往是主力為了吸引買盤接盤的誘多陷阱。別因 5 分 K 的急漲而忘記上方龐大的空頭水位。`,
+        cards: [
+          {
+            tf: `月線｜大趨勢水位`,
+            role: `長線水位正在快速退潮`,
+            signal: `高檔反轉向下`,
+            statusClass: `tag-bull`,
+            bars: [82, 78, 70, 62, 52, 44],
+            ma: [76, 75, 72, 68, 62, 56],
+            note: `大水位退潮，切忌逆水行舟。`
+          },
+          {
+            tf: `週線｜波段方向`,
+            role: `波段呈現一峰比一峰低`,
+            signal: `週線空頭排列`,
+            statusClass: `tag-bull`,
+            bars: [74, 68, 60, 64, 52, 45],
+            ma: [78, 74, 70, 67, 62, 56],
+            note: `波段反彈屢次受阻於下彎週均線。`
+          },
+          {
+            tf: `日線｜進出浪花`,
+            role: `上方 10MA/20MA 蓋頭反壓`,
+            signal: `均線蓋頭壓制`,
+            statusClass: `tag-bull`,
+            bars: [60, 54, 48, 44, 46, 48],
+            ma: [65, 62, 58, 55, 53, 51],
+            note: `反彈接近下彎均線即面臨解套賣壓。`
+          },
+          {
+            tf: `5 分 K｜盤中情緒泡沫`,
+            role: `製造「跌深大反攻」的錯覺`,
+            signal: `兇猛急拉誘多`,
+            statusClass: `tag-bull`,
+            bars: [42, 43, 49, 58, 61, 55],
+            ma: [44, 45, 48, 52, 54, 54],
+            note: `5 分 K 急漲吸睛，實為誘多逃命波。`
+          }
+        ]
+      },
+      {
+        id: 2,
+        verdictTitle: `判讀結論：區分「大盤無量錯殺（看支撐）」與「個股帶量破線（立刻拔管）」`,
+        verdictBadge: `鐵律 06｜停損的真相`,
+        verdictClass: `tag-slate`,
+        verdictBody: `面對下跌必須冷靜區分性質：如果是大盤系統性恐慌導致的「無量錯殺」，個股結構沒壞且量縮守住支撐，反而不必跟風亂砍；但只要是「個股自己帶量摜破均線、體質或技術結構轉壞」，買進理由已消失，絕對一秒不留戀！`,
+        cards: [
+          {
+            tf: `月線｜大趨勢水位`,
+            role: `檢視長線是否仍處於保護水位`,
+            signal: `水位仍具支撐`,
+            statusClass: `tag-slate`,
+            bars: [45, 50, 58, 64, 66, 63],
+            ma: [42, 46, 51, 56, 60, 62],
+            note: `長線水位未全面崩壞前看個股體質。`
+          },
+          {
+            tf: `週線｜波段方向`,
+            role: `對比：大盤錯殺 vs 個股轉弱`,
+            signal: `關鍵結構分水嶺`,
+            statusClass: `tag-amber`,
+            bars: [58, 62, 66, 65, 60, 57],
+            ma: [54, 57, 60, 62, 62, 61],
+            note: `週線支撐若帶量失守即代表結構轉壞。`
+          },
+          {
+            tf: `日線（無量錯殺）`,
+            role: `受大盤恐慌拖累但籌碼惜售`,
+            signal: `無量守住支撐`,
+            statusClass: `tag-bear`,
+            bars: [65, 66, 64, 60, 59, 61],
+            ma: [62, 63, 63, 62, 61, 61],
+            note: `量縮急跌至均線支撐，冷靜觀察勿盲砍。`
+          },
+          {
+            tf: `日線（個股破線）`,
+            role: `個股自身爆量摜破進場均線`,
+            signal: `帶量破線拔管！`,
+            statusClass: `tag-bull`,
+            bars: [65, 66, 64, 56, 49, 44],
+            ma: [62, 63, 63, 60, 57, 54],
+            note: `爆量摜破均線＝買進理由消失，立刻停損！`
+          }
+        ]
+      }
+    ];
+
+    const CHECKLIST_TEMPLATES = {
+      entry: [
+        { id: `e1`, text: `我目前處於冷靜空手觀察，沒有因為「怕踏空」或「急著賺回本」而衝動下單。`, danger: false },
+        { id: `e2`, text: `目標股票已經經歷「量縮價穩、籌碼沉澱」，並非新聞狂報、連續噴出漲停的天花板。`, danger: false },
+        { id: `e3`, text: `符合鐵律 03 至少兩項轉強訊號（底部出量收紅 / 均線糾結翻揚 / 帶量實體紅 K 突破）。`, danger: false },
+        { id: `e4`, text: `我已經寫下明確的「買進理由」，並設定好跌破均線或 3%–5% 即無條件執行的停損價。`, danger: false }
+      ],
+      hold: [
+        { id: `h1`, text: `日線收盤仍穩穩踩在 5 日線或 10 日線之上，均線維持多頭排列結構。`, danger: false },
+        { id: `h2`, text: `月線與週線的大趨勢水位仍然向上，盤中急殺屬於 5 分 K 的情緒雜訊或洗盤。`, danger: false },
+        { id: `h3`, text: `成交量未在高檔失控爆出歷史天量收黑，籌碼沒有異常鬆動。`, danger: false },
+        { id: `h4`, text: `我沒有因為盯著分 K 跳動或羨慕別人的當沖獲利而想提早賣飛強勢股。`, danger: false }
+      ],
+      exit: [
+        { id: `x1`, text: `警示：高檔已出現「利多滿天飛卻不漲」或「頻頻留長上影線」賣壓沉重現象。`, danger: true },
+        { id: `x2`, text: `警示：高檔爆出歷史天量卻收黑 K（大戶結帳跡象）。`, danger: true },
+        { id: `x3`, text: `警示：個股帶量摜破買進所依據的關鍵均線（當初買進的理由已經消失）。`, danger: true },
+        { id: `x4`, text: `確認：我願意在虧損 3%–5% 內無情拔管或於高檔一致樂觀時獲利撤退，絕不凹單。`, danger: false }
+      ]
+    };
+
+    /* =========================================================
+       2. APP STATE & PERSISTENCE
+       ========================================================= */
+    const appState = {
+      cycleStage: 0,
+      selectedBar: 5,
+      patternFilter: `all`,
+      selectedPatternId: `bull-vol-red`,
+      intradayStep: 10,
+      tfScenario: 0,
+      selectedTfIndex: 2,
+      calc: {
+        capital: 500000,
+        entry: 100,
+        stopPct: 4,
+        holdPct: 25,
+        reason: `ma_cross`,
+        marketState: `volume_break`
+      },
+      tracker: {
+        phase: `entry`,
+        checked: {},
+        logs: []
+      }
+    };
+
+    let playTimer = null;
+
+    async function persistAppState() {
+      const statusEl = document.getElementById(`tracker-save-status`);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            cycleStage: appState.cycleStage,
+            selectedBar: appState.selectedBar,
+            patternFilter: appState.patternFilter,
+            selectedPatternId: appState.selectedPatternId,
+            tfScenario: appState.tfScenario,
+            calc: appState.calc,
+            tracker: appState.tracker
+          });
+        }
+        if (statusEl) statusEl.textContent = `進度已自動儲存`;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `本機工作階段運作中`;
+      }
+    }
+
+    async function loadAndRestoreState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.cycleStage === `number`) appState.cycleStage = saved.cycleStage;
+            if (typeof saved.selectedBar === `number`) appState.selectedBar = saved.selectedBar;
+            if (typeof saved.patternFilter === `string`) appState.patternFilter = saved.patternFilter;
+            if (typeof saved.selectedPatternId === `string`) appState.selectedPatternId = saved.selectedPatternId;
+            if (typeof saved.tfScenario === `number`) appState.tfScenario = saved.tfScenario;
+            if (saved.calc && typeof saved.calc === `object`) {
+              Object.assign(appState.calc, saved.calc);
+            }
+            if (saved.tracker && typeof saved.tracker === `object`) {
+              if (typeof saved.tracker.phase === `string`) appState.tracker.phase = saved.tracker.phase;
+              if (saved.tracker.checked && typeof saved.tracker.checked === `object`) {
+                appState.tracker.checked = saved.tracker.checked;
+              }
+              if (Array.isArray(saved.tracker.logs)) {
+                appState.tracker.logs = saved.tracker.logs;
+              }
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback silently to default state
+      }
+    }
+
+    /* =========================================================
+       3. SECTION 1: MARKET CYCLE INTERACTIVE CHART
+       ========================================================= */
+    function selectCycleStage(stageIdx) {
+      appState.cycleStage = stageIdx;
+      const stage = CYCLE_STAGES[stageIdx];
+      if (stage) {
+        // Pick a signature bar inside this stage
+        const sigBars = [5, 9, 14, 23];
+        appState.selectedBar = sigBars[stageIdx] !== undefined ? sigBars[stageIdx] : stage.range[0];
+      }
+      updateCycleStageButtons();
+      renderCycleChart();
+      renderCycleSidebar();
+      persistAppState();
+    }
+
+    function handleBarKey(event, barIdx) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectCycleBar(barIdx);
+      }
+    }
+
+    function selectCycleBar(barIdx) {
+      appState.selectedBar = barIdx;
+      for (let i = 0; i < CYCLE_STAGES.length; i++) {
+        const r = CYCLE_STAGES[i].range;
+        if (barIdx >= r[0] && barIdx <= r[1]) {
+          appState.cycleStage = i;
+          break;
+        }
+      }
+      updateCycleStageButtons();
+      renderCycleChart();
+      renderCycleSidebar();
+      persistAppState();
+    }
+
+    function updateCycleStageButtons() {
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`stage-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, i === appState.cycleStage);
+        }
+      }
+    }
+
+    function computeMovingAverage(bars, period) {
+      const result = [];
+      for (let i = 0; i < bars.length; i++) {
+        const start = Math.max(0, i - period + 1);
+        let sum = 0;
+        for (let j = start; j <= i; j++) {
+          sum += bars[j].c;
+        }
+        result.push(sum / (i - start + 1));
+      }
+      return result;
+    }
+
+    function renderCycleChart() {
+      const container = document.getElementById(`cycle-svg-container`);
+      if (!container) return;
+
+      const showMaEl = document.getElementById(`toggle-ma`);
+      const showZonesEl = document.getElementById(`toggle-zones`);
+      const showTrapsEl = document.getElementById(`toggle-traps`);
+      const showMa = showMaEl ? showMaEl.checked : true;
+      const showZones = showZonesEl ? showZonesEl.checked : true;
+      const showTraps = showTrapsEl ? showTrapsEl.checked : true;
+
+      const W = 900;
+      const H = 370;
+      const padL = 46;
+      const padR = 20;
+      const priceTop = 24;
+      const priceBottom = 246;
+      const volTop = 272;
+      const volBottom = 345;
+      const plotW = W - padL - padR;
+      const stepX = plotW / CYCLE_BARS.length;
+
+      const minP = 32;
+      const maxP = 96;
+      const yPrice = (p) => priceBottom - ((p - minP) / (maxP - minP)) * (priceBottom - priceTop);
+      const yVol = (v) => volBottom - (v / 100) * (volBottom - volTop);
+
+      const stage = CYCLE_STAGES[appState.cycleStage] || CYCLE_STAGES[0];
+      const stageX1 = padL + stage.range[0] * stepX;
+      const stageX2 = padL + (stage.range[1] + 1) * stepX;
+
+      let svgParts = [];
+      svgParts.push(`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="股票四階段量價循環互動圖表">`);
+
+      // Highlighted stage band
+      svgParts.push(`<rect x="${stageX1.toFixed(1)}" y="${priceTop - 8}" width="${(stageX2 - stageX1).toFixed(1)}" height="${volBottom - priceTop + 14}" fill="var(--surface-container)" opacity="0.7" rx="4" />`);
+
+      // Consolidation zone & resistance box (bars 0..9)
+      if (showZones) {
+        const boxX1 = padL + 1.5 * stepX;
+        const boxX2 = padL + 9.2 * stepX;
+        const boxY1 = yPrice(40.5);
+        const boxY2 = yPrice(35.0);
+        svgParts.push(`<rect x="${boxX1.toFixed(1)}" y="${boxY1.toFixed(1)}" width="${(boxX2 - boxX1).toFixed(1)}" height="${(boxY2 - boxY1).toFixed(1)}" fill="var(--k-slate-soft)" stroke="var(--secondary)" stroke-dasharray="4 3" stroke-width="1.2" opacity="0.65" />`);
+        svgParts.push(`<text x="${(boxX1 + 6).toFixed(1)}" y="${(boxY1 - 6).toFixed(1)}" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">量縮打底整理區間（安全溫床）</text>`);
+
+        // High distribution zone
+        const topX1 = padL + 20 * stepX;
+        const topX2 = padL + 25.5 * stepX;
+        svgParts.push(`<line x1="${topX1.toFixed(1)}" y1="${yPrice(92.5).toFixed(1)}" x2="${topX2.toFixed(1)}" y2="${yPrice(92.5).toFixed(1)}" stroke="var(--k-bull)" stroke-dasharray="4 3" stroke-width="1.5" />`);
+        svgParts.push(`<text x="${topX1.toFixed(1)}" y="${(yPrice(92.5) - 5).toFixed(1)}" font-family="var(--font-label)" font-size="11" fill="var(--k-bull-text)" font-weight="600">高檔賣壓天花板（長上影線區）</text>`);
+      }
+
+      // Price gridlines
+      [40, 55, 70, 85].forEach((lvl) => {
+        const gy = yPrice(lvl);
+        svgParts.push(`<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="var(--outline-variant)" stroke-dasharray="2 3" stroke-width="1" />`);
+        svgParts.push(`<text x="${padL - 8}" y="${(gy + 4).toFixed(1)}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${lvl}</text>`);
+      });
+
+      // Volume baseline and label
+      svgParts.push(`<line x1="${padL}" y1="${volBottom}" x2="${W - padR}" y2="${volBottom}" stroke="var(--outline)" stroke-width="1" />`);
+      svgParts.push(`<text x="${padL}" y="${volTop - 6}" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" font-weight="600">成交量（VOL）｜底部量縮 → 突破放量 → 高檔爆天量</text>`);
+
+      // Moving Averages
+      if (showMa) {
+        const ma5 = computeMovingAverage(CYCLE_BARS, 5);
+        const ma10 = computeMovingAverage(CYCLE_BARS, 8);
+        const ma20 = computeMovingAverage(CYCLE_BARS, 14);
+        const buildPath = (arr) => arr.map((v, idx) => `${idx === 0 ? `M` : `L`} ${(padL + (idx + 0.5) * stepX).toFixed(1)} ${yPrice(v).toFixed(1)}`).join(` `);
+        svgParts.push(`<path d="${buildPath(ma20)}" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.8" />`);
+        svgParts.push(`<path d="${buildPath(ma10)}" fill="none" stroke="var(--secondary)" stroke-width="2" />`);
+        svgParts.push(`<path d="${buildPath(ma5)}" fill="none" stroke="var(--data-2)" stroke-width="2" />`);
+
+        // Direct MA labels at right end
+        const lastX = padL + (CYCLE_BARS.length - 0.3) * stepX;
+        svgParts.push(`<text x="${lastX.toFixed(1)}" y="${(yPrice(ma5[27]) - 4).toFixed(1)}" font-family="var(--font-label)" font-size="10" fill="var(--tertiary)" font-weight="700">5MA</text>`);
+        svgParts.push(`<text x="${lastX.toFixed(1)}" y="${(yPrice(ma10[27]) + 10).toFixed(1)}" font-family="var(--font-label)" font-size="10" fill="var(--secondary)" font-weight="700">10MA</text>`);
+      }
+
+      // Candlesticks & Volume bars
+      CYCLE_BARS.forEach((b, idx) => {
+        const cx = padL + (idx + 0.5) * stepX;
+        const bw = Math.max(8, stepX * 0.58);
+        const isBull = b.c >= b.o;
+        const color = isBull ? `var(--k-bull)` : `var(--k-bear)`;
+        const bodyTop = yPrice(Math.max(b.o, b.c));
+        const bodyBot = yPrice(Math.min(b.o, b.c));
+        const bodyH = Math.max(3, bodyBot - bodyTop);
+        const isSelected = idx === appState.selectedBar;
+
+        // Selected column indicator
+        if (isSelected) {
+          svgParts.push(`<line x1="${cx.toFixed(1)}" y1="${priceTop - 6}" x2="${cx.toFixed(1)}" y2="${volBottom}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 2" />`);
+        }
+
+        svgParts.push(`<g class="candle-interactive" onclick="selectCycleBar(${idx})" onkeydown="handleBarKey(event, ${idx})" tabindex="0" role="button" aria-label="第 ${idx + 1} 交易日 ${b.action}">`);
+        // Hit target
+        svgParts.push(`<rect x="${(cx - stepX / 2).toFixed(1)}" y="${priceTop - 6}" width="${stepX.toFixed(1)}" height="${volBottom - priceTop + 10}" fill="transparent" />`);
+        // Wick
+        svgParts.push(`<line x1="${cx.toFixed(1)}" y1="${yPrice(b.h).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yPrice(b.l).toFixed(1)}" stroke="${color}" stroke-width="${isSelected ? 2.4 : 1.6}" />`);
+        // Body
+        svgParts.push(`<rect x="${(cx - bw / 2).toFixed(1)}" y="${bodyTop.toFixed(1)}" width="${bw.toFixed(1)}" height="${bodyH.toFixed(1)}" fill="${color}" stroke="${isSelected ? `var(--primary)` : color}" stroke-width="${isSelected ? 2 : 0.5}" rx="1" />`);
+        // Volume Bar
+        const vy = yVol(b.vol);
+        svgParts.push(`<rect x="${(cx - bw / 2).toFixed(1)}" y="${vy.toFixed(1)}" width="${bw.toFixed(1)}" height="${(volBottom - vy).toFixed(1)}" fill="${color}" opacity="${isSelected ? 1 : 0.72}" rx="1" />`);
+        svgParts.push(`</g>`);
+
+        // Trap markers
+        if (showTraps && b.trap && b.trapText) {
+          const ty = yPrice(b.l) + 16;
+          svgParts.push(`<circle cx="${cx.toFixed(1)}" cy="${(ty - 8).toFixed(1)}" r="3.5" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1" />`);
+          svgParts.push(`<text x="${cx.toFixed(1)}" y="${(ty + 6).toFixed(1)}" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--tertiary)">${b.trapText}</text>`);
+        }
+      });
+
+      // Key breakout callout on bar 9
+      const brX = padL + 9.5 * stepX;
+      const brY = yPrice(CYCLE_BARS[9].h) - 12;
+      svgParts.push(`<text x="${brX.toFixed(1)}" y="${brY.toFixed(1)}" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--k-bull-text)">右側帶量突破</text>`);
+
+      // Max volume top warning on bar 23
+      const topX = padL + 23.5 * stepX;
+      svgParts.push(`<text x="${topX.toFixed(1)}" y="${(yPrice(94) + 2).toFixed(1)}" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--k-bull-text)">爆天量收黑</text>`);
+
+      // Day axis labels
+      [0, 6, 9, 14, 19, 23, 27].forEach((idx) => {
+        const lx = padL + (idx + 0.5) * stepX;
+        svgParts.push(`<text x="${lx.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">D${idx + 1}</text>`);
+      });
+
+      svgParts.push(`</svg>`);
+      container.innerHTML = svgParts.join(``);
+    }
+
+    function renderCycleSidebar() {
+      const stage = CYCLE_STAGES[appState.cycleStage] || CYCLE_STAGES[0];
+      const bar = CYCLE_BARS[appState.selectedBar] || CYCLE_BARS[0];
+      const ma5 = computeMovingAverage(CYCLE_BARS, 5);
+      const ma10 = computeMovingAverage(CYCLE_BARS, 8);
+
+      const badgeEl = document.getElementById(`cycle-stage-badge`);
+      const titleEl = document.getElementById(`cycle-stage-title`);
+      const descEl = document.getElementById(`cycle-stage-desc`);
+      const mistakeEl = document.getElementById(`cycle-mistake`);
+      const proEl = document.getElementById(`cycle-pro`);
+
+      if (badgeEl) {
+        badgeEl.className = stage.tagClass;
+        badgeEl.textContent = stage.badge;
+      }
+      if (titleEl) titleEl.textContent = stage.title;
+      if (descEl) descEl.textContent = stage.desc;
+      if (mistakeEl) mistakeEl.textContent = stage.mistake;
+      if (proEl) proEl.textContent = stage.pro;
+
+      const idxEl = document.getElementById(`bar-idx-label`);
+      const typeEl = document.getElementById(`bar-type-val`);
+      const volEl = document.getElementById(`bar-vol-val`);
+      const maEl = document.getElementById(`bar-ma-val`);
+      const actEl = document.getElementById(`bar-action-val`);
+      const noteEl = document.getElementById(`bar-note-val`);
+
+      const isBull = bar.c >= bar.o;
+      const volRatio = (bar.vol / 42).toFixed(2);
+      const maStatus = bar.c >= ma5[appState.selectedBar] && ma5[appState.selectedBar] >= ma10[appState.selectedBar]
+        ? `站上多頭均線`
+        : bar.c < ma10[appState.selectedBar]
+          ? `位於均線之下`
+          : `均線糾結測試`;
+
+      if (idxEl) idxEl.textContent = String(appState.selectedBar + 1);
+      if (typeEl) typeEl.textContent = isBull ? `紅 K（收漲）` : `黑 K（收跌）`;
+      if (volEl) volEl.textContent = `${volRatio}× 均量`;
+      if (maEl) maEl.textContent = maStatus;
+      if (actEl) actEl.textContent = bar.action;
+      if (noteEl) noteEl.textContent = bar.note;
+    }
+
+    /* =========================================================
+       4. SECTION 2: PATTERN EXPLORER & INTRADAY MICROSCOPE
+       ========================================================= */
+    function filterPatterns(filterType) {
+      appState.patternFilter = filterType;
+      [`all`, `bull`, `bear`].forEach((t) => {
+        const btn = document.getElementById(`pat-filter-${t}`);
+        if (btn) btn.classList.toggle(`is-active`, t === filterType);
+      });
+      const visible = PATTERNS_DATA.filter((p) => filterType === `all` || p.side === filterType);
+      if (!visible.some((p) => p.id === appState.selectedPatternId) && visible.length > 0) {
+        appState.selectedPatternId = visible[0].id;
+      }
+      renderPatternList();
+      renderPatternDetail();
+      persistAppState();
+    }
+
+    function selectPattern(patternId) {
+      stopIntradayPlay();
+      appState.selectedPatternId = patternId;
+      appState.intradayStep = 10;
+      const scrubber = document.getElementById(`intraday-scrubber`);
+      if (scrubber) scrubber.value = `10`;
+      renderPatternList();
+      renderPatternDetail();
+      persistAppState();
+    }
+
+    function buildMiniThumbSvg(pat) {
+      const isBull = pat.side === `bull`;
+      const col = isBull ? `var(--k-bull)` : `var(--k-bear)`;
+      let extra = ``;
+      if (pat.id === `bull-vol-red`) {
+        extra = `<rect x="10" y="30" width="6" height="6" fill="var(--data-context)"/><rect x="20" y="31" width="6" height="5" fill="var(--data-context)"/><line x1="36" y1="10" x2="36" y2="36" stroke="${col}" stroke-width="1.5"/><rect x="32" y="13" width="8" height="20" fill="${col}" rx="1"/><rect x="32" y="42" width="8" height="10" fill="${col}"/>`;
+      } else if (pat.id === `bull-ma-fan`) {
+        extra = `<path d="M6 34 Q 24 32 48 16" fill="none" stroke="var(--secondary)" stroke-width="1.8"/><path d="M6 30 Q 24 31 48 22" fill="none" stroke="var(--data-2)" stroke-width="1.8"/><rect x="38" y="14" width="7" height="14" fill="${col}" rx="1"/>`;
+      } else if (pat.id === `bull-breakout`) {
+        extra = `<line x1="6" y1="26" x2="50" y2="26" stroke="var(--secondary)" stroke-dasharray="3 2" stroke-width="1.2"/><rect x="12" y="28" width="6" height="8" fill="var(--data-context)"/><rect x="22" y="29" width="6" height="7" fill="var(--data-context)"/><rect x="35" y="10" width="9" height="22" fill="${col}" rx="1"/>`;
+      } else if (pat.id === `bear-good-news`) {
+        extra = `<rect x="12" y="22" width="7" height="10" fill="var(--k-bull)" opacity="0.5"/><line x1="36" y1="10" x2="36" y2="42" stroke="${col}" stroke-width="1.5"/><rect x="31" y="14" width="10" height="24" fill="${col}" rx="1"/>`;
+      } else if (pat.id === `bear-max-vol-black`) {
+        extra = `<rect x="12" y="44" width="6" height="6" fill="var(--data-context)"/><rect x="33" y="10" width="10" height="22" fill="${col}" rx="1"/><rect x="33" y="36" width="10" height="16" fill="${col}"/>`;
+      } else {
+        extra = `<line x1="30" y1="6" x2="30" y2="42" stroke="${col}" stroke-width="1.8"/><rect x="25" y="28" width="10" height="9" fill="${col}" rx="1"/><line x1="44" y1="8" x2="44" y2="42" stroke="${col}" stroke-width="1.8"/><rect x="39" y="30" width="10" height="8" fill="${col}" rx="1"/>`;
+      }
+      return `<svg viewBox="0 0 56 54" width="56" height="54" aria-hidden="true">${extra}</svg>`;
+    }
+
+    function renderPatternList() {
+      const container = document.getElementById(`pattern-list-container`);
+      if (!container) return;
+
+      const visible = PATTERNS_DATA.filter((p) => appState.patternFilter === `all` || p.side === appState.patternFilter);
+      container.innerHTML = visible.map((pat) => {
+        const isSel = pat.id === appState.selectedPatternId;
+        const tagCls = pat.side === `bull` ? `tag-bull` : `tag-bear`;
+        return `
+          <button type="button" class="pattern-card ${isSel ? `is-selected` : ``}" onclick="selectPattern('${pat.id}')" role="option" aria-selected="${isSel}">
+            <div class="pattern-thumb">${buildMiniThumbSvg(pat)}</div>
+            <div>
+              <div style="display: flex; align-items: center; gap: var(--space-xs); flex-wrap: wrap; margin-bottom: 2px;">
+                <span class="${tagCls}" style="font-size: 0.7rem; padding: 0.1rem 0.4rem;">${pat.shortLabel}</span>
+                <span class="index-num" style="font-size: 0.72rem;">${pat.rule}</span>
+              </div>
+              <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1rem; color: var(--on-surface);">${pat.title}</div>
+            </div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function updateIntradayStep(val) {
+      stopIntradayPlay();
+      appState.intradayStep = parseInt(val, 10) || 10;
+      renderPatternMicroscope();
+    }
+
+    function stopIntradayPlay() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      const lbl = document.getElementById(`play-intraday-label`);
+      if (lbl) lbl.textContent = `重播形成`;
+    }
+
+    function toggleIntradayPlay() {
+      if (playTimer) {
+        stopIntradayPlay();
+        return;
+      }
+      appState.intradayStep = 1;
+      const scrubber = document.getElementById(`intraday-scrubber`);
+      const lbl = document.getElementById(`play-intraday-label`);
+      if (scrubber) scrubber.value = `1`;
+      if (lbl) lbl.textContent = `暫停`;
+      renderPatternMicroscope();
+
+      playTimer = setInterval(() => {
+        if (appState.intradayStep >= 10) {
+          stopIntradayPlay();
+          return;
+        }
+        appState.intradayStep += 1;
+        if (scrubber) scrubber.value = String(appState.intradayStep);
+        renderPatternMicroscope();
+      }, 380);
+    }
+
+    function renderPatternDetail() {
+      const pat = PATTERNS_DATA.find((p) => p.id === appState.selectedPatternId) || PATTERNS_DATA[0];
+      const tagEl = document.getElementById(`pat-detail-tag`);
+      const titleEl = document.getElementById(`pat-detail-title`);
+      const sumEl = document.getElementById(`pat-detail-summary`);
+      const metricsEl = document.getElementById(`pat-metrics-strip`);
+
+      if (tagEl) {
+        tagEl.className = pat.side === `bull` ? `tag-bull` : `tag-bear`;
+        tagEl.textContent = `${pat.rule}｜${pat.shortLabel}`;
+      }
+      if (titleEl) titleEl.textContent = pat.title;
+      if (sumEl) sumEl.textContent = pat.summary;
+
+      if (metricsEl) {
+        metricsEl.innerHTML = pat.metrics.map((m) => `
+          <div>
+            <div class="kpi-label">${m.label}</div>
+            <div style="font-family: var(--font-label); font-weight: 700; font-size: 0.95rem; margin-top: 2px;">${m.val}</div>
+          </div>
+        `).join(``);
+      }
+
+      renderPatternMicroscope();
+    }
+
+    function renderPatternMicroscope() {
+      const pat = PATTERNS_DATA.find((p) => p.id === appState.selectedPatternId) || PATTERNS_DATA[0];
+      const step = Math.max(1, Math.min(10, appState.intradayStep));
+      const times = [`09:00`, `09:30`, `10:00`, `10:30`, `11:00`, `11:30`, `12:00`, `12:30`, `13:00`, `13:30 收盤`];
+      const clockEl = document.getElementById(`intraday-clock-readout`);
+      if (clockEl) clockEl.textContent = times[step - 1] || `13:30 收盤`;
+
+      const intraBox = document.getElementById(`intraday-svg-box`);
+      const morphBox = document.getElementById(`daily-morph-svg-box`);
+      if (!intraBox || !morphBox) return;
+
+      const sliceP = pat.intraday.slice(0, step);
+      const sliceV = pat.intradayVol.slice(0, step);
+      const openP = pat.intraday[0];
+      const currP = sliceP[sliceP.length - 1];
+      const highP = Math.max(...sliceP);
+      const lowP = Math.min(...sliceP);
+      const isUp = currP >= openP;
+      const col = isUp ? `var(--k-bull)` : `var(--k-bear)`;
+
+      // Left SVG: Intraday Price & Volume
+      const W1 = 340;
+      const H1 = 210;
+      const minV = 40;
+      const maxV = 72;
+      const yMap = (p) => 136 - ((p - minV) / (maxV - minV)) * 114;
+      const xMap = (i) => 28 + (i / 9) * (W1 - 48);
+
+      let pathD = sliceP.map((p, i) => `${i === 0 ? `M` : `L`} ${xMap(i).toFixed(1)} ${yMap(p).toFixed(1)}`).join(` `);
+      let volBars = sliceV.map((v, i) => {
+        const vx = xMap(i) - 7;
+        const vh = (v / 100) * 44;
+        return `<rect x="${vx.toFixed(1)}" y="${(194 - vh).toFixed(1)}" width="14" height="${vh.toFixed(1)}" fill="${col}" opacity="0.65" rx="1" />`;
+      }).join(``);
+
+      const noteIdx = step <= 3 ? 0 : step <= 7 ? 1 : 2;
+      const activeAnn = pat.annotations[noteIdx] || ``;
+
+      intraBox.innerHTML = `
+        <svg viewBox="0 0 ${W1} ${H1}" width="100%" height="auto" role="img" aria-label="盤中走勢圖">
+          <line x1="24" y1="${yMap(openP).toFixed(1)}" x2="${W1 - 12}" y2="${yMap(openP).toFixed(1)}" stroke="var(--outline-variant)" stroke-dasharray="3 3" stroke-width="1.2" />
+          <text x="24" y="${(yMap(openP) - 4).toFixed(1)}" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">開盤價參考線</text>
+          <path d="${pathD}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" />
+          <circle cx="${xMap(step - 1).toFixed(1)}" cy="${yMap(currP).toFixed(1)}" r="4.5" fill="${col}" />
+          ${volBars}
+          <line x1="20" y1="194" x2="${W1 - 12}" y2="194" stroke="var(--outline)" stroke-width="1" />
+          <text x="22" y="16" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">${activeAnn}</text>
+          <text x="24" y="207" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">09:00</text>
+          <text x="${W1 - 44}" y="207" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">13:30</text>
+        </svg>
+      `;
+
+      // Right SVG: Morphing Daily Candlestick + Accumulated Volume
+      const W2 = 210;
+      const H2 = 210;
+      const yTop = yMap(highP);
+      const yBot = yMap(lowP);
+      const yBodyTop = yMap(Math.max(openP, currP));
+      const yBodyBot = yMap(Math.min(openP, currP));
+      const bodyH = Math.max(4, yBodyBot - yBodyTop);
+      const avgVol = sliceV.reduce((a, b) => a + b, 0) / sliceV.length;
+      const volScaleH = (avgVol / 100) * 44 * (0.4 + 0.06 * step);
+
+      morphBox.innerHTML = `
+        <svg viewBox="0 0 ${W2} ${H2}" width="100%" height="auto" role="img" aria-label="合成日 K 線與量柱">
+          <line x1="24" y1="${yMap(openP).toFixed(1)}" x2="${W2 - 20}" y2="${yMap(openP).toFixed(1)}" stroke="var(--outline-variant)" stroke-dasharray="3 3" stroke-width="1" />
+          <line x1="105" y1="${yTop.toFixed(1)}" x2="105" y2="${yBot.toFixed(1)}" stroke="${col}" stroke-width="2.5" />
+          <rect x="83" y="${yBodyTop.toFixed(1)}" width="44" height="${bodyH.toFixed(1)}" fill="${col}" rx="2" />
+          <text x="140" y="${(yBodyTop + 12).toFixed(1)}" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="${col}">${isUp ? `收紅` : `收黑`}</text>
+          <rect x="83" y="${(194 - volScaleH).toFixed(1)}" width="44" height="${volScaleH.toFixed(1)}" fill="${col}" opacity="0.8" rx="1" />
+          <line x1="24" y1="194" x2="${W2 - 20}" y2="194" stroke="var(--outline)" stroke-width="1" />
+          <text x="105" y="207" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">累積量柱</text>
+        </svg>
+      `;
+    }
+
+    /* =========================================================
+       5. SECTION 3: TIMEFRAME CASCADE
+       ========================================================= */
+    function selectTimeframeScenario(idx) {
+      appState.tfScenario = idx;
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`tf-scen-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === idx);
+      }
+      renderTimeframes();
+      persistAppState();
+    }
+
+    function selectTimeframeCard(cardIdx) {
+      appState.selectedTfIndex = cardIdx;
+      renderTimeframes();
+    }
+
+    function renderTimeframes() {
+      const scen = TIMEFRAME_SCENARIOS[appState.tfScenario] || TIMEFRAME_SCENARIOS[0];
+      const grid = document.getElementById(`timeframe-grid`);
+      const vTitle = document.getElementById(`tf-verdict-title`);
+      const vBadge = document.getElementById(`tf-verdict-badge`);
+      const vBody = document.getElementById(`tf-verdict-body`);
+
+      if (vTitle) vTitle.textContent = scen.verdictTitle;
+      if (vBadge) {
+        vBadge.className = scen.verdictClass;
+        vBadge.textContent = scen.verdictBadge;
+      }
+      if (vBody) vBody.textContent = scen.verdictBody;
+
+      if (!grid) return;
+
+      grid.innerHTML = scen.cards.map((c, idx) => {
+        const isSel = idx === appState.selectedTfIndex;
+        const W = 220;
+        const H = 128;
+        const yMap = (v) => 112 - ((v - 20) / 70) * 92;
+        const stepX = 30;
+        const startX = 28;
+
+        const maPath = c.ma.map((v, i) => `${i === 0 ? `M` : `L`} ${(startX + i * stepX).toFixed(1)} ${yMap(v).toFixed(1)}`).join(` `);
+        const barsSvg = c.bars.map((v, i) => {
+          const prev = i === 0 ? v - 2 : c.bars[i - 1];
+          const isUp = v >= prev;
+          const col = isUp ? `var(--k-bull)` : `var(--k-bear)`;
+          const top = yMap(Math.max(v, prev));
+          const bot = yMap(Math.min(v, prev));
+          const bh = Math.max(5, bot - top);
+          const cx = startX + i * stepX;
+          return `
+            <line x1="${cx}" y1="${(top - 5).toFixed(1)}" x2="${cx}" y2="${(bot + 6).toFixed(1)}" stroke="${col}" stroke-width="1.6" />
+            <rect x="${cx - 6}" y="${top.toFixed(1)}" width="12" height="${bh.toFixed(1)}" fill="${col}" rx="1" />
+          `;
+        }).join(``);
+
+        return `
+          <button type="button" class="tf-card ${isSel ? `is-selected` : ``}" onclick="selectTimeframeCard(${idx})">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); flex-wrap: wrap;">
+              <strong style="font-family: var(--font-headline); font-size: 1rem; color: var(--on-surface);">${c.tf}</strong>
+              <span class="${c.statusClass}" style="font-size: 0.7rem; padding: 0.12rem 0.45rem;">${c.signal}</span>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--on-surface-variant); margin-top: 4px;">${c.role}</div>
+            <div class="tf-svg-box">
+              <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" aria-hidden="true">
+                <path d="${maPath}" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="3 2" />
+                ${barsSvg}
+              </svg>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--on-surface); font-weight: 500;">${c.note}</div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    /* =========================================================
+       6. SECTION 4: STOP-LOSS & RECOVERY CALCULATOR
+       ========================================================= */
+    function syncCapitalFromSlider(val) {
+      const n = parseFloat(val);
+      if (Number.isFinite(n)) {
+        appState.calc.capital = n;
+        const numEl = document.getElementById(`input-capital`);
+        if (numEl) numEl.value = String(n);
+        updateStopLossCalculator();
+      }
+    }
+    function syncCapitalFromNumber(val) {
+      const n = Math.max(10000, Math.min(50000000, parseFloat(val) || 500000));
+      appState.calc.capital = n;
+      const slEl = document.getElementById(`slider-capital`);
+      if (slEl) slEl.value = String(Math.min(5000000, n));
+      updateStopLossCalculator();
+    }
+
+    function syncEntryFromSlider(val) {
+      const n = parseFloat(val);
+      if (Number.isFinite(n)) {
+        appState.calc.entry = n;
+        const numEl = document.getElementById(`input-entry`);
+        if (numEl) numEl.value = String(n);
+        updateStopLossCalculator();
+      }
+    }
+    function syncEntryFromNumber(val) {
+      const n = Math.max(1, Math.min(5000, parseFloat(val) || 100));
+      appState.calc.entry = n;
+      const slEl = document.getElementById(`slider-entry`);
+      if (slEl) slEl.value = String(Math.min(500, n));
+      updateStopLossCalculator();
+    }
+
+    function syncStopFromSlider(val) {
+      const n = parseFloat(val);
+      if (Number.isFinite(n)) {
+        appState.calc.stopPct = n;
+        const numEl = document.getElementById(`input-stop-pct`);
+        if (numEl) numEl.value = String(n);
+        updateStopLossCalculator();
+      }
+    }
+    function syncStopFromNumber(val) {
+      const n = Math.max(1, Math.min(20, parseFloat(val) || 4));
+      appState.calc.stopPct = n;
+      const slEl = document.getElementById(`slider-stop-pct`);
+      if (slEl) slEl.value = String(Math.min(10, n));
+      updateStopLossCalculator();
+    }
+
+    function syncHoldFromSlider(val) {
+      const n = parseFloat(val);
+      if (Number.isFinite(n)) {
+        appState.calc.holdPct = n;
+        const numEl = document.getElementById(`input-hold-pct`);
+        if (numEl) numEl.value = String(n);
+        updateStopLossCalculator();
+      }
+    }
+    function syncHoldFromNumber(val) {
+      const n = Math.max(5, Math.min(80, parseFloat(val) || 25));
+      appState.calc.holdPct = n;
+      const slEl = document.getElementById(`slider-hold-pct`);
+      if (slEl) slEl.value = String(Math.min(60, n));
+      updateStopLossCalculator();
+    }
+
+    function applyCalcPreset(cap, entry, stopPct, holdPct, reason, marketState) {
+      appState.calc = { capital: cap, entry, stopPct, holdPct, reason, marketState };
+      applyCalcInputsToDom();
+      updateStopLossCalculator();
+    }
+
+    function applyCalcInputsToDom() {
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = String(val);
+      };
+      setVal(`slider-capital`, Math.min(5000000, appState.calc.capital));
+      setVal(`input-capital`, appState.calc.capital);
+      setVal(`slider-entry`, Math.min(500, appState.calc.entry));
+      setVal(`input-entry`, appState.calc.entry);
+      setVal(`slider-stop-pct`, Math.min(10, appState.calc.stopPct));
+      setVal(`input-stop-pct`, appState.calc.stopPct);
+      setVal(`slider-hold-pct`, Math.min(60, appState.calc.holdPct));
+      setVal(`input-hold-pct`, appState.calc.holdPct);
+      setVal(`select-reason`, appState.calc.reason);
+      setVal(`select-market-state`, appState.calc.marketState);
+    }
+
+    function formatCurrencyTwd(num) {
+      return Math.round(num).toLocaleString(`zh-Hant-TW`);
+    }
+
+    function updateStopLossCalculator() {
+      const reasonEl = document.getElementById(`select-reason`);
+      const mStateEl = document.getElementById(`select-market-state`);
+      if (reasonEl) appState.calc.reason = reasonEl.value;
+      if (mStateEl) appState.calc.marketState = mStateEl.value;
+
+      const { capital, entry, stopPct, holdPct, reason, marketState } = appState.calc;
+      const stopPrice = entry * (1 - stopPct / 100);
+      const stopLossAmt = capital * (stopPct / 100);
+      const stopRecoverPct = (1 / (1 - stopPct / 100) - 1) * 100;
+
+      const holdPrice = entry * (1 - holdPct / 100);
+      const holdLossAmt = capital * (holdPct / 100);
+      const holdRecoverPct = (1 / (1 - holdPct / 100) - 1) * 100;
+
+      const outStopP = document.getElementById(`out-stop-price`);
+      const outStopAmt = document.getElementById(`out-stop-loss-amt`);
+      const outStopRec = document.getElementById(`out-stop-recover`);
+      const outHoldP = document.getElementById(`out-hold-price`);
+      const outHoldAmt = document.getElementById(`out-hold-loss-amt`);
+      const outHoldRec = document.getElementById(`out-hold-recover`);
+
+      if (outStopP) outStopP.textContent = `${stopPrice.toFixed(1)} 元（-${stopPct}%）`;
+      if (outStopAmt) outStopAmt.textContent = `實質虧損 ${formatCurrencyTwd(stopLossAmt)} 元`;
+      if (outStopRec) outStopRec.textContent = `僅需漲 +${stopRecoverPct.toFixed(2)}% 即可回本`;
+
+      if (outHoldP) outHoldP.textContent = `${holdPrice.toFixed(1)} 元（-${holdPct}%）`;
+      if (outHoldAmt) outHoldAmt.textContent = `實質虧損 ${formatCurrencyTwd(holdLossAmt)} 元`;
+      if (outHoldRec) outHoldRec.textContent = `必須大漲 +${holdRecoverPct.toFixed(1)}% 才能回本`;
+
+      // Verdict box
+      const verdictEl = document.getElementById(`out-reason-verdict`);
+      if (verdictEl) {
+        const reasonLabel = reason === `ma_cross` ? `突破關鍵均線` : reason === `breakout` ? `帶量實體紅 K 突破區間` : `量縮價穩右側試單`;
+        if (marketState === `volume_break`) {
+          verdictEl.innerHTML = `
+            <strong style="color: var(--k-bull-text);">指令：買進理由消失，一秒不留戀・無情拔管！</strong>
+            <p style="margin: 4px 0 0 0; font-size: 0.9rem;">
+              你原本依據「${reasonLabel}」進場；如今個股帶量摜破結構，哪怕只虧 ${stopPct}%（${formatCurrencyTwd(stopLossAmt)} 元），也必須立刻停損，避免演變成虧 ${holdPct}% 需漲 ${holdRecoverPct.toFixed(0)}% 的深淵。
+            </p>
+          `;
+        } else {
+          verdictEl.innerHTML = `
+            <strong style="color: var(--secondary);">指令：冷靜觀察日線支撐，分辨大盤無量錯殺</strong>
+            <p style="margin: 4px 0 0 0; font-size: 0.9rem;">
+              當大盤系統性恐慌引發無量急殺，而「${reasonLabel}」的個股技術結構尚未爆量轉壞時，可先觀察 5/10 日線與前低支撐；但一旦個股轉為帶量破線，仍須於 ${stopPrice.toFixed(1)} 元（-${stopPct}%）果斷執行停損。
+            </p>
+          `;
+        }
+      }
+
+      renderRecoveryCurveSvg(stopPct, holdPct, stopRecoverPct, holdRecoverPct);
+      renderRecoveryTable(capital, stopPct, holdPct);
+      persistAppState();
+    }
+
+    function renderRecoveryCurveSvg(stopPct, holdPct, stopRec, holdRec) {
+      const box = document.getElementById(`recovery-svg-container`);
+      if (!box) return;
+
+      const W = 540;
+      const H = 205;
+      const padL = 44;
+      const padR = 24;
+      const padT = 18;
+      const padB = 32;
+
+      const xMap = (loss) => padL + (loss / 65) * (W - padL - padR);
+      const yMap = (rec) => (H - padB) - (Math.min(160, rec) / 160) * (H - padT - padB);
+
+      // Safe 3-5% zone
+      const sx1 = xMap(3);
+      const sx2 = xMap(5);
+
+      // Exponential curve points 0..60
+      let pts = [];
+      for (let l = 0; l <= 60; l += 2) {
+        const r = (1 / (1 - l / 100) - 1) * 100;
+        pts.push(`${l === 0 ? `M` : `L`} ${xMap(l).toFixed(1)} ${yMap(r).toFixed(1)}`);
+      }
+
+      const stopX = xMap(stopPct);
+      const stopY = yMap(stopRec);
+      const holdX = xMap(Math.min(60, holdPct));
+      const holdY = yMap(holdRec);
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="虧損與回本所需漲幅不對稱曲線圖">
+          <rect x="${sx1.toFixed(1)}" y="${padT}" width="${(sx2 - sx1).toFixed(1)}" height="${H - padT - padB}" fill="var(--k-bear-soft)" />
+          <text x="${(sx2 + 4).toFixed(1)}" y="${padT + 12}" font-family="var(--font-label)" font-size="10.5" fill="var(--k-bear-text)" font-weight="700">3%–5% 鐵律停損安全區</text>
+
+          <line x1="${padL}" y1="${yMap(50).toFixed(1)}" x2="${W - padR}" y2="${yMap(50).toFixed(1)}" stroke="var(--outline-variant)" stroke-dasharray="2 3" />
+          <line x1="${padL}" y1="${yMap(100).toFixed(1)}" x2="${W - padR}" y2="${yMap(100).toFixed(1)}" stroke="var(--outline-variant)" stroke-dasharray="2 3" />
+          <text x="${padL - 6}" y="${(yMap(50) + 4).toFixed(1)}" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">+50%</text>
+          <text x="${padL - 6}" y="${(yMap(100) + 4).toFixed(1)}" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">+100%</text>
+
+          <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--outline)" stroke-width="1" />
+          <path d="${pts.join(` `)}" fill="none" stroke="var(--secondary)" stroke-width="2.5" />
+
+          <circle cx="${stopX.toFixed(1)}" cy="${stopY.toFixed(1)}" r="5" fill="var(--k-bear)" />
+          <text x="${(stopX + 8).toFixed(1)}" y="${(stopY - 6).toFixed(1)}" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--k-bear-text)">停損 -${stopPct}%（需+${stopRec.toFixed(1)}%）</text>
+
+          <circle cx="${holdX.toFixed(1)}" cy="${holdY.toFixed(1)}" r="5.5" fill="var(--k-bull)" />
+          <text x="${(holdX - 6).toFixed(1)}" y="${(holdY - 9).toFixed(1)}" text-anchor="end" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--k-bull-text)">凹單 -${holdPct}%（需+${holdRec.toFixed(1)}%）</text>
+
+          <text x="${xMap(0)}" y="${H - 10}" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">0%</text>
+          <text x="${xMap(20)}" y="${H - 10}" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">-20%</text>
+          <text x="${xMap(40)}" y="${H - 10}" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">-40%</text>
+          <text x="${xMap(60)}" y="${H - 10}" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">-60%</text>
+        </svg>
+      `;
+    }
+
+    function renderRecoveryTable(capital, stopPct, holdPct) {
+      const tbody = document.getElementById(`recovery-table-body`);
+      if (!tbody) return;
+      const rows = [
+        { label: `你的設定：紀律停損`, pct: stopPct, highlight: true },
+        { label: `拖延猶豫：跌破 15%`, pct: 15, highlight: false },
+        { label: `你的設定：假設凹單`, pct: holdPct, highlight: true },
+        { label: `嚴重凹單：股價腰斬`, pct: 50, highlight: false }
+      ];
+      tbody.innerHTML = rows.map((r) => {
+        const lossAmt = capital * (r.pct / 100);
+        const remAmt = capital - lossAmt;
+        const rec = (1 / (1 - r.pct / 100) - 1) * 100;
+        return `
+          <tr class="${r.highlight ? `row-highlight` : ``}">
+            <td>${r.label}（-${r.pct}%）</td>
+            <td class="num">-${formatCurrencyTwd(lossAmt)}</td>
+            <td class="num">${formatCurrencyTwd(remAmt)}</td>
+            <td class="num">+${rec.toFixed(1)}%</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    /* =========================================================
+       7. SECTION 5: PERSISTENT DISCIPLINE TRACKER
+       ========================================================= */
+    function setTrackerPhase(phase) {
+      appState.tracker.phase = phase;
+      [`entry`, `hold`, `exit`].forEach((p) => {
+        const btn = document.getElementById(`phase-btn-${p}`);
+        if (btn) btn.classList.toggle(`is-active`, p === phase);
+      });
+      renderTrackerChecklist();
+      renderTrackerScore();
+      persistAppState();
+    }
+
+    function toggleChecklistItem(itemId) {
+      appState.tracker.checked[itemId] = !appState.tracker.checked[itemId];
+      renderTrackerChecklist();
+      renderTrackerScore();
+      persistAppState();
+    }
+
+    function renderTrackerChecklist() {
+      const container = document.getElementById(`checklist-items-container`);
+      if (!container) return;
+      const items = CHECKLIST_TEMPLATES[appState.tracker.phase] || CHECKLIST_TEMPLATES.entry;
+
+      container.innerHTML = items.map((item) => {
+        const isChecked = !!appState.tracker.checked[item.id];
+        const cls = isChecked ? (item.danger ? `is-danger-checked` : `is-checked`) : ``;
+        return `
+          <label class="checklist-item ${cls}">
+            <input type="checkbox" ${isChecked ? `checked` : ``} onchange="toggleChecklistItem('${item.id}')">
+            <span style="font-size: 0.9375rem; line-height: 1.5;">${item.text}</span>
+          </label>
+        `;
+      }).join(``);
+    }
+
+    function renderTrackerScore() {
+      const items = CHECKLIST_TEMPLATES[appState.tracker.phase] || CHECKLIST_TEMPLATES.entry;
+      const checkedCount = items.filter((it) => !!appState.tracker.checked[it.id]).length;
+      const pct = Math.round((checkedCount / items.length) * 100);
+
+      const scoreEl = document.getElementById(`tracker-score-val`);
+      const badgeEl = document.getElementById(`tracker-verdict-badge`);
+      const fillEl = document.getElementById(`tracker-meter-fill`);
+      const guideEl = document.getElementById(`tracker-guidance-text`);
+
+      if (scoreEl) scoreEl.textContent = `${checkedCount} / ${items.length} 項已確認`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      if (appState.tracker.phase === `exit`) {
+        const warningChecked = items.filter((it) => it.danger && !!appState.tracker.checked[it.id]).length;
+        if (warningChecked >= 1) {
+          if (badgeEl) { badgeEl.className = `tag-bull`; badgeEl.textContent = `觸發撤退 / 拔管警訊`; }
+          if (fillEl) fillEl.style.backgroundColor = `var(--k-bull)`;
+          if (guideEl) guideEl.textContent = `已勾選 ${warningChecked} 項高檔反轉或破線警訊！請遵守鐵律 05/06：別因基本面好就猶豫，立刻減碼或無情停損。`;
+        } else {
+          if (badgeEl) { badgeEl.className = `tag-bear`; badgeEl.textContent = `暫未觸發致命警訊`; }
+          if (fillEl) fillEl.style.backgroundColor = `var(--secondary)`;
+          if (guideEl) guideEl.textContent = `尚未偵測到爆量收黑或帶量破線，但仍須保持「賣在群眾一致時」的警覺。`;
+        }
+      } else {
+        if (checkedCount === items.length) {
+          if (badgeEl) { badgeEl.className = `tag-bear`; badgeEl.textContent = `紀律滿分・可執行策略`; }
+          if (fillEl) fillEl.style.backgroundColor = `var(--k-bear)`;
+          if (guideEl) guideEl.textContent = `量價結構、時間週期與停損防線皆已對齊，可以冷靜按計畫執行。`;
+        } else if (checkedCount >= 2) {
+          if (badgeEl) { badgeEl.className = `tag-amber`; badgeEl.textContent = `條件未齊・建議空手等待`; }
+          if (fillEl) fillEl.style.backgroundColor = `var(--data-2)`;
+          if (guideEl) guideEl.textContent = `部分條件尚未滿足，戒掉「太急」，寧願少賺看錯也不要盲目進場。`;
+        } else {
+          if (badgeEl) { badgeEl.className = `tag-slate`; badgeEl.textContent = `請逐條檢核交易心態`; }
+          if (fillEl) fillEl.style.backgroundColor = `var(--secondary)`;
+          if (guideEl) guideEl.textContent = `勾選左側檢核項目，確保每次出手或抱股都有充分的量價與紀律依據。`;
+        }
+      }
+    }
+
+    function logDisciplineDecision() {
+      const inputEl = document.getElementById(`tracker-note-input`);
+      const msgEl = document.getElementById(`tracker-form-msg`);
+      const note = inputEl ? inputEl.value.trim() : ``;
+
+      if (note.length < 2) {
+        if (msgEl) msgEl.textContent = `請先輸入簡短標的代號或盤面情境（至少 2 個字元）再紀錄。`;
+        return;
+      }
+      if (msgEl) msgEl.textContent = ``;
+
+      const phaseLabels = { entry: `準備進場`, hold: `抱股抗洗`, exit: `撤退/停損評估` };
+      const items = CHECKLIST_TEMPLATES[appState.tracker.phase] || CHECKLIST_TEMPLATES.entry;
+      const checkedCount = items.filter((it) => !!appState.tracker.checked[it.id]).length;
+      const now = new Date();
+      const timeStr = `${String(now.getMonth() + 1).padStart(2, `0`)}/${String(now.getDate()).padStart(2, `0`)} ${String(now.getHours()).padStart(2, `0`)}:${String(now.getMinutes()).padStart(2, `0`)}`;
+
+      appState.tracker.logs.unshift({
+        time: timeStr,
+        phase: phaseLabels[appState.tracker.phase] || `檢核`,
+        score: `${checkedCount}/${items.length}`,
+        note: note
+      });
+
+      if (appState.tracker.logs.length > 8) {
+        appState.tracker.logs = appState.tracker.logs.slice(0, 8);
+      }
+
+      if (inputEl) inputEl.value = ``;
+      renderTrackerLogs();
+      persistAppState();
+    }
+
+    function renderTrackerLogs() {
+      const container = document.getElementById(`tracker-log-container`);
+      if (!container) return;
+
+      if (!appState.tracker.logs || appState.tracker.logs.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <strong style="color: var(--on-surface);">尚無紀律檢核紀錄</strong>
+            <p style="margin: 4px 0 0 0; font-size: 0.875rem;">
+              完成左側勾選後，在上方輸入標的代號或情境備忘並點擊「紀錄本次紀律檢核」，即可建立可匯出的個人實戰日誌。
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = appState.tracker.logs.map((entry) => `
+        <div class="log-entry">
+          <div>
+            <div style="display: flex; gap: var(--space-xs); align-items: center; flex-wrap: wrap;">
+              <span class="index-num">${entry.time}</span>
+              <span class="tag-slate" style="font-size: 0.72rem; padding: 0.1rem 0.4rem;">${entry.phase}</span>
+            </div>
+            <div style="font-weight: 600; font-size: 0.92rem; margin-top: 2px;">${escapeHtml(entry.note)}</div>
+          </div>
+          <div style="font-family: var(--font-label); font-weight: 700; color: var(--secondary); white-space: nowrap;">${entry.score}</div>
+        </div>
+      `).join(``);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function exportDisciplineCsv() {
+      const msgEl = document.getElementById(`tracker-form-msg`);
+      if (!appState.tracker.logs || appState.tracker.logs.length === 0) {
+        if (msgEl) msgEl.textContent = `目前沒有可匯出的紀律紀錄，請先新增一筆檢核。`;
+        return;
+      }
+      if (msgEl) msgEl.textContent = ``;
+      const header = `時間,交易階段,檢核完成度,備忘內容`;
+      const lines = appState.tracker.logs.map((l) =>
+        `"${l.time}","${l.phase}","${l.score}","${String(l.note).replace(/"/g, `""`)}"`
+      );
+      const csvContent = `\uFEFF` + [header, ...lines].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `trading-discipline-log.csv`
+        });
+      }
+    }
+
+    function resetTrackerHistory(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認清除`;
+        btn.style.borderColor = `var(--error)`;
+        btn.style.color = `var(--error)`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清除紀錄`;
+      btn.style.borderColor = `var(--input-border)`;
+      btn.style.color = `var(--on-surface)`;
+      appState.tracker.checked = {};
+      appState.tracker.logs = [];
+      renderTrackerChecklist();
+      renderTrackerScore();
+      renderTrackerLogs();
+      persistAppState();
+    }
+
+    /* =========================================================
+       8. INITIALIZATION
+       ========================================================= */
+    async function initApp() {
+      await loadAndRestoreState();
+
+      // Sync UI to restored state
+      updateCycleStageButtons();
+      renderCycleChart();
+      renderCycleSidebar();
+
+      [`all`, `bull`, `bear`].forEach((t) => {
+        const btn = document.getElementById(`pat-filter-${t}`);
+        if (btn) btn.classList.toggle(`is-active`, t === appState.patternFilter);
+      });
+      renderPatternList();
+      renderPatternDetail();
+
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`tf-scen-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === appState.tfScenario);
+      }
+      renderTimeframes();
+
+      applyCalcInputsToDom();
+      updateStopLossCalculator();
+
+      [`entry`, `hold`, `exit`].forEach((p) => {
+        const btn = document.getElementById(`phase-btn-${p}`);
+        if (btn) btn.classList.toggle(`is-active`, p === appState.tracker.phase);
+      });
+      renderTrackerChecklist();
+      renderTrackerScore();
+      renderTrackerLogs();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

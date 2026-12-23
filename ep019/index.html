@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>「一人一半」真的公平嗎？——台灣家庭資產傳承與關係設計互動指南</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+      --surface-paper-bright: #faf7f2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --secondary-soft: #dce3d9;
+      --tertiary: #9e3b2b;
+      --tertiary-soft: #f2dfd9;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Semantic */
+      --positive: #3f593b;
+      --warning: #8a6220;
+      --focus: #4a5d46;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts: Traditional Chinese families listed first, then Kiln voices */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 3px solid var(--secondary);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+      margin: 0 0 var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .kicker-num {
+      font-family: var(--font-label);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .prose p {
+      margin: 0 0 var(--space-md);
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pull-quote {
+      border-left: var(--rule-cinnabar-left);
+      padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+      margin: var(--space-lg) 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+      max-width: 58ch;
+    }
+
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-style: normal;
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Kiln Seal Stamp */
+    .hero-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.18em;
+      padding: 0.5rem 0.42rem;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      background: var(--surface-paper-bright);
+      border-radius: var(--rounded);
+      user-select: none;
+    }
+
+    /* Quick chapter nav strip (in-flow, non-sticky) */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      cursor: pointer;
+    }
+
+    .chapter-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Washi cards */
+    .washi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .washi-card.cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .washi-card.moss {
+      border-left: var(--rule-moss-left);
+    }
+
+    .washi-card .card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .washi-card .card-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .washi-card .card-note {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      line-height: 1.5;
+    }
+
+    /* Section framing */
+    .chapter-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Split editorial + interactive layout */
+    .split-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Visual canvas frame */
+    .visual-folio {
+      background: var(--surface-paper-bright);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .folio-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    .folio-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn.active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn.active:hover, .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-cinnabar {
+      background: var(--tertiary-soft);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .btn-cinnabar.active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.375rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+
+    /* Interactive SVG styling */
+    .editorial-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-hotspot {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .svg-hotspot:hover .hotspot-ring,
+    .svg-hotspot.is-selected .hotspot-ring {
+      stroke-width: 2.5;
+      fill: var(--tertiary-soft);
+    }
+
+    .svg-hotspot.is-selected .hotspot-dot {
+      fill: var(--tertiary);
+    }
+
+    .svg-paper { fill: var(--background); }
+    .svg-washi { fill: var(--surface-container-low); }
+    .svg-clay { fill: var(--surface-container); }
+    .svg-ink { stroke: var(--on-surface); fill: none; }
+    .svg-ink-fill { fill: var(--on-surface); }
+    .svg-muted { stroke: var(--on-surface-variant); fill: none; }
+    .svg-muted-fill { fill: var(--on-surface-variant); }
+    .svg-moss { stroke: var(--secondary); fill: none; }
+    .svg-moss-fill { fill: var(--secondary); }
+    .svg-moss-soft { fill: var(--secondary-soft); }
+    .svg-cinnabar { stroke: var(--tertiary); fill: none; }
+    .svg-cinnabar-fill { fill: var(--tertiary); }
+    .svg-cinnabar-soft { fill: var(--tertiary-soft); }
+    .svg-linen { stroke: var(--outline-variant); fill: none; }
+
+    .svg-label {
+      font-family: var(--font-body);
+      font-size: 12px;
+      fill: var(--on-surface);
+      font-weight: 500;
+    }
+    .svg-sub {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+
+    /* Detail inspector beside SVG */
+    .inspector-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .inspector-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      background: var(--surface-paper-bright);
+      border: var(--rule-linen);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+      width: fit-content;
+    }
+
+    .inspector-badge.alert {
+      color: var(--tertiary);
+      background: var(--tertiary-soft);
+      border-color: var(--tertiary);
+    }
+
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .hotspot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .pill-tab {
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      background: var(--surface-paper-bright);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-tab:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .pill-tab.active {
+      background: var(--on-surface);
+      color: var(--on-primary);
+      border-color: var(--on-surface);
+    }
+
+    /* Explorer & Charts */
+    .chart-box {
+      position: relative;
+      min-height: 310px;
+      width: 100%;
+    }
+
+    .pattern-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .pattern-btn {
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .pattern-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .pattern-btn.active {
+      background: var(--surface-paper-bright);
+      border-color: var(--outline);
+      border-left: 4px solid var(--tertiary);
+    }
+
+    .pattern-btn strong {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .pattern-btn span {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Legal & Data table */
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .kiln-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-sm);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .kiln-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Simulator Calculator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .control-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 100px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .num-input, .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.625rem;
+      background: var(--surface-paper-bright);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .text-input {
+      font-family: var(--font-body);
+      text-align: left;
+    }
+
+    .num-input:focus, .text-input:focus {
+      border-color: var(--outline);
+    }
+
+    .strategy-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .strategy-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-paper-bright);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    .strategy-option input {
+      margin-top: 0.28rem;
+      accent-color: var(--on-surface);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .strategy-option.selected {
+      border-color: var(--outline);
+      background: var(--surface-container);
+    }
+
+    .output-panel {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .metric-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Segmented allocation bar */
+    .alloc-bar-wrap {
+      background: var(--surface-paper-bright);
+      border: var(--rule-linen);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .alloc-row {
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .alloc-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .alloc-track {
+      height: 22px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .seg-house { background: var(--data-3); }
+    .seg-stock { background: var(--data-1); }
+    .seg-cash { background: var(--data-4); }
+    .seg-ins { background: var(--data-2); }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+
+    .status-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: var(--rule-moss-left);
+      background: var(--secondary-soft);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+
+    .status-banner.risk-high {
+      border-left: var(--rule-cinnabar-left);
+      background: var(--tertiary-soft);
+    }
+
+    .status-banner.risk-mid {
+      border-left: 3px solid var(--data-4);
+      background: var(--surface-container-low);
+    }
+
+    /* Readiness Tracker */
+    .tracker-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .checklist-stage {
+      background: var(--surface-paper-bright);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .stage-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule-linen);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 0.2rem;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.done .check-text {
+      color: var(--on-surface-variant);
+      text-decoration: line-through;
+    }
+
+    .tracker-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .inline-msg {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Reveal animation */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sources footer */
+    .source-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    @media (max-width: 860px) {
+      .split-stage,
+      .split-equal,
+      .sim-grid,
+      .tracker-wrap {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        text-orientation: mixed;
+        width: fit-content;
+        letter-spacing: 0.12em;
+      }
+      .metric-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .dual-input-row {
+        grid-template-columns: minmax(0, 1fr) 86px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO HEADER -->
+    <header class="hero-header">
+      <div>
+        <p class="kicker">
+          <span class="kicker-num">卷壹・家族傳承設計</span>
+          <span>互動式視覺指南 ・ 資產結構探索 ・ 情境模擬器</span>
+        </p>
+        <h1 class="display-title">「一人一半」，為什麼反而讓家散了？</h1>
+        <p class="subhead-moss">
+          法律處理的是權利，但家庭在乎的是感受——真正的傳承不是把蛋糕平均切開，而是設計蛋糕怎麼切。
+        </p>
+
+        <div class="prose" style="margin-top: var(--space-lg);">
+          <p>
+            台灣許多父母辛苦背了二、三十年的房貸，好不容易繳清，總想著對孩子說：「這間房子以後留給你們一人一半，這樣最公平。」但當外地工作、一年回來幾次的哥哥，遇上十年來每天陪病回診、處理長照的妹妹，這句看似「數學滿分」的承諾，往往變成手足翻出 LINE 紀錄與匯款單的戰爭起點。
+          </p>
+        </div>
+
+        <nav class="chapter-nav" aria-label="章節快速跳轉">
+          <a class="chapter-link" href="#sec-house">一、拆不開的老屋</a>
+          <a class="chapter-link" href="#sec-fairness">二、鞋碼與三種公平</a>
+          <a class="chapter-link" href="#sec-explorer">三、5,000萬資產主頁</a>
+          <a class="chapter-link" href="#sec-simulator">四、傳承情境計算機</a>
+          <a class="chapter-link" href="#sec-tracker">五、家族對話追蹤表</a>
+        </nav>
+      </div>
+
+      <div class="seal-stamp" aria-hidden="true">留屋更要留愛</div>
+    </header>
+
+    <!-- KEY METRICS STRIP -->
+    <section aria-label="核心現況摘要">
+      <div class="washi-grid">
+        <article class="washi-card cinnabar">
+          <span class="card-label">單一高價房產僵局</span>
+          <div class="card-value">3,000 萬</div>
+          <p class="card-note">現金可以輕鬆切成四份，但房子無法把客廳分給哥哥、廚房分給妹妹；無現金補償時常被迫賣屋。</p>
+        </article>
+        <article class="washi-card moss">
+          <span class="card-label">多元資產配置基準</span>
+          <div class="card-value">5,000 萬</div>
+          <p class="card-note">房產 3,000 萬＋股票 1,000 萬＋現金 500 萬＋保險 500 萬。用流動資產補足房產落差，才能避免變賣祖產。</p>
+        </article>
+        <article class="washi-card">
+          <span class="card-label">2026 年 7 月修法動態</span>
+          <div class="card-value">特留分變革</div>
+          <p class="card-note">立法院三讀通過刪除「兄弟姊妹」特留分（公布六個月後施行），但法定應繼分未直接消失；規劃不能只靠舊思維。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: INTERACTIVE HOUSE & DINING TABLE DILEMMA -->
+    <section id="sec-house" class="chapter-section reveal-on-scroll">
+      <div class="chapter-head">
+        <p class="kicker"><span class="kicker-num">01 / 物理與情感的雙重斷裂</span><span>互動建築剖面圖</span></p>
+        <h2 class="section-title">房子留下來了，但家還在嗎？</h2>
+        <p class="subhead-moss">點選下方切換「硬性一人一半」與「結構化配置」兩種模式，或直接點擊屋內四個節點探索現場衝突。</p>
+      </div>
+
+      <div class="split-stage">
+        <div class="visual-folio">
+          <div class="folio-toolbar">
+            <div class="btn-group" role="group" aria-label="切換分產模式">
+              <button type="button" id="btn-house-split" class="btn btn-cinnabar active" onclick="setHouseMode('equal')">模式 A：硬切一人一半</button>
+              <button type="button" id="btn-house-design" class="btn" onclick="setHouseMode('designed')">模式 B：設計蛋糕怎麼切</button>
+            </div>
+            <span class="folio-caption" id="house-mode-caption">目前顯示：未預作安排下的 50/50 割裂困境</span>
+          </div>
+
+          <svg id="house-dilemma-svg" class="editorial-svg" viewBox="0 0 680 430" role="img" aria-label="台灣家庭老屋繼承與照顧互動剖面圖">
+            <!-- Ground & Background -->
+            <rect x="8" y="8" width="664" height="414" rx="2" class="svg-paper" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- Ground line -->
+            <line x1="36" y1="362" x2="644" y2="362" class="svg-ink" stroke-width="1.5"/>
+
+            <!-- House Silhouette (Left/Center) -->
+            <polygon points="62,150 245,54 428,150" class="svg-clay" stroke="var(--on-surface)" stroke-width="1.8"/>
+            <rect x="78" y="150" width="334" height="212" class="svg-washi" stroke="var(--on-surface)" stroke-width="1.8"/>
+            <!-- 2nd Floor Divider -->
+            <line x1="78" y1="256" x2="412" y2="256" class="svg-ink" stroke-width="1.2"/>
+            <!-- Vertical Room Divider -->
+            <line x1="245" y1="150" x2="245" y2="362" class="svg-ink" stroke-width="1.2"/>
+
+            <!-- 2F Left: Caregiving Bedroom -->
+            <rect x="98" y="196" width="84" height="44" rx="2" class="svg-paper" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <rect x="104" y="202" width="24" height="16" rx="1" class="svg-clay" stroke="var(--on-surface-variant)" stroke-width="1"/>
+            <circle cx="206" cy="210" r="10" class="svg-moss-soft" stroke="var(--secondary)" stroke-width="1.2"/>
+            <path d="M193,240 C193,225 219,225 219,240" class="svg-moss" stroke-width="1.4"/>
+            <text x="96" y="176" class="svg-label">二樓長照臥室</text>
+            <text x="96" y="190" class="svg-sub">十年陪病與半夜急診</text>
+
+            <!-- 2F Right: Property Deed & Memory -->
+            <rect x="274" y="182" width="110" height="58" rx="2" class="svg-paper" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <line x1="286" y1="198" x2="368" y2="198" class="svg-muted" stroke-width="1.2"/>
+            <line x1="286" y1="210" x2="352" y2="210" class="svg-muted" stroke-width="1.2"/>
+            <rect x="352" y="218" width="20" height="14" class="svg-cinnabar-soft" stroke="var(--tertiary)" stroke-width="1"/>
+            <text x="274" y="174" class="svg-label">3,000萬權狀與老家</text>
+
+            <!-- 1F Left: Living Room -->
+            <rect x="96" y="308" width="118" height="36" rx="2" class="svg-paper" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <rect x="108" y="280" width="94" height="18" rx="1" class="svg-clay" stroke="var(--on-surface-variant)" stroke-width="1"/>
+            <text x="96" y="274" class="svg-label">客廳與祖產記憶</text>
+            <text x="96" y="355" class="svg-sub">父母繳清三十年房貸</text>
+
+            <!-- 1F Right: Kitchen / Family Dining Table -->
+            <ellipse cx="328" cy="316" rx="54" ry="22" class="svg-paper" stroke="var(--on-surface)" stroke-width="1.4"/>
+            <circle cx="304" cy="314" r="7" class="svg-moss-soft" stroke="var(--secondary)" stroke-width="1.2"/>
+            <circle cx="328" cy="306" r="7" class="svg-clay" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <circle cx="352" cy="314" r="7" class="svg-moss-soft" stroke="var(--secondary)" stroke-width="1.2"/>
+            <circle cx="328" cy="326" r="7" class="svg-clay" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <text x="276" y="276" class="svg-label">廚房與團圓餐桌</text>
+            <text x="276" y="355" class="svg-sub">大家還願不願意一起吃飯？</text>
+
+            <!-- Right Panel inside SVG: Dynamic Asset Flow / Fracture Visualization -->
+            <g id="svg-mode-equal-layer">
+              <!-- Red fracture line slicing the house -->
+              <line x1="245" y1="36" x2="245" y2="386" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="7 5"/>
+              <rect x="166" y="376" width="158" height="24" rx="2" class="svg-cinnabar-soft" stroke="var(--tertiary)" stroke-width="1.2"/>
+              <text x="177" y="392" class="svg-cinnabar-fill" style="font-size:11px;font-weight:600;">物理不可分：客廳廚房怎切？</text>
+
+              <!-- Conflict Card on Right -->
+              <rect x="442" y="88" width="204" height="258" rx="2" class="svg-washi" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <text x="458" y="114" class="svg-cinnabar-fill" style="font-size:13px;font-weight:700;">無規劃的代價：各自組律師團</text>
+              <line x1="458" y1="124" x2="630" y2="124" stroke="var(--outline-variant)" stroke-width="1"/>
+
+              <rect x="458" y="138" width="172" height="44" rx="2" class="svg-paper" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="468" y="156" class="svg-label">哥哥：台北開會／一年幾次回</text>
+              <text x="468" y="172" class="svg-sub">主張法律應繼分 1,500 萬</text>
+
+              <rect x="458" y="194" width="172" height="44" rx="2" class="svg-paper" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="468" y="212" class="svg-label">妹妹：住院陪床／十年照護</text>
+              <text x="468" y="228" class="svg-sub">質問：「憑什麼拿一樣多？」</text>
+
+              <rect x="458" y="252" width="172" height="78" rx="2" class="svg-cinnabar-soft" stroke="var(--tertiary)" stroke-width="1"/>
+              <text x="468" y="272" class="svg-cinnabar-fill" style="font-size:11.5px;font-weight:600;">翻舊帳現場：</text>
+              <text x="468" y="290" class="svg-sub">・翻出十年前 LINE 對話紀錄</text>
+              <text x="468" y="306" class="svg-sub">・比對匯款單與醫療收據</text>
+              <text x="468" y="322" class="svg-sub">・最終賣屋變現，老家消失</text>
+            </g>
+
+            <g id="svg-mode-designed-layer" style="display:none;">
+              <!-- Unity halo around house and dining table -->
+              <rect x="70" y="46" width="350" height="322" rx="4" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="148" y="376" width="194" height="24" rx="2" class="svg-moss-soft" stroke="var(--secondary)" stroke-width="1.2"/>
+              <text x="158" y="392" class="svg-moss-fill" style="font-size:11px;font-weight:600;">房子完整保留：交由主要照顧者承接</text>
+
+              <!-- Designed Balance Card on Right -->
+              <rect x="442" y="88" width="204" height="258" rx="2" class="svg-washi" stroke="var(--secondary)" stroke-width="1.5"/>
+              <text x="458" y="114" class="svg-moss-fill" style="font-size:13px;font-weight:700;">設計過的平衡：資產各得其所</text>
+              <line x1="458" y1="124" x2="630" y2="124" stroke="var(--outline-variant)" stroke-width="1"/>
+
+              <rect x="458" y="138" width="172" height="54" rx="2" class="svg-moss-soft" stroke="var(--secondary)" stroke-width="1"/>
+              <text x="468" y="158" class="svg-label">妹妹：承接 3,000 萬房子</text>
+              <text x="468" y="176" class="svg-sub">延續居住生活圈，肯定十年照護</text>
+
+              <rect x="458" y="204" width="172" height="68" rx="2" class="svg-paper" stroke="var(--secondary)" stroke-width="1"/>
+              <text x="468" y="222" class="svg-label">哥哥：取得 2,000 萬流動資產</text>
+              <text x="468" y="239" class="svg-sub">股票 1,000萬＋現金 500萬</text>
+              <text x="468" y="255" class="svg-sub">＋保險指定受益人 500萬補足</text>
+
+              <rect x="458" y="284" width="172" height="46" rx="2" class="svg-paper" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="468" y="303" class="svg-moss-fill" style="font-size:11.5px;font-weight:600;">結果：不必賣房、不打官司</text>
+              <text x="468" y="320" class="svg-sub">年節依然願意坐回同一張餐桌</text>
+            </g>
+
+            <!-- Clickable Hotspots -->
+            <g class="svg-hotspot is-selected" data-hotspot="care" tabindex="0" role="button" aria-label="探索長照臥室節點" onclick="selectHouseHotspot('care')" onkeydown="handleHotspotKey(event, 'care')">
+              <circle cx="222" cy="182" r="14" class="hotspot-ring svg-paper" stroke="var(--tertiary)" stroke-width="1.8"/>
+              <circle cx="222" cy="182" r="5" class="hotspot-dot svg-cinnabar-fill"/>
+              <text x="218" y="186" class="svg-paper" style="font-size:10px;font-weight:700;pointer-events:none;"></text>
+            </g>
+
+            <g class="svg-hotspot" data-hotspot="deed" tabindex="0" role="button" aria-label="探索權狀房產節點" onclick="selectHouseHotspot('deed')" onkeydown="handleHotspotKey(event, 'deed')">
+              <circle cx="388" cy="182" r="14" class="hotspot-ring svg-paper" stroke="var(--on-surface)" stroke-width="1.8"/>
+              <circle cx="388" cy="182" r="5" class="hotspot-dot svg-ink-fill"/>
+            </g>
+
+            <g class="svg-hotspot" data-hotspot="living" tabindex="0" role="button" aria-label="探索客廳祖產節點" onclick="selectHouseHotspot('living')" onkeydown="handleHotspotKey(event, 'living')">
+              <circle cx="222" cy="292" r="14" class="hotspot-ring svg-paper" stroke="var(--on-surface)" stroke-width="1.8"/>
+              <circle cx="222" cy="292" r="5" class="hotspot-dot svg-ink-fill"/>
+            </g>
+
+            <g class="svg-hotspot" data-hotspot="kitchen" tabindex="0" role="button" aria-label="探索團圓餐桌節點" onclick="selectHouseHotspot('kitchen')" onkeydown="handleHotspotKey(event, 'kitchen')">
+              <circle cx="388" cy="292" r="14" class="hotspot-ring svg-paper" stroke="var(--secondary)" stroke-width="1.8"/>
+              <circle cx="388" cy="292" r="5" class="hotspot-dot svg-moss-fill"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Adjacent Inspector Card -->
+        <aside class="inspector-panel" aria-live="polite">
+          <div>
+            <p class="kicker" style="margin-bottom: var(--space-xs);"><span>空間節點解析</span></p>
+            <div class="hotspot-pills" role="tablist" aria-label="選擇屋內空間節點">
+              <button type="button" class="pill-tab active" data-pill="care" onclick="selectHouseHotspot('care')">長照臥室</button>
+              <button type="button" class="pill-tab" data-pill="deed" onclick="selectHouseHotspot('deed')">權狀地契</button>
+              <button type="button" class="pill-tab" data-pill="living" onclick="selectHouseHotspot('living')">客廳祖產</button>
+              <button type="button" class="pill-tab" data-pill="kitchen" onclick="selectHouseHotspot('kitchen')">團圓餐桌</button>
+            </div>
+          </div>
+
+          <span id="hotspot-badge" class="inspector-badge alert">情緒裂縫核心・照顧不對等</span>
+          <h3 id="hotspot-title" class="inspector-title">二樓長照臥室：十年陪床與「憑什麼」</h3>
+          <p id="hotspot-body" style="margin:0;">
+            爸媽住院時，哥哥可能在台北開會；爸媽失智後，哥哥一個月回來一次，而妹妹每天都在處理照顧、回診與夜間跌倒的突發狀況。當父母離世，法律若只算一人一半，妹妹真正在意的從來不只是金額，而是「十年的付出在制度裡竟毫無重量」。
+          </p>
+          <div style="border-top: var(--rule-linen); padding-top: var(--space-sm); font-size: 0.875rem; color: var(--secondary); font-weight: 500;" id="hotspot-takeaway">
+            規劃解方：趁父母意識清楚時，將長期照顧者的付出納入資產配置或特留分範圍內的遺囑調整。
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: SHOE SIZE METAPHOR & THREE KINDS OF FAIRNESS -->
+    <section id="sec-fairness" class="chapter-section reveal-on-scroll">
+      <div class="chapter-head">
+        <p class="kicker"><span class="kicker-num">02 / 公平的定義重構</span><span>隱喻圖解與三角權衡</span></p>
+        <h2 class="section-title">一人一雙 24 號鞋，為什麼有人穿到腳破皮？</h2>
+        <p class="subhead-moss">如果把不同需求的人硬切成 50% / 50%，那叫「分數一樣」，不代表結果真的一樣。</p>
+      </div>
+
+      <div class="split-equal">
+        <!-- Interactive Shoe Size Visual -->
+        <div class="visual-folio">
+          <div class="folio-toolbar">
+            <strong style="font-family: var(--font-headline); font-size: 1.0625rem;">尺碼隱喻互動實驗</strong>
+            <div class="btn-group">
+              <button type="button" id="btn-shoe-equal" class="btn btn-sm btn-cinnabar active" onclick="setShoeMode('equal')">強迫平均（同碼）</button>
+              <button type="button" id="btn-shoe-fit" class="btn btn-sm" onclick="setShoeMode('fit')">適配人生位置</button>
+            </div>
+          </div>
+
+          <svg id="shoe-metaphor-svg" class="editorial-svg" viewBox="0 0 480 280" role="img" aria-label="26號與23號腳穿相同尺碼鞋子的對比插畫">
+            <rect x="4" y="4" width="472" height="272" rx="2" class="svg-paper" stroke="var(--outline-variant)" stroke-width="1"/>
+
+            <!-- Left Person: Size 26 (Needs Liquidity / Cash) -->
+            <text x="36" y="34" class="svg-label">孩子甲：腳碼 26 號</text>
+            <text x="36" y="50" class="svg-sub">外地發展・需要現金與流動資產</text>
+
+            <!-- Foot 26 outline -->
+            <path d="M52,148 C48,118 60,82 88,78 C114,75 124,102 120,136 C116,162 114,192 94,196 C72,200 56,178 52,148 Z" class="svg-washi" stroke="var(--on-surface)" stroke-width="1.5"/>
+
+            <!-- Shoe 26 Equal (Too small 24.5) -->
+            <g id="shoe-left-equal">
+              <path d="M48,148 C44,122 58,92 86,88 C110,85 118,108 114,136 C110,160 108,180 90,183 C70,186 52,172 48,148 Z" fill="none" stroke="var(--tertiary)" stroke-width="2.2" stroke-dasharray="5 3"/>
+              <!-- Blister / Pinch markers -->
+              <circle cx="88" cy="84" r="9" class="svg-cinnabar-soft" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <text x="132" y="106" class="svg-cinnabar-fill" style="font-size:11px;font-weight:600;">硬塞 24.5 號鞋：腳趾擠壓破皮</text>
+              <text x="132" y="124" class="svg-sub">「分到一半產權卻無法變現」</text>
+            </g>
+
+            <!-- Shoe 26 Fit -->
+            <g id="shoe-left-fit" style="display:none;">
+              <path d="M44,150 C39,116 54,74 88,70 C118,67 130,98 126,138 C121,168 118,200 94,204 C68,208 49,184 44,150 Z" fill="none" stroke="var(--secondary)" stroke-width="2.2"/>
+              <text x="132" y="106" class="svg-moss-fill" style="font-size:11px;font-weight:600;">適配 26 號：合腳舒適</text>
+              <text x="132" y="124" class="svg-sub">「獲得股票、現金與保險配置」</text>
+            </g>
+
+            <!-- Divider -->
+            <line x1="240" y1="24" x2="240" y2="256" class="svg-linen" stroke-width="1"/>
+
+            <!-- Right Person: Size 23 (Needs House / Caregiving recognition) -->
+            <text x="264" y="34" class="svg-label">孩子乙：腳碼 23 號</text>
+            <text x="264" y="50" class="svg-sub">在地照顧・需要留住居住的家</text>
+
+            <!-- Foot 23 outline -->
+            <path d="M284,150 C282,128 292,104 312,102 C330,100 338,120 334,144 C330,164 328,184 312,186 C296,188 286,170 284,150 Z" class="svg-washi" stroke="var(--on-surface)" stroke-width="1.5"/>
+
+            <!-- Shoe 23 Equal (Too big 24.5) -->
+            <g id="shoe-right-equal">
+              <path d="M274,152 C270,122 284,86 314,82 C340,79 348,106 344,140 C339,168 336,198 312,202 C288,205 278,180 274,152 Z" fill="none" stroke="var(--tertiary)" stroke-width="2.2" stroke-dasharray="5 3"/>
+              <circle cx="312" cy="194" r="9" class="svg-cinnabar-soft" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <text x="264" y="226" class="svg-cinnabar-fill" style="font-size:11px;font-weight:600;">鞋碼過大磨後腳跟</text>
+              <text x="264" y="242" class="svg-sub">「無力買斷另一半，老宅被迫賣出」</text>
+            </g>
+
+            <!-- Shoe 23 Fit -->
+            <g id="shoe-right-fit" style="display:none;">
+              <path d="M278,152 C275,124 288,96 312,94 C334,92 344,116 340,146 C335,170 332,192 312,194 C292,196 281,176 278,152 Z" fill="none" stroke="var(--secondary)" stroke-width="2.2"/>
+              <text x="264" y="226" class="svg-moss-fill" style="font-size:11px;font-weight:600;">適配 23 號：穩固合腳</text>
+              <text x="264" y="242" class="svg-sub">「承接老屋，繼續守護在地生活」</text>
+            </g>
+
+            <!-- Bottom Summary Ribbon -->
+            <rect x="20" y="220" width="204" height="42" rx="2" class="svg-clay"/>
+            <text id="shoe-summary-text" x="30" y="245" class="svg-label" style="font-size:11px;">結論：數學 50/50，卻讓兩邊都受傷</text>
+          </svg>
+        </div>
+
+        <!-- Interactive Three-Fairness Triangle -->
+        <div class="visual-folio">
+          <div class="folio-toolbar">
+            <strong style="font-family: var(--font-headline); font-size: 1.0625rem;">三種公平的三角權衡</strong>
+            <span class="folio-caption">點選情境觀察失衡點</span>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="btn btn-sm active" id="tri-btn-1" onclick="setTriangleScenario('verbal')">只口頭說「一人一半」</button>
+            <button type="button" class="btn btn-sm" id="tri-btn-2" onclick="setTriangleScenario('houseOnly')">只給房子沒給補償</button>
+            <button type="button" class="btn btn-sm" id="tri-btn-3" onclick="setTriangleScenario('balanced')">生前對話＋資產重配</button>
+          </div>
+
+          <svg id="fairness-triangle-svg" class="editorial-svg" viewBox="0 0 460 250" role="img" aria-label="法律公平、父母心中公平、孩子接受公平的三角平衡圖">
+            <rect x="4" y="4" width="452" height="242" rx="2" class="svg-paper" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- Triangle -->
+            <polygon points="230,42 82,208 378,208" class="svg-washi" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <!-- Center medians -->
+            <line x1="230" y1="42" x2="230" y2="208" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="82" y1="208" x2="304" y2="125" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="378" y1="208" x2="156" y2="125" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+
+            <!-- Vertices -->
+            <circle cx="230" cy="42" r="6" class="svg-ink-fill"/>
+            <text x="230" y="26" text-anchor="middle" class="svg-label">① 法律上的公平（應繼分／權利）</text>
+
+            <circle cx="82" cy="208" r="6" class="svg-ink-fill"/>
+            <text x="82" y="230" text-anchor="middle" class="svg-label">② 父母心中的公平</text>
+
+            <circle cx="378" cy="208" r="6" class="svg-ink-fill"/>
+            <text x="378" y="230" text-anchor="middle" class="svg-label">③ 孩子接受的公平</text>
+
+            <!-- Dynamic Equilibrium Marker -->
+            <circle id="tri-halo" cx="230" cy="72" r="22" class="svg-cinnabar-soft" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <circle id="tri-dot" cx="230" cy="72" r="7" class="svg-cinnabar-fill"/>
+          </svg>
+
+          <p id="tri-verdict" style="margin:0; font-size:0.9375rem; color: var(--on-surface); background: var(--surface-container-low); padding: var(--space-sm) var(--space-md); border-left: var(--rule-cinnabar-left);">
+            僅符合法律平均權利，卻忽略了照顧者付出與家族感受；父母身後極易引發「憑什麼」的訴訟戰爭。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: INFO EXPLORER (5,000萬 Portfolio & 2026 Legal Landscape) -->
+    <section id="sec-explorer" class="chapter-section reveal-on-scroll">
+      <div class="chapter-head">
+        <p class="kicker"><span class="kicker-num">03 / 關鍵數據與模式主頁</span><span>資產結構探索</span></p>
+        <h2 class="section-title">5,000 萬家庭資產：四種分配模式的結果差異</h2>
+        <p class="subhead-moss">別把「看到一間房子」當成傳承答案。點選四種常見傳承模式，即時對照流動性缺口、賣屋壓力與和諧度。</p>
+      </div>
+
+      <!-- 4 Pattern Switchers -->
+      <div class="pattern-cards" role="radiogroup" aria-label="選擇傳承分配模式">
+        <button type="button" class="pattern-btn active" id="pat-btn-equal" onclick="selectExplorerPattern('equal')">
+          <strong>模式 1：無規劃平均繼承</strong>
+          <span>名義各 2,500 萬；房子綁死 60% 資產，無人能單獨吃下</span>
+        </button>
+        <button type="button" class="pattern-btn" id="pat-btn-balanced" onclick="selectExplorerPattern('balanced')">
+          <strong>模式 2：承接房產＋資產補足</strong>
+          <span>妹妹拿 3,000 萬房；哥哥拿 2,000 萬股/現/保，承認照護價值</span>
+        </button>
+        <button type="button" class="pattern-btn" id="pat-btn-reconfig" onclick="selectExplorerPattern('reconfig')">
+          <strong>模式 3：生前售屋或換屋重配</strong>
+          <span>先預留 1,000 萬長照退休，其餘資產依人生需求精準切割</span>
+        </button>
+        <button type="button" class="pattern-btn" id="pat-btn-will" onclick="selectExplorerPattern('will')">
+          <strong>模式 4：遺囑分割＋保險補足</strong>
+          <span>在特留分內指定分割方法，搭配保險免納遺產協議迅速給現</span>
+        </button>
+      </div>
+
+      <div class="split-stage">
+        <div class="visual-folio">
+          <div class="folio-toolbar">
+            <strong id="explorer-chart-title" style="font-family: var(--font-headline); font-size: 1.0625rem;">模式 1：兩人名義資產與現金買斷壓力（單位：萬元）</strong>
+            <span class="folio-caption">基準：房 3,000 萬｜股 1,000 萬｜現 500 萬｜保 500 萬</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="explorerChart"></canvas>
+          </div>
+        </div>
+
+        <div class="inspector-panel">
+          <span class="inspector-badge" id="exp-badge">模式診斷</span>
+          <h3 class="inspector-title" id="exp-title">平均 2,500 萬的假象：若想留屋，先籌 500～1,500 萬</h3>
+          <p id="exp-desc" style="margin:0;">
+            表面上兩人各拿 2,500 萬很公平，但 3,000 萬的房子佔了總資產 60%。若妹妹想留住父母老家，必須把其餘 2,000 萬流動資產全數讓給哥哥，甚至還得額外自籌 500 萬現金買斷另一半產權（若家庭沒有股票與現金緩衝，更得貸款 1,500 萬），否則只能被迫賣屋分錢。
+          </p>
+
+          <table class="kiln-table" aria-label="模式指標比較">
+            <thead>
+              <tr>
+                <th>評估維度</th>
+                <th style="text-align:right;">評估結果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>父母長照預留空間</td>
+                <td class="num-cell" id="exp-care-reserve">未獨立預留</td>
+              </tr>
+              <tr>
+                <td>老屋被迫變賣風險</td>
+                <td class="num-cell" id="exp-sale-risk">極高（易引爆爭端）</td>
+              </tr>
+              <tr>
+                <td>照顧付出體現程度</td>
+                <td class="num-cell" id="exp-care-ack">0%（未體現）</td>
+              </tr>
+              <tr>
+                <td>餐桌同坐延續機率</td>
+                <td class="num-cell" id="exp-harmony">低</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Legal Framework Table -->
+      <div class="visual-folio">
+        <div class="folio-toolbar">
+          <strong style="font-family: var(--font-headline); font-size: 1.0625rem;">不能再用「以前都這樣分」：法規與實務工具對照</strong>
+          <span class="folio-caption">依現行民法與 2026 年 7 月立法院三讀修正動態整理</span>
+        </div>
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">關鍵機制</th>
+              <th style="width: 36%;">常見誤區</th>
+              <th style="width: 42%;">正確規劃視角</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>遺囑與特留分界線</strong></td>
+              <td>以為「父母完全不能決定財產怎麼分」，或以為寫了遺囑就能完全不留任何份額給子女。</td>
+              <td>依現行民法，遺囑人在<strong>不違反特留分</strong>範圍內可自由處分遺產，且可在遺囑中<strong>指定遺產分割的方法</strong>（例如指定房子歸誰、其他資產補足誰）。</td>
+            </tr>
+            <tr>
+              <td><strong>2026 年 7 月兄弟姊妹特留分刪除</strong></td>
+              <td>誤以為刪除後兄弟姊妹就完全沒有繼承權，或以為連「父母對子女」的特留分也一併取消。</td>
+              <td>2026 年 7 月立法院三讀通過刪除「兄弟姊妹」特留分（公布六個月後施行），但兄弟姊妹的<strong>法定應繼分並未直接消失</strong>；對無子女者、單身者傳承影響尤深，仍須立遺囑明確指定。</td>
+            </tr>
+            <tr>
+              <td><strong>父母退休與長照預留</strong></td>
+              <td>為了「留房子給孩子」，把自身退休金與長照費壓縮到見底，反而讓晚年失去餘裕。</td>
+              <td>先問「萬一父母再活二十年呢？萬一需要長照呢？」先把醫療、看護與生活費鎖定，剩餘才是可傳承資產。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: INTERACTIVE SCENARIO SIMULATOR -->
+    <section id="sec-simulator" class="chapter-section reveal-on-scroll">
+      <div class="chapter-head">
+        <p class="kicker"><span class="kicker-num">04 / 互動計算機</span><span>家族傳承情境模擬器</span></p>
+        <h2 class="section-title">設計你的家庭「切蛋糕」方案</h2>
+        <p class="subhead-moss">調整資產組合、父母預留長照金、照顧者加權比例與處置策略，即時測試買斷現金缺口與手足接受度。</p>
+      </div>
+
+      <!-- Scenario Presets -->
+      <div class="btn-group" aria-label="快速套用預設情境">
+        <button type="button" class="btn btn-sm" onclick="applySimulatorPreset('classic')">預設 A：5,000萬家庭＋妹妹十年照護</button>
+        <button type="button" class="btn btn-sm" onclick="applySimulatorPreset('housePoor')">預設 B：只有3,000萬老屋＋無現金緩衝</button>
+        <button type="button" class="btn btn-sm" onclick="applySimulatorPreset('longCare')">預設 C：先預留1,200萬長照＋生前換屋</button>
+      </div>
+
+      <div class="sim-grid">
+        <!-- Controls -->
+        <form class="control-panel" onsubmit="return false;">
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="input-house">房產總價值（萬元）</label>
+              <span class="field-hint">單一不動產</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-house" min="0" max="6000" step="100" value="3000" oninput="syncSimFromSlider('house', this.value)">
+              <input type="number" id="input-house" class="num-input" min="0" max="10000" step="100" value="3000" oninput="syncSimFromNumber('house', this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="input-stock">股票／投資資產（萬元）</label>
+              <span class="field-hint">可分割變現</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-stock" min="0" max="4000" step="50" value="1000" oninput="syncSimFromSlider('stock', this.value)">
+              <input type="number" id="input-stock" class="num-input" min="0" max="10000" step="50" value="1000" oninput="syncSimFromNumber('stock', this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="input-cash">銀行現金存款（萬元）</label>
+              <span class="field-hint">高流動性</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-cash" min="0" max="3000" step="50" value="500" oninput="syncSimFromSlider('cash', this.value)">
+              <input type="number" id="input-cash" class="num-input" min="0" max="10000" step="50" value="500" oninput="syncSimFromNumber('cash', this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="input-ins">保險相關資產（萬元）</label>
+              <span class="field-hint">可指定受益人</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-ins" min="0" max="3000" step="50" value="500" oninput="syncSimFromSlider('ins', this.value)">
+              <input type="number" id="input-ins" class="num-input" min="0" max="10000" step="50" value="500" oninput="syncSimFromNumber('ins', this.value)">
+            </div>
+          </div>
+
+          <div class="field-group" style="border-top: var(--rule-linen); padding-top: var(--space-sm);">
+            <div class="field-label-row">
+              <label class="field-label" for="input-reserve">父母退休與長照預留金（萬元）</label>
+              <span class="field-hint">優先鎖定老後生活</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-reserve" min="0" max="3000" step="50" value="800" oninput="syncSimFromSlider('reserve', this.value)">
+              <input type="number" id="input-reserve" class="num-input" min="0" max="10000" step="50" value="800" oninput="syncSimFromNumber('reserve', this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="input-care-bonus">主要照顧者（孩子 A）額外照顧補償加權（%）</label>
+              <span class="field-hint">0%＝均分 / 15%＝65:35</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-care-bonus" min="0" max="25" step="1" value="10" oninput="syncSimFromSlider('careBonus', this.value)">
+              <input type="number" id="input-care-bonus" class="num-input" min="0" max="25" step="1" value="10" oninput="syncSimFromNumber('careBonus', this.value)">
+            </div>
+          </div>
+
+          <div class="field-group" style="border-top: var(--rule-linen); padding-top: var(--space-sm);">
+            <span class="field-label">分配與房產處理策略</span>
+            <div class="strategy-list">
+              <label class="strategy-option" id="strat-opt-equal">
+                <input type="radio" name="sim-strategy" value="equal" onchange="setSimStrategy('equal')">
+                <div>
+                  <strong>策略 1：硬性一人一半（各 50% 權利）</strong>
+                  <div style="font-size:0.8125rem; color:var(--on-surface-variant);">忽略照顧比例，房子由兩人共同持有或由其中一人籌資買斷另一半</div>
+                </div>
+              </label>
+              <label class="strategy-option selected" id="strat-opt-caregiver">
+                <input type="radio" name="sim-strategy" value="caregiver" checked onchange="setSimStrategy('caregiver')">
+                <div>
+                  <strong>策略 2：主要照顧者承接房子，流動資產補足另一半</strong>
+                  <div style="font-size:0.8125rem; color:var(--on-surface-variant);">房子完整歸孩子 A，以股票、現金、保險補足孩子 B 應得份額</div>
+                </div>
+              </label>
+              <label class="strategy-option" id="strat-opt-liquidate">
+                <input type="radio" name="sim-strategy" value="liquidate" onchange="setSimStrategy('liquidate')">
+                <div>
+                  <strong>策略 3：父母生前出售／換屋，全數轉化為流動資產配置</strong>
+                  <div style="font-size:0.8125rem; color:var(--on-surface-variant);">消除「實體房產切不開」的結構難題，並先確保老後長照現金流</div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </form>
+
+        <!-- Outputs -->
+        <div class="output-panel" aria-live="polite">
+          <div class="metric-pair">
+            <div class="washi-card moss">
+              <span class="card-label">總資產 / 扣除長照預留淨額</span>
+              <div class="card-value" id="sim-net-estate">4,200 萬</div>
+              <p class="card-note" id="sim-total-note">總資產 5,000 萬（已預留 800 萬照顧父母老後）</p>
+            </div>
+            <div class="washi-card cinnabar">
+              <span class="card-label">留屋者需自籌買斷現金缺口</span>
+              <div class="card-value" id="sim-cash-gap">0 萬</div>
+              <p class="card-note" id="sim-gap-note">其他流動資產足夠補足另一半，無須舉債買斷</p>
+            </div>
+          </div>
+
+          <!-- Visual Allocation Bars -->
+          <div class="alloc-bar-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <strong style="font-family: var(--font-headline); font-size: 1.0625rem;">兩人實際取得資產組成對照</strong>
+              <span style="font-family: var(--font-label); font-size: 0.75rem; color: var(--on-surface-variant);" id="sim-ratio-label">目標比例：60% : 40%</span>
+            </div>
+
+            <div class="alloc-row">
+              <div class="alloc-head">
+                <span>孩子 A（長期照顧父母方）</span>
+                <span id="sim-a-total" style="font-family:var(--font-label);">2,520 萬</span>
+              </div>
+              <div class="alloc-track" id="track-a" aria-label="孩子 A 資產組成條"></div>
+              <div style="font-size: 0.8125rem; color: var(--on-surface-variant);" id="sim-a-detail"></div>
+            </div>
+
+            <div class="alloc-row">
+              <div class="alloc-head">
+                <span>孩子 B（外地／未同住照護方）</span>
+                <span id="sim-b-total" style="font-family:var(--font-label);">1,680 萬</span>
+              </div>
+              <div class="alloc-track" id="track-b" aria-label="孩子 B 資產組成條"></div>
+              <div style="font-size: 0.8125rem; color: var(--on-surface-variant);" id="sim-b-detail"></div>
+            </div>
+
+            <div class="legend-row">
+              <span class="legend-item"><i class="legend-swatch seg-house"></i> 房產價值</span>
+              <span class="legend-item"><i class="legend-swatch seg-stock"></i> 股票</span>
+              <span class="legend-item"><i class="legend-swatch seg-cash"></i> 現金</span>
+              <span class="legend-item"><i class="legend-swatch seg-ins"></i> 保險</span>
+            </div>
+          </div>
+
+          <div id="sim-diagnosis" class="status-banner">
+            方案可行性診斷載入中…
+          </div>
+
+          <div class="washi-card" style="padding: var(--space-md);">
+            <span class="card-label">民法特留分與實務合規檢核</span>
+            <p id="sim-legal-check" style="margin: var(--space-xs) 0 0; font-size: 0.9375rem; line-height: 1.55;">
+              雙子女法定應繼分各 50%，直系血親卑親屬特留分為應繼分之 1/2（即總遺產之 25%）。目前配置中雙方均高於 25% 特留分底線，父母可透過合法遺囑指定遺產分割方法落實此配置。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: FAMILY DIALOGUE & READINESS TRACKER (PERSISTED) -->
+    <section id="sec-tracker" class="chapter-section reveal-on-scroll">
+      <div class="chapter-head">
+        <p class="kicker"><span class="kicker-num">05 / 互動追蹤工具（自動儲存進度）</span><span>趁還能好好講話的時候</span></p>
+        <h2 class="section-title">家族傳承對話與規劃就緒度檢核表</h2>
+        <p class="subhead-moss">不要等到父母不在了，才讓兄弟姊妹坐在律師事務所裡第一次猜測父母的心意。勾選已完成的討論項目，您的進度與備忘將自動保存。</p>
+      </div>
+
+      <div class="tracker-wrap">
+        <!-- Left: Readiness Gauge & Memo -->
+        <div class="inspector-panel">
+          <div style="display:flex; align-items:center; gap: var(--space-md);">
+            <svg width="92" height="92" viewBox="0 0 92 92" aria-hidden="true">
+              <circle cx="46" cy="46" r="38" fill="none" stroke="var(--outline-variant)" stroke-width="7"/>
+              <circle id="tracker-ring" cx="46" cy="46" r="38" fill="none" stroke="var(--secondary)" stroke-width="7" stroke-linecap="butt" stroke-dasharray="238.76" stroke-dashoffset="238.76" transform="rotate(-90 46 46)"/>
+              <text id="tracker-pct-text" x="46" y="51" text-anchor="middle" style="font-family:var(--font-headline); font-size:18px; font-weight:600; fill:var(--on-surface);">0%</text>
+            </svg>
+            <div>
+              <span class="card-label" style="font-family:var(--font-label); font-size:0.75rem; color:var(--on-surface-variant);">家庭規劃準備度</span>
+              <div id="tracker-count-label" style="font-family:var(--font-headline); font-size:1.5rem; font-weight:600;">已完成 0 / 9 項</div>
+              <p id="tracker-stage-note" style="margin:0.2rem 0 0; font-size:0.875rem; color:var(--secondary);">尚未開始盤點——勾選右側任一對話項目作為起點。</p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="family-memo">家族對話紀錄／待釐清問題筆記</label>
+            <textarea id="family-memo" class="text-input" rows="4" placeholder="例如：下週家庭聚餐時，先與爸媽確認未來長照預備金帳戶，以及妹妹對老屋居住的意願…" oninput="saveFamilyMemo(this.value)"></textarea>
+          </div>
+
+          <div class="tracker-actions">
+            <button type="button" class="btn btn-primary" onclick="exportPlanReport()">匯出規劃摘要 (.txt)</button>
+            <button type="button" id="btn-reset-tracker" class="btn" onclick="resetTracker(this)">重設追蹤紀錄</button>
+            <span id="tracker-feedback" class="inline-msg" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Right: 3-Stage Checklist -->
+        <div style="display:grid; gap: var(--space-md);">
+          <div class="checklist-stage">
+            <h3 class="stage-title">階段一：父母老後保障與資產盤點</h3>
+            <label class="check-item" id="chk-wrap-0">
+              <input type="checkbox" id="chk-0" onchange="toggleChecklist(0, this.checked)">
+              <span class="check-text">試算「萬一父母再活二十年」的退休生活費與醫療長照預留金，與遺產分開管理。</span>
+            </label>
+            <label class="check-item" id="chk-wrap-1">
+              <input type="checkbox" id="chk-1" onchange="toggleChecklist(1, this.checked)">
+              <span class="check-text">完整盤點房產、股票、現金存款與保單（含要保人／被保險人／受益人），不再只看房子。</span>
+            </label>
+            <label class="check-item" id="chk-wrap-2">
+              <input type="checkbox" id="chk-2" onchange="toggleChecklist(2, this.checked)">
+              <span class="check-text">盤點是否已有孩子在生前取得較多資助或贈與，避免日後成為翻舊帳導火線。</span>
+            </label>
+          </div>
+
+          <div class="checklist-stage">
+            <h3 class="stage-title">階段二：公平共識與房屋意願對話</h3>
+            <label class="check-item" id="chk-wrap-3">
+              <input type="checkbox" id="chk-3" onchange="toggleChecklist(3, this.checked)">
+              <span class="check-text">當面確認每個孩子的真實需求：誰想住房子？誰只想拿現金？誰已自購房產？</span>
+            </label>
+            <label class="check-item" id="chk-wrap-4">
+              <input type="checkbox" id="chk-4" onchange="toggleChecklist(4, this.checked)">
+              <span class="check-text">父母親口向全員說明對「照顧責任」與「公平」的看法，讓照顧者的辛勞被公開看見。</span>
+            </label>
+            <label class="check-item" id="chk-wrap-5">
+              <input type="checkbox" id="chk-5" onchange="toggleChecklist(5, this.checked)">
+              <span class="check-text">討論若保留老屋，是否有足夠流動資產補償其他手足，或評估生前售屋／換屋方案。</span>
+            </label>
+          </div>
+
+          <div class="checklist-stage">
+            <h3 class="stage-title">階段三：合法文件與結構化配置</h3>
+            <label class="check-item" id="chk-wrap-6">
+              <input type="checkbox" id="chk-6" onchange="toggleChecklist(6, this.checked)">
+              <span class="check-text">在符合現行民法特留分規範下，預立合法遺囑並明確「指定遺產分割方法」。</span>
+            </label>
+            <label class="check-item" id="chk-wrap-7">
+              <input type="checkbox" id="chk-7" onchange="toggleChecklist(7, this.checked)">
+              <span class="check-text">運用壽險受益人指定、現金與股票配置，補足承接房產後的手足價值落差。</span>
+            </label>
+            <label class="check-item" id="chk-wrap-8">
+              <input type="checkbox" id="chk-8" onchange="toggleChecklist(8, this.checked)">
+              <span class="check-text">若家族成員涉及無子女／旁系繼承，留意 2026 年 7 月刪除兄弟姊妹特留分修法與施行時程。</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING REFLECTION & ILLUSTRATION -->
+    <section class="chapter-section reveal-on-scroll">
+      <div class="split-stage" style="align-items: center;">
+        <div>
+          <p class="kicker"><span class="kicker-num">結語</span><span>什麼才是真正留住家的傳承？</span></p>
+          <h2 class="section-title">錢分完了，房子處理了，大家還願意一起吃飯</h2>
+          <blockquote class="pull-quote">
+            「我希望我不在以後，你們拿到的東西雖然不一定一樣，但你們都能接受，而且你們還是兄弟姊妹。」
+            <cite>——從「分蛋糕」走向「設計蛋糕怎麼切」</cite>
+          </blockquote>
+          <div class="prose">
+            <p>
+              房子只是磚頭、水泥與土地。真正值錢的，是那一家人在父母離開後，依然願意坐在同一張桌子吃飯。趁大家還能坐下來聊天、父母還能親自做決定、手足還願意叫彼此一聲哥姐弟妹時，把愛、責任、照顧與資產一起放進設計裡，才是真正的「留愛」。
+            </p>
+          </div>
+        </div>
+
+        <div class="visual-folio" style="padding: var(--space-md);">
+          <svg class="editorial-svg" viewBox="0 0 360 250" role="img" aria-label="一家人圍坐圓桌共餐的俯視圖插畫">
+            <rect x="4" y="4" width="352" height="242" rx="2" class="svg-paper" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- Table -->
+            <circle cx="180" cy="125" r="72" class="svg-washi" stroke="var(--on-surface)" stroke-width="1.8"/>
+            <circle cx="180" cy="125" r="64" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- Teapot center -->
+            <circle cx="180" cy="125" r="14" class="svg-moss-soft" stroke="var(--secondary)" stroke-width="1.4"/>
+            <line x1="194" y1="125" x2="202" y2="122" stroke="var(--secondary)" stroke-width="2"/>
+            <!-- Four bowls & chopsticks -->
+            <circle cx="180" cy="76" r="11" class="svg-paper" stroke="var(--on-surface)" stroke-width="1.3"/>
+            <line x1="164" y1="68" x2="170" y2="82" stroke="var(--on-surface-variant)" stroke-width="1.2"/>
+            <line x1="161" y1="69" x2="167" y2="83" stroke="var(--on-surface-variant)" stroke-width="1.2"/>
+
+            <circle cx="180" cy="174" r="11" class="svg-paper" stroke="var(--on-surface)" stroke-width="1.3"/>
+            <line x1="190" y1="168" x2="196" y2="182" stroke="var(--on-surface-variant)" stroke-width="1.2"/>
+            <line x1="193" y1="167" x2="199" y2="181" stroke="var(--on-surface-variant)" stroke-width="1.2"/>
+
+            <circle cx="131" cy="125" r="11" class="svg-paper" stroke="var(--on-surface)" stroke-width="1.3"/>
+            <circle cx="229" cy="125" r="11" class="svg-paper" stroke="var(--on-surface)" stroke-width="1.3"/>
+
+            <!-- Chairs / Family seats -->
+            <rect x="164" y="34" width="32" height="10" rx="2" class="svg-clay" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <rect x="164" y="206" width="32" height="10" rx="2" class="svg-clay" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <rect x="88" y="109" width="10" height="32" rx="2" class="svg-clay" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <rect x="262" y="109" width="10" height="32" rx="2" class="svg-clay" stroke="var(--on-surface)" stroke-width="1.2"/>
+
+            <text x="180" y="236" text-anchor="middle" class="svg-sub">錢分完了，房子處理了，人還在</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <strong>資料來源與編制說明</strong>
+      <span>本指南內容整理自家庭傳承實務筆記：《「你們兄弟姊妹一人一半，這樣最公平。」》與《等你以後不在了，房子留下來了。》，並參照現行民法遺囑與特留分原則及 2026 年 7 月立法院三讀刪除兄弟姊妹特留分修法說明。</span>
+      <span>互動模擬試算僅供家庭溝通與資產配置概念推演之用，實際遺囑與繼承規劃請諮詢專業律師、地政士或信託顧問。</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ==========================================================
+       1. DATA & STATE DEFINITIONS (Template literals for safety)
+       ========================================================== */
+    const HOUSE_HOTSPOTS = {
+      care: {
+        badge: `情緒裂縫核心・照顧不對等`,
+        alert: true,
+        title: `二樓長照臥室：十年陪床與「憑什麼」`,
+        body: `爸媽生病住院、失智照護期間，妹妹幾乎每天都在醫院陪床與處理急診；哥哥住在外地，可能只在台北開會、一個月回來一次。若最後只按人頭一人一半，妹妹心中真正過不去的是：「為什麼十年的付出與一年回來幾次的人一樣？」`,
+        takeaway: `規劃解方：肯定長期照顧者的時間與心力付出，在規劃中給予適當的資產權重或老屋優先承接權。`
+      },
+      deed: {
+        badge: `資產結構難題・物理不可分割`,
+        alert: true,
+        title: `3,000 萬權狀：磚瓦無法像現金切四份`,
+        body: `1,000 萬現金可以切成四份，但 1,000 萬、3,000 萬的房子不能把客廳切給哥哥、廚房切給妹妹。當兄弟姊妹對房子意見不一，又沒人拿得出上千萬現金買斷另一半時，最後往往只能賣掉房子分錢。`,
+        takeaway: `規劃解方：運用「房子給一人＋股票／現金／保險補足他人」或生前換屋，避免在身後被迫變賣老家。`
+      },
+      living: {
+        badge: `父母心願與現況・防堵翻舊帳`,
+        alert: false,
+        title: `客廳祖產記憶：別把辛苦繳清的房變成戰場`,
+        body: `台灣父母省吃儉用背了二、三十年房貸，原想留給孩子一個家。但若生前沒講清楚，一旦利益衝突浮現，大家開始翻出幾十年前的 LINE 對話紀錄、匯款單與醫療收據，最後孩子每個人都多了一位律師。`,
+        takeaway: `規劃解方：趁父母意識清楚時公開說明分配邏輯，並將生前曾給予的資助納入整體盤點。`
+      },
+      kitchen: {
+        badge: `傳承的終極目標・關係延續`,
+        alert: false,
+        title: `廚房與團圓餐桌：留屋更要留住手足情誼`,
+        body: `沒有利益的時候，大家都很有風度；真正開始分錢時，風度往往先去休息。真正成功的傳承，不是孩子分到多少錢，而是父母離開後，錢分完了、房子處理了，兄弟姊妹還願意坐回同一張桌子吃飯。`,
+        takeaway: `規劃解方：讓每個孩子拿到適合自己人生位置的資產，達成「法律合法、父母心安、手足接受」的平衡。`
+      }
+    };
+
+    const TRIANGLE_SCENARIOS = {
+      verbal: {
+        cx: 230, cy: 76,
+        alert: true,
+        text: `僅靠法律預設的「平均繼承」，雖符合權利形式，卻徹底忽略父母想回饋照顧者的心意與手足感受，極易在身後引爆對簿公堂。`
+      },
+      houseOnly: {
+        cx: 138, cy: 178,
+        alert: true,
+        text: `若父母只偏心把 3,000 萬房子直接給照顧者，卻未用現金、股票或保險補償其他孩子，另一方常覺得受剝奪，依然失去關係和諧。`
+      },
+      balanced: {
+        cx: 230, cy: 152,
+        alert: false,
+        text: `三方平衡點：透過遺囑指定遺產分割（守住法律特留分）、以房子配給照顧者並用金融資產補償他人，三種公平得以並存。`
+      }
+    };
+
+    const EXPLORER_PATTERNS = {
+      equal: {
+        chartTitle: `模式 1：名義各半但含大量不動產（單位：萬元）`,
+        badge: `高風險・隱性買斷壓力`,
+        title: `平均 2,500 萬的假象：想留屋得自籌 500～1,500 萬`,
+        desc: `表面上兩人各分 2,500 萬，但 3,000 萬房子佔了總資產 60%。若妹妹想留下父母老家，必須把全數 2,000 萬股票現金保險讓給哥哥，還得另外掏出 500 萬現金買斷；若家庭沒有其他金融資產，買斷缺口更擴大至 1,500 萬，往往逼使手足含淚賣屋。`,
+        careReserve: `未獨立預留`,
+        saleRisk: `極高（易被迫變賣）`,
+        careAck: `0%（未體現）`,
+        harmony: `低`,
+        dataA: [1500, 500, 250, 250, 500],
+        dataB: [1500, 500, 250, 250, 0]
+      },
+      balanced: {
+        chartTitle: `模式 2：承接老屋＋流動資產補足（單位：萬元）`,
+        badge: `結構設計・各得其所`,
+        title: `妹妹留住 3,000 萬老屋，哥哥拿回 2,000 萬流動資產`,
+        desc: `父母透過遺囑指定遺產分割方法：妹妹承接完整房產（並反映十年照護的 1,000 萬價值補償），哥哥則免去共有產權糾紛，直接取得股票 1,000 萬＋現金 500 萬＋保險 500 萬。雙方均超過子女特留分底線（1,250 萬），零現金買斷壓力。`,
+        careReserve: `需視長照另計`,
+        saleRisk: `極低（房產完整）`,
+        careAck: `充分肯定（60:40）`,
+        harmony: `高（雙方皆可接受）`,
+        dataA: [3000, 0, 0, 0, 0],
+        dataB: [0, 1000, 500, 500, 0]
+      },
+      reconfig: {
+        chartTitle: `模式 3：預留 1,000 萬長照＋生前換屋轉現（單位：萬元）`,
+        badge: `老後優先・物理可分`,
+        title: `先鎖定父母 20 年退休長照，剩餘 4,000 萬全面流動化`,
+        desc: `父母生前售出過大老屋改為換屋或租屋，撥出 1,000 萬獨立支應自身醫療與長照費用。剩餘 4,000 萬流動資產依約定比例分配（例如照顧者 2,400 萬、另一位 1,600 萬），徹底消滅「房子切不開」的結構性衝突。`,
+        careReserve: `已鎖定 1,000 萬`,
+        saleRisk: `無（已預先處置）`,
+        careAck: `彈性配置（60:40）`,
+        harmony: `極高（無產權糾紛）`,
+        dataA: [0, 1200, 700, 500, 0],
+        dataB: [0, 800, 800, 0, 0]
+      },
+      will: {
+        chartTitle: `模式 4：遺囑指定分割＋保險槓桿填補（單位：萬元）`,
+        badge: `工具協作・快速給現`,
+        title: `利用保險指定受益人，免卡遺產分割即可取得現金`,
+        desc: `實務上常結合「不違反特留分的遺囑分割指定」與「人壽保險指定受益人」。保險理賠金在身故後能迅速直接給付給非承接房產的孩子，在遺產分割協議尚未完成前就提供即時現金流，大幅降低焦慮與對立。`,
+        careReserve: `視保單規劃而定`,
+        saleRisk: `低`,
+        careAck: `中等至高`,
+        harmony: `中高`,
+        dataA: [3000, 0, 0, 0, 0],
+        dataB: [0, 1000, 500, 500, 0]
+      }
+    };
+
+    const APP_STATE = {
+      houseMode: `equal`,
+      houseHotspot: `care`,
+      shoeMode: `equal`,
+      triScenario: `verbal`,
+      explorerPattern: `equal`,
+      sim: {
+        house: 3000,
+        stock: 1000,
+        cash: 500,
+        ins: 500,
+        reserve: 800,
+        careBonus: 10,
+        strategy: `caregiver`
+      },
+      checklist: [false, false, false, false, false, false, false, false, false],
+      memo: ``
+    };
+
+    let explorerChartInstance = null;
+
+    /* ==========================================================
+       2. SAFE PERSISTENCE VIA NOTEBOOK SHIM API
+       ========================================================== */
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(APP_STATE);
+        } catch (err) {
+          // Fail gracefully if sandbox limits occur
+        }
+      }
+    }
+
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.houseMode) APP_STATE.houseMode = saved.houseMode;
+            if (saved.houseHotspot) APP_STATE.houseHotspot = saved.houseHotspot;
+            if (saved.shoeMode) APP_STATE.shoeMode = saved.shoeMode;
+            if (saved.triScenario) APP_STATE.triScenario = saved.triScenario;
+            if (saved.explorerPattern) APP_STATE.explorerPattern = saved.explorerPattern;
+            if (saved.sim && typeof saved.sim === 'object') {
+              Object.assign(APP_STATE.sim, saved.sim);
+            }
+            if (Array.isArray(saved.checklist) && saved.checklist.length === 9) {
+              APP_STATE.checklist = saved.checklist.map(Boolean);
+            }
+            if (typeof saved.memo === 'string') {
+              APP_STATE.memo = saved.memo;
+            }
+          }
+        } catch (err) {
+          // Keep defaults
+        }
+      }
+    }
+
+    /* ==========================================================
+       3. CHAPTER 1 & 2 INTERACTIVE VISUAL HANDLERS
+       ========================================================== */
+    function setHouseMode(mode) {
+      APP_STATE.houseMode = mode;
+      const equalLayer = document.getElementById('svg-mode-equal-layer');
+      const designedLayer = document.getElementById('svg-mode-designed-layer');
+      const btnSplit = document.getElementById('btn-house-split');
+      const btnDesign = document.getElementById('btn-house-design');
+      const caption = document.getElementById('house-mode-caption');
+
+      if (!equalLayer || !designedLayer || !btnSplit || !btnDesign || !caption) return;
+
+      if (mode === 'equal') {
+        equalLayer.style.display = 'inline';
+        designedLayer.style.display = 'none';
+        btnSplit.classList.add('active', 'btn-cinnabar');
+        btnDesign.classList.remove('active');
+        caption.textContent = `目前顯示：未預作安排下的 50/50 割裂困境`;
+      } else {
+        equalLayer.style.display = 'none';
+        designedLayer.style.display = 'inline';
+        btnSplit.classList.remove('active', 'btn-cinnabar');
+        btnDesign.classList.add('active');
+        caption.textContent = `目前顯示：結構化配置後，屋留照顧者、金融資產補手足`;
+      }
+      persistState();
+    }
+
+    function selectHouseHotspot(key) {
+      const info = HOUSE_HOTSPOTS[key];
+      if (!info) return;
+      APP_STATE.houseHotspot = key;
+
+      document.querySelectorAll('.svg-hotspot').forEach(function(el) {
+        el.classList.toggle('is-selected', el.getAttribute('data-hotspot') === key);
+      });
+      document.querySelectorAll('.pill-tab').forEach(function(el) {
+        el.classList.toggle('active', el.getAttribute('data-pill') === key);
+      });
+
+      const badge = document.getElementById('hotspot-badge');
+      const title = document.getElementById('hotspot-title');
+      const body = document.getElementById('hotspot-body');
+      const takeaway = document.getElementById('hotspot-takeaway');
+
+      if (badge) {
+        badge.textContent = info.badge;
+        badge.classList.toggle('alert', Boolean(info.alert));
+      }
+      if (title) title.textContent = info.title;
+      if (body) body.textContent = info.body;
+      if (takeaway) takeaway.textContent = info.takeaway;
+
+      persistState();
+    }
+
+    function handleHotspotKey(ev, key) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        selectHouseHotspot(key);
+      }
+    }
+
+    function setShoeMode(mode) {
+      APP_STATE.shoeMode = mode;
+      const leftEq = document.getElementById('shoe-left-equal');
+      const leftFit = document.getElementById('shoe-left-fit');
+      const rightEq = document.getElementById('shoe-right-equal');
+      const rightFit = document.getElementById('shoe-right-fit');
+      const btnEq = document.getElementById('btn-shoe-equal');
+      const btnFit = document.getElementById('btn-shoe-fit');
+      const summary = document.getElementById('shoe-summary-text');
+
+      if (!leftEq || !leftFit || !rightEq || !rightFit || !btnEq || !btnFit || !summary) return;
+
+      if (mode === 'equal') {
+        leftEq.style.display = 'inline';
+        leftFit.style.display = 'none';
+        rightEq.style.display = 'inline';
+        rightFit.style.display = 'none';
+        btnEq.classList.add('active', 'btn-cinnabar');
+        btnFit.classList.remove('active');
+        summary.textContent = `結論：數學 50/50，卻讓兩邊都受傷`;
+      } else {
+        leftEq.style.display = 'none';
+        leftFit.style.display = 'inline';
+        rightEq.style.display = 'none';
+        rightFit.style.display = 'inline';
+        btnEq.classList.remove('active', 'btn-cinnabar');
+        btnFit.classList.add('active');
+        summary.textContent = `結論：不一定要一模一樣，但每雙都合腳`;
+      }
+      persistState();
+    }
+
+    function setTriangleScenario(key) {
+      const sc = TRIANGLE_SCENARIOS[key];
+      if (!sc) return;
+      APP_STATE.triScenario = key;
+
+      const ids = { verbal: 'tri-btn-1', houseOnly: 'tri-btn-2', balanced: 'tri-btn-3' };
+      Object.keys(ids).forEach(function(k) {
+        const b = document.getElementById(ids[k]);
+        if (b) b.classList.toggle('active', k === key);
+      });
+
+      const halo = document.getElementById('tri-halo');
+      const dot = document.getElementById('tri-dot');
+      const verdict = document.getElementById('tri-verdict');
+
+      if (halo) {
+        halo.setAttribute('cx', String(sc.cx));
+        halo.setAttribute('cy', String(sc.cy));
+        halo.setAttribute('class', sc.alert ? 'svg-cinnabar-soft' : 'svg-moss-soft');
+        halo.setAttribute('stroke', sc.alert ? 'var(--tertiary)' : 'var(--secondary)');
+      }
+      if (dot) {
+        dot.setAttribute('cx', String(sc.cx));
+        dot.setAttribute('cy', String(sc.cy));
+        dot.setAttribute('class', sc.alert ? 'svg-cinnabar-fill' : 'svg-moss-fill');
+      }
+      if (verdict) {
+        verdict.textContent = sc.text;
+        verdict.style.borderLeft = sc.alert ? 'var(--rule-cinnabar-left)' : 'var(--rule-moss-left)';
+      }
+
+      persistState();
+    }
+
+    /* ==========================================================
+       4. CHAPTER 3: EXPLORER & CHART.JS
+       ========================================================== */
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function renderExplorerChart(patternKey) {
+      const pat = EXPLORER_PATTERNS[patternKey];
+      const canvas = document.getElementById('explorerChart');
+      if (!pat || !canvas || typeof Chart === 'undefined') return;
+
+      const cHouse = getToken('--data-3');
+      const cStock = getToken('--data-1');
+      const cCash = getToken('--data-4');
+      const cIns = getToken('--data-2');
+      const cGap = getToken('--data-context');
+      const cInk = getToken('--on-surface');
+      const cGrid = getToken('--outline-variant');
+
+      const datasets = [
+        { label: `房產（萬元）`, data: [pat.dataA[0], pat.dataB[0]], backgroundColor: cHouse },
+        { label: `股票（萬元）`, data: [pat.dataA[1], pat.dataB[1]], backgroundColor: cStock },
+        { label: `現金（萬元）`, data: [pat.dataA[2], pat.dataB[2]], backgroundColor: cCash },
+        { label: `保險（萬元）`, data: [pat.dataA[3], pat.dataB[3]], backgroundColor: cIns },
+        { label: `留屋需自籌買斷缺口`, data: [pat.dataA[4], pat.dataB[4]], backgroundColor: cGap }
+      ];
+
+      if (explorerChartInstance) {
+        explorerChartInstance.data.datasets = datasets;
+        explorerChartInstance.update();
+        return;
+      }
+
+      explorerChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: [`孩子 A（長期照顧方）`, `孩子 B（外地／未同住方）`],
+          datasets: datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { color: cInk }
+            },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              suggestedMax: 3200,
+              grid: { color: cGrid },
+              ticks: {
+                color: cInk,
+                callback: function(v) { return v + ' 萬'; }
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: cInk, boxWidth: 12 }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ctx.dataset.label + '：' + ctx.parsed.y.toLocaleString() + ' 萬元';
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function selectExplorerPattern(key) {
+      const pat = EXPLORER_PATTERNS[key];
+      if (!pat) return;
+      APP_STATE.explorerPattern = key;
+
+      const btns = {
+        equal: 'pat-btn-equal',
+        balanced: 'pat-btn-balanced',
+        reconfig: 'pat-btn-reconfig',
+        will: 'pat-btn-will'
+      };
+      Object.keys(btns).forEach(function(k) {
+        const el = document.getElementById(btns[k]);
+        if (el) el.classList.toggle('active', k === key);
+      });
+
+      const titleChart = document.getElementById('explorer-chart-title');
+      const badge = document.getElementById('exp-badge');
+      const title = document.getElementById('exp-title');
+      const desc = document.getElementById('exp-desc');
+      const reserve = document.getElementById('exp-care-reserve');
+      const risk = document.getElementById('exp-sale-risk');
+      const ack = document.getElementById('exp-care-ack');
+      const harm = document.getElementById('exp-harmony');
+
+      if (titleChart) titleChart.textContent = pat.chartTitle;
+      if (badge) {
+        badge.textContent = pat.badge;
+        badge.classList.toggle('alert', key === 'equal');
+      }
+      if (title) title.textContent = pat.title;
+      if (desc) desc.textContent = pat.desc;
+      if (reserve) reserve.textContent = pat.careReserve;
+      if (risk) risk.textContent = pat.saleRisk;
+      if (ack) ack.textContent = pat.careAck;
+      if (harm) harm.textContent = pat.harmony;
+
+      renderExplorerChart(key);
+      persistState();
+    }
+
+    /* ==========================================================
+       5. CHAPTER 4: INTERACTIVE SUCCESSION SIMULATOR
+       ========================================================== */
+    function clampNum(val, min, max) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return min;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function syncSimFromSlider(field, val) {
+      const numVal = clampNum(val, 0, field === 'careBonus' ? 25 : 10000);
+      APP_STATE.sim[field] = numVal;
+      const map = {
+        house: 'input-house',
+        stock: 'input-stock',
+        cash: 'input-cash',
+        ins: 'input-ins',
+        reserve: 'input-reserve',
+        careBonus: 'input-care-bonus'
+      };
+      const numEl = document.getElementById(map[field]);
+      if (numEl) numEl.value = numVal;
+      updateSimulator();
+    }
+
+    function syncSimFromNumber(field, val) {
+      const maxVal = field === 'careBonus' ? 25 : 10000;
+      const numVal = clampNum(val, 0, maxVal);
+      APP_STATE.sim[field] = numVal;
+      const map = {
+        house: 'slider-house',
+        stock: 'slider-stock',
+        cash: 'slider-cash',
+        ins: 'slider-ins',
+        reserve: 'slider-reserve',
+        careBonus: 'slider-care-bonus'
+      };
+      const sliderEl = document.getElementById(map[field]);
+      if (sliderEl) sliderEl.value = Math.min(numVal, Number(sliderEl.max));
+      updateSimulator();
+    }
+
+    function setSimStrategy(strategy) {
+      APP_STATE.sim.strategy = strategy;
+      const opts = {
+        equal: 'strat-opt-equal',
+        caregiver: 'strat-opt-caregiver',
+        liquidate: 'strat-opt-liquidate'
+      };
+      Object.keys(opts).forEach(function(k) {
+        const label = document.getElementById(opts[k]);
+        if (label) label.classList.toggle('selected', k === strategy);
+      });
+      updateSimulator();
+    }
+
+    function applySimulatorPreset(preset) {
+      if (preset === 'classic') {
+        APP_STATE.sim = { house: 3000, stock: 1000, cash: 500, ins: 500, reserve: 800, careBonus: 10, strategy: 'caregiver' };
+      } else if (preset === 'housePoor') {
+        APP_STATE.sim = { house: 3000, stock: 200, cash: 100, ins: 0, reserve: 300, careBonus: 15, strategy: 'equal' };
+      } else if (preset === 'longCare') {
+        APP_STATE.sim = { house: 3000, stock: 1000, cash: 500, ins: 500, reserve: 1200, careBonus: 10, strategy: 'liquidate' };
+      }
+      syncAllSimulatorControls();
+      updateSimulator();
+    }
+
+    function syncAllSimulatorControls() {
+      const s = APP_STATE.sim;
+      const pairs = [
+        ['slider-house', 'input-house', s.house],
+        ['slider-stock', 'input-stock', s.stock],
+        ['slider-cash', 'input-cash', s.cash],
+        ['slider-ins', 'input-ins', s.ins],
+        ['slider-reserve', 'input-reserve', s.reserve],
+        ['slider-care-bonus', 'input-care-bonus', s.careBonus]
+      ];
+      pairs.forEach(function(p) {
+        const sl = document.getElementById(p[0]);
+        const nu = document.getElementById(p[1]);
+        if (sl) sl.value = Math.min(p[2], Number(sl.max));
+        if (nu) nu.value = p[2];
+      });
+      const radio = document.querySelector('input[name="sim-strategy"][value="' + s.strategy + '"]');
+      if (radio) radio.checked = true;
+      setSimStrategy(s.strategy);
+    }
+
+    function renderTrackBar(el, segments, maxTotal) {
+      if (!el) return;
+      el.innerHTML = '';
+      if (maxTotal <= 0) return;
+      segments.forEach(function(seg) {
+        if (seg.val <= 0) return;
+        const div = document.createElement('div');
+        div.className = seg.cls;
+        div.style.width = ((seg.val / maxTotal) * 100).toFixed(2) + '%';
+        div.title = seg.label + '：' + Math.round(seg.val) + ' 萬元';
+        el.appendChild(div);
+      });
+    }
+
+    function updateSimulator() {
+      const s = APP_STATE.sim;
+      const totalAssets = s.house + s.stock + s.cash + s.ins;
+      const actualReserve = Math.min(s.reserve, totalAssets);
+      const netEstate = Math.max(0, totalAssets - actualReserve);
+
+      // Liquid assets available after deducting parents' retirement/long-term care reserve
+      const liquidTotal = s.stock + s.cash + s.ins;
+      // Reserve draws from liquid assets first (parents keep cash/stock for care before touching house)
+      const reserveFromLiquid = Math.min(actualReserve, liquidTotal);
+      const remLiquidRatio = liquidTotal > 0 ? (liquidTotal - reserveFromLiquid) / liquidTotal : 0;
+
+      let remHouse = s.house;
+      if (actualReserve > liquidTotal) {
+        remHouse = Math.max(0, s.house - (actualReserve - liquidTotal));
+      }
+      const remStock = Math.round(s.stock * remLiquidRatio);
+      const remCash = Math.round(s.cash * remLiquidRatio);
+      const remIns = Math.max(0, netEstate - remHouse - remStock - remCash);
+      const remLiquid = remStock + remCash + remIns;
+
+      // Target share based on strategy
+      let shareA = 0.5;
+      if (s.strategy !== 'equal') {
+        shareA = (50 + s.careBonus) / 100;
+      }
+      const shareB = 1 - shareA;
+      const targetA = Math.round(netEstate * shareA);
+      const targetB = netEstate - targetA;
+
+      let a = { house: 0, stock: 0, cash: 0, ins: 0 };
+      let b = { house: 0, stock: 0, cash: 0, ins: 0 };
+      let buyoutGap = 0;
+
+      if (s.strategy === 'equal') {
+        // 50/50 split on house & liquid; if A wants full house, must buy out B's 50% house minus B's extra liquid swap
+        const halfHouse = Math.round(remHouse / 2);
+        a.house = halfHouse;
+        b.house = remHouse - halfHouse;
+        a.stock = Math.round(remStock / 2);
+        b.stock = remStock - a.stock;
+        a.cash = Math.round(remCash / 2);
+        b.cash = remCash - a.cash;
+        a.ins = Math.round(remIns / 2);
+        b.ins = remIns - a.ins;
+        // Buyout cash gap if one child wants to keep the whole house alone
+        buyoutGap = Math.max(0, b.house - (a.stock + a.cash + a.ins));
+      } else if (s.strategy === 'caregiver') {
+        // Child A takes full house; remaining liquid goes to B up to targetB, rest to A
+        a.house = remHouse;
+        if (remHouse >= targetA) {
+          // House alone exceeds or equals A's target; B gets all remaining liquid
+          b.stock = remStock;
+          b.cash = remCash;
+          b.ins = remIns;
+          // Cash gap needed for A to compensate B up to B's target (or B's 25% legal forced share)
+          buyoutGap = Math.max(0, targetB - remLiquid);
+        } else {
+          // House is less than A's target; fill B's target from liquid first, remainder to A
+          const ratioB = remLiquid > 0 ? Math.min(1, targetB / remLiquid) : 0;
+          b.stock = Math.round(remStock * ratioB);
+          b.cash = Math.round(remCash * ratioB);
+          b.ins = Math.min(remIns, Math.max(0, targetB - b.stock - b.cash));
+          a.stock = remStock - b.stock;
+          a.cash = remCash - b.cash;
+          a.ins = remIns - b.ins;
+          buyoutGap = 0;
+        }
+      } else {
+        // Liquidate / downsize before death: everything converted to liquid cash/portfolio
+        const poolTotal = netEstate;
+        a.cash = Math.round(poolTotal * shareA);
+        b.cash = poolTotal - a.cash;
+        buyoutGap = 0;
+      }
+
+      const sumA = a.house + a.stock + a.cash + a.ins;
+      const sumB = b.house + b.stock + b.cash + b.ins;
+      const maxBar = Math.max(sumA, sumB, 1);
+
+      // Update DOM
+      const netEl = document.getElementById('sim-net-estate');
+      const totalNote = document.getElementById('sim-total-note');
+      const gapEl = document.getElementById('sim-cash-gap');
+      const gapNote = document.getElementById('sim-gap-note');
+      const ratioLabel = document.getElementById('sim-ratio-label');
+      const aTotal = document.getElementById('sim-a-total');
+      const bTotal = document.getElementById('sim-b-total');
+      const aDetail = document.getElementById('sim-a-detail');
+      const bDetail = document.getElementById('sim-b-detail');
+      const diagEl = document.getElementById('sim-diagnosis');
+      const legalEl = document.getElementById('sim-legal-check');
+
+      if (netEl) netEl.textContent = netEstate.toLocaleString() + ' 萬';
+      if (totalNote) totalNote.textContent = `總資產 ${totalAssets.toLocaleString()} 萬（已優先鎖定 ${actualReserve.toLocaleString()} 萬父母老後長照）`;
+      if (gapEl) gapEl.textContent = buyoutGap.toLocaleString() + ' 萬';
+
+      if (gapNote) {
+        if (s.strategy === 'liquidate') {
+          gapNote.textContent = `生前已處置不動產，完全免除現金買斷與共有僵局。`;
+        } else if (buyoutGap === 0) {
+          gapNote.textContent = `流動資產足以互補平衡，無須額外貸款買斷手足份額。`;
+        } else {
+          gapNote.textContent = `若要完整保留房子，承接者需自籌約 ${buyoutGap.toLocaleString()} 萬補償手足。`;
+        }
+      }
+
+      const pctA = Math.round(shareA * 100);
+      const pctB = 100 - pctA;
+      if (ratioLabel) ratioLabel.textContent = `目標分配比重：${pctA}% : ${pctB}%`;
+      if (aTotal) aTotal.textContent = sumA.toLocaleString() + ' 萬';
+      if (bTotal) bTotal.textContent = sumB.toLocaleString() + ' 萬';
+
+      if (aDetail) {
+        aDetail.textContent = s.strategy === 'liquidate'
+          ? `生前處置後流動資產 ${a.cash.toLocaleString()} 萬`
+          : `房產 ${a.house.toLocaleString()} 萬｜股票 ${a.stock.toLocaleString()} 萬｜現金 ${a.cash.toLocaleString()} 萬｜保險 ${a.ins.toLocaleString()} 萬`;
+      }
+      if (bDetail) {
+        bDetail.textContent = s.strategy === 'liquidate'
+          ? `生前處置後流動資產 ${b.cash.toLocaleString()} 萬`
+          : `房產 ${b.house.toLocaleString()} 萬｜股票 ${b.stock.toLocaleString()} 萬｜現金 ${b.cash.toLocaleString()} 萬｜保險 ${b.ins.toLocaleString()} 萬`;
+      }
+
+      renderTrackBar(document.getElementById('track-a'), [
+        { cls: 'seg-house', val: a.house, label: `房產` },
+        { cls: 'seg-stock', val: a.stock, label: `股票` },
+        { cls: 'seg-cash', val: a.cash, label: `現金` },
+        { cls: 'seg-ins', val: a.ins, label: `保險` }
+      ], maxBar);
+
+      renderTrackBar(document.getElementById('track-b'), [
+        { cls: 'seg-house', val: b.house, label: `房產` },
+        { cls: 'seg-stock', val: b.stock, label: `股票` },
+        { cls: 'seg-cash', val: b.cash, label: `現金` },
+        { cls: 'seg-ins', val: b.ins, label: `保險` }
+      ], maxBar);
+
+      // Diagnosis banner
+      if (diagEl) {
+        diagEl.classList.remove('risk-high', 'risk-mid');
+        if (totalAssets === 0) {
+          diagEl.classList.add('risk-mid');
+          diagEl.textContent = `請在左側輸入家庭資產數值以進行情境推演。`;
+        } else if (s.strategy === 'equal' && buyoutGap > 300) {
+          diagEl.classList.add('risk-high');
+          diagEl.textContent = `高衝突警訊：硬性「一人一半」導致老屋產權共有，想留屋者須自籌 ${buyoutGap.toLocaleString()} 萬現金買斷，且十年照顧付出完全被歸零，極易走向變賣祖產與手足失和。`;
+        } else if (s.strategy === 'caregiver' && buyoutGap > 0) {
+          diagEl.classList.add('risk-mid');
+          diagEl.textContent = `結構警訊：房產佔比過高（${remHouse.toLocaleString()} 萬），流動資產不足以填補孩子 B 應得份額，建議透過增加壽險配置、分期找補協議或生前換屋解決 ${buyoutGap.toLocaleString()} 萬落差。`;
+        } else if (actualReserve < 500 && totalAssets >= 2000) {
+          diagEl.classList.add('risk-mid');
+          diagEl.textContent = `老後風險提醒：目前父母退休長照預留僅 ${actualReserve.toLocaleString()} 萬。請務必優先確保父母「再活二十年」的醫療與長照現金流，別為了留房給孩子而委屈自己晚年。`;
+        } else {
+          diagEl.textContent = `和諧可行方案：父母已鎖定 ${actualReserve.toLocaleString()} 萬老後照護金，且兩位孩子分別取得適合自己人生的資產組合，買斷現金缺口為 0 萬，最有機會「錢分完了，大家還願意一起吃飯」。`;
+        }
+      }
+
+      // Legal Forced Share (特留分) check for 2 children (25% floor each)
+      if (legalEl) {
+        const minForced = Math.round(netEstate * 0.25);
+        const actualPctB = netEstate > 0 ? Math.round((sumB / netEstate) * 100) : 50;
+        if (netEstate === 0) {
+          legalEl.textContent = `可傳承淨資產為 0 萬（資產已全數預留支應父母長照與生活）。`;
+        } else if (sumB < minForced) {
+          legalEl.innerHTML = `<strong>特留分預警：</strong>孩子 B 目前實得 ${sumB.toLocaleString()} 萬（約 ${actualPctB}%），低於直系血親卑親屬法定特留分底線 ${minForced.toLocaleString()} 萬（25%）。若未取得全體同意，B 依法仍得請求特留分扣減。建議搭配生前信託或保險金調整補齊至 25% 以上。`;
+        } else {
+          legalEl.innerHTML = `<strong>符合現行民法特留分框架：</strong>雙子女法定應繼分各 50%，特留分底線為 ${minForced.toLocaleString()} 萬（25%）。目前孩子 B 實得 ${sumB.toLocaleString()} 萬（約 ${actualPctB}%），未侵害特留分，父母可合法透過遺囑指定遺產分割方法落實此配置。`;
+        }
+      }
+
+      persistState();
+    }
+
+    /* ==========================================================
+       6. CHAPTER 5: READINESS TRACKER & EXPORT
+       ========================================================== */
+    function renderChecklistUI() {
+      let doneCount = 0;
+      for (let i = 0; i < 9; i++) {
+        const checked = Boolean(APP_STATE.checklist[i]);
+        if (checked) doneCount++;
+        const box = document.getElementById('chk-' + i);
+        const wrap = document.getElementById('chk-wrap-' + i);
+        if (box) box.checked = checked;
+        if (wrap) wrap.classList.toggle('done', checked);
+      }
+
+      const pct = Math.round((doneCount / 9) * 100);
+      const circumference = 238.76;
+      const offset = circumference - (pct / 100) * circumference;
+
+      const ring = document.getElementById('tracker-ring');
+      const pctText = document.getElementById('tracker-pct-text');
+      const countLabel = document.getElementById('tracker-count-label');
+      const stageNote = document.getElementById('tracker-stage-note');
+
+      if (ring) ring.setAttribute('stroke-dashoffset', offset.toFixed(2));
+      if (pctText) pctText.textContent = pct + '%';
+      if (countLabel) countLabel.textContent = `已完成 ${doneCount} / 9 項`;
+
+      if (stageNote) {
+        if (doneCount === 0) {
+          stageNote.textContent = `尚未開始盤點——勾選右側任一對話項目作為起點。`;
+        } else if (doneCount <= 3) {
+          stageNote.textContent = `起步階段：已開始盤點現況，建議盡早安排全家坐下來對話。`;
+        } else if (doneCount <= 7) {
+          stageNote.textContent = `推進中：共識逐步建立，下一步請確認合法遺囑與金融工具補強。`;
+        } else {
+          stageNote.textContent = `高度就緒：已將愛、照顧與資產安排妥當，留住真正的「家」。`;
+        }
+      }
+
+      const memoEl = document.getElementById('family-memo');
+      if (memoEl && memoEl.value !== APP_STATE.memo) {
+        memoEl.value = APP_STATE.memo;
+      }
+    }
+
+    function toggleChecklist(idx, checked) {
+      if (idx < 0 || idx >= 9) return;
+      APP_STATE.checklist[idx] = Boolean(checked);
+      renderChecklistUI();
+      persistState();
+    }
+
+    function saveFamilyMemo(text) {
+      APP_STATE.memo = text;
+      persistState();
+    }
+
+    function resetTracker(btn) {
+      const msg = document.getElementById('tracker-feedback');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再次點擊確認重設`;
+        if (msg) msg.textContent = `請再次點擊以清除所有勾選與筆記。`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `重設追蹤紀錄`;
+      APP_STATE.checklist = [false, false, false, false, false, false, false, false, false];
+      APP_STATE.memo = ``;
+      const memoEl = document.getElementById('family-memo');
+      if (memoEl) memoEl.value = ``;
+      renderChecklistUI();
+      persistState();
+      if (msg) msg.textContent = `已重設為空白狀態。`;
+    }
+
+    function exportPlanReport() {
+      const s = APP_STATE.sim;
+      const total = s.house + s.stock + s.cash + s.ins;
+      const net = Math.max(0, total - Math.min(s.reserve, total));
+      const done = APP_STATE.checklist.filter(Boolean).length;
+      const strategyMap = {
+        equal: `硬性一人一半（各50%）`,
+        caregiver: `主要照顧者承接房子＋流動資產補足另一半`,
+        liquidate: `父母生前售屋／換屋轉流動資產配置`
+      };
+
+      const content = [
+        `【家族傳承與公平配置試算摘要】`,
+        `====================================`,
+        `一、模擬試算設定`,
+        `・房產總值：${s.house} 萬元`,
+        `・股票投資：${s.stock} 萬元`,
+        `・現金存款：${s.cash} 萬元`,
+        `・保險資產：${s.ins} 萬元`,
+        `・總資產：${total} 萬元`,
+        `・優先預留父母長照退休金：${s.reserve} 萬元`,
+        `・可傳承淨資產：${net} 萬元`,
+        `・選擇策略：${strategyMap[s.strategy] || s.strategy}`,
+        `・主要照顧者額外加權：+${s.careBonus}%`,
+        ``,
+        `二、家族對話就緒度：已完成 ${done} / 9 項`,
+        `三、家族對話備忘筆記：`,
+        APP_STATE.memo ? APP_STATE.memo : `（尚未填寫筆記）`,
+        ``,
+        `提醒：趁父母還在、意識清楚、家人還能坐下來好好講話的時候談，才是真正的留愛。`
+      ].join('\n');
+
+      const msg = document.getElementById('tracker-feedback');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'family-inheritance-plan.txt'
+        });
+        if (msg) msg.textContent = `已匯出規劃摘要檔。`;
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'family-inheritance-plan.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+        if (msg) msg.textContent = `已匯出規劃摘要檔。`;
+      }
+    }
+
+    /* ==========================================================
+       7. INITIALIZATION & SCROLL OBSERVER
+       ========================================================== */
+    function initScrollReveal() {
+      const targets = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      targets.forEach(function(el) { io.observe(el); });
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+
+      setHouseMode(APP_STATE.houseMode);
+      selectHouseHotspot(APP_STATE.houseHotspot);
+      setShoeMode(APP_STATE.shoeMode);
+      setTriangleScenario(APP_STATE.triScenario);
+      selectExplorerPattern(APP_STATE.explorerPattern);
+      syncAllSimulatorControls();
+      updateSimulator();
+      renderChecklistUI();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

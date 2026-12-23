@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="charter">
+<title>風險認知重構與資產配置戰略指南</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Charter Style Tokens */
+  --background: #f7f4ec;
+  --surface-container-low: #fffdf8;
+  --surface-container: #ece5d4;
+  --surface-container-high: #e3dac4;
+
+  --on-surface: #1c1f26;
+  --on-surface-variant: #4f5360;
+
+  --outline: #b08d57;
+  --outline-variant: #d9cfb8;
+
+  --primary: #14213d;
+  --on-primary: #f7f4ec;
+  --primary-container: #e3e6ee;
+  --on-primary-container: #14213d;
+  --secondary: #2d5a4a;
+  --tertiary: #8a6a35;
+  --error: #9b2c2c;
+  --on-error: #f7f4ec;
+
+  --data-1: #14213d;
+  --data-2: #8a6a35;
+  --data-3: #2d5a4a;
+  --data-4: #5b7aa0;
+  --data-context: #c2bba9;
+
+  --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+  --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+  --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+
+  --rounded: 0.125rem;
+  --rounded-lg: 0.125rem;
+  --rounded-full: 0.125rem;
+
+  --brass-rule: 2px solid var(--outline);
+  --hairline: 1px solid var(--outline-variant);
+  --leaf-underline: 0 1px 0 var(--outline-variant);
+
+  /* 2. Shared Tokens */
+  --positive: #2d5a4a;
+  --warning: #8a6a35;
+  --focus: #14213d;
+
+  /* Type Scale - Narrative */
+  --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.35rem);
+  --headline-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.125rem);
+  --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing Scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* Semantic / SVG diagram surface helpers derived from tokens */
+  --navy-tint-text: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+  --navy-muted-text: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+  --positive-tint: color-mix(in srgb, var(--secondary) 11%, var(--surface-container-low));
+  --error-tint: color-mix(in srgb, var(--error) 10%, var(--surface-container-low));
+  --warning-tint: color-mix(in srgb, var(--tertiary) 12%, var(--surface-container-low));
+  --navy-deep: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+  --data-1-fill: color-mix(in srgb, var(--data-1) 14%, transparent);
+  --data-2-fill: color-mix(in srgb, var(--data-2) 10%, transparent);
+  --data-3-fill: color-mix(in srgb, var(--data-3) 10%, transparent);
+  --error-fill: color-mix(in srgb, var(--error) 8%, transparent);
+}
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; padding: 0; }
+header { position: static !important; }
+
+body {
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: var(--outline);
+  text-underline-offset: 3px;
+  transition: text-decoration-thickness var(--dur-micro) var(--ease-out);
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Layout Containers */
+.page-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Navy Title Band (Charter #1) */
+.title-band {
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+  border-bottom: 3px solid var(--outline);
+}
+.title-band-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.kicker-on-navy {
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--navy-tint-text);
+  letter-spacing: 0.04em;
+  margin: 0 0 var(--space-sm) 0;
+}
+.title-band h1 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  color: var(--on-primary);
+  margin: 0 0 var(--space-md) 0;
+  max-width: 24ch;
+  border-bottom: 1px solid var(--outline);
+  padding-bottom: var(--space-md);
+}
+.title-band .lede {
+  color: var(--navy-muted-text);
+  font-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.15rem);
+  max-width: 65ch;
+  margin: 0 0 var(--space-lg) 0;
+  line-height: 1.65;
+}
+
+/* Top Navigation / Quick Anchor Strip */
+.charter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+  align-items: center;
+  padding-top: var(--space-sm);
+}
+.charter-nav-link {
+  color: var(--on-primary);
+  text-decoration: none;
+  font-size: var(--label-size);
+  font-weight: 500;
+  padding: var(--space-xs) 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.charter-nav-link:hover,
+.charter-nav-link.is-active {
+  color: var(--navy-tint-text);
+  border-bottom-color: var(--outline);
+}
+
+/* Statement Figure Row */
+.figures-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+.figure-card {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.figure-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs) 0;
+}
+.figure-value {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: clamp(1.45rem, 1.25rem + 0.8vw, 1.95rem);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--on-surface);
+  margin: 0;
+}
+.figure-delta {
+  color: var(--tertiary);
+  font-weight: 600;
+  font-size: var(--label-size);
+  margin-top: var(--space-xs);
+}
+.figure-delta.is-positive {
+  color: var(--secondary);
+}
+.figure-delta.is-negative {
+  color: var(--error);
+}
+
+/* Status Tracker Banner */
+.progress-bar-panel {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-2xl);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+.progress-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.progress-title {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--primary);
+}
+.progress-track {
+  width: min(340px, 100%);
+  height: 8px;
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--secondary);
+  width: 0%;
+  transition: width var(--dur-short) var(--ease-out);
+}
+.progress-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Tags (Squared Stamp, Charter Style) */
+.charter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border: 1px solid var(--outline);
+  background: transparent;
+  color: var(--tertiary);
+  font-size: var(--label-size);
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--rounded);
+}
+.charter-tag.is-done {
+  background: var(--positive-tint);
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+/* Sections & Headings */
+.chapter {
+  margin-bottom: var(--space-3xl);
+}
+.section-head {
+  border-top: var(--brass-rule);
+  padding-top: var(--space-md);
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.section-index {
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--tertiary);
+  margin: 0 0 var(--space-xs) 0;
+  display: block;
+}
+.section-head h2 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--headline-size);
+  line-height: 1.2;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs) 0;
+}
+.section-lede {
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: 0;
+}
+
+h3.subhead {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.3;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.prose {
+  max-width: 65ch;
+  margin: 0 0 var(--space-md) 0;
+}
+
+/* Asymmetric Split Grids */
+.split-asymmetric {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.split-wide-right {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .split-asymmetric,
+  .split-wide-right {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Panels & Interactive Visual Containers */
+.visual-panel {
+  container-type: inline-size;
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  border-right: var(--hairline);
+  border-bottom: var(--hairline);
+  border-left: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+@container (max-width: 480px) {
+  .visual-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.visual-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--hairline);
+}
+.visual-caption {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: var(--space-sm) 0 0 0;
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--rounded);
+  font-weight: 500;
+  font-size: var(--label-size);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover {
+  background: var(--navy-deep);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-secondary:hover {
+  background: var(--primary-container);
+}
+.btn-secondary.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-cream {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border-color: var(--outline-variant);
+}
+.btn-cream:hover {
+  background: var(--surface-container-high);
+}
+.btn-cream.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-danger-outline {
+  background: transparent;
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn-danger-outline:hover {
+  background: var(--error-tint);
+}
+
+/* Interactive SVG Styles */
+.interactive-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+.svg-node {
+  cursor: pointer;
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.svg-node:hover {
+  opacity: 0.92;
+}
+.svg-node:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Quote & Penetration Callout */
+.script-callout {
+  background: var(--surface-container);
+  border-left: 3px solid var(--outline);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+  margin: var(--space-md) 0;
+}
+.script-callout-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--tertiary);
+  margin: 0 0 var(--space-xs) 0;
+}
+.script-callout blockquote {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  line-height: 1.5;
+  color: var(--on-surface);
+}
+
+/* Detail Inspector Card */
+.inspector-card {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+  padding: var(--space-lg);
+  border-radius: var(--rounded);
+}
+.inspector-meta {
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  margin: 0 0 var(--space-xs) 0;
+}
+.inspector-list {
+  margin: var(--space-sm) 0 0 0;
+  padding-left: 1.2rem;
+}
+.inspector-list li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Tables (Charter Style) */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  box-shadow: var(--leaf-underline);
+}
+table.charter-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+table.charter-table thead th {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 600;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--brass-rule);
+}
+table.charter-table tbody td {
+  padding: var(--space-md);
+  border-bottom: var(--hairline);
+  vertical-align: top;
+  font-size: 0.95rem;
+}
+table.charter-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.num-col {
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-family: var(--font-mono);
+}
+
+/* Interactive Matrix (2x2 Taoist Screening) */
+.matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+@media (max-width: 640px) {
+  .matrix-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.matrix-cell {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-top: 2px solid var(--outline-variant);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.matrix-cell:hover {
+  background: var(--surface-container);
+}
+.matrix-cell.is-selected {
+  border-top: var(--brass-rule);
+  border-color: var(--primary);
+  background: var(--primary-container);
+}
+.matrix-cell-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs) 0;
+}
+.matrix-cell-sub {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+/* Calculator & Diagnostic Workbench */
+.workbench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .workbench-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.control-group {
+  margin-bottom: var(--space-md);
+}
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+  margin-bottom: var(--space-xs);
+}
+.control-unit {
+  font-family: var(--font-mono);
+  color: var(--on-surface-variant);
+  font-weight: 400;
+}
+.dual-input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 108px;
+  gap: var(--space-sm);
+  align-items: center;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+  min-height: 44px;
+}
+input[type="number"],
+input[type="text"],
+select,
+textarea {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: 0.5rem 0.65rem;
+  color: var(--on-surface);
+  min-height: 44px;
+  font-variant-numeric: tabular-nums;
+}
+input[type="number"]:focus,
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* Chart Container */
+.chart-box {
+  position: relative;
+  min-height: 350px;
+  width: 100%;
+}
+
+/* 3-Stage Diagnostic Checklist */
+.stage-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+@media (max-width: 640px) {
+  .stage-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+.stage-btn {
+  background: var(--surface-container);
+  border: var(--hairline);
+  border-top: 2px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+  cursor: pointer;
+  min-height: 56px;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.stage-btn:hover {
+  background: var(--surface-container-high);
+}
+.stage-btn.is-active {
+  background: var(--surface-container-low);
+  border-top: var(--brass-rule);
+  border-color: var(--primary);
+}
+.stage-btn-num {
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  display: block;
+}
+.stage-btn-name {
+  font-weight: 700;
+  color: var(--on-surface);
+  font-size: 0.95rem;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: var(--hairline);
+  cursor: pointer;
+}
+.checklist-item:last-child {
+  border-bottom: none;
+}
+.checklist-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Allocation Meter */
+.alloc-bar {
+  display: flex;
+  height: 18px;
+  border-radius: var(--rounded);
+  overflow: hidden;
+  border: var(--hairline);
+  margin: var(--space-sm) 0;
+  background: var(--surface-container);
+}
+.alloc-seg-1 { background: var(--data-1); }
+.alloc-seg-2 { background: var(--data-2); }
+.alloc-seg-3 { background: var(--data-3); }
+.alloc-seg-4 { background: var(--data-4); }
+
+.status-banner {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: var(--label-size);
+  font-weight: 600;
+  margin-top: var(--space-sm);
+}
+.status-banner.is-optimal {
+  background: var(--positive-tint);
+  color: var(--secondary);
+  border-left: 3px solid var(--secondary);
+}
+.status-banner.is-warning {
+  background: var(--warning-tint);
+  color: var(--tertiary);
+  border-left: 3px solid var(--tertiary);
+}
+.status-banner.is-error {
+  background: var(--error-tint);
+  color: var(--error);
+  border-left: 3px solid var(--error);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer / Sources */
+.charter-footer {
+  border-top: var(--brass-rule);
+  padding-top: var(--space-lg);
+  margin-top: var(--space-2xl);
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+}
+
+/* Mobile Breakpoint */
+@media (max-width: 640px) {
+  .page-grid { grid-template-columns: 1fr; }
+  .title-band { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+  .page-wrap { padding: var(--space-lg) var(--space-md) var(--space-2xl); }
+  .visual-panel { padding: var(--space-md); }
+  .dual-input-row { grid-template-columns: minmax(0, 1fr) 88px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="title-band">
+  <div class="title-band-inner">
+    <p class="kicker-on-navy">CHARTER OF RISK REFRAMING &amp; WEALTH ARCHITECTURE · 風險重構與資產配置指南</p>
+    <h1>「我不要聽保險！」背後的真實心理與多工具配置策略</h1>
+    <p class="lede">人們下意識排斥的從來不是金融工具本身，而是隱藏在背後、從不預告的風險焦慮。本互動指南透過視覺圖解、策略資訊主頁與情境試算儀，完整拆解「人 &gt; 錢 &gt; 物」的黃金排序邏輯，以及從人身保障平滑轉向「錢的保險」與資產挪移的實務架構。</p>
+    <nav class="charter-nav" aria-label="章節導覽">
+      <a class="charter-nav-link is-active" href="#chapter-1">01 心理防線與兩條路徑</a>
+      <a class="charter-nav-link" href="#chapter-2">02 人 &gt; 錢 &gt; 物 架構</a>
+      <a class="charter-nav-link" href="#chapter-3">03 資訊主頁與安全區轉移</a>
+      <a class="charter-nav-link" href="#chapter-4">04 情境試算與三階段診斷</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-wrap">
+
+  <!-- Headline Statement Figures -->
+  <section class="figures-row" aria-label="核心策略摘要">
+    <div class="figure-card">
+      <p class="figure-label">風險來襲時的戰略抉擇</p>
+      <p class="figure-value">2 條唯一路徑</p>
+      <p class="figure-delta">自己扛下代價 vs. 制度轉移風險</p>
+    </div>
+    <div class="figure-card">
+      <p class="figure-label">不可逆之風險優先序</p>
+      <p class="figure-value">人 &gt; 錢 &gt; 物</p>
+      <p class="figure-delta is-positive">人在、能力在，修復與重來才有機會</p>
+    </div>
+    <div class="figure-card">
+      <p class="figure-label">顧問實務診斷流程</p>
+      <p class="figure-value">3 階段全貌透視</p>
+      <p class="figure-delta">底盤盤點 → 認知評估 → 多工具最優解</p>
+    </div>
+  </section>
+
+  <!-- Interactive Exploration Progress & Persistence Bar -->
+  <section class="progress-bar-panel" aria-label="互動探索進度與紀錄">
+    <div class="progress-meta">
+      <span class="progress-title" id="progress-label">互動探索完成度：0 / 4 核心模組（狀態自動儲存）</span>
+      <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+    <div class="progress-steps">
+      <span class="charter-tag" id="tag-m1">01 防衛冰山透視</span>
+      <span class="charter-tag" id="tag-m2">02 風險壓力測試</span>
+      <span class="charter-tag" id="tag-m3">03 安全區與客群篩選</span>
+      <span class="charter-tag" id="tag-m4">04 試算與診斷紀錄</span>
+    </div>
+  </section>
+
+  <!-- CHAPTER 1 -->
+  <section id="chapter-1" class="chapter reveal">
+    <div class="section-head">
+      <span class="section-index">SECTION 01 · 心理防護反射解構</span>
+      <h2>你真正討厭的不是保險，而是不願直面的焦慮風險</h2>
+      <p class="section-lede">「我不喜歡保險」是一種典型的心理防護反射（De-escalation Mechanism）——源於逃避痛苦的本能，而非理性的財務評估。</p>
+    </div>
+
+    <div class="split-asymmetric">
+      <!-- Interactive SVG #1: Iceberg of Resistance -->
+      <div class="visual-panel">
+        <div class="visual-toolbar">
+          <strong style="font-size: var(--label-size); color: var(--primary);">互動圖解 01 · 心理防衛冰山與風險透視鏡</strong>
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary is-active" id="btn-iceberg-surface" onclick="setIcebergMode('surface')">表層抗拒視角</button>
+            <button type="button" class="btn btn-secondary" id="btn-iceberg-xray" onclick="setIcebergMode('xray')">風險實相透視</button>
+          </div>
+        </div>
+
+        <svg class="interactive-svg" viewBox="0 0 640 410" role="img" aria-label="心理防衛冰山互動圖解">
+          <!-- Sky & Cream Upper Half -->
+          <rect x="0" y="0" width="640" height="165" fill="var(--surface-container-low)"/>
+          <!-- Deep Navy Underwater Half -->
+          <rect x="0" y="165" width="640" height="245" fill="var(--primary)"/>
+          <!-- Waterline Brass Rule -->
+          <line x1="0" y1="165" x2="640" y2="165" stroke="var(--outline)" stroke-width="2.5"/>
+          <text x="16" y="155" fill="var(--tertiary)" font-size="11" font-weight="700" font-family="var(--font-mono)">WATERLINE · 語言防線與真實焦慮的分界</text>
+
+          <!-- Surface Shield / Iceberg Tip -->
+          <g class="svg-node" id="node-shield" tabindex="0" onclick="inspectIceberg('shield')" onkeydown="handleSvgKey(event, 'shield')">
+            <polygon points="320,24 448,165 192,165" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2"/>
+            <polygon points="320,38 395,128 245,128" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="320" y="88" text-anchor="middle" fill="var(--primary)" font-size="15" font-weight="700" font-family="var(--font-headline)">「我不要聽保險！」</text>
+            <text x="320" y="112" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-family="var(--font-body)">心理防護反射：下意識拒斥</text>
+            <text x="320" y="148" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-weight="600">點擊檢視表層防衛機制</text>
+          </g>
+
+          <!-- Underwater Iceberg Mass -->
+          <polygon id="iceberg-submerged" points="192,165 448,165 535,285 450,388 185,388 105,275" fill="var(--navy-deep)" stroke="var(--outline)" stroke-width="1.5" opacity="0.92"/>
+
+          <!-- 4 Underwater Risk Nodes -->
+          <g class="svg-node" id="node-disease" tabindex="0" onclick="inspectIceberg('disease')" onkeydown="handleSvgKey(event, 'disease')">
+            <rect x="135" y="196" width="168" height="66" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="149" y="220" fill="var(--primary)" font-size="13" font-weight="700">01 突發疾病與失能</text>
+            <text x="149" y="242" fill="var(--on-surface-variant)" font-size="11.5">從不預告的身體停擺</text>
+          </g>
+
+          <g class="svg-node" id="node-accident" tabindex="0" onclick="inspectIceberg('accident')" onkeydown="handleSvgKey(event, 'accident')">
+            <rect x="337" y="196" width="168" height="66" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="351" y="220" fill="var(--primary)" font-size="13" font-weight="700">02 意外突襲與重創</text>
+            <text x="351" y="242" fill="var(--on-surface-variant)" font-size="11.5">打破日常軌道的無常</text>
+          </g>
+
+          <g class="svg-node" id="node-income" tabindex="0" onclick="inspectIceberg('income')" onkeydown="handleSvgKey(event, 'income')">
+            <rect x="135" y="294" width="168" height="66" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="149" y="318" fill="var(--primary)" font-size="13" font-weight="700">03 家庭收入突然中斷</text>
+            <text x="149" y="340" fill="var(--on-surface-variant)" font-size="11.5">支出持續但現金流歸零</text>
+          </g>
+
+          <g class="svg-node" id="node-family" tabindex="0" onclick="inspectIceberg('family')" onkeydown="handleSvgKey(event, 'family')">
+            <rect x="337" y="294" width="168" height="66" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="351" y="318" fill="var(--primary)" font-size="13" font-weight="700">04 家人遭遇不測</text>
+            <text x="351" y="340" fill="var(--on-surface-variant)" font-size="11.5">最讓人感到無力的情境</text>
+          </g>
+
+          <!-- X-Ray Connector Lines (toggled via JS) -->
+          <g id="iceberg-xray-overlay" opacity="0.25">
+            <line x1="320" y1="128" x2="219" y2="196" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="320" y1="128" x2="421" y2="196" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="219" y1="262" x2="219" y2="294" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="421" y1="262" x2="421" y2="294" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          </g>
+        </svg>
+        <p class="visual-caption">操作提示：點擊冰山上層或水下任一風險節點，或切換「風險實相透視」檢視防衛機制背後的真實成因。</p>
+      </div>
+
+      <!-- Inspector + Penetration Script -->
+      <div>
+        <div class="inspector-card" id="iceberg-inspector">
+          <p class="inspector-meta" id="iceberg-meta">NODE INSPECTION · 表層防衛反射</p>
+          <h3 class="subhead" id="iceberg-title">「我不要聽保險！」的心理防護機制</h3>
+          <p class="prose" id="iceberg-desc">這句話幾乎是許多人下意識的反射動作。在溝通心理學上，這屬於「心理防護反射」——並非源於理性的財務評估，而是人類逃避痛苦與威脅的本能。然而，風險並不會因為不談、不想就自動消失。</p>
+          <ul class="inspector-list" id="iceberg-points">
+            <li>真正讓人反感的不是保險這個金融工具，而是背後那個令人焦慮不安的「風險」。</li>
+            <li>頂尖顧問不直接在商品層面硬性辯駁，而是將對話軸線從「工具推銷」轉化為「直面風險」。</li>
+          </ul>
+        </div>
+
+        <div class="script-callout">
+          <p class="script-callout-label">實戰穿透性反問話術</p>
+          <blockquote>「您真正討厭的是保險這項工具，還是背後那些令人無法承受的風險？風險不會因為我們不談就自動消失；當風暴襲來時，我們該如何招架？」</blockquote>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-section: Two Paths Visual + Structured Table -->
+    <div style="margin-top: var(--space-2xl);">
+      <h3 class="subhead">當風暴來襲時，你面前只有兩條唯一路徑</h3>
+      <p class="prose">既然風險無法迴避，決策的本質就不再是「買不買保險」，而是「如何承擔代價」。點擊下方互動路徑圖，比較兩條路徑對個人財務與生命能量的截然不同影響。</p>
+
+      <div class="split-wide-right" style="margin-top: var(--space-md);">
+        <!-- Interactive SVG #2: Storm Fork Diagram -->
+        <div class="visual-panel">
+          <div class="visual-toolbar">
+            <strong style="font-size: var(--label-size); color: var(--primary);">互動圖解 02 · 風險衝擊分流圖</strong>
+            <div class="btn-group">
+              <button type="button" class="btn btn-cream is-active" id="btn-path-absorb" onclick="selectRiskPath('absorb')">路徑一：自己承擔</button>
+              <button type="button" class="btn btn-cream" id="btn-path-transfer" onclick="selectRiskPath('transfer')">路徑二：轉移風險</button>
+            </div>
+          </div>
+
+          <svg class="interactive-svg" viewBox="0 0 520 330" role="img" aria-label="自己承擔與轉移風險路徑分流圖">
+            <rect x="0" y="0" width="520" height="330" fill="var(--surface-container-low)"/>
+            <!-- Shock Source -->
+            <rect x="180" y="16" width="160" height="46" rx="2" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="260" y="38" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700">不可預期風險衝擊</text>
+            <text x="260" y="54" text-anchor="middle" fill="var(--navy-tint-text)" font-size="10.5">突然襲來、從不預告</text>
+
+            <!-- Fork Arrows -->
+            <path d="M 225 62 L 130 120" stroke="var(--error)" stroke-width="2.5" fill="none" id="arrow-absorb"/>
+            <path d="M 295 62 L 390 120" stroke="var(--secondary)" stroke-width="2.5" fill="none" id="arrow-transfer"/>
+
+            <!-- Left Box: Self-Absorb -->
+            <g class="svg-node" tabindex="0" onclick="selectRiskPath('absorb')" onkeydown="handlePathKey(event, 'absorb')">
+              <rect id="box-absorb" x="24" y="122" width="212" height="182" rx="2" fill="var(--error-tint)" stroke="var(--error)" stroke-width="2"/>
+              <text x="40" y="148" fill="var(--error)" font-size="14" font-weight="700">路徑一：自己承擔</text>
+              <line x1="40" y1="158" x2="220" y2="158" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="40" y="182" fill="var(--on-surface)" font-size="12">1. 花自己的錢（消耗積蓄）</text>
+              <text x="40" y="206" fill="var(--on-surface)" font-size="12">2. 用自己的時間（資源折損）</text>
+              <text x="40" y="230" fill="var(--on-surface)" font-size="12">3. 扛自己的痛苦（獨自面對）</text>
+              <rect x="40" y="250" width="180" height="36" rx="2" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="1"/>
+              <text x="130" y="272" text-anchor="middle" fill="var(--error)" font-size="11.5" font-weight="700">結果：無防備承受財務毀滅</text>
+            </g>
+
+            <!-- Right Box: Risk Transfer -->
+            <g class="svg-node" tabindex="0" onclick="selectRiskPath('transfer')" onkeydown="handlePathKey(event, 'transfer')">
+              <rect id="box-transfer" x="284" y="122" width="212" height="182" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="300" y="148" fill="var(--secondary)" font-size="14" font-weight="700">路徑二：轉移風險</text>
+              <line x1="300" y1="158" x2="480" y2="158" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="300" y="182" fill="var(--on-surface)" font-size="12">1. 以小錢換取制度性對沖</text>
+              <text x="300" y="206" fill="var(--on-surface)" font-size="12">2. 關鍵時刻由工具出面扛下</text>
+              <text x="300" y="230" fill="var(--on-surface)" font-size="12">3. 保留核心資產與生活秩序</text>
+              <rect x="300" y="250" width="180" height="36" rx="2" fill="var(--positive-tint)" stroke="var(--secondary)" stroke-width="1"/>
+              <text x="390" y="272" text-anchor="middle" fill="var(--secondary)" font-size="11.5" font-weight="700">結果：槓桿智慧保全資產</text>
+            </g>
+          </svg>
+          <p class="visual-caption" id="path-caption">目前檢視：路徑一「自己承擔風險」——所有醫療、照護與收入斷裂成本由自身積蓄硬扛。</p>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="table-wrap">
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th style="width: 22%;">評估面向</th>
+                <th style="width: 39%;">路徑一：自己承擔風險</th>
+                <th style="width: 39%;">路徑二：轉移風險（保險工具）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-cost">
+                <td><strong>代價付出方式</strong></td>
+                <td>花自己的錢消耗積蓄、用自己的時間折損精力、獨自扛下所有痛苦與人生衝擊。</td>
+                <td>透過制度或金融對沖工具，在關鍵時刻替你出面、替你扛下龐大的經濟代價。</td>
+              </tr>
+              <tr id="row-nature">
+                <td><strong>本質定位</strong></td>
+                <td>無防備地獨自面對不可預期的損害與財務毀滅。</td>
+                <td>未雨綢繆的槓桿智慧，用確定性的小錢為未來鋪一條退路。</td>
+              </tr>
+              <tr id="row-myth">
+                <td><strong>認知誤區澄清</strong></td>
+                <td>誤以為「不買保險就省下錢」，實則將未知的巨額風險全數留給自己。</td>
+                <td>保險並非「恐嚇行銷」或「單純花錢」，而是面對風險時最實用的解決方案之一。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section id="chapter-2" class="chapter reveal">
+    <div class="section-head">
+      <span class="section-index">SECTION 02 · 三大風險面向與黃金排序</span>
+      <h2>「人 &gt; 錢 &gt; 物」：為何人身風險永遠是最優先的戰略基座？</h2>
+      <p class="section-lede">人生面臨的威脅可歸納為人、錢、物三大維度。只要具備基本理性邏輯，幾乎所有人都會得出同一個排序答案。</p>
+    </div>
+
+    <div class="split-asymmetric">
+      <!-- Interactive SVG #3: Risk Architecture Pyramid & Failure Cascade -->
+      <div class="visual-panel">
+        <div class="visual-toolbar">
+          <strong style="font-size: var(--label-size); color: var(--primary);">互動圖解 03 · 風險承重金字塔與骨牌壓力測試</strong>
+          <div class="btn-group">
+            <button type="button" class="btn btn-cream is-active" id="btn-cascade-normal" onclick="setCascadeMode('normal')">穩固承重狀態</button>
+            <button type="button" class="btn btn-danger-outline" id="btn-cascade-fail" onclick="setCascadeMode('collapse')">模擬「人」失效衝擊</button>
+          </div>
+        </div>
+
+        <svg class="interactive-svg" viewBox="0 0 600 390" role="img" aria-label="人錢物風險優先順序金字塔">
+          <rect x="0" y="0" width="600" height="390" fill="var(--surface-container-low)"/>
+
+          <!-- Tier 3: Property (Top small apex) -->
+          <g class="svg-node" tabindex="0" onclick="selectTier('property')" onkeydown="handleTierKey(event, 'property')">
+            <polygon id="tier-poly-property" points="300,32 405,126 195,126" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="2"/>
+            <text x="300" y="88" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700">03 物的風險</text>
+            <text x="300" y="108" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">車損・火災・財產毀損</text>
+          </g>
+
+          <!-- Tier 2: Money (Middle load-bearing block) -->
+          <g class="svg-node" tabindex="0" onclick="selectTier('money')" onkeydown="handleTierKey(event, 'money')">
+            <polygon id="tier-poly-money" points="182,138 418,138 475,232 125,232" fill="var(--surface-container-high)" stroke="var(--outline-variant)" stroke-width="2"/>
+            <text x="300" y="178" text-anchor="middle" fill="var(--on-surface)" font-size="15" font-weight="700">02 錢的風險</text>
+            <text x="300" y="202" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12">收入中斷・龐大醫療支出・長期照護費用</text>
+          </g>
+
+          <!-- Tier 1: People (Foundation base) -->
+          <g class="svg-node" tabindex="0" onclick="selectTier('people')" onkeydown="handleTierKey(event, 'people')">
+            <polygon id="tier-poly-people" points="112,244 488,244 552,344 48,344" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="300" y="288" text-anchor="middle" fill="var(--on-primary)" font-size="17" font-weight="700">01 人的風險（絕對優先基座）</text>
+            <text x="300" y="314" text-anchor="middle" fill="var(--navy-tint-text)" font-size="12.5">生病・受傷・失能・死亡 —— 一切價值的生產力源頭</text>
+          </g>
+
+          <!-- Cascade Warning Overlay (visible in collapse mode) -->
+          <g id="cascade-overlay" opacity="0">
+            <line x1="65" y1="358" x2="535" y2="358" stroke="var(--error)" stroke-width="3" stroke-dasharray="6 4"/>
+            <text x="300" y="376" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">基座崩塌警示：人若沒了或失能，上層的錢與物再多皆失去意義</text>
+          </g>
+        </svg>
+        <p class="visual-caption">操作提示：點擊金字塔任一層級檢視細節，或按下「模擬『人』失效衝擊」觀察為何無法將順序倒置。</p>
+      </div>
+
+      <!-- Tier Details Panel -->
+      <div>
+        <div class="inspector-card" id="tier-inspector">
+          <p class="inspector-meta" id="tier-meta">PRIORITY 01 · 黃金排序首選</p>
+          <h3 class="subhead" id="tier-title">人的風險：保障人本身的不可替代性</h3>
+          <p class="prose" id="tier-desc">包含生病、受傷、失能以及死亡等直接衝擊生命健康與勞動力本體的情境。人是一切財富與物質資產的根基：如果人不在了或機能喪失，錢和物再多都沒有運作意義；相反地，只要人還在、能力還在，賺錢、修復與重頭再來的機會就永遠存在。</p>
+          <ul class="inspector-list" id="tier-points">
+            <li><strong>核心戰略任務</strong>：轉移風險時，首要即是處理「人的風險」，這正是保險最核心的本質。</li>
+            <li><strong>工具定位澄清</strong>：保險的功能不是讓你「花錢」，而是用可控的小錢，為不可預期的巨大風險鋪設確定性的退路。</li>
+          </ul>
+        </div>
+
+        <div class="figure-card" style="margin-top: var(--space-lg);">
+          <p class="figure-label">理性排序推論驗證</p>
+          <p class="figure-value" style="font-size: 1.35rem;">能力尚存 ＝ 修復與重建永遠可行</p>
+          <p class="figure-delta is-positive">先守住「人的生產力」，才能再談「錢的放大」與「物的保全」</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3: INFO HUB / PATTERN EXPLORER -->
+  <section id="chapter-3" class="chapter reveal">
+    <div class="section-head">
+      <span class="section-index">SECTION 03 · 策略資訊主頁與模式探索</span>
+      <h2>心理安全區域轉移：從「人身忌諱」切換至「錢的保險」</h2>
+      <p class="section-lede">實務溝通中若一味硬推生死與失能話題，即便出於好意也易遭致白眼。高階顧問善用心理安全區域轉移與道家隨緣心態，將有限資源留給值得深耕的對象。</p>
+    </div>
+
+    <!-- Interactive SVG #4: Safety Zone Shift Dual Track -->
+    <div class="visual-panel" style="margin-bottom: var(--space-xl);">
+      <div class="visual-toolbar">
+        <strong style="font-size: var(--label-size); color: var(--primary);">互動圖解 04 · 雙軌溝通路徑與心理安全區轉移</strong>
+        <div class="btn-group">
+          <button type="button" class="btn btn-cream is-active" id="btn-track-direct" onclick="selectCommTrack('direct')">傳統硬推人身路徑（高阻力）</button>
+          <button type="button" class="btn btn-cream" id="btn-track-shift" onclick="selectCommTrack('shift')">安全區轉移路徑（錢的保險）</button>
+        </div>
+      </div>
+
+      <svg class="interactive-svg" viewBox="0 0 820 250" role="img" aria-label="雙軌溝通路徑與心理安全區域轉移圖">
+        <rect x="0" y="0" width="820" height="250" fill="var(--surface-container-low)"/>
+
+        <!-- Origin Node -->
+        <rect x="20" y="88" width="140" height="74" rx="2" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="90" y="120" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700">對話開端</text>
+        <text x="90" y="142" text-anchor="middle" fill="var(--navy-tint-text)" font-size="11.5">風險認知重構</text>
+
+        <!-- Upper Track: Direct Life/Death Push (Wall) -->
+        <path id="svg-track-direct" d="M 160 110 C 230 62, 290 54, 355 54" stroke="var(--error)" stroke-width="3" fill="none"/>
+        <rect x="355" y="22" width="195" height="64" rx="2" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1.5"/>
+        <text x="452" y="48" text-anchor="middle" fill="var(--error)" font-size="13" font-weight="700">直接硬談生死與失能</text>
+        <text x="452" y="68" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">觸發心理忌諱與不明所以的白眼</text>
+
+        <!-- Wall -->
+        <line x1="568" y1="20" x2="568" y2="90" stroke="var(--error)" stroke-width="4"/>
+        <rect x="584" y="28" width="212" height="52" rx="2" fill="var(--surface-container)" stroke="var(--error)" stroke-width="1"/>
+        <text x="690" y="51" text-anchor="middle" fill="var(--error)" font-size="12.5" font-weight="700">對話中斷：抗拒高牆</text>
+        <text x="690" y="69" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">耗損戰略資源與信任</text>
+
+        <!-- Lower Track: Safety Zone Shift -->
+        <path id="svg-track-shift" d="M 160 140 C 230 192, 290 196, 355 196" stroke="var(--secondary)" stroke-width="3" fill="none"/>
+        <rect x="355" y="162" width="205" height="68" rx="2" fill="var(--positive-tint)" stroke="var(--secondary)" stroke-width="1.5"/>
+        <text x="457" y="188" text-anchor="middle" fill="var(--secondary)" font-size="13" font-weight="700">切換切入點：聊「錢的保險」</text>
+        <text x="457" y="208" text-anchor="middle" fill="var(--on-surface)" font-size="11.5">保護既有財富・放大資產・提早退休</text>
+
+        <line x1="560" y1="196" x2="594" y2="196" stroke="var(--secondary)" stroke-width="2.5"/>
+        <rect x="594" y="156" width="206" height="80" rx="2" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="697" y="184" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700">形成人身風險的變通後盾</text>
+        <text x="697" y="205" text-anchor="middle" fill="var(--navy-tint-text)" font-size="11.5">當錢增長至足夠規模，</text>
+        <text x="697" y="222" text-anchor="middle" fill="var(--navy-tint-text)" font-size="11.5">流動資產本身即為終極防護網</text>
+      </svg>
+      <p class="visual-caption" id="comm-track-desc">傳統硬推路徑：即使出於一片好意，直接談生死失能極易引發客戶防衛，反而讓專業建議失去著力點。</p>
+    </div>
+
+    <!-- Info Hub: 2-Column Data & Strategy Explorer -->
+    <div class="split-asymmetric">
+      <!-- Left: Radar Chart Comparing 3 Advisory Patterns -->
+      <div class="visual-panel">
+        <div class="visual-toolbar">
+          <strong style="font-size: var(--label-size); color: var(--primary);">策略模式探索 · 三種溝通與配置模式維度評估</strong>
+        </div>
+        <div class="chart-box" style="min-height: 360px;">
+          <canvas id="strategyRadarChart"></canvas>
+        </div>
+        <p class="visual-caption">依據來源策略方案之質性評估維度建模：比較「單一商品蠻幹推銷」、「硬談人身保障」與「安全區轉移＋多工具最優解」在實務溝通中的結構性差異。</p>
+      </div>
+
+      <!-- Right: 4 Pillars of Money's Insurance + Taoist Screening Matrix -->
+      <div>
+        <h3 class="subhead">「錢的保險」四大戰略價值</h3>
+        <div class="figures-row" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin-bottom: var(--space-lg);">
+          <div class="figure-card">
+            <p class="figure-label">01 資產防禦</p>
+            <p class="figure-value" style="font-size: 1.15rem;">保護已獲取財富</p>
+            <p class="figure-delta">避免突發事件導致破口</p>
+          </div>
+          <div class="figure-card">
+            <p class="figure-label">02 複利加速</p>
+            <p class="figure-value" style="font-size: 1.15rem;">利用工具放大資產</p>
+            <p class="figure-delta is-positive">提早實現安逸退休生活</p>
+          </div>
+          <div class="figure-card">
+            <p class="figure-label">03 心理落定</p>
+            <p class="figure-value" style="font-size: 1.15rem;">懸著的心得以寬慰</p>
+            <p class="figure-delta">消除未來現金流焦慮</p>
+          </div>
+          <div class="figure-card">
+            <p class="figure-label">04 變通後盾</p>
+            <p class="figure-value" style="font-size: 1.15rem;">替代人身風險解決方案</p>
+            <p class="figure-delta is-positive">資產夠大即可自給自足</p>
+          </div>
+        </div>
+
+        <h3 class="subhead">道家隨緣與客群篩選互動矩陣</h3>
+        <p style="font-size: var(--label-size); color: var(--on-surface-variant); margin: 0 0 var(--space-sm) 0;">「幫助他人，隨意就好——並不是所有人都值得被幫助。」點擊下方象限檢視對應戰略態度：</p>
+        <div class="matrix-grid">
+          <button type="button" class="matrix-cell is-selected" id="cell-q1" onclick="selectQuadrant('q1')">
+            <div>
+              <p class="matrix-cell-title">高認知 × 高開放度</p>
+              <p class="matrix-cell-sub">理性能量者・優質核心客群</p>
+            </div>
+            <span class="charter-tag is-done">投入深度配置</span>
+          </button>
+          <button type="button" class="matrix-cell" id="cell-q2" onclick="selectQuadrant('q2')">
+            <div>
+              <p class="matrix-cell-title">低認知 × 高開放度</p>
+              <p class="matrix-cell-sub">願聽建議・需建立風險排序</p>
+            </div>
+            <span class="charter-tag">優先導正觀念</span>
+          </button>
+          <button type="button" class="matrix-cell" id="cell-q3" onclick="selectQuadrant('q3')">
+            <div>
+              <p class="matrix-cell-title">高認知 × 抗拒推銷</p>
+              <p class="matrix-cell-sub">反感話術・重視資產效率</p>
+            </div>
+            <span class="charter-tag">安全區切入</span>
+          </button>
+          <button type="button" class="matrix-cell" id="cell-q4" onclick="selectQuadrant('q4')">
+            <div>
+              <p class="matrix-cell-title">低認知 × 強烈固執</p>
+              <p class="matrix-cell-sub">拒絕理智溝通・屢遭白眼</p>
+            </div>
+            <span class="charter-tag">隨緣不強求</span>
+          </button>
+        </div>
+        <div class="inspector-card" style="margin-top: var(--space-md);" id="quadrant-detail">
+          <p class="inspector-meta" id="quadrant-meta">QUADRANT 01 · 優質客群篩選建議</p>
+          <p style="margin: 0;" id="quadrant-text">此類客戶理解風險對沖與複利邏輯，值得投入高度心智資本，直接進入三階段身家透視與跨領域多工具挪移配置，制定專屬「最優解」。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4: INTERACTIVE CALCULATOR & 3-STAGE DIAGNOSTIC TRACKER -->
+  <section id="chapter-4" class="chapter reveal">
+    <div class="section-head">
+      <span class="section-index">SECTION 04 · 實務試算與三階段診斷追蹤器</span>
+      <h2>風險衝擊模擬計算機與多工具資產挪移工作台</h2>
+      <p class="section-lede">輸入或選取情境參數，即時測試「自己承擔風險」與「轉移並放大資產」的 15 年財務軌跡差異；並透過三階段身家診斷追蹤表，調配避免「省腦蠻幹推銷」的多元工具組合。</p>
+    </div>
+
+    <!-- Part A: Scenario Simulator -->
+    <div class="visual-panel" style="margin-bottom: var(--space-2xl);">
+      <div class="visual-toolbar">
+        <strong style="font-size: var(--label-size); color: var(--primary);">情境模擬器 A · 承擔風險 vs. 轉移與放大資產 15 年軌跡試算</strong>
+        <div class="btn-group">
+          <button type="button" class="btn btn-cream" id="preset-single" onclick="applyPreset('single')">情境一：單身衝刺族</button>
+          <button type="button" class="btn btn-cream is-active" id="preset-sandwich" onclick="applyPreset('sandwich')">情境二：三明治家庭</button>
+          <button type="button" class="btn btn-cream" id="preset-wealth" onclick="applyPreset('wealth')">情境三：高資產退休</button>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <!-- Left Controls -->
+        <div>
+          <div class="control-group">
+            <label class="control-label" for="input-assets">
+              <span>目前可調動流動資產（階段一底盤）</span>
+              <span class="control-unit">萬元</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-assets" min="20" max="2000" step="10" value="250" oninput="syncFromSlider('assets', this.value)">
+              <input type="number" id="input-assets" min="20" max="5000" step="10" value="250" oninput="syncFromNumber('assets', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-income">
+              <span>每月家庭／個人淨收入</span>
+              <span class="control-unit">萬元／月</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-income" min="3" max="50" step="1" value="12" oninput="syncFromSlider('income', this.value)">
+              <input type="number" id="input-income" min="3" max="100" step="1" value="12" oninput="syncFromNumber('income', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-shock">
+              <span>模擬突發風險衝擊（第 4 年發生醫療＋停工損失）</span>
+              <span class="control-unit">萬元</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-shock" min="50" max="800" step="10" value="360" oninput="syncFromSlider('shock', this.value)">
+              <input type="number" id="input-shock" min="50" max="2000" step="10" value="360" oninput="syncFromNumber('shock', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-transfer-pct">
+              <span>年結餘撥入「風險轉移工具」比例（小錢鋪設退路）</span>
+              <span class="control-unit">%</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-transfer-pct" min="2" max="25" step="1" value="8" oninput="syncFromSlider('transferPct', this.value)">
+              <input type="number" id="input-transfer-pct" min="2" max="40" step="1" value="8" oninput="syncFromNumber('transferPct', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-growth">
+              <span>剩餘資產挪移配置年化複利假設</span>
+              <span class="control-unit">%／年</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-growth" min="1" max="10" step="0.5" value="5" oninput="syncFromSlider('growth', this.value)">
+              <input type="number" id="input-growth" min="1" max="15" step="0.5" value="5" oninput="syncFromNumber('growth', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Results & Trajectory Chart -->
+        <div>
+          <div class="figures-row" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin-bottom: var(--space-md);">
+            <div class="figure-card">
+              <p class="figure-label">第 4 年衝擊後｜自己承擔</p>
+              <p class="figure-value" id="kpi-absorb-y4" style="font-size: 1.4rem;">-- 萬元</p>
+              <p class="figure-delta is-negative" id="kpi-absorb-note">含 12 個月收入停損</p>
+            </div>
+            <div class="figure-card">
+              <p class="figure-label">第 4 年衝擊後｜轉移＋配置</p>
+              <p class="figure-value" id="kpi-transfer-y4" style="font-size: 1.4rem;">-- 萬元</p>
+              <p class="figure-delta is-positive" id="kpi-transfer-note">工具吸收 85% 經濟衝擊</p>
+            </div>
+            <div class="figure-card">
+              <p class="figure-label">第 15 年終值淨差距</p>
+              <p class="figure-value" id="kpi-diff-y15" style="font-size: 1.4rem;">-- 萬元</p>
+              <p class="figure-delta is-positive" id="kpi-buffer-status">資產防護評估中</p>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="scenarioTrajectoryChart"></canvas>
+          </div>
+          <p class="visual-caption" id="scenario-summary-line">試算說明：假設年儲蓄率為淨收入之 35%，第 4 年發生一次重大人身或收入衝擊。虛線基準為「風險轉移目標門檻（衝擊額 2 倍）」，當資產跨越此門檻，即具備以龐大資產替代部分人身風險之變通後盾。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Part B: 3-Stage Diagnostic & Multi-Tool Allocation Tracker -->
+    <div class="split-asymmetric">
+      <!-- Left: 3-Stage Diagnostic Tracker -->
+      <div class="visual-panel">
+        <div class="visual-toolbar">
+          <strong style="font-size: var(--label-size); color: var(--primary);">追蹤工具 B · 三階段身家診斷檢核表</strong>
+          <span class="charter-tag" id="diag-score-tag">已完成 0 / 9 項診斷</span>
+        </div>
+
+        <div class="stage-tabs" role="tablist" aria-label="三階段診斷流程">
+          <button type="button" class="stage-btn is-active" id="tab-stage-1" onclick="selectDiagStage(1)">
+            <span class="stage-btn-num">STAGE 01</span>
+            <span class="stage-btn-name">資產底盤盤點</span>
+          </button>
+          <button type="button" class="stage-btn" id="tab-stage-2" onclick="selectDiagStage(2)">
+            <span class="stage-btn-num">STAGE 02</span>
+            <span class="stage-btn-name">風險認知評估</span>
+          </button>
+          <button type="button" class="stage-btn" id="tab-stage-3" onclick="selectDiagStage(3)">
+            <span class="stage-btn-num">STAGE 03</span>
+            <span class="stage-btn-name">身家深度透視</span>
+          </button>
+        </div>
+
+        <div class="script-callout" style="margin-top: 0;">
+          <p class="script-callout-label" id="diag-prompt-label">階段一實務引導問句</p>
+          <blockquote id="diag-prompt-quote" style="font-size: 1.02rem;">「為了為您的整體資產建立最穩固的防護網，我們首先需要確認，您目前隨時能調動或投入配置的流動資產大約有多少？」</blockquote>
+        </div>
+
+        <div id="diag-checklist-container" style="margin-top: var(--space-md);"></div>
+
+        <div class="control-group" style="margin-top: var(--space-md);">
+          <label class="control-label" for="diag-notes">
+            <span>顧問診斷與身家透視備忘（自動儲存）</span>
+          </label>
+          <textarea id="diag-notes" rows="3" style="width: 100%; resize: vertical;" placeholder="記錄客戶工作模式、主被動收入缺口或優先調整的工具項目…" oninput="saveDiagNotes(this.value)"></textarea>
+        </div>
+      </div>
+
+      <!-- Right: Multi-Tool Reallocation Mixer -->
+      <div class="visual-panel">
+        <div class="visual-toolbar">
+          <strong style="font-size: var(--label-size); color: var(--primary);">工具調配器 C · 多工具挪移配置與最優解檢驗</strong>
+          <div class="btn-group">
+            <button type="button" class="btn btn-cream" onclick="applyAllocPreset('brute')">示範：單一粗暴推銷</button>
+            <button type="button" class="btn btn-secondary" onclick="applyAllocPreset('optimal')">示範：跨工具最優解</button>
+          </div>
+        </div>
+
+        <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: 0;">調整以下四類工具的資產挪移比重（系統會自動提示是「單一工具省腦蠻幹」還是「跨領域最優解」）：</p>
+
+        <div class="control-group">
+          <label class="control-label" for="input-alloc-life">
+            <span>1. 人身保障槓桿（醫療・失能・壽險底盤）</span>
+            <span class="control-unit" id="lbl-alloc-life">20%</span>
+          </label>
+          <div class="dual-input-row">
+            <input type="range" id="slider-alloc-life" min="0" max="100" step="5" value="20" oninput="syncAllocSlider('life', this.value)">
+            <input type="number" id="input-alloc-life" min="0" max="100" step="5" value="20" oninput="syncAllocNumber('life', this.value)">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="input-alloc-damage">
+            <span>2. 損害防禦與現金流保全（緊急預備與責任對沖）</span>
+            <span class="control-unit" id="lbl-alloc-damage">20%</span>
+          </label>
+          <div class="dual-input-row">
+            <input type="range" id="slider-alloc-damage" min="0" max="100" step="5" value="20" oninput="syncAllocSlider('damage', this.value)">
+            <input type="number" id="input-alloc-damage" min="0" max="100" step="5" value="20" oninput="syncAllocNumber('damage', this.value)">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="input-alloc-savings">
+            <span>3. 確定性儲蓄複利（錢的保險・退休退路）</span>
+            <span class="control-unit" id="lbl-alloc-savings">35%</span>
+          </label>
+          <div class="dual-input-row">
+            <input type="range" id="slider-alloc-savings" min="0" max="100" step="5" value="35" oninput="syncAllocSlider('savings', this.value)">
+            <input type="number" id="input-alloc-savings" min="0" max="100" step="5" value="35" oninput="syncAllocNumber('savings', this.value)">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="input-alloc-invest">
+            <span>4. 成長型投資與信託隔離（資產放大）</span>
+            <span class="control-unit" id="lbl-alloc-invest">25%</span>
+          </label>
+          <div class="dual-input-row">
+            <input type="range" id="slider-alloc-invest" min="0" max="100" step="5" value="25" oninput="syncAllocSlider('invest', this.value)">
+            <input type="number" id="input-alloc-invest" min="0" max="100" step="5" value="25" oninput="syncAllocNumber('invest', this.value)">
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-md);">
+          <div class="control-label">
+            <span>配置結構條</span>
+            <span class="control-unit" id="alloc-total-label">總計：100%</span>
+          </div>
+          <div class="alloc-bar" aria-label="多工具配置比例條">
+            <div class="alloc-seg-1" id="bar-seg-life" style="width: 20%;"></div>
+            <div class="alloc-seg-2" id="bar-seg-damage" style="width: 20%;"></div>
+            <div class="alloc-seg-3" id="bar-seg-savings" style="width: 35%;"></div>
+            <div class="alloc-seg-4" id="bar-seg-invest" style="width: 25%;"></div>
+          </div>
+          <div class="status-banner is-optimal" id="alloc-verdict">
+            配置評析：跨領域多工具平衡配置（Optimal Solution）——兼具「人」的槓桿底盤與「錢」的複利放大。
+          </div>
+        </div>
+
+        <div class="btn-group" style="margin-top: var(--space-lg); justify-content: space-between; border-top: var(--hairline); padding-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="exportDiagnosticReport()">匯出診斷與試算報表 (CSV)</button>
+          <button type="button" class="btn btn-danger-outline" id="btn-reset-all" onclick="resetAllState(this)">重設所有互動紀錄</button>
+        </div>
+        <p id="action-feedback" style="font-size: var(--label-size); color: var(--secondary); margin: var(--space-xs) 0 0 0; min-height: 1.2em;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing Charter Manifesto & Sources -->
+  <footer class="charter-footer">
+    <h3 class="subhead" style="margin-bottom: var(--space-xs);">頂尖顧問的資產配置與風險溝通核心準則</h3>
+    <p class="prose" style="margin-bottom: var(--space-sm);">金融保險溝通與資產配置顧問的終極價值，在於協助客戶徹底看清「討厭保險工具」與「不敢面對風險」之間的認知偏差：以「人 &gt; 錢 &gt; 物」確立人本保障基座，在遇阻時運用安全區域轉移切入「錢的保險」，秉持道家隨緣素質篩選客群，並透過三階段深度透視完成多工具挪移配置。</p>
+    <p style="margin: 0;">資料來源與內容基礎：《「我不要聽保險！」我不想聽，也不需要》個人筆記；《突破客戶抗拒：保險與風險重構之業務溝通策略方案》策略筆記。</p>
+  </footer>
+
+</main>
+
+<api-shim></api-shim>
+<script>
+// Global State
+var appState = {
+  explored: {
+    m1: false,
+    m2: false,
+    m3: false,
+    m4: false
+  },
+  icebergNode: 'shield',
+  icebergMode: 'surface',
+  riskPath: 'absorb',
+  cascadeMode: 'normal',
+  selectedTier: 'people',
+  commTrack: 'direct',
+  quadrant: 'q1',
+  preset: 'sandwich',
+  calc: {
+    assets: 250,
+    income: 12,
+    shock: 360,
+    transferPct: 8,
+    growth: 5
+  },
+  diagStage: 1,
+  diagChecks: {
+    s1_1: false, s1_2: false, s1_3: false,
+    s2_1: false, s2_2: false, s2_3: false,
+    s3_1: false, s3_2: false, s3_3: false
+  },
+  diagNotes: ``,
+  alloc: {
+    life: 20,
+    damage: 20,
+    savings: 35,
+    invest: 25
+  }
+};
+
+var icebergContent = {
+  shield: {
+    meta: `NODE INSPECTION · 表層防衛反射`,
+    title: `「我不要聽保險！」的心理防護機制`,
+    desc: `這句話幾乎是許多人下意識的反射動作。在溝通心理學上，這屬於「心理防護反射（De-escalation Mechanism）」——並非源於理性的財務評估，而是人類逃避痛苦與威脅的本能。然而，風險並不會因為不談、不想就自動消失。`,
+    points: [
+      `真正讓人反感的不是保險這個金融工具，而是背後那個令人焦慮不安的「風險」。`,
+      `頂尖顧問不直接在商品層面硬性辯駁，而是將對話軸線從「工具推銷」轉化為「直面風險」。`
+    ]
+  },
+  disease: {
+    meta: `UNDERWATER RISK 01 · 突發疾病與失能`,
+    title: `突如其來的疾病與勞動力停擺`,
+    desc: `身體健康看似理所當然，但重病或失能往往在毫無預警下襲擊家庭支柱。一旦失去工作能力，不僅原本的收入來源瞬間枯竭，還會伴隨持續性的高額醫療與照護帳單。`,
+    points: [
+      `屬於「人的風險」核心範疇，是所有風險排序中的第一優先。`,
+      `沒有提前鋪設退路時，只能靠消耗既有積蓄與家人時間硬扛。`
+    ]
+  },
+  accident: {
+    meta: `UNDERWATER RISK 02 · 意外突襲與重創`,
+    title: `從不預告、隨時悄悄襲來的意外`,
+    desc: `交通意外、突發事故從不與人商量時間表。討厭討論意外並不能降低發生機率，唯一能決定的只有「事故發生時，這筆代價由誰出面承擔」。`,
+    points: [
+      `保險不是「恐嚇行銷」，而是面對無常時最具槓桿效率的制度工具。`,
+      `用極小比例的可控預算，換取突發巨額損失的確定性補償。`
+    ]
+  },
+  income: {
+    meta: `UNDERWATER RISK 03 · 家庭收入中斷`,
+    title: `家庭現金流突然斷裂的系統性壓力`,
+    desc: `房貸、生活開銷、教育與孝親費用不會因為生病或意外而暫停。當收入中斷與醫療支出同時夾擊，家庭資產負債表將在短時間內急速惡化。`,
+    points: [
+      `對應「錢的風險」：龐大支出與收入斷裂同時發生的雙重打擊。`,
+      `唯有預先建立風險轉移與緊急緩衝，才能守住家庭生活品質。`
+    ]
+  },
+  family: {
+    meta: `UNDERWATER RISK 04 · 家人遭遇不測`,
+    title: `最讓人感到無力的家庭衝擊`,
+    desc: `面對至親遭遇不測，除了情感上的巨大悲痛，現實層面的喪葬、債務、遺族生活照護更會壓垮留下的家人。`,
+    points: [
+      `若沒有風險轉移工具替你出面扛下經濟代價，痛苦與財務毀滅將由家人獨自承擔。`,
+      `這是一場關於風險認知的思考：愛與責任需要制度化的退路支撐。`
+    ]
+  }
+};
+
+var tierContent = {
+  people: {
+    meta: `PRIORITY 01 · 黃金排序首選`,
+    title: `人的風險：保障人本身的不可替代性`,
+    desc: `包含生病、受傷、失能以及死亡等直接衝擊生命健康與勞動力本體的情境。人是一切財富與物質資產的根基：如果人不在了或機能喪失，錢和物再多都沒有運作意義；相反地，只要人還在、能力還在，賺錢、修復與重頭再來的機會就永遠存在。`,
+    points: [
+      `核心戰略任務：轉移風險時，首要即是處理「人的風險」，這正是保險最核心的本質。`,
+      `工具定位澄清：保險的功能不是讓你「花錢」，而是用可控的小錢，為不可預期的巨大風險鋪設確定性的退路。`
+    ]
+  },
+  money: {
+    meta: `PRIORITY 02 · 中層現金流支柱`,
+    title: `錢的風險：收入中斷、醫療與長照現金流失`,
+    desc: `包含收入突然中斷、龐大的突發性醫療支出，以及長期照護產生的持續性現金流失。這也是與客戶溝通時最容易跨越防線、切入「資產保護與放大」的戰略要衝。`,
+    points: [
+      `防禦面：確保辛苦賺來的資產不會因為突發破口而瞬間流失。`,
+      `成長面：透過複利工具放大資產；當錢累積到足夠規模時，本身也成為解決人身風險的變通後盾。`
+    ]
+  },
+  property: {
+    meta: `PRIORITY 03 · 外層實體附屬`,
+    title: `物的風險：車子出事、房子被燒與財產損失`,
+    desc: `包含車禍毀損、房屋火災與各類實體財產損失。許多人反而最願意幫車子或房子買保險，卻忽略了真正能賺來這些身外之物的「人」本身。`,
+    points: [
+      `排序邏輯：車與房毀損了，只要「人」平安且保有創造價值的能力，就有能力重新修復與購置。`,
+      `配置原則：在「人」與「錢」的防護網完備後，再按比例配置實體財產保險。`
+    ]
+  }
+};
+
+var quadrantContent = {
+  q1: {
+    meta: `QUADRANT 01 · 高認知 × 高開放度（優先深耕）`,
+    text: `此類客戶理解風險對沖與複利邏輯，屬於「理性能量者」。值得投入高度心智資本，直接進入三階段身家透視與跨領域多工具挪移配置，制定專屬「最優解」。`
+  },
+  q2: {
+    meta: `QUADRANT 02 · 低認知 × 高開放度（觀念建立）`,
+    text: `對顧問具備基本信任，但尚未釐清「人 > 錢 > 物」的優先順序。應先透過兩條路徑對比與實例引導建立風險認知，再逐步展開工具配置。`
+  },
+  q3: {
+    meta: `QUADRANT 03 · 高認知 × 抗拒推銷（安全區轉移）`,
+    text: `高度反感傳統話術，但極度在乎錢的效率與資產保全。切忌硬推生死失能，應立刻切換至「錢的保險」，探討資產防禦、複利放大與提早退休。`
+  },
+  q4: {
+    meta: `QUADRANT 04 · 低認知 × 強烈固執（道家隨緣篩選）`,
+    text: `「幫助他人，隨意就好；並不是所有人都值得被幫助。」面對拒絕理性溝通且不斷投以白眼的對象，無須耗費戰略資源強行說服，把專業時間留給值得的客戶。`
+  }
+};
+
+var diagStageData = {
+  1: {
+    label: `階段一實務引導問句 · 資產底盤盤點`,
+    quote: `「為了為您的整體資產建立最穩固的防護網，我們首先需要確認，您目前隨時能調動或投入配置的流動資產大約有多少？」`,
+    items: [
+      { id: `s1_1`, text: `盤點目前隨時可調動的銀行存款與高流動性資產總額` },
+      { id: `s1_2`, text: `釐清家庭緊急預備金底線（至少 6 個月基本生活支出）` },
+      { id: `s1_3`, text: `區分「短期不可動用資金」與「可進行跨工具挪移配置之資金」` }
+    ]
+  },
+  2: {
+    label: `階段二實務引導問句 · 轉移風險認知評估`,
+    quote: `「當面對不可控的市場波動或突發財務衝擊時，您過去通常採用什麼機制來確保家人的生活品質不受影響？」`,
+    items: [
+      { id: `s2_1`, text: `評估客戶對「風險自留」與「制度轉移」的心理承受界線` },
+      { id: `s2_2`, text: `確認客戶屬於「風險盲目者」或「具備風險對沖意識之理性者」` },
+      { id: `s2_3`, text: `檢視過去對資產隔離、時間複利與保障槓桿的真實理解深度` }
+    ]
+  },
+  3: {
+    label: `階段三實務引導問句 · 身家背景深度透視`,
+    quote: `「我們需要像醫師診斷般赤裸裸地檢視您的工作模式、主副業收入結構與現有投資來源，才能找出資產裡隱藏的破口。」`,
+    items: [
+      { id: `s3_1`, text: `拆解工作情況與收入來源（主業、副業、主動與被動現金流佔比）` },
+      { id: `s3_2`, text: `赤裸透視既有投資組合與負債結構，揪出潛在槓桿或單一集中風險` },
+      { id: `s3_3`, text: `彙整全貌報告，準備進行跨領域金融工具之「挪移配置最優解」` }
+    ]
+  }
+};
+
+var radarChartInstance = null;
+var trajectoryChartInstance = null;
+
+function markExplored(key) {
+  if (!appState.explored[key]) {
+    appState.explored[key] = true;
+    updateProgressUI();
+    persistState();
+  }
+}
+
+function updateProgressUI() {
+  var keys = ['m1', 'm2', 'm3', 'm4'];
+  var count = 0;
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    var done = Boolean(appState.explored[k]);
+    if (done) count++;
+    var tag = document.getElementById('tag-' + k);
+    if (tag) {
+      if (done) {
+        tag.classList.add('is-done');
+      } else {
+        tag.classList.remove('is-done');
+      }
+    }
+  }
+  var pct = Math.round((count / 4) * 100);
+  var fill = document.getElementById('progress-fill');
+  var track = document.getElementById('progress-track');
+  var label = document.getElementById('progress-label');
+  if (fill) fill.style.width = pct + '%';
+  if (track) track.setAttribute('aria-valuenow', String(pct));
+  if (label) label.textContent = `互動探索完成度：${count} / 4 核心模組（狀態自動儲存）`;
+}
+
+// Chapter 1: Iceberg Interactions
+function setIcebergMode(mode) {
+  appState.icebergMode = mode;
+  var btnSurf = document.getElementById('btn-iceberg-surface');
+  var btnXray = document.getElementById('btn-iceberg-xray');
+  var overlay = document.getElementById('iceberg-xray-overlay');
+  var submerged = document.getElementById('iceberg-submerged');
+
+  if (btnSurf && btnXray) {
+    btnSurf.classList.toggle('is-active', mode === 'surface');
+    btnXray.classList.toggle('is-active', mode === 'xray');
+  }
+  if (overlay) {
+    overlay.setAttribute('opacity', mode === 'xray' ? '1' : '0.25');
+  }
+  if (submerged) {
+    submerged.setAttribute('opacity', mode === 'xray' ? '0.65' : '0.92');
+  }
+  markExplored('m1');
+  persistState();
+}
+
+function inspectIceberg(nodeKey) {
+  var data = icebergContent[nodeKey];
+  if (!data) return;
+  appState.icebergNode = nodeKey;
+
+  var nodeIds = ['shield', 'disease', 'accident', 'income', 'family'];
+  for (var n = 0; n < nodeIds.length; n++) {
+    var g = document.getElementById('node-' + nodeIds[n]);
+    if (g) {
+      var shape = g.querySelector('rect, polygon');
+      if (shape) {
+        shape.setAttribute('stroke-width', nodeIds[n] === nodeKey ? '3' : '1.5');
+      }
+    }
+  }
+
+  var metaEl = document.getElementById('iceberg-meta');
+  var titleEl = document.getElementById('iceberg-title');
+  var descEl = document.getElementById('iceberg-desc');
+  var ptsEl = document.getElementById('iceberg-points');
+
+  if (metaEl) metaEl.textContent = data.meta;
+  if (titleEl) titleEl.textContent = data.title;
+  if (descEl) descEl.textContent = data.desc;
+  if (ptsEl) {
+    ptsEl.innerHTML = '';
+    for (var i = 0; i < data.points.length; i++) {
+      var li = document.createElement('li');
+      li.textContent = data.points[i];
+      ptsEl.appendChild(li);
+    }
+  }
+  markExplored('m1');
+  persistState();
+}
+
+function handleSvgKey(event, key) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    inspectIceberg(key);
+  }
+}
+
+// Chapter 1: Two Paths Interactions
+function selectRiskPath(path) {
+  appState.riskPath = path;
+  var btnAbs = document.getElementById('btn-path-absorb');
+  var btnTrans = document.getElementById('btn-path-transfer');
+  var boxAbs = document.getElementById('box-absorb');
+  var boxTrans = document.getElementById('box-transfer');
+  var caption = document.getElementById('path-caption');
+
+  if (btnAbs && btnTrans) {
+    btnAbs.classList.toggle('is-active', path === 'absorb');
+    btnTrans.classList.toggle('is-active', path === 'transfer');
+  }
+  if (boxAbs && boxTrans) {
+    if (path === 'absorb') {
+      boxAbs.setAttribute('fill', 'var(--error-tint)');
+      boxAbs.setAttribute('stroke', 'var(--error)');
+      boxAbs.setAttribute('stroke-width', '2.5');
+      boxTrans.setAttribute('fill', 'var(--surface-container-low)');
+      boxTrans.setAttribute('stroke', 'var(--outline-variant)');
+      boxTrans.setAttribute('stroke-width', '1.5');
+    } else {
+      boxTrans.setAttribute('fill', 'var(--positive-tint)');
+      boxTrans.setAttribute('stroke', 'var(--secondary)');
+      boxTrans.setAttribute('stroke-width', '2.5');
+      boxAbs.setAttribute('fill', 'var(--surface-container-low)');
+      boxAbs.setAttribute('stroke', 'var(--outline-variant)');
+      boxAbs.setAttribute('stroke-width', '1.5');
+    }
+  }
+  if (caption) {
+    caption.textContent = path === 'absorb'
+      ? `目前檢視：路徑一「自己承擔風險」——所有醫療、照護與收入斷裂成本由自身積蓄硬扛。`
+      : `目前檢視：路徑二「轉移風險」——用小錢換取制度與工具對沖，在關鍵時刻替你出面扛下代價。`;
+  }
+  markExplored('m1');
+  persistState();
+}
+
+function handlePathKey(event, path) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    selectRiskPath(path);
+  }
+}
+
+// Chapter 2: Pyramid & Cascade
+function setCascadeMode(mode) {
+  appState.cascadeMode = mode;
+  var btnNorm = document.getElementById('btn-cascade-normal');
+  var btnFail = document.getElementById('btn-cascade-fail');
+  var overlay = document.getElementById('cascade-overlay');
+  var polyPeople = document.getElementById('tier-poly-people');
+  var polyMoney = document.getElementById('tier-poly-money');
+  var polyProp = document.getElementById('tier-poly-property');
+
+  if (btnNorm && btnFail) {
+    btnNorm.classList.toggle('is-active', mode === 'normal');
+  }
+  if (overlay) {
+    overlay.setAttribute('opacity', mode === 'collapse' ? '1' : '0');
+  }
+  if (polyPeople && polyMoney && polyProp) {
+    if (mode === 'collapse') {
+      polyPeople.setAttribute('fill', 'var(--error)');
+      polyMoney.setAttribute('fill', 'var(--error-tint)');
+      polyMoney.setAttribute('stroke', 'var(--error)');
+      polyProp.setAttribute('fill', 'var(--error-tint)');
+      polyProp.setAttribute('stroke', 'var(--error)');
+      selectTier('people');
+    } else {
+      polyPeople.setAttribute('fill', 'var(--primary)');
+      polyMoney.setAttribute('fill', 'var(--surface-container-high)');
+      polyMoney.setAttribute('stroke', 'var(--outline-variant)');
+      polyProp.setAttribute('fill', 'var(--surface-container)');
+      polyProp.setAttribute('stroke', 'var(--outline-variant)');
+    }
+  }
+  markExplored('m2');
+  persistState();
+}
+
+function selectTier(tierKey) {
+  var data = tierContent[tierKey];
+  if (!data) return;
+  appState.selectedTier = tierKey;
+
+  var meta = document.getElementById('tier-meta');
+  var title = document.getElementById('tier-title');
+  var desc = document.getElementById('tier-desc');
+  var pts = document.getElementById('tier-points');
+
+  if (meta) meta.textContent = data.meta;
+  if (title) title.textContent = data.title;
+  if (desc) desc.textContent = data.desc;
+  if (pts) {
+    pts.innerHTML = '';
+    for (var i = 0; i < data.points.length; i++) {
+      var li = document.createElement('li');
+      li.textContent = data.points[i];
+      pts.appendChild(li);
+    }
+  }
+  markExplored('m2');
+  persistState();
+}
+
+function handleTierKey(event, tierKey) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    selectTier(tierKey);
+  }
+}
+
+// Chapter 3: Safety Zone Shift & Screening Matrix
+function selectCommTrack(track) {
+  appState.commTrack = track;
+  var btnDirect = document.getElementById('btn-track-direct');
+  var btnShift = document.getElementById('btn-track-shift');
+  var pathDirect = document.getElementById('svg-track-direct');
+  var pathShift = document.getElementById('svg-track-shift');
+  var desc = document.getElementById('comm-track-desc');
+
+  if (btnDirect && btnShift) {
+    btnDirect.classList.toggle('is-active', track === 'direct');
+    btnShift.classList.toggle('is-active', track === 'shift');
+  }
+  if (pathDirect && pathShift) {
+    pathDirect.setAttribute('stroke-width', track === 'direct' ? '4' : '1.5');
+    pathDirect.setAttribute('opacity', track === 'direct' ? '1' : '0.35');
+    pathShift.setAttribute('stroke-width', track === 'shift' ? '4' : '1.5');
+    pathShift.setAttribute('opacity', track === 'shift' ? '1' : '0.35');
+  }
+  if (desc) {
+    desc.textContent = track === 'direct'
+      ? `傳統硬推路徑：即使出於一片好意，直接談生死失能極易引發客戶防衛，反而讓專業建議失去著力點。`
+      : `安全區轉移路徑：無人會討厭錢變多。從資產保護、複利放大與提早退休切入，既繞過防禦，更能建立解決人身風險的財富後盾。`;
+  }
+  markExplored('m3');
+  persistState();
+}
+
+function selectQuadrant(qKey) {
+  appState.quadrant = qKey;
+  var ids = ['q1', 'q2', 'q3', 'q4'];
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById('cell-' + ids[i]);
+    if (el) el.classList.toggle('is-selected', ids[i] === qKey);
+  }
+  var data = quadrantContent[qKey];
+  var meta = document.getElementById('quadrant-meta');
+  var text = document.getElementById('quadrant-text');
+  if (data && meta && text) {
+    meta.textContent = data.meta;
+    text.textContent = data.text;
+  }
+  markExplored('m3');
+  persistState();
+}
+
+// Chapter 4: Scenario Simulator Calculator
+function applyPreset(presetKey) {
+  var presets = {
+    single: { assets: 80, income: 6, shock: 140, transferPct: 8, growth: 5.5 },
+    sandwich: { assets: 250, income: 12, shock: 360, transferPct: 8, growth: 5 },
+    wealth: { assets: 1200, income: 22, shock: 480, transferPct: 6, growth: 5 }
+  };
+  var p = presets[presetKey];
+  if (!p) return;
+  appState.preset = presetKey;
+  appState.calc = {
+    assets: p.assets,
+    income: p.income,
+    shock: p.shock,
+    transferPct: p.transferPct,
+    growth: p.growth
+  };
+
+  var btnSingle = document.getElementById('preset-single');
+  var btnSandwich = document.getElementById('preset-sandwich');
+  var btnWealth = document.getElementById('preset-wealth');
+  if (btnSingle) btnSingle.classList.toggle('is-active', presetKey === 'single');
+  if (btnSandwich) btnSandwich.classList.toggle('is-active', presetKey === 'sandwich');
+  if (btnWealth) btnWealth.classList.toggle('is-active', presetKey === 'wealth');
+
+  syncCalcInputsFromState();
+  updateScenarioCalculations();
+  markExplored('m4');
+  persistState();
+}
+
+function syncCalcInputsFromState() {
+  var map = [
+    ['assets', appState.calc.assets],
+    ['income', appState.calc.income],
+    ['shock', appState.calc.shock],
+    ['transfer-pct', appState.calc.transferPct],
+    ['growth', appState.calc.growth]
+  ];
+  for (var i = 0; i < map.length; i++) {
+    var s = document.getElementById('slider-' + map[i][0]);
+    var n = document.getElementById('input-' + map[i][0]);
+    if (s) s.value = map[i][1];
+    if (n) n.value = map[i][1];
+  }
+}
+
+function syncFromSlider(field, val) {
+  var num = parseFloat(val);
+  if (isNaN(num)) return;
+  appState.calc[field] = num;
+  var idSuffix = field === 'transferPct' ? 'transfer-pct' : field;
+  var inputEl = document.getElementById('input-' + idSuffix);
+  if (inputEl) inputEl.value = num;
+  updateScenarioCalculations();
+  markExplored('m4');
+  persistState();
+}
+
+function syncFromNumber(field, val) {
+  var num = parseFloat(val);
+  if (isNaN(num)) return;
+  appState.calc[field] = num;
+  var idSuffix = field === 'transferPct' ? 'transfer-pct' : field;
+  var sliderEl = document.getElementById('slider-' + idSuffix);
+  if (sliderEl) sliderEl.value = num;
+  updateScenarioCalculations();
+  markExplored('m4');
+  persistState();
+}
+
+function updateScenarioCalculations() {
+  var A0 = Math.max(0, Number(appState.calc.assets) || 0);
+  var monthlyInc = Math.max(0, Number(appState.calc.income) || 0);
+  var shockCost = Math.max(0, Number(appState.calc.shock) || 0);
+  var transferPct = Math.max(0, Number(appState.calc.transferPct) || 0) / 100;
+  var r = Math.max(0, Number(appState.calc.growth) || 0) / 100;
+
+  var annualSavings = monthlyInc * 12 * 0.35;
+  var annualPremium = annualSavings * transferPct;
+  var netInvestedAnnual = annualSavings - annualPremium;
+
+  var labels = [];
+  var absorbSeries = [];
+  var transferSeries = [];
+  var thresholdSeries = [];
+  var selfCoverThreshold = shockCost * 2;
+
+  var wAbsorb = A0;
+  var wTransfer = A0;
+  var absorbY4 = 0;
+  var transferY4 = 0;
+
+  for (var yr = 0; yr <= 15; yr++) {
+    labels.push(`第 ${yr} 年`);
+    if (yr > 0) {
+      if (yr === 4) {
+        // Path 1: Absorb medical/shock + 12 months lost savings capacity
+        wAbsorb = wAbsorb * (1 + r * 0.4) - shockCost;
+        if (wAbsorb < 0) wAbsorb = 0;
+        // Path 2: Risk transfer tool absorbs 85% of shock; portfolio stays intact
+        var retainedShock = shockCost * 0.15;
+        wTransfer = wTransfer * (1 + r) + netInvestedAnnual - retainedShock;
+      } else {
+        wAbsorb = wAbsorb * (1 + r * 0.65) + annualSavings;
+        wTransfer = wTransfer * (1 + r) + netInvestedAnnual;
+      }
+    }
+    if (yr === 4) {
+      absorbY4 = Math.round(wAbsorb);
+      transferY4 = Math.round(wTransfer);
+    }
+    absorbSeries.push(Math.round(wAbsorb));
+    transferSeries.push(Math.round(wTransfer));
+    thresholdSeries.push(Math.round(selfCoverThreshold));
+  }
+
+  var diffY15 = transferSeries[15] - absorbSeries[15];
+  var crossedYear = -1;
+  for (var j = 0; j <= 15; j++) {
+    if (transferSeries[j] >= selfCoverThreshold) {
+      crossedYear = j;
+      break;
+    }
+  }
+
+  var kpiAbs = document.getElementById('kpi-absorb-y4');
+  var kpiTrans = document.getElementById('kpi-transfer-y4');
+  var kpiDiff = document.getElementById('kpi-diff-y15');
+  var kpiBuf = document.getElementById('kpi-buffer-status');
+  var kpiAbsNote = document.getElementById('kpi-absorb-note');
+
+  if (kpiAbs) kpiAbs.textContent = `${absorbY4.toLocaleString()} 萬元`;
+  if (kpiAbsNote) {
+    kpiAbsNote.textContent = absorbY4 === 0
+      ? `積蓄遭衝擊歸零，需重新累積`
+      : `資產承受 ${shockCost.toLocaleString()} 萬直接折損`;
+  }
+  if (kpiTrans) kpiTrans.textContent = `${transferY4.toLocaleString()} 萬元`;
+  if (kpiDiff) kpiDiff.textContent = `+${diffY15.toLocaleString()} 萬元`;
+  if (kpiBuf) {
+    kpiBuf.textContent = crossedYear >= 0
+      ? `第 ${crossedYear} 年達「資產替代保障」門檻`
+      : `15 年內仍需依賴保險槓桿對沖`;
+  }
+
+  if (trajectoryChartInstance) {
+    trajectoryChartInstance.data.labels = labels;
+    trajectoryChartInstance.data.datasets[0].data = transferSeries;
+    trajectoryChartInstance.data.datasets[1].data = absorbSeries;
+    trajectoryChartInstance.data.datasets[2].data = thresholdSeries;
+    trajectoryChartInstance.update();
+  }
+}
+
+// Chapter 4: 3-Stage Diagnostic Tracker
+function selectDiagStage(stageNum) {
+  appState.diagStage = stageNum;
+  for (var i = 1; i <= 3; i++) {
+    var tab = document.getElementById('tab-stage-' + i);
+    if (tab) tab.classList.toggle('is-active', i === stageNum);
+  }
+  renderDiagStage();
+  persistState();
+}
+
+function renderDiagStage() {
+  var data = diagStageData[appState.diagStage];
+  if (!data) return;
+  var lbl = document.getElementById('diag-prompt-label');
+  var quote = document.getElementById('diag-prompt-quote');
+  var container = document.getElementById('diag-checklist-container');
+
+  if (lbl) lbl.textContent = data.label;
+  if (quote) quote.textContent = data.quote;
+  if (container) {
+    container.innerHTML = '';
+    for (var i = 0; i < data.items.length; i++) {
+      var item = data.items[i];
+      var row = document.createElement('label');
+      row.className = 'checklist-item';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = Boolean(appState.diagChecks[item.id]);
+      cb.setAttribute('data-check-id', item.id);
+      cb.onchange = handleDiagCheckChange;
+      var span = document.createElement('span');
+      span.textContent = item.text;
+      row.appendChild(cb);
+      row.appendChild(span);
+      container.appendChild(row);
+    }
+  }
+  updateDiagScoreTag();
+}
+
+function handleDiagCheckChange(event) {
+  var id = event.target.getAttribute('data-check-id');
+  if (!id) return;
+  appState.diagChecks[id] = event.target.checked;
+  updateDiagScoreTag();
+  markExplored('m4');
+  persistState();
+}
+
+function updateDiagScoreTag() {
+  var keys = Object.keys(appState.diagChecks);
+  var done = 0;
+  for (var i = 0; i < keys.length; i++) {
+    if (appState.diagChecks[keys[i]]) done++;
+  }
+  var tag = document.getElementById('diag-score-tag');
+  if (tag) {
+    tag.textContent = `已完成 ${done} / ${keys.length} 項診斷`;
+    tag.classList.toggle('is-done', done === keys.length);
+  }
+}
+
+function saveDiagNotes(val) {
+  appState.diagNotes = val;
+  markExplored('m4');
+  persistState();
+}
+
+// Chapter 4: Multi-Tool Reallocation Mixer
+function applyAllocPreset(type) {
+  if (type === 'brute') {
+    appState.alloc = { life: 0, damage: 0, savings: 100, invest: 0 };
+  } else {
+    appState.alloc = { life: 20, damage: 20, savings: 35, invest: 25 };
+  }
+  syncAllocInputsFromState();
+  updateAllocUI();
+  markExplored('m4');
+  persistState();
+}
+
+function syncAllocInputsFromState() {
+  var keys = ['life', 'damage', 'savings', 'invest'];
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    var s = document.getElementById('slider-alloc-' + k);
+    var n = document.getElementById('input-alloc-' + k);
+    if (s) s.value = appState.alloc[k];
+    if (n) n.value = appState.alloc[k];
+  }
+}
+
+function syncAllocSlider(key, val) {
+  var num = parseInt(val, 10);
+  if (isNaN(num)) return;
+  appState.alloc[key] = num;
+  var n = document.getElementById('input-alloc-' + key);
+  if (n) n.value = num;
+  updateAllocUI();
+  markExplored('m4');
+  persistState();
+}
+
+function syncAllocNumber(key, val) {
+  var num = parseInt(val, 10);
+  if (isNaN(num)) return;
+  num = Math.max(0, Math.min(100, num));
+  appState.alloc[key] = num;
+  var s = document.getElementById('slider-alloc-' + key);
+  if (s) s.value = num;
+  updateAllocUI();
+  markExplored('m4');
+  persistState();
+}
+
+function updateAllocUI() {
+  var a = appState.alloc;
+  var total = a.life + a.damage + a.savings + a.invest;
+  var keys = ['life', 'damage', 'savings', 'invest'];
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    var lbl = document.getElementById('lbl-alloc-' + k);
+    var seg = document.getElementById('bar-seg-' + k);
+    if (lbl) lbl.textContent = a[k] + '%';
+    if (seg) {
+      var w = total > 0 ? (a[k] / total) * 100 : 0;
+      seg.style.width = w + '%';
+    }
+  }
+  var totalLbl = document.getElementById('alloc-total-label');
+  if (totalLbl) totalLbl.textContent = `總計：${total}%`;
+
+  var verdict = document.getElementById('alloc-verdict');
+  if (!verdict) return;
+  verdict.className = 'status-banner';
+
+  var nonZeroCount = 0;
+  var maxShare = 0;
+  for (var j = 0; j < keys.length; j++) {
+    if (a[keys[j]] > 0) nonZeroCount++;
+    if (a[keys[j]] > maxShare) maxShare = a[keys[j]];
+  }
+
+  if (total !== 100) {
+    verdict.classList.add('is-error');
+    verdict.textContent = `配置尚未平衡：目前比重總和為 ${total}%（請調整至 100% 以完成完整挪移規劃）。`;
+  } else if (nonZeroCount <= 1 || maxShare >= 80) {
+    verdict.classList.add('is-warning');
+    verdict.textContent = `警示——偏向「單一工具省腦推銷」：過度押注單一類別無法處理複雜實務個案，建議跨工具分散挪移。`;
+  } else if (a.life === 0) {
+    verdict.classList.add('is-warning');
+    verdict.textContent = `缺口提示：尚未配置「人身保障槓桿」，若遇突發疾病或失能將缺乏小錢換大保障的底盤。`;
+  } else {
+    verdict.classList.add('is-optimal');
+    verdict.textContent = `配置評析：跨領域多工具平衡配置（Optimal Solution）——兼具「人」的槓桿底盤與「錢」的複利放大。`;
+  }
+}
+
+// Export & Reset
+function exportDiagnosticReport() {
+  var rows = [
+    ['項目', '數值／內容'],
+    ['情境預設', appState.preset],
+    ['可調動流動資產(萬元)', String(appState.calc.assets)],
+    ['每月淨收入(萬元)', String(appState.calc.income)],
+    ['模擬突發風險衝擊(萬元)', String(appState.calc.shock)],
+    ['風險轉移預算比例(%)', String(appState.calc.transferPct)],
+    ['資產複利假設(%)', String(appState.calc.growth)],
+    ['人身保障槓桿比重(%)', String(appState.alloc.life)],
+    ['損害防禦比重(%)', String(appState.alloc.damage)],
+    ['確定性儲蓄複利比重(%)', String(appState.alloc.savings)],
+    ['投資與信託隔離比重(%)', String(appState.alloc.invest)],
+    ['診斷備忘', (appState.diagNotes || '無').replace(/[\r\n,]/g, ' ')]
+  ];
+  var csvLines = [];
+  for (var i = 0; i < rows.length; i++) {
+    csvLines.push(rows[i].join(','));
+  }
+  var csvContent = '\uFEFF' + csvLines.join('\n');
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({
+      content: csvContent,
+      contentType: 'text/csv',
+      encoding: 'UTF-8',
+      filename: 'risk_allocation_report.csv'
+    });
+  }
+  var fb = document.getElementById('action-feedback');
+  if (fb) fb.textContent = `已匯出專屬診斷與情境試算報表（risk_allocation_report.csv）。`;
+}
+
+function resetAllState(btn) {
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `再次點擊以確認重設`;
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = `重設所有互動紀錄`;
+
+  appState.explored = { m1: false, m2: false, m3: false, m4: false };
+  appState.diagChecks = {
+    s1_1: false, s1_2: false, s1_3: false,
+    s2_1: false, s2_2: false, s2_3: false,
+    s3_1: false, s3_2: false, s3_3: false
+  };
+  appState.diagNotes = ``;
+  var notesEl = document.getElementById('diag-notes');
+  if (notesEl) notesEl.value = ``;
+
+  applyPreset('sandwich');
+  applyAllocPreset('optimal');
+  setIcebergMode('surface');
+  inspectIceberg('shield');
+  selectRiskPath('absorb');
+  setCascadeMode('normal');
+  selectTier('people');
+  selectCommTrack('direct');
+  selectQuadrant('q1');
+  selectDiagStage(1);
+
+  appState.explored = { m1: false, m2: false, m3: false, m4: false };
+  updateProgressUI();
+  persistState();
+
+  var fb = document.getElementById('action-feedback');
+  if (fb) fb.textContent = `已重設所有試算參數與診斷檢核紀錄。`;
+}
+
+function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+    window.notebookAppApi.setAppState(appState).catch(function() {});
+  }
+}
+
+function initCharts() {
+  var css = getComputedStyle(document.documentElement);
+  var cData1 = css.getPropertyValue('--data-1').trim();
+  var cData2 = css.getPropertyValue('--data-2').trim();
+  var cData3 = css.getPropertyValue('--data-3').trim();
+  var cErr = css.getPropertyValue('--error').trim();
+  var cGrid = css.getPropertyValue('--outline-variant').trim();
+  var cInk = css.getPropertyValue('--on-surface').trim();
+  var cMuted = css.getPropertyValue('--on-surface-variant').trim();
+  var cFill1 = css.getPropertyValue('--data-1-fill').trim();
+  var cFill2 = css.getPropertyValue('--data-2-fill').trim();
+  var cFill3 = css.getPropertyValue('--data-3-fill').trim();
+  var cFillErr = css.getPropertyValue('--error-fill').trim();
+
+  var radarCtx = document.getElementById('strategyRadarChart');
+  if (radarCtx && typeof Chart !== 'undefined') {
+    radarChartInstance = new Chart(radarCtx, {
+      type: 'radar',
+      data: {
+        labels: ['客戶心理接受度', '風險覆蓋完整度', '資產複利放大率', '心靈安全感', '顧問思考投入'],
+        datasets: [
+          {
+            label: '安全區轉移＋多工具最優解',
+            data: [9, 9.5, 9, 9.5, 9],
+            borderColor: cData1,
+            backgroundColor: cFill1,
+            borderWidth: 2,
+            pointRadius: 3
+          },
+          {
+            label: '硬談人身保障模式',
+            data: [3.5, 7, 4, 6, 6],
+            borderColor: cData3,
+            backgroundColor: cFill3,
+            borderWidth: 2,
+            pointRadius: 3
+          },
+          {
+            label: '單一商品蠻幹推銷',
+            data: [4, 3.5, 4.5, 3, 2],
+            borderColor: cData2,
+            backgroundColor: cFill2,
+            borderWidth: 2,
+            borderDash: [4, 3],
+            pointRadius: 3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          r: {
+            min: 0,
+            max: 10,
+            ticks: { stepSize: 2, color: cMuted, backdropColor: 'transparent' },
+            grid: { color: cGrid },
+            angleLines: { color: cGrid },
+            pointLabels: { color: cInk, font: { size: 12, weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: cInk, boxWidth: 14, padding: 14 }
+          }
+        }
+      }
+    });
+  }
+
+  var trajCtx = document.getElementById('scenarioTrajectoryChart');
+  if (trajCtx && typeof Chart !== 'undefined') {
+    trajectoryChartInstance = new Chart(trajCtx, {
+      type: 'line',
+      data: {
+        labels: [],
+        datasets: [
+          {
+            label: '路徑二：風險轉移＋資產挪移配置 (萬元)',
+            data: [],
+            borderColor: cData1,
+            backgroundColor: cFill1,
+            borderWidth: 2.5,
+            tension: 0.2,
+            pointRadius: 3
+          },
+          {
+            label: '路徑一：自己硬扛衝擊後資產 (萬元)',
+            data: [],
+            borderColor: cErr,
+            backgroundColor: cFillErr,
+            borderWidth: 2,
+            tension: 0.2,
+            pointRadius: 3
+          },
+          {
+            label: '自我防禦門檻（衝擊額 2 倍）',
+            data: [],
+            borderColor: cData2,
+            borderWidth: 1.5,
+            borderDash: [5, 4],
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            grid: { color: cGrid },
+            ticks: { color: cMuted }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: cGrid },
+            ticks: {
+              color: cMuted,
+              callback: function(value) { return value + ' 萬'; }
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: cInk, boxWidth: 14, padding: 14 }
+          }
+        }
+      }
+    });
+  }
+}
+
+function initScrollReveal() {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    for (var i = 0; i < els.length; i++) els[i].classList.add('is-visible');
+    return;
+  }
+  var observer = new IntersectionObserver(function(entries, obs) {
+    for (var j = 0; j < entries.length; j++) {
+      if (entries[j].isIntersecting) {
+        entries[j].target.classList.add('is-visible');
+        obs.unobserve(entries[j].target);
+      }
+    }
+  }, { threshold: 0.08 });
+  for (var k = 0; k < els.length; k++) observer.observe(els[k]);
+}
+
+function restoreFromSaved(saved) {
+  if (!saved || typeof saved !== 'object') return;
+  if (saved.explored) appState.explored = saved.explored;
+  if (saved.icebergMode) setIcebergMode(saved.icebergMode);
+  if (saved.icebergNode) inspectIceberg(saved.icebergNode);
+  if (saved.riskPath) selectRiskPath(saved.riskPath);
+  if (saved.cascadeMode) setCascadeMode(saved.cascadeMode);
+  if (saved.selectedTier) selectTier(saved.selectedTier);
+  if (saved.commTrack) selectCommTrack(saved.commTrack);
+  if (saved.quadrant) selectQuadrant(saved.quadrant);
+  if (saved.preset) {
+    appState.preset = saved.preset;
+    var btnS = document.getElementById('preset-single');
+    var btnM = document.getElementById('preset-sandwich');
+    var btnW = document.getElementById('preset-wealth');
+    if (btnS) btnS.classList.toggle('is-active', saved.preset === 'single');
+    if (btnM) btnM.classList.toggle('is-active', saved.preset === 'sandwich');
+    if (btnW) btnW.classList.toggle('is-active', saved.preset === 'wealth');
+  }
+  if (saved.calc) {
+    appState.calc = saved.calc;
+    syncCalcInputsFromState();
+    updateScenarioCalculations();
+  }
+  if (saved.diagChecks) appState.diagChecks = saved.diagChecks;
+  if (saved.diagStage) appState.diagStage = saved.diagStage;
+  if (typeof saved.diagNotes === 'string') {
+    appState.diagNotes = saved.diagNotes;
+    var notesEl = document.getElementById('diag-notes');
+    if (notesEl) notesEl.value = saved.diagNotes;
+  }
+  if (saved.alloc) {
+    appState.alloc = saved.alloc;
+    syncAllocInputsFromState();
+    updateAllocUI();
+  }
+  renderDiagStage();
+  updateProgressUI();
+}
+
+async function bootstrapApp() {
+  initCharts();
+  initScrollReveal();
+  syncCalcInputsFromState();
+  updateScenarioCalculations();
+  renderDiagStage();
+  syncAllocInputsFromState();
+  updateAllocUI();
+  updateProgressUI();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      var saved = await window.notebookAppApi.getAppState();
+      if (saved) {
+        restoreFromSaved(saved);
+      }
+    } catch (err) {
+      // Fall back silently to defaults
+    }
+  }
+
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', bootstrapApp);
+</script>
+</body>
+</html>

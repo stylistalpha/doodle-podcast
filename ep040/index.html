@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>資產靈活運用：股票質押與投資型保單借款互動指南</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter Style Tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --secondary-container: #e2ede8;
+      --tertiary: #8a6a35;
+      --tertiary-container: #f3ead8;
+      --error: #9b2c2c;
+      --error-container: #f8e5e5;
+      --on-error: #f7f4ec;
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --navy-rule: 1px solid var(--primary);
+      --title-brass-accent: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-lede-ink: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+
+      /* 2. Shared Tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      overflow-x: clip;
+    }
+    .page-shell * { min-width: 0; }
+
+    /* 1. Navy Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--title-brass-accent);
+      margin-bottom: var(--space-sm);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-md);
+      color: var(--on-primary);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+      max-width: 24ch;
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--title-lede-ink);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    /* Quick Jump Strip (inside cover bottom, non-sticky) */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+    }
+    .chapter-link {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-xs) 0;
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .chapter-link:hover {
+      color: var(--title-brass-accent);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Statement Figure Cards */
+    .figure-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-2xl);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .figure-delta.is-positive { color: var(--secondary); }
+    .figure-delta.is-error { color: var(--error); }
+
+    /* Section Headings */
+    .report-section {
+      margin-bottom: var(--space-3xl);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .section-kicker {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-intro {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+    }
+
+    /* Buttons & Stamps */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--tertiary);
+      border-radius: var(--rounded);
+      padding: 0.125rem var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Chapter 1: Interactive Collateral SVG Explorer */
+    .collateral-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .panel-leaf {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .hotspot-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .hotspot-node:hover { opacity: 0.88; }
+    .detail-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .detail-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--primary);
+    }
+    .hotspot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .hotspot-btn {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--hairline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .hotspot-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .metric-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .metric-mini {
+      background: var(--background);
+      padding: var(--space-sm);
+      border-left: 2px solid var(--outline);
+    }
+    .metric-mini .m-lbl {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .metric-mini .m-val {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Chapter 2: Scrollytelling PIN CORE */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: var(--space-lg);
+      min-height: 520px;
+      margin: 0;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .steps {
+      padding: 6vh 0 14vh;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .step {
+      min-height: 56vh;
+      display: grid;
+      align-content: center;
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline-variant);
+      padding: var(--space-lg);
+      opacity: 0.55;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      cursor: pointer;
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+    }
+    .step-idx {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .step-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .step-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+    .beat-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    .beat-chip {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .beat-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .scrolly-caption-box {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--primary);
+      font-size: 0.9375rem;
+    }
+
+    /* Chapter 3: Matrix Explorer + Simulator Dashboard */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .table-wrap {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      overflow-x: auto;
+      margin-bottom: var(--space-xl);
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.charter-table thead th {
+      background: var(--surface-container-high);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--brass-rule);
+      white-space: nowrap;
+    }
+    table.charter-table tbody tr {
+      border-bottom: var(--hairline);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.charter-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    table.charter-table tbody tr.is-selected {
+      background: var(--primary-container);
+    }
+    table.charter-table td {
+      padding: var(--space-md);
+      vertical-align: top;
+    }
+    .dim-note-box {
+      margin-top: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Scenario Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .sim-inputs {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .input-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="number"], input[type="text"], textarea, select {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 44px;
+      width: 100%;
+    }
+    input[type="number"] {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"]:focus, input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+    }
+    .sim-outputs {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sim-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .chart-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      min-height: 330px;
+    }
+    .sim-notice {
+      background: var(--surface-container);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+    }
+    .sim-notice.is-alert {
+      background: var(--error-container);
+      border-left-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Chapter 4: Repayment & Insurance Law (§112 vs §113) */
+    .dual-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .law-toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .law-verdict {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+    }
+    .law-verdict.is-estate {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+
+    /* Chapter 5: Persistent Checklist & Export */
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .checklist-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+    }
+    .check-item {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md) 0;
+      border-bottom: var(--hairline);
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-box {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .check-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+      cursor: pointer;
+    }
+    .check-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .progress-bar-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .inline-status {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+
+    /* Footer / Source Attribution */
+    .report-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 900px) {
+      .collateral-layout,
+      .scrolly,
+      .sim-grid,
+      .tracker-grid {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        position: static;
+        min-height: 360px;
+      }
+      .step {
+        min-height: auto;
+      }
+      .steps {
+        padding: var(--space-md) 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell { padding: var(--space-lg) var(--space-md); }
+      .title-band { padding: var(--space-xl) var(--space-md); }
+      .metric-pair { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Navy Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <span class="kicker">資產流動性與傳承結構指南 · 互動決策專報</span>
+      <h1>讓資產運用更有彈性：股票質押與投資型保單借款</h1>
+      <p class="lede">
+        當資金需求出現時，手上的資產除了直接出售，也能作為借款基礎。本指南以具體結構圖解、100 萬元情境模擬與《保險法》傳承檢核，協助您比較兩種工具在擔保計算、換標的銜接與還款安排上的核心差異。
+      </p>
+      <nav class="chapter-nav" aria-label="章節導覽">
+        <button type="button" class="chapter-link" onclick="jumpToSection('sec-collateral')">01 擔保基礎差異</button>
+        <button type="button" class="chapter-link" onclick="jumpToSection('sec-100w')">02 100 萬元換標的銜接</button>
+        <button type="button" class="chapter-link" onclick="jumpToSection('sec-explorer')">03 結構對照與情境試算</button>
+        <button type="button" class="chapter-link" onclick="jumpToSection('sec-inheritance')">04 還款節奏與身故傳承</button>
+        <button type="button" class="chapter-link" onclick="jumpToSection('sec-tracker')">05 六大檢核追蹤表</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- Benchmark Statement Figures -->
+    <section aria-label="基準案例摘要數據">
+      <div class="figure-strip">
+        <article class="figure-card">
+          <span class="figure-label">基準案例：起始投資與借款</span>
+          <div class="figure-value">100 萬 / 借 20 萬</div>
+          <span class="figure-delta">起始資產淨值 80 萬元</span>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">帳面下跌 20 萬元後淨值</span>
+          <div class="figure-value">60 萬元</div>
+          <span class="figure-delta is-error">資產價值 80 萬 − 未償借款 20 萬</span>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">股票質押換標的再投入規模</span>
+          <div class="figure-value">約 60 萬元</div>
+          <span class="figure-delta">無替代擔保品時須先塗銷質權並清償 20 萬</span>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">投資型保單內部轉換配置規模</span>
+          <div class="figure-value">約 80 萬元</div>
+          <span class="figure-delta is-positive">借款 20 萬列為負債，帳戶內續配（非可領現金）</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chapter 01: Interactive Collateral SVG Explorer -->
+    <section class="report-section" id="sec-collateral">
+      <div class="section-head">
+        <span class="section-kicker">01 · 擔保基礎如何影響資金調度</span>
+        <h2>單一股票市值直接牽動維持率，保單借款則以整體帳戶價值為基礎</h2>
+      </div>
+      <p class="section-intro">
+        股票質押以質押股票的市值為重要依據；若擔保品集中於單一股票，價格波動會立刻反映在擔保價值與維持率上。投資型保單借款則依整張保單帳戶價值計算可借額度，資金運用與帳戶內的投資標的配置也能分別處理。請拖曳下方市場跌幅滑桿，或點擊圖面節點檢視結構差異。
+      </p>
+
+      <div class="collateral-layout">
+        <div class="panel-leaf">
+          <div class="control-bar">
+            <div class="control-group">
+              <label class="control-label" for="collateral-drop-slider">
+                模擬單一標的市場漲跌：<strong id="collateral-drop-readout">-20%</strong>
+              </label>
+              <input type="range" id="collateral-drop-slider" min="-40" max="20" step="5" value="-20" oninput="updateCollateralVisual(this.value)">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="setCollateralPreset(-20)">基準 -20%</button>
+              <button type="button" class="btn btn-secondary" onclick="setCollateralPreset(-35)">劇烈回檔 -35%</button>
+              <button type="button" class="btn btn-secondary" onclick="setCollateralPreset(10)">上漲 +10%</button>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 760 400" role="img" aria-label="股票質押與投資型保單擔保結構對照圖" id="svg-collateral">
+              <!-- Left Panel: Stock Pledge -->
+              <rect x="14" y="14" width="348" height="372" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="14" y1="14" x2="362" y2="14" stroke="var(--outline)" stroke-width="3"/>
+              <text x="32" y="46" font-family="var(--font-headline)" font-size="18" font-weight="700" fill="var(--primary)">路徑 A｜股票質押借款</text>
+              <text x="32" y="68" font-size="12" fill="var(--on-surface-variant)">擔保品集中於單一股票市值</text>
+
+              <!-- Interactive Node: Single Stock -->
+              <g class="hotspot-node" onclick="selectHotspot('single-stock')" onkeydown="handleHotspotKey(event, 'single-stock')" tabindex="0" role="button" aria-label="檢視單一股票市值節點">
+                <rect x="36" y="92" width="304" height="86" rx="2" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+                <text x="52" y="118" font-size="13" font-weight="600" fill="var(--primary)">質押標的：單一股票市值</text>
+                <rect x="52" y="132" width="272" height="16" fill="var(--surface-container-high)"/>
+                <rect id="svg-stock-bar" x="52" y="132" width="218" height="16" fill="var(--data-1)"/>
+                <text id="svg-stock-val" x="52" y="166" font-size="13" font-weight="600" fill="var(--on-surface)">目前市值：80 萬元（受單一價格直接影響）</text>
+              </g>
+
+              <!-- Arrow Down -->
+              <line x1="188" y1="178" x2="188" y2="206" stroke="var(--primary)" stroke-width="2"/>
+              <polygon points="182,202 194,202 188,212" fill="var(--primary)"/>
+
+              <!-- Interactive Node: Maintenance Ratio -->
+              <g class="hotspot-node" onclick="selectHotspot('maintenance-ratio')" onkeydown="handleHotspotKey(event, 'maintenance-ratio')" tabindex="0" role="button" aria-label="檢視擔保維持率與補繳安排">
+                <rect x="36" y="214" width="304" height="88" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="52" y="238" font-size="13" font-weight="600" fill="var(--on-surface)">擔保維持率指標（與契約補繳規定連動）</text>
+                <rect x="52" y="250" width="272" height="14" fill="var(--surface-container-high)"/>
+                <rect id="svg-ratio-bar" x="52" y="250" width="200" height="14" fill="var(--tertiary)"/>
+                <text id="svg-ratio-text" x="52" y="284" font-size="12" font-weight="600" fill="var(--tertiary)">單一跌幅直擊維持率，須留意補繳安排</text>
+              </g>
+
+              <!-- Footer Note Left -->
+              <text x="36" y="334" font-size="12" fill="var(--on-surface-variant)">• 依證券商規定計算擔保維持率</text>
+              <text x="36" y="356" font-size="12" fill="var(--on-surface-variant)">• 無其他擔保品時，換股常須先處理質權</text>
+
+              <!-- Right Panel: Policy Loan -->
+              <rect x="398" y="14" width="348" height="372" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="398" y1="14" x2="746" y2="14" stroke="var(--secondary)" stroke-width="3"/>
+              <text x="416" y="46" font-family="var(--font-headline)" font-size="18" font-weight="700" fill="var(--secondary)">路徑 B｜投資型保單借款</text>
+              <text x="416" y="68" font-size="12" fill="var(--on-surface-variant)">以整張保單帳戶價值計算可借額度</text>
+
+              <!-- Interactive Node: Diversified Pool -->
+              <g class="hotspot-node" onclick="selectHotspot('policy-pool')" onkeydown="handleHotspotKey(event, 'policy-pool')" tabindex="0" role="button" aria-label="檢視分散配置與整體帳戶價值">
+                <rect x="420" y="92" width="304" height="104" rx="2" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+                <text x="436" y="116" font-size="13" font-weight="600" fill="var(--secondary)">保單內多項標的共同反映帳戶價值</text>
+                <!-- 3 sub-blocks -->
+                <rect x="436" y="128" width="84" height="32" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+                <text x="446" y="148" font-size="11" fill="var(--on-surface)">標的甲(波動)</text>
+                <rect x="530" y="128" width="84" height="32" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+                <text x="540" y="148" font-size="11" fill="var(--on-surface)">標的乙(分散)</text>
+                <rect x="624" y="128" width="84" height="32" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+                <text x="634" y="148" font-size="11" fill="var(--on-surface)">標的丙(緩衝)</text>
+                <text id="svg-policy-val" x="436" y="182" font-size="12" font-weight="600" fill="var(--secondary)">配置越分散，單一標的衝擊由整體稀釋</text>
+              </g>
+
+              <!-- Arrow Down -->
+              <line x1="572" y1="196" x2="572" y2="218" stroke="var(--secondary)" stroke-width="2"/>
+              <polygon points="566,214 578,214 572,224" fill="var(--secondary)"/>
+
+              <!-- Interactive Node: Separation -->
+              <g class="hotspot-node" onclick="selectHotspot('separate-handling')" onkeydown="handleHotspotKey(event, 'separate-handling')" tabindex="0" role="button" aria-label="檢視資金運用與標的配置分離機制">
+                <rect x="420" y="226" width="304" height="76" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="436" y="250" font-size="13" font-weight="600" fill="var(--on-surface)">資金運用與保單內標的配置可分別處理</text>
+                <text x="436" y="274" font-size="12" fill="var(--on-surface-variant)">轉換標的時，借款可繼續依原約定存在</text>
+              </g>
+
+              <!-- Interactive Node: Fee & FX -->
+              <g class="hotspot-node" onclick="selectHotspot('fx-fees')" onkeydown="handleHotspotKey(event, 'fx-fees')" tabindex="0" role="button" aria-label="檢視匯率與保單費用影響">
+                <rect x="420" y="314" width="304" height="52" rx="2" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+                <text x="436" y="336" font-size="12" font-weight="600" fill="var(--tertiary)">變動因子：標的表現 × 匯率 × 保單費用</text>
+                <text x="436" y="354" font-size="11" fill="var(--on-surface-variant)">點擊可檢視保單帳戶價值的影響要素</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Contextual Detail Card -->
+        <aside class="detail-card" aria-live="polite">
+          <div class="hotspot-pills" role="tablist" aria-label="選擇結構重點">
+            <button type="button" class="hotspot-btn is-active" data-hotspot="single-stock" onclick="selectHotspot('single-stock')">單一股市值</button>
+            <button type="button" class="hotspot-btn" data-hotspot="maintenance-ratio" onclick="selectHotspot('maintenance-ratio')">維持率與補繳</button>
+            <button type="button" class="hotspot-btn" data-hotspot="policy-pool" onclick="selectHotspot('policy-pool')">整體帳戶分散</button>
+            <button type="button" class="hotspot-btn" data-hotspot="separate-handling" onclick="selectHotspot('separate-handling')">資金配置分離</button>
+            <button type="button" class="hotspot-btn" data-hotspot="fx-fees" onclick="selectHotspot('fx-fees')">匯率與保單費用</button>
+          </div>
+
+          <span class="stamp-tag" id="hotspot-tag">股票質押關鍵</span>
+          <h3 id="hotspot-title">質押標的集中在單一股票時</h3>
+          <p id="hotspot-body">
+            股票質押借款以質押股票的市值作為核心擔保依據。當擔保品高度集中在單一股票，該股價的每一分變動都會直接等比例反映在擔保價值與維持率上，缺乏其他資產的緩衝。
+          </p>
+
+          <div class="metric-pair">
+            <div class="metric-mini">
+              <span class="m-lbl">單一股票模擬估值（基準100萬）</span>
+              <span class="m-val" id="mini-stock-val">80.0 萬元</span>
+            </div>
+            <div class="metric-mini">
+              <span class="m-lbl">分散配置情境參考估值</span>
+              <span class="m-val" id="mini-policy-val">90.0 萬元</span>
+            </div>
+          </div>
+          <p style="font-size: 0.8125rem; color: var(--on-surface-variant); margin: 0;">
+            註：右方「分散配置情境」假設僅 50% 部位受該單一市場事件影響，僅供理解分散效果之概念對照。
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Chapter 02: 100萬元的例子 Scrollytelling -->
+    <section class="report-section" id="sec-100w">
+      <div class="section-head">
+        <span class="section-kicker">02 · 100 萬元情境實例拆解</span>
+        <h2>同樣剩 80 萬元資產、60 萬元淨值，為何換標的時的可配置資金相差 20 萬？</h2>
+      </div>
+      <p class="section-intro">
+        往下捲動（或點擊階段按鈕）觀察 100 萬元投資、借款 20 萬元並遭遇 20 萬元帳面下跌後，兩種工具在「轉換投資標的」時的資金銜接路徑。
+      </p>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic" aria-label="100萬元換標的資金銜接動態圖解">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm); flex-wrap:wrap; gap:var(--space-xs);">
+              <span class="stamp-tag" id="scrolly-badge">階段 1 / 5 · 起始建倉</span>
+              <span style="font-size:var(--label-size); color:var(--on-surface-variant);" id="scrolly-networth">雙方淨值皆為 80 萬元</span>
+            </div>
+
+            <svg viewBox="0 0 640 340" role="img" aria-label="雙軌資金流向與換標的銜接結構圖">
+              <!-- Track Headers -->
+              <text x="20" y="28" font-family="var(--font-headline)" font-size="16" font-weight="700" fill="var(--primary)">A. 股票質押（單一股票）</text>
+              <text x="340" y="28" font-family="var(--font-headline)" font-size="16" font-weight="700" fill="var(--secondary)">B. 投資型保單帳戶</text>
+              <line x1="320" y1="12" x2="320" y2="328" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+
+              <!-- Left Track: Asset Bar -->
+              <text x="20" y="56" font-size="12" fill="var(--on-surface-variant)">資產總價值</text>
+              <rect x="20" y="64" width="260" height="32" fill="var(--surface-container-high)"/>
+              <rect id="sc-a-asset-bar" x="20" y="64" width="260" height="32" fill="var(--data-1)"/>
+              <text id="sc-a-asset-txt" x="30" y="85" font-size="13" font-weight="600" fill="var(--on-primary)">100 萬元</text>
+
+              <!-- Left Track: Debt Bar -->
+              <text x="20" y="120" font-size="12" fill="var(--on-surface-variant)">未償還借款負債</text>
+              <rect x="20" y="128" width="260" height="24" fill="var(--surface-container-high)"/>
+              <rect id="sc-a-debt-bar" x="20" y="128" width="52" height="24" fill="var(--error)"/>
+              <text id="sc-a-debt-txt" x="80" y="145" font-size="12" font-weight="600" fill="var(--error)">20 萬元</text>
+
+              <!-- Left Track: Action Gate -->
+              <rect id="sc-a-gate" x="20" y="172" width="260" height="58" rx="2" fill="var(--surface-container)" stroke="var(--outline)"/>
+              <text id="sc-a-gate-t1" x="32" y="196" font-size="13" font-weight="600" fill="var(--on-surface)">質押狀態正常</text>
+              <text id="sc-a-gate-t2" x="32" y="216" font-size="12" fill="var(--on-surface-variant)">股票作為擔保品設定質權</text>
+
+              <!-- Left Track: Reinvest Bar -->
+              <text x="20" y="256" font-size="12" fill="var(--on-surface-variant)">換標的可投入規模</text>
+              <rect x="20" y="264" width="260" height="34" fill="var(--surface-container-high)"/>
+              <rect id="sc-a-reinvest-bar" x="20" y="264" width="208" height="34" fill="var(--data-2)"/>
+              <text id="sc-a-reinvest-txt" x="30" y="286" font-size="13" font-weight="700" fill="var(--on-primary)">淨值 80 萬</text>
+
+              <!-- Right Track: Asset Bar -->
+              <text x="348" y="56" font-size="12" fill="var(--on-surface-variant)">保單帳戶總價值</text>
+              <rect x="348" y="64" width="260" height="32" fill="var(--surface-container-high)"/>
+              <rect id="sc-b-asset-bar" x="348" y="64" width="260" height="32" fill="var(--data-3)"/>
+              <text id="sc-b-asset-txt" x="358" y="85" font-size="13" font-weight="600" fill="var(--on-primary)">100 萬元</text>
+
+              <!-- Right Track: Debt Bar -->
+              <text x="348" y="120" font-size="12" fill="var(--on-surface-variant)">保單借款餘額（負債）</text>
+              <rect x="348" y="128" width="260" height="24" fill="var(--surface-container-high)"/>
+              <rect id="sc-b-debt-bar" x="348" y="128" width="52" height="24" fill="var(--error)"/>
+              <text id="sc-b-debt-txt" x="408" y="145" font-size="12" font-weight="600" fill="var(--error)">20 萬元</text>
+
+              <!-- Right Track: Action Gate -->
+              <rect id="sc-b-gate" x="348" y="172" width="260" height="58" rx="2" fill="var(--secondary-container)" stroke="var(--secondary)"/>
+              <text id="sc-b-gate-t1" x="360" y="196" font-size="13" font-weight="600" fill="var(--secondary)">保單帳戶運作中</text>
+              <text id="sc-b-gate-t2" x="360" y="216" font-size="12" fill="var(--on-surface-variant)">資金運用與內部配置可分開處理</text>
+
+              <!-- Right Track: Reinvest Bar -->
+              <text x="348" y="256" font-size="12" fill="var(--on-surface-variant)">帳戶內可轉換配置價值</text>
+              <rect x="348" y="264" width="260" height="34" fill="var(--surface-container-high)"/>
+              <rect id="sc-b-reinvest-bar" x="348" y="264" width="208" height="34" fill="var(--data-3)"/>
+              <text id="sc-b-reinvest-txt" x="358" y="286" font-size="13" font-weight="700" fill="var(--on-primary)">淨值 80 萬</text>
+            </svg>
+          </div>
+
+          <div>
+            <div class="scrolly-caption-box" id="scrolly-caption">
+              初始投入 100 萬元並借款 20 萬元，此時雙方資產總值皆為 100 萬元，扣除 20 萬元負債後淨值均為 80 萬元。
+            </div>
+            <div class="beat-nav-row" role="group" aria-label="快速切換範例階段">
+              <button type="button" class="beat-chip is-active" onclick="activateBeat(0)">1. 起始借款</button>
+              <button type="button" class="beat-chip" onclick="activateBeat(1)">2. 下跌 20 萬</button>
+              <button type="button" class="beat-chip" onclick="activateBeat(2)">3. 股票質押賣出</button>
+              <button type="button" class="beat-chip" onclick="activateBeat(3)">4. 保單內部轉換</button>
+              <button type="button" class="beat-chip" onclick="activateBeat(4)">5. 總值與提領之別</button>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="scrolly-steps"></div>
+      </div>
+    </section>
+
+    <!-- Chapter 03: Pattern Explorer & Scenario Calculator -->
+    <section class="report-section" id="sec-explorer">
+      <div class="section-head">
+        <span class="section-kicker">03 · 結構模式探索與情境試算儀表板</span>
+        <h2>六大決策維度對照，並測試不同市場跌幅與借款成數的資金銜接效果</h2>
+      </div>
+      <p class="section-intro">
+        下表彙整選擇借款方式時須檢視的關鍵結構差異；您可以依主題篩選並點擊任一列查看實務重點，再透過下方互動計算機輸入您的投資與借款參數，測試各情境下的資產留存與再配置差異。
+      </p>
+
+      <!-- Filter Chips -->
+      <div class="filter-bar" role="group" aria-label="篩選比較維度">
+        <button type="button" class="btn btn-secondary is-active" data-cat="all" onclick="filterMatrix('all', this)">全部 6 大維度</button>
+        <button type="button" class="btn btn-secondary" data-cat="collateral" onclick="filterMatrix('collateral', this)">擔保與風險集中</button>
+        <button type="button" class="btn btn-secondary" data-cat="switch" onclick="filterMatrix('switch', this)">標的轉換與提領</button>
+        <button type="button" class="btn btn-secondary" data-cat="repay" onclick="filterMatrix('repay', this)">還款節奏與法規傳承</button>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="table-wrap">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th>檢視維度</th>
+              <th>股票質押借款</th>
+              <th>投資型保單借款</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Scenario Calculator -->
+      <div class="sim-grid">
+        <div class="sim-inputs">
+          <div style="border-bottom: var(--hairline); padding-bottom: var(--space-sm);">
+            <span class="section-kicker">互動情境試算器</span>
+            <h3 style="font-family:var(--font-headline); margin:0; font-size:var(--subhead-size);">自訂資產、借款與市場變動參數</h3>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="applySimPreset(100, 20, -20, 6)">範例基準 (100/20/-20%)</button>
+            <button type="button" class="btn btn-secondary" onclick="applySimPreset(200, 50, -10, 8)">溫和修正 (200/50/-10%)</button>
+            <button type="button" class="btn btn-secondary" onclick="applySimPreset(100, 40, -35, 6)">深度壓測 (100/40/-35%)</button>
+          </div>
+
+          <div class="input-block">
+            <label class="control-label" for="sim-principal-num">初始投資總額（萬元）</label>
+            <div class="input-row">
+              <input type="range" id="sim-principal-slider" min="50" max="1000" step="10" value="100" oninput="syncPrincipalFromSlider(this.value)">
+              <input type="number" id="sim-principal-num" min="50" max="1000" step="10" value="100" oninput="syncPrincipalFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-block">
+            <label class="control-label" for="sim-loan-num">借款金額（萬元）</label>
+            <div class="input-row">
+              <input type="range" id="sim-loan-slider" min="5" max="600" step="5" value="20" oninput="syncLoanFromSlider(this.value)">
+              <input type="number" id="sim-loan-num" min="5" max="600" step="5" value="20" oninput="syncLoanFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-block">
+            <label class="control-label" for="sim-drop-num">市場帳面變動率（%）</label>
+            <div class="input-row">
+              <input type="range" id="sim-drop-slider" min="-50" max="40" step="5" value="-20" oninput="syncDropFromSlider(this.value)">
+              <input type="number" id="sim-drop-num" min="-50" max="40" step="5" value="-20" oninput="syncDropFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-block">
+            <label class="control-label" for="sim-return-num">假設換標的後年化報酬率（% · 情境模擬參數）</label>
+            <div class="input-row">
+              <input type="range" id="sim-return-slider" min="0" max="12" step="1" value="6" oninput="syncReturnFromSlider(this.value)">
+              <input type="number" id="sim-return-num" min="0" max="12" step="1" value="6" oninput="syncReturnFromNumber(this.value)">
+            </div>
+          </div>
+
+          <p style="font-size: 0.8125rem; color: var(--on-surface-variant); margin: 0;">
+            說明：模擬計算尚未扣除個別契約之借款利息、保單費用、匯率波動或轉換手續費，實際數值請依契約條款為準。
+          </p>
+        </div>
+
+        <div class="sim-outputs">
+          <div class="sim-kpi-grid">
+            <article class="figure-card">
+              <span class="figure-label">變動後資產總值與淨值</span>
+              <div class="figure-value" id="kpi-value-net">80 / 60 萬</div>
+              <span class="figure-delta" id="kpi-value-sub">總值 80 萬 · 扣除借款 20 萬</span>
+            </article>
+            <article class="figure-card">
+              <span class="figure-label">股票質押換股可再投入</span>
+              <div class="figure-value" id="kpi-stock-reinvest">約 60 萬元</div>
+              <span class="figure-delta" id="kpi-stock-sub">賣出償清借款後之餘額</span>
+            </article>
+            <article class="figure-card">
+              <span class="figure-label">保單內部轉換可配置部位</span>
+              <div class="figure-value" id="kpi-policy-reinvest">約 80 萬元</div>
+              <span class="figure-delta is-positive" id="kpi-policy-sub">多出 20 萬元部位留存帳戶配置</span>
+            </article>
+          </div>
+
+          <div class="chart-card">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+              <h3 style="font-family:var(--font-headline); margin:0; font-size:var(--subhead-size);">換標的後 5 年資產部位推演對照（萬元）</h3>
+              <span style="font-size:var(--label-size); color:var(--on-surface-variant);">未扣借款利息與保單相關費用之概念模擬</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="scenario-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="sim-notice" id="sim-notice-box">
+            在目前情境下，投資型保單透過內部標的轉換，能以約 80 萬元的帳戶總值進行再配置（20 萬元借款維持列帳負債）；但請留意該 80 萬元屬於「帳戶總值」，並非可部分提領之現金。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 04: Repayment Rhythm & Inheritance Law -->
+    <section class="report-section" id="sec-inheritance">
+      <div class="section-head">
+        <span class="section-kicker">04 · 還款彈性與家庭傳承規劃</span>
+        <h2>還款節奏各有不同，投資型壽險另可依《保險法》安排身故受益人</h2>
+      </div>
+      <p class="section-intro">
+        股票質押通常約定借款期限與到期展延規則，保單借款本金清償則多具彈性。此外，投資型人壽保險結合投資帳戶與人壽保障，透過指定受益人安排，能依《保險法》第 112 條與第 113 條區分身故保險金是否作為遺產。
+      </p>
+
+      <div class="dual-feature-grid">
+        <!-- Interactive Repayment Timeline SVG -->
+        <div class="panel-leaf">
+          <span class="stamp-tag">還款時間軸互動檢視</span>
+          <h3 style="font-family:var(--font-headline); margin: var(--space-sm) 0 var(--space-md); font-size:var(--subhead-size);">兩種借款的期限與清償節奏比較</h3>
+
+          <div class="btn-row" style="margin-bottom:var(--space-md);">
+            <button type="button" class="btn btn-secondary is-active" onclick="selectRepayStage(0, this)">借款起算</button>
+            <button type="button" class="btn btn-secondary" onclick="selectRepayStage(1, this)">期中資金寬裕</button>
+            <button type="button" class="btn btn-secondary" onclick="selectRepayStage(2, this)">約定到期時</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 520 220" role="img" aria-label="股票質押與保單借款還款節奏對照時間軸">
+              <!-- Track 1: Stock Pledge -->
+              <text x="16" y="34" font-size="13" font-weight="600" fill="var(--primary)">股票質押借款（期限與展延制）</text>
+              <line x1="28" y1="68" x2="484" y2="68" stroke="var(--outline-variant)" stroke-width="3"/>
+              <circle cx="64" cy="68" r="10" fill="var(--primary)"/>
+              <text x="40" y="96" font-size="11" fill="var(--on-surface-variant)">約定期間</text>
+              <circle cx="256" cy="68" r="10" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="224" y="96" font-size="11" fill="var(--on-surface-variant)">契約存續期</text>
+              <circle cx="448" cy="68" r="10" fill="var(--tertiary)"/>
+              <text x="398" y="96" font-size="11" fill="var(--on-surface-variant)">到期還款或展延</text>
+
+              <!-- Track 2: Policy Loan -->
+              <text x="16" y="144" font-size="13" font-weight="600" fill="var(--secondary)">保單借款（彈性本金清償制）</text>
+              <line x1="28" y1="176" x2="484" y2="176" stroke="var(--secondary-container)" stroke-width="5"/>
+              <circle cx="64" cy="176" r="10" fill="var(--secondary)"/>
+              <text x="40" y="204" font-size="11" fill="var(--on-surface-variant)">撥款啟用</text>
+              <circle cx="192" cy="176" r="8" fill="var(--secondary)"/>
+              <circle cx="296" cy="176" r="8" fill="var(--secondary)"/>
+              <circle cx="400" cy="176" r="8" fill="var(--secondary)"/>
+              <text x="176" y="204" font-size="11" fill="var(--secondary)">多數商品允許隨時或部分清償本金</text>
+
+              <!-- Active Highlight Ring -->
+              <circle id="repay-ring-a" cx="64" cy="68" r="16" fill="none" stroke="var(--outline)" stroke-width="2.5"/>
+              <circle id="repay-ring-b" cx="64" cy="176" r="16" fill="none" stroke="var(--outline)" stroke-width="2.5"/>
+            </svg>
+          </div>
+
+          <div class="law-verdict" id="repay-detail-box">
+            <strong>借款起算階段：</strong>股票質押通常會約定借款期間（如券商融通期限規範或銀行個別契約）；保單借款則依整體保單帳戶價值核計額度，進入彈性動用狀態。
+          </div>
+        </div>
+
+        <!-- Interactive Legal Decision Tree SVG (§112 vs §113) -->
+        <div class="panel-leaf">
+          <span class="stamp-tag">《保險法》第 112 條 vs. 第 113 條</span>
+          <h3 style="font-family:var(--font-headline); margin: var(--space-sm) 0 var(--space-md); font-size:var(--subhead-size);">投資型壽險身故保險金歸屬互動圖解</h3>
+
+          <div class="law-toggle-group" role="group" aria-label="切換身故受益人指定狀態">
+            <button type="button" class="btn btn-secondary is-active" id="btn-law-112" onclick="selectLawBranch(112)">情境：已指定身故受益人（第 112 條）</button>
+            <button type="button" class="btn btn-secondary" id="btn-law-113" onclick="selectLawBranch(113)">情境：未指定受益人（第 113 條）</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 520 220" role="img" aria-label="保險法第112條與第113條身故保險金流向圖">
+              <!-- Root Node -->
+              <rect x="16" y="76" width="144" height="68" rx="2" fill="var(--primary)" />
+              <text x="28" y="106" font-size="13" font-weight="600" fill="var(--on-primary)">投資型人壽保險</text>
+              <text x="28" y="126" font-size="11" fill="var(--title-brass-accent)">投資帳戶 ＋ 人壽保障</text>
+
+              <!-- Top Branch (112) -->
+              <path id="law-path-112" d="M 160 98 C 210 98, 210 52, 260 52" fill="none" stroke="var(--secondary)" stroke-width="3"/>
+              <rect id="law-box-112" x="260" y="18" width="244" height="72" rx="2" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="274" y="44" font-size="13" font-weight="700" fill="var(--secondary)">依第 112 條：指定受益人</text>
+              <text x="274" y="64" font-size="12" fill="var(--on-surface)">不作為被保險人的遺產</text>
+              <text x="274" y="80" font-size="11" fill="var(--on-surface-variant)">依契約預先安排身故給付受領對象</text>
+
+              <!-- Bottom Branch (113) -->
+              <path id="law-path-113" d="M 160 122 C 210 122, 210 168, 260 168" fill="none" stroke="var(--outline-variant)" stroke-width="2"/>
+              <rect id="law-box-113" x="260" y="130" width="244" height="72" rx="2" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="274" y="156" font-size="13" font-weight="700" fill="var(--on-surface-variant)">依第 113 條：未指定受益人</text>
+              <text x="274" y="176" font-size="12" fill="var(--on-surface-variant)">作為被保險人的遺產</text>
+              <text x="274" y="192" font-size="11" fill="var(--on-surface-variant)">無法直接指定特定受領人</text>
+            </svg>
+          </div>
+
+          <div class="law-verdict" id="law-verdict-box">
+            <strong>第 112 條效果：</strong>約定於被保險人死亡時給付指定受益人的保險金，不作為被保險人的遺產，可同時兼顧市場資產配置與家庭傳承規劃。（相關稅務結果仍須依保單內容、投保情形及個案事實判斷。）
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 05: Persistent Readiness Tracker -->
+    <section class="report-section" id="sec-tracker">
+      <div class="section-head">
+        <span class="section-kicker">05 · 借貸決策前六大檢核追蹤表</span>
+        <h2>將資金調度與長期規劃彼此銜接的實務評估清單</h2>
+      </div>
+      <p class="section-intro">
+        選擇借款方式前，建議逐項確認以下六大要點。您的勾選進度、偏好評估與試算參數將會自動保存，也可匯出為文字評估紀錄供後續檢視。
+      </p>
+
+      <div class="tracker-grid">
+        <div class="checklist-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="figure-label">檢核完成進度</span>
+            <span class="figure-label" id="tracker-progress-label">0 / 6 項已確認</span>
+          </div>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="tracker-progress-bar"></div>
+          </div>
+          <div id="checklist-items"></div>
+        </div>
+
+        <div class="checklist-card" style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div class="input-block">
+            <label class="control-label" for="tracker-stance">目前初步評估傾向</label>
+            <select id="tracker-stance" onchange="saveTrackerState()">
+              <option value="undecided">雙軌比較評估中</option>
+              <option value="stock">傾向以股票質押調度短期資金</option>
+              <option value="policy">傾向以投資型保單借款兼顧彈性與配置</option>
+              <option value="hybrid">計畫依資產特性分層運用</option>
+            </select>
+          </div>
+
+          <div class="input-block">
+            <label class="control-label" for="tracker-notes">個人檢核備忘（如欲檢視之保單條款或券商維持率）</label>
+            <textarea id="tracker-notes" rows="4" placeholder="紀錄欲確認的利率區間、評價日規定或受益人名單…" oninput="saveTrackerState()"></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="exportSummaryReport()"><i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i> 匯出評估摘要 (.txt)</button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-tracker" onclick="resetTracker(this)"><i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i> 重設檢核紀錄</button>
+          </div>
+          <div class="inline-status" id="tracker-status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="report-footer">
+      <div>資料來源：使用者儲存筆記〈資產靈活運用：讓資產運用更有彈性——股票質押與投資型保單借款〉及《保險法》第 112 條、第 113 條條文要旨。</div>
+      <div>本互動專報供結構理解與情境模擬參考，實際融資成數、轉換費用、稅務與契約權益以各機構條款及個案事實為準。</div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // ===== 1. DATA DEFINITIONS (Backtick literals) =====
+    const HOTSPOTS = {
+      'single-stock': {
+        tag: `股票質押關鍵`,
+        title: `質押標的集中在單一股票時`,
+        body: `股票質押借款以質押股票的市值作為核心擔保依據。當擔保品高度集中在單一股票，該股價的變動會直接等比例反映在擔保價值與維持率上。`
+      },
+      'maintenance-ratio': {
+        tag: `風險控管機制`,
+        title: `擔保維持率與契約補繳安排`,
+        body: `證券商會依規定計算擔保維持率。當質押股票市值下跌時，借款人須密切留意股價變動及契約中的補繳安排；若缺乏其他擔保品可替換，遇調整需求時往往必須先處理質權。`
+      },
+      'policy-pool': {
+        tag: `保單借款基礎`,
+        title: `整張保單帳戶價值與分散緩衝`,
+        body: `投資型保單借款通常依整張保單帳戶價值計算可借額度。當帳戶內配置多項投資標的時，單一標的的漲跌會與其他配置一同反映，配置越分散，單一標對整體可借基礎的衝擊越小。`
+      },
+      'separate-handling': {
+        tag: `資金調度彈性`,
+        title: `資金運用與投資標的配置分別處理`,
+        body: `在投資型保單架構下，借款後的資金運用與保單帳戶內的標的轉換可分別處理。依條款辦理內部標的轉換時，借款繼續依原約定存在，不須因換股而先清償本金。`
+      },
+      'fx-fees': {
+        tag: `帳戶價值變動要素`,
+        title: `投資標的表現、匯率與保單費用`,
+        body: `保單帳戶價值並非固定不變，仍會隨投資標的市場表現、外幣計價匯率波動及保單相關費用等因素變動，評估可借額度與維持狀態時應一併納入考量。`
+      }
+    };
+
+    const SCROLLY_BEATS = [
+      {
+        idx: `階段 1 / 5 · 起始狀態`,
+        title: `100 萬元投資，借出 20 萬元資金`,
+        body: `假設起始投資資產總值為 100 萬元，並透過質押或保單借款取得 20 萬元資金。此時雙方扣除未償借款後，淨值均為 80 萬元。`,
+        caption: `起始建倉：資產總值 100 萬、借款負債 20 萬、雙方淨值同為 80 萬元。`,
+        netWorth: `雙方淨值皆為 80 萬元`,
+        aAssetW: 260, aAssetTxt: `100 萬元`, aDebtTxt: `20 萬元`,
+        aGateT1: `質押狀態正常`, aGateT2: `單一股票設定質權擔保`,
+        aReW: 208, aReTxt: `淨值 80 萬`, aGateFill: `var(--surface-container)`,
+        bAssetW: 260, bAssetTxt: `100 萬元`, bDebtTxt: `20 萬元`,
+        bGateT1: `保單帳戶運作中`, bGateT2: `資金運用與內部配置可分別處理`,
+        bReW: 208, bReTxt: `淨值 80 萬`
+      },
+      {
+        idx: `階段 2 / 5 · 市場回檔`,
+        title: `帳面下跌 20 萬元，資產價值剩 80 萬元`,
+        body: `市場波動使投資價值由 100 萬元跌至 80 萬元；然而 20 萬元的未償借款並不會隨市場下跌而減少，因此雙方帳面淨值同步降至 60 萬元。`,
+        caption: `帳面下跌後：資產總值同為 80 萬、借款負債仍為 20 萬、淨值均為 60 萬元。`,
+        netWorth: `雙方淨值皆降至 60 萬元`,
+        aAssetW: 208, aAssetTxt: `80 萬元（-20萬）`, aDebtTxt: `20 萬元`,
+        aGateT1: `擔保市值下降`, aGateT2: `維持率隨單一股市值直接滑落`,
+        aReW: 156, aReTxt: `淨值 60 萬`, aGateFill: `var(--tertiary-container)`,
+        bAssetW: 208, bAssetTxt: `80 萬元（-20萬）`, bDebtTxt: `20 萬元`,
+        bGateT1: `整體帳戶價值為 80 萬`, bGateT2: `借款 20 萬續依原約定存在`,
+        bReW: 156, bReTxt: `淨值 60 萬`
+      },
+      {
+        idx: `階段 3 / 5 · 股票質押換標的`,
+        title: `無替代擔保品時，須先處理質權並賣股償債`,
+        body: `若這筆投資是已質押的單一股票，且沒有其他擔保品可替換，出售股票時可能需要先處理質權，並以賣出款優先償還 20 萬元借款；還清後，僅剩約 60 萬元可再投入新標的。`,
+        caption: `股票質押換標的：須賣出 80 萬股票清償 20 萬借款，實際可再投入新標的僅約 60 萬元。`,
+        netWorth: `股票質押再投入基礎：約 60 萬元`,
+        aAssetW: 208, aAssetTxt: `賣出取得 80 萬`, aDebtTxt: `優先清償 20 萬`,
+        aGateT1: `處理質權並以賣出款還款`, aGateT2: `實際流程依借款機構及契約而定`,
+        aReW: 156, aReTxt: `再投入約 60 萬元`, aGateFill: `var(--error-container)`,
+        bAssetW: 208, bAssetTxt: `帳戶價值 80 萬`, bDebtTxt: `20 萬元續存`,
+        bGateT1: `準備辦理內部標的轉換`, bGateT2: `不須先行處分清償借款`,
+        bReW: 208, bReTxt: `待配置約 80 萬元`
+      },
+      {
+        idx: `階段 4 / 5 · 投資型保單內部轉換`,
+        title: `約 80 萬元留在保單帳戶內重新配置`,
+        body: `若在投資型保單帳戶內辦理內部投資標的轉換，通常可使用帳戶內可轉換的價值（約 80 萬元）配置到其他標的，而 20 萬元借款仍繼續列為負債存在。轉換費用、評價日與商品限制依個別條款辦理。`,
+        caption: `保單內部轉換：約 80 萬元留在帳戶中重新配置，與股票質押的 60 萬元出現 20 萬元配置基數差。`,
+        netWorth: `可配置基數對照：60 萬 vs. 80 萬`,
+        aAssetW: 156, aAssetTxt: `清償後剩 60 萬`, aDebtTxt: `已還清（0 萬）`,
+        aGateT1: `已解除原質押關係`, aGateT2: `以剩餘 60 萬重新投入他檔標的`,
+        aReW: 156, aReTxt: `可投入約 60 萬元`, aGateFill: `var(--surface-container)`,
+        bAssetW: 208, bAssetTxt: `帳戶總值約 80 萬`, bDebtTxt: `仍列為 20 萬負債`,
+        bGateT1: `保單內部投資標的轉換`, bGateT2: `費用、評價日與限制依條款辦理`,
+        bReW: 208, bReTxt: `可配置約 80 萬元`
+      },
+      {
+        idx: `階段 5 / 5 · 重要觀念辨析`,
+        title: `80 萬元是「帳戶總值」，並非可提領現金`,
+        body: `必須清楚區分「保單內部轉換」與「部分提領」：內部轉換可運用約 80 萬元的帳戶總值進行資產配置；但若涉及部分提領現金，仍須依借款餘額及保單約定計算實際可領金額。`,
+        caption: `關鍵提醒：內部轉換可用約 80 萬元帳戶總值；若改為部分提領，須依借款餘額與保單約定另計可領金額。`,
+        netWorth: `帳戶總值 80 萬 ≠ 可提領現金`,
+        aAssetW: 156, aAssetTxt: `自由現金約 60 萬`, aDebtTxt: `負債 0 萬`,
+        aGateT1: `資金已脫離原保單或質押`, aGateT2: `60 萬為完全淨資產再投入`,
+        aReW: 156, aReTxt: `再投入約 60 萬元`, aGateFill: `var(--surface-container)`,
+        bAssetW: 208, bAssetTxt: `帳戶總值 80 萬`, bDebtTxt: `負債 20 萬（淨值 60 萬）`,
+        bGateT1: `內部轉換 ≠ 部分提領`, bGateT2: `提領時須依借款餘額及條款計算`,
+        bReW: 208, bReTxt: `內部配置 80 萬（非提領現金）`
+      }
+    ];
+
+    const MATRIX_ROWS = [
+      {
+        cat: `collateral`,
+        dim: `擔保品基礎與集中度`,
+        stock: `以質押股票市值為依據；若集中單一股票，價格波動直接反映於擔保價值。`,
+        policy: `依整張保單帳戶價值計算可借額度；配置多項標的時，單一標的衝擊由整體共同反映。`,
+        note: `實務重點：評估資產是否集中在單一個股，以及帳戶內多標的分散與匯率、保單費用影響。`
+      },
+      {
+        cat: `collateral`,
+        dim: `帳戶價值門檻與維持控管`,
+        stock: `證券商依規定計算擔保維持率，借款人須留意股價變動及契約補繳安排。`,
+        policy: `帳戶價值隨標的表現、匯率與保單費用變動，須留意保單條款對帳戶價值門檻與停效之約定。`,
+        note: `實務重點：兩種工具皆有風險底線，前者看維持率與補繳，後者看整體帳戶價值門檻。`
+      },
+      {
+        cat: `switch`,
+        dim: `轉換投資標的銜接方式`,
+        stock: `無其他擔保品替換時，出售質押股常須先處理質權並以賣出款償還借款，餘額再行投入。`,
+        policy: `依條款辦理保單內部標的轉換時，可用帳戶內可轉換價值配置至他標的，借款依原約定續存。`,
+        note: `實務重點：轉換費用、評價日及商品限制仍須依個別保單條款；券商賣出償還亦依契約辦理。`
+      },
+      {
+        cat: `switch`,
+        dim: `提領現金與內部調整區別`,
+        stock: `還清借款後剩下的賣出款即為可自由運用的資金。`,
+        policy: `內部轉換動用的是帳戶總值，並非可提領現金；部分提領須依借款餘額及保單約定計算可領金額。`,
+        note: `實務重點：切勿將帳戶總值誤認作可隨時提領的現金餘額。`
+      },
+      {
+        cat: `repay`,
+        dim: `借款期限與本金還款安排`,
+        stock: `通常約定借款期間，到期依契約還款或申請展延；券商依融通期限與展延規則，銀行依個別契約。`,
+        policy: `本金還款安排通常較有彈性，不少商品允許隨時或部分清償。`,
+        note: `實務重點：搭配預計用錢週期與還款現金流節奏，決定需要彈性還本還是固定展延架構。`
+      },
+      {
+        cat: `repay`,
+        dim: `身故保障與受益人傳承安排`,
+        stock: `純粹為融資工具，本身不附帶身故保險金或受益人指定機制。`,
+        policy: `投資型壽險結合投資帳戶與人壽保障；依《保險法》第 112 條指定受益人者不作為遺產，未指定則依第 113 條作為遺產。`,
+        note: `實務重點：相關稅務結果仍須依保單內容、投保情形及個案事實判斷。`
+      }
+    ];
+
+    const REPAY_STAGES = [
+      {
+        x: 64,
+        html: `<strong>借款起算階段：</strong>股票質押通常會約定借款期間（如證券商相關借貸受融通期限規範，銀行則依個別契約）；保單借款則依整張保單帳戶價值計算可借額度，不另設固定還本鎖定期。`
+      },
+      {
+        x: 256,
+        html: `<strong>期中資金寬裕時：</strong>保單借款的本金還款安排通常較有彈性，不少商品允許借款人隨時或部分清償本金，減少利息負擔；股票質押則依各融資機構契約約定部分償還或維持原質押部位。`
+      },
+      {
+        x: 448,
+        html: `<strong>約定到期時：</strong>股票質押借款到期時須依契約辦理還款，或依規定申請展延（證券商依融通展延規則辦理）；保單借款若維持充足帳戶價值與依約繳息，多可依原保單契約續存彈性清償。`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: `chk-1`, title: `1. 檢視擔保品集中程度`, desc: `確認目前擔保資產是否集中在單一股票，或已分散配置於投資型保單的多項標的。` },
+      { id: `chk-2`, title: `2. 比較實際借款利率條件`, desc: `向往來證券商、銀行或保險公司確認最新借款利率與計息方式。` },
+      { id: `chk-3`, title: `3. 核對借款期限與還款方式`, desc: `確認質押融資期限與展延條件，或保單借款是否允許隨時、部分清償本金。` },
+      { id: `chk-4`, title: `4. 確認投資標的轉換條件`, desc: `了解質押解質與賣出償還流程，或保單內部轉換之費用、評價日與商品限制。` },
+      { id: `chk-5`, title: `5. 盤點維持率與帳戶價值門檻`, desc: `記下股票質押補繳通知門檻，以及保單帳戶價值受匯率、費用影響之安全邊際。` },
+      { id: `chk-6`, title: `6. 檢視保單身故保障與受益人安排`, desc: `確認投資型壽險是否已依《保險法》第 112 條妥善指定身故受益人，納入家庭傳承規劃。` }
+    ];
+
+    // ===== 2. STATE MANAGEMENT =====
+    const appState = {
+      collateralDrop: -20,
+      activeHotspot: `single-stock`,
+      activeBeat: 0,
+      matrixFilter: `all`,
+      selectedMatrixRow: 0,
+      sim: { principal: 100, loan: 20, drop: -20, ret: 6 },
+      repayStage: 0,
+      lawBranch: 112,
+      checks: {},
+      stance: `undecided`,
+      notes: ``
+    };
+
+    let scenarioChart = null;
+    let scrollyInstance = null;
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Safe fallback if host rejects transient write
+        }
+      }
+    }
+
+    function jumpToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ===== 3. CHAPTER 01: COLLATERAL EXPLORER =====
+    function setCollateralPreset(val) {
+      const slider = document.getElementById('collateral-drop-slider');
+      if (slider) slider.value = val;
+      updateCollateralVisual(val);
+    }
+
+    function updateCollateralVisual(val) {
+      const pct = Number(val);
+      appState.collateralDrop = pct;
+
+      const readout = document.getElementById('collateral-drop-readout');
+      if (readout) readout.textContent = (pct > 0 ? `+` : ``) + pct + `%`;
+
+      const stockVal = Math.max(10, 100 * (1 + pct / 100));
+      const policyVal = Math.max(10, 100 * (1 + (pct * 0.5) / 100));
+
+      const stockBar = document.getElementById('svg-stock-bar');
+      const stockTxt = document.getElementById('svg-stock-val');
+      const ratioBar = document.getElementById('svg-ratio-bar');
+      const ratioTxt = document.getElementById('svg-ratio-text');
+      const policyTxt = document.getElementById('svg-policy-val');
+      const miniStock = document.getElementById('mini-stock-val');
+      const miniPolicy = document.getElementById('mini-policy-val');
+
+      if (stockBar) {
+        const w = Math.max(30, Math.min(272, (stockVal / 120) * 272));
+        stockBar.setAttribute('width', String(Math.round(w)));
+        stockBar.setAttribute('fill', pct <= -25 ? 'var(--error)' : 'var(--data-1)');
+      }
+      if (stockTxt) {
+        stockTxt.textContent = `目前市值：${stockVal.toFixed(0)} 萬元（受單一價格直接影響）`;
+      }
+      if (ratioBar) {
+        const rw = Math.max(36, Math.min(272, (stockVal / 120) * 260));
+        ratioBar.setAttribute('width', String(Math.round(rw)));
+        ratioBar.setAttribute('fill', pct <= -25 ? 'var(--error)' : (pct < 0 ? 'var(--tertiary)' : 'var(--secondary)'));
+      }
+      if (ratioTxt) {
+        ratioTxt.textContent = pct <= -25
+          ? `市值大幅回檔，須特別留意契約維持率與補繳通知`
+          : (pct < 0 ? `單一跌幅直擊維持率，須留意補繳安排` : `市值上行，擔保維持率空間同步擴大`);
+      }
+      if (policyTxt) {
+        policyTxt.textContent = `配置分散情境參考帳戶總值：約 ${policyVal.toFixed(0)} 萬元`;
+      }
+      if (miniStock) miniStock.textContent = `${stockVal.toFixed(1)} 萬元`;
+      if (miniPolicy) miniPolicy.textContent = `${policyVal.toFixed(1)} 萬元`;
+
+      persistState();
+    }
+
+    function handleHotspotKey(ev, key) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        selectHotspot(key);
+      }
+    }
+
+    function selectHotspot(key) {
+      const info = HOTSPOTS[key];
+      if (!info) return;
+      appState.activeHotspot = key;
+
+      const tag = document.getElementById('hotspot-tag');
+      const title = document.getElementById('hotspot-title');
+      const body = document.getElementById('hotspot-body');
+      if (tag) tag.textContent = info.tag;
+      if (title) title.textContent = info.title;
+      if (body) body.textContent = info.body;
+
+      document.querySelectorAll('.hotspot-btn').forEach(function (btn) {
+        btn.classList.toggle('is-active', btn.dataset.hotspot === key);
+      });
+      persistState();
+    }
+
+    // ===== 4. CHAPTER 02: SCROLLYTELLING 100W EXAMPLE =====
+    function buildScrollySteps() {
+      const container = document.getElementById('scrolly-steps');
+      if (!container) return;
+      container.innerHTML = '';
+      SCROLLY_BEATS.forEach(function (b, i) {
+        const div = document.createElement('div');
+        div.className = 'step' + (i === 0 ? ' is-active' : '');
+        div.dataset.step = String(i);
+        div.innerHTML = `
+          <div class="step-card" onclick="activateBeat(${i})">
+            <div class="step-idx">${b.idx}</div>
+            <h3>${b.title}</h3>
+            <p>${b.body}</p>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function activateBeat(index) {
+      const i = Math.max(0, Math.min(SCROLLY_BEATS.length - 1, Number(index)));
+      appState.activeBeat = i;
+      const b = SCROLLY_BEATS[i];
+
+      document.querySelectorAll('#scrolly-steps .step').forEach(function (el, idx) {
+        el.classList.toggle('is-active', idx === i);
+      });
+      document.querySelectorAll('.beat-chip').forEach(function (el, idx) {
+        el.classList.toggle('is-active', idx === i);
+      });
+
+      const badge = document.getElementById('scrolly-badge');
+      const nw = document.getElementById('scrolly-networth');
+      const cap = document.getElementById('scrolly-caption');
+      if (badge) badge.textContent = b.idx;
+      if (nw) nw.textContent = b.netWorth;
+      if (cap) cap.textContent = b.caption;
+
+      const setAttr = function (id, attr, val) {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute(attr, String(val));
+      };
+      const setText = function (id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setAttr('sc-a-asset-bar', 'width', b.aAssetW);
+      setText('sc-a-asset-txt', b.aAssetTxt);
+      setText('sc-a-debt-txt', b.aDebtTxt);
+      setAttr('sc-a-gate', 'fill', b.aGateFill);
+      setText('sc-a-gate-t1', b.aGateT1);
+      setText('sc-a-gate-t2', b.aGateT2);
+      setAttr('sc-a-reinvest-bar', 'width', b.aReW);
+      setText('sc-a-reinvest-txt', b.aReTxt);
+
+      setAttr('sc-b-asset-bar', 'width', b.bAssetW);
+      setText('sc-b-asset-txt', b.bAssetTxt);
+      setText('sc-b-debt-txt', b.bDebtTxt);
+      setText('sc-b-gate-t1', b.bGateT1);
+      setText('sc-b-gate-t2', b.bGateT2);
+      setAttr('sc-b-reinvest-bar', 'width', b.bReW);
+      setText('sc-b-reinvest-txt', b.bReTxt);
+    }
+
+    function initScrolly() {
+      const nodes = document.querySelectorAll('#scrolly-steps .step');
+      if (!nodes.length) return;
+
+      if (window.scrollama) {
+        scrollyInstance = window.scrollama();
+        scrollyInstance
+          .setup({ step: '#scrolly-steps .step', offset: 0.55 })
+          .onStepEnter(function (resp) {
+            activateBeat(resp.index);
+          });
+        window.addEventListener('resize', function () {
+          if (scrollyInstance && typeof scrollyInstance.resize === 'function') {
+            scrollyInstance.resize();
+          }
+        });
+      } else {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              activateBeat(Number(entry.target.dataset.step));
+            }
+          });
+        }, { rootMargin: '-40% 0px -40% 0px', threshold: 0 });
+        nodes.forEach(function (n) { io.observe(n); });
+      }
+    }
+
+    // ===== 5. CHAPTER 03: MATRIX EXPLORER & SIMULATOR =====
+    function renderMatrix() {
+      const tbody = document.getElementById('matrix-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      MATRIX_ROWS.forEach(function (row, idx) {
+        if (appState.matrixFilter !== 'all' && row.cat !== appState.matrixFilter) return;
+        const tr = document.createElement('tr');
+        if (appState.selectedMatrixRow === idx) tr.classList.add('is-selected');
+        tr.onclick = function () {
+          appState.selectedMatrixRow = idx;
+          renderMatrix();
+          persistState();
+        };
+        tr.innerHTML = `
+          <td><strong>${row.dim}</strong></td>
+          <td>${row.stock}</td>
+          <td>
+            ${row.policy}
+            ${appState.selectedMatrixRow === idx ? `<div class="dim-note-box">${row.note}</div>` : ``}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterMatrix(cat, btnEl) {
+      appState.matrixFilter = cat;
+      document.querySelectorAll('.filter-bar .btn').forEach(function (b) {
+        b.classList.remove('is-active');
+      });
+      if (btnEl) btnEl.classList.add('is-active');
+      renderMatrix();
+      persistState();
+    }
+
+    // Dual-input slider/number sync (dedicated per-direction handlers)
+    function syncPrincipalFromSlider(val) {
+      const el = document.getElementById('sim-principal-num');
+      if (el) el.value = val;
+      appState.sim.principal = Number(val);
+      updateSimulator();
+    }
+    function syncPrincipalFromNumber(val) {
+      const num = Math.max(50, Math.min(1000, Number(val) || 100));
+      const el = document.getElementById('sim-principal-slider');
+      if (el) el.value = num;
+      appState.sim.principal = num;
+      updateSimulator();
+    }
+    function syncLoanFromSlider(val) {
+      const el = document.getElementById('sim-loan-num');
+      if (el) el.value = val;
+      appState.sim.loan = Number(val);
+      updateSimulator();
+    }
+    function syncLoanFromNumber(val) {
+      const num = Math.max(5, Math.min(600, Number(val) || 20));
+      const el = document.getElementById('sim-loan-slider');
+      if (el) el.value = num;
+      appState.sim.loan = num;
+      updateSimulator();
+    }
+    function syncDropFromSlider(val) {
+      const el = document.getElementById('sim-drop-num');
+      if (el) el.value = val;
+      appState.sim.drop = Number(val);
+      updateSimulator();
+    }
+    function syncDropFromNumber(val) {
+      const num = Math.max(-50, Math.min(40, Number(val) || 0));
+      const el = document.getElementById('sim-drop-slider');
+      if (el) el.value = num;
+      appState.sim.drop = num;
+      updateSimulator();
+    }
+    function syncReturnFromSlider(val) {
+      const el = document.getElementById('sim-return-num');
+      if (el) el.value = val;
+      appState.sim.ret = Number(val);
+      updateSimulator();
+    }
+    function syncReturnFromNumber(val) {
+      const num = Math.max(0, Math.min(12, Number(val) || 0));
+      const el = document.getElementById('sim-return-slider');
+      if (el) el.value = num;
+      appState.sim.ret = num;
+      updateSimulator();
+    }
+
+    function applySimPreset(p, l, d, r) {
+      appState.sim = { principal: p, loan: l, drop: d, ret: r };
+      const setPair = function (sId, nId, val) {
+        const s = document.getElementById(sId);
+        const n = document.getElementById(nId);
+        if (s) s.value = val;
+        if (n) n.value = val;
+      };
+      setPair('sim-principal-slider', 'sim-principal-num', p);
+      setPair('sim-loan-slider', 'sim-loan-num', l);
+      setPair('sim-drop-slider', 'sim-drop-num', d);
+      setPair('sim-return-slider', 'sim-return-num', r);
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const p = appState.sim.principal;
+      const loan = Math.min(appState.sim.loan, p * 0.9);
+      const drop = appState.sim.drop;
+      const retRate = appState.sim.ret / 100;
+
+      const currentVal = p * (1 + drop / 100);
+      const netWorth = currentVal - loan;
+      const stockReinvest = Math.max(0, currentVal - loan);
+      const policyReinvest = Math.max(0, currentVal);
+      const gap = policyReinvest - stockReinvest;
+
+      const kpiVN = document.getElementById('kpi-value-net');
+      const kpiVS = document.getElementById('kpi-value-sub');
+      const kpiSR = document.getElementById('kpi-stock-reinvest');
+      const kpiSS = document.getElementById('kpi-stock-sub');
+      const kpiPR = document.getElementById('kpi-policy-reinvest');
+      const kpiPS = document.getElementById('kpi-policy-sub');
+      const notice = document.getElementById('sim-notice-box');
+
+      if (kpiVN) kpiVN.textContent = `${currentVal.toFixed(1)} / ${netWorth.toFixed(1)} 萬`;
+      if (kpiVS) kpiVS.textContent = `資產 ${currentVal.toFixed(1)} 萬 · 未償借款 ${loan.toFixed(1)} 萬`;
+      if (kpiSR) kpiSR.textContent = `約 ${stockReinvest.toFixed(1)} 萬元`;
+      if (kpiSS) {
+        kpiSS.textContent = netWorth <= 0
+          ? `賣出不足清償 ${loan.toFixed(1)} 萬借款，產生資金缺口`
+          : `賣股清償 ${loan.toFixed(1)} 萬借款後剩餘部位`;
+        kpiSS.className = netWorth <= 0 ? `figure-delta is-error` : `figure-delta`;
+      }
+      if (kpiPR) kpiPR.textContent = `約 ${policyReinvest.toFixed(1)} 萬元`;
+      if (kpiPS) {
+        kpiPS.textContent = `帳戶內續配規模多出 ${gap.toFixed(1)} 萬元（負債續列）`;
+      }
+
+      if (notice) {
+        if (netWorth <= 0) {
+          notice.className = `sim-notice is-alert`;
+          notice.textContent = `警示：在此重挫情境下，資產價值（${currentVal.toFixed(1)} 萬元）已低於或等於借款金額（${loan.toFixed(1)} 萬元），股票質押可能面臨追繳或賣出不足償債風險；保單帳戶亦須留意條款價值門檻與停效規定。`;
+        } else {
+          notice.className = `sim-notice`;
+          notice.textContent = `在目前情境下，投資型保單透過內部標的轉換，能以約 ${policyReinvest.toFixed(1)} 萬元的帳戶總值續配新標的（${loan.toFixed(1)} 萬元借款續列負債）；該 ${policyReinvest.toFixed(1)} 萬元為帳戶總值而非可提領現金，部分提領仍須扣除借款餘額並依保單約定計算。`;
+        }
+      }
+
+      updateScenarioChart(stockReinvest, policyReinvest, loan, retRate);
+      persistState();
+    }
+
+    function updateScenarioChart(stockBase, policyBase, loan, retRate) {
+      const canvas = document.getElementById('scenario-chart');
+      if (!canvas || typeof window.Chart === 'undefined') return;
+
+      const labels = ['換標的當下', '第 1 年', '第 2 年', '第 3 年', '第 4 年', '第 5 年'];
+      const stockSeries = [];
+      const policyNetSeries = [];
+      const policyGrossSeries = [];
+
+      for (let y = 0; y <= 5; y++) {
+        const factor = Math.pow(1 + retRate, y);
+        stockSeries.push(Number((stockBase * factor).toFixed(1)));
+        const gross = policyBase * factor;
+        policyGrossSeries.push(Number(gross.toFixed(1)));
+        policyNetSeries.push(Number(Math.max(0, gross - loan).toFixed(1)));
+      }
+
+      const c1 = getCssVar('--data-1');
+      const c2 = getCssVar('--data-2');
+      const c3 = getCssVar('--data-3');
+      const cGrid = getCssVar('--outline-variant');
+
+      if (scenarioChart) {
+        scenarioChart.data.datasets[0].data = stockSeries;
+        scenarioChart.data.datasets[1].data = policyGrossSeries;
+        scenarioChart.data.datasets[2].data = policyNetSeries;
+        scenarioChart.data.datasets[2].label = `保單路徑：扣除原始借款 ${loan.toFixed(0)} 萬後淨值`;
+        scenarioChart.update();
+        return;
+      }
+
+      scenarioChart = new window.Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `股票質押路徑：清償後再投入淨部位`,
+              data: stockSeries,
+              borderColor: c1,
+              backgroundColor: c1,
+              borderWidth: 2.5,
+              tension: 0.15,
+              pointRadius: 4
+            },
+            {
+              label: `保單路徑：帳戶內部配置總值（含負債基數）`,
+              data: policyGrossSeries,
+              borderColor: c3,
+              backgroundColor: c3,
+              borderWidth: 2.5,
+              tension: 0.15,
+              pointRadius: 4
+            },
+            {
+              label: `保單路徑：扣除原始借款 ${loan.toFixed(0)} 萬後淨值`,
+              data: policyNetSeries,
+              borderColor: c2,
+              backgroundColor: c2,
+              borderDash: [6, 4],
+              borderWidth: 2,
+              tension: 0.15,
+              pointRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 14, padding: 14 }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: cGrid },
+              title: { display: true, text: '模擬價值（萬元）' }
+            },
+            x: {
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // ===== 6. CHAPTER 04: REPAY & INHERITANCE LAW =====
+    function selectRepayStage(idx, btnEl) {
+      const stage = REPAY_STAGES[idx];
+      if (!stage) return;
+      appState.repayStage = idx;
+
+      const rA = document.getElementById('repay-ring-a');
+      const rB = document.getElementById('repay-ring-b');
+      if (rA) rA.setAttribute('cx', String(stage.x));
+      if (rB) rB.setAttribute('cx', String(idx === 1 ? 296 : (idx === 2 ? 400 : 64)));
+
+      const box = document.getElementById('repay-detail-box');
+      if (box) box.innerHTML = stage.html;
+
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll('.btn').forEach(function (b) {
+          b.classList.remove('is-active');
+        });
+        btnEl.classList.add('is-active');
+      }
+      persistState();
+    }
+
+    function selectLawBranch(code) {
+      appState.lawBranch = code;
+      const b112 = document.getElementById('btn-law-112');
+      const b113 = document.getElementById('btn-law-113');
+      const p112 = document.getElementById('law-path-112');
+      const p113 = document.getElementById('law-path-113');
+      const box112 = document.getElementById('law-box-112');
+      const box113 = document.getElementById('law-box-113');
+      const verdict = document.getElementById('law-verdict-box');
+
+      const is112 = Number(code) === 112;
+      if (b112) b112.classList.toggle('is-active', is112);
+      if (b113) b113.classList.toggle('is-active', !is112);
+
+      if (p112) {
+        p112.setAttribute('stroke', is112 ? 'var(--secondary)' : 'var(--outline-variant)');
+        p112.setAttribute('stroke-width', is112 ? '3.5' : '1.5');
+      }
+      if (p113) {
+        p113.setAttribute('stroke', !is112 ? 'var(--error)' : 'var(--outline-variant)');
+        p113.setAttribute('stroke-width', !is112 ? '3.5' : '1.5');
+      }
+      if (box112) {
+        box112.setAttribute('fill', is112 ? 'var(--secondary-container)' : 'var(--background)');
+        box112.setAttribute('stroke', is112 ? 'var(--secondary)' : 'var(--outline-variant)');
+      }
+      if (box113) {
+        box113.setAttribute('fill', !is112 ? 'var(--error-container)' : 'var(--background)');
+        box113.setAttribute('stroke', !is112 ? 'var(--error)' : 'var(--outline-variant)');
+      }
+
+      if (verdict) {
+        if (is112) {
+          verdict.className = `law-verdict`;
+          verdict.innerHTML = `<strong>第 112 條效果：</strong>約定於被保險人死亡時給付指定受益人的保險金，不作為被保險人的遺產，可同時兼顧市場資產配置與家庭傳承規劃。（相關稅務結果仍須依保單內容、投保情形及個案事實判斷。）`;
+        } else {
+          verdict.className = `law-verdict is-estate`;
+          verdict.innerHTML = `<strong>第 113 條效果：</strong>死亡保險契約未指定受益人時，其保險金額作為被保險人的遺產處理，無法依個人意願指定特定受領人。建議定期檢視保單受益人欄位。`;
+        }
+      }
+      persistState();
+    }
+
+    // ===== 7. CHAPTER 05: PERSISTENT TRACKER & EXPORT =====
+    function renderChecklist() {
+      const container = document.getElementById('checklist-items');
+      if (!container) return;
+      container.innerHTML = '';
+
+      let checkedCount = 0;
+      CHECKLIST_ITEMS.forEach(function (item) {
+        const isChecked = Boolean(appState.checks[item.id]);
+        if (isChecked) checkedCount++;
+
+        const row = document.createElement('div');
+        row.className = 'check-item';
+        row.innerHTML = `
+          <input type="checkbox" class="check-box" id="${item.id}" ${isChecked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}', this.checked)">
+          <div>
+            <label class="check-title" for="${item.id}">${item.title}</label>
+            <div class="check-desc">${item.desc}</div>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      const pct = Math.round((checkedCount / CHECKLIST_ITEMS.length) * 100);
+      const bar = document.getElementById('tracker-progress-bar');
+      const lbl = document.getElementById('tracker-progress-label');
+      if (bar) bar.style.width = `${pct}%`;
+      if (lbl) lbl.textContent = `${checkedCount} / ${CHECKLIST_ITEMS.length} 項已確認`;
+    }
+
+    function toggleCheckItem(id, checked) {
+      appState.checks[id] = Boolean(checked);
+      renderChecklist();
+      saveTrackerState();
+    }
+
+    function saveTrackerState() {
+      const stanceEl = document.getElementById('tracker-stance');
+      const notesEl = document.getElementById('tracker-notes');
+      if (stanceEl) appState.stance = stanceEl.value;
+      if (notesEl) appState.notes = notesEl.value;
+
+      const status = document.getElementById('tracker-status');
+      if (status) status.textContent = `已更新評估紀錄並同步儲存。`;
+      persistState();
+    }
+
+    function resetTracker(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再次點擊確認重設`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `重設檢核紀錄`;
+      }
+      appState.checks = {};
+      appState.stance = `undecided`;
+      appState.notes = ``;
+      const stanceEl = document.getElementById('tracker-stance');
+      const notesEl = document.getElementById('tracker-notes');
+      if (stanceEl) stanceEl.value = `undecided`;
+      if (notesEl) notesEl.value = ``;
+      renderChecklist();
+      const status = document.getElementById('tracker-status');
+      if (status) status.textContent = `已清除檢核勾選與個人備忘。`;
+      persistState();
+    }
+
+    function exportSummaryReport() {
+      const p = appState.sim.principal;
+      const l = appState.sim.loan;
+      const d = appState.sim.drop;
+      const currentVal = (p * (1 + d / 100)).toFixed(1);
+      const stockRe = Math.max(0, Number(currentVal) - l).toFixed(1);
+
+      const stanceMap = {
+        undecided: `雙軌比較評估中`,
+        stock: `傾向以股票質押調度短期資金`,
+        policy: `傾向以投資型保單借款兼顧彈性與配置`,
+        hybrid: `計畫依資產特性分層運用`
+      };
+
+      const checkedList = CHECKLIST_ITEMS.map(function (it) {
+        return `${appState.checks[it.id] ? '[V]' : '[ ]'} ${it.title}`;
+      }).join('\n');
+
+      const report = [
+        `資產靈活運用：股票質押與投資型保單借款評估摘要`,
+        `==================================================`,
+        `1. 試算情境參數`,
+        `   - 初始投資總額：${p} 萬元`,
+        `   - 借款金額：${l} 萬元`,
+        `   - 帳面變動率：${d}%（變動後資產總值約 ${currentVal} 萬元）`,
+        `   - 股票質押賣出償債後可再投入：約 ${stockRe} 萬元`,
+        `   - 投資型保單內部轉換可配置：約 ${currentVal} 萬元（借款 ${l} 萬元續列負債）`,
+        ``,
+        `2. 保單傳承檢視狀態：${appState.lawBranch === 112 ? '已指定受益人（適用保險法第112條不計入遺產）' : '未指定受益人（適用保險法第113條作為遺產）'}`,
+        `3. 目前評估傾向：${stanceMap[appState.stance] || appState.stance}`,
+        ``,
+        `4. 六大實務檢核進度：`,
+        checkedList,
+        ``,
+        `5. 個人備忘：`,
+        appState.notes || `（尚未填寫）`
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: report,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: '資產靈活運用_借貸評估摘要.txt'
+        });
+      }
+      const status = document.getElementById('tracker-status');
+      if (status) status.textContent = `已產生並匯出評估摘要（資產靈活運用_借貸評估摘要.txt）。`;
+    }
+
+    // ===== 8. INITIALIZATION & STATE RESTORE =====
+    function restoreFromSaved(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (typeof saved.collateralDrop === 'number') appState.collateralDrop = saved.collateralDrop;
+      if (typeof saved.activeHotspot === 'string') appState.activeHotspot = saved.activeHotspot;
+      if (typeof saved.matrixFilter === 'string') appState.matrixFilter = saved.matrixFilter;
+      if (typeof saved.selectedMatrixRow === 'number') appState.selectedMatrixRow = saved.selectedMatrixRow;
+      if (saved.sim && typeof saved.sim === 'object') {
+        appState.sim = {
+          principal: Number(saved.sim.principal) || 100,
+          loan: Number(saved.sim.loan) || 20,
+          drop: Number(saved.sim.drop) || -20,
+          ret: Number(saved.sim.ret) || 6
+        };
+      }
+      if (typeof saved.lawBranch === 'number') appState.lawBranch = saved.lawBranch;
+      if (saved.checks && typeof saved.checks === 'object') appState.checks = saved.checks;
+      if (typeof saved.stance === 'string') appState.stance = saved.stance;
+      if (typeof saved.notes === 'string') appState.notes = saved.notes;
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromSaved(saved);
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      // Initialize Chapter 1
+      const cSlider = document.getElementById('collateral-drop-slider');
+      if (cSlider) cSlider.value = appState.collateralDrop;
+      updateCollateralVisual(appState.collateralDrop);
+      selectHotspot(appState.activeHotspot);
+
+      // Initialize Chapter 2
+      buildScrollySteps();
+      activateBeat(0);
+      initScrolly();
+
+      // Initialize Chapter 3
+      renderMatrix();
+      applySimPreset(appState.sim.principal, appState.sim.loan, appState.sim.drop, appState.sim.ret);
+
+      // Initialize Chapter 4
+      selectLawBranch(appState.lawBranch);
+
+      // Initialize Chapter 5
+      const stanceEl = document.getElementById('tracker-stance');
+      const notesEl = document.getElementById('tracker-notes');
+      if (stanceEl) stanceEl.value = appState.stance;
+      if (notesEl) notesEl.value = appState.notes;
+      renderChecklist();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

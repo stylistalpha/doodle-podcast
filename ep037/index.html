@@ -1,0 +1,3091 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>薪水分配與個人預算實戰指南：從 631、4321 到六罐子的決策模型與家計實證</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data Series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-5: #5c5470;
+      --data-6: #8c6d46;
+      --data-context: #c4bfb2;
+
+      /* Tinted soft backgrounds derived via color-mix */
+      --tint-gold: color-mix(in srgb, var(--primary-container) 22%, var(--surface-container-low));
+      --tint-slate: color-mix(in srgb, var(--data-1) 10%, var(--surface-container-low));
+      --tint-pine: color-mix(in srgb, var(--data-3) 12%, var(--surface-container-low));
+      --tint-brick: color-mix(in srgb, var(--data-4) 10%, var(--surface-container-low));
+      --tint-amber: color-mix(in srgb, var(--data-2) 14%, var(--surface-container-low));
+
+      /* Fonts (Non-Latin priority + Briefing stack) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style Effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #2b6e52;
+      --warning: #b06500;
+      --focus: #1f4e5f;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .serif-head {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose-col {
+      max-width: 65ch;
+    }
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-pill.zh {
+      letter-spacing: 0;
+      text-transform: none;
+      font-family: var(--font-body);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    /* Hero Masthead */
+    .hero-block {
+      padding-top: var(--space-md);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin-bottom: var(--space-md);
+    }
+    .hero-standfirst {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.45;
+      max-width: 58ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    /* Quick Jump TOC Strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+    .toc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .toc-btn .toc-idx {
+      font-family: var(--font-label);
+      color: var(--secondary);
+    }
+
+    /* Summary KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card.accent-top {
+      border-top: 3px solid var(--secondary);
+    }
+    .figure-card.gold-top {
+      border-top: 3px solid var(--primary-container);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .figure-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .figure-note strong {
+      color: var(--secondary);
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      margin-bottom: var(--space-xs);
+    }
+    .section-deck {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+      max-width: 62ch;
+      line-height: 1.4;
+    }
+
+    /* Split Asymmetric Layouts */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-sidebar-left {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.55fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Interactive Panel Cards */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Buttons & Segmented Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary-container) 85%, var(--primary));
+    }
+    .btn-active, .btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-active:hover, .btn[aria-pressed="true"]:hover {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Interactive SVG Containers */
+    .svg-stage {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node-btn {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node-btn:hover rect.node-box,
+    .svg-node-btn:focus-visible rect.node-box {
+      stroke: var(--secondary);
+      stroke-width: 2.5px;
+    }
+    .svg-node-btn.is-selected rect.node-box {
+      stroke: var(--primary);
+      stroke-width: 2.5px;
+      fill: var(--tint-gold);
+    }
+
+    /* Method Selector Grid */
+    .method-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .method-tab {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .method-tab:hover {
+      background: var(--surface-container);
+    }
+    .method-tab.is-active {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 0 0 2px var(--secondary);
+    }
+    .method-tab-title {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .method-tab-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Allocation Breakdown List */
+    .bucket-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .bucket-item {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .bucket-item:hover, .bucket-item.is-selected {
+      background: var(--surface-container);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+    .bucket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-weight: 600;
+    }
+    .bucket-swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: var(--space-xs);
+    }
+    .bucket-bar-track {
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: 2px;
+      margin-top: var(--space-xs);
+      overflow: hidden;
+    }
+    .bucket-bar-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    thead th.num, tbody td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    tbody tr.is-highlighted {
+      background: var(--tint-gold);
+    }
+    tbody tr.clickable-row {
+      cursor: pointer;
+    }
+    tbody tr.clickable-row:hover {
+      background: var(--surface-container);
+    }
+
+    /* Form Controls & Sliders */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .control-hint {
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+    .input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 128px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="number"], input[type="text"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    select {
+      font-family: var(--font-body);
+      padding-right: var(--space-lg);
+    }
+    input[type="number"]:focus, input[type="text"]:focus, select:focus {
+      border-color: var(--secondary);
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      margin: 0;
+    }
+    .error-msg {
+      color: var(--error);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      height: 340px;
+    }
+    .chart-box-tall {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+      height: 360px;
+    }
+
+    /* Status Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .tag-amber {
+      background: var(--tint-amber);
+      color: var(--tertiary);
+    }
+    .tag-pine {
+      background: var(--tint-pine);
+      color: var(--positive);
+    }
+    .tag-brick {
+      background: var(--tint-brick);
+      color: var(--error);
+    }
+    .tag-slate {
+      background: var(--tint-slate);
+      color: var(--secondary);
+    }
+
+    /* Checklist & Tracker */
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item:hover {
+      background: var(--surface-container);
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--positive);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item.is-done {
+      background: var(--tint-pine);
+      border-color: var(--positive);
+    }
+
+    .tracker-form-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.9fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .empty-state {
+      padding: var(--space-lg);
+      text-align: center;
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+      color: var(--on-surface-variant);
+    }
+
+    /* Myth / Blindspot Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Collapsible Methodology */
+    details.methodology {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.methodology summary {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.methodology summary::-webkit-details-marker { display: none; }
+
+    /* Toast / Inline Feedback */
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--tint-slate);
+      color: var(--secondary);
+      border-left: 3px solid var(--secondary);
+    }
+    .status-banner.is-warn {
+      background: var(--tint-amber);
+      color: var(--tertiary);
+      border-left-color: var(--warning);
+    }
+    .status-banner.is-good {
+      background: var(--tint-pine);
+      color: var(--positive);
+      border-left-color: var(--positive);
+    }
+    .status-banner.is-danger {
+      background: var(--tint-brick);
+      color: var(--error);
+      border-left-color: var(--error);
+    }
+
+    /* Container Queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .tracker-form-row { grid-template-columns: 1fr; }
+      .input-pair { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive Page Breakpoint */
+    @media (max-width: 860px) {
+      .split-layout, .split-equal, .split-sidebar-left {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .tracker-form-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .panel, .aside-box {
+        padding: var(--space-md);
+      }
+      .tracker-form-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .chart-box, .chart-box-tall {
+        min-height: 280px;
+        height: 290px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER / HERO DOSSIER -->
+    <header class="hero-block" id="sec-top">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOSSIER · PERSONAL FINANCE</span>
+          <span class="dossier-pill zh">家計實證與預算模型</span>
+          <span class="dossier-meta">631 · 4321 · 333 · 5311 · 50/30/20 · 六罐子</span>
+        </div>
+        <span class="dossier-meta" id="save-indicator">狀態同步：就緒</span>
+      </div>
+
+      <h1 class="serif-head hero-title">薪水分配與個人預算實戰指南：<br>從黃金比例迷思到可執行的現金流系統</h1>
+      <p class="hero-standfirst">多數人月光不是因為忘記記帳，而是只記錄了「昨天花掉的錢」。結合六大經典收入配置法則、主計總處 113 年家庭收支五等分位調查與互動試算儀表，找出與你固定開銷最匹配的分配順序。</p>
+
+      <nav class="toc-strip" aria-label="章節導覽">
+        <button type="button" class="toc-btn" onclick="scrollToSection('sec-flow')">
+          <span class="toc-idx">01</span> 發薪日分流機制
+        </button>
+        <button type="button" class="toc-btn" onclick="scrollToSection('sec-methods')">
+          <span class="toc-idx">02</span> 六大法則視覺圖解
+        </button>
+        <button type="button" class="toc-btn" onclick="scrollToSection('sec-taiwan')">
+          <span class="toc-idx">03</span> 台灣家計統計儀表板
+        </button>
+        <button type="button" class="toc-btn" onclick="scrollToSection('sec-calc')">
+          <span class="toc-idx">04</span> 互動情境試算與追蹤器
+        </button>
+        <button type="button" class="toc-btn" onclick="scrollToSection('sec-myths')">
+          <span class="toc-idx">05</span> 實務盲點與迷思
+        </button>
+      </nav>
+
+      <!-- Top-line KPI Summary -->
+      <div class="kpi-grid">
+        <div class="figure-card gold-top">
+          <div class="figure-label">
+            <span>全體台灣家庭平均儲蓄率</span>
+            <span class="mono">113年</span>
+          </div>
+          <div class="figure-value">23.7%</div>
+          <div class="figure-note">月均實拿可支配所得 <strong>9.7 萬</strong>；生活佔 72.7%、保險及金融服務 3.5%。</div>
+        </div>
+        <div class="figure-card accent-top">
+          <div class="figure-label">
+            <span>唯一跨過 631 三成門檻組別</span>
+            <span class="mono">Q5 最高20%</span>
+          </div>
+          <div class="figure-value">37.5%</div>
+          <div class="figure-note">中間組（8.3 萬）僅存 <strong>15.3%</strong>；歷史上全台平均僅 1992–1993 兩年達三成（最高 30.7%）。</div>
+        </div>
+        <div class="figure-card accent-top">
+          <div class="figure-label">
+            <span>儲蓄率 10% 拉升至 30%</span>
+            <span class="mono">雙向壓縮</span>
+          </div>
+          <div class="figure-value">108 → 28 個月</div>
+          <div class="figure-note">存到一年生活費的時間縮短為 <strong>四分之一</strong>，因存入變多且習慣的生活費變少。</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">
+            <span>緊急預備金優先門檻</span>
+            <span class="mono">流動現金</span>
+          </div>
+          <div class="figure-value">3 個月必要開銷</div>
+          <div class="figure-note">未存滿前應暫停高風險投資，避免失業或急診時被迫在市場低點變現。</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CHAPTER 01: INTERACTIVE PIPELINE & MENTAL ACCOUNTING -->
+    <section class="section-block" id="sec-flow">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="index-num">01</span>
+            <span class="dossier-meta">MECHANISM &amp; BEHAVIORAL DESIGN</span>
+          </div>
+          <span class="dossier-meta">點擊圖表節點與模式切換以探索機制</span>
+        </div>
+        <h2 class="serif-head section-title">先存後花，而非花剩再存：發薪日資金分流視覺模型</h2>
+        <p class="section-deck">比例本身只是起點；決定系統能否持續運作的關鍵，在於利用「心理帳戶」讓稅後實拿收入在入帳當天自動分流。</p>
+      </div>
+
+      <div class="split-layout">
+        <div class="svg-stage">
+          <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+            <div class="btn-row" role="group" aria-label="資金流向模式切換">
+              <button type="button" id="btn-mode-auto" class="btn btn-active" onclick="setFlowMode('auto')">
+                <i data-lucide="git-branch" style="width:16px;height:16px;"></i>
+                發薪日自動化分流（先存後花）
+              </button>
+              <button type="button" id="btn-mode-legacy" class="btn" onclick="setFlowMode('legacy')">
+                <i data-lucide="alert-circle" style="width:16px;height:16px;"></i>
+                傳統單一帳戶（先花再存）
+              </button>
+            </div>
+            <span class="tag tag-slate" id="flow-mode-badge">建議架構：三至四個隔離帳戶</span>
+          </div>
+
+          <!-- Interactive SVG Flow Diagram -->
+          <svg id="flow-svg" viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="發薪日資金分流互動示意圖">
+            <defs>
+              <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-1)"/>
+              </marker>
+              <marker id="arrow-pine" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-3)"/>
+              </marker>
+              <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-2)"/>
+              </marker>
+              <marker id="arrow-brick" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-4)"/>
+              </marker>
+            </defs>
+
+            <!-- Background subtle grid -->
+            <rect x="0" y="0" width="760" height="400" fill="var(--surface-container-low)" rx="6"/>
+            <line x1="250" y1="16" x2="250" y2="384" stroke="var(--outline-variant)" stroke-dasharray="3 4"/>
+            <line x1="505" y1="16" x2="505" y2="384" stroke="var(--outline-variant)" stroke-dasharray="3 4"/>
+
+            <text x="20" y="28" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" font-weight="600">STEP 1 · 收入基準</text>
+            <text x="268" y="28" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" font-weight="600">STEP 2 · 順序閘門</text>
+            <text x="522" y="28" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" font-weight="600">STEP 3 · 心理帳戶終點</text>
+
+            <!-- Dynamic flow paths (updated by JS) -->
+            <g id="flow-paths-auto">
+              <path d="M 210 195 C 240 195, 240 90, 270 90" fill="none" stroke="var(--data-4)" stroke-width="2.5" marker-end="url(#arrow-brick)"/>
+              <path d="M 210 195 C 235 195, 240 200, 270 200" fill="none" stroke="var(--data-1)" stroke-width="3" marker-end="url(#arrow-slate)"/>
+              <path d="M 210 195 C 240 195, 240 315, 270 315" fill="none" stroke="var(--data-3)" stroke-width="2.5" marker-end="url(#arrow-pine)"/>
+
+              <path d="M 465 90 L 520 75" fill="none" stroke="var(--data-4)" stroke-width="2" marker-end="url(#arrow-brick)"/>
+              <path d="M 465 200 C 495 200, 495 160, 520 160" fill="none" stroke="var(--data-3)" stroke-width="2.5" marker-end="url(#arrow-pine)"/>
+              <path d="M 465 200 C 495 200, 495 245, 520 245" fill="none" stroke="var(--data-1)" stroke-width="2.5" marker-end="url(#arrow-slate)"/>
+              <path d="M 465 315 L 520 330" fill="none" stroke="var(--data-2)" stroke-width="3" marker-end="url(#arrow-gold)"/>
+            </g>
+
+            <g id="flow-paths-legacy" style="display: none;">
+              <path d="M 210 195 L 520 330" fill="none" stroke="var(--data-4)" stroke-width="5" stroke-dasharray="6 4" marker-end="url(#arrow-brick)"/>
+              <path d="M 520 330 C 460 365, 340 365, 270 315" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 4"/>
+              <text x="275" y="135" font-family="var(--font-body)" font-size="13" fill="var(--error)" font-weight="700">所有錢混在同一張金融卡裡</text>
+              <text x="275" y="158" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">聚餐、購物、拿鐵因子優先消耗額度</text>
+              <text x="275" y="180" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">月底結餘趨近於零，儲蓄與投資永遠延後</text>
+            </g>
+
+            <!-- Node 1: After-tax Income -->
+            <g class="svg-node-btn is-selected" id="fnode-income" tabindex="0" role="button" aria-label="稅後實拿收入基準" onclick="selectFlowNode('income')" onkeydown="if(event.key==='Enter'||event.key===' ')selectFlowNode('income')">
+              <rect class="node-box" x="20" y="135" width="190" height="120" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="20" y="135" width="190" height="28" rx="6" fill="var(--primary)"/>
+              <text x="32" y="154" font-family="var(--font-label)" font-size="11" fill="var(--on-primary)" font-weight="600">01 · 稅後實拿收入</text>
+              <text x="32" y="186" font-family="var(--font-headline)" font-size="16" fill="var(--on-surface)" font-weight="700">扣除所得稅與勞健保</text>
+              <text x="32" y="208" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">實領進帳（含月均獎金）</text>
+              <text x="32" y="238" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">例：NT$ 50,000 / 月</text>
+            </g>
+
+            <!-- Node 2: Debt Gate -->
+            <g class="svg-node-btn" id="fnode-debt" tabindex="0" role="button" aria-label="高利率負債優先閘門" onclick="selectFlowNode('debt')" onkeydown="if(event.key==='Enter'||event.key===' ')selectFlowNode('debt')">
+              <rect class="node-box" x="270" y="48" width="195" height="84" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="282" y="72" font-family="var(--font-label)" font-size="11" fill="var(--error)" font-weight="600">02 · 優先止血閘門</text>
+              <text x="282" y="94" font-family="var(--font-body)" font-size="14" fill="var(--on-surface)" font-weight="700">高利率卡債 / 信貸</text>
+              <text x="282" y="116" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">利率高於合理報酬先償還</text>
+            </g>
+
+            <!-- Node 3: Auto Transfer Gate -->
+            <g class="svg-node-btn" id="fnode-auto" tabindex="0" role="button" aria-label="發薪日自動預約轉帳" onclick="selectFlowNode('auto')" onkeydown="if(event.key==='Enter'||event.key===' ')selectFlowNode('auto')">
+              <rect class="node-box" x="270" y="156" width="195" height="88" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="282" y="180" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">03 · 自動轉帳隔離</text>
+              <text x="282" y="202" font-family="var(--font-body)" font-size="14" fill="var(--on-surface)" font-weight="700">發薪當日先撥走 30–40%</text>
+              <text x="282" y="224" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">金融卡不連結儲蓄投資戶</text>
+            </g>
+
+            <!-- Node 4: Risk & Weekly Cap -->
+            <g class="svg-node-btn" id="fnode-weekly" tabindex="0" role="button" aria-label="週零用金與生活上限" onclick="selectFlowNode('weekly')" onkeydown="if(event.key==='Enter'||event.key===' ')selectFlowNode('weekly')">
+              <rect class="node-box" x="270" y="272" width="195" height="86" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="282" y="296" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)" font-weight="600">04 · 預算式記帳防線</text>
+              <text x="282" y="318" font-family="var(--font-body)" font-size="14" fill="var(--on-surface)" font-weight="700">扣除固定費後分四週花</text>
+              <text x="282" y="340" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">掌握剩餘額度而非事後追悔</text>
+            </g>
+
+            <!-- Destination Accounts -->
+            <g class="svg-node-btn" id="fnode-insurance" tabindex="0" role="button" aria-label="保障型保險帳戶" onclick="selectFlowNode('insurance')" onkeydown="if(event.key==='Enter'||event.key===' ')selectFlowNode('insurance')">
+              <rect class="node-box" x="520" y="42" width="220" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="532" y="64" font-family="var(--font-label)" font-size="11" fill="var(--error)" font-weight="600">風險準備戶（最高 10%）</text>
+              <text x="532" y="84" font-family="var(--font-body)" font-size="13.5" fill="var(--on-surface)" font-weight="700">純保障醫療 / 意外 / 壽險</text>
+              <text x="532" y="101" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">依缺口買，剩餘留現金</text>
+            </g>
+
+            <g class="svg-node-btn" id="fnode-emergency" tabindex="0" role="button" aria-label="緊急預備金帳戶" onclick="selectFlowNode('emergency')" onkeydown="if(event.key==='Enter'||event.key===' ')selectFlowNode('emergency')">
+              <rect class="node-box" x="520" y="124" width="220" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="532" y="146" font-family="var(--font-label)" font-size="11" fill="var(--positive)" font-weight="600">活存蓄水池（第一階段）</text>
+              <text x="532" y="166" font-family="var(--font-body)" font-size="13.5" fill="var(--on-surface)" font-weight="700">3 個月必要開銷預備金</text>
+              <text x="532" y="185" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">隨時可動用，絕不投入股市</text>
+            </g>
+
+            <g class="svg-node-btn" id="fnode-invest" tabindex="0" role="button" aria-label="長期投資複利帳戶" onclick="selectFlowNode('invest')" onkeydown="if(event.key==='Enter'||event.key===' ')selectFlowNode('invest')">
+              <rect class="node-box" x="520" y="210" width="220" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="532" y="232" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">複利增值戶（第二階段）</text>
+              <text x="532" y="252" font-family="var(--font-body)" font-size="13.5" fill="var(--on-surface)" font-weight="700">ETF / 股票 / 長期資產</text>
+              <text x="532" y="271" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">預備金滿額後自動切換投入</text>
+            </g>
+
+            <g class="svg-node-btn" id="fnode-living" tabindex="0" role="button" aria-label="日常與自由消費帳戶" onclick="selectFlowNode('living')" onkeydown="if(event.key==='Enter'||event.key===' ')selectFlowNode('living')">
+              <rect class="node-box" x="520" y="296" width="220" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="532" y="318" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)" font-weight="600">日常消費戶（50–60%）</text>
+              <text x="532" y="338" font-family="var(--font-body)" font-size="13.5" fill="var(--on-surface)" font-weight="700">房租、伙食、交通與玩樂</text>
+              <text x="532" y="357" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">月底花到見底也無罪惡感</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Contextual Detail Panel beside SVG (Spatial Contiguity) -->
+        <aside class="aside-box" id="flow-detail-card" aria-live="polite">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);margin-bottom:var(--space-sm);">
+            <span class="tag tag-slate" id="flow-detail-tag">STEP 01 · 核心定義</span>
+            <span class="mono" style="font-size:var(--label-size);color:var(--on-surface-variant);">點選左側任意節點檢視細則</span>
+          </div>
+          <h3 class="serif-head" id="flow-detail-title" style="font-size:var(--subhead-size);margin-bottom:var(--space-sm);">稅後實拿收入：一切比例的分母</h3>
+          <p id="flow-detail-body" style="margin:0 0 var(--space-md);">所有預算分配法計算的都不是「名目月薪」或「年薪總額」，而是薪資單扣除所得稅、勞保、健保後真正匯入銀行帳戶的實拿現金。若領有年終獎金或三節獎金，建議以全年平均值攤入每月，避免淡旺季失真。</p>
+          <div class="panel" style="padding:var(--space-md);margin-bottom:var(--space-md);">
+            <div class="mono" style="font-size:var(--label-size);color:var(--on-surface-variant);margin-bottom:var(--space-xs);">實務操作關鍵</div>
+            <div id="flow-detail-rule" style="font-weight:600;color:var(--on-surface);">收入不固定者（接案、業務）應取「過去半年較低月收入」作為分配分母，才能在淡季維持系統不崩盤。</div>
+          </div>
+          <div style="font-size:var(--label-size);color:var(--on-surface-variant);">
+            <strong>常見失敗原因：</strong>把「記流水帳」當作理財目標。傳統記帳只在事後追認支出，而「預算式記帳」則先鎖定各帳戶額度上限，讓你清楚知道當週還剩多少錢能安心花。
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: SIX ALLOCATION FRAMEWORKS VISUALIZED -->
+    <section class="section-block" id="sec-methods">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="index-num">02</span>
+            <span class="dossier-meta">ALLOCATION FRAMEWORKS COMPARISON</span>
+          </div>
+          <span class="dossier-meta">切換六大法則與基準月薪，即時比較結構差異</span>
+        </div>
+        <h2 class="serif-head section-title">從粗到細的六套薪水配置法：沒有標準答案，只有是否合身</h2>
+        <p class="section-deck">631、4321、333、5311、50/30/20 與六罐子理財法的精神一致——先訂比例再花錢。差別只在拆成幾份、生活費容許多少彈性，以及是否將「儲蓄」與「投資」分開管理。</p>
+      </div>
+
+      <!-- Interactive Method Tabs + Reference Salary Bar -->
+      <div class="panel" style="display:grid;gap:var(--space-lg);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-md);">
+          <div>
+            <div class="mono" style="font-size:var(--label-size);color:var(--on-surface-variant);">選擇測試基準月薪（稅後實拿）</div>
+            <div class="btn-row" style="margin-top:var(--space-xs);" role="group" aria-label="基準月薪選擇">
+              <button type="button" class="btn method-sal-btn" data-sal="20000" onclick="setMethodSalary(20000)">NT$ 20,000</button>
+              <button type="button" class="btn method-sal-btn" data-sal="30000" onclick="setMethodSalary(30000)">NT$ 30,000</button>
+              <button type="button" class="btn method-sal-btn" data-sal="40000" onclick="setMethodSalary(40000)">NT$ 40,000</button>
+              <button type="button" class="btn method-sal-btn btn-active" data-sal="50000" onclick="setMethodSalary(50000)">NT$ 50,000</button>
+              <button type="button" class="btn method-sal-btn" data-sal="80000" onclick="setMethodSalary(80000)">NT$ 80,000</button>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="mono" style="font-size:var(--label-size);color:var(--on-surface-variant);">核心名詞釐清</div>
+            <div style="font-size:var(--label-size);font-weight:600;color:var(--secondary);">儲蓄＝隨時可動用現金｜投資＝長期複利本金</div>
+          </div>
+        </div>
+
+        <div class="method-tabs" role="tablist" aria-label="六大理財法則切換">
+          <button type="button" class="method-tab is-active" data-method="631" onclick="selectMethod('631')">
+            <span class="method-tab-title">631 法則 <span class="mono" style="font-size:var(--label-size);color:var(--secondary);">60/30/10</span></span>
+            <span class="method-tab-sub">入門均衡・含保障</span>
+          </button>
+          <button type="button" class="method-tab" data-method="4321" onclick="selectMethod('4321')">
+            <span class="method-tab-title">4321 法則 <span class="mono" style="font-size:var(--label-size);color:var(--secondary);">40/30/20/10</span></span>
+            <span class="method-tab-sub">資產增值・低開銷</span>
+          </button>
+          <button type="button" class="method-tab" data-method="333" onclick="selectMethod('333')">
+            <span class="method-tab-title">333 理財法 <span class="mono" style="font-size:var(--label-size);color:var(--secondary);">⅓ / ⅓ / ⅓</span></span>
+            <span class="method-tab-sub">最高儲蓄紀律</span>
+          </button>
+          <button type="button" class="method-tab" data-method="5311" onclick="selectMethod('5311')">
+            <span class="method-tab-title">5311 法則 <span class="mono" style="font-size:var(--label-size);color:var(--secondary);">50/30/10/10</span></span>
+            <span class="method-tab-sub">獨立進修預算</span>
+          </button>
+          <button type="button" class="method-tab" data-method="503020" onclick="selectMethod('503020')">
+            <span class="method-tab-title">50/30/20 <span class="mono" style="font-size:var(--label-size);color:var(--secondary);">50/30/20</span></span>
+            <span class="method-tab-sub">區分需要與想要</span>
+          </button>
+          <button type="button" class="method-tab" data-method="sixjars" onclick="selectMethod('sixjars')">
+            <span class="method-tab-title">六罐子法 <span class="mono" style="font-size:var(--label-size);color:var(--secondary);">55/10×4/5</span></span>
+            <span class="method-tab-sub">最細生活平衡</span>
+          </button>
+        </div>
+
+        <!-- Interactive SVG Donut + Stacked Proportion & Bucket Breakdown -->
+        <div class="split-sidebar-left">
+          <div style="display:grid;gap:var(--space-md);justify-items:center;">
+            <svg id="method-donut-svg" viewBox="0 0 300 300" width="280" height="280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="所選理財法則圓環分配圖"></svg>
+            <div id="method-summary-badges" class="btn-row" style="justify-content:center;"></div>
+          </div>
+
+          <div style="display:grid;gap:var(--space-md);">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--space-sm);border-bottom:var(--card-border);padding-bottom:var(--space-sm);">
+              <div>
+                <h3 class="serif-head" id="method-detail-title" style="font-size:var(--subhead-size);">631 理財法（60% / 30% / 10%）</h3>
+                <div id="method-detail-fit" style="font-size:var(--label-size);color:var(--secondary);font-weight:600;margin-top:2px;"></div>
+              </div>
+              <div class="mono" id="method-annual-save" style="font-size:var(--label-size);font-weight:600;color:var(--positive);"></div>
+            </div>
+
+            <div class="bucket-list" id="method-bucket-list"></div>
+
+            <div class="aside-box" style="padding:var(--space-md);" id="method-caveat-box">
+              <div class="mono" style="font-size:var(--label-size);color:var(--tertiary);font-weight:600;margin-bottom:4px;">選用前須注意的現實條件</div>
+              <div id="method-caveat-text" style="font-size:0.9375rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Case Comparison Strip (from sources: 50k w/ 30k fixed vs 80k w/ 24k fixed vs 20k 4321) -->
+      <div class="panel" style="display:grid;gap:var(--space-md);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+          <div>
+            <h3 class="serif-head" style="font-size:var(--subhead-size);">真實開銷壓力測試：為什麼同一種比例對不同人結果相反？</h3>
+            <p style="margin:4px 0 0;font-size:0.9375rem;color:var(--on-surface-variant);">決定能不能換方法的不是年資，而是「必要開銷 ÷ 稅後收入」的結構佔比。</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="案例情境切換">
+            <button type="button" class="btn btn-active case-btn" data-case="c50" onclick="selectCaseStudy('c50')">案例 A：月入 5 萬（開銷 3 萬 / 60%）</button>
+            <button type="button" class="btn case-btn" data-case="c80" onclick="selectCaseStudy('c80')">案例 B：月入 8 萬（開銷 2.4 萬 / 30%）</button>
+            <button type="button" class="btn case-btn" data-case="c20" onclick="selectCaseStudy('c20')">案例 C：月入 2 萬（4321 實算）</button>
+          </div>
+        </div>
+
+        <div class="split-equal">
+          <div class="svg-stage" style="padding:var(--space-md);">
+            <div class="mono" style="font-size:var(--label-size);color:var(--on-surface-variant);margin-bottom:var(--space-sm);">各法則生活費預算 vs 實際必要開銷紅線（點選右側解析細節）</div>
+            <svg id="case-stress-svg" viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="生活開銷壓力測試長條比較圖"></svg>
+          </div>
+          <div id="case-explanation" style="display:grid;gap:var(--space-sm);align-content:start;"></div>
+        </div>
+      </div>
+
+      <!-- Sortable/Filterable Comparison Matrix -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>理財法則</th>
+              <th>比例拆解</th>
+              <th class="num">儲蓄＋投資力道</th>
+              <th class="num">生活容許上限</th>
+              <th>保險／保障格</th>
+              <th>最適合的族群與時機</th>
+            </tr>
+          </thead>
+          <tbody id="methods-matrix-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: TAIWAN HOUSEHOLD EMPIRICAL DASHBOARD -->
+    <section class="section-block" id="sec-taiwan">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="index-num">03</span>
+            <span class="dossier-meta">EMPIRICAL DATA EXPLORER · 行政院主計總處 113 年家庭收支調查</span>
+          </div>
+          <span class="dossier-meta">探索全台 926 萬戶五等分位真實儲蓄率與歷史定位</span>
+        </div>
+        <h2 class="serif-head section-title">30% 儲蓄率在台灣算什麼水準？主計總處家計實證數據庫</h2>
+        <p class="section-deck">照 631 法則存下三成收入，以台灣家庭平均水準來說其實屬於高標。實際上 2024 年全體平均儲蓄率為 23.7%，五等分位中僅最高所得 20% 家庭跨越三成門檻。</p>
+      </div>
+
+      <div class="panel" style="display:grid;gap:var(--space-lg);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-md);">
+          <div class="btn-row" role="group" aria-label="統計口徑切換">
+            <button type="button" id="btn-tw-raw" class="btn btn-active" onclick="setTaiwanMode('raw')">主計總處原始調查口徑（全體 23.7%）</button>
+            <button type="button" id="btn-tw-adj" class="btn" onclick="setTaiwanMode('adj')">扣除自用住宅設算租金調整（全體 25.5%）</button>
+          </div>
+          <div class="tag tag-amber">點選圖表或表格任一分組可聯動檢視細節</div>
+        </div>
+
+        <div class="split-layout">
+          <div>
+            <div class="mono" style="font-size:var(--label-size);color:var(--on-surface-variant);margin-bottom:var(--space-xs);">
+              台灣家庭五等分位可支配所得配置比例（%）對照 631 法則基準線
+            </div>
+            <div class="chart-box">
+              <canvas id="taiwanQuintileChart"></canvas>
+            </div>
+            <div class="mono" style="font-size:var(--label-size);color:var(--on-surface-variant);margin-top:var(--space-xs);">
+              資料來源：行政院主計總處《113 年家庭收支調查報告》第 6、12 表。儲蓄＝可支配所得－消費支出；「保險及金融服務」為消費支出第 12 項（非儲蓄型保費與手續費）。
+            </div>
+          </div>
+
+          <div class="aside-box" id="quintile-inspector" style="display:grid;gap:var(--space-sm);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="tag tag-slate" id="q-insp-badge">全體平均（約 926 萬戶）</span>
+              <span class="mono" id="q-insp-income" style="font-weight:700;">9.7 萬元 / 月</span>
+            </div>
+            <h3 class="serif-head" id="q-insp-title" style="font-size:var(--subhead-size);">生活佔比達 72.7%，保險及金融僅 3.5%</h3>
+            <p id="q-insp-desc" style="margin:0;font-size:0.9375rem;">全體家庭平均每月可支配所得約 9.7 萬元，實際生活支出比 631 的 60% 多出近 13 個百分點，儲蓄少了 6 個多百分點。保險與金融服務平均僅 3.5%（各組皆在 2%–5% 之間），遠低於 631 的 10%。</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-sm);margin-top:var(--space-xs);">
+              <div class="figure-card" style="padding:var(--space-sm);">
+                <span class="figure-label">生活消費</span>
+                <span class="mono" id="q-insp-life" style="font-size:1.25rem;font-weight:700;">72.7%</span>
+              </div>
+              <div class="figure-card" style="padding:var(--space-sm);">
+                <span class="figure-label">保險金融</span>
+                <span class="mono" id="q-insp-ins" style="font-size:1.25rem;font-weight:700;">3.5%</span>
+              </div>
+              <div class="figure-card" style="padding:var(--space-sm);">
+                <span class="figure-label">實質儲蓄</span>
+                <span class="mono" id="q-insp-sav" style="font-size:1.25rem;font-weight:700;color:var(--positive);">23.7%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quintile Data Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>家庭所得分組（2024）</th>
+                <th class="num">每月可支配所得</th>
+                <th class="num">生活消費佔比</th>
+                <th class="num">保險及金融服務</th>
+                <th class="num">儲蓄率（原始）</th>
+                <th class="num">扣除設算租金後</th>
+                <th>結構判讀</th>
+              </tr>
+            </thead>
+            <tbody id="taiwan-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Second Chart Row: Savings Rate Time-to-1-Year-Expenses & Save More Tomorrow -->
+      <div class="split-equal">
+        <div class="panel" style="display:grid;gap:var(--space-sm);">
+          <h3 class="serif-head" style="font-size:var(--subhead-size);">儲蓄率的雙向槓桿：存到「一年生活費」需要幾個月？</h3>
+          <p style="margin:0;font-size:0.9375rem;color:var(--on-surface-variant);">
+            計算公式：<span class="mono">生活費 ＝ 收入 × (1 － 儲蓄率)</span>；不計投資報酬時，將儲蓄率從 10% 拉到 30%，所需時間從 9 年（108 個月）銳減為 28 個月。
+          </p>
+          <div class="svg-stage" style="border:none;padding:var(--space-xs) 0;">
+            <svg id="months-leverage-svg" viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="不同儲蓄率存滿一年生活費所需月數圖"></svg>
+          </div>
+          <div class="mono" style="font-size:var(--label-size);color:var(--on-surface-variant);">
+            註：歷史趨勢顯示 1981 年起 40 個統計年度中，台灣僅 1992、1993 兩年全體平均儲蓄率碰觸 30%（最高 30.7%）；2001 年後穩定落於 19.7%–25.2%。
+          </div>
+        </div>
+
+        <div class="panel" style="display:grid;gap:var(--space-sm);">
+          <h3 class="serif-head" style="font-size:var(--subhead-size);">收入不夠高怎麼開始？「明天存更多」行為經濟學實證</h3>
+          <p style="margin:0;font-size:0.9375rem;color:var(--on-surface-variant);">
+            月薪 3 萬房租逾萬時硬存三成容易報復性消費。理查·塞勒（Richard Thaler）與什洛莫·貝納茨（2004）實證：讓員工預先約定「每次加薪將一半轉入儲蓄」，40 個月內平均提撥率從 <strong>3.5%</strong> 無痛升至 <strong>13.6%</strong>。
+          </p>
+          <div class="svg-stage" style="border:none;padding:var(--space-xs) 0;">
+            <svg id="smarT-svg" viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="明天存更多計畫儲蓄提撥率成長曲線圖"></svg>
+          </div>
+          <div class="mono" style="font-size:var(--label-size);color:var(--on-surface-variant);">
+            實作策略：先存 10% 建立自動轉帳習慣 → 存滿緊急預備金 → 每次加薪自動將 50% 增量轉往儲蓄投資帳戶。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: INTERACTIVE CALCULATOR, SCENARIO TESTER & TRACKER -->
+    <section class="section-block card-wrapper" id="sec-calc">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="index-num">04</span>
+            <span class="dossier-meta">INTERACTIVE SCENARIO LAB &amp; TRACKER</span>
+          </div>
+          <span class="dossier-meta">所有設定與追蹤紀錄將自動保存，並支援 CSV 匯出</span>
+        </div>
+        <h2 class="serif-head section-title">互動式個人預算診斷、複利試算與發薪日追蹤工作台</h2>
+        <p class="section-deck">輸入你的稅後實拿收入、固定必要開銷與目前儲蓄，即時診斷最適合你的預算比例、台灣所得落點、緊急預備金達標月數，以及長期複利累積曲線。</p>
+      </div>
+
+      <!-- Scenario Presets & Export/Reset Actions -->
+      <div class="panel" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+        <div class="btn-row" role="group" aria-label="快速套用情境範本">
+          <span class="mono" style="font-size:var(--label-size);color:var(--on-surface-variant);font-weight:600;">快速載入情境：</span>
+          <button type="button" class="btn" onclick="applyPreset('fresh')">剛出社會小資（3萬 / 開銷1.8萬）</button>
+          <button type="button" class="btn" onclick="applyPreset('taipei50')">台北獨居族（5萬 / 開銷3萬）</button>
+          <button type="button" class="btn" onclick="applyPreset('high80')">低負擔高薪（8萬 / 開銷2.4萬）</button>
+          <button type="button" class="btn" onclick="applyPreset('hk20')">新手 4321（2萬 / 開銷6千）</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="exportBudgetCsv()">
+            <i data-lucide="download" style="width:16px;height:16px;"></i>
+            匯出預算表 (CSV)
+          </button>
+          <button type="button" class="btn" id="btn-reset-all" onclick="resetAllState(this)">
+            <i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i>
+            重設為預設值
+          </button>
+        </div>
+      </div>
+
+      <!-- Calculator Inputs + Live Diagnosis Outputs -->
+      <div class="split-sidebar-left">
+        <!-- Left: Inputs -->
+        <div class="panel" style="display:grid;gap:var(--space-md);">
+          <h3 class="serif-head" style="font-size:var(--subhead-size);border-bottom:var(--card-border);padding-bottom:var(--space-xs);">參數輸入設定</h3>
+
+          <div class="control-group">
+            <label class="control-label" for="input-income">
+              <span>每月稅後實拿收入（NT$）</span>
+              <span class="control-hint">含年終獎金月均攤</span>
+            </label>
+            <div class="input-pair">
+              <input type="range" id="slider-income" min="15000" max="250000" step="1000" value="50000" oninput="syncIncomeFromSlider(this.value)">
+              <input type="number" id="input-income" min="1000" max="2000000" step="500" value="50000" oninput="syncIncomeFromNumber(this.value)">
+            </div>
+            <div class="error-msg" id="err-income"></div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-fixed">
+              <span>每月必要固定開銷（NT$）</span>
+              <span class="control-hint">房租、伙食、交通、水電</span>
+            </label>
+            <div class="input-pair">
+              <input type="range" id="slider-fixed" min="3000" max="150000" step="500" value="30000" oninput="syncFixedFromSlider(this.value)">
+              <input type="number" id="input-fixed" min="0" max="2000000" step="500" value="30000" oninput="syncFixedFromNumber(this.value)">
+            </div>
+            <div class="error-msg" id="err-fixed"></div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-saving">
+              <span>目前每月儲蓄＋投資額（NT$）</span>
+              <span class="control-hint">含定存、ETF、儲蓄險</span>
+            </label>
+            <div class="input-pair">
+              <input type="range" id="slider-saving" min="0" max="150000" step="500" value="15000" oninput="syncSavingFromSlider(this.value)">
+              <input type="number" id="input-saving" min="0" max="2000000" step="500" value="15000" oninput="syncSavingFromNumber(this.value)">
+            </div>
+            <div class="error-msg" id="err-saving"></div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-insurance">
+              <span>目前每月保障型保費（NT$）</span>
+              <span class="control-hint">醫療、意外、定期壽險</span>
+            </label>
+            <div class="input-pair">
+              <input type="range" id="slider-insurance" min="0" max="30000" step="500" value="2000" oninput="syncInsuranceFromSlider(this.value)">
+              <input type="number" id="input-insurance" min="0" max="500000" step="500" value="2000" oninput="syncInsuranceFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm);">
+            <div class="control-group">
+              <label class="control-label" for="select-calc-rule">
+                <span>套用分配模型</span>
+              </label>
+              <select id="select-calc-rule" onchange="onCalcParamChange()">
+                <option value="auto">自動依開銷佔比推薦</option>
+                <option value="631">631 法則 (60/30/10)</option>
+                <option value="4321">4321 法則 (40/30/20/10)</option>
+                <option value="333">333 理財法 (⅓/⅓/⅓)</option>
+                <option value="5311">5311 法則 (50/30/10/10)</option>
+                <option value="503020">50/30/20 法則</option>
+                <option value="sixjars">六罐子理財法</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="select-return-rate">
+                <span>試算假設年化報酬</span>
+              </label>
+              <select id="select-return-rate" onchange="onCalcParamChange()">
+                <option value="3">3.0%（保守定存/債券假設）</option>
+                <option value="6" selected>6.0%（文章基準複利假設）</option>
+                <option value="8">8.0%（積極股權指數假設）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="slider-years">
+              <span>長期複利模擬年數</span>
+              <span class="mono" id="lbl-years-val">20 年</span>
+            </label>
+            <input type="range" id="slider-years" min="5" max="30" step="5" value="20" oninput="syncYearsFromSlider(this.value)">
+          </div>
+        </div>
+
+        <!-- Right: Live Diagnosis & Results -->
+        <div style="display:grid;gap:var(--space-md);">
+          <!-- Diagnostic Banner -->
+          <div class="status-banner" id="calc-diagnosis-banner" aria-live="polite">
+            <span id="calc-diagnosis-text">必要開銷佔稅後收入 60.0% — 建議從 631 法則起步。</span>
+            <span class="mono" id="calc-rec-badge">推薦：631 法則</span>
+          </div>
+
+          <!-- 4 Output KPI Tiles -->
+          <div class="kpi-grid">
+            <div class="figure-card gold-top">
+              <div class="figure-label"><span>你目前的儲蓄率</span><span class="mono">現況</span></div>
+              <div class="figure-value" id="out-saving-rate">30.0%</div>
+              <div class="figure-note" id="out-saving-rate-note">高於全台家庭平均（23.7%）</div>
+            </div>
+            <div class="figure-card accent-top">
+              <div class="figure-label"><span>台灣所得落點對照</span><span class="mono">113年五等分位</span></div>
+              <div class="figure-value" id="out-quintile-name" style="font-size:1.35rem;">第二組 (5.8萬級)</div>
+              <div class="figure-note" id="out-quintile-note">該組平均僅存 8.0%，你正處領先位置</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label"><span>存滿 1 年生活費</span><span class="mono">不計報酬</span></div>
+              <div class="figure-value" id="out-months-1yr">28 個月</div>
+              <div class="figure-note" id="out-emergency-note">3 個月緊急預備金目標：NT$ 90,000</div>
+            </div>
+            <div class="figure-card accent-top">
+              <div class="figure-label"><span><span id="out-years-lbl">20</span> 年複利假設結存</span><span class="mono" id="out-rate-lbl">6.0%</span></div>
+              <div class="figure-value" id="out-fv-total">NT$ 6,930,613</div>
+              <div class="figure-note" id="out-fv-breakdown">本金 3,600,000 ＋ 假設增值 3,330,613（72法則約 12 年翻倍）</div>
+            </div>
+          </div>
+
+          <!-- Live Rule Allocation Breakdown + Phase 1/2 Timeline -->
+          <div class="split-equal">
+            <div class="panel" style="display:grid;gap:var(--space-sm);">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                <h4 class="serif-head" id="out-rule-title" style="font-size:var(--subhead-size);">套用方案每月分帳金額</h4>
+                <span class="mono" style="font-size:var(--label-size);color:var(--secondary);" id="out-rule-sub">631 法則</span>
+              </div>
+              <div id="out-rule-bars" style="display:grid;gap:var(--space-xs);"></div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);border-top:var(--card-border);padding-top:var(--space-xs);" id="out-insurance-advice"></div>
+            </div>
+
+            <div class="panel" style="display:grid;gap:var(--space-sm);">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                <h4 class="serif-head" style="font-size:var(--subhead-size);">緊急預備金 → 投資啟動路徑</h4>
+                <span class="mono" style="font-size:var(--label-size);color:var(--positive);" id="out-phase-months">第 5 個月啟動投資</span>
+              </div>
+              <div class="table-wrap" style="max-height:240px;overflow-y:auto;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>月份</th>
+                      <th class="num">轉入預備金</th>
+                      <th class="num">預備金餘額</th>
+                      <th class="num">轉入投資</th>
+                    </tr>
+                  </thead>
+                  <tbody id="out-phase-tbody"></tbody>
+                </table>
+              </div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">
+                註：先將儲蓄與風險剩餘集中補齊「3 個月必要開銷」預備金，達標後當月起分流啟動長期投資。
+              </div>
+            </div>
+          </div>
+
+          <!-- Compounding Chart -->
+          <div class="panel" style="display:grid;gap:var(--space-xs);">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--space-sm);">
+              <h4 class="serif-head" style="font-size:var(--subhead-size);">每月定期定額本金 vs 假設複利成長軌跡</h4>
+              <span class="tag tag-amber">報酬率為數學試算假設，不保證市場未來報酬，亦未計手續費與稅負</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="compoundChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Execution Checklist & Monthly Bucket Tracker (Persisted) -->
+      <div class="split-equal">
+        <div class="panel" style="display:grid;gap:var(--space-md);">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <div>
+              <h3 class="serif-head" style="font-size:var(--subhead-size);">發薪日 5 步驟執行檢核表</h3>
+              <p style="margin:2px 0 0;font-size:var(--label-size);color:var(--on-surface-variant);">勾選已完成項目，系統會自動保存進度</p>
+            </div>
+            <span class="mono" id="checklist-progress-badge" style="font-weight:700;color:var(--positive);">0 / 5 完成</span>
+          </div>
+          <div class="checklist-grid" id="execution-checklist"></div>
+        </div>
+
+        <div class="panel" style="display:grid;gap:var(--space-md);">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-sm);">
+            <div>
+              <h3 class="serif-head" style="font-size:var(--subhead-size);">本月預算式記帳追蹤器（分帳實測）</h3>
+              <p style="margin:2px 0 0;font-size:var(--label-size);color:var(--on-surface-variant);">記錄實際支出並即時核對「套用方案」剩餘額度</p>
+            </div>
+            <span class="mono" id="tracker-total-badge" style="font-weight:700;color:var(--secondary);">已記錄 NT$ 0</span>
+          </div>
+
+          <form class="tracker-form-row" onsubmit="addTrackerEntry(event)">
+            <div class="control-group">
+              <label class="control-label" for="tracker-desc">項目說明</label>
+              <input type="text" id="tracker-desc" placeholder="例如：本月房租、午餐、ETF扣款" maxlength="40">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="tracker-cat">歸屬帳戶</label>
+              <select id="tracker-cat">
+                <option value="living">生活開銷戶</option>
+                <option value="saveinvest">儲蓄與投資戶</option>
+                <option value="insurance">保險與風險戶</option>
+                <option value="growth">自我成長 / 彈性玩樂</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="tracker-amount">金額 (NT$)</label>
+              <input type="number" id="tracker-amount" min="1" max="5000000" step="1" placeholder="150">
+            </div>
+            <button type="submit" class="btn btn-primary" style="min-height:44px;">新增紀錄</button>
+          </form>
+          <div class="error-msg" id="err-tracker" style="margin-top:-8px;"></div>
+
+          <div id="tracker-budget-summary" style="display:grid;gap:var(--space-xs);"></div>
+
+          <div id="tracker-list-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05: BLINDSPOTS, MYTHS & SOURCES -->
+    <section class="section-block" id="sec-myths">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="index-num">05</span>
+            <span class="dossier-meta">LIMITATIONS &amp; COMMON MYTHS</span>
+          </div>
+          <span class="dossier-meta">比例無法單獨解決的 4 件事與 3 個常見迷思</span>
+        </div>
+        <h2 class="serif-head section-title">別讓預算變成枷鎖：比例之外的實務邊界</h2>
+        <p class="section-deck">理財法則提供的是行為護欄，而非不可違背的考試標準。真正影響長久執行的，往往是這些容易被忽略的邊界條件。</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="figure-card gold-top">
+          <div class="figure-label"><span>迷思破解 01</span><span class="mono">COMPLEXITY</span></div>
+          <h3 class="serif-head" style="font-size:var(--subhead-size);">分越細一定越好嗎？</h3>
+          <p style="margin:0;font-size:0.9375rem;">六罐子能看清每一塊錢的流向，但前提是你維護得起來。若人工記帳繁瑣到讓人半途而廢，不如回到簡單的三帳戶 631 或 333，能持續執行的方法才是好方法。</p>
+        </article>
+
+        <article class="figure-card accent-top">
+          <div class="figure-label"><span>迷思破解 02</span><span class="mono">TOLERANCE</span></div>
+          <h3 class="serif-head" style="font-size:var(--subhead-size);">比例必須分毫不差？</h3>
+          <p style="margin:0;font-size:0.9375rem;">帳目差 5 元、10 元或某個月聚餐稍多都不必自責。過度緊縮生活費（如一天壓到只花 100 元）往往在兩週內引發報復性消費；看大方向流向即可，別忘了把年度稅費與紅包攤入月預算。</p>
+        </article>
+
+        <article class="figure-card accent-top">
+          <div class="figure-label"><span>迷思破解 03</span><span class="mono">EVOLUTION</span></div>
+          <h3 class="serif-head" style="font-size:var(--subhead-size);">選了一種就不能換？</h3>
+          <p style="margin:0;font-size:0.9375rem;">預算方法會隨人生階段與固定支出結構演進：例如從先存一成起步，累積出底氣後轉為 631，待薪資拉高且開銷佔比降到 35% 以下再升級至 333 或混合式六罐子。</p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-label"><span>實務盲點 04</span><span class="mono">HOUSEHOLD &amp; DEBT</span></div>
+          <h3 class="serif-head" style="font-size:var(--subhead-size);">同住伴侶與保費陷阱</h3>
+          <p style="margin:0;font-size:0.9375rem;">兩人共同生活若只由一人付房租，各自套 631 會失真，應先合併計算家庭必要開銷再分帳。另外 10% 風險準備是用來檢查醫療、意外與失能保障缺口，絕非為了「湊滿一成」而買儲蓄險。</p>
+        </article>
+      </div>
+
+      <details class="methodology">
+        <summary>
+          <span>資料來源與試算方法學說明（點擊展開）</span>
+          <span class="mono" style="font-size:var(--label-size);color:var(--secondary);">SOURCES &amp; NOTES</span>
+        </summary>
+        <div style="margin-top:var(--space-md);font-size:0.9375rem;color:var(--on-surface-variant);display:grid;gap:var(--space-xs);">
+          <p style="margin:0;"><strong>1. 台灣家庭收支統計：</strong>引自行政院主計總處《113 年（2024）家庭收支調查報告》第 6、7、10、11、12 表（全台約 926 萬戶五等分位可支配所得與消費結構、1981–2024 歷年平均儲蓄率及扣除設算租金調整口徑），整理分析參考自 BOS 巴菲特線上學院專文。</p>
+          <p style="margin:0;"><strong>2. 預算分配法則與案例：</strong>綜合整理自玉米爆米花（50,000 元與 80,000 元實例及預備金分流模型）、罐子記帳（631 vs 333 vs 六罐子比較）、國泰人壽保險知識專區、OP 投資理財學院（預算式記帳與分週零用金）、Smart 自學網（理財金三角順序論）、香港財經時報／經濟一週（4321 法則 2 萬元實例）及太平洋保險（家庭風險屬性與目標設定）。</p>
+          <p style="margin:0;"><strong>3. 學術與理論出處：</strong>50/30/20 法則引自 Elizabeth Warren 與 Amelia Warren Tyagi《All Your Worth》（2005）；六罐子法則引自 T. Harv Eker《有錢人想的和你不一樣》（2005）；加薪自動提撥模型引自 Richard H. Thaler 與 Shlomo Benartzi, "Save More Tomorrow"（Journal of Political Economy, 2004）。</p>
+          <p style="margin:0;"><strong>4. 免責聲明：</strong>本頁所有試算數據、報酬率假設（如 6% 年化複利）與法則分類僅供教育參考與自我預算測試，不構成任何投資建議或商品推薦。</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS (All grounded in sources, backtick strings for safety)
+    // =========================================================================
+    const METHODS_DATA = {
+      '631': {
+        id: '631',
+        name: `631 法則（60% / 30% / 10%）`,
+        fit: `適合必要開銷約 55%–65%、想要規則簡單且兼顧保障與存錢的上班族`,
+        saveRatio: 0.30,
+        lifeCapRatio: 0.60,
+        insRatio: 0.10,
+        hasInsSlot: `有（10% 商業保障或風險準備）`,
+        audience: `收入中上或租屋開銷佔比近六成的小資族`,
+        caveat: `生活開銷 60% 同時包含「必要」與「享樂」，容易看不出拿鐵因子流向；且 10% 保險不含薪前已扣的勞健保，單身無房貸者通常用不到一成，多餘應轉入儲蓄。`,
+        buckets: [
+          { label: `生活開銷（食衣住行、房租、電信與日常娛樂）`, pct: 60, colorVar: '--data-1', note: `包含房租/房貸利息、伙食與交通；佔比超過 60% 時應檢視固定支出。` },
+          { label: `儲蓄與投資（緊急預備金、定存、股票、ETF）`, pct: 30, colorVar: '--data-3', note: `發薪日優先轉出；未滿 3 個月預備金前全數留作現金，達標後投入複利資產。` },
+          { label: `保險與風險準備（商業醫療、意外、定期壽險）`, pct: 10, colorVar: '--data-4', note: `不含勞健保；依家庭保障缺口投保，剩餘留在現金或併入儲蓄，不硬買儲蓄險。` }
+        ]
+      },
+      '4321': {
+        id: '4321',
+        name: `4321 法則（40% / 30% / 20% / 10%）`,
+        fit: `適合與家人同住、固定開銷低（≤30%）且追求積極資產累積的家庭或個人`,
+        saveRatio: 0.60,
+        lifeCapRatio: 0.30,
+        insRatio: 0.10,
+        hasInsSlot: `有（10% 保險）`,
+        audience: `低房租負擔、欲將四成收入投入投資或償還按揭者`,
+        caveat: `將 40% 投資與 20% 活期儲蓄明確分開，生活費僅佔 30%；若外宿租屋比例高，30% 生活費極易超支，需衡量自身風險承受能力與家庭責任調整。`,
+        buckets: [
+          { label: `投資或償還按揭（股票、基金、高收益資產/房貸本金）`, pct: 40, colorVar: '--data-1', note: `以月入 2 萬為例每月 8,000 元、一年 9.6 萬元可作長期投資。` },
+          { label: `日常家庭生活開銷（衣食住行、燃油與基本雜支）`, pct: 30, colorVar: '--data-2', note: `月入 2 萬僅 6,000 元額度，對無房租壓力者最容易達標。` },
+          { label: `儲蓄備用（活期存款、應急資金與短期目標）`, pct: 20, colorVar: '--data-3', note: `月入 2 萬每月存 4,000 元、一年穩定累積 4.8 萬元流動現金。` },
+          { label: `保險配置（轉嫁主要經濟來源者意外與重疾風險）`, pct: 10, colorVar: '--data-4', note: `避免突發事故導致家庭瞬間陷入「零收入」窘境。` }
+        ]
+      },
+      '333': {
+        id: '333',
+        name: `333 理財法（各三分之一）`,
+        fit: `適合必要開銷 ≤35%（如高薪或住家裡）、追求最強儲蓄紀律的人`,
+        saveRatio: 0.6667,
+        lifeCapRatio: 0.3333,
+        insRatio: 0,
+        hasInsSlot: `無獨立欄位（需從儲蓄或生活擠出）`,
+        audience: `高收入低開銷族，或希望極大化強制儲蓄的新鮮人`,
+        caveat: `三等分將儲蓄與投資總比例拉到約 66.7%，紀律最強；但對房租高、外食族來說，三分之一生活費常撐不住，硬套容易一個月就放棄。尾數 1 元可併入儲蓄格。`,
+        buckets: [
+          { label: `生活開銷（基本食衣住行與日常花費）`, pct: 33.4, colorVar: '--data-2', note: `若房租加伙食已超過月收三分之一，表示目前結構尚不適合套用 333。` },
+          { label: `長期儲蓄（緊急預備金與明確短期目標基金）`, pct: 33.3, colorVar: '--data-3', note: `與投資分開存放，確保隨時可動用而不必賣出投資部位。` },
+          { label: `投資或自我投資（長期複利部位 / 進修增值）`, pct: 33.3, colorVar: '--data-1', note: `部分版本亦用作「享樂與自我提升」，執行前須先定義清楚。` }
+        ]
+      },
+      '5311': {
+        id: '5311',
+        name: `5311 法則（50% / 30% / 10% / 10%）`,
+        fit: `適合必要開銷接近 50%、且重視職涯進修與技能投資的上班族`,
+        saveRatio: 0.30,
+        lifeCapRatio: 0.50,
+        insRatio: 0.10,
+        hasInsSlot: `有（10% 保險）`,
+        audience: `開銷控制在半數以內、同時規劃進修充電的中階薪資族`,
+        caveat: `進修預算若當月沒有購課，應保留在該帳戶內累積，不可隨意回流到生活帳戶吃喝花掉。`,
+        buckets: [
+          { label: `生活支出（房租、飲食、交通與基本開銷）`, pct: 50, colorVar: '--data-2', note: `比 631 少 10% 生活空間，需將伙食或居住成本控制在收入半數內。` },
+          { label: `儲蓄與投資（預備金與長期定期定額部位）`, pct: 30, colorVar: '--data-3', note: `維持與 631 相同的三成資產累積力道。` },
+          { label: `保險準備（醫療、意外與失能保障）`, pct: 10, colorVar: '--data-4', note: `依實際保費扣款，剩餘保留現金。` },
+          { label: `自我成長（課程、書籍、專業證照培訓）`, pct: 10, colorVar: '--data-1', note: `專款專用提升主動收入能力。` }
+        ]
+      },
+      '503020': {
+        id: '503020',
+        name: `50 / 30 / 20 法則`,
+        fit: `適合想明確區分「需要」與「想要」、避免慾望吃掉儲蓄的人`,
+        saveRatio: 0.20,
+        lifeCapRatio: 0.50,
+        insRatio: 0,
+        hasInsSlot: `無獨立欄位（基本保費併入必要支出）`,
+        audience: `容易在購物與外食升級超支、需建立消費邊界者`,
+        caveat: `出自伊莉莎白·華倫《All Your Worth》；儲蓄僅 20% 較 631 低，若未嚴格劃清「通勤是必要、週末旅行是想要」的界線，30% 想要格很容易擴張並侵蝕儲蓄。`,
+        buckets: [
+          { label: `必要支出（房租、基本伙食、通勤、水電與基本保費）`, pct: 50, colorVar: '--data-1', note: `若不可砍支出已超過 50%，需先調降固定開銷才能套用此法。` },
+          { label: `想要的花費（外食升級、娛樂、旅行與非必要購物）`, pct: 30, colorVar: '--data-2', note: `給予明確享樂上限，減少理財挫折感。` },
+          { label: `儲蓄與還債（緊急預備金、投資與加速清償負債）`, pct: 20, colorVar: '--data-3', note: `穩定保留兩成作為財務安全與資產增長基底。` }
+        ]
+      },
+      'sixjars': {
+        id: 'sixjars',
+        name: `六罐子理財法（55% / 10%×4 / 5%）`,
+        fit: `適合希望投資、學習、享樂、給予都各自受保護、追求全方面平衡的人`,
+        saveRatio: 0.20,
+        lifeCapRatio: 0.55,
+        insRatio: 0,
+        hasInsSlot: `基本保費納入 55% 生活必需罐`,
+        audience: `願意使用自動化轉帳或記帳工具、追求細膩資金流向者`,
+        caveat: `出自 T. Harv Eker《有錢人想的和你不一樣》；分類最細，但若沒設定發薪日自動分帳，六個戶頭容易變成沒在維護的空帳戶。`,
+        buckets: [
+          { label: `生活必需罐（房租、三餐、水電與基本保費）`, pct: 55, colorVar: '--data-1', note: `嚴格用於維持基本生存與日常運作。` },
+          { label: `財務自由罐（只進不出，專門用來錢滾錢投資）`, pct: 10, colorVar: '--data-3', note: `原則上不動用本金，累積被動收入來源。` },
+          { label: `長期消費儲蓄罐（旅遊、家電、購屋或大筆支出）`, pct: 10, colorVar: '--data-5', note: `為中長期確定要花的目標存錢，存夠才花。` },
+          { label: `教育提升罐（進修、買書、技能學習）`, pct: 10, colorVar: '--data-2', note: `持續投資自己的賺錢能力。` },
+          { label: `娛樂玩樂罐（每月花光用於犒賞自己）`, pct: 10, colorVar: '--data-4', note: `維持心理滿足感，讓理財計畫走得長久。` },
+          { label: `生活回饋罐（送禮、孝親、公益捐款）`, pct: 5, colorVar: '--data-6', note: `維繫人際關係與社會回饋的專屬預算。` }
+        ]
+      }
+    };
+
+    const FLOW_NODES = {
+      'income': {
+        tag: `STEP 01 · 核心基準`,
+        title: `稅後實拿收入：一切比例的分母`,
+        body: `所有預算分配法計算的都不是「名目月薪」或「年薪總額」，而是薪資單扣除所得稅、勞保、健保後真正匯入銀行帳戶的實拿現金。若領有年終獎金或三節獎金，建議以全年平均值攤入每月，避免淡旺季失真。`,
+        rule: `收入不固定者（接案、業務）應取「過去半年較低月收入」作為分配分母，才能在淡季維持系統不崩盤。`
+      },
+      'debt': {
+        tag: `STEP 02 · 優先止血`,
+        title: `高利率負債優先於任何投資`,
+        body: `比例分配的前提是沒有高利率的信用卡循環息或高利信用貸款。當債務利率遠高於合理的長期投資報酬率時，多出來的現金應優先拿來還債，而不是急著套用 30% 投資比例。`,
+        rule: `若目前仍有卡債，請將「投資格」全數轉向清償高利本金，還清後再啟動複利引擎。`
+      },
+      'auto': {
+        tag: `STEP 03 · 心理帳戶`,
+        title: `發薪日預約轉帳：利用心理帳戶幫你存錢`,
+        body: `發薪日當天即透過銀行預約轉帳，把儲蓄、投資與風險準備移出生活帳戶。生活帳戶只留下該花的額度，且金融卡不要連結另外兩個帳戶。心理帳戶常讓人亂花錢，但用在分帳戶隔離上反而是最強幫手。`,
+        rule: `自動化遠比「每個月月底重新考驗一次意志力」可靠得多。`
+      },
+      'weekly': {
+        tag: `STEP 04 · 物理防線`,
+        title: `預算式記帳＋週零用金制度`,
+        body: `先把房租、電信費等改不掉的固定支出扣掉，把「剩餘可支配生活費」除以四週。這週額度用完就等下週一再領，讓你在花每一筆錢時看見「還剩多少額度」，而不是月底只看到一張流水帳後悔。`,
+        rule: `若連續三個月生活帳戶都見底，代表 60% 設定偏低，應重算必要開銷，絕不從投資帳戶倒扣吃飯。`
+      },
+      'insurance': {
+        tag: `帳戶 A · 風險準備`,
+        title: `保障型保險看缺口，不為湊滿一成硬買`,
+        body: `631 的 10% 不包含勞健保。單身無房貸者實際商業醫療與意外險保費通常遠低於一成（台灣家庭平均僅 3.5%）。有房貸與扶養責任者，才需評估萬一倒下家人幾年生活所需，並以最划算的純保障商品補足缺口。`,
+        rule: `保費省下來的現金（例如 5,000 元扣 2,000 元保費後剩 3,000 元）直接留作現金或併入儲蓄，不要為了湊 10% 去買低流動性的儲蓄險。`
+      },
+      'emergency': {
+        tag: `帳戶 B · 現金蓄水池`,
+        title: `第一階段優先目標：3 個月必要開銷`,
+        body: `在緊急預備金尚未存滿之前，不建議把錢投入股票或基金——市場往往在你失業或急需醫藥費的那個月同步下跌。前幾個月可將儲蓄格與風險剩餘集中投入活存或高流動性帳戶，直到達標為止。`,
+        rule: `以月必要開銷 30,000 元為例，預備金目標為 90,000 元；存滿當月起再切換分流進入長期投資。`
+      },
+      'invest': {
+        tag: `帳戶 C · 複利引擎`,
+        title: `長期不動用本金的增值部位`,
+        body: `預備金滿額後，每月穩定撥入投資帳戶（如 ETF 或股票）。就算假設年化 6% 按月複利，前 5 年資產成長仍主要來自「你每月穩定存進去的本金」，之後時間複利才會開始拉開差距。`,
+        rule: `比例先決定「每個月有沒有 15,000 元進得去」，投資報酬率是之後的事。`
+      },
+      'living': {
+        tag: `帳戶 D · 花錢自由`,
+        title: `月底安心見底的生活與享樂帳戶`,
+        body: `當你知道該存的錢和該保的風險都已在發薪當天鎖定，剩下的生活帳戶即便在月底花到接近零，你也可以花得心安理得、沒有罪惡感。這就是系統化預算帶來的「花錢自由」。`,
+        rule: `不夠花時優先調整下一期的外食與娛樂頻率，守住「不倒扣投資帳戶」的底線。`
+      }
+    };
+
+    const CASE_STUDIES = {
+      'c50': {
+        income: 50000,
+        fixed: 30000,
+        title: `獨居月入 NT$ 50,000，必要開銷 NT$ 30,000（佔比 60%）`,
+        breakdown: `房租含管理費 15,000 ＋ 伙食 8,000 ＋ 交通 2,500 ＋ 手機網路水電 2,500 ＋ 日用品雜支 2,000 ＝ 30,000 元（房租單項已佔收入 30%）。`,
+        verdicts: [
+          { method: `631 法則`, cap: 30000, status: `good`, text: `生活預算剛好 30,000 元，這個月不必搬家就做得到。` },
+          { method: `六罐子法`, cap: 27500, status: `warn`, text: `生活必需罐 27,500 元，僅差 2,500 元，微調伙食即可接軌。` },
+          { method: `5311 / 50-30-20`, cap: 25000, status: `warn`, text: `生活格只有 25,000 元，短缺 5,000 元需換便宜租屋或省伙食。` },
+          { method: `333 理財法`, cap: 16667, status: `danger`, text: `生活費僅 16,667 元，光房租 15,000 就快用完，以現有租約完全做不到。` }
+        ]
+      },
+      'c80': {
+        income: 80000,
+        fixed: 24000,
+        title: `高薪低開銷 月入 NT$ 80,000，必要開銷 NT$ 24,000（佔比 30%）`,
+        breakdown: `基本固定支出維持在 24,000 元，僅佔稅後收入三成；此時生活成本已不是瓶頸，「防止多餘生活預算被無意識花掉」才是重點。`,
+        verdicts: [
+          { method: `333 理財法`, cap: 26667, status: `good`, text: `生活預算 26,667 元裝得下 24,000 實際開銷，同時強制鎖住投資 26,667 與儲蓄 26,666！` },
+          { method: `5311 / 50-30-20`, cap: 40000, status: `warn`, text: `生活預算達 40,000 元，比實際需求多出 16,000 元，容易產生升級消費。` },
+          { method: `631 法則`, cap: 48000, status: `danger`, text: `若仍套用 631，生活預算高達 48,000 元（實需兩倍），多出來的錢極易流失。` }
+        ]
+      },
+      'c20': {
+        income: 20000,
+        fixed: 6000,
+        title: `起步期月入 20,000 元套用「4321 法則」實算`,
+        breakdown: `適合無沉重房租負擔的新鮮人或與家人同住者：將每月固定支出壓在 6,000 元（30%），優先累積第一筆本金與投資額度。`,
+        verdicts: [
+          { method: `40% 投資或按揭`, cap: 8000, status: `good`, text: `每月撥出 8,000 元，一年累計可達 96,000 元投資本金。` },
+          { method: `30% 生活開銷`, cap: 6000, status: `warn`, text: `每月生活上限 6,000 元；若需在外租屋則應改採先存一成起步，不可硬撐。` },
+          { method: `20% 活存儲蓄`, cap: 4000, status: `good`, text: `每月存 4,000 元活期備用金，一年輕鬆存下 48,000 元。` },
+          { method: `10% 保障保險`, cap: 2000, status: `good`, text: `每月 2,000 元規劃基礎意外與醫療保障，守住零收入風險。` }
+        ]
+      }
+    };
+
+    const TAIWAN_QUINTILES = [
+      {
+        id: 'avg',
+        name: `全體平均`,
+        badge: `全台約 926 萬戶總平均`,
+        income: 9.7,
+        lifeRaw: 72.7, insRaw: 3.5, savRaw: 23.7,
+        savAdj: 25.5,
+        headline: `生活佔比達 72.7%，保險及金融僅 3.5%`,
+        desc: `全體家庭平均每月可支配所得約 9.7 萬元，生活費比 631 多了近 13 個百分點，儲蓄少了 6 個多百分點。保險與金融服務僅佔 3.5%（包含車險、住宅險與券商手續費），遠低於 631 所稱的 10%。`,
+        tag: `基準參考`
+      },
+      {
+        id: 'q1',
+        name: `最低 20%`,
+        badge: `第一等分位（最低所得組）`,
+        income: 3.2,
+        lifeRaw: 102.3, insRaw: 2.4, savRaw: -4.7,
+        savAdj: -4.7,
+        headline: `每戶平均僅 0.35 人就業，生活消費 102.3%`,
+        desc: `每月可支配所得約 3.2 萬元，平均儲蓄為負 4.7%。此組所得有六成來自年金、親友或政府移轉收入，多屬退休或非領薪家庭，並非可直接套用 631 的受薪族群。`,
+        tag: `非領薪主力`
+      },
+      {
+        id: 'q2',
+        name: `第二組`,
+        badge: `第二等分位（20%–40%）`,
+        income: 5.8,
+        lifeRaw: 88.7, insRaw: 3.4, savRaw: 8.0,
+        savAdj: 8.8,
+        headline: `基本開銷有下限，生活吃掉近九成（88.7%）`,
+        desc: `每月可支配所得約 5.8 萬元，儲蓄率僅 8.0%。因為房租、三餐、交通等基本生活費有剛性下限，在此所得水位若硬要套 631 的 60% 生活費，等於要將生活品質砍掉三成，應採「先存一成＋加薪存一半」。`,
+        tag: `高生活壓力`
+      },
+      {
+        id: 'q3',
+        name: `第三組`,
+        badge: `第三等分位（中位所得組）`,
+        income: 8.3,
+        lifeRaw: 80.9, insRaw: 3.8, savRaw: 15.3,
+        savAdj: 16.5,
+        headline: `台灣中位數家庭：月入 8.3 萬、實際存 15.3%`,
+        desc: `生活支出佔 80.9%、保險及金融 3.8%、儲蓄 15.3%。顯示多數中產家庭在生活開銷與養育支出下，實際儲蓄率約在 15% 上下，距離 631 的三成仍有明顯差距。`,
+        tag: `中位數基準`
+      },
+      {
+        id: 'q4',
+        name: `第四組`,
+        badge: `第四等分位（60%–80%）`,
+        income: 11.5,
+        lifeRaw: 73.8, insRaw: 4.1, savRaw: 22.2,
+        savAdj: 23.8,
+        headline: `所得跨過 11.5 萬，儲蓄率逼近全體平均（22.2%）`,
+        desc: `生活支出降至 73.8%，保險及金融服務佔比為五組中最高（4.1%），儲蓄率 22.2%（扣除設算租金後為 23.8%），逐步具備向 631 三成儲蓄靠攏的空間。`,
+        tag: `穩健成長`
+      },
+      {
+        id: 'q5',
+        name: `最高 20%`,
+        badge: `第五等分位（最高所得組）`,
+        income: 19.6,
+        lifeRaw: 59.1, insRaw: 3.3, savRaw: 37.5,
+        savAdj: 39.6,
+        headline: `唯一跨過 631 三成門檻：生活 59.1%、儲蓄 37.5%`,
+        desc: `每月可支配所得達 19.6 萬元，生活支出壓在 60% 以下（59.1%），保險金融僅 3.3%，實質儲蓄高達 37.5%（扣除設算租金後更達 39.6%）。這組家庭甚至有能力進一步轉向 333 理財法。`,
+        tag: `唯一達標三成`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: 'chk1', title: `核對真實「稅後實拿收入」（扣除勞健保與所得稅）`, desc: `若有年終獎金或季獎金，以年總額除以 12 平均攤入分母。` },
+      { id: 'chk2', title: `列出近 3 個月幾乎不能砍的固定開銷，計算佔比`, desc: `房租/房貸、伙食、交通與電信水電，判斷適用 631（~60%）、5311（~50%）或 333（≤35%）。` },
+      { id: 'chk3', title: `設定銀行「發薪日當日預約自動轉帳」`, desc: `先將儲蓄與投資移出日常消費帳戶，且不將該帳戶綁定日常金融卡。` },
+      { id: 'chk4', title: `在開始投資前，先補滿「3 個月必要開銷」緊急預備金`, desc: `放在隨時可領的活存或高流動帳戶，達標當月起再切換分流投入股市/ETF。` },
+      { id: 'chk5', title: `盤點醫療/意外保障缺口，絕不為湊 10% 比例買儲蓄險`, desc: `保費通常只需 3%–5% 即足夠，省下的現金直接轉入儲蓄或投資帳戶。` }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & SHIM PERSISTENCE
+    // =========================================================================
+    const DEFAULT_STATE = {
+      flowMode: 'auto',
+      flowNode: 'income',
+      methodSalary: 50000,
+      selectedMethod: '631',
+      selectedCase: 'c50',
+      taiwanMode: 'raw',
+      selectedQuintile: 'avg',
+      calc: {
+        income: 50000,
+        fixed: 30000,
+        saving: 15000,
+        insurance: 2000,
+        rule: 'auto',
+        rate: 6,
+        years: 20
+      },
+      checklist: [],
+      trackerEntries: []
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let taiwanChartInstance = null;
+    let compoundChartInstance = null;
+    let saveTimer = null;
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function fmtNtd(num) {
+      return `NT$ ` + Math.round(num).toLocaleString('zh-TW');
+    }
+
+    function schedulePersist() {
+      const ind = document.getElementById('save-indicator');
+      if (ind) ind.textContent = `狀態同步：儲存中…`;
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(async () => {
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+            await window.notebookAppApi.setAppState(appState);
+          }
+          if (ind) ind.textContent = `狀態同步：已保存`;
+        } catch (err) {
+          if (ind) ind.textContent = `狀態同步：本機運作中`;
+        }
+      }, 220);
+    }
+
+    // =========================================================================
+    // 3. CHAPTER 01: FLOW DIAGRAM INTERACTION
+    // =========================================================================
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setFlowMode(mode) {
+      appState.flowMode = mode;
+      const btnAuto = document.getElementById('btn-mode-auto');
+      const btnLeg = document.getElementById('btn-mode-legacy');
+      const pathsAuto = document.getElementById('flow-paths-auto');
+      const pathsLeg = document.getElementById('flow-paths-legacy');
+      const badge = document.getElementById('flow-mode-badge');
+
+      if (btnAuto) btnAuto.classList.toggle('btn-active', mode === 'auto');
+      if (btnLeg) btnLeg.classList.toggle('btn-active', mode === 'legacy');
+      if (pathsAuto) pathsAuto.style.display = mode === 'auto' ? 'inline' : 'none';
+      if (pathsLeg) pathsLeg.style.display = mode === 'legacy' ? 'inline' : 'none';
+      if (badge) {
+        badge.textContent = mode === 'auto'
+          ? `建議架構：三至四個隔離帳戶`
+          : `警告：單一帳戶極易受拿鐵因子侵蝕`;
+        badge.className = mode === 'auto' ? 'tag tag-slate' : 'tag tag-brick';
+      }
+      schedulePersist();
+    }
+
+    function selectFlowNode(nodeId) {
+      const info = FLOW_NODES[nodeId];
+      if (!info) return;
+      appState.flowNode = nodeId;
+
+      const allNodes = document.querySelectorAll('#flow-svg .svg-node-btn');
+      allNodes.forEach(n => n.classList.remove('is-selected'));
+      const target = document.getElementById('fnode-' + nodeId);
+      if (target) target.classList.add('is-selected');
+
+      const tagEl = document.getElementById('flow-detail-tag');
+      const titleEl = document.getElementById('flow-detail-title');
+      const bodyEl = document.getElementById('flow-detail-body');
+      const ruleEl = document.getElementById('flow-detail-rule');
+
+      if (tagEl) tagEl.textContent = info.tag;
+      if (titleEl) titleEl.textContent = info.title;
+      if (bodyEl) bodyEl.textContent = info.body;
+      if (ruleEl) ruleEl.textContent = info.rule;
+      schedulePersist();
+    }
+
+    // =========================================================================
+    // 4. CHAPTER 02: SIX METHODS VISUALIZER & CASE STRESS TEST
+    // =========================================================================
+    function setMethodSalary(sal) {
+      appState.methodSalary = sal;
+      document.querySelectorAll('.method-sal-btn').forEach(b => {
+        b.classList.toggle('btn-active', Number(b.dataset.sal) === sal);
+      });
+      renderMethodVisualizer();
+      schedulePersist();
+    }
+
+    function selectMethod(methodId) {
+      if (!METHODS_DATA[methodId]) return;
+      appState.selectedMethod = methodId;
+      document.querySelectorAll('.method-tab').forEach(t => {
+        t.classList.toggle('is-active', t.dataset.method === methodId);
+      });
+      renderMethodVisualizer();
+      renderMethodsMatrix();
+      schedulePersist();
+    }
+
+    function renderMethodVisualizer() {
+      const m = METHODS_DATA[appState.selectedMethod] || METHODS_DATA['631'];
+      const sal = appState.methodSalary || 50000;
+
+      const titleEl = document.getElementById('method-detail-title');
+      const fitEl = document.getElementById('method-detail-fit');
+      const annEl = document.getElementById('method-annual-save');
+      const caveatEl = document.getElementById('method-caveat-text');
+      const listEl = document.getElementById('method-bucket-list');
+      const svgEl = document.getElementById('method-donut-svg');
+      const badgesEl = document.getElementById('method-summary-badges');
+
+      if (titleEl) titleEl.textContent = m.name;
+      if (fitEl) fitEl.textContent = m.fit;
+      if (annEl) {
+        const annSave = Math.round(sal * m.saveRatio * 12);
+        annEl.textContent = `年累積儲蓄投資：${fmtNtd(annSave)}`;
+      }
+      if (caveatEl) caveatEl.textContent = m.caveat;
+
+      if (badgesEl) {
+        badgesEl.innerHTML = `
+          <span class="tag tag-slate">生活上限 ${(m.lifeCapRatio * 100).toFixed(0)}%（${fmtNtd(sal * m.lifeCapRatio)}）</span>
+          <span class="tag tag-pine">儲蓄＋投資 ${(m.saveRatio * 100).toFixed(0)}%</span>
+        `;
+      }
+
+      if (listEl) {
+        listEl.innerHTML = m.buckets.map((b, idx) => {
+          const amt = Math.round(sal * (b.pct / 100));
+          return `
+            <div class="bucket-item" onclick="highlightDonutSlice(${idx})">
+              <div class="bucket-header">
+                <span><span class="bucket-swatch" style="background:var(${b.colorVar});"></span>${b.label}</span>
+                <span class="mono">${b.pct}% · ${fmtNtd(amt)}</span>
+              </div>
+              <div class="bucket-bar-track">
+                <div class="bucket-bar-fill" style="width:${Math.min(b.pct, 100)}%;background:var(${b.colorVar});"></div>
+              </div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);margin-top:4px;">${b.note}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (svgEl) {
+        renderDonutSvg(svgEl, m.buckets, sal, m.id);
+      }
+    }
+
+    function renderDonutSvg(svgEl, buckets, sal, methodId) {
+      const cx = 150, cy = 150, r = 104, strokeW = 36;
+      const circ = 2 * Math.PI * r;
+      let accPct = 0;
+
+      let arcsHtml = '';
+      buckets.forEach((b, i) => {
+        const dashLen = (b.pct / 100) * circ;
+        const gap = circ - dashLen;
+        const rot = -90 + (accPct / 100) * 360;
+        accPct += b.pct;
+        arcsHtml += `
+          <circle id="donut-slice-${i}" cx="${cx}" cy="${cy}" r="${r}"
+            fill="none" stroke="var(${b.colorVar})" stroke-width="${strokeW}"
+            stroke-dasharray="${dashLen.toFixed(2)} ${gap.toFixed(2)}"
+            transform="rotate(${rot.toFixed(2)} ${cx} ${cy})"
+            style="cursor:pointer;transition:stroke-width var(--dur-short) var(--ease-out);"
+            onclick="highlightDonutSlice(${i})" />
+        `;
+      });
+
+      const labelText = methodId === 'sixjars' ? `六罐子` : methodId === '503020' ? `50/30/20` : methodId;
+      svgEl.innerHTML = `
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--surface-container-high)" stroke-width="${strokeW}"/>
+        ${arcsHtml}
+        <text x="${cx}" y="${cy - 16}" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)" font-weight="600">${labelText} · 稅後月薪</text>
+        <text x="${cx}" y="${cy + 12}" text-anchor="middle" font-family="var(--font-headline)" font-size="22" fill="var(--on-surface)" font-weight="700">${fmtNtd(sal)}</text>
+        <text class="donut-center-sub" x="${cx}" y="${cy + 34}" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" fill="var(--secondary)" font-weight="600">點選右側分項或圓環</text>
+      `;
+    }
+
+    function highlightDonutSlice(idx) {
+      const m = METHODS_DATA[appState.selectedMethod];
+      if (!m || !m.buckets[idx]) return;
+      const sal = appState.methodSalary || 50000;
+      const b = m.buckets[idx];
+      const amt = Math.round(sal * (b.pct / 100));
+
+      document.querySelectorAll('#method-donut-svg circle[id^="donut-slice-"]').forEach((c, i) => {
+        c.setAttribute('stroke-width', i === idx ? '44' : '34');
+      });
+      document.querySelectorAll('#method-bucket-list .bucket-item').forEach((el, i) => {
+        el.classList.toggle('is-selected', i === idx);
+      });
+      const sub = document.querySelector('#method-donut-svg .donut-center-sub');
+      if (sub) sub.textContent = `${b.pct}% ＝ ${fmtNtd(amt)}`;
+    }
+
+    function selectCaseStudy(caseId) {
+      if (!CASE_STUDIES[caseId]) return;
+      appState.selectedCase = caseId;
+      document.querySelectorAll('.case-btn').forEach(b => {
+        b.classList.toggle('btn-active', b.dataset.case === caseId);
+      });
+      renderCaseStudy();
+      schedulePersist();
+    }
+
+    function renderCaseStudy() {
+      const c = CASE_STUDIES[appState.selectedCase] || CASE_STUDIES['c50'];
+      const svgEl = document.getElementById('case-stress-svg');
+      const expEl = document.getElementById('case-explanation');
+      if (!svgEl || !expEl) return;
+
+      const maxVal = c.income;
+      const barMaxW = 300;
+      const fixedX = 140 + (c.fixed / maxVal) * barMaxW;
+
+      let rowsSvg = '';
+      c.verdicts.forEach((v, idx) => {
+        const y = 42 + idx * 48;
+        const w = Math.max(8, (v.cap / maxVal) * barMaxW);
+        const barColor = v.status === 'good' ? 'var(--data-3)' : v.status === 'warn' ? 'var(--data-2)' : 'var(--data-4)';
+        rowsSvg += `
+          <text x="12" y="${y + 18}" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">${v.method}</text>
+          <rect x="140" y="${y}" width="${barMaxW}" height="26" rx="3" fill="var(--surface-container-high)"/>
+          <rect x="140" y="${y}" width="${w.toFixed(1)}" height="26" rx="3" fill="${barColor}"/>
+          <text x="${140 + w + 8}" y="${y + 17}" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--on-surface)">${fmtNtd(v.cap)}</text>
+        `;
+      });
+
+      svgEl.innerHTML = `
+        <rect x="0" y="0" width="520" height="250" fill="var(--surface-container-low)"/>
+        <text x="12" y="20" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" font-weight="600">月入 ${fmtNtd(c.income)}｜實際必要開銷 ${fmtNtd(c.fixed)}（${Math.round(c.fixed / c.income * 100)}%）</text>
+        ${rowsSvg}
+        <line x1="${fixedX.toFixed(1)}" y1="30" x2="${fixedX.toFixed(1)}" y2="235" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="${Math.min(fixedX + 4, 410)}" y="245" font-family="var(--font-label)" font-size="11" fill="var(--error)" font-weight="700">必要開銷線 ${fmtNtd(c.fixed)}</text>
+      `;
+
+      expEl.innerHTML = `
+        <div style="font-weight:700;color:var(--on-surface);font-size:1rem;">${c.title}</div>
+        <div style="font-size:0.9rem;color:var(--on-surface-variant);">${c.breakdown}</div>
+        ${c.verdicts.map(v => {
+          const tagCls = v.status === 'good' ? 'tag-pine' : v.status === 'warn' ? 'tag-amber' : 'tag-brick';
+          const tagLbl = v.status === 'good' ? '可行 / 推薦' : v.status === 'warn' ? '需微調開銷' : '難以執行 / 易失真';
+          return `
+            <div style="padding:var(--space-xs) var(--space-sm);border-left:3px solid ${v.status === 'good' ? 'var(--positive)' : v.status === 'warn' ? 'var(--warning)' : 'var(--error)'};background:var(--surface-container);border-radius:0 var(--rounded) var(--rounded) 0;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);">
+                <strong>${v.method}</strong>
+                <span class="tag ${tagCls}">${tagLbl}</span>
+              </div>
+              <div style="font-size:0.875rem;color:var(--on-surface-variant);margin-top:2px;">${v.text}</div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function renderMethodsMatrix() {
+      const tbody = document.getElementById('methods-matrix-body');
+      if (!tbody) return;
+      const order = ['631', '4321', '333', '5311', '503020', 'sixjars'];
+      tbody.innerHTML = order.map(id => {
+        const m = METHODS_DATA[id];
+        const isSel = id === appState.selectedMethod;
+        const ratioStr = m.buckets.map(b => `${b.pct}%`).join(' / ');
+        return `
+          <tr class="clickable-row ${isSel ? 'is-highlighted' : ''}" onclick="selectMethod('${id}')">
+            <td><strong>${m.name.split('（')[0]}</strong></td>
+            <td class="mono">${ratioStr}</td>
+            <td class="num">${(m.saveRatio * 100).toFixed(1)}%</td>
+            <td class="num">${(m.lifeCapRatio * 100).toFixed(1)}%</td>
+            <td>${m.hasInsSlot}</td>
+            <td>${m.audience}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. CHAPTER 03: TAIWAN DGBAS EXPLORER & BEHAVIORAL SVG CHARTS
+    // =========================================================================
+    function setTaiwanMode(mode) {
+      appState.taiwanMode = mode;
+      const btnRaw = document.getElementById('btn-tw-raw');
+      const btnAdj = document.getElementById('btn-tw-adj');
+      if (btnRaw) btnRaw.classList.toggle('btn-active', mode === 'raw');
+      if (btnAdj) btnAdj.classList.toggle('btn-active', mode === 'adj');
+      renderTaiwanChart();
+      renderTaiwanTable();
+      schedulePersist();
+    }
+
+    function selectQuintile(qId) {
+      const q = TAIWAN_QUINTILES.find(item => item.id === qId);
+      if (!q) return;
+      appState.selectedQuintile = qId;
+
+      const badge = document.getElementById('q-insp-badge');
+      const inc = document.getElementById('q-insp-income');
+      const title = document.getElementById('q-insp-title');
+      const desc = document.getElementById('q-insp-desc');
+      const life = document.getElementById('q-insp-life');
+      const ins = document.getElementById('q-insp-ins');
+      const sav = document.getElementById('q-insp-sav');
+
+      const savVal = appState.taiwanMode === 'adj' ? q.savAdj : q.savRaw;
+      if (badge) badge.textContent = q.badge;
+      if (inc) inc.textContent = `${q.income} 萬元 / 月`;
+      if (title) title.textContent = q.headline;
+      if (desc) desc.textContent = q.desc;
+      if (life) life.textContent = `${q.lifeRaw.toFixed(1)}%`;
+      if (ins) ins.textContent = `${q.insRaw.toFixed(1)}%`;
+      if (sav) {
+        sav.textContent = `${savVal.toFixed(1)}%`;
+        sav.style.color = savVal >= 30 ? 'var(--positive)' : savVal < 0 ? 'var(--error)' : 'var(--secondary)';
+      }
+
+      renderTaiwanTable();
+      schedulePersist();
+    }
+
+    function renderTaiwanTable() {
+      const tbody = document.getElementById('taiwan-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = TAIWAN_QUINTILES.map(q => {
+        const isSel = q.id === appState.selectedQuintile;
+        const savColor = q.savRaw >= 30 ? 'color:var(--positive);font-weight:700;' : q.savRaw < 0 ? 'color:var(--error);font-weight:700;' : '';
+        return `
+          <tr class="clickable-row ${isSel ? 'is-highlighted' : ''}" onclick="selectQuintile('${q.id}')">
+            <td><strong>${q.name}</strong></td>
+            <td class="num">${q.income.toFixed(1)} 萬</td>
+            <td class="num">${q.lifeRaw.toFixed(1)}%</td>
+            <td class="num">${q.insRaw.toFixed(1)}%</td>
+            <td class="num" style="${savColor}">${q.savRaw.toFixed(1)}%</td>
+            <td class="num">${q.savAdj.toFixed(1)}%</td>
+            <td><span class="tag ${q.savRaw >= 30 ? 'tag-pine' : q.savRaw < 0 ? 'tag-brick' : 'tag-slate'}">${q.tag}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderTaiwanChart() {
+      const canvas = document.getElementById('taiwanQuintileChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+
+      const c1 = getCssVar('--data-1');
+      const c2 = getCssVar('--data-2');
+      const c3 = getCssVar('--data-3');
+      const c4 = getCssVar('--data-4');
+      const cCtx = getCssVar('--data-context');
+      const cInk = getCssVar('--on-surface');
+      const cVar = getCssVar('--on-surface-variant');
+      const fontMono = getCssVar('--font-label');
+
+      const isAdj = appState.taiwanMode === 'adj';
+      const labels = ['631 法則理想', ...TAIWAN_QUINTILES.map(q => q.name)];
+      const lifeData = [60.0, ...TAIWAN_QUINTILES.map(q => isAdj ? Number((100 - q.savAdj - q.insRaw).toFixed(1)) : q.lifeRaw)];
+      const insData = [10.0, ...TAIWAN_QUINTILES.map(q => q.insRaw)];
+      const savData = [30.0, ...TAIWAN_QUINTILES.map(q => isAdj ? q.savAdj : q.savRaw)];
+
+      if (taiwanChartInstance) taiwanChartInstance.destroy();
+
+      taiwanChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: '儲蓄率 (%)',
+              data: savData,
+              backgroundColor: savData.map((v, i) => i === 0 ? c2 : v >= 30 ? c3 : v < 0 ? c4 : c1),
+              borderRadius: 2
+            },
+            {
+              label: '生活消費佔比 (%)',
+              data: lifeData,
+              backgroundColor: cCtx,
+              borderRadius: 2
+            },
+            {
+              label: '保險及金融服務 (%)',
+              data: insData,
+              backgroundColor: c4,
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (evt, elements) => {
+            if (elements && elements.length > 0) {
+              const idx = elements[0].index;
+              if (idx > 0 && TAIWAN_QUINTILES[idx - 1]) {
+                selectQuintile(TAIWAN_QUINTILES[idx - 1].id);
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: { color: cInk, font: { family: fontMono, size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (context) => `${context.dataset.label}: ${context.parsed.y}%`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cInk, font: { family: fontMono, size: 11 } }
+            },
+            y: {
+              suggestedMin: -10,
+              suggestedMax: 110,
+              grid: { color: getCssVar('--outline-variant') },
+              ticks: {
+                color: cVar,
+                font: { family: fontMono, size: 11 },
+                callback: (val) => val + '%'
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderBehavioralSvgs() {
+      // 1. Months to save 1 year of living expenses
+      const svg1 = document.getElementById('months-leverage-svg');
+      if (svg1) {
+        const pts = [
+          { rate: '10% 儲蓄率', months: 108, col: 'var(--data-4)' },
+          { rate: '20% 儲蓄率', months: 48, col: 'var(--data-2)' },
+          { rate: '25% 儲蓄率', months: 36, col: 'var(--data-1)' },
+          { rate: '30% (631)', months: 28, col: 'var(--data-3)' },
+          { rate: '50% 儲蓄率', months: 12, col: 'var(--data-3)' }
+        ];
+        const maxM = 120;
+        let bars = '';
+        pts.forEach((p, i) => {
+          const y = 26 + i * 44;
+          const w = (p.months / maxM) * 290;
+          bars += `
+            <text x="8" y="${y + 18}" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">${p.rate}</text>
+            <rect x="115" y="${y}" width="290" height="26" rx="3" fill="var(--surface-container)"/>
+            <rect x="115" y="${y}" width="${w.toFixed(1)}" height="26" rx="3" fill="${p.col}"/>
+            <text x="${115 + w + 8}" y="${y + 17}" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">${p.months} 個月</text>
+          `;
+        });
+        svg1.innerHTML = `<rect width="520" height="260" fill="var(--surface-container-low)"/>${bars}`;
+      }
+
+      // 2. Save More Tomorrow (Thaler & Benartzi 2004)
+      const svg2 = document.getElementById('smarT-svg');
+      if (svg2) {
+        const steps = [
+          { label: '起點', val: 3.5 },
+          { label: '1次加薪', val: 6.5 },
+          { label: '2次加薪', val: 9.4 },
+          { label: '3次加薪', val: 11.6 },
+          { label: '40個月', val: 13.6 }
+        ];
+        const x0 = 56, xSpan = 420, yBase = 215, yTop = 35, maxV = 16;
+        const coords = steps.map((s, i) => {
+          const x = x0 + (i / (steps.length - 1)) * xSpan;
+          const y = yBase - (s.val / maxV) * (yBase - yTop);
+          return { x, y, ...s };
+        });
+        const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+        const area = `${x0},${yBase} ${poly} ${x0 + xSpan},${yBase}`;
+        const dots = coords.map(c => `
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5" fill="var(--data-3)" stroke="var(--surface-container-low)" stroke-width="2"/>
+          <text x="${c.x.toFixed(1)}" y="${(c.y - 12).toFixed(1)}" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" font-weight="700" fill="var(--positive)">${c.val}%</text>
+          <text x="${c.x.toFixed(1)}" y="${yBase + 20}" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">${c.label}</text>
+        `).join('');
+
+        svg2.innerHTML = `
+          <rect width="520" height="260" fill="var(--surface-container-low)"/>
+          <line x1="${x0}" y1="${yBase}" x2="${x0 + xSpan}" y2="${yBase}" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="${x0}" y1="${yTop}" x2="${x0 + xSpan}" y2="${yTop}" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+          <polygon points="${area}" fill="var(--tint-pine)"/>
+          <polyline points="${poly}" fill="none" stroke="var(--data-3)" stroke-width="3" stroke-linejoin="round"/>
+          ${dots}
+          <text x="16" y="20" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Save More Tomorrow 計畫平均退休金提撥率軌跡</text>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 6. CHAPTER 04: INTERACTIVE CALCULATOR, PRESETS & TRACKER
+    // =========================================================================
+    function syncIncomeFromSlider(val) {
+      const n = Number(val);
+      const numEl = document.getElementById('input-income');
+      if (numEl) numEl.value = n;
+      appState.calc.income = n;
+      recomputeCalculator();
+    }
+    function syncIncomeFromNumber(val) {
+      const n = Math.max(0, Number(val) || 0);
+      const sEl = document.getElementById('slider-income');
+      if (sEl) sEl.value = Math.min(Math.max(n, 15000), 250000);
+      appState.calc.income = n;
+      recomputeCalculator();
+    }
+
+    function syncFixedFromSlider(val) {
+      const n = Number(val);
+      const numEl = document.getElementById('input-fixed');
+      if (numEl) numEl.value = n;
+      appState.calc.fixed = n;
+      recomputeCalculator();
+    }
+    function syncFixedFromNumber(val) {
+      const n = Math.max(0, Number(val) || 0);
+      const sEl = document.getElementById('slider-fixed');
+      if (sEl) sEl.value = Math.min(Math.max(n, 3000), 150000);
+      appState.calc.fixed = n;
+      recomputeCalculator();
+    }
+
+    function syncSavingFromSlider(val) {
+      const n = Number(val);
+      const numEl = document.getElementById('input-saving');
+      if (numEl) numEl.value = n;
+      appState.calc.saving = n;
+      recomputeCalculator();
+    }
+    function syncSavingFromNumber(val) {
+      const n = Math.max(0, Number(val) || 0);
+      const sEl = document.getElementById('slider-saving');
+      if (sEl) sEl.value = Math.min(Math.max(n, 0), 150000);
+      appState.calc.saving = n;
+      recomputeCalculator();
+    }
+
+    function syncInsuranceFromSlider(val) {
+      const n = Number(val);
+      const numEl = document.getElementById('input-insurance');
+      if (numEl) numEl.value = n;
+      appState.calc.insurance = n;
+      recomputeCalculator();
+    }
+    function syncInsuranceFromNumber(val) {
+      const n = Math.max(0, Number(val) || 0);
+      const sEl = document.getElementById('slider-insurance');
+      if (sEl) sEl.value = Math.min(Math.max(n, 0), 30000);
+      appState.calc.insurance = n;
+      recomputeCalculator();
+    }
+
+    function syncYearsFromSlider(val) {
+      const n = Number(val) || 20;
+      appState.calc.years = n;
+      const lbl = document.getElementById('lbl-years-val');
+      if (lbl) lbl.textContent = `${n} 年`;
+      recomputeCalculator();
+    }
+
+    function onCalcParamChange() {
+      const ruleEl = document.getElementById('select-calc-rule');
+      const rateEl = document.getElementById('select-return-rate');
+      if (ruleEl) appState.calc.rule = ruleEl.value;
+      if (rateEl) appState.calc.rate = Number(rateEl.value) || 6;
+      recomputeCalculator();
+    }
+
+    function applyPreset(key) {
+      const presets = {
+        fresh: { income: 30000, fixed: 18000, saving: 3000, insurance: 1500, rule: 'auto', rate: 6, years: 20 },
+        taipei50: { income: 50000, fixed: 30000, saving: 15000, insurance: 2000, rule: '631', rate: 6, years: 20 },
+        high80: { income: 80000, fixed: 24000, saving: 53333, insurance: 2500, rule: '333', rate: 6, years: 20 },
+        hk20: { income: 20000, fixed: 6000, saving: 12000, insurance: 2000, rule: '4321', rate: 6, years: 15 }
+      };
+      const p = presets[key];
+      if (!p) return;
+      appState.calc = { ...p };
+      populateCalcInputs();
+      recomputeCalculator();
+    }
+
+    function populateCalcInputs() {
+      const c = appState.calc;
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setVal('input-income', c.income);
+      setVal('slider-income', Math.min(Math.max(c.income, 15000), 250000));
+      setVal('input-fixed', c.fixed);
+      setVal('slider-fixed', Math.min(Math.max(c.fixed, 3000), 150000));
+      setVal('input-saving', c.saving);
+      setVal('slider-saving', Math.min(Math.max(c.saving, 0), 150000));
+      setVal('input-insurance', c.insurance);
+      setVal('slider-insurance', Math.min(Math.max(c.insurance, 0), 30000));
+      setVal('select-calc-rule', c.rule);
+      setVal('select-return-rate', String(c.rate));
+      setVal('slider-years', c.years);
+      const yLbl = document.getElementById('lbl-years-val');
+      if (yLbl) yLbl.textContent = `${c.years} 年`;
+    }
+
+    function getActiveRuleId() {
+      const c = appState.calc;
+      if (c.rule !== 'auto') return c.rule;
+      const fixedRatio = c.income > 0 ? c.fixed / c.income : 1;
+      if (fixedRatio <= 0.35) return '333';
+      if (fixedRatio <= 0.52) return '5311';
+      return '631';
+    }
+
+    function recomputeCalculator() {
+      const c = appState.calc;
+      const errInc = document.getElementById('err-income');
+      const errFix = document.getElementById('err-fixed');
+      const errSav = document.getElementById('err-saving');
+      if (errInc) errInc.textContent = c.income <= 0 ? `請輸入大於 0 的每月實拿收入` : ``;
+      if (errFix) errFix.textContent = c.fixed > c.income ? `注意：固定開銷已高於每月收入，請先穩住現金流。` : ``;
+      if (errSav) errSav.textContent = (c.fixed + c.saving + c.insurance) > c.income ? `注意：固定開銷＋儲蓄＋保費總和超出月收入！` : ``;
+
+      if (c.income <= 0) return;
+
+      const fixedRatio = c.fixed / c.income;
+      const savRate = c.saving / c.income;
+      const activeRuleId = getActiveRuleId();
+      const ruleObj = METHODS_DATA[activeRuleId] || METHODS_DATA['631'];
+
+      // Diagnosis banner
+      const banner = document.getElementById('calc-diagnosis-banner');
+      const diagText = document.getElementById('calc-diagnosis-text');
+      const recBadge = document.getElementById('calc-rec-badge');
+      let diagMsg = '';
+      let bannerCls = 'status-banner';
+      if (fixedRatio > 0.70) {
+        diagMsg = `必要開銷已佔 ${(fixedRatio * 100).toFixed(1)}%（超過 70% 警戒線）— 暫勿追求高投資比例，建議先止血並從 10% 自動儲蓄起步。`;
+        bannerCls = 'status-banner is-danger';
+      } else if (fixedRatio > 0.55) {
+        diagMsg = `必要開銷佔 ${(fixedRatio * 100).toFixed(1)}%（接近六成）— 建議採「631 法則」，並檢視房租與固定扣款能否優化。`;
+        bannerCls = 'status-banner is-warn';
+      } else if (fixedRatio > 0.35) {
+        diagMsg = `必要開銷佔 ${(fixedRatio * 100).toFixed(1)}%（約五成空間）— 適合套用「5311」或「50/30/20」，將進修與想要預算獨立管理。`;
+        bannerCls = 'status-banner';
+      } else {
+        diagMsg = `必要開銷僅佔 ${(fixedRatio * 100).toFixed(1)}%（低於 35%）— 具備高儲蓄空間！建議升級「333」或「4321」鎖住多餘預算避免浪費。`;
+        bannerCls = 'status-banner is-good';
+      }
+      if (banner) banner.className = bannerCls;
+      if (diagText) diagText.textContent = diagMsg;
+      if (recBadge) recBadge.textContent = c.rule === 'auto' ? `自動推薦：${ruleObj.name.split('（')[0]}` : `手動套用：${ruleObj.name.split('（')[0]}`;
+
+      // Output KPI 1: Saving Rate
+      const outSavRate = document.getElementById('out-saving-rate');
+      const outSavNote = document.getElementById('out-saving-rate-note');
+      if (outSavRate) outSavRate.textContent = `${(savRate * 100).toFixed(1)}%`;
+      if (outSavNote) {
+        const diff = (savRate * 100) - 23.7;
+        outSavNote.textContent = diff >= 0
+          ? `高於台灣家庭平均（23.7%）${diff.toFixed(1)} 個百分點`
+          : `低於台灣家庭平均（23.7%）${Math.abs(diff).toFixed(1)} 個百分點`;
+      }
+
+      // Output KPI 2: Taiwan Quintile Match (income in 萬元)
+      const incWan = c.income / 10000;
+      let qMatch = TAIWAN_QUINTILES[1];
+      if (incWan < 4.5) qMatch = TAIWAN_QUINTILES[1];
+      else if (incWan < 7.05) qMatch = TAIWAN_QUINTILES[2];
+      else if (incWan < 9.9) qMatch = TAIWAN_QUINTILES[3];
+      else if (incWan < 15.55) qMatch = TAIWAN_QUINTILES[4];
+      else qMatch = TAIWAN_QUINTILES[5];
+
+      const outQName = document.getElementById('out-quintile-name');
+      const outQNote = document.getElementById('out-quintile-note');
+      if (outQName) outQName.textContent = `${qMatch.name}（約 ${qMatch.income} 萬級）`;
+      if (outQNote) outQNote.textContent = `該分位台灣家庭平均儲蓄率為 ${qMatch.savRaw.toFixed(1)}%`;
+
+      // Output KPI 3: Months to 1-year living expenses & Emergency target
+      const emergencyTarget = c.fixed * 3;
+      const outM1yr = document.getElementById('out-months-1yr');
+      const outEmerg = document.getElementById('out-emergency-note');
+      if (outM1yr) {
+        if (c.saving <= 0) {
+          outM1yr.textContent = `無法累積`;
+        } else {
+          const monthlyLiving = Math.max(0, c.income - c.saving);
+          const months1Yr = Math.ceil((monthlyLiving * 12) / c.saving);
+          outM1yr.textContent = `${months1Yr} 個月`;
+        }
+      }
+      if (outEmerg) outEmerg.textContent = `3 個月緊急預備金目標：${fmtNtd(emergencyTarget)}`;
+
+      // Output KPI 4: Compounding & Rule of 72
+      const monthlyRate = (c.rate / 100) / 12;
+      const totalMonths = c.years * 12;
+      const monthlyInvestNominal = Math.round(c.income * ruleObj.saveRatio);
+      const monthlyContrib = c.saving > 0 ? c.saving : monthlyInvestNominal;
+
+      // Calculate future value (end-of-month deposit, aligned with source 15k*12*20 table)
+      let fv = 0;
+      const yearlyPoints = [];
+      const principalPoints = [];
+      const yearLabels = [];
+      for (let m = 1; m <= totalMonths; m++) {
+        fv = fv * (1 + monthlyRate) + monthlyContrib;
+        if (m % 12 === 0) {
+          const y = m / 12;
+          yearLabels.push(`第 ${y} 年`);
+          yearlyPoints.push(Math.round(fv));
+          principalPoints.push(Math.round(monthlyContrib * m));
+        }
+      }
+      const totalPrincipal = monthlyContrib * totalMonths;
+      const totalGain = Math.max(0, Math.round(fv - totalPrincipal));
+      const doubleYears = (72 / c.rate).toFixed(1);
+
+      const outYearsLbl = document.getElementById('out-years-lbl');
+      const outRateLbl = document.getElementById('out-rate-lbl');
+      const outFvTotal = document.getElementById('out-fv-total');
+      const outFvBreak = document.getElementById('out-fv-breakdown');
+      if (outYearsLbl) outYearsLbl.textContent = String(c.years);
+      if (outRateLbl) outRateLbl.textContent = `${c.rate.toFixed(1)}%`;
+      if (outFvTotal) outFvTotal.textContent = fmtNtd(fv);
+      if (outFvBreak) outFvBreak.textContent = `自投本金 ${fmtNtd(totalPrincipal)} ＋ 假設增值 ${fmtNtd(totalGain)}（72法則約 ${doubleYears} 年翻倍）`;
+
+      // Rule Breakdown Bars
+      const outRuleTitle = document.getElementById('out-rule-title');
+      const outRuleSub = document.getElementById('out-rule-sub');
+      const outRuleBars = document.getElementById('out-rule-bars');
+      const outInsAdvice = document.getElementById('out-insurance-advice');
+      if (outRuleTitle) outRuleTitle.textContent = `每月 ${fmtNtd(c.income)} 分帳建議`;
+      if (outRuleSub) outRuleSub.textContent = ruleObj.name.split('（')[0];
+
+      if (outRuleBars) {
+        outRuleBars.innerHTML = ruleObj.buckets.map(b => {
+          const amt = Math.round(c.income * (b.pct / 100));
+          return `
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.875rem;">
+                <span>${b.label.split('（')[0]}</span>
+                <span class="mono" style="font-weight:700;">${b.pct}% · ${fmtNtd(amt)}</span>
+              </div>
+              <div class="bucket-bar-track">
+                <div class="bucket-bar-fill" style="width:${b.pct}%;background:var(${b.colorVar});"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      if (outInsAdvice) {
+        const ins10 = Math.round(c.income * 0.10);
+        const insDiff = ins10 - c.insurance;
+        outInsAdvice.innerHTML = c.insurance < ins10
+          ? `保障檢視：你的保費 ${fmtNtd(c.insurance)}（佔 ${(c.insurance / c.income * 100).toFixed(1)}%），省下的 <strong>${fmtNtd(insDiff)}</strong> 建議直接留現金或轉入投資，勿為湊 10% 買儲蓄險。`
+          : `保障檢視：你的保費 ${fmtNtd(c.insurance)}（佔 ${(c.insurance / c.income * 100).toFixed(1)}%），建議確認是否包含高佔比的儲蓄型保單而排擠流動性。`;
+      }
+
+      // Phase 1 -> Phase 2 Emergency Fund Timeline
+      renderPhaseTimeline(c, emergencyTarget, ruleObj);
+
+      // Compounding Chart
+      renderCompoundChart(yearLabels, principalPoints, yearlyPoints, monthlyContrib);
+
+      // Update Tracker Summary against active rule
+      renderTracker();
+
+      schedulePersist();
+    }
+
+    function renderPhaseTimeline(c, emergencyTarget, ruleObj) {
+      const tbody = document.getElementById('out-phase-tbody');
+      const badge = document.getElementById('out-phase-months');
+      if (!tbody || !badge) return;
+
+      const insBudget = Math.round(c.income * (ruleObj.insRatio || 0));
+      const riskSurplus = Math.max(0, insBudget - c.insurance);
+      const monthlyPool = Math.max(0, c.saving + riskSurplus);
+      const steadyInvest = Math.round(c.income * ruleObj.saveRatio);
+
+      if (monthlyPool <= 0) {
+        badge.textContent = `需先擠出儲蓄額度`;
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--error);">目前每月儲蓄與風險剩餘合計為 0，無法累積預備金。</td></tr>`;
+        return;
+      }
+
+      let bal = 0;
+      let rows = [];
+      let investStartMonth = null;
+      for (let m = 1; m <= 24; m++) {
+        let toEmerg = 0;
+        let toInv = 0;
+        if (bal < emergencyTarget) {
+          const needed = emergencyTarget - bal;
+          if (needed <= monthlyPool) {
+            toEmerg = needed;
+            toInv = monthlyPool - needed;
+            bal = emergencyTarget;
+            if (investStartMonth === null) investStartMonth = m;
+          } else {
+            toEmerg = monthlyPool;
+            bal += monthlyPool;
+          }
+        } else {
+          toInv = steadyInvest > 0 ? steadyInvest : c.saving;
+          if (investStartMonth === null) investStartMonth = m;
+        }
+        rows.push({ m, toEmerg, bal, toInv });
+        if (bal >= emergencyTarget && m >= (investStartMonth + 1) && rows.length >= 6) break;
+      }
+
+      badge.textContent = investStartMonth ? `第 ${investStartMonth} 個月啟動投資` : `超過 24 個月達標`;
+      tbody.innerHTML = rows.map(r => `
+        <tr class="${r.toInv > 0 && r.toEmerg > 0 ? 'is-highlighted' : ''}">
+          <td class="mono">第 ${r.m} 月</td>
+          <td class="num">${fmtNtd(r.toEmerg)}</td>
+          <td class="num">${fmtNtd(r.bal)}</td>
+          <td class="num" style="${r.toInv > 0 ? 'color:var(--positive);font-weight:700;' : ''}">${fmtNtd(r.toInv)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderCompoundChart(labels, principals, totals, monthlyContrib) {
+      const canvas = document.getElementById('compoundChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+
+      const c1 = getCssVar('--data-1');
+      const c3 = getCssVar('--data-3');
+      const cInk = getCssVar('--on-surface');
+      const cVar = getCssVar('--on-surface-variant');
+      const fontMono = getCssVar('--font-label');
+
+      if (compoundChartInstance) compoundChartInstance.destroy();
+
+      compoundChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `假設複利總結存（每月投入 ${fmtNtd(monthlyContrib)}）`,
+              data: totals,
+              borderColor: c3,
+              backgroundColor: getCssVar('--tint-pine'),
+              fill: true,
+              borderWidth: 3,
+              pointRadius: 3,
+              tension: 0.2
+            },
+            {
+              label: `自己投入本金累計`,
+              data: principals,
+              borderColor: c1,
+              backgroundColor: 'transparent',
+              borderDash: [5, 4],
+              borderWidth: 2,
+              pointRadius: 2,
+              tension: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: { color: cInk, font: { family: fontMono, size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctxItem) => `${ctxItem.dataset.label}: ${fmtNtd(ctxItem.parsed.y)}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cVar, font: { family: fontMono, size: 11 } }
+            },
+            y: {
+              grid: { color: getCssVar('--outline-variant') },
+              ticks: {
+                color: cVar,
+                font: { family: fontMono, size: 11 },
+                callback: (val) => val >= 10000 ? `${Math.round(val / 10000)}萬` : val
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 7. CHECKLIST, TRACKER & CSV EXPORT
+    // =========================================================================
+    function renderChecklist() {
+      const wrap = document.getElementById('execution-checklist');
+      const badge = document.getElementById('checklist-progress-badge');
+      if (!wrap) return;
+
+      const doneSet = new Set(appState.checklist || []);
+      if (badge) badge.textContent = `${doneSet.size} / ${CHECKLIST_ITEMS.length} 完成`;
+
+      wrap.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const checked = doneSet.has(item.id);
+        return `
+          <label class="check-item ${checked ? 'is-done' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')">
+            <div>
+              <div style="font-weight:600;font-size:0.9375rem;">${item.title}</div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">${item.desc}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleChecklistItem(id) {
+      const set = new Set(appState.checklist || []);
+      if (set.has(id)) set.delete(id);
+      else set.add(id);
+      appState.checklist = Array.from(set);
+      renderChecklist();
+      schedulePersist();
+    }
+
+    function addTrackerEntry(e) {
+      e.preventDefault();
+      const descEl = document.getElementById('tracker-desc');
+      const catEl = document.getElementById('tracker-cat');
+      const amtEl = document.getElementById('tracker-amount');
+      const errEl = document.getElementById('err-tracker');
+
+      const desc = descEl ? descEl.value.trim() : '';
+      const cat = catEl ? catEl.value : 'living';
+      const amt = amtEl ? Number(amtEl.value) : 0;
+
+      if (!desc) {
+        if (errEl) errEl.textContent = `請填寫項目說明（例如：房租、午餐、ETF 定期定額）。`;
+        return;
+      }
+      if (!amt || amt <= 0) {
+        if (errEl) errEl.textContent = `請輸入大於 0 的金額。`;
+        return;
+      }
+      if (errEl) errEl.textContent = ``;
+
+      appState.trackerEntries.unshift({
+        id: 'tx_' + Date.now(),
+        desc: desc,
+        cat: cat,
+        amount: Math.round(amt)
+      });
+
+      if (descEl) descEl.value = '';
+      if (amtEl) amtEl.value = '';
+      renderTracker();
+      schedulePersist();
+    }
+
+    function seedSampleEntries() {
+      appState.trackerEntries = [
+        { id: 'tx_s1', desc: `每月房租含管理費`, cat: 'living', amount: 15000 },
+        { id: 'tx_s2', desc: `定期定額 ETF 自動扣款`, cat: 'saveinvest', amount: 10000 },
+        { id: 'tx_s3', desc: `緊急預備金活存轉帳`, cat: 'saveinvest', amount: 5000 },
+        { id: 'tx_s4', desc: `醫療與意外保障月繳保費`, cat: 'insurance', amount: 2000 }
+      ];
+      renderTracker();
+      schedulePersist();
+    }
+
+    function deleteTrackerEntry(id) {
+      appState.trackerEntries = (appState.trackerEntries || []).filter(tx => tx.id !== id);
+      renderTracker();
+      schedulePersist();
+    }
+
+    function renderTracker() {
+      const sumWrap = document.getElementById('tracker-budget-summary');
+      const listWrap = document.getElementById('tracker-list-wrap');
+      const badge = document.getElementById('tracker-total-badge');
+      if (!sumWrap || !listWrap) return;
+
+      const entries = appState.trackerEntries || [];
+      const totals = { living: 0, saveinvest: 0, insurance: 0, growth: 0 };
+      let grand = 0;
+      entries.forEach(tx => {
+        if (totals[tx.cat] !== undefined) totals[tx.cat] += tx.amount;
+        grand += tx.amount;
+      });
+      if (badge) badge.textContent = `已記錄 ${fmtNtd(grand)}`;
+
+      const c = appState.calc;
+      const ruleId = getActiveRuleId();
+      const rule = METHODS_DATA[ruleId] || METHODS_DATA['631'];
+      const caps = {
+        living: Math.round(c.income * rule.lifeCapRatio),
+        saveinvest: Math.round(c.income * rule.saveRatio),
+        insurance: Math.round(c.income * (rule.insRatio || 0)),
+        growth: Math.round(c.income * (ruleId === '5311' ? 0.10 : ruleId === 'sixjars' ? 0.20 : 0.10))
+      };
+
+      const catLabels = {
+        living: `生活開銷戶`,
+        saveinvest: `儲蓄與投資戶`,
+        insurance: `保險與風險戶`,
+        growth: `成長 / 彈性玩樂`
+      };
+
+      sumWrap.innerHTML = Object.keys(catLabels).map(k => {
+        const cap = Math.max(1, caps[k]);
+        const spent = totals[k];
+        const pct = Math.min(100, Math.round((spent / cap) * 100));
+        const over = spent > caps[k] && caps[k] > 0;
+        const barCol = k === 'saveinvest' ? 'var(--data-3)' : over ? 'var(--error)' : 'var(--data-1)';
+        return `
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:var(--label-size);">
+              <span style="font-weight:600;">${catLabels[k]}</span>
+              <span class="mono" style="${over && k === 'living' ? 'color:var(--error);font-weight:700;' : ''}">${fmtNtd(spent)} / 目標 ${fmtNtd(caps[k])}</span>
+            </div>
+            <div class="bucket-bar-track">
+              <div class="bucket-bar-fill" style="width:${pct}%;background:${barCol};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (entries.length === 0) {
+        listWrap.innerHTML = `
+          <div class="empty-state">
+            <div style="font-weight:600;color:var(--on-surface);margin-bottom:var(--space-xs);">尚未新增本月分帳支出紀錄</div>
+            <div style="font-size:var(--label-size);margin-bottom:var(--space-md);">在上方輸入第一筆發薪日轉帳或生活支出，即可即時追蹤各帳戶餘額。</div>
+            <button type="button" class="btn" onclick="seedSampleEntries()">載入示範記帳紀錄（4 筆）</button>
+          </div>
+        `;
+        return;
+      }
+
+      listWrap.innerHTML = `
+        <div class="table-wrap" style="max-height:220px;overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>帳戶</th>
+                <th class="num">金額</th>
+                <th class="num">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${entries.map(tx => `
+                <tr>
+                  <td>${escapeHtml(tx.desc)}</td>
+                  <td><span class="tag tag-slate">${catLabels[tx.cat] || tx.cat}</span></td>
+                  <td class="num">${fmtNtd(tx.amount)}</td>
+                  <td class="num">
+                    <button type="button" class="btn" style="min-height:32px;padding:2px 8px;" onclick="deleteTrackerEntry('${tx.id}')" aria-label="刪除此紀錄">移除</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function exportBudgetCsv() {
+      const c = appState.calc;
+      const ruleId = getActiveRuleId();
+      const rule = METHODS_DATA[ruleId] || METHODS_DATA['631'];
+
+      const lines = [
+        '類別,項目,比例(%),每月金額(NT$),備註',
+        `基本參數,每月稅後實拿收入,100,${c.income},分母基準`,
+        `基本參數,每月必要固定開銷,${((c.fixed / c.income) * 100).toFixed(1)},${c.fixed},實務基準`,
+        `基本參數,目前儲蓄與投資,${((c.saving / c.income) * 100).toFixed(1)},${c.saving},現況`,
+        `基本參數,目前保障型保費,${((c.insurance / c.income) * 100).toFixed(1)},${c.insurance},不含儲蓄險`
+      ];
+      rule.buckets.forEach(b => {
+        lines.push(`套用方案(${rule.name.split('（')[0]}),${b.label.split('（')[0]},${b.pct},${Math.round(c.income * b.pct / 100)},${b.note.replace(/,/g, '；')}`);
+      });
+      (appState.trackerEntries || []).forEach(tx => {
+        lines.push(`本月已記帳,${tx.desc.replace(/,/g, ' ')},,${tx.amount},${tx.cat}`);
+      });
+
+      const csvContent = '\uFEFF' + lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'salary-allocation-plan.csv'
+        });
+      }
+    }
+
+    function resetAllState(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = `再點一次確認重設`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            btn.innerHTML = `<i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i> 重設為預設值`;
+            if (window.lucide) lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.classList.remove('btn-danger-armed');
+        btn.innerHTML = `<i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i> 重設為預設值`;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      applyFullStateToUI();
+      schedulePersist();
+    }
+
+    function applyFullStateToUI() {
+      setFlowMode(appState.flowMode || 'auto');
+      selectFlowNode(appState.flowNode || 'income');
+      setMethodSalary(appState.methodSalary || 50000);
+      selectMethod(appState.selectedMethod || '631');
+      selectCaseStudy(appState.selectedCase || 'c50');
+      setTaiwanMode(appState.taiwanMode || 'raw');
+      selectQuintile(appState.selectedQuintile || 'avg');
+      populateCalcInputs();
+      recomputeCalculator();
+      renderChecklist();
+      renderTracker();
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+              ...saved,
+              calc: { ...DEFAULT_STATE.calc, ...(saved.calc || {}) }
+            };
+          }
+        }
+      } catch (e) {
+        // Fallback to default state if shim unavailable
+      }
+
+      renderBehavioralSvgs();
+      applyFullStateToUI();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>月配息只是假議題：投資型保單、本金侵蝕與總報酬深度視覺指南</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #9a6700;
+      --focus: #1f4e5f;
+      --error-tint: #fdf2f1;
+      --positive-tint: #eef6f2;
+      --gold-tint: #fdf6e2;
+      --slate-tint: #edf3f5;
+
+      /* Fonts (CJK first, then Briefing Latin & Mono) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.03em;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: var(--heading-tracking);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.18;
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.55;
+      margin-top: var(--space-md);
+      max-width: 64ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.22;
+      margin-bottom: var(--space-sm);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .prose {
+      max-width: 66ch;
+      margin: var(--space-sm) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .prose strong {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-highlight-danger {
+      background: var(--error-tint);
+      color: var(--error);
+      padding: 0.05rem 0.3rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+    .text-highlight-safe {
+      background: var(--positive-tint);
+      color: var(--positive);
+      padding: 0.05rem 0.3rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+
+    /* Quick Nav Strip */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Card Grids & Figure Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card-accent {
+      border-top: 3px solid var(--secondary);
+    }
+    .figure-card-danger {
+      border-top: 3px solid var(--error);
+    }
+    .figure-card-positive {
+      border-top: 3px solid var(--positive);
+    }
+    .figure-card-gold {
+      border-top: 3px solid var(--primary-container);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-value.is-danger { color: var(--error); }
+    .figure-value.is-positive { color: var(--positive); }
+    .figure-value.is-secondary { color: var(--secondary); }
+    .figure-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Callout / Aside Box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive Split Layouts (Asymmetric) */
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .split-panel-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .card-wrapper { container-type: inline-size; }
+
+    /* Buttons & Segmented Tabs */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .btn-danger-outline {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--surface-container-low);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-tint);
+    }
+
+    /* Interactive SVG Containers */
+    .visual-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .visual-stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .visual-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+    .svg-node-interactive {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .svg-node-interactive:hover {
+      opacity: 0.88;
+    }
+
+    /* Diagnostic Inspector Sidebar */
+    .inspector-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .inspector-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--badge-radius);
+      width: fit-content;
+    }
+    .badge-danger {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+    .badge-warning {
+      background: var(--gold-tint);
+      color: var(--tertiary);
+    }
+    .badge-neutral {
+      background: var(--slate-tint);
+      color: var(--secondary);
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.92rem;
+    }
+    .metric-row:last-child { border-bottom: none; }
+    .metric-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Data Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    thead th.num, tbody td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    tbody td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+    tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    tbody tr:hover {
+      background: var(--surface-container);
+    }
+    tbody tr.is-selected {
+      background: var(--slate-tint);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Form Controls & Calculator */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .control-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: 1.75rem;
+      font-family: var(--font-body);
+    }
+    input[type="number"]:focus, select:focus {
+      border-color: var(--outline);
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      min-height: 340px;
+      width: 100%;
+    }
+
+    /* Proportion Bar */
+    .ratio-bar {
+      display: flex;
+      height: 12px;
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      background: var(--surface-container-high);
+    }
+    .ratio-seg-profit { background: var(--data-3); transition: width var(--dur-short) var(--ease-out); }
+    .ratio-seg-principal { background: var(--data-4); transition: width var(--dur-short) var(--ease-out); }
+
+    /* Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .check-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      border-color: var(--outline);
+    }
+    .check-item.is-checked {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+    }
+    .check-box-ui {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border: 2px solid var(--secondary);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      background: var(--surface-container-low);
+      color: var(--on-primary);
+    }
+    .check-item.is-checked .check-box-ui {
+      background: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Inline status banner */
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .status-banner-danger {
+      background: var(--error-tint);
+      color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+    .status-banner-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    .status-banner-warning {
+      background: var(--gold-tint);
+      color: var(--tertiary);
+      border-left: 4px solid var(--primary-container);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @container (max-width: 520px) {
+      .dual-input-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 880px) {
+      .split-panel,
+      .split-panel-reverse {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .visual-stage,
+      .inspector-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- ==================== HEADER / DOSSIER HERO ==================== -->
+    <header class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BRIEFING · 實務解剖檔案</span>
+          <span class="dossier-meta">MONTHLY DIVIDEND MYTH &amp; INVESTMENT-LINKED POLICY</span>
+        </div>
+        <span class="dossier-meta" id="persistence-indicator">情境狀態：已就緒</span>
+      </div>
+
+      <h1 class="hero-title">月配息只是假議題：拆解本金失血與投資型保單的長壽斷頭危機</h1>
+      <p class="standfirst">
+        「年化配息率」在基金設計時就已內建，真正決定你是賺錢還是賠錢的，永遠只有「實際績效報酬率」。當配息高於報酬、當甲型保本遇上長壽風險，每一筆看起來豐厚的月配現金，都可能是從自己本金提領的無聲虧損。
+      </p>
+
+      <nav class="chapter-nav" aria-label="章節快速導覽">
+        <a class="chapter-link" href="#sec-mechanism"><span class="index-num">01</span> 左手換右手機制圖解</a>
+        <a class="chapter-link" href="#sec-dashboard"><span class="index-num">02</span> 統計數據與象限儀表板</a>
+        <a class="chapter-link" href="#sec-policy"><span class="index-num">03</span> 甲型保本與斷頭模擬圖</a>
+        <a class="chapter-link" href="#sec-calculator"><span class="index-num">04</span> 情境模擬計算與追蹤器</a>
+        <a class="chapter-link" href="#sec-checklist"><span class="index-num">05</span> 專業配置查核清單</a>
+      </nav>
+
+      <!-- 4 Key Headline Cards -->
+      <div class="card-grid">
+        <article class="figure-card figure-card-gold">
+          <div class="figure-label">
+            <span>設定年化配息率 · 安聯 AM</span>
+            <span class="index-num">CASE 01</span>
+          </div>
+          <div class="figure-value">~8.00%</div>
+          <p class="figure-note">業務員話術最常強調的帳面配息率，屬於產品設定時內建的撥付比率，而非保證獲利。</p>
+        </article>
+
+        <article class="figure-card figure-card-danger">
+          <div class="figure-label">
+            <span>實測當期績效 · 實質缺口</span>
+            <span class="index-num">GAP -4.64%</span>
+          </div>
+          <div class="figure-value is-danger">3.36%</div>
+          <p class="figure-note">當標的僅賺 3.36% 卻要配出 8%，不足的 4.64% 直接從投資人本金扣除，實質上就是在賠錢。</p>
+        </article>
+
+        <article class="figure-card figure-card-positive">
+          <div class="figure-label">
+            <span>高淨值成長全配示範</span>
+            <span class="index-num">NET +10.0%</span>
+          </div>
+          <div class="figure-value is-positive">20% vs 10%</div>
+          <p class="figure-note">若標的淨值成長達 20%、設定配息僅 10%，即使 100% 全配，淨值依然穩健累積正報酬。</p>
+        </article>
+
+        <article class="figure-card figure-card-accent">
+          <div class="figure-label">
+            <span>低波動選標核心指標</span>
+            <span class="index-num">RISK CONTROL</span>
+          </div>
+          <div class="figure-value is-secondary">Beta &lt; 1.0</div>
+          <p class="figure-note">尋找高淨值成長且 Beta 值低於 1 的低波動標的，才是兼顧安全與長期被動收入的真功夫。</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- ==================== CHAPTER 01: CASHFLOW MECHANISM ==================== -->
+    <section id="sec-mechanism" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">CASHFLOW ANATOMY · 配息運作解剖</span>
+        </div>
+        <span class="dossier-meta">點擊切換模式或圖中元件深度檢視</span>
+      </div>
+
+      <h2 class="section-title">為什麼「月配息」是左手換右手？看懂基金水庫的抽水真相</h2>
+      <p class="prose">
+        無論是單一高配息基金，還是網路上流行的「雙配、三配」頻繁操作，核心規則從來沒變：<strong>配息是從基金淨值中扣除現金發給你</strong>。如果市場創造的「真實績效」大於「配息率」，水庫水位（本金淨值）就能填息甚至長高；反之，若還沒填息完就急著轉走，或績效跟不上配息率，你的本金就會透過紅色虹吸管被不斷抽乾。
+      </p>
+
+      <div class="btn-row" role="group" aria-label="切換資金流動情境模式">
+        <button type="button" class="btn is-active" id="flow-btn-am" onclick="setFlowScenario('am')">
+          安聯 AM 失血模式（績效 3.36% / 配息 8%）
+        </button>
+        <button type="button" class="btn" id="flow-btn-multi" onclick="setFlowScenario('multi')">
+          雙配／三配未填息轉倉（耗損加劇）
+        </button>
+        <button type="button" class="btn" id="flow-btn-healthy" onclick="setFlowScenario('healthy')">
+          高淨值健康全配（績效 20% / 配息 10%）
+        </button>
+      </div>
+
+      <div class="split-panel">
+        <!-- Interactive SVG #1: Cashflow Reservoir & Siphon Schematic -->
+        <div class="visual-stage">
+          <div class="visual-stage-header">
+            <h3 class="subhead" id="flow-svg-title">資金流向解剖圖：安聯 AM（年配 8% vs 績效 3.36%）</h3>
+            <span class="dossier-meta">INTERACTIVE SCHEMATIC</span>
+          </div>
+
+          <svg class="visual-svg" viewBox="0 0 720 400" role="img" aria-label="基金配息與本金侵蝕互動解剖圖">
+            <!-- Subtle engineering grid -->
+            <defs>
+              <pattern id="briefingGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--outline-variant)" stroke-width="0.6" stroke-dasharray="2 4"/>
+              </pattern>
+            </defs>
+            <rect width="720" height="400" fill="url(#briefingGrid)" rx="4"/>
+
+            <!-- Step 1: Market Return Input Pipe -->
+            <g class="svg-node-interactive" onclick="inspectFlowPart('return')">
+              <rect x="28" y="42" width="166" height="86" rx="4" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="2"/>
+              <text x="42" y="66" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-3)">01 / 市場真實報酬</text>
+              <text id="svg-return-val" x="42" y="96" font-family="var(--font-headline)" font-size="24" font-weight="700" fill="var(--on-surface)">+3.36%</text>
+              <text id="svg-return-sub" x="42" y="116" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">注入水庫的真獲利</text>
+            </g>
+
+            <!-- Pipe from Market Return into Tank -->
+            <path d="M 194 85 L 266 85 L 266 132" fill="none" stroke="var(--data-3)" stroke-width="6" stroke-linecap="round"/>
+            <polygon points="266,142 259,128 273,128" fill="var(--data-3)"/>
+
+            <!-- Step 2: Principal / NAV Tank (Centerpiece) -->
+            <g class="svg-node-interactive" onclick="inspectFlowPart('nav')">
+              <rect x="218" y="144" width="212" height="196" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <!-- Initial 100% baseline marker -->
+              <line x1="210" y1="194" x2="438" y2="194" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <text x="224" y="188" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">原始投入本金基準線 (100%)</text>
+
+              <!-- Dynamic Water Level Fill -->
+              <rect id="svg-tank-water" x="222" y="210" width="204" height="126" rx="3" fill="var(--slate-tint)" stroke="var(--data-1)" stroke-width="1.5"/>
+              <!-- Eroded Zone / Growth Zone highlight -->
+              <rect id="svg-tank-delta-band" x="222" y="194" width="204" height="16" fill="var(--error-tint)" stroke="var(--data-4)" stroke-width="1" stroke-dasharray="3 2"/>
+
+              <text x="324" y="166" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">基金淨值主水庫 (NAV)</text>
+              <text id="svg-tank-status" x="324" y="274" text-anchor="middle" font-family="var(--font-headline)" font-size="22" font-weight="700" fill="var(--data-4)">95.36%</text>
+              <text id="svg-tank-note" x="324" y="296" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">期末淨值縮水（遭本金補貼）</text>
+            </g>
+
+            <!-- Red Siphon Pipe (shown when eroding principal) -->
+            <g id="svg-siphon-group" class="svg-node-interactive" onclick="inspectFlowPart('siphon')">
+              <path d="M 430 236 L 494 236 L 494 148" fill="none" stroke="var(--data-4)" stroke-width="6" stroke-linecap="round"/>
+              <rect x="444" y="168" width="102" height="44" rx="4" fill="var(--error-tint)" stroke="var(--data-4)" stroke-width="1.5"/>
+              <text x="495" y="187" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--error)">本金虹吸補貼</text>
+              <text id="svg-siphon-val" x="495" y="203" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--error)">-4.64%</text>
+            </g>
+
+            <!-- Step 3: Payout Pump (Top Right) -->
+            <g class="svg-node-interactive" onclick="inspectFlowPart('payout')">
+              <rect x="518" y="42" width="174" height="92" rx="4" fill="var(--gold-tint)" stroke="var(--data-2)" stroke-width="2"/>
+              <text x="532" y="66" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">02 / 固定配息設定</text>
+              <text id="svg-payout-val" x="532" y="96" font-family="var(--font-headline)" font-size="24" font-weight="700" fill="var(--on-surface)">8.00%</text>
+              <text id="svg-payout-sub" x="532" y="118" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">內建年化撥付率</text>
+            </g>
+
+            <!-- Output Pipe to Investor Pocket -->
+            <path d="M 605 134 L 605 246" fill="none" stroke="var(--data-2)" stroke-width="5"/>
+            <polygon points="605,256 598,242 612,242" fill="var(--data-2)"/>
+
+            <!-- Step 4: Investor Cash Pocket -->
+            <g class="svg-node-interactive" onclick="inspectFlowPart('pocket')">
+              <rect x="518" y="258" width="174" height="106" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="532" y="282" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">03 / 實領現金組成</text>
+              <text id="svg-pocket-profit" x="532" y="306" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--data-3)">真獲利配息：3.36%</text>
+              <text id="svg-pocket-principal" x="532" y="328" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--data-4)">拿自己本金：4.64%</text>
+              <text id="svg-pocket-verdict" x="532" y="350" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--error)">結論：實質上並未多賺</text>
+            </g>
+
+            <!-- Turnover / Fee leak node (visible in multi-payout mode) -->
+            <g id="svg-leak-group" style="display:none;" class="svg-node-interactive" onclick="inspectFlowPart('leak')">
+              <rect x="28" y="236" width="166" height="84" rx="4" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1.5"/>
+              <text x="42" y="260" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--error)">轉倉折損與摩擦成本</text>
+              <text x="42" y="286" font-family="var(--font-headline)" font-size="20" font-weight="700" fill="var(--error)">-1.80% / 年</text>
+              <text x="42" y="306" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">未填息即頻繁更換標的</text>
+              <path d="M 218 278 L 198 278" fill="none" stroke="var(--error)" stroke-width="4" stroke-dasharray="4 3"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Diagnostic Inspector beside SVG -->
+        <aside class="inspector-card" aria-live="polite">
+          <div class="inspector-badge badge-danger" id="flow-badge">診斷警報：配息超過績效，本金失血中</div>
+          <h3 class="subhead" id="flow-inspector-title">為什麼安聯 AM 會讓客戶賠錢？</h3>
+          <p class="figure-note" id="flow-inspector-desc" style="font-size: 0.95rem; color: var(--on-surface);">
+            商品設定每年配息約 8%，但當年度實際績效只有 3.36%。這中間短少的 4.64%，基金公司不可能憑空印鈔，只能直接從客戶的淨值本金裡撥出支付。若沒看懂績效只看配息率，就是自己拿自己的本金發薪水。
+          </p>
+
+          <div>
+            <div class="figure-label" style="margin-bottom: var(--space-xs);">
+              <span>現金配息來源比例</span>
+              <span id="flow-ratio-label">42% 獲利 / 58% 本金</span>
+            </div>
+            <div class="ratio-bar" aria-label="配息來源比例條">
+              <div class="ratio-seg-profit" id="flow-bar-profit" style="width: 42%;"></div>
+              <div class="ratio-seg-principal" id="flow-bar-principal" style="width: 58%;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="metric-row">
+              <span>設定年化配息率</span>
+              <span class="metric-val" id="flow-m-payout">8.00%</span>
+            </div>
+            <div class="metric-row">
+              <span>實際市場績效報酬</span>
+              <span class="metric-val" id="flow-m-return">3.36%</span>
+            </div>
+            <div class="metric-row">
+              <span>單年本金淨變化</span>
+              <span class="metric-val" id="flow-m-nav" style="color: var(--error);">-4.64%</span>
+            </div>
+            <div class="metric-row">
+              <span>實質總報酬（含息）</span>
+              <span class="metric-val" id="flow-m-total">+3.36%</span>
+            </div>
+          </div>
+
+          <div class="aside-box" style="margin-top: auto;">
+            <div class="aside-title">點選圖面零件深入檢視</div>
+            <p class="figure-note" id="flow-part-detail">
+              點擊左側圖表中的「真實報酬」、「淨值水庫」、「本金虹吸」或「實領現金」，查看各環節的會計本質。
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 02: DATA DASHBOARD & QUADRANT ==================== -->
+    <section id="sec-dashboard" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">STATISTICS &amp; PATTERN EXPLORER · 重要統計資料與模式探索</span>
+        </div>
+        <span class="dossier-meta">點擊象限圖氣泡或表格列，切換詳細剖析</span>
+      </div>
+
+      <h2 class="section-title">數據模式儀表板：高配息不等於高報酬，Beta 與填息線才是照妖鏡</h2>
+      <p class="prose">
+        將市面上常見的配息話術商品與「高淨值成長、低 Beta」標的放在同一張座標上比較，模式立刻一目了然：凡是落在<strong>「45 度填息生死線」</strong>下方的標的，帳面配息率越高，往往代表本金流失越快；真正能為客戶創造被動收入的標的，必須落在斜線上方，且最好具備 <strong>Beta &lt; 1</strong> 的低波動特性。
+      </p>
+
+      <!-- Dashboard Controls -->
+      <div class="btn-row" role="group" aria-label="篩選基金與配置模式">
+        <button type="button" class="btn is-active" id="dash-filter-all" onclick="setDashFilter('all')">顯示全部 6 種典型模式</button>
+        <button type="button" class="btn" id="dash-filter-lowbeta" onclick="setDashFilter('lowbeta')">僅看低波動標的（Beta &lt; 1.0）</button>
+        <button type="button" class="btn" id="dash-filter-healthy" onclick="setDashFilter('healthy')">僅看正填息不傷本金</button>
+      </div>
+
+      <div class="split-panel">
+        <!-- Interactive SVG #2: Quadrant Scatter Plot -->
+        <div class="visual-stage">
+          <div class="visual-stage-header">
+            <div>
+              <h3 class="subhead">配息率 vs. 實際績效「填息生死線」象限圖</h3>
+              <span class="dossier-meta">X 軸：年化配息率 (%) ｜ Y 軸：實際年報酬 (%) ｜ 氣泡大小：Beta 波動度</span>
+            </div>
+          </div>
+
+          <svg class="visual-svg" id="quadrant-svg" viewBox="0 0 680 420" role="img" aria-label="配息率與實際績效象限散點圖">
+            <!-- Background Quadrant Zones -->
+            <!-- Above diagonal (Healthy zone): polygon from (60,360) -> (60,40) -> (620,40) -> (620,56) -->
+            <!-- Coordinates mapping: X: 0%->24% mapped to 60..620 (23.33px per 1%), Y: -5%->25% mapped to 360..40 (10.67px per 1%) -->
+            <!-- Let's compute exact diagonal points where Y = X:
+                 X=0%, Y=0% -> x=60, y = 360 - (0 - (-5))*10.667 = 306.67
+                 X=24%, Y=24% -> x=620, y = 360 - (24 - (-5))*10.667 = 50.67 -->
+            <polygon points="60,306.7 60,40 620,40 620,50.7" fill="var(--positive-tint)" opacity="0.65"/>
+            <polygon points="60,306.7 620,50.7 620,360 60,360" fill="var(--error-tint)" opacity="0.55"/>
+
+            <!-- Gridlines Y -->
+            <g stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3">
+              <line x1="60" y1="360" x2="620" y2="360"/>
+              <line x1="60" y1="306.7" x2="620" y2="306.7"/>
+              <line x1="60" y1="253.3" x2="620" y2="253.3"/>
+              <line x1="60" y1="200" x2="620" y2="200"/>
+              <line x1="60" y1="146.7" x2="620" y2="146.7"/>
+              <line x1="60" y1="93.3" x2="620" y2="93.3"/>
+              <line x1="60" y1="40" x2="620" y2="40"/>
+            </g>
+
+            <!-- Gridlines X -->
+            <g stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3">
+              <line x1="60" y1="40" x2="60" y2="360"/>
+              <line x1="176.7" y1="40" x2="176.7" y2="360"/>
+              <line x1="293.3" y1="40" x2="293.3" y2="360"/>
+              <line x1="410" y1="40" x2="410" y2="360"/>
+              <line x1="526.7" y1="40" x2="526.7" y2="360"/>
+              <line x1="620" y1="40" x2="620" y2="360"/>
+            </g>
+
+            <!-- Zero baseline -->
+            <line x1="60" y1="306.7" x2="620" y2="306.7" stroke="var(--on-surface)" stroke-width="1"/>
+            <line x1="60" y1="40" x2="60" y2="360" stroke="var(--on-surface)" stroke-width="1"/>
+
+            <!-- 45-deg Break-even Line (Payout == Return) -->
+            <line x1="60" y1="306.7" x2="620" y2="50.7" stroke="var(--outline)" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="455" y="102" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)" transform="rotate(-24 455 102)">填息生死線（績效 = 配息）</text>
+
+            <!-- Zone Annotations -->
+            <text x="76" y="66" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--positive)">真獲利區：績效 &gt; 配息（淨值持續長大）</text>
+            <text x="355" y="344" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--error)">吃本金區：配息 &gt; 績效（實質虧損）</text>
+
+            <!-- Y Axis Ticks -->
+            <g font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="end">
+              <text x="52" y="364">-5%</text>
+              <text x="52" y="311">0%</text>
+              <text x="52" y="257">5%</text>
+              <text x="52" y="204">10%</text>
+              <text x="52" y="151">15%</text>
+              <text x="52" y="97">20%</text>
+              <text x="52" y="44">25%</text>
+            </g>
+
+            <!-- X Axis Ticks -->
+            <g font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">
+              <text x="60" y="380">0%</text>
+              <text x="176.7" y="380">5%</text>
+              <text x="293.3" y="380">10%</text>
+              <text x="410" y="380">15%</text>
+              <text x="526.7" y="380">20%</text>
+              <text x="620" y="380">24%</text>
+              <text x="340" y="405" font-weight="600" fill="var(--on-surface)">設定年化配息率 (%)</text>
+            </g>
+
+            <!-- Dynamic bubbles container rendered by JS -->
+            <g id="quadrant-bubbles"></g>
+          </svg>
+        </div>
+
+        <!-- Selected Strategy Detail Card -->
+        <aside class="inspector-card" aria-live="polite">
+          <div class="inspector-badge badge-neutral" id="dash-badge">標的解剖檔案</div>
+          <h3 class="subhead" id="dash-detail-name">安聯收益成長（AM 穩定月收）</h3>
+          <p class="figure-note" id="dash-detail-summary" style="font-size: 0.95rem; color: var(--on-surface);">
+            保險業最常拿來當作月配息主力話術的典型案例。帳面 8% 看似誘人，但遇上當期績效僅 3.36% 時，不足的 4.64% 直接從客戶本金撥出。
+          </p>
+
+          <div>
+            <div class="metric-row">
+              <span>設定年化配息率</span>
+              <span class="metric-val" id="dash-m-payout">8.00%</span>
+            </div>
+            <div class="metric-row">
+              <span>實測年均績效</span>
+              <span class="metric-val" id="dash-m-return">3.36%</span>
+            </div>
+            <div class="metric-row">
+              <span>單年淨值增減（填息差額）</span>
+              <span class="metric-val" id="dash-m-gap">-4.64%</span>
+            </div>
+            <div class="metric-row">
+              <span>風險波動度（Beta 係數）</span>
+              <span class="metric-val" id="dash-m-beta">1.15</span>
+            </div>
+            <div class="metric-row">
+              <span>配置策略分類</span>
+              <span class="metric-val" id="dash-m-type">全配（100% 領息）</span>
+            </div>
+          </div>
+
+          <div class="aside-box">
+            <div class="aside-title">業務話術 vs. 真實解讀</div>
+            <p class="figure-note" id="dash-detail-verdict">
+              話術只告訴你「平均年配 8%」，卻絕口不提績效只有 3.36% 時等於賠本配息；若不調整標的或放著不管，長期績效反而賺最少。
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Structured Comparison Table -->
+      <div class="table-wrap">
+        <table aria-label="配息模式與標的比較統計表">
+          <thead>
+            <tr>
+              <th>模式／標的名稱</th>
+              <th class="num">設定年配息</th>
+              <th class="num">實際績效</th>
+              <th class="num">單年淨值差</th>
+              <th class="num">Beta 值</th>
+              <th>真實結論</th>
+            </tr>
+          </thead>
+          <tbody id="dash-table-body">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 03: POLICY TRAP & LIFECYCLE ==================== -->
+    <section id="sec-policy" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">POLICY LIFECYCLE &amp; MARGIN CALL · 甲型保本與斷頭機制</span>
+        </div>
+        <span class="dossier-meta">拖曳年齡滑桿，觀察長壽風險如何引爆催繳與斷頭</span>
+      </div>
+
+      <h2 class="section-title">「甲型保本」的盲點：客戶一不小心活太久，保單反而被斷頭終止？</h2>
+      <p class="prose">
+        不懂投資卻賣投資型保單，最後常只剩一句話術：「這是甲型保本，就算帳面賠錢，在被保險人登出人世間那一天，受益人最少也能拿回當初投入的本金。」這句話聽起來很安全，卻隱藏一個致命前提——<strong>保單必須能活到那一天</strong>。一旦高配息持續掏空帳戶淨值，加上高齡後「淨危險保額」所需的危險保費急速攀升，帳戶價值遲早跌破警戒線：保險公司會先通知你補錢，補不出來就<strong>斷頭全出清、強制執行終止保單</strong>。
+      </p>
+
+      <div class="btn-row" role="group" aria-label="選擇投資型保單配置方式">
+        <button type="button" class="btn is-active" id="pol-btn-am" onclick="setPolicyMode('am')">
+          策略 A：安聯 AM 全配（年配 8% / 績效 3.36%）
+        </button>
+        <button type="button" class="btn" id="pol-btn-37" onclick="setPolicyMode('split37')">
+          策略 B：主管教的 37 配（70% 領息 / 30% 留本金抗保費）
+        </button>
+        <button type="button" class="btn" id="pol-btn-alpha" onclick="setPolicyMode('alpha')">
+          策略 C：高淨值低 Beta 全配（年配 10% / 績效 20% / Beta 0.78）
+        </button>
+      </div>
+
+      <div class="split-panel-reverse">
+        <!-- Left Controls + Live Health Card -->
+        <aside class="inspector-card">
+          <div class="control-group" style="margin-bottom: var(--space-sm);">
+            <div class="control-label-row">
+              <label for="slider-policy-age">時間推進模擬：目前被保險人年齡</label>
+              <span class="control-hint" id="policy-age-readout">65 歲（持有第 25 年）</span>
+            </div>
+            <input type="range" id="slider-policy-age" min="40" max="85" step="1" value="65" oninput="updatePolicyAge(this.value)">
+          </div>
+
+          <div class="inspector-badge badge-danger" id="policy-status-badge">保單狀態：高齡失血・逼近催繳線</div>
+
+          <div>
+            <div class="metric-row">
+              <span>原始投入保費本金</span>
+              <span class="metric-val">300.0 萬</span>
+            </div>
+            <div class="metric-row">
+              <span>當年度帳戶淨值餘額</span>
+              <span class="metric-val" id="pol-m-balance">112.4 萬</span>
+            </div>
+            <div class="metric-row">
+              <span>當年危險保費＋管理費壓力</span>
+              <span class="metric-val" id="pol-m-coi">4.8 萬 / 年</span>
+            </div>
+            <div class="metric-row">
+              <span>累計已領月配息總額</span>
+              <span class="metric-val" id="pol-m-dividends">378.0 萬</span>
+            </div>
+            <div class="metric-row">
+              <span>甲型身故保本差額（需靠保額撐）</span>
+              <span class="metric-val" id="pol-m-gap">187.6 萬</span>
+            </div>
+          </div>
+
+          <div class="aside-box">
+            <div class="aside-title" id="pol-verdict-title">28 / 37 / 46 配 vs. 真全配的差別</div>
+            <p class="figure-note" id="pol-verdict-text">
+              主管教的 28/37/46 配，只是把 20%–40% 留回本金來硬撐危險保費扣款；但如果選對「淨值跑得比配息高」且 Beta &lt; 1 的標的（例如績效 20%、配息 10%），就算 100% 全配，帳戶水位也能持續升高，根本不怕活太久被斷頭。
+            </p>
+          </div>
+        </aside>
+
+        <!-- Interactive SVG #3: Policy Lifecycle & Margin Call Cliff -->
+        <div class="visual-stage">
+          <div class="visual-stage-header">
+            <div>
+              <h3 class="subhead" id="pol-svg-title">保單帳戶價值與危險保費壓力走勢圖（40 歲 → 85 歲）</h3>
+              <span class="dossier-meta">實線：目前選擇策略 ｜ 灰色虛線：其餘兩種策略對照 ｜ 底部色塊：隨年齡攀升之危險保費壓力</span>
+            </div>
+          </div>
+
+          <svg class="visual-svg" id="policy-svg" viewBox="0 0 680 390" role="img" aria-label="投資型保單帳戶價值與斷頭警戒線演變圖">
+            <!-- Danger Zone Band at bottom (0 to 50萬 = Margin call / Forced termination) -->
+            <!-- Y axis: 0萬 at y=340, 600萬 at y=40 -> 0.5px per 1萬 -->
+            <rect x="60" y="310" width="580" height="30" fill="var(--error-tint)"/>
+            <line x1="60" y1="310" x2="640" y2="310" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <text x="68" y="329" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--error)">危險警戒區（&lt; 60 萬）：通知補錢催繳，否則斷頭強制終止保單</text>
+
+            <!-- Initial Principal 300萬 Reference Line (y = 340 - 300*0.5 = 190) -->
+            <line x1="60" y1="190" x2="640" y2="190" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <text x="68" y="183" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">原始投入本金 / 甲型保本基準線 (300 萬)</text>
+
+            <!-- Horizontal Gridlines -->
+            <g stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3">
+              <line x1="60" y1="240" x2="640" y2="240"/>
+              <line x1="60" y1="140" x2="640" y2="140"/>
+              <line x1="60" y1="90" x2="640" y2="90"/>
+              <line x1="60" y1="40" x2="640" y2="40"/>
+            </g>
+
+            <!-- Axes -->
+            <line x1="60" y1="340" x2="640" y2="340" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <line x1="60" y1="40" x2="60" y2="340" stroke="var(--on-surface)" stroke-width="1.2"/>
+
+            <!-- Y Ticks -->
+            <g font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="end">
+              <text x="52" y="344">0萬</text>
+              <text x="52" y="294">100萬</text>
+              <text x="52" y="244">200萬</text>
+              <text x="52" y="194">300萬</text>
+              <text x="52" y="144">400萬</text>
+              <text x="52" y="94">500萬</text>
+              <text x="52" y="44">600萬+</text>
+            </g>
+
+            <!-- X Ticks (Ages 40 to 85) -->
+            <g font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">
+              <text x="60" y="362">40歲</text>
+              <text x="188.9" y="362">50歲</text>
+              <text x="317.8" y="362">60歲</text>
+              <text x="446.7" y="362">70歲</text>
+              <text x="575.6" y="362">80歲</text>
+              <text x="640" y="362">85歲</text>
+            </g>
+
+            <!-- Context Ghost Curves (rendered by JS) -->
+            <path id="pol-path-ghost-1" fill="none" stroke="var(--data-context)" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <path id="pol-path-ghost-2" fill="none" stroke="var(--data-context)" stroke-width="1.6" stroke-dasharray="3 3"/>
+
+            <!-- COI Escalation Bars / Area -->
+            <path id="pol-coi-area" fill="var(--gold-tint)" opacity="0.7"/>
+
+            <!-- Active Account Value Curve -->
+            <path id="pol-path-active" fill="none" stroke="var(--data-4)" stroke-width="3.2" stroke-linejoin="round"/>
+
+            <!-- Age Scrubber Vertical Marker -->
+            <line id="pol-age-line" x1="382" y1="40" x2="382" y2="340" stroke="var(--secondary)" stroke-width="1.8" stroke-dasharray="4 2"/>
+            <circle id="pol-age-dot" cx="382" cy="240" r="6.5" fill="var(--data-4)" stroke="var(--surface-container-low)" stroke-width="2.5"/>
+            <rect id="pol-age-pill" x="342" y="14" width="80" height="22" rx="3" fill="var(--secondary)"/>
+            <text id="pol-age-pill-text" x="382" y="29" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-primary)">65 歲</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 04: INTERACTIVE CALCULATOR & TRACKER ==================== -->
+    <section id="sec-calculator" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">SCENARIO SIMULATOR &amp; TRACKER · 情境計算機與追蹤比較器</span>
+        </div>
+        <span class="dossier-meta">調整參數即時試算，並可儲存多組情境橫向對比</span>
+      </div>
+
+      <h2 class="section-title">情境模擬計算機：測試你的配息率、績效報酬與配置比例</h2>
+      <p class="prose">
+        不要只聽業務員口頭承諾的月配金額。在這裡輸入真實的「設定配息率」與「實際績效報酬」，並測試不同的配置比例（全配、28 配、37 配、46 配）與 Beta 風險係數，親自驗證十年、二十年後你的帳戶淨值究竟是成長，還是已經悄悄觸發補錢催繳。
+      </p>
+
+      <!-- Preset Buttons -->
+      <div class="btn-row" role="group" aria-label="載入預設情境">
+        <button type="button" class="btn btn-gold" onclick="applyCalcPreset('am')">載入：安聯 AM 現況（配8% / 績效3.36%）</button>
+        <button type="button" class="btn" onclick="applyCalcPreset('split37')">載入：主管 37 配（配8% / 績效4.5% / 70%配出）</button>
+        <button type="button" class="btn" onclick="applyCalcPreset('alpha')">載入：低 Beta 強績效全配（配10% / 績效20%）</button>
+        <button type="button" class="btn" onclick="applyCalcPreset('churn')">載入：雙配未填息轉倉（配11% / 績效3.0%）</button>
+      </div>
+
+      <div class="split-panel-reverse">
+        <!-- Calculator Inputs -->
+        <div class="inspector-card card-wrapper">
+          <h3 class="subhead">模擬參數設定</h3>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="input-principal">投入原始本金（萬元）</label>
+              <span class="control-hint">NT$ 50 – 2,000 萬</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-principal" min="50" max="2000" step="10" value="300" oninput="syncSliderToNum('principal', this.value)">
+              <input type="number" id="input-principal" min="50" max="2000" step="10" value="300" oninput="syncNumToSlider('principal', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="input-payout">基金設定年化配息率（%）</label>
+              <span class="control-hint">內建撥付率 0% – 15%</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-payout" min="0" max="15" step="0.2" value="8.0" oninput="syncSliderToNum('payout', this.value)">
+              <input type="number" id="input-payout" min="0" max="15" step="0.1" value="8.0" oninput="syncNumToSlider('payout', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="input-return">標的實際年均績效（%）</label>
+              <span class="control-hint">真實投資報酬 -5% – 25%</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-return" min="-5" max="25" step="0.1" value="3.36" oninput="syncSliderToNum('return', this.value)">
+              <input type="number" id="input-return" min="-5" max="25" step="0.1" value="3.36" oninput="syncNumToSlider('return', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="select-ratio">配息與再投資分配比例</label>
+              <span class="control-hint">決定多少留在本金抗保費</span>
+            </div>
+            <select id="select-ratio" onchange="recalculateAll()">
+              <option value="1.0">100% 全配（全部做成月配息領出）</option>
+              <option value="0.8">28 配（80% 月配 / 20% 留存本金）</option>
+              <option value="0.7">37 配（70% 月配 / 30% 留存本金）</option>
+              <option value="0.6">46 配（60% 月配 / 40% 留存本金）</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="input-beta">標的 Beta 波動係數</label>
+              <span class="control-hint">低於 1.0 代表波動低於大盤</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-beta" min="0.4" max="1.8" step="0.05" value="1.15" oninput="syncSliderToNum('beta', this.value)">
+              <input type="number" id="input-beta" min="0.4" max="1.8" step="0.05" value="1.15" oninput="syncNumToSlider('beta', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="input-fee">保單年費用＋轉倉摩擦折損（%）</label>
+              <span class="control-hint">含管理費、危險保費與轉換損耗</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-fee" min="0" max="4.0" step="0.1" value="1.2" oninput="syncSliderToNum('fee', this.value)">
+              <input type="number" id="input-fee" min="0" max="4.0" step="0.1" value="1.2" oninput="syncNumToSlider('fee', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group" style="margin-bottom: var(--space-sm);">
+            <div class="control-label-row">
+              <label for="input-years">追蹤持有年期（年）</label>
+              <span class="control-hint">5 – 35 年長壽壓力測試</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-years" min="5" max="35" step="1" value="20" oninput="syncSliderToNum('years', this.value)">
+              <input type="number" id="input-years" min="5" max="35" step="1" value="20" oninput="syncNumToSlider('years', this.value)">
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="saveCurrentScenario()">
+            <i data-lucide="bookmark-plus" style="width:18px;height:18px;" aria-hidden="true"></i>
+            儲存此情境至下方比較清單
+          </button>
+          <div id="calc-save-feedback" class="figure-note" aria-live="polite"></div>
+        </div>
+
+        <!-- Calculator Outputs & Chart -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <!-- 4 Output KPI cards -->
+          <div class="card-grid" style="margin-top: 0;">
+            <div class="figure-card">
+              <span class="figure-label">期末帳戶淨值餘額</span>
+              <div class="figure-value" id="out-end-nav">68.5 萬</div>
+              <p class="figure-note" id="out-nav-delta">本金縮水 -77.2%</p>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">累積實領月配息</span>
+              <div class="figure-value is-secondary" id="out-total-div">264.2 萬</div>
+              <p class="figure-note" id="out-monthly-avg">平均每月領取 1.10 萬</p>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">含息總資產（淨值＋已領）</span>
+              <div class="figure-value" id="out-total-wealth">332.7 萬</div>
+              <p class="figure-note" id="out-cagr">實質年化複利 +0.52%</p>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">首年現金配息來源</span>
+              <div class="figure-value is-danger" id="out-first-gap">-5.84%</div>
+              <p class="figure-note" id="out-gap-note">每年實質吃掉本金補貼</p>
+            </div>
+          </div>
+
+          <!-- Inline Risk Warning Banner -->
+          <div class="status-banner status-banner-danger" id="calc-alert-banner" aria-live="polite">
+            <span id="calc-alert-text">警告：在第 17 年帳戶淨值將跌破本金 20% 安全門檻，極高機率收到補錢催繳或遭斷頭強制終止！</span>
+          </div>
+
+          <!-- Chart.js Stage -->
+          <div class="visual-stage">
+            <div class="visual-stage-header">
+              <div>
+                <h3 class="subhead">多年期資產軌跡與配息真實組成模擬</h3>
+                <span class="dossier-meta">單位：新台幣萬元 ｜ 含 Beta 波動折損因子調整</span>
+              </div>
+              <div class="btn-row" style="margin: 0;">
+                <button type="button" class="btn is-active" id="chart-mode-trajectory" onclick="setChartMode('trajectory')">淨值與總資產走勢</button>
+                <button type="button" class="btn" id="chart-mode-breakdown" onclick="setChartMode('breakdown')">年度本金侵蝕 vs 獲利</button>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="calc-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Scenario Tracker -->
+      <div class="visual-stage" style="margin-top: var(--space-lg);">
+        <div class="visual-stage-header">
+          <div>
+            <h3 class="subhead">已儲存情境比較追蹤器（自動記憶工作狀態）</h3>
+            <span class="dossier-meta">SCENARIO COMPARISON TRACKER · 最多儲存 8 組對照試算</span>
+          </div>
+          <div class="btn-row" style="margin: 0;">
+            <button type="button" class="btn" onclick="exportScenariosCsv()">
+              <i data-lucide="download" style="width:16px;height:16px;" aria-hidden="true"></i>
+              匯出 CSV 比較表
+            </button>
+            <button type="button" class="btn btn-danger-outline" id="btn-reset-tracker" onclick="resetTrackerScenarios(this)">
+              <i data-lucide="trash-2" style="width:16px;height:16px;" aria-hidden="true"></i>
+              清空追蹤紀錄
+            </button>
+          </div>
+        </div>
+
+        <div id="tracker-empty-state" class="aside-box">
+          <div class="aside-title">尚未儲存任何模擬情境</div>
+          <p class="figure-note" style="margin-bottom: var(--space-sm);">
+            調整上方計算機參數後點擊「儲存此情境至下方比較清單」，即可在這裡橫向比較「安聯 AM 失血」、「37 配」與「高淨值低 Beta 全配」的長期資產差異。
+          </p>
+          <button type="button" class="btn btn-primary" onclick="seedStarterScenarios()">
+            一鍵載入 3 組基準情境立即對比
+          </button>
+        </div>
+
+        <div id="tracker-table-wrap" class="table-wrap" style="display: none; margin-top: 0;">
+          <table aria-label="已儲存模擬情境比較表">
+            <thead>
+              <tr>
+                <th>情境名稱與配置</th>
+                <th class="num">配息 / 績效</th>
+                <th class="num">Beta</th>
+                <th class="num">年期</th>
+                <th class="num">期末淨值</th>
+                <th class="num">累積領息</th>
+                <th class="num">含息總資產</th>
+                <th>斷頭風險診斷</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="tracker-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 05: ACTIONABLE CHECKLIST & SOURCES ==================== -->
+    <section id="sec-checklist" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">ADVISORY CHECKLIST · 實務檢視查核清單</span>
+        </div>
+        <span class="dossier-meta" id="checklist-progress-label">已完成 0 / 4 項查核</span>
+      </div>
+
+      <h2 class="section-title">拒絕只聽月配息話術：檢視保單與基金標的的四個關鍵問題</h2>
+      <p class="prose">
+        無論你是想購買投資型商品的客戶，還是希望建立長久被動收入專業的從業者，下次面對任何「月配幾 %」的宣傳時，請先完成以下四項事實查核（勾選進度將自動保存）：
+      </p>
+
+      <div class="checklist-grid" id="checklist-grid">
+        <div class="check-item" role="checkbox" aria-checked="false" tabindex="0" onclick="toggleCheckItem(0)" onkeydown="handleCheckKey(event, 0)">
+          <span class="check-box-ui" aria-hidden="true"></span>
+          <div>
+            <strong>查核真實績效報酬率，而非只看年化配息率</strong>
+            <p class="figure-note">確認近一年與長期總報酬率是否高於設定配息率；若低於配息率，就是自己本金在補貼。</p>
+          </div>
+        </div>
+
+        <div class="check-item" role="checkbox" aria-checked="false" tabindex="0" onclick="toggleCheckItem(1)" onkeydown="handleCheckKey(event, 1)">
+          <span class="check-box-ui" aria-hidden="true"></span>
+          <div>
+            <strong>檢查是否陷入未填息即轉換的「雙配／三配」空轉</strong>
+            <p class="figure-note">避免淨值還沒漲回就被轉換標的，導致每次領息全由本金支出且承擔額外損耗。</p>
+          </div>
+        </div>
+
+        <div class="check-item" role="checkbox" aria-checked="false" tabindex="0" onclick="toggleCheckItem(2)" onkeydown="handleCheckKey(event, 2)">
+          <span class="check-box-ui" aria-hidden="true"></span>
+          <div>
+            <strong>評估高齡保單帳戶價值與「斷頭終止」耐受度</strong>
+            <p class="figure-note">別只信甲型身故保本；必須試算活到 75–85 歲時，帳戶淨值是否足以應付飆升的危險保費。</p>
+          </div>
+        </div>
+
+        <div class="check-item" role="checkbox" aria-checked="false" tabindex="0" onclick="toggleCheckItem(3)" onkeydown="handleCheckKey(event, 3)">
+          <span class="check-box-ui" aria-hidden="true"></span>
+          <div>
+            <strong>篩選「淨值成長高於配息」且 Beta 值低於 1 的標的</strong>
+            <p class="figure-note">例如淨值報酬 20%、設定配息 10%、Beta &lt; 1，才能在全配下依然累積本金，實現真正被動收入。</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="aside-box" style="margin-top: var(--space-xl);">
+        <div class="aside-title">資料基礎與方法說明</div>
+        <p class="figure-note">
+          本視覺化指南內容整理自使用者提供之投資型保單與月配息實務筆記（包含安聯 AM 8% 配息對比 3.36% 績效實例、甲型保本與斷頭補錢機制、28/37/46 配比例拆解，以及高淨值成長搭配 Beta &lt; 1 標的之全配檢驗）。所有試算模型係以固定幾何年化報酬率與簡化保單費用遞增曲線進行教學演示，實際基金淨值、配息組成與各家保單危險保費費率仍依公開說明書及保單條款為準。
+        </p>
+      </footer>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // ==================== STATE & CONSTANTS ====================
+    const FLOW_SCENARIOS = {
+      am: {
+        title: `資金流向解剖圖：安聯 AM（年配 8% vs 績效 3.36%）`,
+        payout: 8.0,
+        ret: 3.36,
+        leak: 0,
+        badgeClass: `badge-danger`,
+        badgeText: `診斷警報：配息超過績效，本金失血中`,
+        inspectorTitle: `為什麼安聯 AM 會讓客戶賠錢？`,
+        inspectorDesc: `商品設定每年配息約 8%，但當年度實際績效只有 3.36%。這中間短少的 4.64%，基金公司不可能憑空印鈔，只能直接從客戶的淨值本金裡撥出支付。若沒看懂績效只看配息率，就是自己拿自己的本金發薪水。`,
+        tankStatus: `95.36%`,
+        tankNote: `期末淨值縮水（本金補貼 4.64%）`,
+        pocketProfit: `真獲利配息：3.36%`,
+        pocketPrincipal: `拿自己本金：4.64%`,
+        verdict: `結論：實質上本金正在縮水`
+      },
+      multi: {
+        title: `資金流向解剖圖：雙配／三配未填息轉倉（本金雙重抽乾）`,
+        payout: 11.0,
+        ret: 3.0,
+        leak: 1.8,
+        badgeClass: `badge-danger`,
+        badgeText: `高危警告：頻繁轉倉導致長期賺最少`,
+        inspectorTitle: `還沒填息就轉走，為何越配越窮？`,
+        inspectorDesc: `網路流行操作雙配、三配衝高帳面領息率，但往往在標的尚未填息前就轉換或遇上震盪。配息本身就是左手換右手，若加上頻繁轉倉的摩擦耗損，領出來的幾乎全是自己的本金，等到客戶驚覺本金大賠時往往為時已晚。`,
+        tankStatus: `90.20%`,
+        tankNote: `淨值大跌（含轉倉耗損 1.8%）`,
+        pocketProfit: `真獲利配息：1.20%`,
+        pocketPrincipal: `拿自己本金：9.80%`,
+        verdict: `結論：本金被快速掏空`
+      },
+      healthy: {
+        title: `資金流向解剖圖：高淨值低 Beta 全配（績效 20% vs 配息 10%）`,
+        payout: 10.0,
+        ret: 20.0,
+        leak: 0,
+        badgeClass: `badge-positive`,
+        badgeText: `健康結構：真填息且淨值持續長大`,
+        inspectorTitle: `淨值跑得夠高，全配有差嗎？`,
+        inspectorDesc: `當一檔基金當年實際績效達到 20%，比設定配息率 10% 高出一倍，且 Beta 值低於 1、風險波動度低。此時即使設定「100% 全配」，扣除 10% 現金配息後，淨值依然淨成長 +10%。這才是真正幫客戶賺錢的配置邏輯。`,
+        tankStatus: `110.00%`,
+        tankNote: `填息完成！淨值反而長大 +10%`,
+        pocketProfit: `真獲利配息：10.00%`,
+        pocketPrincipal: `拿自己本金：0.00%`,
+        verdict: `結論：完全由獲利支應，安全永續`
+      }
+    };
+
+    const FLOW_PARTS = {
+      return: `【市場真實報酬】這是標的在市場中真正賺到的資本利得與利息收入，是唯一能讓投資人變富有的「活水來源」。`,
+      nav: `【基金淨值主水庫】你的原始本金所在處。配息一旦發放，水庫水位會等額下降；只有真實報酬大於配息時，水位才能守住 100% 基準線。`,
+      siphon: `【本金虹吸補貼】當真實報酬不足以支付內建的年化配息率時，差額就會透過這條管道直接從你的本金抽走，形成「假獲利、真虧本」。`,
+      payout: `【固定配息設定】基金在產品發行時設定的年化撥付率（如 8% 或 10%）。它是分配規則，不是投資報酬率承諾。`,
+      pocket: `【實領現金組成】你每個月收到的匯款。表面上金額相同，但裡面究竟有幾成是「真獲利」、幾成是「拿回自己本金」，決定了你的長期勝負。`,
+      leak: `【轉倉折損與摩擦成本】未填息就頻繁切換雙配／三配標的時，價差與申贖費會造成額外漏水，讓本金縮水速度加倍。`
+    };
+
+    const FUND_PROFILES = [
+      {
+        id: `am`,
+        name: `安聯 AM（典型高配話術組）`,
+        payout: 8.0,
+        ret: 3.36,
+        beta: 1.15,
+        ratioLabel: `全配 (100% 領息)`,
+        summary: `保險業最常拿來當作月配息主力話術的典型案例。帳面 8% 看似誘人，但遇上當期績效僅 3.36% 時，不足的 4.64% 直接從客戶本金撥出。`,
+        verdict: `話術只強調平均年配 8%，卻隱瞞績效不足時等於賠本配息；長期置之不理只會讓本金持續縮水。`
+      },
+      {
+        id: `churn`,
+        name: `網路雙配／三配頻繁轉倉組`,
+        payout: 11.0,
+        ret: 3.0,
+        beta: 1.35,
+        ratioLabel: `全配 + 頻繁換標的`,
+        summary: `為了追求極致月配息百分比，還沒完成填息就轉往下一檔配息標的，領到手的錢超過七成源自本金支出。`,
+        verdict: `業務員若不懂投資只靠轉倉洗配息率，等於加速消耗客戶本金，不是等客戶發現賠錢就是被迫急忙換標的。`
+      },
+      {
+        id: `split37`,
+        name: `主管話術「37 配」折衷組`,
+        payout: 8.0,
+        ret: 4.5,
+        beta: 1.05,
+        ratioLabel: `30% 留本金 / 70% 配息`,
+        summary: `依年齡將 30% 留在本金支應危險保費扣款，70%（相當於本金 5.6%）領出當月配息。雖然延緩斷頭，但並未解決標的本身績效偏弱的問題。`,
+        verdict: `28 / 37 / 46 配只是治標不治本的防禦分配；若標的本身淨值不會漲，長期總報酬依然偏低。`
+      },
+      {
+        id: `junk`,
+        name: `極端高息弱勢債券組`,
+        payout: 12.5,
+        ret: -1.5,
+        beta: 1.45,
+        ratioLabel: `全配 (高風險)`,
+        summary: `為維持超過 12% 的超高配息率而承受高波動與信用風險，遇市場逆風時淨值重挫，形成「領了息、大賠本金」的雙重打擊。`,
+        verdict: `極度危險的假高息結構，高 Beta 代表市場下跌時跌更深，完全不適合依賴長期現金流的保單。`
+      },
+      {
+        id: `balanced`,
+        name: `穩健成長低配息組`,
+        payout: 5.5,
+        ret: 9.2,
+        beta: 0.85,
+        ratioLabel: `全配 (穩健型)`,
+        summary: `設定較克制的 5.5% 配息率，配合 9.2% 實質績效與低於 1 的 Beta 值，每年填息後淨值還能穩定墊高 +3.7%。`,
+        verdict: `不追求誇張配息數字，反而能兼顧現金流與本金保值，長抱不易發生催繳危機。`
+      },
+      {
+        id: `alpha`,
+        name: `高淨值低 Beta 全配標竿組`,
+        payout: 10.0,
+        ret: 20.0,
+        beta: 0.78,
+        ratioLabel: `100% 全配 (高績效護體)`,
+        summary: `當標的淨值年成長達到 20%，比設定配息 10% 高出一倍，且 Beta 值低於 1（風險度低），此時全配也能讓淨值每年淨增加 10%。`,
+        verdict: `筆記核心推崇的專業選標方向：尋找低 Beta、高淨值成長的優質資產，即使未來離開保險業也能受用無窮。`
+      }
+    ];
+
+    const CALC_PRESETS = {
+      am: { name: `安聯 AM 現況實測`, principal: 300, payout: 8.0, ret: 3.36, ratio: `1.0`, beta: 1.15, fee: 1.2, years: 20 },
+      split37: { name: `業務主管 37 配方案`, principal: 300, payout: 8.0, ret: 4.5, ratio: `0.7`, beta: 1.05, fee: 1.2, years: 20 },
+      alpha: { name: `高淨值低 Beta 真全配`, principal: 300, payout: 10.0, ret: 20.0, ratio: `1.0`, beta: 0.78, fee: 1.0, years: 20 },
+      churn: { name: `雙配未填息頻繁轉倉`, principal: 300, payout: 11.0, ret: 3.0, ratio: `1.0`, beta: 1.35, fee: 2.5, years: 20 }
+    };
+
+    let appState = {
+      flowMode: `am`,
+      dashFilter: `all`,
+      selectedFundId: `am`,
+      policyMode: `am`,
+      policyAge: 65,
+      chartMode: `trajectory`,
+      calc: { ...CALC_PRESETS.am },
+      savedScenarios: [],
+      checklist: [false, false, false, false]
+    };
+
+    let calcChartInstance = null;
+
+    // ==================== HELPER: TOKEN COLORS FOR CHART.JS ====================
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function formatWan(num) {
+      return `${num.toFixed(1)} 萬`;
+    }
+
+    // ==================== CHAPTER 01: FLOW SCHEMATIC HANDLERS ====================
+    function setFlowScenario(mode) {
+      appState.flowMode = mode;
+      const sc = FLOW_SCENARIOS[mode];
+      if (!sc) return;
+
+      [`am`, `multi`, `healthy`].forEach(k => {
+        const btn = document.getElementById(`flow-btn-${k}`);
+        if (btn) btn.classList.toggle(`is-active`, k === mode);
+      });
+
+      const titleEl = document.getElementById(`flow-svg-title`);
+      if (titleEl) titleEl.textContent = sc.title;
+
+      const retVal = document.getElementById(`svg-return-val`);
+      if (retVal) retVal.textContent = `+${sc.ret.toFixed(2)}%`;
+
+      const payVal = document.getElementById(`svg-payout-val`);
+      if (payVal) payVal.textContent = `${sc.payout.toFixed(2)}%`;
+
+      const tankStatus = document.getElementById(`svg-tank-status`);
+      const tankNote = document.getElementById(`svg-tank-note`);
+      const tankWater = document.getElementById(`svg-tank-water`);
+      const tankDeltaBand = document.getElementById(`svg-tank-delta-band`);
+      const siphonGroup = document.getElementById(`svg-siphon-group`);
+      const siphonVal = document.getElementById(`svg-siphon-val`);
+      const leakGroup = document.getElementById(`svg-leak-group`);
+
+      const netDiff = sc.ret - sc.payout - sc.leak;
+      const profitRatio = sc.payout > 0 ? Math.max(0, Math.min(100, ((sc.ret - sc.leak) / sc.payout) * 100)) : 100;
+      const principalRatio = 100 - profitRatio;
+
+      if (tankStatus) {
+        tankStatus.textContent = sc.tankStatus;
+        tankStatus.setAttribute(`fill`, netDiff >= 0 ? `var(--positive)` : `var(--data-4)`);
+      }
+      if (tankNote) tankNote.textContent = sc.tankNote;
+
+      if (tankWater && tankDeltaBand) {
+        if (netDiff >= 0) {
+          tankWater.setAttribute(`y`, `172`);
+          tankWater.setAttribute(`height`, `164`);
+          tankWater.setAttribute(`fill`, `var(--positive-tint)`);
+          tankWater.setAttribute(`stroke`, `var(--data-3)`);
+          tankDeltaBand.setAttribute(`y`, `172`);
+          tankDeltaBand.setAttribute(`height`, `22`);
+          tankDeltaBand.setAttribute(`fill`, `var(--positive-tint)`);
+          tankDeltaBand.setAttribute(`stroke`, `var(--data-3)`);
+        } else {
+          const drop = Math.min(58, Math.abs(netDiff) * 5.2);
+          tankWater.setAttribute(`y`, String(194 + drop));
+          tankWater.setAttribute(`height`, String(142 - drop));
+          tankWater.setAttribute(`fill`, `var(--slate-tint)`);
+          tankWater.setAttribute(`stroke`, `var(--data-1)`);
+          tankDeltaBand.setAttribute(`y`, `194`);
+          tankDeltaBand.setAttribute(`height`, String(drop));
+          tankDeltaBand.setAttribute(`fill`, `var(--error-tint)`);
+          tankDeltaBand.setAttribute(`stroke`, `var(--data-4)`);
+        }
+      }
+
+      if (siphonGroup && siphonVal) {
+        siphonGroup.style.display = netDiff < 0 ? `block` : `none`;
+        const siphonAmt = Math.abs(sc.ret - sc.payout).toFixed(2);
+        siphonVal.textContent = `-${siphonAmt}%`;
+      }
+      if (leakGroup) {
+        leakGroup.style.display = sc.leak > 0 ? `block` : `none`;
+      }
+
+      const pProfit = document.getElementById(`svg-pocket-profit`);
+      const pPrinc = document.getElementById(`svg-pocket-principal`);
+      const pVerd = document.getElementById(`svg-pocket-verdict`);
+      if (pProfit) pProfit.textContent = sc.pocketProfit;
+      if (pPrinc) pPrinc.textContent = sc.pocketPrincipal;
+      if (pVerd) {
+        pVerd.textContent = sc.verdict;
+        pVerd.setAttribute(`fill`, netDiff >= 0 ? `var(--positive)` : `var(--error)`);
+      }
+
+      const badge = document.getElementById(`flow-badge`);
+      if (badge) {
+        badge.className = `inspector-badge ${sc.badgeClass}`;
+        badge.textContent = sc.badgeText;
+      }
+      const iTitle = document.getElementById(`flow-inspector-title`);
+      const iDesc = document.getElementById(`flow-inspector-desc`);
+      if (iTitle) iTitle.textContent = sc.inspectorTitle;
+      if (iDesc) iDesc.textContent = sc.inspectorDesc;
+
+      const rLabel = document.getElementById(`flow-ratio-label`);
+      const bProfit = document.getElementById(`flow-bar-profit`);
+      const bPrinc = document.getElementById(`flow-bar-principal`);
+      if (rLabel) rLabel.textContent = `${Math.round(profitRatio)}% 獲利 / ${Math.round(principalRatio)}% 本金`;
+      if (bProfit) bProfit.style.width = `${profitRatio}%`;
+      if (bPrinc) bPrinc.style.width = `${principalRatio}%`;
+
+      const mPayout = document.getElementById(`flow-m-payout`);
+      const mRet = document.getElementById(`flow-m-return`);
+      const mNav = document.getElementById(`flow-m-nav`);
+      const mTot = document.getElementById(`flow-m-total`);
+      if (mPayout) mPayout.textContent = `${sc.payout.toFixed(2)}%`;
+      if (mRet) mRet.textContent = `+${sc.ret.toFixed(2)}%`;
+      if (mNav) {
+        mNav.textContent = `${netDiff >= 0 ? `+` : ``}${netDiff.toFixed(2)}%`;
+        mNav.style.color = netDiff >= 0 ? `var(--positive)` : `var(--error)`;
+      }
+      if (mTot) mTot.textContent = `+${(sc.ret - sc.leak).toFixed(2)}%`;
+
+      persistAppState();
+    }
+
+    function inspectFlowPart(partKey) {
+      const el = document.getElementById(`flow-part-detail`);
+      if (el && FLOW_PARTS[partKey]) {
+        el.textContent = FLOW_PARTS[partKey];
+      }
+    }
+
+    // ==================== CHAPTER 02: QUADRANT & TABLE EXPLORER ====================
+    function setDashFilter(filterType) {
+      appState.dashFilter = filterType;
+      [`all`, `lowbeta`, `healthy`].forEach(k => {
+        const btn = document.getElementById(`dash-filter-${k}`);
+        if (btn) btn.classList.toggle(`is-active`, k === filterType);
+      });
+      renderDashboard();
+      persistAppState();
+    }
+
+    function selectFundProfile(id) {
+      appState.selectedFundId = id;
+      renderDashboard();
+      persistAppState();
+    }
+
+    function renderDashboard() {
+      const filtered = FUND_PROFILES.filter(f => {
+        if (appState.dashFilter === `lowbeta`) return f.beta < 1.0;
+        if (appState.dashFilter === `healthy`) return f.ret >= f.payout;
+        return true;
+      });
+
+      if (!filtered.some(f => f.id === appState.selectedFundId) && filtered.length > 0) {
+        appState.selectedFundId = filtered[0].id;
+      }
+
+      // Render SVG Quadrant Bubbles
+      const bubblesGroup = document.getElementById(`quadrant-bubbles`);
+      if (bubblesGroup) {
+        let svgMarkup = ``;
+        FUND_PROFILES.forEach(f => {
+          const visible = filtered.some(x => x.id === f.id);
+          const cx = 60 + (f.payout / 24) * 560;
+          const cy = 360 - ((f.ret - (-5)) / 30) * 320;
+          const r = 10 + f.beta * 10;
+          const isHealthy = f.ret >= f.payout;
+          const isSelected = f.id === appState.selectedFundId;
+          const fillVar = !visible ? `var(--data-context)` : (isHealthy ? `var(--data-3)` : `var(--data-4)`);
+          const opacity = visible ? (isSelected ? `1` : `0.8`) : `0.25`;
+
+          svgMarkup += `
+            <g class="svg-node-interactive" onclick="selectFundProfile('${f.id}')" style="opacity: ${opacity};">
+              ${isSelected ? `<circle cx="${cx}" cy="${cy}" r="${r + 6}" fill="none" stroke="var(--primary-container)" stroke-width="3"/>` : ``}
+              <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fillVar}" stroke="var(--surface-container-low)" stroke-width="2"/>
+              <text x="${cx}" y="${cy - r - 6}" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="${isSelected ? `700` : `500`}" fill="var(--on-surface)">${f.name.split(`（`)[0]}</text>
+            </g>
+          `;
+        });
+        bubblesGroup.innerHTML = svgMarkup;
+      }
+
+      // Render Table
+      const tbody = document.getElementById(`dash-table-body`);
+      if (tbody) {
+        tbody.innerHTML = filtered.map(f => {
+          const gap = f.ret - f.payout;
+          const isHealthy = gap >= 0;
+          const selectedCls = f.id === appState.selectedFundId ? `is-selected` : ``;
+          return `
+            <tr class="${selectedCls}" onclick="selectFundProfile('${f.id}')">
+              <td><strong>${f.name}</strong><br><span class="control-hint">${f.ratioLabel}</span></td>
+              <td class="num">${f.payout.toFixed(1)}%</td>
+              <td class="num">${f.ret.toFixed(2)}%</td>
+              <td class="num" style="color: ${isHealthy ? `var(--positive)` : `var(--error)`}; font-weight: 600;">${gap >= 0 ? `+` : ``}${gap.toFixed(2)}%</td>
+              <td class="num">${f.beta.toFixed(2)} ${f.beta < 1 ? `(低)` : `(高)`}</td>
+              <td><span class="inspector-badge ${isHealthy ? `badge-positive` : `badge-danger`}">${isHealthy ? `真填息成長` : `侵蝕本金`}</span></td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      // Update Detail Sidebar
+      const active = FUND_PROFILES.find(f => f.id === appState.selectedFundId) || FUND_PROFILES[0];
+      if (active) {
+        const gap = active.ret - active.payout;
+        const isHealthy = gap >= 0;
+        const badge = document.getElementById(`dash-badge`);
+        if (badge) {
+          badge.className = `inspector-badge ${isHealthy ? `badge-positive` : `badge-danger`}`;
+          badge.textContent = isHealthy ? `安全區域 · 淨值正成長` : `虧損區域 · 配息吃掉本金`;
+        }
+        const dName = document.getElementById(`dash-detail-name`);
+        const dSum = document.getElementById(`dash-detail-summary`);
+        const dPay = document.getElementById(`dash-m-payout`);
+        const dRet = document.getElementById(`dash-m-return`);
+        const dGap = document.getElementById(`dash-m-gap`);
+        const dBeta = document.getElementById(`dash-m-beta`);
+        const dType = document.getElementById(`dash-m-type`);
+        const dVerd = document.getElementById(`dash-detail-verdict`);
+
+        if (dName) dName.textContent = active.name;
+        if (dSum) dSum.textContent = active.summary;
+        if (dPay) dPay.textContent = `${active.payout.toFixed(2)}%`;
+        if (dRet) dRet.textContent = `${active.ret.toFixed(2)}%`;
+        if (dGap) {
+          dGap.textContent = `${gap >= 0 ? `+` : ``}${gap.toFixed(2)}%`;
+          dGap.style.color = isHealthy ? `var(--positive)` : `var(--error)`;
+        }
+        if (dBeta) dBeta.textContent = `${active.beta.toFixed(2)} ${active.beta < 1 ? `(低波動 < 1)` : `(波動偏高 ≥ 1)`}`;
+        if (dType) dType.textContent = active.ratioLabel;
+        if (dVerd) dVerd.textContent = active.verdict;
+      }
+    }
+
+    // ==================== CHAPTER 03: POLICY LIFECYCLE & MARGIN CALL ====================
+    function simulatePolicySeries(mode) {
+      // Simulate ages 40..85 (46 points), initial principal 300萬
+      const cfg = mode === `am`
+        ? { payout: 0.08, ret: 0.0336, ratio: 1.0, feeDrag: 0.008 }
+        : mode === `split37`
+        ? { payout: 0.08, ret: 0.045, ratio: 0.7, feeDrag: 0.008 }
+        : { payout: 0.10, ret: 0.20, ratio: 1.0, feeDrag: 0.006 };
+
+      let balance = 300;
+      let cumDiv = 0;
+      const rows = [];
+      for (let age = 40; age <= 85; age++) {
+        const yearIdx = age - 40;
+        // Insurance risk cost rises exponentially with age when balance < 300 (net amount at risk = max(0, 300 - balance))
+        const netRiskAmount = Math.max(20, 300 - balance);
+        const ageRate = 0.0018 * Math.pow(1.072, yearIdx);
+        const annualCoi = netRiskAmount * ageRate + balance * cfg.feeDrag;
+
+        if (yearIdx > 0) {
+          const grossGain = balance * cfg.ret;
+          const actualPaidOut = balance * cfg.payout * cfg.ratio;
+          cumDiv += actualPaidOut;
+          balance = Math.max(0, balance + grossGain - actualPaidOut - annualCoi);
+        }
+        rows.push({ age, yearIdx, balance, annualCoi, cumDiv });
+      }
+      return rows;
+    }
+
+    function setPolicyMode(mode) {
+      appState.policyMode = mode;
+      [`am`, `split37`, `alpha`].forEach(k => {
+        const btn = document.getElementById(`pol-btn-${k}`);
+        if (btn) btn.classList.toggle(`is-active`, k === mode);
+      });
+      renderPolicyChart();
+      persistAppState();
+    }
+
+    function updatePolicyAge(val) {
+      appState.policyAge = Number(val);
+      renderPolicyChart();
+      persistAppState();
+    }
+
+    function renderPolicyChart() {
+      const seriesMap = {
+        am: simulatePolicySeries(`am`),
+        split37: simulatePolicySeries(`split37`),
+        alpha: simulatePolicySeries(`alpha`)
+      };
+      const activeRows = seriesMap[appState.policyMode] || seriesMap.am;
+      const ghostKeys = [`am`, `split37`, `alpha`].filter(k => k !== appState.policyMode);
+
+      function buildPath(rows) {
+        return rows.map((pt, idx) => {
+          const x = 60 + (pt.yearIdx / 45) * 580;
+          const capped = Math.min(620, pt.balance);
+          const y = 340 - capped * 0.5;
+          return `${idx === 0 ? `M` : `L`} ${x.toFixed(1)} ${y.toFixed(1)}`;
+        }).join(` `);
+      }
+
+      const pActive = document.getElementById(`pol-path-active`);
+      const pG1 = document.getElementById(`pol-path-ghost-1`);
+      const pG2 = document.getElementById(`pol-path-ghost-2`);
+      const pCoi = document.getElementById(`pol-coi-area`);
+
+      if (pActive) {
+        pActive.setAttribute(`d`, buildPath(activeRows));
+        pActive.setAttribute(`stroke`, appState.policyMode === `alpha` ? `var(--data-3)` : (appState.policyMode === `split37` ? `var(--data-2)` : `var(--data-4)`));
+      }
+      if (pG1) pG1.setAttribute(`d`, buildPath(seriesMap[ghostKeys[0]]));
+      if (pG2) pG2.setAttribute(`d`, buildPath(seriesMap[ghostKeys[1]]));
+
+      // Build COI escalation area at bottom
+      if (pCoi) {
+        let area = `M 60 340 `;
+        activeRows.forEach(pt => {
+          const x = 60 + (pt.yearIdx / 45) * 580;
+          const y = 340 - Math.min(80, pt.annualCoi * 4.5);
+          area += `L ${x.toFixed(1)} ${y.toFixed(1)} `;
+        });
+        area += `L 640 340 Z`;
+        pCoi.setAttribute(`d`, area);
+      }
+
+      // Update Scrubber Position & Inspector Readouts
+      const currentPt = activeRows.find(r => r.age === appState.policyAge) || activeRows[25];
+      const curX = 60 + (currentPt.yearIdx / 45) * 580;
+      const curY = 340 - Math.min(620, currentPt.balance) * 0.5;
+
+      const line = document.getElementById(`pol-age-line`);
+      const dot = document.getElementById(`pol-age-dot`);
+      const pill = document.getElementById(`pol-age-pill`);
+      const pillText = document.getElementById(`pol-age-pill-text`);
+      if (line) { line.setAttribute(`x1`, curX); line.setAttribute(`x2`, curX); }
+      if (dot) {
+        dot.setAttribute(`cx`, curX);
+        dot.setAttribute(`cy`, curY);
+        dot.setAttribute(`fill`, appState.policyMode === `alpha` ? `var(--data-3)` : (currentPt.balance < 60 ? `var(--error)` : `var(--data-4)`));
+      }
+      const pillX = Math.max(60, Math.min(560, curX - 40));
+      if (pill) pill.setAttribute(`x`, pillX);
+      if (pillText) {
+        pillText.setAttribute(`x`, pillX + 40);
+        pillText.textContent = `${currentPt.age} 歲`;
+      }
+
+      const ageReadout = document.getElementById(`policy-age-readout`);
+      if (ageReadout) ageReadout.textContent = `${currentPt.age} 歲（持有第 ${currentPt.yearIdx} 年）`;
+
+      const mBal = document.getElementById(`pol-m-balance`);
+      const mCoi = document.getElementById(`pol-m-coi`);
+      const mDiv = document.getElementById(`pol-m-dividends`);
+      const mGap = document.getElementById(`pol-m-gap`);
+      if (mBal) mBal.textContent = formatWan(currentPt.balance);
+      if (mCoi) mCoi.textContent = `${currentPt.annualCoi.toFixed(1)} 萬 / 年`;
+      if (mDiv) mDiv.textContent = formatWan(currentPt.cumDiv);
+      if (mGap) mGap.textContent = formatWan(Math.max(0, 300 - currentPt.balance));
+
+      const statusBadge = document.getElementById(`policy-status-badge`);
+      if (statusBadge) {
+        if (currentPt.balance <= 5) {
+          statusBadge.className = `inspector-badge badge-danger`;
+          statusBadge.textContent = `保單已斷頭：帳戶歸零，強制終止保單！`;
+        } else if (currentPt.balance < 60) {
+          statusBadge.className = `inspector-badge badge-danger`;
+          statusBadge.textContent = `催繳警報：跌破安全線，需補錢否則斷頭`;
+        } else if (appState.policyMode === `alpha`) {
+          statusBadge.className = `inspector-badge badge-positive`;
+          statusBadge.textContent = `保單極穩健：全配後淨值仍遠超原始本金`;
+        } else if (currentPt.balance < 200) {
+          statusBadge.className = `inspector-badge badge-warning`;
+          statusBadge.textContent = `本金侵蝕中：危險保費壓力正在放大`;
+        } else {
+          statusBadge.className = `inspector-badge badge-neutral`;
+          statusBadge.textContent = `初期尚可維持，留意高齡後加速下墜`;
+        }
+      }
+    }
+
+    // ==================== CHAPTER 04: SCENARIO CALCULATOR & TRACKER ====================
+    function syncSliderToNum(key, val) {
+      const numEl = document.getElementById(`input-${key}`);
+      if (numEl) numEl.value = val;
+      recalculateAll();
+    }
+
+    function syncNumToSlider(key, val) {
+      const sliderEl = document.getElementById(`slider-${key}`);
+      if (sliderEl) sliderEl.value = val;
+      recalculateAll();
+    }
+
+    function applyCalcPreset(presetKey) {
+      const p = CALC_PRESETS[presetKey];
+      if (!p) return;
+      const fields = [`principal`, `payout`, `return`, `beta`, `fee`, `years`];
+      const mapKey = { return: `ret` };
+      fields.forEach(f => {
+        const val = p[mapKey[f] || f];
+        const sEl = document.getElementById(`slider-${f}`);
+        const nEl = document.getElementById(`input-${f}`);
+        if (sEl) sEl.value = val;
+        if (nEl) nEl.value = val;
+      });
+      const ratioEl = document.getElementById(`select-ratio`);
+      if (ratioEl) ratioEl.value = p.ratio;
+      recalculateAll(p.name);
+    }
+
+    function setChartMode(mode) {
+      appState.chartMode = mode;
+      [`trajectory`, `breakdown`].forEach(k => {
+        const btn = document.getElementById(`chart-mode-${k}`);
+        if (btn) btn.classList.toggle(`is-active`, k === mode);
+      });
+      recalculateAll();
+    }
+
+    function readCalcInputs() {
+      const getNum = (id, fallback) => {
+        const el = document.getElementById(id);
+        const v = el ? parseFloat(el.value) : fallback;
+        return Number.isFinite(v) ? v : fallback;
+      };
+      const ratioEl = document.getElementById(`select-ratio`);
+      return {
+        principal: Math.max(10, getNum(`input-principal`, 300)),
+        payout: Math.max(0, getNum(`input-payout`, 8.0)),
+        ret: getNum(`input-return`, 3.36),
+        ratio: ratioEl ? parseFloat(ratioEl.value) : 1.0,
+        beta: Math.max(0.3, getNum(`input-beta`, 1.15)),
+        fee: Math.max(0, getNum(`input-fee`, 1.2)),
+        years: Math.max(1, Math.round(getNum(`input-years`, 20)))
+      };
+    }
+
+    function runSimulation(inp) {
+      let nav = inp.principal;
+      let cumDiv = 0;
+      let marginCallYear = null;
+      // Beta > 1 induces mild volatility drag under continuous monthly withdrawals
+      const volatilityDrag = Math.max(0, (inp.beta - 0.85) * 0.6);
+      const effectiveRetRate = (inp.ret - volatilityDrag - inp.fee) / 100;
+      const effectivePayoutRate = (inp.payout * inp.ratio) / 100;
+
+      const labels = [];
+      const navSeries = [];
+      const wealthSeries = [];
+      const profitPartSeries = [];
+      const principalPartSeries = [];
+
+      for (let y = 1; y <= inp.years; y++) {
+        const prevNav = nav;
+        const netGain = prevNav * effectiveRetRate;
+        const payoutAmt = prevNav * effectivePayoutRate;
+        const trueProfitUsed = Math.max(0, Math.min(payoutAmt, netGain));
+        const principalEroded = Math.max(0, payoutAmt - trueProfitUsed);
+
+        nav = Math.max(0, prevNav + netGain - payoutAmt);
+        cumDiv += payoutAmt;
+
+        if (marginCallYear === null && nav < inp.principal * 0.2) {
+          marginCallYear = y;
+        }
+
+        labels.push(`第 ${y} 年`);
+        navSeries.push(Number(nav.toFixed(1)));
+        wealthSeries.push(Number((nav + cumDiv).toFixed(1)));
+        profitPartSeries.push(Number(trueProfitUsed.toFixed(2)));
+        principalPartSeries.push(Number(principalEroded.toFixed(2)));
+      }
+
+      const endNav = navSeries[navSeries.length - 1] || 0;
+      const totalWealth = endNav + cumDiv;
+      const cagr = (Math.pow(Math.max(0.01, totalWealth / inp.principal), 1 / inp.years) - 1) * 100;
+      const firstGapPct = (inp.ret - volatilityDrag - inp.fee) - (inp.payout * inp.ratio);
+
+      return {
+        labels,
+        navSeries,
+        wealthSeries,
+        profitPartSeries,
+        principalPartSeries,
+        endNav,
+        cumDiv,
+        totalWealth,
+        cagr,
+        firstGapPct,
+        marginCallYear
+      };
+    }
+
+    function recalculateAll(presetName) {
+      const inp = readCalcInputs();
+      appState.calc = { ...inp, name: presetName || appState.calc.name || `自訂情境` };
+      const res = runSimulation(inp);
+
+      // Update KPI cards
+      const elEndNav = document.getElementById(`out-end-nav`);
+      const elNavDelta = document.getElementById(`out-nav-delta`);
+      const elTotDiv = document.getElementById(`out-total-div`);
+      const elMonthAvg = document.getElementById(`out-monthly-avg`);
+      const elWealth = document.getElementById(`out-total-wealth`);
+      const elCagr = document.getElementById(`out-cagr`);
+      const elGap = document.getElementById(`out-first-gap`);
+      const elGapNote = document.getElementById(`out-gap-note`);
+
+      const navPctChange = ((res.endNav - inp.principal) / inp.principal) * 100;
+      if (elEndNav) {
+        elEndNav.textContent = formatWan(res.endNav);
+        elEndNav.className = `figure-value ${navPctChange >= 0 ? `is-positive` : `is-danger`}`;
+      }
+      if (elNavDelta) {
+        elNavDelta.textContent = `本金變化 ${navPctChange >= 0 ? `+` : ``}${navPctChange.toFixed(1)}%`;
+      }
+      if (elTotDiv) elTotDiv.textContent = formatWan(res.cumDiv);
+      if (elMonthAvg) elMonthAvg.textContent = `平均每月領取 ${(res.cumDiv / (inp.years * 12)).toFixed(2)} 萬`;
+      if (elWealth) elWealth.textContent = formatWan(res.totalWealth);
+      if (elCagr) elCagr.textContent = `實質年化複利 ${res.cagr >= 0 ? `+` : ``}${res.cagr.toFixed(2)}%`;
+
+      if (elGap) {
+        elGap.textContent = `${res.firstGapPct >= 0 ? `+` : ``}${res.firstGapPct.toFixed(2)}%`;
+        elGap.className = `figure-value ${res.firstGapPct >= 0 ? `is-positive` : `is-danger`}`;
+      }
+      if (elGapNote) {
+        elGapNote.textContent = res.firstGapPct >= 0 ? `填息後淨值每年淨增加` : `每年實質掏空本金比例`;
+      }
+
+      // Update Alert Banner
+      const banner = document.getElementById(`calc-alert-banner`);
+      const bannerText = document.getElementById(`calc-alert-text`);
+      if (banner && bannerText) {
+        if (res.marginCallYear !== null) {
+          banner.className = `status-banner status-banner-danger`;
+          bannerText.textContent = `斷頭警戒：在第 ${res.marginCallYear} 年帳戶淨值將跌破原始本金 20%（${formatWan(inp.principal * 0.2)}），極易面臨保險公司催繳補錢或強制終止保單！`;
+        } else if (res.firstGapPct < 0) {
+          banner.className = `status-banner status-banner-warning`;
+          bannerText.textContent = `本金侵蝕注意：雖然尚未跌破 20% 斷頭線，但配息大於實質扣除費用後報酬，帳戶正在緩慢失血，長期總報酬不如預期。`;
+        } else {
+          banner.className = `status-banner status-banner-positive`;
+          bannerText.textContent = `健康配置結構：真實績效覆蓋配息與保單費用後仍有盈餘，即使全配也能持續墊高本金，無長壽斷頭風險。`;
+        }
+      }
+
+      renderCalcChart(res);
+      persistAppState();
+    }
+
+    function renderCalcChart(res) {
+      const canvas = document.getElementById(`calc-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const cPrimary = getToken(`--data-1`);
+      const cGold = getToken(`--data-2`);
+      const cGreen = getToken(`--data-3`);
+      const cRed = getToken(`--data-4`);
+      const cGrid = getToken(`--outline-variant`);
+      const cText = getToken(`--on-surface-variant`);
+
+      if (calcChartInstance) {
+        calcChartInstance.destroy();
+      }
+
+      const datasets = appState.chartMode === `trajectory`
+        ? [
+            {
+              label: `期末帳戶淨值（萬元）`,
+              data: res.navSeries,
+              borderColor: res.firstGapPct >= 0 ? cGreen : cRed,
+              backgroundColor: res.firstGapPct >= 0 ? cGreen : cRed,
+              borderWidth: 3,
+              tension: 0.2,
+              pointRadius: 2
+            },
+            {
+              label: `含息總資產＝淨值＋累計領息（萬元）`,
+              data: res.wealthSeries,
+              borderColor: cPrimary,
+              backgroundColor: cPrimary,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              tension: 0.2,
+              pointRadius: 1.5
+            }
+          ]
+        : [
+            {
+              label: `當年由「真實獲利」支應之配息（萬元）`,
+              data: res.profitPartSeries,
+              backgroundColor: cGreen,
+              stack: `payout`
+            },
+            {
+              label: `當年由「自己本金」掏空補貼之配息（萬元）`,
+              data: res.principalPartSeries,
+              backgroundColor: cRed,
+              stack: `payout`
+            }
+          ];
+
+      calcChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: appState.chartMode === `trajectory` ? `line` : `bar`,
+        data: { labels: res.labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: `index`, intersect: false },
+          plugins: {
+            legend: {
+              position: `top`,
+              align: `start`,
+              labels: { color: cText, boxWidth: 14, font: { size: 12 } }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cText, maxTicksLimit: 8 }
+            },
+            y: {
+              stacked: appState.chartMode === `breakdown`,
+              grid: { color: cGrid },
+              ticks: {
+                color: cText,
+                callback: v => `${v} 萬`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // ==================== SCENARIO TRACKER & PERSISTENCE ====================
+    function saveCurrentScenario() {
+      const inp = readCalcInputs();
+      const res = runSimulation(inp);
+      const ratioText = inp.ratio === 1 ? `全配` : `${Math.round((1 - inp.ratio) * 10)}${Math.round(inp.ratio * 10)}配`;
+      const label = `配${inp.payout}% / 賺${inp.ret}% (${ratioText})`;
+
+      if (appState.savedScenarios.length >= 8) {
+        appState.savedScenarios.shift();
+      }
+      appState.savedScenarios.push({
+        id: Date.now(),
+        label,
+        payout: inp.payout,
+        ret: inp.ret,
+        beta: inp.beta,
+        years: inp.years,
+        endNav: res.endNav,
+        cumDiv: res.cumDiv,
+        totalWealth: res.totalWealth,
+        marginCallYear: res.marginCallYear
+      });
+
+      const fb = document.getElementById(`calc-save-feedback`);
+      if (fb) fb.textContent = `已儲存「${label}」至比較追蹤器。`;
+
+      renderTrackerTable();
+      persistAppState();
+    }
+
+    function seedStarterScenarios() {
+      appState.savedScenarios = [`am`, `split37`, `alpha`].map((key, idx) => {
+        const p = CALC_PRESETS[key];
+        const inp = { principal: p.principal, payout: p.payout, ret: p.ret, ratio: parseFloat(p.ratio), beta: p.beta, fee: p.fee, years: p.years };
+        const res = runSimulation(inp);
+        return {
+          id: Date.now() + idx,
+          label: p.name,
+          payout: inp.payout,
+          ret: inp.ret,
+          beta: inp.beta,
+          years: inp.years,
+          endNav: res.endNav,
+          cumDiv: res.cumDiv,
+          totalWealth: res.totalWealth,
+          marginCallYear: res.marginCallYear
+        };
+      });
+      renderTrackerTable();
+      persistAppState();
+    }
+
+    function deleteTrackerRow(id) {
+      appState.savedScenarios = appState.savedScenarios.filter(s => s.id !== id);
+      renderTrackerTable();
+      persistAppState();
+    }
+
+    function resetTrackerScenarios(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清空`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清空追蹤紀錄`;
+      appState.savedScenarios = [];
+      renderTrackerTable();
+      persistAppState();
+    }
+
+    function renderTrackerTable() {
+      const emptyEl = document.getElementById(`tracker-empty-state`);
+      const wrapEl = document.getElementById(`tracker-table-wrap`);
+      const tbody = document.getElementById(`tracker-table-body`);
+      if (!emptyEl || !wrapEl || !tbody) return;
+
+      if (appState.savedScenarios.length === 0) {
+        emptyEl.style.display = `block`;
+        wrapEl.style.display = `none`;
+        return;
+      }
+
+      emptyEl.style.display = `none`;
+      wrapEl.style.display = `block`;
+
+      tbody.innerHTML = appState.savedScenarios.map(s => {
+        const riskBadge = s.marginCallYear !== null
+          ? `<span class="inspector-badge badge-danger">第 ${s.marginCallYear} 年觸發斷頭線</span>`
+          : (s.ret < s.payout ? `<span class="inspector-badge badge-warning">本金緩慢失血</span>` : `<span class="inspector-badge badge-positive">健康成長</span>`);
+        return `
+          <tr>
+            <td><strong>${s.label}</strong></td>
+            <td class="num">${s.payout.toFixed(1)}% / ${s.ret.toFixed(2)}%</td>
+            <td class="num">${s.beta.toFixed(2)}</td>
+            <td class="num">${s.years} 年</td>
+            <td class="num">${formatWan(s.endNav)}</td>
+            <td class="num">${formatWan(s.cumDiv)}</td>
+            <td class="num"><strong>${formatWan(s.totalWealth)}</strong></td>
+            <td>${riskBadge}</td>
+            <td><button type="button" class="btn" style="min-height: 36px; padding: 0.25rem 0.65rem;" onclick="deleteTrackerRow(${s.id})">移除</button></td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function exportScenariosCsv() {
+      if (appState.savedScenarios.length === 0) return;
+      const header = `情境名稱,年化配息率(%),實際績效(%),Beta,年期,期末淨值(萬),累積領息(萬),含息總資產(萬),斷頭風險年`;
+      const lines = appState.savedScenarios.map(s =>
+        `"${s.label}",${s.payout},${s.ret},${s.beta},${s.years},${s.endNav.toFixed(1)},${s.cumDiv.toFixed(1)},${s.totalWealth.toFixed(1)},${s.marginCallYear || `無`}`
+      );
+      const csv = `\uFEFF` + [header, ...lines].join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `dividend_policy_scenarios.csv`
+        });
+      }
+    }
+
+    // ==================== CHAPTER 05: CHECKLIST ====================
+    function toggleCheckItem(idx) {
+      appState.checklist[idx] = !appState.checklist[idx];
+      renderChecklist();
+      persistAppState();
+    }
+
+    function handleCheckKey(ev, idx) {
+      if (ev.key === `Enter` || ev.key === ` `) {
+        ev.preventDefault();
+        toggleCheckItem(idx);
+      }
+    }
+
+    function renderChecklist() {
+      const items = document.querySelectorAll(`#checklist-grid .check-item`);
+      let done = 0;
+      items.forEach((el, idx) => {
+        const checked = Boolean(appState.checklist[idx]);
+        if (checked) done++;
+        el.classList.toggle(`is-checked`, checked);
+        el.setAttribute(`aria-checked`, checked ? `true` : `false`);
+        const box = el.querySelector(`.check-box-ui`);
+        if (box) box.textContent = checked ? `✓` : ``;
+      });
+      const label = document.getElementById(`checklist-progress-label`);
+      if (label) label.textContent = `已完成 ${done} / 4 項查核`;
+    }
+
+    // ==================== SHIM PERSISTENCE & BOOTSTRAP ====================
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          const ind = document.getElementById(`persistence-indicator`);
+          if (ind) ind.textContent = `情境狀態：已自動同步儲存`;
+        } catch (err) {
+          // Graceful fallback if host unavailable
+        }
+      }
+    }
+
+    async function initArtifact() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...appState,
+              ...saved,
+              calc: { ...appState.calc, ...(saved.calc || {}) },
+              savedScenarios: Array.isArray(saved.savedScenarios) ? saved.savedScenarios : [],
+              checklist: Array.isArray(saved.checklist) ? saved.checklist : [false, false, false, false]
+            };
+          }
+        } catch (err) {
+          // Ignore load errors
+        }
+      }
+
+      // Restore input UI from appState.calc
+      const c = appState.calc;
+      const mapRestore = { principal: c.principal, payout: c.payout, return: c.ret, beta: c.beta, fee: c.fee, years: c.years };
+      Object.keys(mapRestore).forEach(k => {
+        const sEl = document.getElementById(`slider-${k}`);
+        const nEl = document.getElementById(`input-${k}`);
+        if (sEl && mapRestore[k] !== undefined) sEl.value = mapRestore[k];
+        if (nEl && mapRestore[k] !== undefined) nEl.value = mapRestore[k];
+      });
+      const rEl = document.getElementById(`select-ratio`);
+      if (rEl && c.ratio !== undefined) rEl.value = String(c.ratio);
+
+      const pAgeEl = document.getElementById(`slider-policy-age`);
+      if (pAgeEl) pAgeEl.value = appState.policyAge;
+
+      setFlowScenario(appState.flowMode || `am`);
+      setDashFilter(appState.dashFilter || `all`);
+      setPolicyMode(appState.policyMode || `am`);
+      setChartMode(appState.chartMode || `trajectory`);
+      renderTrackerTable();
+      renderChecklist();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initArtifact);
+  </script>
+</body>
+</html>

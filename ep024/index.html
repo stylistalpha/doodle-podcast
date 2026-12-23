@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>旅行，是一場最容易被低估的投資｜全球市場與認知實地指南</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Tinted soft containers harmonized with Briefing */
+      --tag-gold-bg: #f5e6c4;
+      --tag-slate-bg: #e7eff2;
+      --tag-pine-bg: #e6f0eb;
+      --tag-brick-bg: #f6e7e4;
+      --ocean-tint: #edf2f4;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-1-fill: rgba(31, 78, 95, 0.18);
+      --data-1-area: rgba(31, 78, 95, 0.12);
+      --data-2: #d99000;
+      --data-2-fill: rgba(217, 144, 0, 0.18);
+      --data-2-area: rgba(217, 144, 0, 0.10);
+      --data-3: #2b6e52;
+      --data-3-fill: rgba(43, 110, 82, 0.18);
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Non-Latin TC listed alongside Briefing families) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared foundation tokens */
+      --positive: #2b6e52;
+      --warning: #b45309;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .zh-tag {
+      letter-spacing: 0;
+      text-transform: none;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Typography */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-deck {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--body-size);
+      color: var(--secondary);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Briefing Figure Cards & Aside Boxes */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: 'Source Serif 4', var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.375rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .equal-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      box-shadow: inset 0 2px 0 var(--outline-variant);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-active:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--tag-gold-bg);
+    }
+    .btn-danger-arm {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Tags / Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background: var(--tag-gold-bg);
+      color: var(--tertiary);
+    }
+    .tag-slate {
+      background: var(--tag-slate-bg);
+      color: var(--secondary);
+    }
+    .tag-pine {
+      background: var(--tag-pine-bg);
+      color: var(--positive);
+    }
+    .tag-brick {
+      background: var(--tag-brick-bg);
+      color: var(--data-4);
+    }
+
+    /* Section 1: Streetscape Visual Lens */
+    .lens-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      position: relative;
+    }
+    .svg-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .hotspot-group {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .hotspot-group:hover .hotspot-ring {
+      stroke-width: 3;
+    }
+    .hotspot-group.is-selected .hotspot-badge {
+      fill: var(--primary-container);
+    }
+    .hotspot-group.is-selected .hotspot-badge-text {
+      fill: var(--on-primary-container);
+    }
+    .lens-overlay {
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+    .lens-overlay.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Hotspot Selector Strip (for keyboard & touch accessibility) */
+    .hotspot-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .hotspot-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .hotspot-tab:hover {
+      background: var(--surface-container);
+    }
+    .hotspot-tab.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .hotspot-tab.is-selected .index-num {
+      color: var(--primary-container);
+    }
+
+    /* Comparison Detail Cards */
+    .contrast-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .contrast-row {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 3px solid var(--outline-variant);
+    }
+    .contrast-row.is-investor {
+      background: var(--tag-slate-bg);
+      border-left-color: var(--secondary);
+    }
+    .contrast-row.is-question {
+      background: var(--tag-gold-bg);
+      border-left-color: var(--tertiary);
+    }
+
+    /* Section 2: World Map & Pattern Dashboard */
+    .map-container {
+      width: 100%;
+      min-height: 400px;
+      background: var(--ocean-tint);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .map-svg {
+      display: block;
+      width: 100%;
+      height: 400px;
+    }
+    .map-caption-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-top: var(--card-border);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .country-shape {
+      fill: var(--surface-container-high);
+      stroke: var(--surface-container-low);
+      stroke-width: 0.6;
+      transition: fill var(--dur-short) var(--ease-out);
+    }
+    .country-shape.is-focus {
+      fill: var(--secondary);
+      opacity: 0.3;
+    }
+    .map-hub {
+      cursor: pointer;
+    }
+    .map-hub-dot {
+      transition: transform var(--dur-micro) var(--ease-out);
+      transform-origin: center;
+    }
+
+    /* Chart containers */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+    }
+    .chart-wrap-tall {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+    }
+
+    /* Data Table */
+    .briefing-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.9375rem;
+    }
+    .briefing-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .briefing-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .briefing-table tr.is-highlighted td {
+      background: var(--tag-slate-bg);
+    }
+    .num-cell {
+      font-family: 'Geist Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Section 3: Diorama Interactive Layer List */
+    .layer-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .layer-btn:hover {
+      background: var(--surface-container);
+    }
+    .layer-btn.is-active {
+      background: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Section 4: Calculator Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .input-box, .select-box, .textarea-box {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .select-box {
+      padding-right: var(--space-xl);
+    }
+    .textarea-box {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .input-box:focus, .select-box:focus, .textarea-box:focus {
+      border-color: var(--secondary);
+      outline: 2px solid var(--secondary);
+      outline-offset: 1px;
+    }
+
+    /* Calculator Output KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-top: 2px solid var(--outline);
+    }
+    .kpi-tile.is-highlight {
+      background: var(--tag-gold-bg);
+      border-top-color: var(--tertiary);
+    }
+    .kpi-tile.is-alert {
+      background: var(--tag-brick-bg);
+      border-top-color: var(--data-4);
+    }
+    .kpi-val {
+      font-family: 'Source Serif 4', var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      margin: var(--space-xs) 0;
+    }
+
+    /* Section 5: Field Observation Checklist & Tracker */
+    .checklist-item {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .checklist-item:hover {
+      background: var(--surface-container);
+    }
+    .checklist-item.is-done {
+      background: var(--tag-pine-bg);
+      border-color: var(--positive);
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--positive);
+      cursor: pointer;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .log-entry {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .empty-state {
+      background: var(--surface-container);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+    .inline-feedback {
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+    .inline-feedback.is-error { color: var(--error); }
+    .inline-feedback.is-success { color: var(--positive); }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-top: var(--section-rule);
+      border-bottom: var(--section-rule);
+      padding: var(--space-xl) 0;
+      margin: var(--space-lg) 0;
+    }
+    .pull-quote blockquote {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+      line-height: 1.38;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 38ch;
+    }
+
+    /* Container Queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 420px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .slider-pair { grid-template-columns: 1fr; }
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .split-layout, .equal-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .slider-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- ==================== HEADER / DOSSIER MASTHEAD ==================== -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">FIELD BRIEFING</span>
+          <span class="dossier-meta">GLOBAL URBANISM &amp; COGNITION</span>
+        </div>
+        <span class="zh-tag">投資認知實地指南 · 互動圖解與情境推演</span>
+      </div>
+
+      <h1 class="title">旅行，是一場最容易被低估的投資</h1>
+      <p class="standfirst">
+        股票讓你研究企業，房地產讓你理解土地，而旅行，讓你有機會理解整個世界——別只把錢花在風景，把每一次出發轉化為看懂市場的實地研究。
+      </p>
+
+      <div class="card-grid">
+        <article class="figure-card">
+          <div class="index-num">THESIS 01 · 視角轉換</div>
+          <h2 style="font-family: var(--font-headline); font-size: 1.25rem; margin: var(--space-sm) 0;">從「看風景」到「看運作邏輯」</h2>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9375rem;">
+            同街店鋪有的門庭若市、有的付不出租金；相似資源的城市發展卻截然不同。背後藏著產業、商業模式與消費習慣的長期選擇。
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="index-num">THESIS 02 · 領先指標</div>
+          <h2 style="font-family: var(--font-headline); font-size: 1.25rem; margin: var(--space-sm) 0;">趨勢先出現在人群，才進財報</h2>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9375rem;">
+            投資最怕的不是資金不足，而是認知不足。比起只看本益比，真實市場裡消費者買什麼、年輕人追求什麼，往往更早揭露資金流向。
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="index-num">THESIS 03 · 真正成本</div>
+          <h2 style="font-family: var(--font-headline); font-size: 1.25rem; margin: var(--space-sm) 0;">最昂貴的不是機票，而是沒看見</h2>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9375rem;">
+            當別人只看到熱鬧，你開始觀察熱鬧能持續多久。市場永遠不缺機會，真正稀缺的，是看得懂機會的人。
+          </p>
+        </article>
+      </div>
+    </header>
+
+    <!-- ==================== SECTION 1: INTERACTIVE STREETSCAPE LENS ==================== -->
+    <section class="reveal-section" aria-labelledby="sec1-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · VISUAL LENS</span>
+          <span class="dossier-meta">STREET-LEVEL ANATOMY</span>
+        </div>
+        <span class="zh-tag">互動式視覺指南｜切換視角並點擊街道元素</span>
+      </div>
+
+      <h2 id="sec1-title" class="section-heading">同一條街，兩種截然不同的看見</h2>
+      <p class="section-deck">
+        觀光客在街道上看到美食、飯店與打卡熱鬧；投資人透過認知濾鏡，看見租金壓力、人口結構變化、品牌溢價與資本流向。切換下方濾鏡，並點擊圖中 01–05 座標深入拆解。
+      </p>
+
+      <div class="figure-card">
+        <div class="lens-toolbar">
+          <div class="btn-row" role="group" aria-label="切換觀察視角">
+            <button type="button" id="btn-lens-tourist" class="btn" onclick="setStreetLens('tourist')">
+              <i data-lucide="camera" width="16" height="16" aria-hidden="true"></i>
+              觀光客視角（表象瀏覽）
+            </button>
+            <button type="button" id="btn-lens-investor" class="btn btn-active" onclick="setStreetLens('investor')">
+              <i data-lucide="scan-eye" width="16" height="16" aria-hidden="true"></i>
+              投資人認知視角（市場邏輯）
+            </button>
+          </div>
+          <span id="lens-status-tag" class="tag tag-slate">目前模式：透視商業模式、資金流向與熱鬧永續度</span>
+        </div>
+
+        <div class="split-layout">
+          <div>
+            <div class="svg-stage">
+              <svg id="street-lens-svg" viewBox="0 0 920 450" role="img" aria-label="城市街道雙重濾鏡互動圖解">
+                <!-- Sky & Atmospheric Grid -->
+                <rect x="0" y="0" width="920" height="450" fill="var(--background)"/>
+                <line x1="0" y1="365" x2="920" y2="365" stroke="var(--outline)" stroke-width="1.5"/>
+                <rect x="0" y="365" width="920" height="85" fill="var(--surface-container)"/>
+
+                <!-- Background Financial / Real Estate Skyline (Hotspot 5) -->
+                <g class="hotspot-group" id="hs-5" onclick="selectStreetHotspot(5)" onkeydown="handleHotspotKey(event, 5)" tabindex="0" role="button" aria-label="05 城市天際線與土地資本配置">
+                  <rect x="595" y="45" width="92" height="320" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2"/>
+                  <rect x="700" y="25" width="108" height="340" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+                  <rect x="820" y="70" width="76" height="295" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2"/>
+                  <!-- Architectural grid windows -->
+                  <g stroke="var(--outline-variant)" stroke-width="1">
+                    <line x1="612" y1="68" x2="670" y2="68"/><line x1="612" y1="92" x2="670" y2="92"/><line x1="612" y1="116" x2="670" y2="116"/><line x1="612" y1="140" x2="670" y2="140"/><line x1="612" y1="164" x2="670" y2="164"/>
+                    <line x1="718" y1="48" x2="790" y2="48"/><line x1="718" y1="72" x2="790" y2="72"/><line x1="718" y1="96" x2="790" y2="96"/><line x1="718" y1="120" x2="790" y2="120"/><line x1="718" y1="144" x2="790" y2="144"/><line x1="718" y1="168" x2="790" y2="168"/>
+                    <line x1="836" y1="92" x2="880" y2="92"/><line x1="836" y1="116" x2="880" y2="116"/><line x1="836" y1="140" x2="880" y2="140"/>
+                  </g>
+                  <!-- Monorail / Transit viaduct -->
+                  <rect x="440" y="138" width="480" height="12" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+                  <rect x="520" y="124" width="110" height="14" rx="4" fill="var(--secondary)"/>
+                  <circle class="hotspot-ring" cx="754" cy="72" r="24" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect class="hotspot-badge" x="738" y="58" width="32" height="24" rx="3" fill="var(--primary)"/>
+                  <text class="hotspot-badge-text" x="754" y="74" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="700">05</text>
+                </g>
+
+                <!-- Building 1: 24H Convenience Store (Hotspot 1) -->
+                <g class="hotspot-group is-selected" id="hs-1" onclick="selectStreetHotspot(1)" onkeydown="handleHotspotKey(event, 1)" tabindex="0" role="button" aria-label="01 社區便利商店與高齡服務需求">
+                  <rect x="28" y="165" width="196" height="200" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <!-- Store Fascia -->
+                  <rect x="28" y="165" width="196" height="36" fill="var(--secondary)"/>
+                  <rect x="28" y="201" width="196" height="6" fill="var(--primary-container)"/>
+                  <text x="126" y="188" text-anchor="middle" fill="var(--on-primary)" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="700">24H 社區便利商店</text>
+                  <!-- Glass storefront & interior shelves -->
+                  <rect x="44" y="224" width="164" height="141" fill="var(--ocean-tint)" stroke="var(--outline)" stroke-width="1.2"/>
+                  <!-- Interior shelves -->
+                  <rect x="58" y="264" width="54" height="8" fill="var(--outline-variant)"/>
+                  <rect x="58" y="286" width="54" height="8" fill="var(--outline-variant)"/>
+                  <rect x="58" y="308" width="54" height="8" fill="var(--outline-variant)"/>
+                  <!-- Service counter & Senior silhouette -->
+                  <rect x="134" y="314" width="60" height="51" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+                  <circle cx="150" cy="285" r="8" fill="var(--on-surface)"/>
+                  <path d="M138 314 C138 296, 162 296, 162 314 Z" fill="var(--data-3)"/>
+                  <!-- Senior shopper with cane/basket -->
+                  <circle cx="96" cy="300" r="8" fill="var(--on-surface)"/>
+                  <path d="M84 338 C84 312, 108 312, 108 338 Z" fill="var(--secondary)"/>
+                  <line x1="112" y1="322" x2="115" y2="362" stroke="var(--outline)" stroke-width="2"/>
+                  <!-- Badge -->
+                  <circle class="hotspot-ring" cx="126" cy="142" r="22" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect class="hotspot-badge" x="110" y="130" width="32" height="24" rx="3" fill="var(--primary)"/>
+                  <text class="hotspot-badge-text" x="126" y="146" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="700">01</text>
+                </g>
+
+                <!-- Building 2: Packed vs Struggling Same-Street Shops (Hotspot 2) -->
+                <g class="hotspot-group" id="hs-2" onclick="selectStreetHotspot(2)" onkeydown="handleHotspotKey(event, 2)" tabindex="0" role="button" aria-label="02 同條街門庭若市與乏人問津對比">
+                  <!-- Left Packed Shop -->
+                  <rect x="242" y="185" width="134" height="180" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <path d="M236 226 L382 226 L372 246 L246 246 Z" fill="var(--data-3)" stroke="var(--outline)" stroke-width="1.2"/>
+                  <rect x="256" y="258" width="106" height="107" fill="var(--tag-gold-bg)" stroke="var(--outline)" stroke-width="1.2"/>
+                  <text x="309" y="210" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="12" font-weight="700">門庭若市店鋪</text>
+                  <!-- Queue of customers -->
+                  <g fill="var(--on-surface)">
+                    <circle cx="268" cy="322" r="6"/><path d="M259 365 C259 332, 277 332, 277 365 Z"/>
+                    <circle cx="290" cy="320" r="6"/><path d="M281 365 C281 330, 299 330, 299 365 Z"/>
+                    <circle cx="312" cy="323" r="6"/><path d="M303 365 C303 333, 321 333, 321 365 Z"/>
+                    <circle cx="334" cy="321" r="6"/><path d="M325 365 C325 331, 343 331, 343 365 Z"/>
+                  </g>
+
+                  <!-- Right Struggling Shop (Same Street!) -->
+                  <rect x="386" y="185" width="134" height="180" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <rect x="398" y="226" width="110" height="18" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1"/>
+                  <rect x="402" y="258" width="102" height="107" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2"/>
+                  <text x="453" y="210" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif" font-size="12" font-weight="700">空蕩承租店面</text>
+                  <rect x="425" y="294" width="56" height="24" rx="2" fill="var(--tag-brick-bg)" stroke="var(--data-4)" stroke-width="1"/>
+                  <text x="453" y="310" text-anchor="middle" fill="var(--data-4)" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="700">租金承壓</text>
+
+                  <!-- Badge -->
+                  <circle class="hotspot-ring" cx="381" cy="146" r="22" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect class="hotspot-badge" x="365" y="134" width="32" height="24" rx="3" fill="var(--primary)"/>
+                  <text class="hotspot-badge-text" x="381" y="150" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="700">02</text>
+                </g>
+
+                <!-- Building 4: Traditional Industry Reborn as Brand (Hotspot 4) -->
+                <g class="hotspot-group" id="hs-4" onclick="selectStreetHotspot(4)" onkeydown="handleHotspotKey(event, 4)" tabindex="0" role="button" aria-label="04 傳統產業結合文化觀光品牌">
+                  <polygon points="695,215 785,168 875,215" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <rect x="705" y="215" width="160" height="150" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <rect x="720" y="248" width="130" height="72" fill="var(--tag-gold-bg)" stroke="var(--outline)" stroke-width="1.2"/>
+                  <!-- Craft vessel icon -->
+                  <path d="M770 296 C770 274, 800 274, 800 296 L795 310 L775 310 Z" fill="var(--tertiary)"/>
+                  <rect x="725" y="224" width="120" height="18" rx="2" fill="var(--primary)"/>
+                  <text x="785" y="237" text-anchor="middle" fill="var(--primary-container)" font-family="Noto Sans TC, sans-serif" font-size="10.5" font-weight="700">百年工藝 × 品牌策展</text>
+                  <!-- Badge -->
+                  <circle class="hotspot-ring" cx="785" cy="146" r="22" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect class="hotspot-badge" x="769" y="134" width="32" height="24" rx="3" fill="var(--primary)"/>
+                  <text class="hotspot-badge-text" x="785" y="150" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="700">04</text>
+                </g>
+
+                <!-- Street Level: Young Consumers & Cash Flow (Hotspot 3) -->
+                <g class="hotspot-group" id="hs-3" onclick="selectStreetHotspot(3)" onkeydown="handleHotspotKey(event, 3)" tabindex="0" role="button" aria-label="03 年輕人追求與街頭資金流向">
+                  <rect x="542" y="270" width="138" height="95" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <rect x="542" y="252" width="138" height="18" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.2"/>
+                  <text x="611" y="265" text-anchor="middle" fill="var(--on-primary-container)" font-family="Noto Sans TC, sans-serif" font-size="10.5" font-weight="700">新興體驗市集攤位</text>
+                  <!-- Young visitors -->
+                  <circle cx="566" cy="318" r="7" fill="var(--secondary)"/>
+                  <path d="M555 365 C555 330, 577 330, 577 365 Z" fill="var(--secondary)"/>
+                  <circle cx="604" cy="316" r="7" fill="var(--on-surface)"/>
+                  <path d="M593 365 C593 328, 615 328, 615 365 Z" fill="var(--data-3)"/>
+                  <circle cx="645" cy="320" r="7" fill="var(--on-surface)"/>
+                  <path d="M634 365 C634 332, 656 332, 656 365 Z" fill="var(--tertiary)"/>
+                  <!-- Badge -->
+                  <circle class="hotspot-ring" cx="611" cy="224" r="22" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <rect class="hotspot-badge" x="595" y="212" width="32" height="24" rx="3" fill="var(--primary)"/>
+                  <text class="hotspot-badge-text" x="611" y="228" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="700">03</text>
+                </g>
+
+                <!-- Tourist Lens Overlay -->
+                <g id="tourist-overlay" class="lens-overlay is-hidden" pointer-events="none">
+                  <rect x="40" y="382" width="180" height="46" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+                  <text x="130" y="402" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="12" font-weight="600">便利商店買飲料與零食</text>
+                  <text x="130" y="420" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif" font-size="11">觀光客：順路補給就離開</text>
+
+                  <rect x="275" y="382" width="215" height="46" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+                  <text x="382" y="402" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="12" font-weight="600">「這家排好長，去排排看！」</text>
+                  <text x="382" y="420" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif" font-size="11">觀光客：跟風拍照打卡</text>
+
+                  <rect x="545" y="382" width="335" height="46" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+                  <text x="712" y="402" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="12" font-weight="600">風景漂亮、紀念品好買、高樓真壯觀</text>
+                  <text x="712" y="420" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif" font-size="11">觀光客：留下照片，卻沒帶走任何洞察</text>
+                </g>
+
+                <!-- Investor Cognition Lens Overlay -->
+                <g id="investor-overlay" class="lens-overlay" pointer-events="none">
+                  <!-- Flow & Analytical Callout Bar along the street -->
+                  <rect x="28" y="380" width="196" height="50" rx="4" fill="var(--tag-slate-bg)" stroke="var(--secondary)" stroke-width="1.2"/>
+                  <text x="126" y="400" text-anchor="middle" fill="var(--secondary)" font-family="Noto Sans TC, sans-serif" font-size="11.5" font-weight="700">高齡化服務需求重塑</text>
+                  <text x="126" y="418" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="10.5">小包裝鮮食＋社區照護節點</text>
+
+                  <rect x="242" y="380" width="278" height="50" rx="4" fill="var(--tag-gold-bg)" stroke="var(--tertiary)" stroke-width="1.2"/>
+                  <text x="381" y="400" text-anchor="middle" fill="var(--tertiary)" font-family="Noto Sans TC, sans-serif" font-size="11.5" font-weight="700">商業模式與坪效分化檢驗</text>
+                  <text x="381" y="418" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="10.5">客單價 × 迴轉率 vs. 租金門檻</text>
+
+                  <!-- Capital flow arrows -->
+                  <path d="M565 378 L665 378" stroke="var(--data-3)" stroke-width="2.5" marker-end="none"/>
+                  <rect x="540" y="380" width="142" height="50" rx="4" fill="var(--tag-pine-bg)" stroke="var(--data-3)" stroke-width="1.2"/>
+                  <text x="611" y="400" text-anchor="middle" fill="var(--data-3)" font-family="Noto Sans TC, sans-serif" font-size="11.5" font-weight="700">人群行為領先財報</text>
+                  <text x="611" y="418" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="10.5">錢流向何處？熱鬧能多久？</text>
+
+                  <rect x="698" y="380" width="194" height="50" rx="4" fill="var(--tag-slate-bg)" stroke="var(--secondary)" stroke-width="1.2"/>
+                  <text x="795" y="400" text-anchor="middle" fill="var(--secondary)" font-family="Noto Sans TC, sans-serif" font-size="11.5" font-weight="700">文化品牌 × 土地資本</text>
+                  <text x="795" y="418" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="10.5">傳統轉譯溢價與城市造價邏輯</text>
+
+                  <!-- Dashed analytical link connecting street to skyline -->
+                  <path d="M611 212 C640 165, 690 135, 735 84" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="5 4"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="hotspot-tabs" role="tablist" aria-label="選擇街道觀察熱點">
+              <button type="button" class="hotspot-tab is-selected" data-hs="1" onclick="selectStreetHotspot(1)">
+                <span class="index-num">01</span> 便利商店
+              </button>
+              <button type="button" class="hotspot-tab" data-hs="2" onclick="selectStreetHotspot(2)">
+                <span class="index-num">02</span> 同街店鋪分化
+              </button>
+              <button type="button" class="hotspot-tab" data-hs="3" onclick="selectStreetHotspot(3)">
+                <span class="index-num">03</span> 年輕人與資金流
+              </button>
+              <button type="button" class="hotspot-tab" data-hs="4" onclick="selectStreetHotspot(4)">
+                <span class="index-num">04</span> 傳統產業品牌化
+              </button>
+              <button type="button" class="hotspot-tab" data-hs="5" onclick="selectStreetHotspot(5)">
+                <span class="index-num">05</span> 土地與資本天際線
+              </button>
+            </div>
+          </div>
+
+          <!-- Adjacent Spatial Contiguity Deep-Dive Panel -->
+          <aside class="aside-box" aria-live="polite" id="hotspot-detail-panel">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <span class="index-num" id="hs-detail-code">OBSERVATION NODE 01</span>
+              <span class="tag tag-slate" id="hs-detail-tag">人口結構 × 零售演進</span>
+            </div>
+            <h3 id="hs-detail-title" style="font-family: var(--font-headline); font-size: 1.375rem; margin: 0 0 var(--space-sm) 0;">
+              日本便利商店：高齡化社會如何改寫服務需求
+            </h3>
+            <p id="hs-detail-summary" style="margin: 0 0 var(--space-md) 0; color: var(--on-surface);">
+              走進日本便利商店，表面上只是買飯糰和咖啡，實際上卻是一座微縮的人口結構實驗室。
+            </p>
+
+            <div class="contrast-pair">
+              <div class="contrast-row">
+                <div class="zh-tag" style="margin-bottom: var(--space-xs);">觀光客看見的表象</div>
+                <div id="hs-detail-tourist" style="font-size: 0.9375rem;">商品陳列整齊、熱食多樣、24 小時營業很方便。</div>
+              </div>
+              <div class="contrast-row is-investor">
+                <div class="zh-tag" style="color: var(--secondary); margin-bottom: var(--space-xs);">投資人拆解的底層邏輯</div>
+                <div id="hs-detail-investor" style="font-size: 0.9375rem;">為因應獨居高齡人口增加，零售業將冷凍鮮食改為單人小份量、強化代收繳費與社區寄取件，從單純賣商品轉為高黏著度社區服務基礎設施。</div>
+              </div>
+              <div class="contrast-row is-question">
+                <div class="zh-tag" style="color: var(--tertiary); margin-bottom: var(--space-xs);">帶回市場的思考提問</div>
+                <div id="hs-detail-question" style="font-size: 0.9375rem; font-weight: 600;">在自己的生活圈與投資標的裡，高齡化與少子化正在催生哪些還沒反映在財報上的新服務？</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: GLOBAL CASE MAP & PATTERN EXPLORER DASHBOARD ==================== -->
+    <section class="reveal-section" aria-labelledby="sec2-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · PATTERN EXPLORER</span>
+          <span class="dossier-meta">GLOBAL CASES &amp; SIGNAL LAG</span>
+        </div>
+        <span class="zh-tag">模式資訊主頁｜空間尺度、觀察維度與財報滯後比較</span>
+      </div>
+
+      <h2 id="sec2-title" class="section-heading">三大實地場域的模式拆解與行為信號領先性</h2>
+      <p class="section-deck">
+        文章點出三種最具啟發性的旅行研究場域：日本便利商店、新加坡城市資本與文化品牌再生小鎮。透過全球地圖定位、結構雷達主頁與信號時序圖，比較它們背後的價值創造公式。
+      </p>
+
+      <!-- 2A: Vector Map + Archetype Pattern Matrix -->
+      <div class="split-layout" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card" style="padding: 0; overflow: hidden;">
+          <div style="padding: var(--space-md) var(--space-lg); border-bottom: var(--card-border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <div>
+              <div class="index-num">VECTOR FIELD MAP</div>
+              <h3 style="font-family: var(--font-headline); font-size: 1.1875rem; margin: var(--space-xs) 0 0 0;">跨國與地方田野觀察座標</h3>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-active" id="btn-map-asia" onclick="setMapScope('asia')" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;">亞太聚焦</button>
+              <button type="button" class="btn" id="btn-map-world" onclick="setMapScope('world')" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;">全球視野</button>
+            </div>
+          </div>
+
+          <div class="map-container" id="world-map-box">
+            <svg id="world-map-svg" class="map-svg" role="img" aria-label="全球實地調研場域向量地圖"></svg>
+          </div>
+
+          <div class="map-caption-bar">
+            <span>點擊地圖座標點切換下方場域詳解（已納入 50m 精度以呈現新加坡等微型城市國家）</span>
+            <span>Boundaries: Natural Earth (public domain)</span>
+          </div>
+        </div>
+
+        <!-- Chart.js Pattern Comparison Dashboard -->
+        <div class="figure-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <div class="index-num">PATTERN SCOREBOARD</div>
+              <h3 style="font-family: var(--font-headline); font-size: 1.1875rem; margin: var(--space-xs) 0 0 0;">場域商業邏輯結構光譜</h3>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btn-chart-radar" class="btn btn-active" onclick="setPatternChartType('radar')" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;">雷達對比</button>
+              <button type="button" id="btn-chart-bar" class="btn" onclick="setPatternChartType('bar')" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;">分組條圖</button>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="篩選觀察維度">
+            <button type="button" class="btn btn-active" data-filter="all" onclick="filterPatternSeries('all', this)" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;">三大場域全覽</button>
+            <button type="button" class="btn" data-filter="japan" onclick="filterPatternSeries('japan', this)" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;">日本便利商店</button>
+            <button type="button" class="btn" data-filter="singapore" onclick="filterPatternSeries('singapore', this)" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;">新加坡樞紐</button>
+            <button type="button" class="btn" data-filter="town" onclick="filterPatternSeries('town', this)" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;">品牌化小鎮</button>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="pattern-chart"></canvas>
+          </div>
+          <p style="margin: var(--space-sm) 0 0 0; font-size: 0.8125rem; color: var(--on-surface-variant);">
+            註：指標依文章〈旅行，是一場最容易被低估的投資〉五大結構面向轉譯為 1–10 分概念強度模型，協助對比各場域的主要價值引擎。
+          </p>
+        </div>
+      </div>
+
+      <!-- 2B: Behavioral Signal vs Financial Statement Lag Timeline Chart -->
+      <div class="figure-card">
+        <div class="split-layout">
+          <div>
+            <div class="index-num">LEADING INDICATOR CURVE</div>
+            <h3 style="font-family: var(--font-headline); font-size: 1.375rem; margin: var(--space-xs) 0 var(--space-sm) 0;">
+              「真正的趨勢，往往先出現在人群行為，才出現在財報裡」
+            </h3>
+            <p class="prose" style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              多數投資人習慣等季報、年報與本益比數據明朗才進場，但街頭實地觀察者早在「人群排隊結構改變」與「同街店家興衰分化」時，就已捕捉到需求轉向的領先信號。點擊右方階段按鈕，檢視各階段能觀察到的關鍵市場線索。
+            </p>
+            <div class="chart-wrap" style="min-height: 260px;">
+              <canvas id="signal-lag-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="aside-box">
+            <div class="index-num" style="margin-bottom: var(--space-sm);">STAGE INSPECTION · 點擊切換階段</div>
+            <div class="btn-row" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn btn-active" id="btn-stage-0" onclick="selectSignalStage(0)" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;">01 人群行為萌芽</button>
+              <button type="button" class="btn" id="btn-stage-1" onclick="selectSignalStage(1)" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;">02 同街分化浮現</button>
+              <button type="button" class="btn" id="btn-stage-2" onclick="selectSignalStage(2)" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;">03 商業模式擴散</button>
+              <button type="button" class="btn" id="btn-stage-3" onclick="selectSignalStage(3)" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;">04 財報與估值反映</button>
+            </div>
+            <div id="stage-detail-card" class="figure-card">
+              <div class="tag tag-pine" id="stage-badge">認知領先窗口：早期觀察者優勢</div>
+              <h4 id="stage-title" style="font-family: var(--font-headline); font-size: 1.1875rem; margin: var(--space-sm) 0;">
+                第 1 階段：消費習慣與年輕人選擇開始轉向
+              </h4>
+              <p id="stage-body" style="margin: 0 0 var(--space-sm) 0; font-size: 0.9375rem;">
+                此時財報數字幾乎毫無波瀾，但你在便利商店貨架、街頭市集或地方小鎮的體驗空間，已能看見人們正在把時間與金錢投向新的服務型態。
+              </p>
+              <div style="font-size: 0.875rem; color: var(--secondary); font-weight: 600;" id="stage-action">
+                觀察行動：記錄「誰在買、為什麼願意付費、是否具備重複購買剛性」。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: THREE BESPOKE DIORAMA VISUALS (DEEP INTERACTION) ==================== -->
+    <section class="reveal-section" aria-labelledby="sec3-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · FIELD DIORAMAS</span>
+          <span class="dossier-meta">DEEP ARCHITECTURAL &amp; ECONOMIC DISSECTION</span>
+        </div>
+        <span class="zh-tag">精美場域解剖圖｜點擊圖層深入互動分析</span>
+      </div>
+
+      <h2 id="sec3-title" class="section-heading">三大典型場域：解剖風景背後的價值創造公式</h2>
+      <p class="section-deck">
+        切換三個文章核心場域的解剖圖解，點擊圖中的結構圖層（01–03），拆解為什麼有些城市與小鎮能把限制轉化為長期競爭力。
+      </p>
+
+      <div class="figure-card">
+        <div class="btn-row" style="padding-bottom: var(--space-md); border-bottom: var(--card-border); margin-bottom: var(--space-lg);" role="tablist" aria-label="選擇場域解剖圖">
+          <button type="button" class="btn btn-active" id="tab-case-japan" onclick="selectCaseDiorama('japan')">
+            <span class="index-num" style="color: inherit;">CASE A</span> 日本｜便利商店與高齡社會
+          </button>
+          <button type="button" class="btn" id="tab-case-singapore" onclick="selectCaseDiorama('singapore')">
+            <span class="index-num" style="color: inherit;">CASE B</span> 新加坡｜有限土地與金融資本
+          </button>
+          <button type="button" class="btn" id="tab-case-town" onclick="selectCaseDiorama('town')">
+            <span class="index-num" style="color: inherit;">CASE C</span> 小鎮｜文化、觀光與品牌化
+          </button>
+        </div>
+
+        <div class="split-layout">
+          <!-- Interactive Bespoke Diorama SVG -->
+          <div class="svg-stage">
+            <svg id="diorama-svg" viewBox="0 0 640 420" role="img" aria-label="場域結構解剖互動插畫"></svg>
+          </div>
+
+          <!-- Interactive Layer Cards -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);" id="diorama-layers-panel">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparative Summary Matrix Table -->
+      <div class="figure-card" style="margin-top: var(--space-lg); padding: 0; overflow: hidden;">
+        <div style="padding: var(--space-md) var(--space-lg); border-bottom: var(--card-border);">
+          <div class="index-num">COMPARATIVE MATRIX</div>
+          <h3 style="font-family: var(--font-headline); font-size: 1.1875rem; margin: var(--space-xs) 0 0 0;">
+            不同研究標的帶來的認知映射：從旅行觀察對應投資視角
+          </h3>
+        </div>
+        <div class="briefing-table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>觀察場域</th>
+                <th>核心資源限制／背景</th>
+                <th>現場可見人群行為</th>
+                <th>投資決策映射</th>
+                <th>熱鬧永續性檢驗關鍵</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-japan" class="is-highlighted">
+                <td><strong>日本便利商店</strong></td>
+                <td>高齡化、少子化、單身家戶增加</td>
+                <td>小份量熟食採買、多元代收與社區寄取件</td>
+                <td>高頻剛性服務通路與人口結構紅利轉換</td>
+                <td>單店日均客單價與非商品服務黏著度</td>
+              </tr>
+              <tr id="row-singapore">
+                <td><strong>新加坡城市體系</strong></td>
+                <td>土地面積高度受限、缺乏腹地資源</td>
+                <td>跨國人才流動、高密度商辦與住宅分層</td>
+                <td>金融制度、不動產效率與國際資本吸引力</td>
+                <td>制度信任溢價與全球資本淨流入延續性</td>
+              </tr>
+              <tr id="row-town">
+                <td><strong>轉型文化小鎮</strong></td>
+                <td>傳統產業外移、原本沒沒無聞</td>
+                <td>工藝體驗、年輕創業者進駐、文化消費</td>
+                <td>無形文化資產的品牌化與溢價定價能力</td>
+                <td>扣除一次性打卡客後，回訪率與品牌輸出能力</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: INTERACTIVE SCENARIO CALCULATOR ==================== -->
+    <section class="reveal-section" aria-labelledby="sec4-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · SCENARIO CALCULATOR</span>
+          <span class="dossier-meta">COGNITION ROI &amp; OPPORTUNITY COST MODEL</span>
+        </div>
+        <span class="zh-tag">互動式情境計算機｜測試旅行配置與認知回報</span>
+      </div>
+
+      <h2 id="sec4-title" class="section-heading">旅行投資情境計算機：你的旅費換來了風景，還是認知？</h2>
+      <p class="section-deck">
+        文章提醒：「旅行真正昂貴的地方，從來不是機票和住宿，而是你花了錢、花了時間，最後卻什麼都沒看見。」調整下方參數或套用經典情境，即時試算旅行的「有效認知投資率」與長期複利差距。
+      </p>
+
+      <div class="figure-card card-wrapper">
+        <!-- Presets -->
+        <div style="margin-bottom: var(--space-lg); padding-bottom: var(--space-md); border-bottom: var(--card-border);">
+          <div class="zh-tag" style="margin-bottom: var(--space-sm);">快速載入測試情境（基準參考參數）：</div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="applyCalcPreset('tourist')">走馬看花拍照團</button>
+            <button type="button" class="btn btn-gold" onclick="applyCalcPreset('japan')">日本零售與高齡觀察行</button>
+            <button type="button" class="btn" onclick="applyCalcPreset('singapore')">新加坡資本與地產考察</button>
+            <button type="button" class="btn" onclick="applyCalcPreset('town')">地方小鎮文化品牌田野</button>
+          </div>
+        </div>
+
+        <div class="equal-split">
+          <!-- Inputs Column -->
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="input-days">
+                <span>旅行天數（天）</span>
+                <span class="field-hint">建議 3–14 天</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="slider-days" min="2" max="14" step="1" value="6" oninput="syncDaysFromSlider(this.value)">
+                <input type="number" id="input-days" class="input-box" min="2" max="14" step="1" value="6" oninput="syncDaysFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-budget">
+                <span>機票、住宿與基礎花費（新台幣元）</span>
+                <span class="field-hint">顯性現金支出</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="slider-budget" min="15000" max="150000" step="5000" value="45000" oninput="syncBudgetFromSlider(this.value)">
+                <input type="number" id="input-budget" class="input-box" min="15000" max="150000" step="1000" value="45000" oninput="syncBudgetFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-obs-hours">
+                <span>每日「主動市場觀察」時數（小時／天）</span>
+                <span class="field-hint">觀察店鋪、客流、消費動線</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="slider-obs-hours" min="0" max="6" step="0.5" value="2.5" oninput="syncObsFromSlider(this.value)">
+                <input type="number" id="input-obs-hours" class="input-box" min="0" max="6" step="0.5" value="2.5" oninput="syncObsFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="select-depth">觀察切入維度</label>
+              <select id="select-depth" class="select-box" onchange="updateCalculator()">
+                <option value="1">純觀光消費（拍照、知名美食、購物）</option>
+                <option value="1.8" selected>街區商業對比（觀察同街興衰與客群差異）</option>
+                <option value="2.5">跨國產業與資本結構（結合人口、土地與商業模式）</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="select-review">旅後研究與決策覆盤習慣</label>
+              <select id="select-review" class="select-box" onchange="updateCalculator()">
+                <option value="0.5">無整理（回國即忘，只留相簿）</option>
+                <option value="1.2" selected>重點筆記（記錄 3–5 個商業現象）</option>
+                <option value="1.75">深度研究映射（對照產業趨勢、重新評估自身工作與投資）</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Outputs Column (Immediately Visible!) -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="kpi-grid">
+              <div class="kpi-tile is-highlight" id="tile-cognition-rate">
+                <div class="index-num">EFFECTIVE COGNITION ROI</div>
+                <div class="kpi-val" id="out-cognition-rate">68%</div>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);" id="out-cognition-label">研究型旅行：高認知轉換效率</div>
+              </div>
+
+              <div class="kpi-tile is-alert" id="tile-blind-cost">
+                <div class="index-num">UNSEEN OPPORTUNITY LOSS</div>
+                <div class="kpi-val" id="out-blind-cost">NT$ 14,400</div>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">未轉化為見識的隱性空轉成本</div>
+              </div>
+
+              <div class="kpi-tile">
+                <div class="index-num">ACTIVE FIELD HOURS</div>
+                <div class="kpi-val" id="out-active-hours">15.0 小時</div>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);" id="out-insight-count">預估可提煉 7 項商業假設</div>
+              </div>
+
+              <div class="kpi-tile">
+                <div class="index-num">COST PER INSIGHT</div>
+                <div class="kpi-val" id="out-cost-per-insight">NT$ 6,429</div>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">平均每項有效市場洞察成本</div>
+              </div>
+            </div>
+
+            <div class="aside-box" style="padding: var(--space-md);">
+              <div class="index-num" style="margin-bottom: var(--space-xs);">12-MONTH COGNITION COMPOUNDING MODEL</div>
+              <div style="font-size: 0.875rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+                當認知改變，做決策的方式也會改變（模擬未來 12 個月決策判斷力累積曲線）
+              </div>
+              <div class="chart-wrap" style="min-height: 210px;">
+                <canvas id="calc-chart"></canvas>
+              </div>
+            </div>
+
+            <div id="calc-diagnosis" class="contrast-row is-investor" style="margin: 0;">
+              <strong>情境診斷：</strong>目前設定已跨過「表象旅遊」門檻。若能將每日主動觀察提高至 3 小時並搭配旅後覆盤，能更顯著降低「花了錢卻什麼都沒看見」的損耗。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: FIELD OBSERVATION TRACKER (PERSISTED) ==================== -->
+    <section class="reveal-section" aria-labelledby="sec5-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · FIELD TRACKER</span>
+          <span class="dossier-meta">RESEARCH CHECKLIST &amp; OBSERVATION LOG</span>
+        </div>
+        <span class="zh-tag">互動式追蹤工具｜檢核表與實地觀察筆記（自動儲存）</span>
+      </div>
+
+      <h2 id="sec5-title" class="section-heading">把下一趟旅行變成自己的研究：田野觀察追蹤器</h2>
+      <p class="section-deck">
+        別讓靈感停在街頭。使用左側「五大核心觀察檢核」訓練眼睛，並在右側寫下你真實觀察到的城市現象與商業假設——你的進度與紀錄會自動保存，並可匯出為 CSV 研究檔。
+      </p>
+
+      <div class="equal-split">
+        <!-- Checklist Tracker -->
+        <div class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-sm);">
+            <div>
+              <div class="index-num">FIVE-QUESTION DISCIPLINE</div>
+              <h3 style="font-family: var(--font-headline); font-size: 1.25rem; margin: var(--space-xs) 0 0 0;">行前與旅途五問實踐進度</h3>
+            </div>
+            <span class="num-cell" id="checklist-progress-text" style="color: var(--positive);">0 / 5 已完成</span>
+          </div>
+
+          <div class="progress-track" style="margin-bottom: var(--space-lg);">
+            <div class="progress-fill" id="checklist-progress-bar" style="width: 0%;"></div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);" id="checklist-container">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Personal Field Log Tracker -->
+        <div class="figure-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <div class="index-num">FIELD NOTEBOOK</div>
+              <h3 style="font-family: var(--font-headline); font-size: 1.25rem; margin: var(--space-xs) 0 0 0;">我的城市商業觀察紀錄</h3>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btn-export-csv" onclick="exportLogsCsv()" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;">
+                <i data-lucide="download" width="14" height="14" aria-hidden="true"></i>
+                匯出 CSV
+              </button>
+              <button type="button" class="btn" id="btn-reset-tracker" onclick="handleResetTracker(this)" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;">
+                清除重設
+              </button>
+            </div>
+          </div>
+
+          <form onsubmit="addFieldLog(event)" style="display: flex; flex-direction: column; gap: var(--space-sm); padding-bottom: var(--space-md); border-bottom: var(--card-border); margin-bottom: var(--space-md);">
+            <div class="equal-split" style="gap: var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="log-city">城市／街區</label>
+                <input type="text" id="log-city" class="input-box" placeholder="例如：東京高圓寺、新加坡牛車水">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="log-sustainability">熱鬧永續度評估</label>
+                <select id="log-sustainability" class="select-box">
+                  <option value="5">5 分｜高黏著剛性需求（長期結構支撐）</option>
+                  <option value="4" selected>4 分｜具品牌護城河與回訪潛力</option>
+                  <option value="3">3 分｜觀察中（需追蹤租金與複購率）</option>
+                  <option value="2">2 分｜短期話題帶動（續航力存疑）</option>
+                  <option value="1">1 分｜一次性打卡熱潮（高泡沫風險）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="log-phenomenon">人群行為與表象觀察</label>
+              <input type="text" id="log-phenomenon" class="input-box" placeholder="你看見消費者買什麼、年輕人在追求什麼？">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="log-hypothesis">商業模式推論與投資啟發</label>
+              <textarea id="log-hypothesis" class="textarea-box" placeholder="這條街的錢流向哪裡？背後反映什麼產業機會或自身工作啟發？"></textarea>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span id="log-feedback" class="inline-feedback" aria-live="polite"></span>
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="plus" width="16" height="16" aria-hidden="true"></i>
+                新增田野觀察筆記
+              </button>
+            </div>
+          </form>
+
+          <!-- Filter + Logs Feed -->
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <span class="zh-tag" id="log-count-label">目前共 0 筆觀察紀錄</span>
+            <select id="log-filter" class="select-box" style="width: auto; min-height: 36px; padding-top: 4px; padding-bottom: 4px;" onchange="renderFieldLogs()" aria-label="依永續度篩選筆記">
+              <option value="all">顯示全部紀錄</option>
+              <option value="high">僅看高永續潛力（4–5 分）</option>
+              <option value="watch">僅看短期熱鬧警示（1–3 分）</option>
+            </select>
+          </div>
+
+          <div id="logs-container" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <!-- Empty state or populated entries -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SYNTHESIS & SOURCES ==================== -->
+    <footer class="reveal-section">
+      <div class="pull-quote">
+        <blockquote>
+          「當別人只看到風景，你已經開始思考風景背後的商業模式；當別人只看到熱鬧，你已經開始觀察熱鬧能持續多久。市場永遠不缺機會，真正稀缺的，是看得懂機會的人。」
+        </blockquote>
+        <div class="dossier-meta">KEY TAKEAWAY · 認知改變，決策隨之改變</div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); font-size: 0.875rem; color: var(--on-surface-variant);">
+        <div>
+          <strong>資料與概念來源：</strong>內容核心論點與案例架構整理自〈旅行，是一場最容易被低估的投資〉。
+        </div>
+        <div>
+          <strong>地理圖資聲明：</strong>全球向量邊界採用 Natural Earth 50m 公眾領域資料集（world-atlas@2.0.2）。
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ==================== DATA & CONTENT MODELS ==================== */
+    const HOTSPOTS = {
+      1: {
+        code: `OBSERVATION NODE 01`,
+        tag: `人口結構 × 零售演進`,
+        title: `日本便利商店：高齡化社會如何改寫服務需求`,
+        summary: `走進日本便利商店，表面上只是買飯糰和咖啡，實際上卻是一座微縮的人口結構實驗室。`,
+        tourist: `商品陳列整齊、熱食選擇豐富、24 小時營業很方便，買完就前往下一個景點。`,
+        investor: `高齡獨居與雙薪家庭增加，驅動門市將冷凍與熟食改為單人小份量，並整合代收、宅急便與社區照顧節點——零售空間從單純貨架演變為高黏著度生活基礎設施。`,
+        question: `在自己的投資領域或工作中，哪些「人口結構變化」正悄悄改變消費者的日常剛性需求？`
+      },
+      2: {
+        code: `OBSERVATION NODE 02`,
+        tag: `微觀競爭 × 坪效分化`,
+        title: `同一條街的命運分岔：門庭若市 vs. 租金壓力`,
+        summary: `同樣的人流、同樣的街廓條件，為什麼相鄰店面能創造完全不同的現金流表現？`,
+        tourist: `左邊這家排隊人好多一定很好吃，跟著排隊打卡；右邊那家空蕩蕩的直接略過。`,
+        investor: `排隊背後反映的是產品定位精準度、翻桌／迴轉率與回購結構；乏人問津則往往源於同質化競爭或未能對準核心客群需求，導致毛利無法覆蓋固定租金。`,
+        question: `當我評估一間企業或店面時，能否分辨它的人潮是來自一次性促銷，還是結構性的競爭優勢？`
+      },
+      3: {
+        code: `OBSERVATION NODE 03`,
+        tag: `行為信號 × 資金流向`,
+        title: `年輕人正在追求什麼？錢流向哪裡？`,
+        summary: `真正的趨勢，往往不是先出現在企業財報裡，而是先出現在街頭人群的行為與選擇裡。`,
+        tourist: `覺得街頭市集很有趣、年輕人穿得很潮，拍張照發限時動態就離開。`,
+        investor: `觀察年輕世代願意為「體驗、價值認同還是效率」付費，能比本益比數據更早一步看穿未來三到五年的消費重心移轉方向。`,
+        question: `近期我觀察到的新興消費現象裡，哪一項已經開始出現跨城市擴散的趨勢？`
+      },
+      4: {
+        code: `OBSERVATION NODE 04`,
+        tag: `文化轉譯 × 品牌溢價`,
+        title: `沒沒無聞的小鎮與傳統產業，如何變身國際品牌`,
+        summary: `有些地方擁有相似的資源卻發展停滯，有些小鎮卻能透過文化、觀光與品牌結合創造全新經濟價值。`,
+        tourist: `買了一件可愛的地方文創小物當紀念品，覺得這個小鎮很有特色。`,
+        investor: `關鍵不在資源本身，而在「敘事能力 × 產品標準化 × 體驗設計」。品牌化能把原本靠削價競爭的傳統產物，拉升為具備文化護城河與高毛利的新品類。`,
+        question: `我所處的行業或關注的企業，是否仍停留在「賣原料／賣工時」，而缺少品牌與文化轉譯？`
+      },
+      5: {
+        code: `OBSERVATION NODE 05`,
+        tag: `空間約束 × 資本槓桿`,
+        title: `從街道拉升到天際線：城市如何配置土地與資本`,
+        summary: `走進新加坡等土地極度有限的城市，你看到的建築高度與金融中心，其實是資源受限下的精算結果。`,
+        tourist: `高樓大廈好壯觀、都市規劃很整潔、機場與捷運很有效率。`,
+        investor: `土地有限迫使城市放棄低效空間利用，轉向金融服務、精密不動產信託與國際資本樞紐——透過法制信任與資本流動效率，突破實體面積的天花板。`,
+        question: `當企業或個人面臨資源（時間、資金、空間）受限時，如何像高效率城市一樣提升單位產出槓桿？`
+      }
+    };
+
+    const CASES = {
+      japan: {
+        name: `日本便利商店`,
+        coords: [139.6917, 35.6895],
+        tag: `高齡化與服務重塑`,
+        scores: [9.5, 6.0, 7.5, 9.0, 8.8],
+        layers: [
+          {
+            id: 1,
+            code: `LAYER 01`,
+            title: `單人小份量與鮮食貨架重構`,
+            desc: `針對高齡獨居與小家庭，將大包裝食材轉為即食、低鹽與單人分量，拉高高毛利鮮食佔比與庫存周轉率。`
+          },
+          {
+            id: 2,
+            code: `LAYER 02`,
+            title: `非現金與社區多元服務櫃檯`,
+            desc: `整合水電繳費、物流取寄、票券與高齡友善動線，讓消費者「每天必須進店」，把流量轉換成複合式收入。`
+          },
+          {
+            id: 3,
+            code: `LAYER 03`,
+            title: `超越零售的社會基礎設施`,
+            desc: `在人口老化社區扮演照護與防災補給站，證明企業若能解決人口結構痛點，就能建立難以取代的長期護城河。`
+          }
+        ]
+      },
+      singapore: {
+        name: `新加坡城市樞紐`,
+        coords: [103.8198, 1.3521],
+        tag: `有限土地 × 國際資本`,
+        scores: [5.5, 9.6, 8.0, 7.2, 9.2],
+        layers: [
+          {
+            id: 1,
+            code: `LAYER 01`,
+            title: `高效立體交通與商業土地配置`,
+            desc: `因土地稀缺，城市將住宅、商辦與交通樞紐高度立體整合，讓每一平方公尺土地創造最高經濟密度。`
+          },
+          {
+            id: 2,
+            code: `LAYER 02`,
+            title: `金融制度與國際資本入口`,
+            desc: `透過透明法制與穩定政策吸引跨國企業設立總部，使城市價值從「本地內需」躍升為「區域資本調度中心」。`
+          },
+          {
+            id: 3,
+            code: `LAYER 03`,
+            title: `不動產與高附加價值服務槓桿`,
+            desc: `結合房地產資產證券化與金融服務，突破自然資源與腹地限制，展現「制度與認知」如何替土地創造溢價。`
+          }
+        ]
+      },
+      town: {
+        name: `文化品牌再生小鎮`,
+        coords: [121.5654, 25.0330],
+        tag: `文化 × 觀光 × 品牌`,
+        scores: [6.5, 5.0, 9.5, 8.4, 6.8],
+        layers: [
+          {
+            id: 1,
+            code: `LAYER 01`,
+            title: `地方傳統工藝與歷史脈絡盤點`,
+            desc: `原本沒沒無聞的小鎮，往往藏有被低估的手藝、農產或歷史故事——這是無法被大型連鎖業複製的差異化起點。`
+          },
+          {
+            id: 2,
+            code: `LAYER 02`,
+            title: `體驗空間策展與觀光動線設計`,
+            desc: `將單純「賣特產」升級為「文化體驗與生活風格提案」，讓旅客願意停留更久並提升整體街區消費深度。`
+          },
+          {
+            id: 3,
+            code: `LAYER 03`,
+            title: `熱鬧永續度檢驗：品牌化 vs. 一次性打卡`,
+            desc: `真正成功的小鎮能把觀光流量沉澱為自有品牌回購與青年返鄉創業動力；反之若只剩跟風拍照，熱潮很快消退。`
+          }
+        ]
+      }
+    };
+
+    const SIGNAL_STAGES = [
+      {
+        badge: `認知領先窗口：早期觀察者優勢`,
+        title: `第 1 階段：消費習慣與年輕人選擇開始轉向`,
+        body: `此時企業財報與本益比幾乎毫無波瀾，但你在街頭便利商店、市集或地方小鎮的體驗空間，已能看見人群正把時間與金錢投向新的服務型態。`,
+        action: `觀察行動：記錄「誰在買、為什麼願意付費、背後反映什麼人口或生活需求」。`
+      },
+      {
+        badge: `微觀分化期：同條街的勝負分岔`,
+        title: `第 2 階段：同街店鋪興衰分化，市場驗證商業模式`,
+        body: `相似地段與資源條件下，具備精準商業模式的店家開始大排長龍，缺乏調整能力的同業則陷入租金壓力——這正是商業模式優劣的現場壓力測試。`,
+        action: `觀察行動：比較門庭若市與冷清店面的定價、動線、客群年齡與回頭率差異。`
+      },
+      {
+        badge: `跨區擴散期：品牌與組織複製成形`,
+        title: `第 3 階段：地方經驗跨城複製，產業輪廓清晰`,
+        body: `成功的商店形式、品牌敘事或城市服務邏輯開始跨城市擴張，媒體與旅遊熱度升高；此時必須開始嚴格檢驗「這份熱鬧能持續多久」。`,
+        action: `觀察行動：區分「短期打卡泡沫」與「具備護城河的結構性需求」。`
+      },
+      {
+        badge: `落後確認期：財報揭露與市場共識`,
+        title: `第 4 階段：營收與獲利寫進財報，本益比全面反映`,
+        body: `等到所有數據都整齊呈現在季報與分析師報告裡，最初的認知紅利早已大幅收斂——市場永遠不缺機會，但價格早已反映共識。`,
+        action: `認知反思：下一次出發旅行前，先把眼睛切換成研究模式，搶在財報之前看見世界。`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      {
+        id: `chk-1`,
+        title: `同街店鋪對比觀察`,
+        desc: `在同一條街找出「大排長龍」與「門可羅雀」各一間店，寫下兩者在客群與商業模式上的本質差異。`
+      },
+      {
+        id: `chk-2`,
+        title: `追蹤年輕人與現金流向`,
+        desc: `觀察當地年輕族群聚集在哪些場域，並釐清他們把時間與金錢花在哪些體驗或服務上。`
+      },
+      {
+        id: `chk-3`,
+        title: `人口與空間限制拆解`,
+        desc: `走進當地便利商店或交通商業樞紐，辨識一個受「高齡化」或「土地受限」驅動的商業創新設計。`
+      },
+      {
+        id: `chk-4`,
+        title: `傳統產業品牌化檢驗`,
+        desc: `尋找一項結合文化、觀光與品牌的老字號或小鎮產業，分析它如何跳脫低價競爭創造新經濟價值。`
+      },
+      {
+        id: `chk-5`,
+        title: `熱鬧永續度壓力測試`,
+        desc: `面對一個爆紅景點或排隊商圈，冷靜評估扣除一次性觀光客後，這份熱鬧三年後能否持續。`
+      }
+    ];
+
+    /* ==================== STATE ==================== */
+    let currentHotspot = 1;
+    let currentCase = 'japan';
+    let currentDioramaLayer = 1;
+    let currentMapScope = 'asia';
+    let currentPatternChartType = 'radar';
+    let currentPatternFilter = 'all';
+    let patternChartInstance = null;
+    let signalChartInstance = null;
+    let calcChartInstance = null;
+    let worldTopoCache = null;
+
+    let appState = {
+      checklist: {},
+      logs: [],
+      calc: {
+        days: 6,
+        budget: 45000,
+        obsHours: 2.5,
+        depth: `1.8`,
+        review: `1.2`
+      }
+    };
+
+    /* ==================== CSS TOKEN READER ==================== */
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* ==================== SECTION 1: STREET LENS ==================== */
+    function setStreetLens(mode) {
+      const btnTourist = document.getElementById('btn-lens-tourist');
+      const btnInvestor = document.getElementById('btn-lens-investor');
+      const ovTourist = document.getElementById('tourist-overlay');
+      const ovInvestor = document.getElementById('investor-overlay');
+      const tag = document.getElementById('lens-status-tag');
+
+      if (!btnTourist || !btnInvestor || !ovTourist || !ovInvestor || !tag) return;
+
+      if (mode === 'tourist') {
+        btnTourist.classList.add('btn-active');
+        btnInvestor.classList.remove('btn-active');
+        ovTourist.classList.remove('is-hidden');
+        ovInvestor.classList.add('is-hidden');
+        tag.textContent = `目前模式：觀光客視角（僅見表象風景與打卡熱鬧）`;
+        tag.className = `tag`;
+      } else {
+        btnInvestor.classList.add('btn-active');
+        btnTourist.classList.remove('btn-active');
+        ovInvestor.classList.remove('is-hidden');
+        ovTourist.classList.add('is-hidden');
+        tag.textContent = `目前模式：透視商業模式、資金流向與熱鬧永續度`;
+        tag.className = `tag tag-slate`;
+      }
+    }
+
+    function handleHotspotKey(event, id) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectStreetHotspot(id);
+      }
+    }
+
+    function selectStreetHotspot(id) {
+      currentHotspot = id;
+      const data = HOTSPOTS[id];
+      if (!data) return;
+
+      for (let i = 1; i <= 5; i++) {
+        const hs = document.getElementById(`hs-${i}`);
+        if (hs) hs.classList.toggle('is-selected', i === id);
+      }
+      document.querySelectorAll('.hotspot-tab').forEach(btn => {
+        btn.classList.toggle('is-selected', Number(btn.dataset.hs) === id);
+      });
+
+      const codeEl = document.getElementById('hs-detail-code');
+      const tagEl = document.getElementById('hs-detail-tag');
+      const titleEl = document.getElementById('hs-detail-title');
+      const sumEl = document.getElementById('hs-detail-summary');
+      const tourEl = document.getElementById('hs-detail-tourist');
+      const invEl = document.getElementById('hs-detail-investor');
+      const qEl = document.getElementById('hs-detail-question');
+
+      if (codeEl) codeEl.textContent = data.code;
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (sumEl) sumEl.textContent = data.summary;
+      if (tourEl) tourEl.textContent = data.tourist;
+      if (invEl) invEl.textContent = data.investor;
+      if (qEl) qEl.textContent = data.question;
+    }
+
+    /* ==================== SECTION 2: VECTOR MAP & DASHBOARD CHARTS ==================== */
+    function renderWorldMap() {
+      const svgEl = document.getElementById('world-map-svg');
+      if (!svgEl || typeof d3 === 'undefined') return;
+
+      const width = 680;
+      const height = 400;
+      const svg = d3.select(svgEl);
+      svg.attr('viewBox', `0 0 ${width} ${height}`);
+      svg.selectAll('*').remove();
+
+      const projection = d3.geoNaturalEarth1();
+      if (currentMapScope === 'asia') {
+        projection.center([116, 20]).scale(540).translate([width * 0.52, height * 0.56]);
+      } else {
+        projection.center([20, 15]).scale(130).translate([width * 0.5, height * 0.53]);
+      }
+
+      const path = d3.geoPath(projection);
+
+      // Subtle cartographic graticule
+      svg.append('path')
+        .datum(d3.geoGraticule10())
+        .attr('d', path)
+        .attr('fill', 'none')
+        .attr('stroke', getToken('--outline-variant'))
+        .attr('stroke-width', 0.5)
+        .attr('stroke-dasharray', '2 2');
+
+      if (worldTopoCache && typeof topojson !== 'undefined') {
+        const countries = topojson.feature(worldTopoCache, worldTopoCache.objects.countries);
+        const focusNames = new Set(['Japan', 'Singapore', 'Taiwan']);
+
+        svg.append('g')
+          .selectAll('path')
+          .data(countries.features)
+          .join('path')
+          .attr('d', path)
+          .attr('class', d => {
+            const nm = d.properties && d.properties.name ? d.properties.name : '';
+            return focusNames.has(nm) ? 'country-shape is-focus' : 'country-shape';
+          });
+      } else {
+        // Immediate editorial fallback grid message while TopoJSON loads or if offline
+        svg.append('text')
+          .attr('x', width / 2)
+          .attr('y', 28)
+          .attr('text-anchor', 'middle')
+          .attr('fill', getToken('--on-surface-variant'))
+          .attr('font-size', 12)
+          .text('全球座標框架已就緒（連接圖資中）');
+      }
+
+      // Route connecting the 3 field hubs
+      const hubKeys = ['japan', 'town', 'singapore'];
+      const hubPts = hubKeys.map(k => {
+        const pt = projection(CASES[k].coords);
+        return pt ? { key: k, x: pt[0], y: pt[1], info: CASES[k] } : null;
+      }).filter(Boolean);
+
+      if (hubPts.length >= 2) {
+        const lineGen = d3.line().x(d => d.x).y(d => d.y).curve(d3.curveCatmullRom.alpha(0.5));
+        svg.append('path')
+          .datum(hubPts)
+          .attr('d', lineGen)
+          .attr('fill', 'none')
+          .attr('stroke', getToken('--secondary'))
+          .attr('stroke-width', 1.8)
+          .attr('stroke-dasharray', '5 4');
+      }
+
+      hubPts.forEach(h => {
+        const isSel = h.key === currentCase;
+        const g = svg.append('g')
+          .attr('class', 'map-hub')
+          .attr('tabindex', '0')
+          .attr('role', 'button')
+          .attr('aria-label', `${h.info.name}：${h.info.tag}`)
+          .on('click', () => {
+            selectCaseDiorama(h.key);
+            renderWorldMap();
+          })
+          .on('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              selectCaseDiorama(h.key);
+              renderWorldMap();
+            }
+          });
+
+        if (isSel) {
+          g.append('circle')
+            .attr('cx', h.x)
+            .attr('cy', h.y)
+            .attr('r', 17)
+            .attr('fill', getToken('--primary-container'))
+            .attr('fill-opacity', 0.35)
+            .attr('stroke', getToken('--tertiary'))
+            .attr('stroke-width', 1.5);
+        }
+
+        g.append('circle')
+          .attr('class', 'map-hub-dot')
+          .attr('cx', h.x)
+          .attr('cy', h.y)
+          .attr('r', isSel ? 8 : 6)
+          .attr('fill', isSel ? getToken('--primary-container') : getToken('--secondary'))
+          .attr('stroke', getToken('--outline'))
+          .attr('stroke-width', 1.8);
+
+        const labelX = h.key === 'town' ? h.x - 14 : h.x + 14;
+        const anchor = h.key === 'town' ? 'end' : 'start';
+
+        g.append('rect')
+          .attr('x', anchor === 'start' ? labelX - 4 : labelX - 116)
+          .attr('y', h.y - 13)
+          .attr('width', 120)
+          .attr('height', 24)
+          .attr('rx', 3)
+          .attr('fill', getToken('--surface-container-low'))
+          .attr('stroke', isSel ? getToken('--outline') : getToken('--outline-variant'))
+          .attr('stroke-width', isSel ? 1.5 : 1);
+
+        g.append('text')
+          .attr('x', anchor === 'start' ? labelX + 4 : labelX - 108)
+          .attr('y', h.y + 3)
+          .attr('fill', getToken('--on-surface'))
+          .attr('font-family', 'Noto Sans TC, sans-serif')
+          .attr('font-size', 11.5)
+          .attr('font-weight', 700)
+          .text(h.info.name);
+      });
+    }
+
+    function setMapScope(scope) {
+      currentMapScope = scope;
+      const bAsia = document.getElementById('btn-map-asia');
+      const bWorld = document.getElementById('btn-map-world');
+      if (bAsia) bAsia.classList.toggle('btn-active', scope === 'asia');
+      if (bWorld) bWorld.classList.toggle('btn-active', scope === 'world');
+      renderWorldMap();
+    }
+
+    function loadWorldAtlas() {
+      fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')
+        .then(r => {
+          if (!r.ok) throw new Error('Map network error');
+          return r.json();
+        })
+        .then(topo => {
+          worldTopoCache = topo;
+          renderWorldMap();
+        })
+        .catch(() => {
+          renderWorldMap();
+        });
+    }
+
+    function renderPatternChart() {
+      const canvas = document.getElementById('pattern-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (patternChartInstance) patternChartInstance.destroy();
+
+      const labels = [
+        `人口結構驅動`,
+        `空間土地槓桿`,
+        `文化品牌溢價`,
+        `行為領先財報窗`,
+        `熱鬧永續性門檻`
+      ];
+
+      const allDatasets = [
+        {
+          key: 'japan',
+          label: `日本便利商店（高齡服務）`,
+          data: CASES.japan.scores,
+          borderColor: getToken('--data-1'),
+          backgroundColor: getToken('--data-1-fill'),
+          borderWidth: 2
+        },
+        {
+          key: 'singapore',
+          label: `新加坡樞紐（土地與資本）`,
+          data: CASES.singapore.scores,
+          borderColor: getToken('--data-2'),
+          backgroundColor: getToken('--data-2-fill'),
+          borderWidth: 2
+        },
+        {
+          key: 'town',
+          label: `文化品牌小鎮（地方再生）`,
+          data: CASES.town.scores,
+          borderColor: getToken('--data-3'),
+          backgroundColor: getToken('--data-3-fill'),
+          borderWidth: 2
+        }
+      ];
+
+      const filtered = currentPatternFilter === 'all'
+        ? allDatasets
+        : allDatasets.filter(d => d.key === currentPatternFilter);
+
+      patternChartInstance = new Chart(canvas, {
+        type: currentPatternChartType,
+        data: { labels, datasets: filtered },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: getToken('--on-surface'),
+                font: { family: 'Noto Sans TC, sans-serif', size: 12 }
+              }
+            }
+          },
+          scales: currentPatternChartType === 'radar' ? {
+            r: {
+              min: 0,
+              max: 10,
+              ticks: { stepSize: 2, color: getToken('--on-surface-variant'), backdropColor: 'transparent' },
+              grid: { color: getToken('--outline-variant') },
+              pointLabels: { color: getToken('--on-surface'), font: { family: 'Noto Sans TC, sans-serif', size: 12, weight: '600' } }
+            }
+          } : {
+            y: {
+              min: 0,
+              max: 10,
+              grid: { color: getToken('--outline-variant') },
+              ticks: { color: getToken('--on-surface-variant') }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: getToken('--on-surface'), font: { family: 'Noto Sans TC, sans-serif', size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function setPatternChartType(type) {
+      currentPatternChartType = type;
+      const bRadar = document.getElementById('btn-chart-radar');
+      const bBar = document.getElementById('btn-chart-bar');
+      if (bRadar) bRadar.classList.toggle('btn-active', type === 'radar');
+      if (bBar) bBar.classList.toggle('btn-active', type === 'bar');
+      renderPatternChart();
+    }
+
+    function filterPatternSeries(key, btn) {
+      currentPatternFilter = key;
+      document.querySelectorAll('[data-filter]').forEach(el => el.classList.remove('btn-active'));
+      if (btn) btn.classList.add('btn-active');
+      renderPatternChart();
+    }
+
+    function renderSignalLagChart() {
+      const canvas = document.getElementById('signal-lag-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (signalChartInstance) signalChartInstance.destroy();
+
+      signalChartInstance = new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels: [`01 人群行為萌芽`, `02 同街分化浮現`, `03 商業模式擴散`, `04 財報與估值反映`],
+          datasets: [
+            {
+              label: `街頭人群行為可見度（實地旅行者）`,
+              data: [35, 72, 92, 98],
+              borderColor: getToken('--data-1'),
+              backgroundColor: getToken('--data-1-area'),
+              fill: true,
+              tension: 0.3,
+              borderWidth: 2.5,
+              pointRadius: 5
+            },
+            {
+              label: `財務報表揭露完整度（純財報研究者）`,
+              data: [5, 18, 55, 95],
+              borderColor: getToken('--data-2'),
+              backgroundColor: getToken('--data-2-area'),
+              fill: true,
+              tension: 0.3,
+              borderWidth: 2.5,
+              borderDash: [6, 4],
+              pointRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: getToken('--on-surface'), font: { family: 'Noto Sans TC, sans-serif', size: 12 } }
+            }
+          },
+          scales: {
+            y: {
+              min: 0,
+              max: 100,
+              title: { display: true, text: `趨勢訊號顯著度 (%)`, color: getToken('--on-surface-variant') },
+              grid: { color: getToken('--outline-variant') }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: getToken('--on-surface'), font: { family: 'Noto Sans TC, sans-serif', size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function selectSignalStage(idx) {
+      const stage = SIGNAL_STAGES[idx];
+      if (!stage) return;
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById(`btn-stage-${i}`);
+        if (b) b.classList.toggle('btn-active', i === idx);
+      }
+      const badge = document.getElementById('stage-badge');
+      const title = document.getElementById('stage-title');
+      const body = document.getElementById('stage-body');
+      const act = document.getElementById('stage-action');
+      if (badge) badge.textContent = stage.badge;
+      if (title) title.textContent = stage.title;
+      if (body) body.textContent = stage.body;
+      if (act) act.textContent = stage.action;
+    }
+
+    /* ==================== SECTION 3: BESPOKE INTERACTIVE DIORAMAS ==================== */
+    function getDioramaMarkup(caseKey, activeLayer) {
+      const hl = (layerId) => layerId === activeLayer ? `var(--primary-container)` : `var(--surface-container-low)`;
+      const strokeHl = (layerId) => layerId === activeLayer ? `var(--outline)` : `var(--outline-variant)`;
+      const strokeW = (layerId) => layerId === activeLayer ? `2.5` : `1.5`;
+
+      if (caseKey === 'japan') {
+        return `
+          <rect x="0" y="0" width="640" height="420" fill="var(--background)"/>
+          <text x="28" y="34" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">CASE A // JAPAN CONVENIENCE STORE CROSS-SECTION</text>
+          <text x="28" y="56" fill="var(--on-surface)" font-family="Noto Serif TC, serif" font-size="18" font-weight="700">日本便利商店：高齡化服務結構剖面圖</text>
+
+          <!-- Isometric Floor Base -->
+          <polygon points="80,320 320,390 560,320 320,250" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+
+          <!-- Layer 1: Small-portion Fresh Food Shelf -->
+          <g style="cursor:pointer" onclick="selectDioramaLayer(1)">
+            <rect x="92" y="135" width="160" height="145" rx="4" fill="${hl(1)}" stroke="${strokeHl(1)}" stroke-width="${strokeW(1)}"/>
+            <rect x="108" y="158" width="128" height="22" fill="var(--tag-slate-bg)" stroke="var(--secondary)" stroke-width="1"/>
+            <rect x="108" y="192" width="128" height="22" fill="var(--tag-slate-bg)" stroke="var(--secondary)" stroke-width="1"/>
+            <rect x="108" y="226" width="128" height="22" fill="var(--tag-slate-bg)" stroke="var(--secondary)" stroke-width="1"/>
+            <text x="172" y="173" text-anchor="middle" fill="var(--secondary)" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="700">單人鮮食與熟食</text>
+            <text x="172" y="207" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="11">小包裝冷凍調理</text>
+            <text x="172" y="241" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="11">減鹽營養日常品</text>
+            <circle cx="106" cy="122" r="14" fill="var(--primary)"/>
+            <text x="106" y="127" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="700">01</text>
+          </g>
+
+          <!-- Layer 2: Multi-Service Counter -->
+          <g style="cursor:pointer" onclick="selectDioramaLayer(2)">
+            <rect x="275" y="185" width="165" height="115" rx="4" fill="${hl(2)}" stroke="${strokeHl(2)}" stroke-width="${strokeW(2)}"/>
+            <rect x="292" y="205" width="60" height="42" rx="2" fill="var(--secondary)"/>
+            <text x="322" y="230" text-anchor="middle" fill="var(--on-primary)" font-family="Noto Sans TC, sans-serif" font-size="10.5" font-weight="700">事務終端</text>
+            <rect x="364" y="205" width="60" height="42" rx="2" fill="var(--tag-pine-bg)" stroke="var(--positive)"/>
+            <text x="394" y="230" text-anchor="middle" fill="var(--positive)" font-family="Noto Sans TC, sans-serif" font-size="10.5" font-weight="700">寄取代收</text>
+            <text x="357" y="278" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="11.5" font-weight="700">高頻社區生活服務櫃檯</text>
+            <circle cx="290" cy="170" r="14" fill="var(--primary)"/>
+            <text x="290" y="175" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="700">02</text>
+          </g>
+
+          <!-- Layer 3: Community Care & Resilience Hub -->
+          <g style="cursor:pointer" onclick="selectDioramaLayer(3)">
+            <rect x="458" y="110" width="146" height="175" rx="4" fill="${hl(3)}" stroke="${strokeHl(3)}" stroke-width="${strokeW(3)}"/>
+            <circle cx="531" cy="158" r="24" fill="var(--tag-gold-bg)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <text x="531" y="163" text-anchor="middle" fill="var(--tertiary)" font-family="Noto Sans TC, sans-serif" font-size="12" font-weight="700">24H 節點</text>
+            <text x="531" y="208" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="11.5" font-weight="700">社區照護與配送</text>
+            <text x="531" y="228" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif" font-size="10.5">高齡友善休憩區</text>
+            <text x="531" y="248" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif" font-size="10.5">防災與最後一哩路</text>
+            <circle cx="472" cy="96" r="14" fill="var(--primary)"/>
+            <text x="472" y="101" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="700">03</text>
+          </g>
+        `;
+      }
+
+      if (caseKey === 'singapore') {
+        return `
+          <rect x="0" y="0" width="640" height="420" fill="var(--background)"/>
+          <text x="28" y="34" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">CASE B // SINGAPORE LAND-CAPITAL VERTICAL STACK</text>
+          <text x="28" y="56" fill="var(--on-surface)" font-family="Noto Serif TC, serif" font-size="18" font-weight="700">新加坡：有限土地下的三層價值創造架構</text>
+
+          <!-- Sea / Island base -->
+          <path d="M50 360 Q320 385 590 360" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="320" y="395" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif" font-size="11">有限國土邊界（迫使單位空間效率極大化）</text>
+
+          <!-- Layer 1: Vertical Transit & Land Use -->
+          <g style="cursor:pointer" onclick="selectDioramaLayer(1)">
+            <rect x="85" y="268" width="470" height="74" rx="4" fill="${hl(1)}" stroke="${strokeHl(1)}" stroke-width="${strokeW(1)}"/>
+            <text x="150" y="300" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="14" font-weight="700">基底層：立體交通與高密度組屋／商辦配置</text>
+            <text x="150" y="322" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif" font-size="11.5">有限土地不浪費於低效平面擴張，透過立體分區極大化土地生產力</text>
+            <circle cx="114" cy="305" r="15" fill="var(--primary)"/>
+            <text x="114" y="310" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="700">01</text>
+          </g>
+
+          <!-- Layer 2: Global Financial Hub -->
+          <g style="cursor:pointer" onclick="selectDioramaLayer(2)">
+            <rect x="120" y="176" width="400" height="76" rx="4" fill="${hl(2)}" stroke="${strokeHl(2)}" stroke-width="${strokeW(2)}"/>
+            <text x="182" y="208" fill="var(--secondary)" font-family="Noto Sans TC, sans-serif" font-size="14" font-weight="700">中樞層：國際金融與跨國總部資本入口</text>
+            <text x="182" y="230" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif" font-size="11.5">以制度信任、稅制與匯率優勢，吸引區域資本集中調度</text>
+            <circle cx="148" cy="214" r="15" fill="var(--primary)"/>
+            <text x="148" y="219" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="700">02</text>
+          </g>
+
+          <!-- Layer 3: Real Estate & Capital Multiplier -->
+          <g style="cursor:pointer" onclick="selectDioramaLayer(3)">
+            <polygon points="320,76 475,160 165,160" fill="${hl(3)}" stroke="${strokeHl(3)}" stroke-width="${strokeW(3)}"/>
+            <text x="320" y="128" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="13.5" font-weight="700">頂層：不動產 × 資本槓桿</text>
+            <text x="320" y="148" text-anchor="middle" fill="var(--tertiary)" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600">土地價值證券化與長期溢價</text>
+            <circle cx="320" cy="84" r="14" fill="var(--primary)"/>
+            <text x="320" y="89" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="700">03</text>
+          </g>
+        `;
+      }
+
+      // Case C: Town
+      return `
+        <rect x="0" y="0" width="640" height="420" fill="var(--background)"/>
+        <text x="28" y="34" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">CASE C // SMALL-TOWN BRANDING ENGINE</text>
+        <text x="28" y="56" fill="var(--on-surface)" font-family="Noto Serif TC, serif" font-size="18" font-weight="700">地方小鎮：從「沒沒無聞」到「文化品牌價值」的三段轉譯</text>
+
+        <!-- Connecting Transformation Arrows -->
+        <line x1="210" y1="230" x2="245" y2="230" stroke="var(--secondary)" stroke-width="2.5"/>
+        <line x1="405" y1="230" x2="440" y2="230" stroke="var(--secondary)" stroke-width="2.5"/>
+
+        <!-- Layer 1: Local Heritage Craft -->
+        <g style="cursor:pointer" onclick="selectDioramaLayer(1)">
+          <rect x="44" y="128" width="168" height="215" rx="4" fill="${hl(1)}" stroke="${strokeHl(1)}" stroke-width="${strokeW(1)}"/>
+          <circle cx="128" cy="195" r="32" fill="var(--surface-container)" stroke="var(--outline)"/>
+          <path d="M114 205 C114 180, 142 180, 142 205 Z" fill="var(--tertiary)"/>
+          <text x="128" y="255" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="700">原生文化與工藝</text>
+          <text x="128" y="278" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif" font-size="11">地方獨特風土與技術</text>
+          <text x="128" y="298" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif" font-size="11">（原本低估的原始資產）</text>
+          <circle cx="66" cy="148" r="14" fill="var(--primary)"/>
+          <text x="66" y="153" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="700">01</text>
+        </g>
+
+        <!-- Layer 2: Cultural Curation & Tourism -->
+        <g style="cursor:pointer" onclick="selectDioramaLayer(2)">
+          <rect x="236" y="128" width="168" height="215" rx="4" fill="${hl(2)}" stroke="${strokeHl(2)}" stroke-width="${strokeW(2)}"/>
+          <rect x="262" y="168" width="116" height="62" rx="3" fill="var(--tag-slate-bg)" stroke="var(--secondary)"/>
+          <text x="320" y="204" text-anchor="middle" fill="var(--secondary)" font-family="Noto Sans TC, sans-serif" font-size="12" font-weight="700">體驗場域 × 故事</text>
+          <text x="320" y="255" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="700">觀光與空間策展</text>
+          <text x="320" y="278" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif" font-size="11">把商品轉譯為可體驗記憶</text>
+          <text x="320" y="298" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif" font-size="11">吸引青年返鄉與外部客流</text>
+          <circle cx="258" cy="148" r="14" fill="var(--primary)"/>
+          <text x="258" y="153" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="700">02</text>
+        </g>
+
+        <!-- Layer 3: Brand Premium & Sustainability -->
+        <g style="cursor:pointer" onclick="selectDioramaLayer(3)">
+          <rect x="428" y="128" width="168" height="215" rx="4" fill="${hl(3)}" stroke="${strokeHl(3)}" stroke-width="${strokeW(3)}"/>
+          <rect x="454" y="168" width="116" height="62" rx="3" fill="var(--tag-pine-bg)" stroke="var(--positive)"/>
+          <text x="512" y="204" text-anchor="middle" fill="var(--positive)" font-family="Noto Sans TC, sans-serif" font-size="12" font-weight="700">永續品牌護城河</text>
+          <text x="512" y="255" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="700">溢價與跨區輸出</text>
+          <text x="512" y="278" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif" font-size="11">檢驗熱鬧能否超越打卡</text>
+          <text x="512" y="298" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif" font-size="11">建立長期複購與新經濟價值</text>
+          <circle cx="450" cy="148" r="14" fill="var(--primary)"/>
+          <text x="450" y="153" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="700">03</text>
+        </g>
+      `;
+    }
+
+    function renderDioramaSection() {
+      const svg = document.getElementById('diorama-svg');
+      const panel = document.getElementById('diorama-layers-panel');
+      const cData = CASES[currentCase];
+      if (!svg || !panel || !cData) return;
+
+      svg.innerHTML = getDioramaMarkup(currentCase, currentDioramaLayer);
+
+      panel.innerHTML = cData.layers.map(l => {
+        const activeClass = l.id === currentDioramaLayer ? 'is-active' : '';
+        return `
+          <button type="button" class="layer-btn ${activeClass}" onclick="selectDioramaLayer(${l.id})">
+            <span class="index-num">${l.code}</span>
+            <div>
+              <div style="font-family: var(--font-headline); font-weight: 600; font-size: 1.125rem; margin-bottom: var(--space-xs); color: var(--on-surface);">
+                ${l.title}
+              </div>
+              <div style="font-size: 0.9375rem; color: var(--on-surface-variant); line-height: 1.55;">
+                ${l.desc}
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      ['japan', 'singapore', 'town'].forEach(k => {
+        const tab = document.getElementById(`tab-case-${k}`);
+        const row = document.getElementById(`row-${k}`);
+        if (tab) tab.classList.toggle('btn-active', k === currentCase);
+        if (row) row.classList.toggle('is-highlighted', k === currentCase);
+      });
+    }
+
+    function selectCaseDiorama(caseKey) {
+      currentCase = caseKey;
+      currentDioramaLayer = 1;
+      renderDioramaSection();
+      renderWorldMap();
+    }
+
+    function selectDioramaLayer(layerId) {
+      currentDioramaLayer = layerId;
+      renderDioramaSection();
+    }
+
+    /* ==================== SECTION 4: INTERACTIVE SCENARIO CALCULATOR ==================== */
+    function syncDaysFromSlider(val) {
+      const num = document.getElementById('input-days');
+      if (num) num.value = val;
+      updateCalculator();
+    }
+    function syncDaysFromNumber(val) {
+      const clamped = Math.min(14, Math.max(2, Number(val) || 2));
+      const sl = document.getElementById('slider-days');
+      if (sl) sl.value = clamped;
+      updateCalculator();
+    }
+
+    function syncBudgetFromSlider(val) {
+      const num = document.getElementById('input-budget');
+      if (num) num.value = val;
+      updateCalculator();
+    }
+    function syncBudgetFromNumber(val) {
+      const clamped = Math.min(150000, Math.max(15000, Number(val) || 15000));
+      const sl = document.getElementById('slider-budget');
+      if (sl) sl.value = clamped;
+      updateCalculator();
+    }
+
+    function syncObsFromSlider(val) {
+      const num = document.getElementById('input-obs-hours');
+      if (num) num.value = val;
+      updateCalculator();
+    }
+    function syncObsFromNumber(val) {
+      const clamped = Math.min(6, Math.max(0, Number(val) || 0));
+      const sl = document.getElementById('slider-obs-hours');
+      if (sl) sl.value = clamped;
+      updateCalculator();
+    }
+
+    function applyCalcPreset(preset) {
+      const presets = {
+        tourist: { days: 5, budget: 55000, obsHours: 0.5, depth: `1`, review: `0.5` },
+        japan: { days: 6, budget: 48000, obsHours: 3.0, depth: `1.8`, review: `1.2` },
+        singapore: { days: 4, budget: 62000, obsHours: 3.5, depth: `2.5`, review: `1.75` },
+        town: { days: 5, budget: 25000, obsHours: 4.0, depth: `2.5`, review: `1.75` }
+      };
+      const p = presets[preset];
+      if (!p) return;
+
+      const sDays = document.getElementById('slider-days');
+      const nDays = document.getElementById('input-days');
+      const sBud = document.getElementById('slider-budget');
+      const nBud = document.getElementById('input-budget');
+      const sObs = document.getElementById('slider-obs-hours');
+      const nObs = document.getElementById('input-obs-hours');
+      const dSel = document.getElementById('select-depth');
+      const rSel = document.getElementById('select-review');
+
+      if (sDays) sDays.value = p.days;
+      if (nDays) nDays.value = p.days;
+      if (sBud) sBud.value = p.budget;
+      if (nBud) nBud.value = p.budget;
+      if (sObs) sObs.value = p.obsHours;
+      if (nObs) nObs.value = p.obsHours;
+      if (dSel) dSel.value = p.depth;
+      if (rSel) rSel.value = p.review;
+
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      const days = Number(document.getElementById('input-days')?.value || 6);
+      const budget = Number(document.getElementById('input-budget')?.value || 45000);
+      const obsHours = Number(document.getElementById('input-obs-hours')?.value || 2.5);
+      const depth = Number(document.getElementById('select-depth')?.value || 1.8);
+      const review = Number(document.getElementById('select-review')?.value || 1.2);
+
+      appState.calc = { days, budget, obsHours, depth: String(depth), review: String(review) };
+
+      const activeHours = days * obsHours;
+      const rawScore = (obsHours / 6) * 42 + (depth / 2.5) * 33 + (review / 1.75) * 25;
+      const cognitionRate = Math.min(96, Math.max(4, Math.round(obsHours === 0 ? 4 : rawScore)));
+      const blindLoss = Math.round(budget * (1 - cognitionRate / 100));
+      const insights = Math.max(1, Math.round((activeHours * depth * review) / 6));
+      const costPerInsight = Math.round(budget / insights);
+
+      const rateEl = document.getElementById('out-cognition-rate');
+      const rateLblEl = document.getElementById('out-cognition-label');
+      const lossEl = document.getElementById('out-blind-cost');
+      const hrsEl = document.getElementById('out-active-hours');
+      const insEl = document.getElementById('out-insight-count');
+      const cpiEl = document.getElementById('out-cost-per-insight');
+      const diagEl = document.getElementById('calc-diagnosis');
+
+      if (rateEl) rateEl.textContent = `${cognitionRate}%`;
+      if (lossEl) lossEl.textContent = `NT$ ${blindLoss.toLocaleString('en-US')}`;
+      if (hrsEl) hrsEl.textContent = `${activeHours.toFixed(1)} 小時`;
+      if (insEl) insEl.textContent = `預估可提煉 ${insights} 項商業假設`;
+      if (cpiEl) cpiEl.textContent = `NT$ ${costPerInsight.toLocaleString('en-US')}`;
+
+      if (rateLblEl && diagEl) {
+        if (cognitionRate < 35) {
+          rateLblEl.textContent = `警告：高比例「只見風景」耗損`;
+          diagEl.innerHTML = `<strong>情境診斷：</strong>目前多數預算與時間僅停留在表象消費，隱性認知空轉高達 NT$ ${blindLoss.toLocaleString('en-US')}。建議每天刻意撥出 1.5–2 小時觀察便利商店、同街店鋪分化與年輕客流。`;
+        } else if (cognitionRate < 70) {
+          rateLblEl.textContent = `穩健研究型旅行：認知開始複利`;
+          diagEl.innerHTML = `<strong>情境診斷：</strong>你已能跳脫純觀光視角，開始看見風景背後的商業邏輯。若搭配「旅後覆盤映射」，能進一步把現場筆記轉化為工作與投資決策依據。`;
+        } else {
+          rateLblEl.textContent = `高階田野研究：稀缺的看懂機會能力`;
+          diagEl.innerHTML = `<strong>情境診斷：</strong>這是投資認知回報極高的配置！你將機票與住宿轉化為 ${insights} 項可驗證的商業假設，在財報揭露之前先一步建立真實市場體感。`;
+        }
+      }
+
+      renderCalcChart(cognitionRate);
+      persistState();
+    }
+
+    function renderCalcChart(cognitionRate) {
+      const canvas = document.getElementById('calc-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (calcChartInstance) calcChartInstance.destroy();
+
+      const months = ['出發', '3個月', '6個月', '9個月', '12個月'];
+      const passiveCurve = [100, 102, 103, 104, 105];
+      const researchCurve = months.map((_, i) => {
+        const factor = 1 + (cognitionRate / 100) * 0.14;
+        return Math.round(100 * Math.pow(factor, i));
+      });
+
+      calcChartInstance = new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels: months,
+          datasets: [
+            {
+              label: `目前配置認知複利軌跡`,
+              data: researchCurve,
+              borderColor: getToken('--data-1'),
+              backgroundColor: getToken('--data-1-area'),
+              fill: true,
+              tension: 0.35,
+              borderWidth: 2.5
+            },
+            {
+              label: `純拍照消費基準線`,
+              data: passiveCurve,
+              borderColor: getToken('--data-context'),
+              borderDash: [5, 4],
+              tension: 0.2,
+              borderWidth: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: getToken('--on-surface'), font: { family: 'Noto Sans TC, sans-serif', size: 11 } }
+            }
+          },
+          scales: {
+            y: {
+              min: 95,
+              grid: { color: getToken('--outline-variant') },
+              ticks: { color: getToken('--on-surface-variant') }
+            },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    /* ==================== SECTION 5: PERSISTED TRACKER & CHECKLIST ==================== */
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      const progText = document.getElementById('checklist-progress-text');
+      const progBar = document.getElementById('checklist-progress-bar');
+      if (!container) return;
+
+      let doneCount = 0;
+      container.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const checked = Boolean(appState.checklist[item.id]);
+        if (checked) doneCount += 1;
+        return `
+          <label class="checklist-item ${checked ? 'is-done' : ''}" for="${item.id}">
+            <input type="checkbox" id="${item.id}" ${checked ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}', this.checked)">
+            <div>
+              <div style="font-weight: 700; margin-bottom: 2px;">${item.title}</div>
+              <div style="font-size: 0.875rem; color: var(--on-surface-variant);">${item.desc}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      const pct = Math.round((doneCount / CHECKLIST_ITEMS.length) * 100);
+      if (progText) progText.textContent = `${doneCount} / ${CHECKLIST_ITEMS.length} 已完成`;
+      if (progBar) progBar.style.width = `${pct}%`;
+    }
+
+    function toggleChecklistItem(id, isChecked) {
+      appState.checklist[id] = isChecked;
+      renderChecklist();
+      persistState();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderFieldLogs() {
+      const container = document.getElementById('logs-container');
+      const countLbl = document.getElementById('log-count-label');
+      const filterVal = document.getElementById('log-filter')?.value || 'all';
+      if (!container) return;
+
+      const allLogs = Array.isArray(appState.logs) ? appState.logs : [];
+      const filtered = allLogs.filter(log => {
+        if (filterVal === 'high') return Number(log.rating) >= 4;
+        if (filterVal === 'watch') return Number(log.rating) <= 3;
+        return true;
+      });
+
+      if (countLbl) countLbl.textContent = `目前共 ${allLogs.length} 筆觀察紀錄`;
+
+      if (allLogs.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-family: var(--font-headline); font-weight: 600; font-size: 1.0625rem; color: var(--on-surface); margin-bottom: var(--space-xs);">
+              尚未建立任何田野觀察筆記
+            </div>
+            <p style="margin: 0; font-size: 0.9375rem;">
+              請在上方輸入你曾造訪過（或正在規劃前往）的城市街道觀察，把「風景」轉譯成屬於你的市場認知紀錄。
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="margin: 0;">目前篩選條件下沒有相符的筆記，請切換上方篩選下拉選單查看全部紀錄。</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(log => {
+        const ratingNum = Number(log.rating);
+        const tagCls = ratingNum >= 4 ? 'tag-pine' : (ratingNum <= 2 ? 'tag-brick' : 'tag');
+        return `
+          <article class="log-entry">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <strong style="font-family: var(--font-headline); font-size: 1.0625rem;">${escapeHtml(log.city)}</strong>
+              <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                <span class="tag ${tagCls}">熱鬧永續度 ${ratingNum} / 5</span>
+                <button type="button" class="btn" onclick="deleteFieldLog('${log.id}')" style="min-height: 32px; padding: 2px 10px; font-size: 0.75rem;">刪除</button>
+              </div>
+            </div>
+            <div style="font-size: 0.875rem; color: var(--on-surface-variant);">
+              <strong>表象觀察：</strong>${escapeHtml(log.phenomenon)}
+            </div>
+            <div style="font-size: 0.9375rem; background: var(--surface-container); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded);">
+              <strong>商業邏輯與啟發：</strong>${escapeHtml(log.hypothesis)}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function addFieldLog(event) {
+      event.preventDefault();
+      const cityEl = document.getElementById('log-city');
+      const phenEl = document.getElementById('log-phenomenon');
+      const hypEl = document.getElementById('log-hypothesis');
+      const ratEl = document.getElementById('log-sustainability');
+      const fbEl = document.getElementById('log-feedback');
+
+      const city = cityEl?.value.trim() || '';
+      const phenomenon = phenEl?.value.trim() || '';
+      const hypothesis = hypEl?.value.trim() || '';
+      const rating = Number(ratEl?.value || 4);
+
+      if (!city || !phenomenon || !hypothesis) {
+        if (fbEl) {
+          fbEl.className = 'inline-feedback is-error';
+          fbEl.textContent = `請完整填寫城市、表象觀察與商業邏輯推論再儲存。`;
+        }
+        return;
+      }
+
+      appState.logs.unshift({
+        id: `log-${Date.now()}`,
+        city,
+        phenomenon,
+        hypothesis,
+        rating,
+        createdAt: new Date().toISOString().slice(0, 10)
+      });
+
+      if (cityEl) cityEl.value = '';
+      if (phenEl) phenEl.value = '';
+      if (hypEl) hypEl.value = '';
+      if (fbEl) {
+        fbEl.className = 'inline-feedback is-success';
+        fbEl.textContent = `已新增「${city}」觀察筆記並保存進度。`;
+      }
+
+      renderFieldLogs();
+      persistState();
+    }
+
+    function deleteFieldLog(id) {
+      appState.logs = appState.logs.filter(l => l.id !== id);
+      renderFieldLogs();
+      persistState();
+    }
+
+    function handleResetTracker(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再點一次確認清除`;
+        btn.classList.add('btn-danger-arm');
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `清除重設`;
+            btn.classList.remove('btn-danger-arm');
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.textContent = `清除重設`;
+      btn.classList.remove('btn-danger-arm');
+      appState.checklist = {};
+      appState.logs = [];
+      const fbEl = document.getElementById('log-feedback');
+      if (fbEl) {
+        fbEl.className = 'inline-feedback is-success';
+        fbEl.textContent = `已清除所有檢核狀態與筆記。`;
+      }
+      renderChecklist();
+      renderFieldLogs();
+      persistState();
+    }
+
+    function exportLogsCsv() {
+      const fbEl = document.getElementById('log-feedback');
+      const rows = [
+        ['日期', '城市／街區', '熱鬧永續度(1-5)', '表象觀察', '商業邏輯推論']
+      ];
+      appState.logs.forEach(l => {
+        rows.push([
+          l.createdAt || '',
+          l.city || '',
+          String(l.rating || ''),
+          l.phenomenon || '',
+          l.hypothesis || ''
+        ]);
+      });
+
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: '\uFEFF' + csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'travel-field-observations.csv'
+        });
+        if (fbEl) {
+          fbEl.className = 'inline-feedback is-success';
+          fbEl.textContent = `已匯出 ${appState.logs.length} 筆觀察紀錄為 CSV 檔案。`;
+        }
+      }
+    }
+
+    /* ==================== STATE PERSISTENCE (SHIM API) ==================== */
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore transient storage errors safely
+      }
+    }
+
+    function restoreCalculatorInputs(calc) {
+      if (!calc) return;
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val !== undefined) el.value = val;
+      };
+      setVal('slider-days', calc.days);
+      setVal('input-days', calc.days);
+      setVal('slider-budget', calc.budget);
+      setVal('input-budget', calc.budget);
+      setVal('slider-obs-hours', calc.obsHours);
+      setVal('input-obs-hours', calc.obsHours);
+      setVal('select-depth', calc.depth);
+      setVal('select-review', calc.review);
+    }
+
+    /* ==================== SCROLL REVEAL ==================== */
+    function initScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) return;
+      sections.forEach(s => s.classList.add('is-pending'));
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-pending');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(s => observer.observe(s));
+    }
+
+    /* ==================== INITIALIZATION ==================== */
+    async function initApp() {
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.checklist) appState.checklist = saved.checklist;
+            if (Array.isArray(saved.logs)) appState.logs = saved.logs;
+            if (saved.calc) appState.calc = saved.calc;
+          }
+        }
+      } catch (e) {
+        // Proceed with clean default state
+      }
+
+      restoreCalculatorInputs(appState.calc);
+      selectStreetHotspot(1);
+      setStreetLens('investor');
+      renderDioramaSection();
+      renderWorldMap();
+      loadWorldAtlas();
+      renderPatternChart();
+      renderSignalLagChart();
+      selectSignalStage(0);
+      updateCalculator();
+      renderChecklist();
+      renderFieldLogs();
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

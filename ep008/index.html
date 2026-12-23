@@ -1,0 +1,2725 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>畸形的金融業：你到底會把錢交給誰？｜互動式財務關係指南</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series & Role palettes */
+      --data-1: #1f4e5f;       /* Banking: petrol slate */
+      --data-2: #d99000;       /* Highlight / Gold */
+      --data-3: #2b6e52;       /* Insurance: civic pine */
+      --data-4: #b84a39;       /* Securities: brick red */
+      --data-context: #c4bfb2; /* Context series & neutral */
+
+      /* Soft surface tints derived cleanly via named tokens */
+      --tint-securities: #fbeae7;
+      --tint-banking: #e7eff2;
+      --tint-insurance: #e6f1ec;
+      --tint-gold: #f5e6c4;
+      --tint-danger: #fdecea;
+
+      /* Fonts: Non-Latin CJK listed first */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0em;
+      --label-tracking: 0.06em;
+      --shadow-tab: 0 1px 2px rgba(23, 24, 26, 0.08);
+
+      /* 2. Shared Tokens */
+      --positive: #2b6e52;
+      --warning: #b45309;
+      --focus: #1f4e5f;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.65rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    *:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      letter-spacing: var(--label-tracking);
+    }
+
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--secondary);
+      line-height: 1.55;
+      max-width: 64ch;
+      margin: 0;
+    }
+    .prose-lead {
+      max-width: 64ch;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 0 0;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Quick Section Jump Bar */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--surface-container);
+    }
+
+    /* Buttons */
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary.is-active, .weather-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Section 1: Hero Interactive Triangle Map */
+    .hero-interactive-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+      margin-top: var(--space-lg);
+    }
+    .svg-stage-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .weather-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .weather-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .weather-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .weather-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .weather-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .svg-frame {
+      width: 100%;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .svg-node-group {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-node-group:hover .node-ring {
+      stroke-width: 3.5;
+    }
+    .svg-node-group:focus-visible {
+      outline: none;
+    }
+    .svg-node-group:focus-visible .node-ring {
+      stroke: var(--focus);
+      stroke-width: 4;
+    }
+    .svg-caption-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .inspector-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+    .role-badge.securities { background: var(--tint-securities); color: var(--data-4); }
+    .role-badge.banking { background: var(--tint-banking); color: var(--data-1); }
+    .role-badge.insurance { background: var(--tint-insurance); color: var(--data-3); }
+
+    .dialogue-quote {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .dialogue-quote.securities { border-left-color: var(--data-4); }
+    .dialogue-quote.banking { border-left-color: var(--data-1); }
+    .dialogue-quote.insurance { border-left-color: var(--data-3); }
+
+    .inspector-kv-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--card-border);
+    }
+    .kv-key {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .kv-val {
+      font-weight: 700;
+      color: var(--on-surface);
+      text-align: right;
+    }
+
+    .role-tab-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .role-tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .role-tab-btn:hover { background: var(--surface-container); }
+    .role-tab-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Section 2: Three Character Deep-Dive Cards with Interactive SVGs */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .role-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .role-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .role-metaphor-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .role-metaphor-tag.sec { background: var(--tint-securities); color: var(--data-4); }
+    .role-metaphor-tag.bnk { background: var(--tint-banking); color: var(--data-1); }
+    .role-metaphor-tag.ins { background: var(--tint-insurance); color: var(--data-3); }
+
+    .spot-svg-wrap {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+    }
+    .spot-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .lens-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+    }
+    .lens-btn {
+      min-height: 44px;
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .lens-btn.is-active {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-tab);
+    }
+    .lens-copy {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      min-height: 112px;
+    }
+    .lens-copy strong {
+      display: block;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .role-bottom-summary {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+    }
+    .summary-pill {
+      background: var(--tint-gold);
+      color: var(--tertiary);
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Section 3: Pattern Dashboard & Charts */
+    .dashboard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin: var(--space-lg) 0 var(--space-md);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .charts-two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chart-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      height: 310px;
+    }
+    .chart-callout {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      border-left: 3px solid var(--primary-container);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.9375rem;
+    }
+    table.dossier-table thead th {
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    table.dossier-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.dossier-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.dossier-table tbody tr.is-highlighted {
+      background: var(--tint-gold);
+    }
+
+    /* Section 4: Household Stress-Test Calculator & Interactive SVG Reservoir */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      margin: var(--space-lg) 0;
+    }
+    .preset-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .calc-inputs-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .input-label-row label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .input-hint {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .dual-control {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    input[type="number"], select.dossier-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      font-weight: 600;
+    }
+    select.dossier-select {
+      text-align: left;
+      padding-right: var(--space-lg);
+      width: 100%;
+    }
+    input[type="number"]:focus, select.dossier-select:focus {
+      border-color: var(--secondary);
+    }
+
+    .calc-results-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .kpi-card.status-safe { border-top-color: var(--positive); }
+    .kpi-card.status-warn { border-top-color: var(--warning); }
+    .kpi-card.status-danger { border-top-color: var(--error); }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .kpi-sub {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .reservoir-svg-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    /* Section 5: Persistent Diagnostic Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+      align-items: start;
+    }
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container);
+    }
+    .check-item.is-checked {
+      background: var(--tint-insurance);
+      border-color: var(--data-3);
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--data-3);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-text-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+    }
+    .check-text-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .status-toast {
+      font-size: 0.85rem;
+      color: var(--positive);
+      font-weight: 600;
+      min-height: 1.25em;
+    }
+
+    /* Closing Quote Band */
+    .closing-manifesto {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: var(--section-rule);
+      padding: var(--space-xl);
+      border-radius: var(--rounded-lg);
+    }
+    .closing-manifesto blockquote {
+      font-family: var(--font-headline);
+      font-size: clamp(1.2rem, 1rem + 0.8vw, 1.65rem);
+      font-weight: 600;
+      line-height: 1.5;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .source-credit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero-interactive-grid,
+      .calc-layout,
+      .checklist-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card, .calc-inputs-card, .inspector-panel, .role-card {
+        padding: var(--space-md);
+      }
+      .dual-control {
+        grid-template-columns: minmax(0, 1fr) 82px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- =========================================================
+         SECTION 1: DOSSIER HEADER & INTERACTIVE TRIANGLE MAP
+         ========================================================= -->
+    <header class="reveal-section is-visible" id="sec-overview">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">
+            <i data-lucide="file-text" style="width:14px;height:14px;" aria-hidden="true"></i>
+            金融關係解剖簡報
+          </span>
+          <span class="dossier-meta">01 // 導讀總覽 · THREE PILLARS OF HOUSEHOLD FINANCE</span>
+        </div>
+        <span class="dossier-meta">互動式視覺指南 · 情境壓力測試</span>
+      </div>
+
+      <h1 class="hero-title">畸形的金融業：你到底會把錢交給誰？</h1>
+      <p class="standfirst">
+        如果把金融業比喻成一個家庭，證券業像最會打扮的小三，銀行業比較像老婆，而保險業，則是平常最容易被嫌棄、卻在意外來臨時扛住整個家的守門員。
+      </p>
+      <p class="prose-lead">
+        多數人談理財時，只問「我的錢可以賺多少？」，卻忘了問「如果我不能賺錢了，我的家還撐得住嗎？」。點擊下方的<strong>人生天氣切換器</strong>與<strong>圖譜節點</strong>，直接觀察這三個角色在不同人生階段如何對待你的家庭現金流。
+      </p>
+
+      <nav class="quick-nav" aria-label="章節快速導覽">
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-overview')">
+          <span class="index-num">01</span> 家庭三角圖譜
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-roles')">
+          <span class="index-num">02</span> 三大角色拆解
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-dashboard')">
+          <span class="index-num">03</span> 行為模式儀表板
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-calculator')">
+          <span class="index-num">04</span> 家庭抗壓計算機
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-checklist')">
+          <span class="index-num">05</span> 自我診斷清單
+        </button>
+      </nav>
+
+      <!-- Interactive Triangle SVG + Role Inspector -->
+      <div class="hero-interactive-grid">
+        <div class="svg-stage-card">
+          <div class="weather-bar">
+            <span class="weather-label">模擬人生天氣情境：</span>
+            <div class="weather-buttons" role="group" aria-label="選擇模擬人生情境">
+              <button type="button" class="weather-btn is-active" id="weather-sunny" onclick="setWeather('sunny')">
+                <i data-lucide="sun" style="width:15px;height:15px;" aria-hidden="true"></i>
+                順風牛市（有錢有體力）
+              </button>
+              <button type="button" class="weather-btn" id="weather-storm" onclick="setWeather('storm')">
+                <i data-lucide="cloud-rain" style="width:15px;height:15px;" aria-hidden="true"></i>
+                景氣寒冬（房跌＋營收降）
+              </button>
+              <button type="button" class="weather-btn" id="weather-crisis" onclick="setWeather('crisis')">
+                <i data-lucide="zap" style="width:15px;height:15px;" aria-hidden="true"></i>
+                收入歸零（支柱倒下）
+              </button>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="hero-triangle-svg" viewBox="0 0 680 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="金融業家庭三角關係互動圖譜">
+              <defs>
+                <pattern id="grid-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1" fill="var(--outline-variant)" />
+                </pattern>
+                <marker id="arrow-sec" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-4)" />
+                </marker>
+                <marker id="arrow-bnk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-1)" />
+                </marker>
+                <marker id="arrow-ins" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-3)" />
+                </marker>
+              </defs>
+
+              <!-- Background dot matrix -->
+              <rect width="680" height="430" fill="var(--background)" />
+              <rect width="680" height="430" fill="url(#grid-dots)" />
+
+              <!-- Weather atmospheric banner -->
+              <rect id="svg-weather-banner" x="16" y="14" width="648" height="34" rx="4" fill="var(--tint-gold)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text id="svg-weather-title" x="30" y="36" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--tertiary)">
+                目前情境：順風牛市 — 你的收入穩定、資產上漲，三方都想靠近你
+              </text>
+
+              <!-- Triangle connector triangle outline -->
+              <polygon points="340,104 145,335 535,335" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 5" />
+
+              <!-- Flow lines between center household and 3 nodes -->
+              <line id="flow-sec" x1="340" y1="226" x2="340" y2="148" stroke="var(--data-4)" stroke-width="3" marker-end="url(#arrow-sec)" />
+              <line id="flow-bnk" x1="312" y1="256" x2="195" y2="318" stroke="var(--data-1)" stroke-width="3" marker-end="url(#arrow-bnk)" />
+              <line id="flow-ins" x1="368" y1="256" x2="485" y2="318" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arrow-ins)" />
+
+              <!-- Flow labels -->
+              <rect x="282" y="166" width="116" height="22" rx="3" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+              <text id="flow-label-sec" x="340" y="181" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--data-4)">追夢資金湧入 ↑</text>
+
+              <rect x="172" y="266" width="112" height="22" rx="3" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+              <text id="flow-label-bnk" x="228" y="281" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--data-1)">存款與貸款往來</text>
+
+              <rect x="396" y="266" width="116" height="22" rx="3" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+              <text id="flow-label-ins" x="454" y="281" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--data-3)">小額保費備援</text>
+
+              <!-- CENTER HOUSEHOLD CORE -->
+              <g id="node-household">
+                <rect x="275" y="210" width="130" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <!-- House roof icon inside SVG -->
+                <path d="M324 234 L340 220 L356 234 L356 250 L324 250 Z" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="340" y="268" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">你的家庭核心</text>
+                <text id="household-status-text" x="340" y="298" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">房貸・養育・父母責任</text>
+              </g>
+
+              <!-- NODE 1: SECURITIES (TOP) -->
+              <g class="svg-node-group" id="node-securities" tabindex="0" role="button" aria-label="檢視證券業：最會打扮的小三" onclick="selectHeroRole('securities')" onkeydown="handleNodeKey(event, 'securities')">
+                <circle class="node-ring" cx="340" cy="105" r="44" fill="var(--tint-securities)" stroke="var(--data-4)" stroke-width="2.5" />
+                <!-- Stylised candlestick / spotlight icon -->
+                <rect x="323" y="96" width="7" height="22" fill="var(--data-4)" rx="1" />
+                <line x1="326.5" y1="88" x2="326.5" y2="122" stroke="var(--data-4)" stroke-width="1.5" />
+                <rect x="336" y="84" width="7" height="26" fill="var(--data-4)" rx="1" />
+                <line x1="339.5" y1="78" x2="339.5" y2="116" stroke="var(--data-4)" stroke-width="1.5" />
+                <rect x="349" y="76" width="7" height="22" fill="var(--data-2)" rx="1" />
+                <line x1="352.5" y1="70" x2="352.5" y2="104" stroke="var(--data-2)" stroke-width="1.5" />
+
+                <rect x="400" y="72" width="218" height="62" rx="4" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.5" />
+                <text x="412" y="92" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--data-4)">證券業｜最會打扮的小三</text>
+                <text id="bubble-sec-1" x="412" y="110" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">「AI有未來，這檔值得關注！」</text>
+                <text id="bubble-sec-2" x="412" y="126" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">功能：錢怎麼變多</text>
+              </g>
+
+              <!-- NODE 2: BANKING (BOTTOM LEFT) -->
+              <g class="svg-node-group" id="node-banking" tabindex="0" role="button" aria-label="檢視銀行業：比較像老婆" onclick="selectHeroRole('banking')" onkeydown="handleNodeKey(event, 'banking')">
+                <circle class="node-ring" cx="145" cy="342" r="44" fill="var(--tint-banking)" stroke="var(--data-1)" stroke-width="2.5" />
+                <!-- Stylised bank pillar / ledger -->
+                <polygon points="145,314 121,328 169,328" fill="var(--data-1)" />
+                <rect x="126" y="332" width="6" height="24" fill="var(--data-1)" />
+                <rect x="142" y="332" width="6" height="24" fill="var(--data-1)" />
+                <rect x="158" y="332" width="6" height="24" fill="var(--data-1)" />
+                <rect x="121" y="358" width="48" height="5" fill="var(--data-1)" />
+
+                <rect x="16" y="218" width="224" height="64" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5" />
+                <text x="28" y="238" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--data-1)">銀行業｜比較像老婆</text>
+                <text id="bubble-bnk-1" x="28" y="256" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">「歡迎存款，這邊幫您規劃貸款」</text>
+                <text id="bubble-bnk-2" x="28" y="272" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">功能：錢怎麼流動</text>
+              </g>
+
+              <!-- NODE 3: INSURANCE (BOTTOM RIGHT) -->
+              <g class="svg-node-group" id="node-insurance" tabindex="0" role="button" aria-label="檢視保險業：最不喜歡卻最需要" onclick="selectHeroRole('insurance')" onkeydown="handleNodeKey(event, 'insurance')">
+                <circle class="node-ring" cx="535" cy="342" r="44" fill="var(--tint-insurance)" stroke="var(--data-3)" stroke-width="2.5" />
+                <!-- Stylised protective shield -->
+                <path d="M535 314 L560 324 L560 344 C560 360 535 372 535 372 C535 372 510 360 510 344 L510 324 Z" fill="var(--data-3)" />
+                <path d="M525 342 L532 349 L547 334" fill="none" stroke="var(--on-error)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+                <rect x="440" y="218" width="224" height="64" rx="4" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.5" />
+                <text x="452" y="238" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--data-3)">保險業｜被嫌棄的守門員</text>
+                <text id="bubble-ins-1" x="452" y="256" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">「我現在身體很好，用不到吧？」</text>
+                <text id="bubble-ins-2" x="452" y="272" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">功能：錢不要一次歸零</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="svg-caption-bar">
+            <span>點擊圖中任意角色圓圈，或使用右側標籤切換解析細節</span>
+            <span class="dossier-meta" id="svg-weather-code">SCENARIO: BULL_MARKET</span>
+          </div>
+        </div>
+
+        <!-- Adjacent Role Inspector -->
+        <aside class="inspector-panel" aria-live="polite">
+          <div>
+            <div class="role-tab-strip" role="tablist" aria-label="選擇要檢視的金融角色">
+              <button type="button" class="role-tab-btn is-active" id="tab-securities" onclick="selectHeroRole('securities')">證券業</button>
+              <button type="button" class="role-tab-btn" id="tab-banking" onclick="selectHeroRole('banking')">銀行業</button>
+              <button type="button" class="role-tab-btn" id="tab-insurance" onclick="selectHeroRole('insurance')">保險業</button>
+            </div>
+
+            <div style="margin-top: var(--space-md);">
+              <span class="role-badge securities" id="insp-badge">小三型人格 · 追逐成長</span>
+              <h3 class="card-title" id="insp-title" style="margin-top: var(--space-xs);">證券業：最會打扮的小三</h3>
+            </div>
+
+            <blockquote class="dialogue-quote securities" id="insp-quote" style="margin-top: var(--space-md);">
+              「市場有機會、AI有未來、這檔值得關注！」——但賠錢時只會淡淡地說：「投資本來就有風險喔。」
+            </blockquote>
+
+            <div class="inspector-kv-grid" style="margin-top: var(--space-md);">
+              <div class="kv-row">
+                <span class="kv-key">介入的人生時機</span>
+                <span class="kv-val" id="insp-timing">在你有錢的時候，幫你追求更多錢</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">解決的核心問題</span>
+                <span class="kv-val" id="insp-mission">錢怎麼變多</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">對待風險的態度</span>
+                <span class="kv-val" id="insp-risk">叫你不要怕風險</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">此情境下的真實表現</span>
+                <span class="kv-val" id="insp-weather-reaction">氣氛最熱絡，讓你覺得自己是股神</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="aside-box" style="margin-top: var(--space-sm);">
+            <strong style="font-size:0.875rem;display:block;margin-bottom:var(--space-xs);">一句話看穿本質</strong>
+            <span id="insp-punchline" style="font-size:0.95rem;color:var(--on-surface);">「賺錢你自己厲害，賠錢你自己負責。」</span>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         SECTION 2: THREE ARCHETYPES WITH INTERACTIVE SPOT SVGs
+         ========================================================= -->
+    <section class="reveal-section" id="sec-roles">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">深度角色圖解</span>
+          <span class="dossier-meta">02 // 三大角色雙面鏡 · SURFACE PITCH VS. REALITY</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">順境聽起來都很甜，逆境才看見誰真正站在哪一邊</h2>
+      <p class="prose-lead">
+        三種金融角色並沒有絕對的好與壞，但每一張契約背後都有「順境版話術」與「逆境版條款」。切換下方每張插畫卡片的檢視鏡頭，揭開圖像裡的隱藏細節。
+      </p>
+
+      <div class="roles-grid">
+        <!-- ROLE 1: SECURITIES -->
+        <article class="role-card">
+          <div class="role-card-header">
+            <div>
+              <span class="index-num">ROLE 01</span>
+              <h3 class="card-title" style="margin-top:var(--space-xs);">證券業</h3>
+            </div>
+            <span class="role-metaphor-tag sec">最會打扮的小三</span>
+          </div>
+
+          <div class="spot-svg-wrap">
+            <svg id="spot-svg-sec" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="證券業順境與逆境對比插畫">
+              <rect width="360" height="190" fill="var(--background)" />
+              <!-- Stage spotlight beams -->
+              <polygon id="sec-spotlight" points="180,0 70,190 290,190" fill="var(--tint-gold)" opacity="0.65" />
+              <!-- Rising chart path (Surface) -->
+              <path id="sec-chart-up" d="M26 146 L95 124 L152 132 L222 72 L278 82 L334 32" fill="none" stroke="var(--data-4)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle id="sec-peak-dot" cx="334" cy="32" r="6" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.5" />
+              <!-- Trapdoor / Crash overlay (Reality, toggled via JS) -->
+              <g id="sec-reality-layer" opacity="0.18">
+                <path d="M222 72 L270 156 L334 166" fill="none" stroke="var(--error)" stroke-width="3" stroke-dasharray="5 4" />
+                <rect x="194" y="128" width="148" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="1.5" />
+                <text x="268" y="147" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--error)">風險自負條款啟動</text>
+                <text x="268" y="163" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">營業員：投資本有風險</text>
+              </g>
+              <!-- Label tag inside artwork -->
+              <rect x="16" y="14" width="154" height="26" rx="3" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+              <text id="sec-svg-badge" x="26" y="31" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--data-4)">聚光燈模式：AI 願景與飆股</text>
+            </svg>
+          </div>
+
+          <div class="lens-toggle" role="group" aria-label="證券業視角切換">
+            <button type="button" class="lens-btn is-active" id="sec-lens-surface" onclick="setRoleLens('sec', 'surface')">平日講話最好聽</button>
+            <button type="button" class="lens-btn" id="sec-lens-reality" onclick="setRoleLens('sec', 'reality')">賠錢時的真實台詞</button>
+          </div>
+
+          <div class="lens-copy" id="sec-lens-copy">
+            <strong>「市場有機會、AI有未來、這檔值得關注！」</strong>
+            你一聽，心跳加速、手指一滑，股票就買下去了。賺錢的時候，你真的覺得自己是股神。
+          </div>
+
+          <div class="role-bottom-summary">
+            <span class="summary-pill">錢怎麼變多</span>
+            <span style="font-weight:600;color:var(--on-surface-variant);">叫你不要怕風險</span>
+          </div>
+        </article>
+
+        <!-- ROLE 2: BANKING -->
+        <article class="role-card">
+          <div class="role-card-header">
+            <div>
+              <span class="index-num">ROLE 02</span>
+              <h3 class="card-title" style="margin-top:var(--space-xs);">銀行業</h3>
+            </div>
+            <span class="role-metaphor-tag bnk">比較像老婆</span>
+          </div>
+
+          <div class="spot-svg-wrap">
+            <svg id="spot-svg-bnk" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="銀行業順境與審核對比插畫">
+              <rect width="360" height="190" fill="var(--background)" />
+              <!-- Balance Scale Beam -->
+              <line x1="180" y1="36" x2="180" y2="162" stroke="var(--data-1)" stroke-width="4" />
+              <rect x="130" y="160" width="100" height="10" rx="2" fill="var(--data-1)" />
+              <g id="bnk-beam" transform="rotate(0 180 62)">
+                <line x1="70" y1="62" x2="290" y2="62" stroke="var(--outline)" stroke-width="3" />
+                <!-- Left pan: Collateral / Cashflow -->
+                <line x1="70" y1="62" x2="50" y2="108" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <line x1="70" y1="62" x2="90" y2="108" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <rect x="38" y="108" width="64" height="22" rx="3" fill="var(--tint-banking)" stroke="var(--data-1)" stroke-width="1.5" />
+                <text x="70" y="123" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="700" fill="var(--data-1)">還款能力</text>
+                <!-- Right pan: Loan amount -->
+                <line x1="290" y1="62" x2="270" y2="108" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <line x1="290" y1="62" x2="310" y2="108" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <rect x="258" y="108" width="64" height="22" rx="3" fill="var(--tint-gold)" stroke="var(--tertiary)" stroke-width="1.5" />
+                <text x="290" y="123" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="700" fill="var(--tertiary)">借款額度</text>
+              </g>
+              <!-- Audit stamp overlay -->
+              <g id="bnk-reality-layer" opacity="0.18">
+                <rect x="196" y="14" width="148" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5" />
+                <text x="270" y="33" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--data-1)">請補擔保品與收入證明</text>
+                <text x="270" y="49" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">負債比過高警示</text>
+              </g>
+              <rect x="16" y="14" width="154" height="26" rx="3" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+              <text id="bnk-svg-badge" x="26" y="31" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--data-1)">溫柔規劃：存款與貸款服務</text>
+            </svg>
+          </div>
+
+          <div class="lens-toggle" role="group" aria-label="銀行業視角切換">
+            <button type="button" class="lens-btn is-active" id="bnk-lens-surface" onclick="setRoleLens('bnk', 'surface')">平常的溫柔體貼</button>
+            <button type="button" class="lens-btn" id="bnk-lens-reality" onclick="setRoleLens('bnk', 'reality')">遇難關時的真實面</button>
+          </div>
+
+          <div class="lens-copy" id="bnk-lens-copy">
+            <strong>「歡迎存款，我們幫你保管；缺錢時可以幫你借。」</strong>
+            平常最溫柔：「先生，這邊可以幫您規劃貸款。」只要信用良好、現金流穩定，一切好談。
+          </div>
+
+          <div class="role-bottom-summary">
+            <span class="summary-pill">錢怎麼流動</span>
+            <span style="font-weight:600;color:var(--on-surface-variant);">叫你控制風險</span>
+          </div>
+        </article>
+
+        <!-- ROLE 3: INSURANCE -->
+        <article class="role-card">
+          <div class="role-card-header">
+            <div>
+              <span class="index-num">ROLE 03</span>
+              <h3 class="card-title" style="margin-top:var(--space-xs);">保險業</h3>
+            </div>
+            <span class="role-metaphor-tag ins">最被嫌卻最需要</span>
+          </div>
+
+          <div class="spot-svg-wrap">
+            <svg id="spot-svg-ins" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="保險業平時無感與出事時扛住家庭的插畫">
+              <rect width="360" height="190" fill="var(--background)" />
+              <!-- Incoming shockwave arrows from top-left -->
+              <g id="ins-storm-waves" opacity="0.22">
+                <path d="M22 60 L96 84 M22 96 L96 108 M22 132 L96 128" stroke="var(--error)" stroke-width="3" stroke-linecap="round" />
+                <text x="20" y="48" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--error)">收入中斷衝擊</text>
+              </g>
+              <!-- Protective Dome / Shield Wall -->
+              <path id="ins-shield-arc" d="M126 168 C126 84 180 56 245 56 C305 56 334 94 334 168" fill="var(--tint-insurance)" stroke="var(--data-3)" stroke-width="3" />
+              <!-- Family house inside the dome -->
+              <path d="M206 120 L240 94 L274 120 L274 158 L206 158 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <rect x="232" y="132" width="16" height="26" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.2" />
+              <text x="240" y="176" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--data-3)">房貸・孩子・父母生活費</text>
+
+              <rect x="16" y="14" width="166" height="26" rx="3" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+              <text id="ins-svg-badge" x="26" y="31" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--data-3)">晴天備援：平時最無感支出</text>
+            </svg>
+          </div>
+
+          <div class="lens-toggle" role="group" aria-label="保險業視角切換">
+            <button type="button" class="lens-btn is-active" id="ins-lens-surface" onclick="setRoleLens('ins', 'surface')">身體健康時的抗拒</button>
+            <button type="button" class="lens-btn" id="ins-lens-reality" onclick="setRoleLens('ins', 'reality')">失去收入時的價值</button>
+          </div>
+
+          <div class="lens-copy" id="ins-lens-copy">
+            <strong>「又要花錢喔？我現在身體很好啊，應該用不到吧？」</strong>
+            買的時候最沒感覺，因為它交換的是一份「希望永遠不要派上用場」的契約。
+          </div>
+
+          <div class="role-bottom-summary">
+            <span class="summary-pill">錢不要一次歸零</span>
+            <span style="font-weight:600;color:var(--on-surface-variant);">把風險轉為可承受金額</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: PATTERN & BEHAVIOR EXPLORER DASHBOARD
+         ========================================================= -->
+    <section class="reveal-section" id="sec-dashboard">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">模式探索儀表板</span>
+          <span class="dossier-meta">03 // 跨情境支持度與分工結構分析</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">為什麼「只靠投資與銀行」會在最關鍵的那一天失靈？</h2>
+      <p class="prose-lead">
+        將三者的行為模式放到同一條時間軸上，就能看清金融分工的結構真相：<strong>證券與銀行高度依賴「你還保有賺錢能力」</strong>；唯獨保險的現金流曲線，與你的稼動能力呈現反向互補。點擊下方情境濾鏡，檢視表格與圖表中的重點變化。
+      </p>
+
+      <div class="dashboard-controls">
+        <div class="filter-group" role="group" aria-label="情境模式篩選">
+          <button type="button" class="btn-secondary is-active" id="filter-all" onclick="setDashboardFocus('all')">全部情境總覽</button>
+          <button type="button" class="btn-secondary" id="filter-boom" onclick="setDashboardFocus('boom')">手頭寬裕（追求報酬）</button>
+          <button type="button" class="btn-secondary" id="filter-downturn" onclick="setDashboardFocus('downturn')">景氣反轉（房跌・縮水）</button>
+          <button type="button" class="btn-secondary" id="filter-shock" onclick="setDashboardFocus('shock')">收入中斷（支柱倒下）</button>
+        </div>
+        <span class="dossier-meta" id="dash-focus-note">HIGHLIGHT: ALL PHASES</span>
+      </div>
+
+      <div class="charts-two-col">
+        <!-- Chart A: Lifecycle Support Trajectory -->
+        <div class="chart-card">
+          <h3 class="card-title">不同人生狀態下，金融工具的「可用現金支持度」</h3>
+          <p class="chart-subtitle">模型評分（0–100）：衡量當下你能從該體系順利取得／動用資金而不受折損的程度</p>
+          <div class="chart-box">
+            <canvas id="chart-trajectory"></canvas>
+          </div>
+          <div class="chart-callout" id="chart-a-callout">
+            <strong>關鍵交叉點：</strong>當景氣反轉並進入「收入中斷第 1 月」，銀行授信收緊、證券面臨虧損變現壓力；保險理賠卻在此時由低檔躍升為家庭唯一不打折的現金來源。
+          </div>
+        </div>
+
+        <!-- Chart B: Five-Dimension Structural Profile -->
+        <div class="chart-card">
+          <h3 class="card-title">三大金融體系的五維結構比較</h3>
+          <p class="chart-subtitle">結構指標比較（0–100）：解析各自擅長的任務邊界與心理阻力</p>
+          <div class="chart-box">
+            <canvas id="chart-dimensions"></canvas>
+          </div>
+          <div class="chart-callout" id="chart-b-callout">
+            <strong>結構解讀：</strong>沒有任何單一工具能在五個維度都拿滿分。健康的家庭配置，是用證券放大盈餘、用銀行調節流動性、用保險鎖住下限。
+          </div>
+        </div>
+      </div>
+
+      <!-- Structured Comparison Table -->
+      <div class="table-wrap">
+        <table class="dossier-table" id="comparison-table">
+          <thead>
+            <tr>
+              <th>比較維度</th>
+              <th>證券業（小三）</th>
+              <th>銀行業（老婆）</th>
+              <th>保險業（守門員）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-phase="boom">
+              <td><strong>介入你的時機</strong></td>
+              <td>你有閒錢、渴望更快累積財富的時候</td>
+              <td>你需要資金調度、辦理房貸或保管存款的時候</td>
+              <td>你身體健康、尚未感覺風險迫近的時候</td>
+            </tr>
+            <tr data-phase="boom">
+              <td><strong>順境時的台詞</strong></td>
+              <td>「市場有機會、AI有未來、這檔值得關注！」</td>
+              <td>「歡迎存款，這邊可以幫您規劃優惠貸款。」</td>
+              <td>（常被客戶拒絕）「又要花錢喔？我現在很好啊！」</td>
+            </tr>
+            <tr data-phase="downturn">
+              <td><strong>景氣反轉時反應</strong></td>
+              <td>「投資本來就有風險喔。」轉身服務下一位</td>
+              <td>房子跌價要求補擔保品；公司營收降就關心現金流</td>
+              <td>契約效力不隨景氣波動，持續維持風險承諾</td>
+            </tr>
+            <tr data-phase="shock">
+              <td><strong>收入中斷時反應</strong></td>
+              <td>若被迫此時賣股求現，只能忍痛實現帳面虧損</td>
+              <td>「收入證明呢？負債比呢？信用條件不符合。」</td>
+              <td>啟動一次金與分期補償，替你留住錢不被歸零</td>
+            </tr>
+            <tr data-phase="all">
+              <td><strong>解決的本質問題</strong></td>
+              <td><strong>錢怎麼變多</strong>（陪你追夢）</td>
+              <td><strong>錢怎麼流動</strong>（陪你用錢）</td>
+              <td><strong>錢怎麼不要一次歸零</strong>（陪你扛過最壞那天）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: HOUSEHOLD STRESS-TEST CALCULATOR
+         ========================================================= -->
+    <section class="reveal-section" id="sec-calculator">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">互動情境壓力測試</span>
+          <span class="dossier-meta">04 // 家庭生存跑道計算機 · HOUSEHOLD RUNWAY SIMULATOR</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">如果我不能賺錢了，我的家還撐得住嗎？</h2>
+      <p class="prose-lead">
+        當家庭主要收入者突然倒下，真正可怕的從來不只是醫療費，而是<strong>「收入沒了，房貸還在；孩子要養，生活費還在；父母要照顧，責任還在」</strong>。調整下方數字或載入預設家庭樣貌，立即測試你的家庭還能撐住幾個月。
+      </p>
+
+      <!-- Scenario Presets -->
+      <div class="preset-bar">
+        <span class="preset-label">快速載入情境範本：</span>
+        <button type="button" class="btn-secondary" onclick="applyPreset('single', this)">單身小資追夢族</button>
+        <button type="button" class="btn-secondary is-active" id="preset-default" onclick="applyPreset('young_family', this)">雙薪房貸小家庭（預設）</button>
+        <button type="button" class="btn-secondary" onclick="applyPreset('sandwich', this)">三明治家庭主要支柱</button>
+        <button type="button" class="btn-secondary" onclick="applyPreset('leveraged', this)">重倉投資高負債族</button>
+      </div>
+
+      <div class="calc-layout">
+        <!-- Left Column: Inputs (Always-visible labels above inputs) -->
+        <div class="calc-inputs-card">
+          <h3 class="card-title">家庭現金流與三支柱配置參數</h3>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="input-income">原每月家庭收入（中斷前，萬元）</label>
+              <span class="input-hint">參考基準</span>
+            </div>
+            <div class="dual-control">
+              <input type="range" id="slider-income" min="3" max="40" step="0.5" value="12" oninput="syncIncomeFromSlider(this.value)">
+              <input type="number" id="input-income" min="3" max="100" step="0.5" value="12" oninput="syncIncomeFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="input-mortgage">每月房貸 / 房租支出（萬元）</label>
+              <span class="input-hint">銀行不會因為沒收入就停收</span>
+            </div>
+            <div class="dual-control">
+              <input type="range" id="slider-mortgage" min="0" max="15" step="0.5" value="3.5" oninput="syncMortgageFromSlider(this.value)">
+              <input type="number" id="input-mortgage" min="0" max="50" step="0.5" value="3.5" oninput="syncMortgageFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="input-living">每月生活・養育・父母奉養費（萬元）</label>
+              <span class="input-hint">基本剛性開銷</span>
+            </div>
+            <div class="dual-control">
+              <input type="range" id="slider-living" min="1" max="20" step="0.5" value="4.5" oninput="syncLivingFromSlider(this.value)">
+              <input type="number" id="input-living" min="1" max="50" step="0.5" value="4.5" oninput="syncLivingFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="input-cash">銀行可動用緊急存款（萬元）</label>
+              <span class="input-hint">銀行端：零折損即時流動</span>
+            </div>
+            <div class="dual-control">
+              <input type="range" id="slider-cash" min="0" max="300" step="5" value="40" oninput="syncCashFromSlider(this.value)">
+              <input type="number" id="input-cash" min="0" max="2000" step="5" value="40" oninput="syncCashFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="input-invest">證券 / 基金投資總市值（萬元）</label>
+              <span class="input-hint">證券端：需考量市場波動</span>
+            </div>
+            <div class="dual-control">
+              <input type="range" id="slider-invest" min="0" max="500" step="10" value="120" oninput="syncInvestFromSlider(this.value)">
+              <input type="number" id="input-invest" min="0" max="5000" step="10" value="120" oninput="syncInvestFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="select-drawdown">假設急需賣股變現時的市場跌幅情境</label>
+              <span class="input-hint">空頭急售折損</span>
+            </div>
+            <select id="select-drawdown" class="dossier-select" onchange="updateStressTest()">
+              <option value="0">0%（市場平穩，照原價變現）</option>
+              <option value="0.25" selected>-25%（景氣修正，帳面縮水四分之一）</option>
+              <option value="0.45">-45%（系統性股災，腰斬認賠變現）</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="input-insurance">保險一次金與失能替代額度（萬元）</label>
+              <span class="input-hint">保險端：事故發生時免折損入帳</span>
+            </div>
+            <div class="dual-control">
+              <input type="range" id="slider-insurance" min="0" max="600" step="10" value="100" oninput="syncInsuranceFromSlider(this.value)">
+              <input type="number" id="input-insurance" min="0" max="5000" step="10" value="100" oninput="syncInsuranceFromNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: KPIs, Live Interactive SVG Reservoir, and Runway Chart -->
+        <div class="calc-results-col">
+          <!-- KPI Strip -->
+          <div class="kpi-strip">
+            <div class="kpi-card status-warn" id="kpi-runway-card">
+              <div class="kpi-label">總家庭財務支撐跑道</div>
+              <div class="kpi-value" id="kpi-runway-val">28.8 個月</div>
+              <div class="kpi-sub" id="kpi-runway-status">約 2 年 4 個月緩衝期</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">每月剛性固定支出</div>
+              <div class="kpi-value" id="kpi-burn-val">8.0 萬</div>
+              <div class="kpi-sub" id="kpi-burn-sub">房貸 + 生活與扶養責任</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">無保險時的真實裸奔期</div>
+              <div class="kpi-value" id="kpi-naked-val">16.3 個月</div>
+              <div class="kpi-sub" id="kpi-naked-sub">少掉保險將縮短 12.5 個月</div>
+            </div>
+          </div>
+
+          <!-- Live Dynamic SVG: Household Burden vs. 3-Pillar Reservoir -->
+          <div class="reservoir-svg-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-sm);flex-wrap:wrap;gap:var(--space-xs);">
+              <strong style="font-size:0.95rem;">即時家庭負重與三支柱水庫視覺圖</strong>
+              <span class="dossier-meta" id="svg-reservoir-tag">TOTAL RESERVE: 230 萬</span>
+            </div>
+            <div class="svg-frame">
+              <svg id="reservoir-svg" viewBox="0 0 640 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="家庭每月剛性負重與三支柱儲備水庫對比圖">
+                <rect width="640" height="245" fill="var(--background)" />
+
+                <!-- Left side: Ongoing Monthly Burden Weight -->
+                <text x="24" y="28" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">每月持續流失的剛性責任</text>
+                <rect x="24" y="42" width="188" height="176" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+
+                <rect x="38" y="56" width="160" height="44" rx="3" fill="var(--tint-danger)" stroke="var(--error)" stroke-width="1.2" />
+                <text x="48" y="75" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--error)">房貸 / 房租仍在</text>
+                <text id="svg-burn-mortgage" x="188" y="91" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">3.5 萬/月</text>
+
+                <rect x="38" y="108" width="160" height="44" rx="3" fill="var(--tint-gold)" stroke="var(--tertiary)" stroke-width="1.2" />
+                <text x="48" y="127" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--tertiary)">孩子＋父母＋生活仍在</text>
+                <text id="svg-burn-living" x="188" y="143" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">4.5 萬/月</text>
+
+                <line x1="38" y1="166" x2="198" y2="166" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="38" y="185" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--on-surface)">每月總缺口</text>
+                <text id="svg-burn-total" x="196" y="185" text-anchor="end" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--error)">8.0 萬/月</text>
+                <text id="svg-income-note" x="38" y="205" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">原收入 12.0 萬已歸零</text>
+
+                <!-- Arrow from reservoir to burden -->
+                <path d="M242 130 L218 130" stroke="var(--outline)" stroke-width="2" />
+                <polygon points="222,124 212,130 222,136" fill="var(--outline)" />
+
+                <!-- Right side: 3 Pillar Tanks -->
+                <text x="256" y="28" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">三大支柱實際能留住的救援資金（萬元）</text>
+
+                <!-- Tank 1: Bank Cash -->
+                <rect x="256" y="42" width="112" height="148" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5" />
+                <rect id="tank-fill-bank" x="257" y="130" width="110" height="59" rx="2" fill="var(--tint-banking)" />
+                <text x="312" y="64" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--data-1)">銀行存款</text>
+                <text id="tank-val-bank" x="312" y="152" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--data-1)">40 萬</text>
+                <text x="312" y="208" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">即時零折損</text>
+
+                <!-- Tank 2: Securities Liquidated -->
+                <rect x="382" y="42" width="112" height="148" rx="4" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.5" />
+                <rect id="tank-fill-sec" x="383" y="96" width="110" height="93" rx="2" fill="var(--tint-securities)" />
+                <text x="438" y="64" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--data-4)">證券變現</text>
+                <text id="tank-val-sec" x="438" y="152" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--data-4)">90 萬</text>
+                <text id="tank-sub-sec" x="438" y="208" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">已扣跌幅 -25%</text>
+
+                <!-- Tank 3: Insurance Payout -->
+                <rect x="508" y="42" width="112" height="148" rx="4" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.5" />
+                <rect id="tank-fill-ins" x="509" y="88" width="110" height="101" rx="2" fill="var(--tint-insurance)" />
+                <text x="564" y="64" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--data-3)">保險理賠</text>
+                <text id="tank-val-ins" x="564" y="152" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--data-3)">100 萬</text>
+                <text x="564" y="208" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">契約足額留住</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Chart C: 24-Month Survival Curve -->
+          <div class="chart-card">
+            <h3 class="card-title">24 個月家庭剩餘防護資金走勢：有保險 vs. 無保險</h3>
+            <p class="chart-subtitle">萬元（扣減每月房貸與生活開銷後之剩餘緩衝資金；降至 0 代表家庭現金流斷鏈）</p>
+            <div class="chart-box" style="min-height: 280px; height: 280px;">
+              <canvas id="chart-runway"></canvas>
+            </div>
+            <div class="chart-callout" id="calc-verdict-callout">
+              <strong>抗壓診斷：</strong>在「市場下跌 25% 同時收入歸零」的雙重打擊下，單靠存款與賣股只能撐 16.3 個月；加上保險給付後，總緩衝延長至 28.8 個月，讓家人有超過兩年的轉圜期。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: PERSISTENT DIAGNOSTIC CHECKLIST & EXPORT
+         ========================================================= -->
+    <section class="reveal-section" id="sec-checklist">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">行動自我檢核</span>
+          <span class="dossier-meta">05 // 財務結構健檢紀錄表 · PERSISTENT CHECKLIST</span>
+        </div>
+        <span class="dossier-meta" id="checklist-progress-badge">已完成 0 / 6 項檢核</span>
+      </div>
+
+      <h2 class="section-title">檢查你的資產配置，別讓它只剩下「追夢的功能」</h2>
+      <p class="prose-lead">
+        勾選你目前已經完成確認的財務防線，並記下你的下一步調整備忘。系統會自動保留你的檢核紀錄與壓力測試參數，下次開啟時可直接接續檢視，也可匯出成檢核摘要檔。
+      </p>
+
+      <div class="checklist-grid">
+        <div class="checklist-items" id="checklist-container">
+          <label class="check-item" id="chk-wrap-0">
+            <input type="checkbox" id="chk-0" onchange="toggleChecklistItem(0)">
+            <span>
+              <span class="check-text-title">1. 已區分「投資帳戶」與「緊急預備金」</span>
+              <span class="check-text-desc">不會把股票部位當作救命錢，避免在景氣最差、股價打折時被迫賣出認賠。</span>
+            </span>
+          </label>
+
+          <label class="check-item" id="chk-wrap-1">
+            <input type="checkbox" id="chk-1" onchange="toggleChecklistItem(1)">
+            <span>
+              <span class="check-text-title">2. 已算清家庭「每月最低剛性支出」總額</span>
+              <span class="check-text-desc">明確掌握房貸／房租、孩子教育養育費與父母孝親費加總後的每月必付門檻。</span>
+            </span>
+          </label>
+
+          <label class="check-item" id="chk-wrap-2">
+            <input type="checkbox" id="chk-2" onchange="toggleChecklistItem(2)">
+            <span>
+              <span class="check-text-title">3. 理解銀行的借款邏輯：看重還款能力而非交情</span>
+              <span class="check-text-desc">明白在收入中斷或房價下跌時，銀行可能要求補擔保品或緊縮授信，不會依賴「出事再去借錢」。</span>
+            </span>
+          </label>
+
+          <label class="check-item" id="chk-wrap-3">
+            <input type="checkbox" id="chk-3" onchange="toggleChecklistItem(3)">
+            <span>
+              <span class="check-text-title">4. 主要收入者的失能／壽險／重大傷病保額可撐住 24 個月以上</span>
+              <span class="check-text-desc">確保若主要支柱倒下，理賠金足以替家人扛過至少兩年的生活轉型期。</span>
+            </span>
+          </label>
+
+          <label class="check-item" id="chk-wrap-4">
+            <input type="checkbox" id="chk-4" onchange="toggleChecklistItem(4)">
+            <span>
+              <span class="check-text-title">5. 能冷靜分辨牛市時「自己厲害」與「市場行情」</span>
+              <span class="check-text-desc">面對證券業的熱門題材推薦，仍保留風控意識，不盲目放大槓桿。</span>
+            </span>
+          </label>
+
+          <label class="check-item" id="chk-wrap-5">
+            <input type="checkbox" id="chk-5" onchange="toggleChecklistItem(5)">
+            <span>
+              <span class="check-text-title">6. 每年固定為「證券・銀行・保險」三支柱做一次體檢</span>
+              <span class="check-text-desc">隨著房貸增加、孩子出生或父母年邁，同步更新保障額度與現金水位。</span>
+            </span>
+          </label>
+        </div>
+
+        <aside class="figure-card" style="display:flex;flex-direction:column;gap:var(--space-md);">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <h3 class="card-title">財務健檢完成度</h3>
+            <span class="kpi-value" id="checklist-score-big" style="font-size:1.75rem;">0 / 6</span>
+          </div>
+
+          <div style="height:8px;background:var(--surface-container-high);border-radius:var(--rounded);overflow:hidden;">
+            <div id="checklist-progress-bar" style="width:0%;height:100%;background:var(--data-3);transition:width var(--dur-short) var(--ease-out);"></div>
+          </div>
+
+          <div class="input-group">
+            <label for="user-review-note" style="font-size:0.9rem;font-weight:600;">我的下一步調整備忘（自動儲存）</label>
+            <textarea id="user-review-note" class="notes-textarea" placeholder="例如：下週盤點家庭房貸餘額與定期壽險缺口，確認是否足夠支撐 24 個月開銷…" oninput="handleNoteChange(this.value)"></textarea>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn-primary" onclick="exportDiagnosticReport()">
+              <i data-lucide="download" style="width:16px;height:16px;" aria-hidden="true"></i>
+              匯出診斷報告
+            </button>
+            <button type="button" class="btn-secondary" id="btn-reset-all" onclick="handleResetClick(this)">
+              重設紀錄
+            </button>
+          </div>
+
+          <div class="status-toast" id="save-status-msg" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CLOSING TAKEAWAY
+         ========================================================= -->
+    <footer class="closing-manifesto reveal-section">
+      <blockquote>
+        「證券不是壞人，銀行也不是壞人，保險更不是救世主。只是三個人分工不同：證券陪你追夢，銀行陪你用錢，保險陪你扛過人生最不想遇到的那一天。」
+      </blockquote>
+      <p style="margin:0;color:var(--on-surface-variant);">
+        真正的金融規劃，從來不是比誰賺得比較快，而是在你把錢交出去之前，先回答這個問題：<strong>如果我不能賺錢了，我的家還撐得住嗎？</strong>
+      </p>
+      <p class="source-credit">
+        資料來源與改寫基礎：〈畸形的金融業：你到底會把錢交給誰？〉原著觀點結構與比喻架構；壓力測試計算機與視覺圖譜為本頁建構之教學模擬模型。
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================
+    // GLOBAL STATE & DATA DICTIONARIES (Template Literals Only)
+    // =========================================================
+    let currentWeather = `sunny`;
+    let currentHeroRole = `securities`;
+    let currentDashboardFocus = `all`;
+
+    const roleLenses = {
+      sec: `surface`,
+      bnk: `surface`,
+      ins: `surface`
+    };
+
+    const checklistState = [false, false, false, false, false, false];
+    let userMemoText = ``;
+
+    let trajectoryChart = null;
+    let dimensionsChart = null;
+    let runwayChart = null;
+
+    const ROLE_DATA = {
+      securities: {
+        badgeClass: `securities`,
+        badgeText: `小三型人格 · 追逐成長`,
+        title: `證券業：最會打扮的小三`,
+        quote: `「市場有機會、AI有未來、這檔值得關注！」——但賠錢時只會淡淡地說：「投資本來就有風險喔。」`,
+        timing: `在你有錢的時候，幫你追求更多錢`,
+        mission: `錢怎麼變多`,
+        risk: `叫你不要怕風險`,
+        punchline: `「賺錢你自己厲害，賠錢你自己負責。」`,
+        weatherReaction: {
+          sunny: `氣氛最熱絡，推播熱門飆股，讓你覺得自己是股神`,
+          storm: `提醒「市場有波動」，虧損時轉身繼續服務下一位客戶`,
+          crisis: `無法提供現金流；若被迫賣股救家，只能忍痛認賠縮水`
+        }
+      },
+      banking: {
+        badgeClass: `banking`,
+        badgeText: `老婆型人格 · 掌控流動`,
+        title: `銀行業：比較像老婆`,
+        quote: `平常最溫柔：「歡迎存款，這邊可以幫您規劃貸款。」遇到難關時卻問：「收入證明呢？負債比呢？」`,
+        timing: `在你需要錢的時候，看看你值不值得借錢`,
+        mission: `錢怎麼流動`,
+        risk: `叫你控制風險`,
+        punchline: `「銀行不是不愛你，只是它愛的是你的還款能力。錢不是我的，記得還我。」`,
+        weatherReaction: {
+          sunny: `熱情招攬存款與房貸信貸，給足你流動性與額度`,
+          storm: `房子跌價通知補擔保品，企業營收下滑就開始緊盯現金流`,
+          crisis: `失去收入證明後信用評等下降，此時最難借到救急的錢`
+        }
+      },
+      insurance: {
+        badgeClass: `insurance`,
+        badgeText: `守門員人格 · 風險留錢`,
+        title: `保險業：最不喜歡卻最需要`,
+        quote: `買的時候最沒感覺：「又要花錢喔？我身體很好！」用到的時候通常已經不是什麼好消息。`,
+        timing: `在你失去賺錢能力時，想辦法替你留住錢`,
+        mission: `錢怎麼不要一次歸零`,
+        risk: `幫你把風險變成一筆可以承受的錢`,
+        punchline: `「別再問保險有什麼用，真正該問的是：如果出事，我有沒有能力自己買單？」`,
+        weatherReaction: {
+          sunny: `容易被忽視與抗拒，像一筆沒有存在感的固定開銷`,
+          storm: `保障契約不受股市空頭與房價下跌影響，照常運作`,
+          crisis: `唯一在此刻啟動反向現金流的角色，替家人扛住房貸與生活費`
+        }
+      }
+    };
+
+    const WEATHER_MAP = {
+      sunny: {
+        code: `SCENARIO: BULL_MARKET`,
+        bannerText: `目前情境：順風牛市 — 你的收入穩定、資產上漲，三方都想靠近你`,
+        bannerFill: `var(--tint-gold)`,
+        bannerTextFill: `var(--tertiary)`,
+        householdSub: `收入充裕・追夢心態高`,
+        secFlowLabel: `追夢資金湧入 ↑`,
+        bnkFlowLabel: `存款與貸款往來`,
+        insFlowLabel: `小額保費備援`,
+        secBubble: `「AI有未來，這檔值得關注！」`,
+        bnkBubble: `「歡迎存款，這邊幫您規劃貸款」`,
+        insBubble: `「我現在身體很好，用不到吧？」`,
+        secWidth: `3.5`,
+        bnkWidth: `3`,
+        insWidth: `1.5`,
+        insDash: `4 4`
+      },
+      storm: {
+        code: `SCENARIO: RECESSION`,
+        bannerText: `目前情境：景氣寒冬 — 房價下跌、營收轉弱，銀行開始關心擔保品`,
+        bannerFill: `var(--tint-banking)`,
+        bannerTextFill: `var(--data-1)`,
+        householdSub: `現金流緊縮・資產波動`,
+        secFlowLabel: `帳面回吐・風險自負`,
+        bnkFlowLabel: `補擔保品・嚴查負債比`,
+        insFlowLabel: `契約穩定有效`,
+        secBubble: `「投資本來就有風險喔。」`,
+        bnkBubble: `「房屋跌價，請補足擔保品！」`,
+        insBubble: `「不受市場波動影響，持續守候」`,
+        secWidth: `1.5`,
+        bnkWidth: `3.5`,
+        insWidth: `2`,
+        insDash: `4 4`
+      },
+      crisis: {
+        code: `SCENARIO: INCOME_STOP`,
+        bannerText: `目前情境：收入歸零 — 房貸・孩子・父母責任仍在，只有保險反向注資！`,
+        bannerFill: `var(--tint-danger)`,
+        bannerTextFill: `var(--error)`,
+        householdSub: `收入歸零・房貸與扶養仍在`,
+        secFlowLabel: `急售變現恐面臨折損`,
+        bnkFlowLabel: `無收入證明・授信凍結`,
+        insFlowLabel: `保險理賠金反向注入 ↑`,
+        secBubble: `「此刻賣股＝認賠出清…」`,
+        bnkBubble: `「先生，您的收入證明呢？」`,
+        insBubble: `「替你留住錢，扛住這個家！」`,
+        secWidth: `1.5`,
+        bnkWidth: `1.5`,
+        insWidth: `4.5`,
+        insDash: `none`
+      }
+    };
+
+    const SPOT_COPY = {
+      sec: {
+        surface: {
+          badge: `聚光燈模式：AI 願景與飆股`,
+          html: `<strong>「市場有機會、AI有未來、這檔值得關注！」</strong>你一聽，心跳加速、手指一滑，股票就買下去了。賺錢的時候，你真的覺得自己是股神。`
+        },
+        reality: {
+          badge: `風險自負模式：行情反轉`,
+          html: `<strong>「賺錢你自己厲害，賠錢你自己負責。」</strong>賠錢的時候，營業員只會淡淡地說：「投資本來就有風險喔。」然後轉身繼續服務下一位客戶。`
+        }
+      },
+      bnk: {
+        surface: {
+          badge: `溫柔規劃：存款與貸款服務`,
+          html: `<strong>「歡迎存款，我們幫你保管；缺錢時可以幫你借。」</strong>平常最溫柔：「先生，這邊可以幫您規劃貸款。」只要信用良好、現金流穩定，一切好談。`
+        },
+        reality: {
+          badge: `審核實境：只愛你的還款能力`,
+          html: `<strong>「銀行不是不愛你，只是它愛的是你的還款能力。」</strong>房屋跌價就通知補擔保品，遇難關就追問收入證明與負債比——其實它只是提醒你：「錢不是我的，記得還我。」`
+        }
+      },
+      ins: {
+        surface: {
+          badge: `晴天備援：平時最無感支出`,
+          html: `<strong>「又要花錢喔？我現在身體很好啊，應該用不到吧？」</strong>買的時候最沒感覺，因為它交換的是一份「希望永遠不要派上用場」的契約。`
+        },
+        reality: {
+          badge: `風暴防護：扛住不斷鏈的家`,
+          html: `<strong>「收入沒了，房貸、孩子、父母責任還在。」</strong>保險在你失去賺錢能力時，把毀滅性的風險變成一筆可以承受的錢，讓家不至於一次歸零。`
+        }
+      }
+    };
+
+    const PRESETS = {
+      single: { income: 6.5, mortgage: 1.8, living: 2.2, cash: 25, invest: 80, drawdown: `0.25`, insurance: 50 },
+      young_family: { income: 12, mortgage: 3.5, living: 4.5, cash: 40, invest: 120, drawdown: `0.25`, insurance: 100 },
+      sandwich: { income: 16, mortgage: 4.8, living: 7.2, cash: 60, invest: 150, drawdown: `0.25`, insurance: 180 },
+      leveraged: { income: 15, mortgage: 6.0, living: 5.0, cash: 15, invest: 320, drawdown: `0.45`, insurance: 20 }
+    };
+
+    // Helper: read CSS custom property safely for Canvas/Chart.js
+    function cssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // =========================================================
+    // NAVIGATION & SECTION REVEAL
+    // =========================================================
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function initScrollReveal() {
+      const els = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function (el) { obs.observe(el); });
+    }
+
+    // =========================================================
+    // SECTION 1: HERO TRIANGLE INTERACTION
+    // =========================================================
+    function handleNodeKey(event, role) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectHeroRole(role);
+      }
+    }
+
+    function setWeather(weatherKey) {
+      if (!WEATHER_MAP[weatherKey]) return;
+      currentWeather = weatherKey;
+      const w = WEATHER_MAP[weatherKey];
+
+      [`sunny`, `storm`, `crisis`].forEach(function (k) {
+        const btn = document.getElementById(`weather-` + k);
+        if (btn) btn.classList.toggle(`is-active`, k === weatherKey);
+      });
+
+      const banner = document.getElementById(`svg-weather-banner`);
+      const title = document.getElementById(`svg-weather-title`);
+      const code = document.getElementById(`svg-weather-code`);
+      const hStatus = document.getElementById(`household-status-text`);
+
+      if (banner) banner.setAttribute(`fill`, w.bannerFill);
+      if (title) {
+        title.textContent = w.bannerText;
+        title.setAttribute(`fill`, w.bannerTextFill);
+      }
+      if (code) code.textContent = w.code;
+      if (hStatus) hStatus.textContent = w.householdSub;
+
+      const fSec = document.getElementById(`flow-label-sec`);
+      const fBnk = document.getElementById(`flow-label-bnk`);
+      const fIns = document.getElementById(`flow-label-ins`);
+      if (fSec) fSec.textContent = w.secFlowLabel;
+      if (fBnk) fBnk.textContent = w.bnkFlowLabel;
+      if (fIns) fIns.textContent = w.insFlowLabel;
+
+      const bSec = document.getElementById(`bubble-sec-1`);
+      const bBnk = document.getElementById(`bubble-bnk-1`);
+      const bIns = document.getElementById(`bubble-ins-1`);
+      if (bSec) bSec.textContent = w.secBubble;
+      if (bBnk) bBnk.textContent = w.bnkBubble;
+      if (bIns) bIns.textContent = w.insBubble;
+
+      const lineSec = document.getElementById(`flow-sec`);
+      const lineBnk = document.getElementById(`flow-bnk`);
+      const lineIns = document.getElementById(`flow-ins`);
+      if (lineSec) lineSec.setAttribute(`stroke-width`, w.secWidth);
+      if (lineBnk) lineBnk.setAttribute(`stroke-width`, w.bnkWidth);
+      if (lineIns) {
+        lineIns.setAttribute(`stroke-width`, w.insWidth);
+        lineIns.setAttribute(`stroke-dasharray`, w.insDash);
+        if (weatherKey === `crisis`) {
+          lineIns.setAttribute(`x1`, `485`);
+          lineIns.setAttribute(`y1`, `318`);
+          lineIns.setAttribute(`x2`, `368`);
+          lineIns.setAttribute(`y2`, `256`);
+        } else {
+          lineIns.setAttribute(`x1`, `368`);
+          lineIns.setAttribute(`y1`, `256`);
+          lineIns.setAttribute(`x2`, `485`);
+          lineIns.setAttribute(`y2`, `318`);
+        }
+      }
+
+      renderInspector();
+    }
+
+    function selectHeroRole(roleKey) {
+      if (!ROLE_DATA[roleKey]) return;
+      currentHeroRole = roleKey;
+
+      [`securities`, `banking`, `insurance`].forEach(function (r) {
+        const tab = document.getElementById(`tab-` + r);
+        if (tab) tab.classList.toggle(`is-active`, r === roleKey);
+
+        const node = document.getElementById(`node-` + r);
+        if (node) {
+          node.style.opacity = r === roleKey ? `1` : `0.78`;
+        }
+      });
+
+      renderInspector();
+    }
+
+    function renderInspector() {
+      const data = ROLE_DATA[currentHeroRole];
+      if (!data) return;
+
+      const badge = document.getElementById(`insp-badge`);
+      const title = document.getElementById(`insp-title`);
+      const quote = document.getElementById(`insp-quote`);
+      const timing = document.getElementById(`insp-timing`);
+      const mission = document.getElementById(`insp-mission`);
+      const risk = document.getElementById(`insp-risk`);
+      const reaction = document.getElementById(`insp-weather-reaction`);
+      const punchline = document.getElementById(`insp-punchline`);
+
+      if (badge) {
+        badge.className = `role-badge ` + data.badgeClass;
+        badge.textContent = data.badgeText;
+      }
+      if (title) title.textContent = data.title;
+      if (quote) {
+        quote.className = `dialogue-quote ` + data.badgeClass;
+        quote.textContent = data.quote;
+      }
+      if (timing) timing.textContent = data.timing;
+      if (mission) mission.textContent = data.mission;
+      if (risk) risk.textContent = data.risk;
+      if (reaction) reaction.textContent = data.weatherReaction[currentWeather];
+      if (punchline) punchline.textContent = data.punchline;
+    }
+
+    // =========================================================
+    // SECTION 2: CHARACTER SPOT ILLUSTRATION LENS TOGGLES
+    // =========================================================
+    function setRoleLens(prefix, mode) {
+      if (!SPOT_COPY[prefix] || !SPOT_COPY[prefix][mode]) return;
+      roleLenses[prefix] = mode;
+
+      const btnSurf = document.getElementById(prefix + `-lens-surface`);
+      const btnReal = document.getElementById(prefix + `-lens-reality`);
+      if (btnSurf) btnSurf.classList.toggle(`is-active`, mode === `surface`);
+      if (btnReal) btnReal.classList.toggle(`is-active`, mode === `reality`);
+
+      const copyBox = document.getElementById(prefix + `-lens-copy`);
+      const badge = document.getElementById(prefix + `-svg-badge`);
+      if (copyBox) copyBox.innerHTML = SPOT_COPY[prefix][mode].html;
+      if (badge) badge.textContent = SPOT_COPY[prefix][mode].badge;
+
+      if (prefix === `sec`) {
+        const realityLayer = document.getElementById(`sec-reality-layer`);
+        const spotlight = document.getElementById(`sec-spotlight`);
+        if (realityLayer) realityLayer.setAttribute(`opacity`, mode === `reality` ? `1` : `0.18`);
+        if (spotlight) spotlight.setAttribute(`opacity`, mode === `reality` ? `0.2` : `0.65`);
+      } else if (prefix === `bnk`) {
+        const realityLayer = document.getElementById(`bnk-reality-layer`);
+        const beam = document.getElementById(`bnk-beam`);
+        if (realityLayer) realityLayer.setAttribute(`opacity`, mode === `reality` ? `1` : `0.18`);
+        if (beam) beam.setAttribute(`transform`, mode === `reality` ? `rotate(-10 180 62)` : `rotate(0 180 62)`);
+      } else if (prefix === `ins`) {
+        const waves = document.getElementById(`ins-storm-waves`);
+        const arc = document.getElementById(`ins-shield-arc`);
+        if (waves) waves.setAttribute(`opacity`, mode === `reality` ? `1` : `0.22`);
+        if (arc) arc.setAttribute(`stroke-width`, mode === `reality` ? `4.5` : `3`);
+      }
+    }
+
+    // =========================================================
+    // SECTION 3: PATTERN DASHBOARD CHARTS & TABLE HIGHLIGHT
+    // =========================================================
+    function initDashboardCharts() {
+      const cBank = cssToken(`--data-1`);
+      const cSec = cssToken(`--data-4`);
+      const cIns = cssToken(`--data-3`);
+      const cGrid = cssToken(`--outline-variant`);
+      const cInk = cssToken(`--on-surface`);
+      const cMuted = cssToken(`--on-surface-variant`);
+
+      const ctxA = document.getElementById(`chart-trajectory`);
+      if (ctxA && typeof Chart !== `undefined`) {
+        trajectoryChart = new Chart(ctxA, {
+          type: `line`,
+          data: {
+            labels: [`高薪順風期`, `市場波動期`, `房跌信用緊縮`, `收入中斷第1月`, `收入中斷第12月`],
+            datasets: [
+              {
+                label: `證券業（變現無折損度）`,
+                data: [92, 68, 46, 38, 30],
+                borderColor: cSec,
+                backgroundColor: cSec,
+                borderWidth: 2.5,
+                tension: 0.25,
+                pointRadius: 4
+              },
+              {
+                label: `銀行業（授信與借款意願）`,
+                data: [95, 78, 42, 18, 10],
+                borderColor: cBank,
+                backgroundColor: cBank,
+                borderWidth: 2.5,
+                tension: 0.25,
+                pointRadius: 4
+              },
+              {
+                label: `保險業（保障啟動支持度）`,
+                data: [15, 22, 35, 96, 98],
+                borderColor: cIns,
+                backgroundColor: cIns,
+                borderWidth: 3.2,
+                tension: 0.25,
+                pointRadius: 5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: `index`, intersect: false },
+            plugins: {
+              legend: {
+                position: `bottom`,
+                labels: { color: cInk, boxWidth: 14, font: { size: 12 } }
+              }
+            },
+            scales: {
+              y: {
+                min: 0,
+                max: 105,
+                grid: { color: cGrid },
+                ticks: { color: cMuted }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: cInk, font: { size: 11 } }
+              }
+            }
+          }
+        });
+      }
+
+      const ctxB = document.getElementById(`chart-dimensions`);
+      if (ctxB && typeof Chart !== `undefined`) {
+        dimensionsChart = new Chart(ctxB, {
+          type: `bar`,
+          data: {
+            labels: [`追夢報酬潛力`, `即時流動性支援`, `逆境信用容忍`, `事故留錢能力`, `日常心理接受度`],
+            datasets: [
+              {
+                label: `證券業`,
+                data: [95, 65, 30, 35, 88],
+                backgroundColor: cSec
+              },
+              {
+                label: `銀行業`,
+                data: [25, 92, 20, 45, 85],
+                backgroundColor: cBank
+              },
+              {
+                label: `保險業`,
+                data: [15, 20, 95, 98, 28],
+                backgroundColor: cIns
+              }
+            ]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: `bottom`,
+                labels: { color: cInk, boxWidth: 14, font: { size: 12 } }
+              }
+            },
+            scales: {
+              x: {
+                min: 0,
+                max: 100,
+                grid: { color: cGrid },
+                ticks: { color: cMuted }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: cInk, font: { size: 11.5 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function setDashboardFocus(focusKey) {
+      currentDashboardFocus = focusKey;
+      [`all`, `boom`, `downturn`, `shock`].forEach(function (k) {
+        const btn = document.getElementById(`filter-` + k);
+        if (btn) btn.classList.toggle(`is-active`, k === focusKey);
+      });
+
+      const note = document.getElementById(`dash-focus-note`);
+      const calloutA = document.getElementById(`chart-a-callout`);
+      const rows = document.querySelectorAll(`#comparison-table tbody tr`);
+
+      rows.forEach(function (row) {
+        const p = row.getAttribute(`data-phase`);
+        row.classList.toggle(`is-highlighted`, focusKey !== `all` && p === focusKey);
+      });
+
+      const labelsMap = {
+        all: `HIGHLIGHT: ALL PHASES`,
+        boom: `HIGHLIGHT: 順風擴張期`,
+        downturn: `HIGHLIGHT: 景氣反轉與跌價期`,
+        shock: `HIGHLIGHT: 主要收入中斷危機`
+      };
+      if (note) note.textContent = labelsMap[focusKey] || `HIGHLIGHT: ALL PHASES`;
+
+      const calloutText = {
+        all: `<strong>關鍵交叉點：</strong>當景氣反轉並進入「收入中斷第 1 月」，銀行授信收緊、證券面臨虧損變現壓力；保險理賠卻在此時由低檔躍升為家庭唯一不打折的現金來源。`,
+        boom: `<strong>順風期現象：</strong>高薪與市場繁榮時，證券（92分）與銀行（95分）全力服務你；此時人最容易忽略保險，覺得保費是多餘花費。`,
+        downturn: `<strong>反轉期警訊：</strong>當房價下跌與營收縮水同步發生，銀行開始要求補擔保品，證券帳面大幅縮水，這正是檢驗家庭現金流韌性的前哨戰。`,
+        shock: `<strong>收入中斷瞬間：</strong>銀行授信驟降至 18 分以下（缺乏還款證明）；唯獨保險啟動契約責任（96–98 分），替你把毀滅風險轉為可承受金額。`
+      };
+      if (calloutA) calloutA.innerHTML = calloutText[focusKey] || calloutText.all;
+    }
+
+    // =========================================================
+    // SECTION 4: STRESS-TEST CALCULATOR (Dedicated Dual Syncs)
+    // =========================================================
+    function clampNum(val, min, max, fallback) {
+      const n = parseFloat(val);
+      if (isNaN(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function syncIncomeFromSlider(val) {
+      const inp = document.getElementById(`input-income`);
+      if (inp) inp.value = val;
+      updateStressTest();
+      persistAppState();
+    }
+    function syncIncomeFromNumber(val) {
+      const sld = document.getElementById(`slider-income`);
+      if (sld) sld.value = clampNum(val, 3, 40, 12);
+      updateStressTest();
+      persistAppState();
+    }
+
+    function syncMortgageFromSlider(val) {
+      const inp = document.getElementById(`input-mortgage`);
+      if (inp) inp.value = val;
+      updateStressTest();
+      persistAppState();
+    }
+    function syncMortgageFromNumber(val) {
+      const sld = document.getElementById(`slider-mortgage`);
+      if (sld) sld.value = clampNum(val, 0, 15, 3.5);
+      updateStressTest();
+      persistAppState();
+    }
+
+    function syncLivingFromSlider(val) {
+      const inp = document.getElementById(`input-living`);
+      if (inp) inp.value = val;
+      updateStressTest();
+      persistAppState();
+    }
+    function syncLivingFromNumber(val) {
+      const sld = document.getElementById(`slider-living`);
+      if (sld) sld.value = clampNum(val, 1, 20, 4.5);
+      updateStressTest();
+      persistAppState();
+    }
+
+    function syncCashFromSlider(val) {
+      const inp = document.getElementById(`input-cash`);
+      if (inp) inp.value = val;
+      updateStressTest();
+      persistAppState();
+    }
+    function syncCashFromNumber(val) {
+      const sld = document.getElementById(`slider-cash`);
+      if (sld) sld.value = clampNum(val, 0, 300, 40);
+      updateStressTest();
+      persistAppState();
+    }
+
+    function syncInvestFromSlider(val) {
+      const inp = document.getElementById(`input-invest`);
+      if (inp) inp.value = val;
+      updateStressTest();
+      persistAppState();
+    }
+    function syncInvestFromNumber(val) {
+      const sld = document.getElementById(`slider-invest`);
+      if (sld) sld.value = clampNum(val, 0, 500, 120);
+      updateStressTest();
+      persistAppState();
+    }
+
+    function syncInsuranceFromSlider(val) {
+      const inp = document.getElementById(`input-insurance`);
+      if (inp) inp.value = val;
+      updateStressTest();
+      persistAppState();
+    }
+    function syncInsuranceFromNumber(val) {
+      const sld = document.getElementById(`slider-insurance`);
+      if (sld) sld.value = clampNum(val, 0, 600, 100);
+      updateStressTest();
+      persistAppState();
+    }
+
+    function applyPreset(key, btnEl) {
+      const p = PRESETS[key];
+      if (!p) return;
+
+      document.querySelectorAll(`.preset-bar .btn-secondary`).forEach(function (b) {
+        b.classList.remove(`is-active`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+      }
+
+      setCalcFieldValues(p);
+      updateStressTest();
+      persistAppState();
+    }
+
+    function setCalcFieldValues(vals) {
+      const pairs = [
+        [`income`, vals.income, 3, 40],
+        [`mortgage`, vals.mortgage, 0, 15],
+        [`living`, vals.living, 1, 20],
+        [`cash`, vals.cash, 0, 300],
+        [`invest`, vals.invest, 0, 500],
+        [`insurance`, vals.insurance, 0, 600]
+      ];
+      pairs.forEach(function (item) {
+        const sld = document.getElementById(`slider-` + item[0]);
+        const inp = document.getElementById(`input-` + item[0]);
+        if (inp) inp.value = item[1];
+        if (sld) sld.value = clampNum(item[1], item[2], item[3], item[1]);
+      });
+      const dd = document.getElementById(`select-drawdown`);
+      if (dd && vals.drawdown !== undefined) dd.value = String(vals.drawdown);
+    }
+
+    function readCalcParams() {
+      const income = clampNum((document.getElementById(`input-income`) || {}).value, 0, 500, 12);
+      const mortgage = clampNum((document.getElementById(`input-mortgage`) || {}).value, 0, 200, 3.5);
+      const living = clampNum((document.getElementById(`input-living`) || {}).value, 0.5, 200, 4.5);
+      const cash = clampNum((document.getElementById(`input-cash`) || {}).value, 0, 5000, 40);
+      const invest = clampNum((document.getElementById(`input-invest`) || {}).value, 0, 10000, 120);
+      const drawdown = parseFloat((document.getElementById(`select-drawdown`) || {}).value || `0.25`);
+      const insurance = clampNum((document.getElementById(`input-insurance`) || {}).value, 0, 10000, 100);
+      return { income, mortgage, living, cash, invest, drawdown, insurance };
+    }
+
+    function updateStressTest() {
+      const p = readCalcParams();
+      const monthlyBurn = Math.max(0.5, p.mortgage + p.living);
+      const investNet = p.invest * (1 - p.drawdown);
+      const nakedReserve = p.cash + investNet;
+      const totalReserve = nakedReserve + p.insurance;
+
+      const nakedMonths = nakedReserve / monthlyBurn;
+      const totalMonths = totalReserve / monthlyBurn;
+      const addedMonths = totalMonths - nakedMonths;
+
+      // Update KPI Cards
+      const kpiRunwayVal = document.getElementById(`kpi-runway-val`);
+      const kpiRunwayStatus = document.getElementById(`kpi-runway-status`);
+      const kpiRunwayCard = document.getElementById(`kpi-runway-card`);
+      const kpiBurnVal = document.getElementById(`kpi-burn-val`);
+      const kpiNakedVal = document.getElementById(`kpi-naked-val`);
+      const kpiNakedSub = document.getElementById(`kpi-naked-sub`);
+
+      const years = Math.floor(totalMonths / 12);
+      const remMonths = Math.round(totalMonths % 12);
+      if (kpiRunwayVal) kpiRunwayVal.textContent = totalMonths.toFixed(1) + ` 個月`;
+      if (kpiRunwayStatus) {
+        const yStr = years > 0 ? `約 ` + years + ` 年 ` + remMonths + ` 個月` : `不足一年`;
+        let levelStr = `緩衝充裕`;
+        if (totalMonths < 6) levelStr = `高危：半年內恐斷鏈`;
+        else if (totalMonths < 18) levelStr = `警戒：低於 18 個月安全線`;
+        kpiRunwayStatus.textContent = yStr + ` · ` + levelStr;
+      }
+      if (kpiRunwayCard) {
+        kpiRunwayCard.classList.remove(`status-safe`, `status-warn`, `status-danger`);
+        if (totalMonths >= 24) kpiRunwayCard.classList.add(`status-safe`);
+        else if (totalMonths >= 10) kpiRunwayCard.classList.add(`status-warn`);
+        else kpiRunwayCard.classList.add(`status-danger`);
+      }
+
+      if (kpiBurnVal) kpiBurnVal.textContent = monthlyBurn.toFixed(1) + ` 萬`;
+      if (kpiNakedVal) kpiNakedVal.textContent = nakedMonths.toFixed(1) + ` 個月`;
+      if (kpiNakedSub) kpiNakedSub.textContent = `缺少保險將縮短 ` + addedMonths.toFixed(1) + ` 個月`;
+
+      // Update Live SVG Reservoir
+      const tag = document.getElementById(`svg-reservoir-tag`);
+      if (tag) tag.textContent = `TOTAL RESERVE: ` + Math.round(totalReserve) + ` 萬`;
+
+      const svgM = document.getElementById(`svg-burn-mortgage`);
+      const svgL = document.getElementById(`svg-burn-living`);
+      const svgT = document.getElementById(`svg-burn-total`);
+      const svgInc = document.getElementById(`svg-income-note`);
+      if (svgM) svgM.textContent = p.mortgage.toFixed(1) + ` 萬/月`;
+      if (svgL) svgL.textContent = p.living.toFixed(1) + ` 萬/月`;
+      if (svgT) svgT.textContent = monthlyBurn.toFixed(1) + ` 萬/月`;
+      if (svgInc) svgInc.textContent = `原收入 ` + p.income.toFixed(1) + ` 萬已歸零`;
+
+      const maxTankVal = Math.max(100, p.cash, investNet, p.insurance);
+      updateSvgTank(`bank`, p.cash, maxTankVal);
+      updateSvgTank(`sec`, investNet, maxTankVal);
+      updateSvgTank(`ins`, p.insurance, maxTankVal);
+
+      const subSec = document.getElementById(`tank-sub-sec`);
+      if (subSec) subSec.textContent = `已扣跌幅 -` + Math.round(p.drawdown * 100) + `%`;
+
+      // Update Verdict Callout
+      const verdict = document.getElementById(`calc-verdict-callout`);
+      if (verdict) {
+        const pctDrop = Math.round(p.drawdown * 100);
+        if (totalMonths < 12) {
+          verdict.innerHTML = `<strong>高風險預警：</strong>若主要收入中斷且股市回檔 ${pctDrop}%，目前總救援資金僅能支撐 <strong>${totalMonths.toFixed(1)} 個月</strong>。建議優先檢視家庭保險缺口與現金水位，避免房貸與養育責任瞬間壓垮家庭。`;
+        } else if (totalMonths < 24) {
+          verdict.innerHTML = `<strong>中等緩衝提示：</strong>在股市回檔 ${pctDrop}% 的情境下，單靠存款與賣股僅能撐 ${nakedMonths.toFixed(1)} 個月；保險讓總跑道延長至 <strong>${totalMonths.toFixed(1)} 個月</strong>。若家中有年幼子女或長照責任，建議目標拉高至 24 個月以上。`;
+        } else {
+          verdict.innerHTML = `<strong>穩健防線達成：</strong>即使面對市場修正 ${pctDrop}% 與收入歸零，你的三支柱總儲備仍可支撐 <strong>${totalMonths.toFixed(1)} 個月</strong>（其中保險貢獻了 ${addedMonths.toFixed(1)} 個月關鍵緩衝），足以讓家人從容重整生活。`;
+        }
+      }
+
+      // Update Runway Chart (Month 0 to Month 24)
+      updateRunwayChart(totalReserve, nakedReserve, monthlyBurn);
+    }
+
+    function updateSvgTank(key, val, maxVal) {
+      const fillEl = document.getElementById(`tank-fill-` + key);
+      const valEl = document.getElementById(`tank-val-` + key);
+      const maxH = 114;
+      const bottomY = 189;
+      const h = Math.max(4, Math.min(maxH, (val / maxVal) * maxH));
+      if (fillEl) {
+        fillEl.setAttribute(`y`, String(bottomY - h));
+        fillEl.setAttribute(`height`, String(h));
+      }
+      if (valEl) valEl.textContent = Math.round(val) + ` 萬`;
+    }
+
+    function updateRunwayChart(totalReserve, nakedReserve, monthlyBurn) {
+      const labels = [];
+      const seriesWithIns = [];
+      const seriesNoIns = [];
+      for (let m = 0; m <= 24; m += 2) {
+        labels.push(`第 ` + m + ` 月`);
+        seriesWithIns.push(Math.max(0, Math.round(totalReserve - monthlyBurn * m)));
+        seriesNoIns.push(Math.max(0, Math.round(nakedReserve - monthlyBurn * m)));
+      }
+
+      const cIns = cssToken(`--data-3`);
+      const cNoIns = cssToken(`--data-4`);
+      const cGrid = cssToken(`--outline-variant`);
+      const cInk = cssToken(`--on-surface`);
+      const cMuted = cssToken(`--on-surface-variant`);
+
+      const canvas = document.getElementById(`chart-runway`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      if (!runwayChart) {
+        runwayChart = new Chart(canvas, {
+          type: `line`,
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: `目前配置（含保險理賠金）`,
+                data: seriesWithIns,
+                borderColor: cIns,
+                backgroundColor: cssToken(`--tint-insurance`),
+                borderWidth: 3,
+                fill: true,
+                tension: 0.1
+              },
+              {
+                label: `無保險配置（僅存款＋賣股變現）`,
+                data: seriesNoIns,
+                borderColor: cNoIns,
+                borderDash: [6, 4],
+                borderWidth: 2.5,
+                fill: false,
+                tension: 0.1
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: `index`, intersect: false },
+            plugins: {
+              legend: {
+                position: `bottom`,
+                labels: { color: cInk, boxWidth: 14, font: { size: 12 } }
+              }
+            },
+            scales: {
+              y: {
+                min: 0,
+                grid: { color: cGrid },
+                ticks: { color: cMuted }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: cInk, font: { size: 11 } }
+              }
+            }
+          }
+        });
+      } else {
+        runwayChart.data.labels = labels;
+        runwayChart.data.datasets[0].data = seriesWithIns;
+        runwayChart.data.datasets[1].data = seriesNoIns;
+        runwayChart.update();
+      }
+    }
+
+    // =========================================================
+    // SECTION 5: CHECKLIST, PERSISTENCE & EXPORT
+    // =========================================================
+    function toggleChecklistItem(idx) {
+      const cb = document.getElementById(`chk-` + idx);
+      if (!cb) return;
+      checklistState[idx] = Boolean(cb.checked);
+      renderChecklistUI();
+      persistAppState();
+    }
+
+    function renderChecklistUI() {
+      let done = 0;
+      for (let i = 0; i < checklistState.length; i++) {
+        const cb = document.getElementById(`chk-` + i);
+        const wrap = document.getElementById(`chk-wrap-` + i);
+        if (cb) cb.checked = checklistState[i];
+        if (wrap) wrap.classList.toggle(`is-checked`, checklistState[i]);
+        if (checklistState[i]) done++;
+      }
+
+      const badge = document.getElementById(`checklist-progress-badge`);
+      const big = document.getElementById(`checklist-score-big`);
+      const bar = document.getElementById(`checklist-progress-bar`);
+      if (badge) badge.textContent = `已完成 ` + done + ` / 6 項檢核`;
+      if (big) big.textContent = done + ` / 6`;
+      if (bar) bar.style.width = Math.round((done / 6) * 100) + `%`;
+    }
+
+    function handleNoteChange(val) {
+      userMemoText = val;
+      persistAppState();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById(`save-status-msg`);
+      if (el) el.textContent = msg;
+    }
+
+    function handleResetClick(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認重設`;
+        showToast(`請再次點擊「確認重設」以恢復預設值`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設紀錄`;
+
+      for (let i = 0; i < checklistState.length; i++) {
+        checklistState[i] = false;
+      }
+      userMemoText = ``;
+      const noteEl = document.getElementById(`user-review-note`);
+      if (noteEl) noteEl.value = ``;
+
+      setCalcFieldValues(PRESETS.young_family);
+      updateStressTest();
+      renderChecklistUI();
+      persistAppState();
+      showToast(`已重設為預設情境與空白檢核紀錄`);
+    }
+
+    function exportDiagnosticReport() {
+      const p = readCalcParams();
+      const monthlyBurn = Math.max(0.5, p.mortgage + p.living);
+      const investNet = p.invest * (1 - p.drawdown);
+      const nakedMonths = (p.cash + investNet) / monthlyBurn;
+      const totalMonths = (p.cash + investNet + p.insurance) / monthlyBurn;
+      const doneCount = checklistState.filter(Boolean).length;
+
+      const report = [
+        `=== 畸形的金融業：家庭財務抗壓與三支柱健檢報告 ===`,
+        `每月剛性支出：${monthlyBurn.toFixed(1)} 萬元（房貸 ${p.mortgage} 萬 + 生活扶養 ${p.living} 萬）`,
+        `銀行存款：${p.cash} 萬元`,
+        `證券市值：${p.invest} 萬元（假設跌價 ${Math.round(p.drawdown * 100)}% 後可變現 ${Math.round(investNet)} 萬元）`,
+        `保險給付額度：${p.insurance} 萬元`,
+        `無保險支撐跑道：${nakedMonths.toFixed(1)} 個月`,
+        `含保險總支撐跑道：${totalMonths.toFixed(1)} 個月`,
+        `自我診斷清單完成度：${doneCount} / 6 項`,
+        `個人調整備忘：${userMemoText || `（未填寫）`}`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: report,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `financial_stress_test_report.txt`
+        });
+        showToast(`已觸發診斷報告下載`);
+      } else {
+        showToast(`報告已生成完成`);
+      }
+    }
+
+    // =========================================================
+    // STATE PERSISTENCE (notebookAppApi)
+    // =========================================================
+    async function persistAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      const calcParams = readCalcParams();
+      try {
+        await window.notebookAppApi.setAppState({
+          calcParams: calcParams,
+          checklistState: checklistState,
+          userMemoText: userMemoText,
+          currentWeather: currentWeather,
+          currentHeroRole: currentHeroRole
+        });
+        showToast(`已自動儲存檢核進度與測試參數`);
+      } catch (err) {
+        // Ignore transient sandbox save errors silently
+      }
+    }
+
+    async function restoreAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) return;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (!saved) return;
+
+        if (saved.calcParams) {
+          setCalcFieldValues({
+            income: saved.calcParams.income,
+            mortgage: saved.calcParams.mortgage,
+            living: saved.calcParams.living,
+            cash: saved.calcParams.cash,
+            invest: saved.calcParams.invest,
+            drawdown: String(saved.calcParams.drawdown),
+            insurance: saved.calcParams.insurance
+          });
+        }
+        if (Array.isArray(saved.checklistState)) {
+          for (let i = 0; i < checklistState.length; i++) {
+            checklistState[i] = Boolean(saved.checklistState[i]);
+          }
+        }
+        if (typeof saved.userMemoText === `string`) {
+          userMemoText = saved.userMemoText;
+          const noteEl = document.getElementById(`user-review-note`);
+          if (noteEl) noteEl.value = userMemoText;
+        }
+        if (saved.currentWeather && WEATHER_MAP[saved.currentWeather]) {
+          setWeather(saved.currentWeather);
+        }
+        if (saved.currentHeroRole && ROLE_DATA[saved.currentHeroRole]) {
+          selectHeroRole(saved.currentHeroRole);
+        }
+      } catch (err) {
+        // Ignore load errors safely
+      }
+    }
+
+    // =========================================================
+    // BOOTSTRAP
+    // =========================================================
+    async function bootstrapApp() {
+      if (typeof lucide !== `undefined` && lucide.createIcons) {
+        lucide.createIcons();
+      }
+      initScrollReveal();
+      initDashboardCharts();
+      await restoreAppState();
+      updateStressTest();
+      renderChecklistUI();
+      renderInspector();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, bootstrapApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2548 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>壽險陷阱解析：高保障保單的機會成本與話術拆解</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Shared foundation tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Surface tints derived from palette */
+      --tag-amber-bg: #f5e6c4;
+      --tint-pine-bg: #e7f1ec;
+      --tint-error-bg: #fbeceb;
+      --tint-slate-bg: #e8eff2;
+      --border-secondary-btn: #c8c4b8;
+      --shadow-subtle: 0 2px 6px rgba(23, 24, 26, 0.05);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.55rem;
+      border-radius: var(--badge-radius);
+      white-space: nowrap;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .dossier-meta-ascii {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: 0;
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+      max-width: 62ch;
+    }
+    .prose-lead {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+    }
+
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h3.card-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    p { margin: 0 0 var(--space-md) 0; }
+    p:last-child { margin-bottom: 0; }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-subtle);
+    }
+    .figure-card .value {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Quick navigation strip inside hero */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .nav-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-secondary-btn);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .nav-jump-btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .nav-jump-btn.primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-card.alert { border-top-color: var(--data-4); }
+    .kpi-card.gold { border-top-color: var(--primary-container); }
+    .kpi-card.pine { border-top-color: var(--positive); }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Section 01: Visual Anatomy Diagrams */
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-xl);
+      margin-top: var(--space-lg);
+    }
+    .visual-stage {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .svg-interactive {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-layer-btn {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .svg-layer-btn:hover { opacity: 0.92; }
+
+    .layer-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      min-height: 48px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-row:hover { background: var(--surface-container); }
+    .toggle-row.is-active {
+      border-color: var(--secondary);
+      background: var(--tint-slate-bg);
+    }
+    .toggle-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .toggle-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .swatch-base { background: var(--data-1); }
+    .swatch-auto { background: var(--data-2); }
+    .swatch-disaster { background: var(--data-4); }
+
+    .toggle-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .toggle-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .toggle-amt {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--on-surface);
+    }
+
+    .mechanism-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-secondary-btn);
+      background: var(--surface-container-low);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tab-btn:hover:not([aria-pressed="true"]) {
+      background: var(--surface-container);
+    }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      margin-top: var(--space-md);
+    }
+    .summary-strip.warn { border-left-color: var(--data-4); }
+
+    /* Section 02: Calculator & Dashboard */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-secondary-btn);
+      background: var(--surface-container-low);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover { background: var(--surface-container); border-color: var(--outline); }
+    .preset-btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .control-group:last-child { border-bottom: none; padding-bottom: 0; }
+    .control-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-hint {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 108px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      margin: 0;
+    }
+    input[type="number"], input[type="date"], select {
+      height: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--border-secondary-btn);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    input[type="number"]:focus, input[type="date"]:focus, select:focus {
+      border-color: var(--secondary);
+    }
+    select { padding-right: var(--space-lg); }
+
+    .dashboard-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .dash-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+    }
+
+    /* Inflation Scale Visual */
+    .inflation-visual-card {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .basket-meter {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .meter-track {
+      height: 22px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--outline-variant);
+    }
+    .meter-fill-nominal {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .meter-fill-real {
+      height: 100%;
+      background: var(--data-4);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Section 03: 5 Sales Pitches Explorer */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .pitch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .pitch-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .pitch-card.revealed {
+      border-color: var(--secondary);
+    }
+    .pitch-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .pitch-tag {
+      background: var(--tag-amber-bg);
+      color: var(--tertiary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+    .pitch-quote {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1875rem;
+      line-height: 1.4;
+      color: var(--on-surface);
+      padding-left: var(--space-md);
+      border-left: 3px solid var(--primary-container);
+      margin: 0;
+    }
+    .pitch-reality {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 3px solid var(--data-4);
+      font-size: 0.9375rem;
+    }
+    .pitch-reality-title {
+      font-weight: 700;
+      color: var(--error);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .risk-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .risk-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .risk-track {
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .risk-fill {
+      height: 100%;
+      background: var(--data-4);
+    }
+    .risk-fill.med { background: var(--data-2); }
+
+    /* Section 04: Goal Router, Checklist & 10-Day Cooling-off Tracker */
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-xl);
+      margin-top: var(--space-lg);
+    }
+    .goal-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .goal-btn {
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-secondary-btn);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .goal-btn:hover { background: var(--surface-container); }
+    .goal-btn[aria-pressed="true"] {
+      background: var(--tint-pine-bg);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .goal-verdict {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item:hover { background: var(--surface-container); }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--positive);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.checked {
+      background: var(--tint-pine-bg);
+      border-color: var(--positive);
+    }
+
+    .cooling-box {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .cooling-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+    .field-stack label {
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+    .status-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+    }
+    .status-banner.safe {
+      background: var(--tint-pine-bg);
+      border-left-color: var(--positive);
+    }
+    .status-banner.urgent {
+      background: var(--tag-amber-bg);
+      border-left-color: var(--warning);
+    }
+    .status-banner.expired {
+      background: var(--tint-error-bg);
+      border-left-color: var(--error);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--secondary); border-color: var(--secondary); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-secondary-btn);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--surface-container); border-color: var(--outline); }
+    .btn-secondary.armed {
+      background: var(--tint-error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .save-status {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Firebreak callouts (三個滅火點) */
+    .firebreak-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .firebreak-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .firebreak-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 900px) {
+      .calc-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .anatomy-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .slider-pair {
+        grid-template-columns: minmax(0, 1fr) 92px;
+      }
+      .risk-bars {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / OPENING DOSSIER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BRIEFING</span>
+          <span class="dossier-meta-ascii">DOSSIER NO. 01</span>
+          <span class="dossier-meta">個人財務風險簡報 · 終身壽險與機會成本</span>
+        </div>
+        <span class="dossier-meta">互動解析與試算指南</span>
+      </div>
+
+      <h1 class="title">「高保障壽險」不是純儲蓄：看穿月存一萬背後的機會成本陷阱</h1>
+      <p class="standfirst">保險業務常將 20 年期終身壽險包裝為「退休金兼顧高保障」，卻刻意淡化宣告利率波動、早期解約本金虧損，以及通膨對未來現金流的雙重侵蝕。</p>
+      <p class="prose-lead">商品本身雖為合規的終身壽險，但透過話術簡化複雜條款後，極易讓人誤以為「好像穩賺」而將現金流鎖死 20 年。這份互動式簡報帶你從保單結構拆解、機會成本數據試算到合約撤銷自我評估，完整釐清你的真實財務目標。</p>
+
+      <div class="quick-nav">
+        <button type="button" class="nav-jump-btn primary" onclick="scrollToSection('sec-calculator')">
+          <i data-lucide="calculator" aria-hidden="true" width="16" height="16"></i>
+          進入 20 年機會成本試算主頁
+        </button>
+        <button type="button" class="nav-jump-btn" onclick="scrollToSection('sec-anatomy')">
+          <i data-lucide="layers" aria-hidden="true" width="16" height="16"></i>
+          拆解保單視覺結構圖
+        </button>
+        <button type="button" class="nav-jump-btn" onclick="scrollToSection('sec-pitches')">
+          <i data-lucide="shield-alert" aria-hidden="true" width="16" height="16"></i>
+          5 大業務話術照妖鏡
+        </button>
+        <button type="button" class="nav-jump-btn" onclick="scrollToSection('sec-tracker')">
+          <i data-lucide="check-square" aria-hidden="true" width="16" height="16"></i>
+          保單健檢與 10 天撤銷倒數
+        </button>
+      </div>
+
+      <!-- 4 Key Figures -->
+      <div class="kpi-grid">
+        <article class="kpi-card gold">
+          <span class="kpi-label">高保費折扣實質門檻</span>
+          <span class="kpi-value">NT$ 12萬 – 18萬/年</span>
+          <span class="kpi-caption">4.5%～5.5% 折扣通常要求月繳 1 萬至 1.5 萬，對小資族現金流形成長期剛性壓力。</span>
+        </article>
+        <article class="kpi-card alert">
+          <span class="kpi-label">20 年通膨時間陷阱</span>
+          <span class="kpi-value">3.3 萬 → 1.5 萬</span>
+          <span class="kpi-caption">用現在值錢的台幣，換取 20 年後購買力縮水逾半的現金流，實質報酬往往不如預期。</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">特定條件加總的話術落差</span>
+          <span class="kpi-value">600萬 vs 1,000萬</span>
+          <span class="kpi-caption">將一般身故加上汽機車與天災意外等低機率理賠，製造「月存 1 萬換千萬」錯覺。</span>
+        </article>
+        <article class="kpi-card pine">
+          <span class="kpi-label">法定無條件反悔期</span>
+          <span class="kpi-value">10 天全額退費</span>
+          <span class="kpi-caption">收到保單翌日起算 10 天內，保戶有權無條件向保險公司申請撤銷契約並取回全額保費。</span>
+        </article>
+      </div>
+    </header>
+
+    <!-- THREE FIREBREAK REALITIES -->
+    <section class="reveal" aria-labelledby="firebreak-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">00 / CORE REALITY</span>
+          <span class="dossier-meta">先踩煞車的財務視角</span>
+        </div>
+      </div>
+      <h2 id="firebreak-title" class="section-heading">進場前必須想清楚的三個滅火點</h2>
+      <p class="prose-lead">世界上沒有保險公司會做賠本生意。業務之所以願意極力推廣長年期保單，往往源自首年高抽成與合約鎖定機制；在簽名之前，先檢視這三個結構性現實。</p>
+
+      <div class="firebreak-grid">
+        <article class="firebreak-card">
+          <div class="firebreak-head">
+            <span class="index-num">REALITY 01</span>
+            <span class="pitch-tag">時間陷阱</span>
+          </div>
+          <h3 class="card-heading">通膨把未來的領回金額打對折</h3>
+          <p>試算表上 20 年後看似誘人的 3.3 萬現金流，在物價累積上漲後，實質購買力可能只等同於今日的 1.5 萬。本質上是把當下最值錢的資金，換成未來被通膨稀釋的貨幣。</p>
+        </article>
+        <article class="firebreak-card">
+          <div class="firebreak-head">
+            <span class="index-num">REALITY 02</span>
+            <span class="pitch-tag">合約壓力</span>
+          </div>
+          <h3 class="card-heading">20 年內只要急需用錢，解約必虧本金</h3>
+          <p>人生在 20 年間充滿變數：換屋頭期款、創業資金、家庭突發開銷。一旦現金流吃緊而中途解約或減額繳清，前幾年的解約金遠低於所繳保費，流動性極低。</p>
+        </article>
+        <article class="firebreak-card">
+          <div class="firebreak-head">
+            <span class="index-num">REALITY 03</span>
+            <span class="pitch-tag">佣金真相</span>
+          </div>
+          <h3 class="card-heading">首年高抽成來自把你鎖得夠死</h3>
+          <p>業務員首年能領取高額佣金，正因這份合約把保戶的資金長期鎖定。若目的是累積退休金，指數化投資更具彈性；若目的是 500 萬保障，定期壽險便宜得多。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 01: INTERACTIVE VISUAL ANATOMY -->
+    <section id="sec-anatomy" class="reveal" aria-labelledby="anatomy-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01 / VISUAL ANATOMY</span>
+          <span class="dossier-meta">互動式視覺解剖圖 · 拆解保單話術結構</span>
+        </div>
+      </div>
+      <h2 id="anatomy-title" class="section-heading">「千萬保障」與「四合一全能保單」是如何被拼裝出來的？</h2>
+      <p class="prose-lead">點擊下方兩組互動式結構圖的各個層級與情境切換，親自檢視業務簡報上閃亮的大數字，在真實條款運作下究竟還剩下多少。</p>
+
+      <div class="anatomy-grid">
+        <!-- Diagram 1A: Stacked Conditional Protection Illusion -->
+        <article class="figure-card">
+          <span class="index-num">圖解 1A · 條件理賠疊加拆解</span>
+          <h3 class="card-heading">「月繳 1 萬就有近千萬保障」的數字拼裝術</h3>
+          <p class="control-hint">點選圖中或下方圖層，切換是否納入低機率的特定意外條件，觀察實際多數情境下真正能啟動的保障額度。</p>
+
+          <div class="visual-stage">
+            <svg id="svg-stack" class="svg-interactive" viewBox="0 0 460 280" role="img" aria-label="千萬保障條件理賠疊加拆解圖">
+              <!-- Background scale lines -->
+              <line x1="48" y1="30" x2="430" y2="30" stroke="var(--outline-variant)" stroke-dasharray="3 3" />
+              <line x1="48" y1="80" x2="430" y2="80" stroke="var(--outline-variant)" stroke-dasharray="3 3" />
+              <line x1="48" y1="130" x2="430" y2="130" stroke="var(--outline-variant)" stroke-dasharray="3 3" />
+              <line x1="48" y1="180" x2="430" y2="180" stroke="var(--outline-variant)" stroke-dasharray="3 3" />
+              <line x1="48" y1="230" x2="430" y2="230" stroke="var(--outline)" stroke-width="1.5" />
+
+              <!-- Y-axis labels -->
+              <text x="42" y="34" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">1,000萬</text>
+              <text x="42" y="84" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">750萬</text>
+              <text x="42" y="134" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">500萬</text>
+              <text x="42" y="184" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">250萬</text>
+              <text x="42" y="234" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0</text>
+
+              <!-- Base death benefit: 600萬 -> height 120px (y: 110 to 230) -->
+              <g class="svg-layer-btn" onclick="toggleStackLayer('base')">
+                <rect id="svg-bar-base" x="84" y="110" width="130" height="120" rx="3" fill="var(--data-1)" />
+                <text x="149" y="164" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="13" fill="var(--on-primary)">一般身故壽險</text>
+                <text x="149" y="184" text-anchor="middle" font-family="var(--font-label)" font-weight="600" font-size="13" fill="var(--primary-container)">600 萬</text>
+              </g>
+
+              <!-- Auto/moto extra: +200萬 -> height 40px (y: 70 to 110) -->
+              <g id="svg-group-auto" class="svg-layer-btn" onclick="toggleStackLayer('auto')">
+                <rect id="svg-bar-auto" x="84" y="68" width="130" height="40" rx="3" fill="var(--data-2)" />
+                <text x="149" y="92" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="12" fill="var(--on-primary-container)">汽機車意外 +200萬</text>
+              </g>
+
+              <!-- Natural disaster extra: +200萬 -> height 40px (y: 28 to 68) -->
+              <g id="svg-group-disaster" class="svg-layer-btn" onclick="toggleStackLayer('disaster')">
+                <rect id="svg-bar-disaster" x="84" y="26" width="130" height="40" rx="3" fill="var(--data-4)" />
+                <text x="149" y="50" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="12" fill="var(--on-error)">天災意外 +200萬</text>
+              </g>
+
+              <!-- Dynamic Comparison Callout Bracket on the right -->
+              <line id="svg-total-line" x1="226" y1="26" x2="265" y2="26" stroke="var(--outline)" stroke-width="1.5" />
+              <line x1="265" y1="26" x2="265" y2="230" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="3 3" />
+              <rect x="275" y="42" width="168" height="124" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+              <text x="290" y="68" font-family="var(--font-body)" font-weight="700" font-size="12" fill="var(--on-surface-variant)">當前情境理賠總額</text>
+              <text id="svg-stack-total-txt" x="290" y="102" font-family="var(--font-label)" font-weight="700" font-size="24" fill="var(--data-4)">1,000 萬</text>
+              <text id="svg-stack-desc-1" x="290" y="128" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">須同時符合「特定意外」</text>
+              <text id="svg-stack-desc-2" x="290" y="148" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">一般疾病身故僅領 600 萬</text>
+
+              <!-- Bottom label -->
+              <text x="149" y="256" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="12" fill="var(--on-surface)">話術包裝總額</text>
+              <text x="359" y="256" text-anchor="middle" font-family="var(--font-body)" font-weight="600" font-size="12" fill="var(--secondary)">點擊左側色塊切換情境</text>
+            </svg>
+          </div>
+
+          <div class="layer-controls">
+            <button type="button" id="btn-layer-base" class="toggle-row is-active" onclick="toggleStackLayer('base')">
+              <span class="toggle-left">
+                <span class="toggle-swatch swatch-base"></span>
+                <span>
+                  <span class="toggle-title">一般身故／完全失能主約（基礎保障）</span><br>
+                  <span class="toggle-sub">疾病或一般非特定意外身故時的基本理賠</span>
+                </span>
+              </span>
+              <span class="toggle-amt">600 萬</span>
+            </button>
+            <button type="button" id="btn-layer-auto" class="toggle-row is-active" onclick="toggleStackLayer('auto')">
+              <span class="toggle-left">
+                <span class="toggle-swatch swatch-auto"></span>
+                <span>
+                  <span class="toggle-title">汽機車交通意外特定增額</span><br>
+                  <span class="toggle-sub">僅限符合條款定義之交通意外身故才啟動</span>
+                </span>
+              </span>
+              <span class="toggle-amt" id="status-auto">納入 (+200萬)</span>
+            </button>
+            <button type="button" id="btn-layer-disaster" class="toggle-row is-active" onclick="toggleStackLayer('disaster')">
+              <span class="toggle-left">
+                <span class="toggle-swatch swatch-disaster"></span>
+                <span>
+                  <span class="toggle-title">地震／颱風等天災特定意外增額</span><br>
+                  <span class="toggle-sub">發生機率極低的特定情境加碼</span>
+                </span>
+              </span>
+              <span class="toggle-amt" id="status-disaster">納入 (+200萬)</span>
+            </button>
+          </div>
+
+          <div id="stack-verdict" class="summary-strip warn">
+            <span><strong>話術解析：</strong>把低機率特定意外全數加總，才湊出「近千萬」數字；若發生多數人面臨的疾病身故，實際理賠僅 <strong>600 萬</strong>，落差高達 40%。</span>
+          </div>
+        </article>
+
+        <!-- Diagram 1B: 4-in-1 Policy Cashflow & Coverage Drawdown -->
+        <article class="figure-card">
+          <span class="index-num">圖解 1B · 多合一保單運作真相</span>
+          <h3 class="card-heading">「退休、壽險、醫療、雙豁免」為何樣樣不精？</h3>
+          <p class="control-hint">切換保單運作階段，觀察你每月繳出的 1 萬元如何被附約與費用分流，以及「醫療提前給付」如何直接扣減壽險額度。</p>
+
+          <div class="mechanism-tabs" role="group" aria-label="保單運作模式切換">
+            <button type="button" id="tab-flow-pay" class="tab-btn" aria-pressed="true" onclick="setMechanismMode('pay')">1. 繳費期資金分流</button>
+            <button type="button" id="tab-flow-cancer" class="tab-btn" aria-pressed="false" onclick="setMechanismMode('cancer')">2. 老年重疾提前給付</button>
+            <button type="button" id="tab-flow-waiver" class="tab-btn" aria-pressed="false" onclick="setMechanismMode('waiver')">3. 雙豁免附約成本</button>
+          </div>
+
+          <div class="visual-stage">
+            <svg id="svg-mechanism" class="svg-interactive" viewBox="0 0 460 280" role="img" aria-label="四合一保單資金流向與額度連動圖">
+              <!-- Source Box: Monthly 10,000 -->
+              <rect x="16" y="96" width="112" height="86" rx="4" fill="var(--primary)" />
+              <text x="72" y="128" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="13" fill="var(--on-primary)">你每月繳出</text>
+              <text x="72" y="156" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="18" fill="var(--primary-container)">NT$ 10,000</text>
+
+              <!-- Connecting Pipes -->
+              <path id="pipe-top" d="M 128 118 C 165 118, 165 56, 204 56" fill="none" stroke="var(--data-4)" stroke-width="3" />
+              <path id="pipe-mid" d="M 128 139 L 204 139" fill="none" stroke="var(--data-2)" stroke-width="3" />
+              <path id="pipe-bot" d="M 128 160 C 165 160, 165 222, 204 222" fill="none" stroke="var(--data-1)" stroke-width="4" />
+
+              <!-- Bucket 1: Extra Riders & Commission -->
+              <rect id="box-top" x="204" y="20" width="240" height="68" rx="4" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.5" />
+              <text id="txt-top-title" x="218" y="45" font-family="var(--font-body)" font-weight="700" font-size="13" fill="var(--error)">1. 雙豁免附約與營運佣金</text>
+              <text id="txt-top-desc" x="218" y="66" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">2~6 級失能／特定疾病豁免需額外扣費</text>
+
+              <!-- Bucket 2: Life Coverage Pool -->
+              <rect id="box-mid" x="204" y="102" width="240" height="74" rx="4" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.5" />
+              <text id="txt-mid-title" x="218" y="128" font-family="var(--font-body)" font-weight="700" font-size="13" fill="var(--tertiary)">2. 主約壽險保障池 (假設 600 萬)</text>
+              <text id="txt-mid-desc" x="218" y="148" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">給付危險保費成本後剩餘部分才入帳</text>
+              <rect id="pool-bar-bg" x="218" y="158" width="210" height="8" rx="2" fill="var(--surface-container-high)" />
+              <rect id="pool-bar-fill" x="218" y="158" width="210" height="8" rx="2" fill="var(--data-1)" />
+
+              <!-- Bucket 3: Cash Value / Retirement Account -->
+              <rect id="box-bot" x="204" y="190" width="240" height="68" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5" />
+              <text id="txt-bot-title" x="218" y="216" font-family="var(--font-body)" font-weight="700" font-size="13" fill="var(--secondary)">3. 實際滾存帳戶價值（退休金來源）</text>
+              <text id="txt-bot-desc" x="218" y="237" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">受浮動「宣告利率」影響，前幾年遠低於總繳</text>
+            </svg>
+          </div>
+
+          <div id="mechanism-verdict" class="summary-strip">
+            <span><strong>結構真相：</strong>把退休、壽險、醫療、雙豁免全部塞進一張保單，結果是每一項都得從同一筆保費中分攤成本，導致純儲蓄效率低、保障拆解後也比不上專款專用工具。</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 02: INTERACTIVE OPPORTUNITY COST DASHBOARD & CALCULATOR -->
+    <section id="sec-calculator" class="reveal" aria-labelledby="calc-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02 / OPPORTUNITY COST LAB</span>
+          <span class="dossier-meta">互動資訊主頁與情境計算機</span>
+        </div>
+        <span class="dossier-meta-ascii">LIVE SIMULATION</span>
+      </div>
+      <h2 id="calc-title" class="section-heading">機會成本資訊主頁：月存 1 萬「買終身壽險」vs「定期壽險＋指數投資」</h2>
+      <p class="prose-lead">調整每月預算、宣告利率假設與通膨參數，測試不同情境下 20 年期的真實差距。系統將同步計算「通膨折現後的今日購買力」與「第 N 年中途解約的流動性風險」。</p>
+
+      <!-- Presets -->
+      <div class="preset-row" role="group" aria-label="常見情境預設">
+        <button type="button" class="preset-btn active" id="preset-base" onclick="applyPreset('base')">原文基準：月存 1 萬 / 20 年</button>
+        <button type="button" class="preset-btn" id="preset-rate-drop" onclick="applyPreset('rateDrop')">壓力測試：宣告利率降息至 1.8%</button>
+        <button type="button" class="preset-btn" id="preset-surrender" onclick="applyPreset('surrender')">中途變數：第 6 年換屋急需解約</button>
+        <button type="button" class="preset-btn" id="preset-discount" onclick="applyPreset('discount')">高保費折扣族：月存 1.5 萬 (5% 折讓)</button>
+      </div>
+
+      <div class="calc-layout">
+        <!-- Left Controls Panel -->
+        <aside class="figure-card" aria-label="情境參數控制台">
+          <span class="index-num">PARAMETERS</span>
+          <h3 class="card-heading">調整試算假設</h3>
+
+          <div class="control-group" style="margin-top: var(--space-md);">
+            <label class="control-label" for="input-monthly">
+              <span>每月固定投入預算（新台幣）</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="slider-monthly" min="5000" max="30000" step="1000" value="10000" oninput="syncMonthlyFromSlider(this.value)">
+              <input type="number" id="input-monthly" min="5000" max="30000" step="1000" value="10000" oninput="syncMonthlyFromNumber(this.value)">
+            </div>
+            <span class="control-hint">年繳達 12 萬（月存 1 萬）起常伴隨高保費折讓門檻。</span>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-years">
+              <span>合約繳費／投資年期（年）</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="slider-years" min="10" max="30" step="1" value="20" oninput="syncYearsFromSlider(this.value)">
+              <input type="number" id="input-years" min="10" max="30" step="1" value="20" oninput="syncYearsFromNumber(this.value)">
+            </div>
+            <span class="control-hint">多數終身壽險以 20 年期壓低每期月繳數字。</span>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-declared">
+              <span>保單浮動「宣告利率」（%）</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="slider-declared" min="1.5" max="4.0" step="0.1" value="2.8" oninput="syncDeclaredFromSlider(this.value)">
+              <input type="number" id="input-declared" min="1.5" max="4.0" step="0.1" value="2.8" oninput="syncDeclaredFromNumber(this.value)">
+            </div>
+            <span class="control-hint">非保證利率，隨市場降息可能調降（含壽險成本扣除模擬）。</span>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-etf">
+              <span>指數化投資年化報酬率（%）</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="slider-etf" min="4.0" max="9.5" step="0.1" value="7.0" oninput="syncEtfFromSlider(this.value)">
+              <input type="number" id="input-etf" min="4.0" max="9.5" step="0.1" value="7.0" oninput="syncEtfFromNumber(this.value)">
+            </div>
+            <span class="control-hint">扣除「500 萬定期壽險」保費（預設約 NT$1,000/月）後投入市場。</span>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-inflation">
+              <span>年均通貨膨脹率（%）</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="slider-inflation" min="1.5" max="4.5" step="0.1" value="3.8" oninput="syncInflationFromSlider(this.value)">
+              <input type="number" id="input-inflation" min="1.5" max="4.5" step="0.1" value="3.8" oninput="syncInflationFromNumber(this.value)">
+            </div>
+            <span class="control-hint">原文基準「20 年後 3.3 萬僅值今日 1.5 萬」約等同近 4% 通膨購買力侵蝕。</span>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-shock-year">
+              <span>急需用錢／中途檢視年份（第幾年）</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="slider-shock-year" min="1" max="20" step="1" value="6" oninput="syncShockFromSlider(this.value)">
+              <input type="number" id="input-shock-year" min="1" max="20" step="1" value="6" oninput="syncShockFromNumber(this.value)">
+            </div>
+            <span class="control-hint">測試若在第 N 年因換屋、創業被迫解約，終身壽險的本金虧損幅度。</span>
+          </div>
+        </aside>
+
+        <!-- Right Dashboard Outputs -->
+        <div class="dashboard-stack">
+          <!-- 4 Dynamic KPI Tiles -->
+          <div class="dash-kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label" id="lbl-ins-end">20 年期滿終身壽險價值（名目）</span>
+              <span class="kpi-value" id="val-ins-end">NT$ 2,684,000</span>
+              <span class="kpi-caption" id="cap-ins-end">總繳本金 NT$ 2,400,000</span>
+            </article>
+            <article class="kpi-card pine">
+              <span class="kpi-label" id="lbl-etf-end">定期壽險＋指數投資（名目）</span>
+              <span class="kpi-value" id="val-etf-end">NT$ 4,688,000</span>
+              <span class="kpi-caption" id="cap-etf-end">多出機會成本 +NT$ 2,004,000</span>
+            </article>
+            <article class="kpi-card alert">
+              <span class="kpi-label" id="lbl-shock">第 6 年被迫解約（流動性損益）</span>
+              <span class="kpi-value" id="val-shock">-NT$ 194,000</span>
+              <span class="kpi-caption" id="cap-shock">早期解約金僅約已繳保費 73%</span>
+            </article>
+            <article class="kpi-card gold">
+              <span class="kpi-label">終身保單期滿實質購買力（今日幣值）</span>
+              <span class="kpi-value" id="val-real-end">NT$ 1,273,000</span>
+              <span class="kpi-caption" id="cap-real-end">受通膨侵蝕，實質縮水約 53%</span>
+            </article>
+          </div>
+
+          <!-- Chart 1: 20-Year Trajectory -->
+          <article class="figure-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+              <div>
+                <span class="index-num">FIGURE 01 · ASSET TRAJECTORY</span>
+                <h3 class="card-heading">累積資產與通膨折現曲線對比</h3>
+              </div>
+              <span class="dossier-meta">單位：新台幣萬元 ｜ 虛線為「扣除通膨後今日實質購買力」</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="trajectory-chart"></canvas>
+            </div>
+            <p class="control-hint" style="margin-top:var(--space-sm);">註：模型依據保單常見結構進行教育性試算（前 1～8 年解約費用率與危險保費扣除導致解約金低於總繳保費；定期壽險＋指數投資則假設每月扣除 NT$1,000 購買 500 萬定期壽險後，餘額投入低成本指數工具）。實際數值依各保單條款與市場報酬為準。</p>
+          </article>
+
+          <!-- Visual 2: Interactive Purchasing Power Shrinker (時間陷阱天平) -->
+          <article class="figure-card">
+            <span class="index-num">FIGURE 02 · TIME TRAP SIMULATOR</span>
+            <h3 class="card-heading">「時間陷阱」購買力縮水視覺儀</h3>
+            <div class="inflation-visual-card">
+              <div>
+                <p id="inflation-story-copy">在年均通膨 <strong id="txt-inf-rate">3.8%</strong> 下，20 年後業務試算給你的 <strong id="txt-future-cf">NT$ 33,000</strong> 月領現金流，屆時在市場上能買到的生活物資，僅相當於今天的 <strong id="txt-present-cf" style="color:var(--error);">NT$ 15,650</strong>。</p>
+                <div class="basket-meter">
+                  <div style="display:flex; justify-content:space-between; font-size:0.875rem;">
+                    <span>試算表上的未來面額</span>
+                    <strong class="value" id="lbl-meter-nom">NT$ 33,000</strong>
+                  </div>
+                  <div class="meter-track">
+                    <div class="meter-fill-nominal" style="width: 100%;"></div>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.875rem; margin-top:var(--space-xs);">
+                    <span>換算今日實質購買力</span>
+                    <strong class="value" id="lbl-meter-real" style="color:var(--error);">NT$ 15,650</strong>
+                  </div>
+                  <div class="meter-track">
+                    <div id="meter-real-bar" class="meter-fill-real" style="width: 47%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bespoke SVG Purchasing Power Basket Comparison -->
+              <div class="visual-stage" style="margin:0;">
+                <svg id="svg-inflation-basket" class="svg-interactive" viewBox="0 0 320 180" role="img" aria-label="今日購買力與二十年後購買力比較圖">
+                  <text x="80" y="24" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="12" fill="var(--secondary)">今日 3.3 萬價值</text>
+                  <text x="240" y="24" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="12" fill="var(--error)">N 年後實質剩餘</text>
+
+                  <!-- Full reference grid on left (10 blocks) -->
+                  <g id="svg-basket-full" transform="translate(36, 40)">
+                    <rect x="0" y="0" width="88" height="106" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                    <rect x="8" y="10" width="72" height="86" rx="2" fill="var(--data-1)" opacity="0.9" />
+                    <text x="44" y="58" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="15" fill="var(--on-primary)">100%</text>
+                  </g>
+
+                  <!-- Arrow -->
+                  <path d="M 136 93 L 180 93" stroke="var(--outline)" stroke-width="1.5" />
+                  <polygon points="178,88 188,93 178,98" fill="var(--outline)" />
+                  <text id="svg-inf-years-label" x="160" y="82" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">20Y</text>
+
+                  <!-- Shrinking block on right -->
+                  <g transform="translate(196, 40)">
+                    <rect x="0" y="0" width="88" height="106" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-dasharray="3 3" />
+                    <rect id="svg-basket-real-rect" x="8" y="54" width="72" height="42" rx="2" fill="var(--data-4)" />
+                    <text id="svg-basket-real-pct" x="44" y="130" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="14" fill="var(--error)">47%</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: 5 COMMON SALES PITCHES EXPLORER -->
+    <section id="sec-pitches" class="reveal" aria-labelledby="pitches-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03 / PITCH VS. REALITY</span>
+          <span class="dossier-meta">業務話術與合約風險圖鑑</span>
+        </div>
+      </div>
+      <h2 id="pitches-title" class="section-heading">常見 5 大業務話術照妖鏡：點擊揭開背後真相與風險模式</h2>
+      <p class="prose-lead">試算表上的亮眼數字通常建立在單一極端樂觀假設上。依你的擔憂主題篩選，逐一翻開常見業務話術背後的合約真相。</p>
+
+      <div class="filter-bar">
+        <div class="mechanism-tabs" role="group" aria-label="依風險類別篩選話術" style="margin-bottom:0;">
+          <button type="button" class="tab-btn" id="filter-all" aria-pressed="true" onclick="filterPitches('all')">全部 5 項話術</button>
+          <button type="button" class="tab-btn" id="filter-savings" aria-pressed="false" onclick="filterPitches('savings')">退休儲蓄與利率</button>
+          <button type="button" class="tab-btn" id="filter-coverage" aria-pressed="false" onclick="filterPitches('coverage')">保障與醫療功能</button>
+          <button type="button" class="tab-btn" id="filter-cashflow" aria-pressed="false" onclick="filterPitches('cashflow')">流動性與保費壓力</button>
+        </div>
+        <button type="button" class="btn-secondary" onclick="toggleAllPitches()">
+          <i data-lucide="eye" aria-hidden="true" width="16" height="16"></i>
+          <span id="toggle-all-label">全部展開真相</span>
+        </button>
+      </div>
+
+      <div id="pitch-grid" class="pitch-grid"></div>
+    </section>
+
+    <!-- SECTION 04: GOAL ROUTER, SELF-ASSESSMENT CHECKLIST & 10-DAY COOLING-OFF TRACKER -->
+    <section id="sec-tracker" class="reveal" aria-labelledby="tracker-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04 / ACTION TRACKER</span>
+          <span class="dossier-meta">個人決策追蹤工具 · 自動儲存進度</span>
+        </div>
+        <span class="save-status" id="save-indicator">等待操作</span>
+      </div>
+      <h2 id="tracker-title" class="section-heading">簽約前自我健檢與「10 天契約撤銷期」倒數工具</h2>
+      <p class="prose-lead">回到你最核心的財務目標，逐項核對保單條款風險；若你已經簽約但感到疑慮，請立刻輸入收到保單的日期，確認無條件全額退費的最後期限。</p>
+
+      <div class="tracker-grid">
+        <!-- Left: Financial Goal Router & 10-Day Cooling-Off Calculator -->
+        <article class="figure-card">
+          <span class="index-num">STEP A · 核心目標分流診斷</span>
+          <h3 class="card-heading">這筆每月預算，你想解決哪一個問題？</h3>
+
+          <div class="goal-options" role="group" aria-label="選擇主要財務目標">
+            <button type="button" class="goal-btn" id="goal-retire" aria-pressed="false" onclick="selectGoal('retire')">
+              <strong>目標 1：怕老了沒錢花（累積退休金）</strong>
+              <span class="control-hint">重視 20 年後的實質購買力與彈性提領</span>
+            </button>
+            <button type="button" class="goal-btn" id="goal-protect" aria-pressed="false" onclick="selectGoal('protect')">
+              <strong>目標 2：萬一離開留給家人（500 萬家庭保障）</strong>
+              <span class="control-hint">需要高槓桿身故理賠，但不想被綁住所有存款</span>
+            </button>
+            <button type="button" class="goal-btn" id="goal-both" aria-pressed="false" onclick="selectGoal('both')">
+              <strong>目標 3：保障與退休我都想要</strong>
+              <span class="control-hint">希望同時照顧家庭責任與長期資產複利</span>
+            </button>
+          </div>
+
+          <div id="goal-verdict-box" class="goal-verdict">
+            <p><strong>請點選上方其中一個財務目標</strong>，系統將依原文評估建議為你顯示最適配置策略。</p>
+          </div>
+
+          <!-- 10-Day Cooling-off Period Calculator -->
+          <div class="cooling-box">
+            <div>
+              <span class="index-num">STEP B · 契約撤銷權倒數</span>
+              <h3 class="card-heading">10 天契約撤銷期計算器</h3>
+              <p class="control-hint">依規定，收到保單<strong>翌日起算 10 天內</strong>，保戶有權無條件向保險公司申請撤銷契約，保費會全額退還。</p>
+            </div>
+
+            <div class="cooling-input-row">
+              <div class="field-stack">
+                <label for="policy-receive-date">收到保單日期（簽收日）</label>
+                <input type="date" id="policy-receive-date" onchange="updateCoolingDate(this.value)">
+              </div>
+              <button type="button" class="btn-secondary" onclick="clearCoolingDate()">清除日期</button>
+            </div>
+
+            <div id="cooling-result" class="status-banner">
+              <strong>尚未設定收到保單日期</strong><br>
+              <span class="control-hint">若你已簽收保單，請選擇日期以計算第 10 天撤銷截止日（以今日 2026-12-22 為計算基準，或依你當下裝置日期對照）。</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right: 5-Point Pre-Sign / Post-Sign Assessment Checklist -->
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:var(--space-sm);">
+            <div>
+              <span class="index-num">STEP C · 保戶自我評估清單</span>
+              <h3 class="card-heading">簽約前／撤銷前必查 5 項關鍵條件</h3>
+            </div>
+            <span class="dossier-meta-ascii" id="checklist-progress">0 / 5 已確認</span>
+          </div>
+          <p class="control-hint">勾選你已向業務員取得書面確認並親自算過的項目，任何一項無法確認都代表存在資訊不對稱風險。</p>
+
+          <div id="checklist-container" class="checklist-items"></div>
+
+          <div id="checklist-summary" class="aside-box" style="margin-top:var(--space-md);">
+            <strong>評估進度提示：</strong>尚未勾選任何核對項目。建議在確認自身 20 年現金流與保額結構前，暫緩簽約或把握 10 天契約撤銷期審慎評估。
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn-primary" onclick="exportAssessment()">
+              <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+              匯出個人評估報告 (.txt)
+            </button>
+            <button type="button" class="btn-secondary" id="btn-reset-tracker" onclick="resetTracker(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+              重設評估紀錄
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>資料來源與編制說明：</strong>本互動指南依據「壽險陷阱」筆記內容整理編制，包含機會成本視角、三大滅火點（時間陷阱、合約壓力、佣金真相）、五大常見業務話術與保戶評估建議（含 10 天契約撤銷權）。
+      </div>
+      <div>
+        <span>試算數值僅供財務觀念與情境模擬參考，實際保險條件以保單條款為準。</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // --- DATA DEFINITIONS (using template literals per defensive JS rules) ---
+    const PITCH_DATA = [
+      {
+        id: 'pitch-1',
+        category: 'savings',
+        tag: '退休與利率',
+        pitch: `「月存 1 萬，未來就有千萬退休金／傳承帳戶」`,
+        realityTitle: `過度放大「宣告利率」與長期複利`,
+        realityBody: `試算表上的高金額通常是假設「宣告利率長期維持高檔」且「放滿 20～30 年以上不動用」的結果。宣告利率會隨市場波動，並不保證永遠不降息。`,
+        risks: [
+          { label: `利率波動風險`, pct: 85, level: `high` },
+          { label: `通膨購買力侵蝕`, pct: 90, level: `high` }
+        ]
+      },
+      {
+        id: 'pitch-2',
+        category: 'cashflow',
+        tag: '流動性陷阱',
+        pitch: `「這張是現在很不錯的存錢保單，比定存好」`,
+        realityTitle: `它不是定存，而是「長年期終身壽險」`,
+        realityBody: `若選擇 20 年期，前幾年解約（或無法繼續繳費）會面臨嚴重的本金虧損，資金會被長期鎖住，流動性極低；定存解約頂多利息打折，不會虧損本金。`,
+        risks: [
+          { label: `早期解約虧損風險`, pct: 95, level: `high` },
+          { label: `20 年資金鎖定度`, pct: 92, level: `high` }
+        ]
+      },
+      {
+        id: 'pitch-3',
+        category: 'coverage',
+        tag: '保障錯覺',
+        pitch: `「月繳 1 萬就有近千萬超高保障」`,
+        realityTitle: `把「特定條件理賠」加總計算`,
+        realityBody: `話術常把一般身故壽險（如 600 多萬）加上「汽機車意外」、「天災特定意外」等發生機率較低的額外理賠金加總，製造出「1 萬換 1000 萬」的錯覺。`,
+        risks: [
+          { label: `理賠條件嚴苛度`, pct: 80, level: `high` },
+          { label: `一般疾病保障落差`, pct: 70, level: `med` }
+        ]
+      },
+      {
+        id: 'pitch-4',
+        category: 'coverage',
+        tag: '功能稀釋',
+        pitch: `「一張保單集退休、壽險、醫療、雙豁免於一身」`,
+        realityTitle: `功能分散導致樣樣不精，且醫療屬於提前動用`,
+        realityBody: `所謂「雙豁免」通常是指附掛豁免保費附約（如 2~6 級失能或特定疾病免繳後續保費），這需要額外計算保費成本；且終身壽險的醫療機能（如老年重度癌症提前給付）是「提前動用壽險額度」，並非額外多賠一筆醫療金。`,
+        risks: [
+          { label: `額外附約成本`, pct: 75, level: `med` },
+          { label: `保額扣減誤解度`, pct: 88, level: `high` }
+        ]
+      },
+      {
+        id: 'pitch-5',
+        category: 'cashflow',
+        tag: '現金流壓力',
+        pitch: `「保費折扣高達 4.5%～5.5%」`,
+        realityTitle: `高保費折讓門檻高，容易壓垮現金流`,
+        realityBody: `這類折扣通常需要達到一定的年繳保費門檻（例如月繳 1 萬至 1.5 萬，即年繳 12 萬～18 萬以上）才享有，對一般小資族而言是不小的現金流壓力，反而增加中途斷繳風險。`,
+        risks: [
+          { label: `年繳現金流負擔`, pct: 86, level: `high` },
+          { label: `斷繳減額風險`, pct: 78, level: `med` }
+        ]
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      {
+        id: `chk-cashflow`,
+        title: `確認未來 20 年現金流韌性`,
+        desc: `就算未來遇到換屋、創業或收入中斷，我依然有把握每年準時繳費，不會被迫解約或減額繳清而虧損本金。`
+      },
+      {
+        id: `chk-declared`,
+        title: `看清「宣告利率」非保證利率`,
+        desc: `我已看過試算表中「較低宣告利率」的情境數字，且知道宣告利率隨市場波動、隨時可能調降。`
+      },
+      {
+        id: `chk-coverage`,
+        title: `扣除特定意外後核對真實身故保額`,
+        desc: `我已扣除汽機車意外、天災意外等低機率特定條件，確認純「一般身故壽險」額度符合家庭責任需求。`
+      },
+      {
+        id: `chk-medical`,
+        title: `確認醫療給付來源與雙豁免費用`,
+        desc: `我清楚重疾提前給付會直接減少壽險身故額度（非額外理賠），且雙豁免附約需要額外負擔保費成本。`
+      },
+      {
+        id: `chk-opportunity`,
+        title: `已比較「定期壽險＋指數投資」的機會成本`,
+        desc: `我已用試算工具比較過若將保障與投資分開（如 500 萬定期壽險搭配指數投資）後的 20 年資產與流動性差距。`
+      }
+    ];
+
+    const GOAL_ADVICE = {
+      retire: {
+        title: `建議策略：優先選用「流動性佳、抗通膨」的投資工具`,
+        body: `如果你的目的是解決「老了沒錢花」，長年期終身壽險的資金綁定時間過長，且報酬容易被通膨侵蝕（如 20 年後 3.3 萬只剩今日 1.5 萬購買力）。實務上，定期定額投入低成本指數化投資（ETF）不僅流動性高，長期抗通膨效率也遠勝終身壽險。`
+      },
+      protect: {
+        title: `建議策略：直接購買「高槓桿定期壽險」`,
+        body: `如果你的核心目標是「萬一掛了留給家人 500 萬保障」，壽險的確有高槓桿價值——但你該買的是保費便宜許多的「定期壽險」（例如年繳僅約數千至一萬多元即可涵蓋黃金責任期），把省下的月存萬元現金流留在自己手中靈活運用。`
+      },
+      both: {
+        title: `建議策略：「買定期、投資差額」分離配置`,
+        body: `將「保障」與「儲蓄投資」拆開處理，才不會受限於四合一保單「樣樣不精」與高佣金鎖定條款。用少部分預算購買純定期壽險鎖定 500 萬以上保障，剩餘多數資金投入指數化投資，既兼顧風險轉移，也保留 20 年間換屋、創業與急用金的完全流動性。`
+      }
+    };
+
+    // --- GLOBAL STATE ---
+    const appState = {
+      stackLayers: { base: true, auto: true, disaster: true },
+      mechanismMode: 'pay',
+      calc: {
+        monthly: 10000,
+        years: 20,
+        declared: 2.8,
+        etf: 7.0,
+        inflation: 3.8,
+        shockYear: 6,
+        preset: 'base'
+      },
+      pitchFilter: 'all',
+      revealedPitches: { 'pitch-1': true },
+      allRevealed: false,
+      selectedGoal: null,
+      checkedIds: [],
+      receiveDate: ''
+    };
+
+    let trajectoryChart = null;
+    let isHydrated = false;
+    let persistTimer = null;
+
+    function schedulePersist() {
+      if (!isHydrated) return;
+      if (persistTimer) clearTimeout(persistTimer);
+      persistTimer = setTimeout(function () {
+        persistState();
+      }, 350);
+    }
+
+    // --- UTILITY FUNCTIONS ---
+    function cssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function fmtNTD(val) {
+      const sign = val < 0 ? '-' : '';
+      return `${sign}NT$ ${Math.round(Math.abs(val)).toLocaleString('zh-TW')}`;
+    }
+
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function setSaveStatus(msg) {
+      const el = document.getElementById('save-indicator');
+      if (el) el.textContent = msg;
+    }
+
+    async function persistState() {
+      if (!isHydrated) return;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          setSaveStatus('儲存中…');
+          await window.notebookAppApi.setAppState({
+            selectedGoal: appState.selectedGoal,
+            checkedIds: appState.checkedIds,
+            receiveDate: appState.receiveDate,
+            calc: appState.calc,
+            revealedPitches: appState.revealedPitches
+          });
+          setSaveStatus('已自動儲存評估進度');
+        }
+      } catch (err) {
+        setSaveStatus('本機預覽模式');
+      }
+    }
+
+    // --- SECTION 01: INTERACTIVE VISUAL ANATOMY ---
+    function toggleStackLayer(layer) {
+      if (layer === 'base') {
+        // Base stays on as foundation; highlight feedback
+        const verdict = document.getElementById('stack-verdict');
+        if (verdict) {
+          verdict.innerHTML = `<span><strong>基礎層說明：</strong>「一般身故壽險 600 萬」才是多數疾病或一般意外身故真正能領到的核心額度，無法關閉。</span>`;
+        }
+        return;
+      }
+      appState.stackLayers[layer] = !appState.stackLayers[layer];
+      renderStackDiagram();
+    }
+
+    function renderStackDiagram() {
+      const hasAuto = appState.stackLayers.auto;
+      const hasDisaster = appState.stackLayers.disaster;
+
+      const total = 600 + (hasAuto ? 200 : 0) + (hasDisaster ? 200 : 0);
+
+      const autoGroup = document.getElementById('svg-group-auto');
+      const disasterGroup = document.getElementById('svg-group-disaster');
+      const totalTxt = document.getElementById('svg-stack-total-txt');
+      const desc1 = document.getElementById('svg-stack-desc-1');
+      const desc2 = document.getElementById('svg-stack-desc-2');
+      const totalLine = document.getElementById('svg-total-line');
+
+      if (autoGroup) autoGroup.style.opacity = hasAuto ? '1' : '0.18';
+      if (disasterGroup) disasterGroup.style.opacity = hasDisaster ? '1' : '0.18';
+
+      if (totalTxt) {
+        totalTxt.textContent = `${total.toLocaleString('zh-TW')} 萬`;
+        totalTxt.setAttribute('fill', total === 600 ? cssToken('--data-1') : cssToken('--data-4'));
+      }
+      if (totalLine) {
+        const yTop = hasDisaster ? 26 : (hasAuto ? 68 : 110);
+        totalLine.setAttribute('y1', String(yTop));
+        totalLine.setAttribute('y2', String(yTop));
+      }
+
+      if (desc1 && desc2) {
+        if (!hasAuto && !hasDisaster) {
+          desc1.textContent = `一般疾病／非特定身故`;
+          desc2.textContent = `這才是多數情境真實保額`;
+        } else if (hasAuto && !hasDisaster) {
+          desc1.textContent = `僅限汽機車交通意外啟動`;
+          desc2.textContent = `一般疾病身故僅領 600 萬`;
+        } else if (!hasAuto && hasDisaster) {
+          desc1.textContent = `僅限地震颱風等天災啟動`;
+          desc2.textContent = `一般疾病身故僅領 600 萬`;
+        } else {
+          desc1.textContent = `須符合「特定意外」條件`;
+          desc2.textContent = `一般疾病身故僅領 600 萬`;
+        }
+      }
+
+      const btnAuto = document.getElementById('btn-layer-auto');
+      const btnDis = document.getElementById('btn-layer-disaster');
+      const stAuto = document.getElementById('status-auto');
+      const stDis = document.getElementById('status-disaster');
+
+      if (btnAuto) btnAuto.classList.toggle('is-active', hasAuto);
+      if (btnDis) btnDis.classList.toggle('is-active', hasDisaster);
+      if (stAuto) stAuto.textContent = hasAuto ? '納入 (+200萬)' : '已排除 (+0)';
+      if (stDis) stDis.textContent = hasDisaster ? '納入 (+200萬)' : '已排除 (+0)';
+
+      const verdict = document.getElementById('stack-verdict');
+      if (verdict) {
+        if (total === 600) {
+          verdict.classList.remove('warn');
+          verdict.innerHTML = `<span><strong>真實保障基準：</strong>排除極低機率的特定意外後，一般疾病與常見身故狀況的實際理賠為 <strong>600 萬</strong>。若目標是 500 萬～600 萬保障，定期壽險能以零頭保費達成。</span>`;
+        } else {
+          verdict.classList.add('warn');
+          verdict.innerHTML = `<span><strong>話術解析：</strong>當前顯示的 <strong>${total.toLocaleString('zh-TW')} 萬</strong> 包含了特定條件加碼；若發生多數人面臨的疾病身故，實際理賠僅 <strong>600 萬</strong>，落差達 ${Math.round(((total - 600) / total) * 100)}%。</span>`;
+        }
+      }
+    }
+
+    function setMechanismMode(mode) {
+      appState.mechanismMode = mode;
+      const modes = ['pay', 'cancer', 'waiver'];
+      modes.forEach(function (m) {
+        const btn = document.getElementById(`tab-flow-${m}`);
+        if (btn) btn.setAttribute('aria-pressed', m === mode ? 'true' : 'false');
+      });
+
+      const txtTopTitle = document.getElementById('txt-top-title');
+      const txtTopDesc = document.getElementById('txt-top-desc');
+      const txtMidTitle = document.getElementById('txt-mid-title');
+      const txtMidDesc = document.getElementById('txt-mid-desc');
+      const poolFill = document.getElementById('pool-bar-fill');
+      const txtBotTitle = document.getElementById('txt-bot-title');
+      const txtBotDesc = document.getElementById('txt-bot-desc');
+      const verdict = document.getElementById('mechanism-verdict');
+
+      if (mode === 'pay') {
+        if (txtTopTitle) txtTopTitle.textContent = `1. 雙豁免附約與營運佣金`;
+        if (txtTopDesc) txtTopDesc.textContent = `2~6 級失能／特定疾病豁免需額外扣費`;
+        if (txtMidTitle) txtMidTitle.textContent = `2. 主約壽險保障池 (假設 600 萬)`;
+        if (txtMidDesc) txtMidDesc.textContent = `給付危險保費成本後剩餘部分才入帳`;
+        if (poolFill) { poolFill.setAttribute('width', '210'); poolFill.setAttribute('fill', cssToken('--data-1')); }
+        if (txtBotTitle) txtBotTitle.textContent = `3. 實際滾存帳戶價值（退休金來源）`;
+        if (txtBotDesc) txtBotDesc.textContent = `受浮動「宣告利率」影響，前幾年遠低於總繳`;
+        if (verdict) {
+          verdict.classList.remove('warn');
+          verdict.innerHTML = `<span><strong>結構真相：</strong>把退休、壽險、醫療、雙豁免全部塞進一張保單，每一項都從同一筆保費分攤成本，導致樣樣不精、儲蓄效率遠低於獨立投資。</span>`;
+        }
+      } else if (mode === 'cancer') {
+        if (txtTopTitle) txtTopTitle.textContent = `1. 醫療給付觸發：老年重度癌症`;
+        if (txtTopDesc) txtTopDesc.textContent = `非額外給付醫療金，而是從「主約額度」先支取`;
+        if (txtMidTitle) txtMidTitle.textContent = `2. 壽險保額直接縮水（600萬 → 剩餘額度）`;
+        if (txtMidDesc) txtMidDesc.textContent = `若提前領取 300 萬，身故保額同步減半`;
+        if (poolFill) { poolFill.setAttribute('width', '105'); poolFill.setAttribute('fill', cssToken('--data-4')); }
+        if (txtBotTitle) txtBotTitle.textContent = `3. 退休傳承餘額同步被動用`;
+        if (txtBotDesc) txtBotDesc.textContent = `等於花自己未來的壽險與退休額度治病`;
+        if (verdict) {
+          verdict.classList.add('warn');
+          verdict.innerHTML = `<span><strong>條款盲點：</strong>終身壽險常見的「老年重度癌症提前給付」，本質上是<strong>提前動用你自己的壽險額度</strong>，並非像實支實付或重大傷病險那樣「額外多賠一筆醫療金」。</span>`;
+        }
+      } else if (mode === 'waiver') {
+        if (txtTopTitle) txtTopTitle.textContent = `1. 「雙豁免」需額外購買附約`;
+        if (txtTopDesc) txtTopDesc.textContent = `涵蓋 2~6 級失能或特定疾病免繳後續保費`;
+        if (txtMidTitle) txtMidTitle.textContent = `2. 附約成本拉高總年繳保費`;
+        if (txtMidDesc) txtMidDesc.textContent = `豁免不是免費贈送，羊毛出在保費成本上`;
+        if (poolFill) { poolFill.setAttribute('width', '168'); poolFill.setAttribute('fill', cssToken('--data-2')); }
+        if (txtBotTitle) txtBotTitle.textContent = `3. 實質進入儲蓄複利的淨額減少`;
+        if (txtBotDesc) txtBotDesc.textContent = `若為省去未來保費風險，定期壽險本身保費已極低`;
+        if (verdict) {
+          verdict.classList.add('warn');
+          verdict.innerHTML = `<span><strong>豁免真相：</strong>「雙豁免」通常指主約附掛豁免保費附約，需要額外計算保費成本；真正需要的是檢視自己是否過度承擔了高額主約保費壓力。</span>`;
+        }
+      }
+    }
+
+    // --- SECTION 02: OPPORTUNITY COST SIMULATOR & DASHBOARD ---
+    function syncMonthlyFromSlider(val) {
+      const n = Number(val);
+      const inp = document.getElementById('input-monthly');
+      if (inp) inp.value = n;
+      appState.calc.monthly = n;
+      clearPresetActive();
+      updateCalculator();
+    }
+    function syncMonthlyFromNumber(val) {
+      const n = Math.min(30000, Math.max(5000, Number(val) || 10000));
+      const sld = document.getElementById('slider-monthly');
+      if (sld) sld.value = n;
+      appState.calc.monthly = n;
+      clearPresetActive();
+      updateCalculator();
+    }
+
+    function syncYearsFromSlider(val) {
+      const n = Number(val);
+      const inp = document.getElementById('input-years');
+      if (inp) inp.value = n;
+      appState.calc.years = n;
+      clampShockYear(n);
+      clearPresetActive();
+      updateCalculator();
+    }
+    function syncYearsFromNumber(val) {
+      const n = Math.min(30, Math.max(10, Number(val) || 20));
+      const sld = document.getElementById('slider-years');
+      if (sld) sld.value = n;
+      appState.calc.years = n;
+      clampShockYear(n);
+      clearPresetActive();
+      updateCalculator();
+    }
+
+    function clampShockYear(maxYears) {
+      const sld = document.getElementById('slider-shock-year');
+      const inp = document.getElementById('input-shock-year');
+      if (sld) sld.max = String(maxYears);
+      if (inp) inp.max = String(maxYears);
+      if (appState.calc.shockYear > maxYears) {
+        appState.calc.shockYear = maxYears;
+        if (sld) sld.value = maxYears;
+        if (inp) inp.value = maxYears;
+      }
+    }
+
+    function syncDeclaredFromSlider(val) {
+      const n = Number(val);
+      const inp = document.getElementById('input-declared');
+      if (inp) inp.value = n;
+      appState.calc.declared = n;
+      clearPresetActive();
+      updateCalculator();
+    }
+    function syncDeclaredFromNumber(val) {
+      const n = Math.min(4.0, Math.max(1.5, Number(val) || 2.8));
+      const sld = document.getElementById('slider-declared');
+      if (sld) sld.value = n;
+      appState.calc.declared = n;
+      clearPresetActive();
+      updateCalculator();
+    }
+
+    function syncEtfFromSlider(val) {
+      const n = Number(val);
+      const inp = document.getElementById('input-etf');
+      if (inp) inp.value = n;
+      appState.calc.etf = n;
+      clearPresetActive();
+      updateCalculator();
+    }
+    function syncEtfFromNumber(val) {
+      const n = Math.min(9.5, Math.max(4.0, Number(val) || 7.0));
+      const sld = document.getElementById('slider-etf');
+      if (sld) sld.value = n;
+      appState.calc.etf = n;
+      clearPresetActive();
+      updateCalculator();
+    }
+
+    function syncInflationFromSlider(val) {
+      const n = Number(val);
+      const inp = document.getElementById('input-inflation');
+      if (inp) inp.value = n;
+      appState.calc.inflation = n;
+      clearPresetActive();
+      updateCalculator();
+    }
+    function syncInflationFromNumber(val) {
+      const n = Math.min(4.5, Math.max(1.5, Number(val) || 3.8));
+      const sld = document.getElementById('slider-inflation');
+      if (sld) sld.value = n;
+      appState.calc.inflation = n;
+      clearPresetActive();
+      updateCalculator();
+    }
+
+    function syncShockFromSlider(val) {
+      const n = Number(val);
+      const inp = document.getElementById('input-shock-year');
+      if (inp) inp.value = n;
+      appState.calc.shockYear = n;
+      clearPresetActive();
+      updateCalculator();
+    }
+    function syncShockFromNumber(val) {
+      const n = Math.min(appState.calc.years, Math.max(1, Number(val) || 6));
+      const sld = document.getElementById('slider-shock-year');
+      if (sld) sld.value = n;
+      appState.calc.shockYear = n;
+      clearPresetActive();
+      updateCalculator();
+    }
+
+    function clearPresetActive() {
+      ['base', 'rate-drop', 'surrender', 'discount'].forEach(function (k) {
+        const el = document.getElementById(`preset-${k}`);
+        if (el) el.classList.remove('active');
+      });
+      appState.calc.preset = 'custom';
+      schedulePersist();
+    }
+
+    function applyPreset(key) {
+      const presets = {
+        base: { monthly: 10000, years: 20, declared: 2.8, etf: 7.0, inflation: 3.8, shockYear: 6, btnId: 'preset-base' },
+        rateDrop: { monthly: 10000, years: 20, declared: 1.8, etf: 7.0, inflation: 3.8, shockYear: 10, btnId: 'preset-rate-drop' },
+        surrender: { monthly: 10000, years: 20, declared: 2.8, etf: 7.0, inflation: 3.8, shockYear: 6, btnId: 'preset-surrender' },
+        discount: { monthly: 15000, years: 20, declared: 3.0, etf: 7.0, inflation: 3.8, shockYear: 4, btnId: 'preset-discount' }
+      };
+      const p = presets[key];
+      if (!p) return;
+
+      appState.calc = {
+        monthly: p.monthly,
+        years: p.years,
+        declared: p.declared,
+        etf: p.etf,
+        inflation: p.inflation,
+        shockYear: p.shockYear,
+        preset: key
+      };
+
+      setPair('monthly', p.monthly);
+      setPair('years', p.years);
+      clampShockYear(p.years);
+      setPair('declared', p.declared);
+      setPair('etf', p.etf);
+      setPair('inflation', p.inflation);
+      setPair('shock-year', p.shockYear);
+
+      clearPresetActive();
+      const activeBtn = document.getElementById(p.btnId);
+      if (activeBtn) activeBtn.classList.add('active');
+      appState.calc.preset = key;
+
+      updateCalculator();
+      persistState();
+    }
+
+    function setPair(name, value) {
+      const sld = document.getElementById(`slider-${name}`);
+      const inp = document.getElementById(`input-${name}`);
+      if (sld) sld.value = value;
+      if (inp) inp.value = value;
+    }
+
+    function computeModel() {
+      const { monthly, years, declared, etf, inflation, shockYear } = appState.calc;
+      const annualContribution = monthly * 12;
+
+      // High-premium discount assumption when annual >= 120,000 (reflects 4.5%~5.5% threshold)
+      const effectiveOutlayFactor = annualContribution >= 180000 ? 0.95 : (annualContribution >= 120000 ? 0.96 : 1.0);
+      // Term life cost for 500萬 protection: approx 1,000/month (12,000/yr)
+      const termLifeMonthly = Math.min(monthly * 0.25, 1000);
+      const investMonthly = Math.max(0, monthly - termLifeMonthly);
+
+      const labels = [];
+      const paidPrincipalArr = [];
+      const insSurrenderArr = [];
+      const etfWealthArr = [];
+      const insRealArr = [];
+
+      let insAccount = 0;
+      let etfAccount = 0;
+      const insNetRate = Math.max(0.002, (declared / 100) - 0.0085); // after mortality & expense load
+      const etfRate = etf / 100;
+      const infRate = inflation / 100;
+
+      for (let y = 1; y <= years; y++) {
+        labels.push(`第 ${y} 年`);
+        const cumPaid = annualContribution * effectiveOutlayFactor * y;
+        paidPrincipalArr.push(Math.round(cumPaid / 10000));
+
+        // Whole life policy accumulation + early year surrender penalty curve
+        // Year 1: ~35% surrender value, recovering gradually to break-even around year 9~11
+        insAccount = (insAccount + annualContribution) * (1 + insNetRate);
+        let surrenderPenalty = 0;
+        if (y <= 10) {
+          surrenderPenalty = Math.max(0, (11 - y) * 0.042);
+        }
+        const insSurrender = insAccount * (1 - surrenderPenalty);
+        insSurrenderArr.push(Math.round(insSurrender / 10000));
+
+        // Term life + Index ETF monthly compounding
+        const mRate = etfRate / 12;
+        for (let m = 0; m < 12; m++) {
+          etfAccount = (etfAccount + investMonthly) * (1 + mRate);
+        }
+        etfWealthArr.push(Math.round(etfAccount / 10000));
+
+        // Real purchasing power of insurance value
+        const insReal = insSurrender / Math.pow(1 + infRate, y);
+        insRealArr.push(Math.round(insReal / 10000));
+      }
+
+      // Raw figures at end and shock year
+      const endIns = insSurrenderArr[years - 1] * 10000;
+      const endEtf = etfWealthArr[years - 1] * 10000;
+      const endPaid = paidPrincipalArr[years - 1] * 10000;
+      const endReal = insRealArr[years - 1] * 10000;
+
+      const idxShock = Math.min(years - 1, Math.max(0, shockYear - 1));
+      const shockIns = insSurrenderArr[idxShock] * 10000;
+      const shockPaid = paidPrincipalArr[idxShock] * 10000;
+      const shockDelta = shockIns - shockPaid;
+      const shockRatio = shockPaid > 0 ? Math.round((shockIns / shockPaid) * 100) : 100;
+
+      return {
+        labels,
+        paidPrincipalArr,
+        insSurrenderArr,
+        etfWealthArr,
+        insRealArr,
+        endIns,
+        endEtf,
+        endPaid,
+        endReal,
+        shockDelta,
+        shockRatio,
+        shockEtf: etfWealthArr[idxShock] * 10000,
+        termLifeMonthly
+      };
+    }
+
+    function updateCalculator() {
+      const { years, inflation, shockYear } = appState.calc;
+      const res = computeModel();
+
+      // Update KPI cards
+      setText('lbl-ins-end', `${years} 年期滿終身壽險價值（名目）`);
+      setText('val-ins-end', fmtNTD(res.endIns));
+      setText('cap-ins-end', `累計實繳保費約 ${fmtNTD(res.endPaid)}`);
+
+      setText('lbl-etf-end', `定期壽險＋指數投資（名目）`);
+      setText('val-etf-end', fmtNTD(res.endEtf));
+      const oppDiff = res.endEtf - res.endIns;
+      setText('cap-etf-end', `扣除定期壽險後機會成本差 ${oppDiff >= 0 ? '+' : ''}${fmtNTD(oppDiff)}`);
+
+      setText('lbl-shock', `第 ${shockYear} 年被迫解約（流動性損益）`);
+      setText('val-shock', fmtNTD(res.shockDelta));
+      setText('cap-shock', res.shockDelta < 0
+        ? `解約金僅約已繳保費 ${res.shockRatio}%（同期投資約 ${fmtNTD(res.shockEtf)}）`
+        : `已過虧損期，取回約 ${res.shockRatio}%（同期投資約 ${fmtNTD(res.shockEtf)}）`
+      );
+
+      setText('val-real-end', fmtNTD(res.endReal));
+      const shrinkPct = Math.max(0, Math.round((1 - res.endReal / Math.max(1, res.endIns)) * 100));
+      setText('cap-real-end', `換算今日購買力，實質縮水約 ${shrinkPct}%`);
+
+      // Update Inflation Time Trap Visual (33,000 baseline from source)
+      const baseFutureCf = 33000;
+      const presentCf = Math.round(baseFutureCf / Math.pow(1 + inflation / 100, years));
+      const remainPct = Math.max(10, Math.min(100, Math.round((presentCf / baseFutureCf) * 100)));
+
+      setText('txt-inf-rate', `${inflation.toFixed(1)}%`);
+      setText('txt-future-cf', fmtNTD(baseFutureCf));
+      setText('txt-present-cf', fmtNTD(presentCf));
+      setText('lbl-meter-nom', fmtNTD(baseFutureCf));
+      setText('lbl-meter-real', fmtNTD(presentCf));
+
+      const meterRealBar = document.getElementById('meter-real-bar');
+      if (meterRealBar) meterRealBar.style.width = `${remainPct}%`;
+
+      setText('svg-inf-years-label', `${years}Y`);
+      setText('svg-basket-real-pct', `${remainPct}%`);
+      const svgRect = document.getElementById('svg-basket-real-rect');
+      if (svgRect) {
+        const maxH = 86;
+        const h = Math.max(10, Math.round((remainPct / 100) * maxH));
+        const y = 10 + (maxH - h);
+        svgRect.setAttribute('height', String(h));
+        svgRect.setAttribute('y', String(y));
+      }
+
+      // Render or update Chart.js
+      renderTrajectoryChart(res);
+    }
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function renderTrajectoryChart(res) {
+      const canvas = document.getElementById('trajectory-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const c1 = cssToken('--data-1');
+      const c2 = cssToken('--data-2');
+      const c3 = cssToken('--data-3');
+      const c4 = cssToken('--data-4');
+      const cCtx = cssToken('--data-context');
+      const cInk = cssToken('--on-surface');
+      const cGrid = cssToken('--outline-variant');
+
+      const datasets = [
+        {
+          label: `定期壽險＋指數投資（名目）`,
+          data: res.etfWealthArr,
+          borderColor: c3,
+          backgroundColor: 'transparent',
+          borderWidth: 3,
+          tension: 0.25,
+          pointRadius: 2
+        },
+        {
+          label: `終身壽險解約／帳戶價值（名目）`,
+          data: res.insSurrenderArr,
+          borderColor: c1,
+          backgroundColor: 'transparent',
+          borderWidth: 3,
+          tension: 0.2,
+          pointRadius: 2
+        },
+        {
+          label: `累計實繳保費本金`,
+          data: res.paidPrincipalArr,
+          borderColor: cCtx,
+          backgroundColor: 'transparent',
+          borderWidth: 1.8,
+          borderDash: [4, 4],
+          tension: 0,
+          pointRadius: 0
+        },
+        {
+          label: `終身壽險實質購買力（今日台幣）`,
+          data: res.insRealArr,
+          borderColor: c4,
+          backgroundColor: 'transparent',
+          borderWidth: 2.2,
+          borderDash: [6, 3],
+          tension: 0.2,
+          pointRadius: 1.5
+        }
+      ];
+
+      if (trajectoryChart) {
+        trajectoryChart.data.labels = res.labels;
+        trajectoryChart.data.datasets = datasets;
+        trajectoryChart.update();
+        return;
+      }
+
+      trajectoryChart = new Chart(canvas, {
+        type: 'line',
+        data: { labels: res.labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: {
+                color: cInk,
+                usePointStyle: true,
+                boxWidth: 10,
+                font: { family: cssToken('--font-body'), size: 12, weight: '600' }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('zh-TW')} 萬元`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cssToken('--on-surface-variant'), maxTicksLimit: 10 }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: cGrid },
+              ticks: {
+                color: cssToken('--on-surface-variant'),
+                callback: function (v) { return `${v} 萬`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // --- SECTION 03: PITCH VS REALITY EXPLORER ---
+    function filterPitches(cat) {
+      appState.pitchFilter = cat;
+      ['all', 'savings', 'coverage', 'cashflow'].forEach(function (c) {
+        const btn = document.getElementById(`filter-${c}`);
+        if (btn) btn.setAttribute('aria-pressed', c === cat ? 'true' : 'false');
+      });
+      renderPitchGrid();
+    }
+
+    function togglePitchCard(id) {
+      appState.revealedPitches[id] = !appState.revealedPitches[id];
+      renderPitchGrid();
+      persistState();
+    }
+
+    function toggleAllPitches() {
+      appState.allRevealed = !appState.allRevealed;
+      PITCH_DATA.forEach(function (item) {
+        appState.revealedPitches[item.id] = appState.allRevealed;
+      });
+      const lbl = document.getElementById('toggle-all-label');
+      if (lbl) lbl.textContent = appState.allRevealed ? '全部收合話術' : '全部展開真相';
+      renderPitchGrid();
+      persistState();
+    }
+
+    function renderPitchGrid() {
+      const container = document.getElementById('pitch-grid');
+      if (!container) return;
+
+      const list = PITCH_DATA.filter(function (item) {
+        return appState.pitchFilter === 'all' || item.category === appState.pitchFilter;
+      });
+
+      container.innerHTML = list.map(function (item, idx) {
+        const isOpen = !!appState.revealedPitches[item.id];
+        const numStr = String(idx + 1).padStart(2, '0');
+        const riskHtml = item.risks.map(function (r) {
+          const cls = r.level === 'med' ? 'risk-fill med' : 'risk-fill';
+          return `
+            <div class="risk-bar-item">
+              <span>${r.label}</span>
+              <div class="risk-track"><div class="${cls}" style="width:${r.pct}%;"></div></div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="pitch-card ${isOpen ? 'revealed' : ''}">
+            <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <div class="pitch-header">
+                <span class="index-num">PITCH ${numStr}</span>
+                <span class="pitch-tag">${item.tag}</span>
+              </div>
+              <blockquote class="pitch-quote">${item.pitch}</blockquote>
+              ${isOpen ? `
+                <div class="pitch-reality">
+                  <span class="pitch-reality-title">背後真相與風險：${item.realityTitle}</span>
+                  <p>${item.realityBody}</p>
+                </div>
+                <div class="risk-bars">${riskHtml}</div>
+              ` : `
+                <p class="control-hint">點擊下方按鈕，拆解這句銷售話術忽略的條款與成本結構。</p>
+              `}
+            </div>
+            <button type="button" class="btn-secondary" onclick="togglePitchCard('${item.id}')">
+              ${isOpen ? '收合真相解析' : '揭開背後真相'}
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // --- SECTION 04: GOAL ROUTER, CHECKLIST & 10-DAY COOLING-OFF TRACKER ---
+    function selectGoal(goalKey) {
+      appState.selectedGoal = goalKey;
+      renderGoalRouter();
+      persistState();
+    }
+
+    function renderGoalRouter() {
+      ['retire', 'protect', 'both'].forEach(function (g) {
+        const btn = document.getElementById(`goal-${g}`);
+        if (btn) btn.setAttribute('aria-pressed', appState.selectedGoal === g ? 'true' : 'false');
+      });
+      const box = document.getElementById('goal-verdict-box');
+      if (!box) return;
+      if (!appState.selectedGoal || !GOAL_ADVICE[appState.selectedGoal]) {
+        box.innerHTML = `<p><strong>請點選上方其中一個財務目標</strong>，系統將依評估建議為你顯示最適配置策略。</p>`;
+        return;
+      }
+      const adv = GOAL_ADVICE[appState.selectedGoal];
+      box.innerHTML = `
+        <p style="color:var(--positive); font-weight:700; margin-bottom:var(--space-xs);">${adv.title}</p>
+        <p>${adv.body}</p>
+      `;
+    }
+
+    function toggleCheckItem(id) {
+      const idx = appState.checkedIds.indexOf(id);
+      if (idx === -1) {
+        appState.checkedIds.push(id);
+      } else {
+        appState.checkedIds.splice(idx, 1);
+      }
+      renderChecklist();
+      persistState();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      const progress = document.getElementById('checklist-progress');
+      const summary = document.getElementById('checklist-summary');
+      if (!container) return;
+
+      container.innerHTML = CHECKLIST_ITEMS.map(function (item) {
+        const checked = appState.checkedIds.indexOf(item.id) !== -1;
+        return `
+          <label class="check-item ${checked ? 'checked' : ''}" for="${item.id}">
+            <input type="checkbox" id="${item.id}" ${checked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')">
+            <span>
+              <strong style="display:block; margin-bottom:2px;">${item.title}</strong>
+              <span class="control-hint">${item.desc}</span>
+            </span>
+          </label>
+        `;
+      }).join('');
+
+      const count = appState.checkedIds.length;
+      if (progress) progress.textContent = `${count} / ${CHECKLIST_ITEMS.length} 已確認`;
+
+      if (summary) {
+        if (count === 0) {
+          summary.innerHTML = `<strong>評估進度提示：</strong>尚未勾選任何核對項目。建議在確認自身 20 年現金流與保額結構前，暫緩簽約或把握 10 天契約撤銷期審慎評估。`;
+        } else if (count < CHECKLIST_ITEMS.length) {
+          summary.innerHTML = `<strong>尚有 ${CHECKLIST_ITEMS.length - count} 項待確認：</strong>在尚未釐清全部條件前，切勿因業務話術強調「好像穩賺」或「高保費折扣」而匆促決定。`;
+        } else {
+          summary.innerHTML = `<strong>已完成全部 5 項風險核對：</strong>你已充分理解此類保單的鎖定風險與機會成本，可依上方選定之財務目標做出理性決策。`;
+        }
+      }
+    }
+
+    function updateCoolingDate(dateStr) {
+      appState.receiveDate = dateStr || '';
+      renderCoolingResult();
+      persistState();
+    }
+
+    function clearCoolingDate() {
+      appState.receiveDate = '';
+      const inp = document.getElementById('policy-receive-date');
+      if (inp) inp.value = '';
+      renderCoolingResult();
+      persistState();
+    }
+
+    function renderCoolingResult() {
+      const box = document.getElementById('cooling-result');
+      const inp = document.getElementById('policy-receive-date');
+      if (inp && appState.receiveDate) inp.value = appState.receiveDate;
+      if (!box) return;
+
+      if (!appState.receiveDate) {
+        box.className = 'status-banner';
+        box.innerHTML = `
+          <strong>尚未設定收到保單日期</strong><br>
+          <span class="control-hint">若你已簽收保單，請選擇日期以計算第 10 天撤銷截止日，並確認是否仍在無條件全額退費期限內。</span>
+        `;
+        return;
+      }
+
+      const parts = appState.receiveDate.split('-').map(Number);
+      if (parts.length !== 3) return;
+      const receiveDt = new Date(parts[0], parts[1] - 1, parts[2]);
+      const startDt = new Date(receiveDt.getTime());
+      startDt.setDate(startDt.getDate() + 1); // 翌日起算
+      const deadlineDt = new Date(receiveDt.getTime());
+      deadlineDt.setDate(deadlineDt.getDate() + 10); // 第 10 天
+
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.round((deadlineDt.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+
+      const fmtD = function (d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      };
+
+      if (diffDays > 3) {
+        box.className = 'status-banner safe';
+        box.innerHTML = `
+          <strong>仍在 10 天契約撤銷期內（剩餘 ${diffDays} 天）</strong><br>
+          <span>起算日（翌日）：${fmtD(startDt)} ｜ 最後截止日：<strong>${fmtD(deadlineDt)}</strong>。若經評估不符財務目標，可書面向保險公司申請無條件撤銷並全額退費。</span>
+        `;
+      } else if (diffDays >= 0) {
+        box.className = 'status-banner urgent';
+        box.innerHTML = `
+          <strong>緊急倒數：僅剩 ${diffDays} 天截止（截止日 ${fmtD(deadlineDt)}）</strong><br>
+          <span>請立即備妥保單與書面撤銷申請書送達保險公司或業務員簽收，務必保留送達證明以確保全額退還保費。</span>
+        `;
+      } else {
+        box.className = 'status-banner expired';
+        box.innerHTML = `
+          <strong>已逾 10 天無條件撤銷期（已過 ${Math.abs(diffDays)} 天）</strong><br>
+          <span>截止日為 ${fmtD(deadlineDt)}。若現在解約將依保單年度承受本金虧損，建議使用上方試算表評估繼續持有、減額繳清或停損解約之機會成本差異。</span>
+        `;
+      }
+    }
+
+    function exportAssessment() {
+      const res = computeModel();
+      const goalText = appState.selectedGoal && GOAL_ADVICE[appState.selectedGoal]
+        ? GOAL_ADVICE[appState.selectedGoal].title
+        : '尚未選定核心目標';
+      const checkedList = CHECKLIST_ITEMS.map(function (item) {
+        const ok = appState.checkedIds.indexOf(item.id) !== -1 ? '[已確認]' : '[待確認]';
+        return `${ok} ${item.title}`;
+      }).join('\n');
+
+      const report = [
+        `壽險陷阱評估與機會成本試算報告`,
+        `========================================`,
+        `1. 核心財務目標：${goalText}`,
+        `2. 試算參數：月投入 ${fmtNTD(appState.calc.monthly)} / 年期 ${appState.calc.years} 年 / 宣告利率 ${appState.calc.declared}% / 指數投資 ${appState.calc.etf}% / 通膨 ${appState.calc.inflation}%`,
+        `3. 期滿比較：`,
+        `   - 終身壽險價值（名目）：${fmtNTD(res.endIns)}`,
+        `   - 終身壽險實質購買力：${fmtNTD(res.endReal)}`,
+        `   - 定期壽險＋指數投資：${fmtNTD(res.endEtf)}`,
+        `4. 第 ${appState.calc.shockYear} 年提前解約損益：${fmtNTD(res.shockDelta)}`,
+        `5. 收到保單日期：${appState.receiveDate || '未填寫'}`,
+        ``,
+        `保戶自我檢查項目：`,
+        checkedList
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: report,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'life_insurance_assessment.txt'
+        });
+        setSaveStatus('已匯出評估報告 (.txt)');
+      }
+    }
+
+    function resetTracker(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('armed');
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true" width="16" height="16"></i> 再次點擊確認重設`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('armed');
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i> 重設評估紀錄`;
+
+      appState.selectedGoal = null;
+      appState.checkedIds = [];
+      appState.receiveDate = '';
+      const inp = document.getElementById('policy-receive-date');
+      if (inp) inp.value = '';
+
+      renderGoalRouter();
+      renderChecklist();
+      renderCoolingResult();
+      applyPreset('base');
+      persistState();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    // --- SCROLL REVEAL & INITIALIZATION ---
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(function (el) { obs.observe(el); });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.selectedGoal) appState.selectedGoal = saved.selectedGoal;
+            if (Array.isArray(saved.checkedIds)) appState.checkedIds = saved.checkedIds;
+            if (typeof saved.receiveDate === 'string') appState.receiveDate = saved.receiveDate;
+            if (saved.revealedPitches && typeof saved.revealedPitches === 'object') {
+              appState.revealedPitches = saved.revealedPitches;
+            }
+            if (saved.calc && typeof saved.calc === 'object') {
+              appState.calc = Object.assign({}, appState.calc, saved.calc);
+              setPair('monthly', appState.calc.monthly);
+              setPair('years', appState.calc.years);
+              clampShockYear(appState.calc.years);
+              setPair('declared', appState.calc.declared);
+              setPair('etf', appState.calc.etf);
+              setPair('inflation', appState.calc.inflation);
+              setPair('shock-year', appState.calc.shockYear);
+              clearPresetActive();
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback smoothly on standalone open
+      }
+
+      isHydrated = true;
+      renderStackDiagram();
+      setMechanismMode('pay');
+      updateCalculator();
+      renderPitchGrid();
+      renderGoalRouter();
+      renderChecklist();
+      renderCoolingResult();
+      initScrollReveal();
+
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+      setSaveStatus(appState.checkedIds.length > 0 || appState.selectedGoal || appState.receiveDate ? '已載入先前評估紀錄' : '首次檢視 · 可隨時儲存進度');
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

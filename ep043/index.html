@@ -1,0 +1,2817 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>掌握現金流：金錢流動的時間、習慣與留存視覺指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Vitals style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+      --data-1-fill: rgb(15 124 138 / 0.10);
+      --data-2-fill: rgb(46 125 79 / 0.12);
+      --data-3-fill: rgb(184 110 0 / 0.10);
+      --error-fill: rgb(179 38 30 / 0.09);
+
+      /* 2. Non-Latin CJK typography setup */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* 3. Shared tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --warning-container: #fdf4e3;
+      --on-warning-container: #7a4800;
+      --positive-container: #eaf5ee;
+      --error-container: #fbeae9;
+      --focus: #0f7c8a;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Navigation anchor strip */
+    .guide-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    .nav-link[aria-current="true"] {
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+    }
+
+    /* Typography & Titles */
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+      letter-spacing: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      letter-spacing: 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .lede {
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: var(--space-md) 0 0 0;
+    }
+
+    .prose {
+      max-width: 64ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .muted-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Vitals Defining Treatment 1: Status Accent Cards */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .status-card[data-status="ok"] {
+      border-left-color: var(--tertiary);
+    }
+
+    .status-card[data-status="watch"] {
+      border-left-color: var(--data-3);
+    }
+
+    .status-card[data-status="alert"] {
+      border-left-color: var(--error);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.625rem, 1.35rem + 1vw, 2.25rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .stat-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .stat-caption.is-ok { color: var(--secondary); font-weight: 600; }
+    .stat-caption.is-alert { color: var(--error); font-weight: 600; }
+
+    /* Vitals Defining Treatment 4: Reassurance Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-container);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .chip[data-status="watch"] {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Callouts & Wash Bands */
+    .wash-band {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+
+    .callout strong {
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--outline);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    .btn-secondary.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .btn-danger-ghost {
+      background: var(--background);
+      color: var(--error);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .btn-danger-ghost:hover {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+
+    /* Section Layouts */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+
+    /* Form Controls */
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .field-hint {
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+
+    .input-control, .select-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+
+    .input-control:focus, .select-control:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    .dual-input {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 124px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    /* Interactive SVG Schematic Styles */
+    .svg-stage {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .svg-frame {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-hotspot {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .svg-hotspot:hover {
+      opacity: 0.88;
+    }
+
+    .svg-node-box {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+
+    .svg-node-box.is-selected {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+
+    .svg-water-fill {
+      transition: height var(--dur-long) var(--ease-out), y var(--dur-long) var(--ease-out), fill var(--dur-short) var(--ease-out);
+    }
+
+    /* Pattern Explorer Cards */
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .item-card {
+      container-type: inline-size;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .item-card.is-active {
+      border-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+
+    .item-card.is-muted {
+      background: var(--surface-container-low);
+      opacity: 0.72;
+    }
+
+    .item-card-top {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .item-illust {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .item-figures {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .item-monthly {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+    }
+
+    .item-yearly {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Chart containers: explicit min-height required */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+    }
+
+    .chart-box-tall {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+    }
+
+    /* Custom Cashflow Ledger Table */
+    .ledger-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .ledger-amount {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ledger-amount.is-inflow { color: var(--secondary); }
+    .ledger-amount.is-outflow { color: var(--on-surface); }
+
+    /* Goal Ladder */
+    .ladder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .ladder-step {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Checklist */
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .check-item {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .check-item:hover {
+      background: var(--surface-container-low);
+    }
+
+    .check-item.is-done {
+      background: var(--positive-container);
+      border-color: var(--tertiary);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--tertiary);
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Toast feedback */
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 820px) {
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .wash-band {
+        padding: var(--space-md);
+      }
+      .dual-input {
+        grid-template-columns: 1fr;
+      }
+      .ledger-row {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+      }
+      .ledger-row .chip {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+      <!-- Top Guide Navigation -->
+      <nav class="guide-nav" aria-label="指南章節導覽">
+        <div class="nav-links">
+          <button type="button" class="nav-link" aria-current="true" onclick="scrollToSection('sec-anatomy', this)">01 流動與時間差</button>
+          <button type="button" class="nav-link" onclick="scrollToSection('sec-dashboard', this)">02 小額與大額數據主頁</button>
+          <button type="button" class="nav-link" onclick="scrollToSection('sec-calculator', this)">03 現金流情境計算機</button>
+          <button type="button" class="nav-link" onclick="scrollToSection('sec-checklist', this)">04 留存行動檢核</button>
+        </div>
+        <span class="chip" data-status="info" id="save-status-chip">自動儲存已啟用</span>
+      </nav>
+
+      <!-- Hero & Thesis -->
+      <header class="section-header">
+        <div>
+          <span class="kicker">互動式財務視覺指南 · 現金流與留存結構</span>
+          <h1 class="title">掌握現金流：看清錢怎麼流進、何時流走，以及如何留下來</h1>
+          <p class="lede">
+            很多人把現金流簡化成「收入減掉支出」，卻忽略了最關鍵的兩個維度：<strong>金錢進出的時間差</strong>，以及<strong>每天悄悄流走的小額習慣</strong>。看懂現金流，往往不是從賺很多開始，而是從看清楚錢的路徑、再讓一部分穩定留下來開始。
+          </p>
+        </div>
+
+        <div class="status-grid" aria-label="核心摘要指標">
+          <article class="status-card">
+            <div class="stat-label">
+              <span>存款 vs. 現金流</span>
+              <span class="chip" data-status="info">核心定義</span>
+            </div>
+            <div class="stat-value">點與線的差別</div>
+            <p class="stat-caption">存款是某一刻帳戶裡還有多少錢；現金流是這段時間裡錢怎麼進來、又怎麼流走。</p>
+          </article>
+
+          <article class="status-card" data-status="watch">
+            <div class="stat-label">
+              <span>示範小額日常流向</span>
+              <span class="chip" data-status="watch">累積效應</span>
+            </div>
+            <div class="stat-value">NT$48,925 <span class="muted-note">/ 年</span></div>
+            <p class="stat-caption">每天一杯 65 元飲料（月均 1,980）＋每週三次外送加價＋四項訂閱，年總額超過三年換機與年度修車。</p>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <div class="stat-label">
+              <span>月留存五千示範</span>
+              <span class="chip">餘裕起點</span>
+            </div>
+            <div class="stat-value">NT$60,000 <span class="muted-note">/ 年</span></div>
+            <p class="stat-caption is-ok">月薪五萬元若每月穩定留下五千元，一年即可建立緊急預備金與減債的第一道緩衝。</p>
+          </article>
+        </div>
+      </header>
+
+      <!-- SECTION 01: Interactive Cash Flow Anatomy & Timing Simulator -->
+      <section id="sec-anatomy" class="section-block reveal">
+        <div class="section-header">
+          <span class="kicker">01 · 金錢的動態路徑與時間錯位</span>
+          <h2 class="section-title">收支整月打平，為何月中還是可能不夠周轉？</h2>
+          <p class="prose">
+            薪水、兼職收入是錢流進來；房租、貸款、保險、水電、交通、吃飯、訂閱，還有偶爾才發生的看病、修車、換家電，都是錢流出去。每月固定扣款容易記得，偶爾才發生的大筆支出卻常被漏算；更常見的是<strong>入帳日與扣款日沒對上</strong>，讓帳戶在月中出現短暫缺口。
+          </p>
+        </div>
+
+        <div class="split-layout">
+          <!-- Interactive SVG Diagram 1: Cash Flow Reservoir & Pipes -->
+          <div class="svg-stage">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <div>
+                <h3 class="subhead" style="margin-bottom:0;">金錢蓄水池互動示意圖</h3>
+                <p class="muted-note">點擊圖中任一管線或蓄水區，檢視它在現金流中的角色</p>
+              </div>
+              <span class="chip" id="reservoir-status-badge" data-status="info">蓄水水位正常</span>
+            </div>
+
+            <svg class="svg-frame" viewBox="0 0 560 400" role="img" aria-label="金錢蓄水池互動圖：顯示流入管線、帳戶存款水位與兩類流出管線">
+              <!-- Background zones -->
+              <rect x="12" y="12" width="536" height="92" rx="10" style="fill: var(--positive-container); stroke: var(--outline-variant); stroke-width: 1;" />
+              <text x="26" y="34" style="font-family: var(--font-label); font-size: 12px; font-weight: 700; fill: var(--secondary);">流入口徑（何時進來）</text>
+
+              <!-- Inflow Valves (Clickable) -->
+              <g class="svg-hotspot" tabindex="0" role="button" aria-label="主要薪水入帳日" onclick="selectAnatomyNode('salary')" onkeydown="handleSvgKey(event, 'salary')">
+                <rect id="node-salary" class="svg-node-box is-selected" x="40" y="46" width="215" height="44" rx="8" />
+                <text x="56" y="66" style="font-family: var(--font-headline); font-size: 14px; font-weight: 700; fill: var(--on-surface);">薪水入帳（固定時間）</text>
+                <text x="56" y="82" style="font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant);" id="svg-payday-label">每月 15 日進帳 NT$50,000</text>
+              </g>
+
+              <g class="svg-hotspot" tabindex="0" role="button" aria-label="兼職與彈性收入" onclick="selectAnatomyNode('side')" onkeydown="handleSvgKey(event, 'side')">
+                <rect id="node-side" class="svg-node-box" x="305" y="46" width="215" height="44" rx="8" />
+                <text x="321" y="66" style="font-family: var(--font-headline); font-size: 14px; font-weight: 700; fill: var(--on-surface);">兼職／額外流入</text>
+                <text x="321" y="82" style="font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant);">不定期補充現金緩衝</text>
+              </g>
+
+              <!-- Inflow pipes down into tank -->
+              <path d="M148 90 L148 136" style="stroke: var(--tertiary); stroke-width: 5; stroke-linecap: round; fill: none;" />
+              <polygon points="142,130 154,130 148,140" style="fill: var(--tertiary);" />
+              <path d="M412 90 L412 136" style="stroke: var(--primary); stroke-width: 3; stroke-dasharray: 5 4; fill: none;" />
+              <polygon points="407,130 417,130 412,140" style="fill: var(--primary);" />
+
+              <!-- Central Reservoir Tank -->
+              <g class="svg-hotspot" tabindex="0" role="button" aria-label="帳戶存款蓄水池" onclick="selectAnatomyNode('tank')" onkeydown="handleSvgKey(event, 'tank')">
+                <rect id="node-tank" x="96" y="142" width="368" height="114" rx="12" style="fill: var(--background); stroke: var(--outline); stroke-width: 2;" />
+                <!-- Clip path for water level -->
+                <clipPath id="tank-clip">
+                  <rect x="98" y="144" width="364" height="110" rx="10" />
+                </clipPath>
+                <rect id="svg-water-rect" class="svg-water-fill" x="98" y="186" width="364" height="68" clip-path="url(#tank-clip)" style="fill: var(--primary-container);" />
+                <!-- Zero / Safety dashed line -->
+                <line x1="98" y1="230" x2="462" y2="230" style="stroke: var(--error); stroke-width: 1.5; stroke-dasharray: 4 3;" />
+                <text x="110" y="246" style="font-family: var(--font-label); font-size: 11px; font-weight: 600; fill: var(--error);">周轉警戒線（餘額低於 0 即發生週轉缺口）</text>
+                <text x="114" y="170" style="font-family: var(--font-headline); font-size: 15px; font-weight: 800; fill: var(--on-surface);">帳戶存款水位（某一刻的存量）</text>
+                <text x="114" y="192" id="svg-tank-min-text" style="font-family: var(--font-label); font-size: 12px; font-weight: 600; fill: var(--on-primary-container);">月中最低預估水位：NT$0</text>
+              </g>
+
+              <!-- Outflow pipes -->
+              <path d="M168 256 L168 294" style="stroke: var(--primary); stroke-width: 5; fill: none;" />
+              <polygon points="162,288 174,288 168,298" style="fill: var(--primary);" />
+              <path d="M392 256 L392 294" style="stroke: var(--data-3); stroke-width: 4; stroke-dasharray: 6 4; fill: none;" />
+              <polygon points="386,288 398,288 392,298" style="fill: var(--data-3);" />
+
+              <!-- Outflow Categories -->
+              <rect x="12" y="298" width="536" height="90" rx="10" style="fill: var(--background); stroke: var(--outline-variant); stroke-width: 1;" />
+              <g class="svg-hotspot" tabindex="0" role="button" aria-label="每月固定扣款與日常支出" onclick="selectAnatomyNode('fixed')" onkeydown="handleSvgKey(event, 'fixed')">
+                <rect id="node-fixed" class="svg-node-box" x="26" y="310" width="246" height="66" rx="8" />
+                <text x="40" y="332" style="font-family: var(--font-headline); font-size: 14px; font-weight: 700; fill: var(--on-surface);">每月固定扣款＋日常習慣</text>
+                <text x="40" y="350" style="font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant);">房租、貸款、保險、水電、吃飯、交通、訂閱</text>
+                <text x="40" y="366" style="font-family: var(--font-label); font-size: 11px; font-weight: 600; fill: var(--primary);" id="svg-billday-label">主要帳單扣款：每月 5 日</text>
+              </g>
+
+              <g class="svg-hotspot" tabindex="0" role="button" aria-label="偶發大額支出" onclick="selectAnatomyNode('irregular')" onkeydown="handleSvgKey(event, 'irregular')">
+                <rect id="node-irregular" class="svg-node-box" x="288" y="310" width="246" height="66" rx="8" />
+                <text x="302" y="332" style="font-family: var(--font-headline); font-size: 14px; font-weight: 700; fill: var(--on-surface);">偶發但必然的大額支出</text>
+                <text x="302" y="350" style="font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant);">看病、修車、換家電、三年換手機</text>
+                <text x="302" y="366" style="font-family: var(--font-label); font-size: 11px; font-weight: 600; fill: var(--warning);">常被漏算，需提早平分至每月準備</text>
+              </g>
+            </svg>
+
+            <div class="callout" id="anatomy-detail-box">
+              <strong id="anatomy-detail-title">薪水入帳日（何時進來）</strong>
+              <p id="anatomy-detail-body" style="margin: var(--space-xs) 0 0 0;">
+                薪水入帳日決定蓄水池何時補水。如果房租或貸款在薪水進來之前就扣款，即使月底結算收支打平，月中帳戶依然可能出現負數缺口。
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive 30-Day Timing Simulator -->
+          <div class="panel-card">
+            <div>
+              <h3 class="subhead" style="margin-bottom: var(--space-xs);">30 天時間差壓力測試（月收支皆為 NT$50,000 打平）</h3>
+              <p class="muted-note">切換入帳與扣款日期，觀察「整月打平」為何仍可能發生周轉危機</p>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary is-active" id="preset-mismatch-btn" onclick="applyTimingPreset('mismatch')">情境：帳單早於薪水（時間錯位）</button>
+              <button type="button" class="btn btn-secondary" id="preset-aligned-btn" onclick="applyTimingPreset('aligned')">情境：先發薪後扣款（時間對齊）</button>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="timing-payday">薪水入帳日</label>
+                <select id="timing-payday" class="select-control" onchange="updateTimingSim()">
+                  <option value="1">每月 1 日</option>
+                  <option value="5">每月 5 日</option>
+                  <option value="10">每月 10 日</option>
+                  <option value="15" selected>每月 15 日</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="timing-billday">房租＋主要帳單扣款日</label>
+                <select id="timing-billday" class="select-control" onchange="updateTimingSim()">
+                  <option value="1">每月 1 日</option>
+                  <option value="5" selected>每月 5 日</option>
+                  <option value="10">每月 10 日</option>
+                  <option value="20">每月 20 日</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="timing-buffer-num">
+                <span>月初帳戶預留底水位（週轉金）</span>
+                <span class="field-hint">NT$0 – NT$35,000</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="timing-buffer-slider" min="0" max="35000" step="1000" value="5000" oninput="syncTimingBufferFromSlider(this.value)">
+                <input type="number" id="timing-buffer-num" class="input-control" min="0" max="35000" step="1000" value="5000" oninput="syncTimingBufferFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="chart-box">
+              <canvas id="timingChart" aria-label="30天帳戶水位變化折線圖"></canvas>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); padding-top:var(--space-sm); border-top:1px solid var(--outline-variant);">
+              <span class="muted-note" id="timing-summary-text">第 5 日扣款房租帳單 NT$30,000，薪水第 15 日才入帳，期間產生資金缺口。</span>
+              <span class="chip" id="timing-risk-chip" data-status="alert">周轉缺口警示</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: Interactive Data Dashboard - Drip vs Lump-Sum -->
+      <section id="sec-dashboard" class="section-block reveal">
+        <div class="section-header">
+          <span class="kicker">02 · 統計模式探索主頁</span>
+          <h2 class="section-title">每天流走的小錢，總額常高於突然出現的大額帳單</h2>
+          <p class="prose">
+            錢常常不是一次花光，而是每天流走一點點。把一年裡的花費都平分到每個月，會發現一個反直覺的事實：三年換一支 30,000 元手機很醒目，但每天一杯 65 元飲料攤到每個月，卻超過這筆換機準備金的兩倍以上。
+          </p>
+        </div>
+
+        <div class="wash-band">
+          <!-- Dashboard Top Bar: Mode Switch & Headline Stats -->
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-md);">
+            <div class="btn-row" role="group" aria-label="統計檢視單位切換">
+              <button type="button" class="btn btn-primary" id="unit-monthly-btn" onclick="setExplorerUnit('monthly')">以「每月攤提」檢視 (NT$/月)</button>
+              <button type="button" class="btn btn-secondary" id="unit-yearly-btn" onclick="setExplorerUnit('yearly')">以「一年總額」檢視 (NT$/年)</button>
+              <button type="button" class="btn btn-secondary" onclick="resetExplorerDefaults()">還原來源示範基準</button>
+            </div>
+            <span class="chip" data-status="info" id="drink-vs-phone-chip">飲料 vs. 手機：2.39 倍</span>
+          </div>
+
+          <!-- 3 Summary KPI Tiles -->
+          <div class="status-grid">
+            <article class="status-card" data-status="watch">
+              <div class="stat-label">
+                <span>日常小額滴漏合計</span>
+                <span class="chip" data-status="watch">習慣支出</span>
+              </div>
+              <div class="stat-value" id="kpi-drip-total">NT$4,080 / 月</div>
+              <p class="stat-caption" id="kpi-drip-sub">一年累積約 NT$48,925（占目前選擇項目 59%）</p>
+            </article>
+
+            <article class="status-card">
+              <div class="stat-label">
+                <span>偶發大額攤提合計</span>
+                <span class="chip" data-status="info">可提早準備</span>
+              </div>
+              <div class="stat-value" id="kpi-lump-total">NT$2,833 / 月</div>
+              <p class="stat-caption" id="kpi-lump-sub">一年約 NT$34,000（手機換機＋年度修車／醫療）</p>
+            </article>
+
+            <article class="status-card" data-status="ok">
+              <div class="stat-label">
+                <span>兩類合併真實月負擔</span>
+                <span class="chip">隱形支出全貌</span>
+              </div>
+              <div class="stat-value" id="kpi-combined-total">NT$6,913 / 月</div>
+              <p class="stat-caption" id="kpi-combined-sub">每年合計 NT$82,925，若無預先攤提容易衝擊月現金流</p>
+            </article>
+          </div>
+
+          <!-- Interactive Illustrated Item Cards -->
+          <div>
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">點擊卡片切換納入試算，或拖動頻率測試變化</h3>
+            <div class="explorer-grid" id="explorer-cards-grid">
+              <!-- Card 1: Daily Drink -->
+              <article class="item-card is-active" id="exp-card-drink">
+                <div class="item-card-top">
+                  <div class="item-illust" aria-hidden="true">
+                    <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+                      <path d="M13 14H31L28.5 36H15.5L13 14Z" style="fill: var(--warning-container); stroke: var(--data-3); stroke-width: 2; stroke-linejoin: round;" />
+                      <path d="M11 14H33" style="stroke: var(--on-surface); stroke-width: 2; stroke-linecap: round;" />
+                      <path d="M24 14L27 6L31 6" style="stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;" />
+                      <path d="M15 24C18 22 26 26 29 24" style="stroke: var(--data-3); stroke-width: 1.8;" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+                      <strong style="font-family:var(--font-headline);">每日飲料 (NT$65/杯)</strong>
+                      <button type="button" class="btn btn-secondary" style="min-height:36px; padding:2px 10px;" onclick="toggleExplorerItem('drink')" id="btn-toggle-drink">已計入</button>
+                    </div>
+                    <p class="muted-note">每天一杯，一年 365 天不間斷的小額習慣</p>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="slider-drink-days">
+                    <span>每週飲用天數</span>
+                    <span id="label-drink-days" class="field-hint">7 天/週</span>
+                  </label>
+                  <input type="range" id="slider-drink-days" min="0" max="7" step="1" value="7" oninput="updateExplorerItem('drink', this.value)">
+                </div>
+                <div class="item-figures">
+                  <span class="item-monthly" id="val-drink-main">NT$1,977 / 月</span>
+                  <span class="item-yearly" id="val-drink-sub">年花 NT$23,725</span>
+                </div>
+              </article>
+
+              <!-- Card 2: Delivery -->
+              <article class="item-card is-active" id="exp-card-delivery">
+                <div class="item-card-top">
+                  <div class="item-illust" aria-hidden="true">
+                    <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+                      <rect x="8" y="16" width="22" height="16" rx="3" style="fill: var(--primary-container); stroke: var(--primary); stroke-width: 2;" />
+                      <circle cx="14" cy="34" r="3" style="fill: var(--on-surface);" />
+                      <circle cx="30" cy="34" r="3" style="fill: var(--on-surface);" />
+                      <path d="M30 20H35L38 26V32H30" style="stroke: var(--primary); stroke-width: 2; stroke-linejoin: round;" />
+                      <path d="M14 22H24" style="stroke: var(--data-3); stroke-width: 2; stroke-linecap: round;" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+                      <strong style="font-family:var(--font-headline);">外送加價 (+NT$100/次)</strong>
+                      <button type="button" class="btn btn-secondary" style="min-height:36px; padding:2px 10px;" onclick="toggleExplorerItem('delivery')" id="btn-toggle-delivery">已計入</button>
+                    </div>
+                    <p class="muted-note">比自煮或內用每次多付的運費與溢價</p>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="slider-delivery-times">
+                    <span>每週外送次數</span>
+                    <span id="label-delivery-times" class="field-hint">3 次/週</span>
+                  </label>
+                  <input type="range" id="slider-delivery-times" min="0" max="7" step="1" value="3" oninput="updateExplorerItem('delivery', this.value)">
+                </div>
+                <div class="item-figures">
+                  <span class="item-monthly" id="val-delivery-main">NT$1,300 / 月</span>
+                  <span class="item-yearly" id="val-delivery-sub">年花 NT$15,600</span>
+                </div>
+              </article>
+
+              <!-- Card 3: Subscriptions -->
+              <article class="item-card is-active" id="exp-card-subs">
+                <div class="item-card-top">
+                  <div class="item-illust" aria-hidden="true">
+                    <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+                      <rect x="9" y="10" width="26" height="10" rx="3" style="fill: var(--background); stroke: var(--primary); stroke-width: 2;" />
+                      <rect x="9" y="23" width="26" height="10" rx="3" style="fill: var(--primary-container); stroke: var(--primary); stroke-width: 2;" />
+                      <circle cx="15" cy="15" r="2" style="fill: var(--data-3);" />
+                      <circle cx="15" cy="28" r="2" style="fill: var(--tertiary);" />
+                      <path d="M21 15H30M21 28H30" style="stroke: var(--on-surface-variant); stroke-width: 2; stroke-linecap: round;" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+                      <strong style="font-family:var(--font-headline);">數位訂閱 (NT$200/項)</strong>
+                      <button type="button" class="btn btn-secondary" style="min-height:36px; padding:2px 10px;" onclick="toggleExplorerItem('subs')" id="btn-toggle-subs">已計入</button>
+                    </div>
+                    <p class="muted-note">影音、雲端、會員等每月自動扣款服務</p>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="slider-subs-count">
+                    <span>同時訂閱數量</span>
+                    <span id="label-subs-count" class="field-hint">4 項/月</span>
+                  </label>
+                  <input type="range" id="slider-subs-count" min="0" max="8" step="1" value="4" oninput="updateExplorerItem('subs', this.value)">
+                </div>
+                <div class="item-figures">
+                  <span class="item-monthly" id="val-subs-main">NT$800 / 月</span>
+                  <span class="item-yearly" id="val-subs-sub">年花 NT$9,600</span>
+                </div>
+              </article>
+
+              <!-- Card 4: Smartphone 3-Year Replacement -->
+              <article class="item-card is-active" id="exp-card-phone">
+                <div class="item-card-top">
+                  <div class="item-illust" aria-hidden="true">
+                    <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+                      <rect x="13" y="7" width="18" height="30" rx="3" style="fill: var(--background); stroke: var(--on-surface); stroke-width: 2;" />
+                      <rect x="16" y="12" width="12" height="18" rx="1.5" style="fill: var(--primary-container);" />
+                      <circle cx="22" cy="33.5" r="1.5" style="fill: var(--primary);" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+                      <strong style="font-family:var(--font-headline);">換手機準備金 (NT$30,000)</strong>
+                      <button type="button" class="btn btn-secondary" style="min-height:36px; padding:2px 10px;" onclick="toggleExplorerItem('phone')" id="btn-toggle-phone">已計入</button>
+                    </div>
+                    <p class="muted-note">大額顯性支出，攤提至使用年限其實很溫和</p>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="slider-phone-years">
+                    <span>一支手機使用年數</span>
+                    <span id="label-phone-years" class="field-hint">每 3 年換一次</span>
+                  </label>
+                  <input type="range" id="slider-phone-years" min="1" max="5" step="1" value="3" oninput="updateExplorerItem('phone', this.value)">
+                </div>
+                <div class="item-figures">
+                  <span class="item-monthly" id="val-phone-main">NT$833 / 月</span>
+                  <span class="item-yearly" id="val-phone-sub">年均 NT$10,000</span>
+                </div>
+              </article>
+
+              <!-- Card 5: Annual Repair / Medical -->
+              <article class="item-card is-active" id="exp-card-repair">
+                <div class="item-card-top">
+                  <div class="item-illust" aria-hidden="true">
+                    <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+                      <circle cx="22" cy="22" r="14" style="fill: var(--surface-container); stroke: var(--data-4); stroke-width: 2;" />
+                      <path d="M22 15V29M15 22H29" style="stroke: var(--data-4); stroke-width: 3; stroke-linecap: round;" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+                      <strong style="font-family:var(--font-headline);">年度修車／醫療預備</strong>
+                      <button type="button" class="btn btn-secondary" style="min-height:36px; padding:2px 10px;" onclick="toggleExplorerItem('repair')" id="btn-toggle-repair">已計入</button>
+                    </div>
+                    <p class="muted-note">每年一次的必要大筆支出，可預先月提撥</p>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="slider-repair-amount">
+                    <span>預估年度大額費用</span>
+                    <span id="label-repair-amount" class="field-hint">NT$24,000 / 年</span>
+                  </label>
+                  <input type="range" id="slider-repair-amount" min="6000" max="48000" step="3000" value="24000" oninput="updateExplorerItem('repair', this.value)">
+                </div>
+                <div class="item-figures">
+                  <span class="item-monthly" id="val-repair-main">NT$2,000 / 月</span>
+                  <span class="item-yearly" id="val-repair-sub">年花 NT$24,000</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Two Charts Side-by-Side -->
+          <div class="split-layout">
+            <div class="panel-card">
+              <div>
+                <h3 class="subhead" style="margin-bottom: var(--space-xs);">單項月均攤提成本對比</h3>
+                <p class="muted-note">清楚對照「每日小錢」與「大額支出」平分到每月的真實重量</p>
+              </div>
+              <div class="chart-box">
+                <canvas id="comparisonBarChart" aria-label="小額支出與大額攤提橫條比較圖"></canvas>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div>
+                <h3 class="subhead" style="margin-bottom: var(--space-xs);">12 個月累積流出軌跡：溫水煮青蛙 vs. 單次大筆</h3>
+                <p class="muted-note">小額習慣每月平緩爬升，年底總額卻超越單次大額帳單</p>
+              </div>
+              <div class="chart-box">
+                <canvas id="cumulativeDripChart" aria-label="12個月小額累積與大額支出對比折線圖"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>重點不是斤斤計較，而是看清結構：</strong>飲料不一定非省不可。把一年消費平分到每月，能幫助我們分辨「哪些支出固定會來、哪些只是無意識習慣、哪些大筆費用可以提早準備」。
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: Interactive Scenario Calculator & Budget Tracker -->
+      <section id="sec-calculator" class="section-block reveal">
+        <div class="section-header">
+          <span class="kicker">03 · 互動式現金流情境計算機與追蹤工具</span>
+          <h2 class="section-title">高收入不等於能存錢：測試你的月留存與三年累積路徑</h2>
+          <p class="prose">
+            真正能累積的，是收入進來、必要支出付完之後，還能持續保留下來的部分。試著切換下方預設情境，或填入你自己的收支與追蹤項目，即時檢驗每月剩餘資金與三年目標進度。
+          </p>
+        </div>
+
+        <!-- Scenario Presets -->
+        <div class="btn-row" role="group" aria-label="快速套用現金流情境">
+          <button type="button" class="btn btn-secondary" id="sc-btn-breakeven" onclick="applyScenarioPreset('breakeven')">示範 A：月入五萬剛好打平（年存 0）</button>
+          <button type="button" class="btn btn-primary" id="sc-btn-retain5k" onclick="applyScenarioPreset('retain5k')">示範 B：整理後月留五千（年存 6 萬）</button>
+          <button type="button" class="btn btn-secondary" id="sc-btn-optimized" onclick="applyScenarioPreset('optimized')">示範 C：習慣減半＋預備金（年存 10 萬+）</button>
+          <button type="button" class="btn btn-secondary" id="sc-btn-blank" onclick="applyScenarioPreset('blank')">清空自訂試算</button>
+        </div>
+
+        <!-- 4 Live Headline Outputs -->
+        <div class="status-grid" id="calc-kpi-grid">
+          <article class="status-card">
+            <div class="stat-label">
+              <span>每月總現金流入</span>
+              <span class="chip" data-status="info">薪水＋兼職</span>
+            </div>
+            <div class="stat-value" id="calc-out-inflow">NT$50,000</div>
+            <p class="stat-caption">穩定掌握入帳總額與時間</p>
+          </article>
+
+          <article class="status-card" data-status="watch">
+            <div class="stat-label">
+              <span>每月總流出（含攤提）</span>
+              <span class="chip" data-status="watch">固定＋習慣＋預備</span>
+            </div>
+            <div class="stat-value" id="calc-out-outflow">NT$45,000</div>
+            <p class="stat-caption" id="calc-out-expense-ratio">占總收入 90.0%</p>
+          </article>
+
+          <article class="status-card" id="calc-surplus-card" data-status="ok">
+            <div class="stat-label">
+              <span>每月可持續留存餘裕</span>
+              <span class="chip" id="calc-surplus-chip">穩定留存中</span>
+            </div>
+            <div class="stat-value" id="calc-out-surplus">NT$5,000</div>
+            <p class="stat-caption is-ok" id="calc-surplus-caption">留存率 10.0% — 建議領薪日優先轉出</p>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <div class="stat-label">
+              <span>一年累積儲蓄潛力</span>
+              <span class="chip">12 個月複利起點</span>
+            </div>
+            <div class="stat-value" id="calc-out-yearly">NT$60,000</div>
+            <p class="stat-caption" id="calc-out-3yr">三年可累積約 NT$180,000</p>
+          </article>
+        </div>
+
+        <div class="split-layout">
+          <!-- Left Column: Inputs & Custom Tracker -->
+          <div style="display:grid; gap:var(--space-lg);">
+            <div class="panel-card">
+              <h3 class="subhead" style="margin:0;">基本收支參數調整</h3>
+
+              <div class="field-group">
+                <label class="field-label" for="in-salary-num">
+                  <span>每月主要薪水收入</span>
+                  <span class="field-hint">NT$0 – NT$200,000</span>
+                </label>
+                <div class="dual-input">
+                  <input type="range" id="in-salary-slider" min="0" max="200000" step="1000" value="50000" oninput="syncCalcFromSlider('salary', this.value)">
+                  <input type="number" id="in-salary-num" class="input-control" min="0" max="500000" step="500" value="50000" oninput="syncCalcFromNumber('salary', this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="in-side-num">
+                  <span>兼職／額外平均月收入</span>
+                  <span class="field-hint">NT$0 – NT$100,000</span>
+                </label>
+                <div class="dual-input">
+                  <input type="range" id="in-side-slider" min="0" max="100000" step="500" value="0" oninput="syncCalcFromSlider('side', this.value)">
+                  <input type="number" id="in-side-num" class="input-control" min="0" max="300000" step="500" value="0" oninput="syncCalcFromNumber('side', this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="in-fixed-num">
+                  <span>每月必要固定支出（房租、貸款、保險、水電、基本餐食交通）</span>
+                  <span class="field-hint">NT$0 – NT$150,000</span>
+                </label>
+                <div class="dual-input">
+                  <input type="range" id="in-fixed-slider" min="0" max="150000" step="500" value="38500" oninput="syncCalcFromSlider('fixed', this.value)">
+                  <input type="number" id="in-fixed-num" class="input-control" min="0" max="500000" step="500" value="38500" oninput="syncCalcFromNumber('fixed', this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="in-habit-num">
+                  <span>日常習慣與小額訂閱（飲料、外送加價、數位訂閱）</span>
+                  <span class="field-hint">NT$0 – NT$30,000</span>
+                </label>
+                <div class="dual-input">
+                  <input type="range" id="in-habit-slider" min="0" max="30000" step="200" value="4000" oninput="syncCalcFromSlider('habit', this.value)">
+                  <input type="number" id="in-habit-num" class="input-control" min="0" max="100000" step="100" value="4000" oninput="syncCalcFromNumber('habit', this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="in-lump-num">
+                  <span>偶發大額支出月攤提（換手機、修車、看病、家電預備金）</span>
+                  <span class="field-hint">NT$0 – NT$30,000</span>
+                </label>
+                <div class="dual-input">
+                  <input type="range" id="in-lump-slider" min="0" max="30000" step="250" value="2500" oninput="syncCalcFromSlider('lump', this.value)">
+                  <input type="number" id="in-lump-num" class="input-control" min="0" max="100000" step="100" value="2500" oninput="syncCalcFromNumber('lump', this.value)">
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Personal Cash-Flow Tracker -->
+            <div class="panel-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                <div>
+                  <h3 class="subhead" style="margin:0;">自訂額外收支項目追蹤器</h3>
+                  <p class="muted-note">新增個人的固定帳單、偶發支出或兼職收入，直接併入上方情境試算</p>
+                </div>
+              </div>
+
+              <div class="controls-row">
+                <div class="field-group">
+                  <label class="field-label" for="custom-item-name">項目名稱</label>
+                  <input type="text" id="custom-item-name" class="input-control" placeholder="例如：健身房會費／年度旅遊攤提">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="custom-item-type">流向類別</label>
+                  <select id="custom-item-type" class="select-control">
+                    <option value="fixed">固定必要支出 (-)</option>
+                    <option value="habit">習慣與訂閱 (-)</option>
+                    <option value="lump">大額月攤提 (-)</option>
+                    <option value="inflow">額外現金流入 (+)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="custom-item-amount">每月金額 (NT$)</label>
+                  <input type="number" id="custom-item-amount" class="input-control" min="1" step="100" value="1000">
+                </div>
+                <button type="button" class="btn btn-primary" onclick="addCustomCashflowItem()">新增追蹤項目</button>
+              </div>
+              <p class="inline-feedback" id="custom-form-msg" role="status" aria-live="polite"></p>
+
+              <div class="ledger-list" id="custom-ledger-list">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: SVG Allocation Diagram + 36-Month Chart + Goal Ladder -->
+          <div style="display:grid; gap:var(--space-lg);">
+            <!-- Interactive SVG Diagram 2: Monthly Cash Allocation Flow -->
+            <div class="svg-stage">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                <div>
+                  <h3 class="subhead" style="margin:0;">每月現金流去向結構圖</h3>
+                  <p class="muted-note">即時呈現每 100 元收入如何分配到必要支出、習慣、預備金與最終留存</p>
+                </div>
+              </div>
+
+              <svg class="svg-frame" viewBox="0 0 540 240" role="img" aria-label="每月現金流去向比例分配圖">
+                <!-- Left Source Box -->
+                <rect x="12" y="40" width="124" height="160" rx="10" style="fill: var(--primary-container); stroke: var(--primary); stroke-width: 2;" />
+                <text x="26" y="72" style="font-family: var(--font-label); font-size: 11px; font-weight: 600; fill: var(--on-primary-container);">每月總流入</text>
+                <text x="26" y="102" id="svg-flow-total-in" style="font-family: var(--font-headline); font-size: 18px; font-weight: 800; fill: var(--on-surface);">NT$50,000</text>
+                <text x="26" y="130" style="font-family: var(--font-label); font-size: 11px; fill: var(--on-primary-container);">100% 流量起點</text>
+                <text x="26" y="180" id="svg-flow-retain-pct" style="font-family: var(--font-label); font-size: 12px; font-weight: 700; fill: var(--secondary);">留存率 10.0%</text>
+
+                <!-- Flow Paths -->
+                <path d="M136 70 C 190 70, 195 36, 248 36" style="stroke: var(--primary); stroke-width: 4; fill: none;" />
+                <path d="M136 105 C 190 105, 195 92, 248 92" style="stroke: var(--data-3); stroke-width: 3; fill: none;" />
+                <path d="M136 138 C 190 138, 195 148, 248 148" style="stroke: var(--data-4); stroke-width: 3; fill: none;" />
+                <path id="svg-flow-surplus-path" d="M136 170 C 190 170, 195 204, 248 204" style="stroke: var(--tertiary); stroke-width: 4.5; fill: none;" />
+
+                <!-- Right Allocation Bars -->
+                <!-- Fixed -->
+                <rect x="248" y="14" width="280" height="44" rx="8" style="fill: var(--background); stroke: var(--outline-variant); stroke-width: 1;" />
+                <rect id="bar-flow-fixed" x="250" y="48" width="180" height="6" rx="3" style="fill: var(--primary);" />
+                <text x="260" y="34" style="font-family: var(--font-headline); font-size: 13px; font-weight: 700; fill: var(--on-surface);">必要固定支出</text>
+                <text x="516" y="34" text-anchor="end" id="txt-flow-fixed" style="font-family: var(--font-label); font-size: 12px; font-weight: 600; fill: var(--on-surface);">NT$38,500 (77%)</text>
+
+                <!-- Habits -->
+                <rect x="248" y="70" width="280" height="44" rx="8" style="fill: var(--background); stroke: var(--outline-variant); stroke-width: 1;" />
+                <rect id="bar-flow-habit" x="250" y="104" width="40" height="6" rx="3" style="fill: var(--data-3);" />
+                <text x="260" y="90" style="font-family: var(--font-headline); font-size: 13px; font-weight: 700; fill: var(--on-surface);">習慣與小額訂閱</text>
+                <text x="516" y="90" text-anchor="end" id="txt-flow-habit" style="font-family: var(--font-label); font-size: 12px; font-weight: 600; fill: var(--warning);">NT$4,000 (8%)</text>
+
+                <!-- Lump-sum reserve -->
+                <rect x="248" y="126" width="280" height="44" rx="8" style="fill: var(--background); stroke: var(--outline-variant); stroke-width: 1;" />
+                <rect id="bar-flow-lump" x="250" y="160" width="28" height="6" rx="3" style="fill: var(--data-4);" />
+                <text x="260" y="146" style="font-family: var(--font-headline); font-size: 13px; font-weight: 700; fill: var(--on-surface);">大額支出月攤提</text>
+                <text x="516" y="146" text-anchor="end" id="txt-flow-lump" style="font-family: var(--font-label); font-size: 12px; font-weight: 600; fill: var(--data-4);">NT$2,500 (5%)</text>
+
+                <!-- Retained Surplus -->
+                <rect id="box-flow-surplus" x="248" y="182" width="280" height="46" rx="8" style="fill: var(--positive-container); stroke: var(--tertiary); stroke-width: 1.5;" />
+                <rect id="bar-flow-surplus" x="250" y="218" width="50" height="6" rx="3" style="fill: var(--tertiary);" />
+                <text x="260" y="203" style="font-family: var(--font-headline); font-size: 13px; font-weight: 800; fill: var(--on-surface);">持續留存餘裕</text>
+                <text x="516" y="203" text-anchor="end" id="txt-flow-surplus" style="font-family: var(--font-label); font-size: 12px; font-weight: 700; fill: var(--secondary);">NT$5,000 (10%)</text>
+              </svg>
+            </div>
+
+            <!-- 36-Month Projection Chart -->
+            <div class="panel-card">
+              <div>
+                <h3 class="subhead" style="margin-bottom: var(--space-xs);">12～36 個月累積軌跡對比</h3>
+                <p class="muted-note">對比「你的測試情境」、「月留 5 千基準（年存 6 萬）」與「打平無留存」的長期差異</p>
+              </div>
+              <div class="chart-box-tall">
+                <canvas id="projectionChart" aria-label="36個月累積存款對比折線圖"></canvas>
+              </div>
+            </div>
+
+            <!-- 3-Stage Surplus Allocation Ladder (Directly from source text) -->
+            <div class="panel-card">
+              <div>
+                <h3 class="subhead" style="margin-bottom: var(--space-xs);">留存餘裕的三階段優先順序</h3>
+                <p class="muted-note">依你的每月留存估算，達成第一階段目標（假設 3 個月必要固定支出為緊急預備金基準）所需時間</p>
+              </div>
+              <div class="ladder-grid">
+                <div class="ladder-step">
+                  <span class="chip" data-status="info">階段 1 · 首要防線</span>
+                  <strong>建立緊急預備金</strong>
+                  <span class="muted-note" id="ladder-ef-target">目標：NT$115,500（3 個月固定支出）</span>
+                  <div class="progress-track"><div class="progress-fill" id="ladder-ef-bar" style="width: 52%;"></div></div>
+                  <span class="stat-caption is-ok" id="ladder-ef-time">12 個月可達成 52%（約 23.1 個月存滿）</span>
+                </div>
+
+                <div class="ladder-step">
+                  <span class="chip" data-status="watch">階段 2 · 減輕壓力</span>
+                  <strong>減少高息負債</strong>
+                  <span class="muted-note">預備金就緒後，優先清償或降低固定還款利息</span>
+                  <div class="progress-track"><div class="progress-fill" id="ladder-debt-bar" style="width: 28%;"></div></div>
+                  <span class="stat-caption" id="ladder-debt-note">降低固定扣款，現金流防線更寬裕</span>
+                </div>
+
+                <div class="ladder-step">
+                  <span class="chip">階段 3 · 長期累積</span>
+                  <strong>儲蓄與長期投資</strong>
+                  <span class="muted-note">留出餘裕空間後，逐步投入長期目標</span>
+                  <div class="progress-track"><div class="progress-fill" id="ladder-invest-bar" style="width: 18%;"></div></div>
+                  <span class="stat-caption" id="ladder-invest-note">第 25–36 個月將穩定轉向資產複利</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Persistence & Export Controls -->
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-md); padding-top:var(--space-md); border-top:1px solid var(--outline-variant);">
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="exportScenarioCsv()"><i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>匯出目前情境報表 (CSV)</button>
+            <button type="button" class="btn btn-danger-ghost" id="btn-reset-all" onclick="handleResetAll(this)"><i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i><span id="reset-btn-label">重設所有試算與紀錄</span></button>
+          </div>
+          <span class="inline-feedback" id="system-feedback" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <!-- SECTION 04: Action Checklist & Closing -->
+      <section id="sec-checklist" class="section-block reveal">
+        <div class="section-header">
+          <span class="kicker">04 · 建立餘裕的具體步驟</span>
+          <h2 class="section-title">開始有錢，往往從看清楚錢怎麼流、並讓一部分留下來開始</h2>
+          <p class="prose">
+            現金流不是聽起來很專業的術語，而是每天都在發生的金錢路徑。完成以下四個檢核動作，讓你的收入和帳單不再互相打架。
+          </p>
+        </div>
+
+        <div class="checklist-grid" id="action-checklist">
+          <label class="check-item" id="chk-wrap-1">
+            <input type="checkbox" id="chk-1" onchange="toggleChecklistItem('chk1', this.checked)">
+            <div>
+              <strong>1. 對齊發薪日與大額扣款日</strong>
+              <p class="muted-note" style="margin-top: var(--space-xs);">盤點薪水入帳日與房租、貸款、信用卡扣款日；若時間錯位，先在帳戶保留半個月的固定支出作為緩衝底水位。</p>
+            </div>
+          </label>
+
+          <label class="check-item" id="chk-wrap-2">
+            <input type="checkbox" id="chk-2" onchange="toggleChecklistItem('chk2', this.checked)">
+            <div>
+              <strong>2. 盤點每日小額習慣與自動訂閱的「年化總額」</strong>
+              <p class="muted-note" style="margin-top: var(--space-xs);">不需強迫自己全數戒除，而是把飲料、外送加價、數位訂閱換算成年總額，保留真正帶來快樂的項目，移除無感漏水。</p>
+            </div>
+          </label>
+
+          <label class="check-item" id="chk-wrap-3">
+            <input type="checkbox" id="chk-3" onchange="toggleChecklistItem('chk3', this.checked)">
+            <div>
+              <strong>3. 為偶發大額支出設立「每月攤提專戶」</strong>
+              <p class="muted-note" style="margin-top: var(--space-xs);">把換手機、修車、年度保費與醫療看病平分到每個月先存起來，大額帳單來臨時才不會破壞當月現金流。</p>
+            </div>
+          </label>
+
+          <label class="check-item" id="chk-wrap-4">
+            <input type="checkbox" id="chk-4" onchange="toggleChecklistItem('chk4', this.checked)">
+            <div>
+              <strong>4. 收入入帳後，優先保留目標餘裕（如每月 NT$5,000）</strong>
+              <p class="muted-note" style="margin-top: var(--space-xs);">把「剩多少才存多少」改成「先留下緊急預備金與投資空間，再安排日常花費」，讓年底自然長出存款。</p>
+            </div>
+          </label>
+        </div>
+
+        <footer style="padding-top: var(--space-lg); border-top: 1px solid var(--outline-variant); display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="muted-note">資料來源：用戶筆記《掌握現金流》（所有示範數字均為結構拆解與情境模擬用途）。</span>
+          <span class="muted-note" id="checklist-progress-label">已完成 0 / 4 項行動檢核</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ============================================================
+       State & Configuration
+       ============================================================ */
+    const DEFAULT_STATE = {
+      timing: {
+        payday: 15,
+        billday: 5,
+        buffer: 5000
+      },
+      explorer: {
+        unit: 'monthly',
+        items: {
+          drink: { active: true, val: 7 },
+          delivery: { active: true, val: 3 },
+          subs: { active: true, val: 4 },
+          phone: { active: true, val: 3 },
+          repair: { active: true, val: 24000 }
+        }
+      },
+      calculator: {
+        preset: 'retain5k',
+        salary: 50000,
+        side: 0,
+        fixed: 38500,
+        habit: 4000,
+        lump: 2500,
+        customItems: []
+      },
+      checklist: {
+        chk1: false,
+        chk2: false,
+        chk3: false,
+        chk4: false
+      }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let timingChartInstance = null;
+    let comparisonChartInstance = null;
+    let cumulativeChartInstance = null;
+    let projectionChartInstance = null;
+    let saveDebounceTimer = null;
+
+    function getThemeColor(tokenName) {
+      const style = getComputedStyle(document.documentElement);
+      const val = style.getPropertyValue(tokenName).trim();
+      return val || style.getPropertyValue('--primary').trim();
+    }
+
+    function formatCurrency(num) {
+      const rounded = Math.round(num);
+      const prefix = rounded < 0 ? '-NT$' : 'NT$';
+      return `${prefix}${Math.abs(rounded).toLocaleString('en-US')}`;
+    }
+
+    /* ============================================================
+       Persistence Helpers (notebookAppApi)
+       ============================================================ */
+    function queueSaveState() {
+      const statusChip = document.getElementById('save-status-chip');
+      if (statusChip) {
+        statusChip.textContent = `儲存中…`;
+      }
+      if (saveDebounceTimer) clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(async () => {
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+            await window.notebookAppApi.setAppState(appState);
+          }
+          if (statusChip) {
+            statusChip.textContent = `已儲存情境`;
+            statusChip.setAttribute('data-status', 'ok');
+          }
+        } catch (err) {
+          if (statusChip) {
+            statusChip.textContent = `暫時離線模式`;
+            statusChip.setAttribute('data-status', 'watch');
+          }
+        }
+      }, 250);
+    }
+
+    /* ============================================================
+       Navigation & Scroll Reveal
+       ============================================================ */
+    function scrollToSection(sectionId, btnEl) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const links = document.querySelectorAll('.nav-link');
+      links.forEach((link) => link.removeAttribute('aria-current'));
+      if (btnEl) btnEl.setAttribute('aria-current', 'true');
+    }
+
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach((el) => observer.observe(el));
+    }
+
+    /* ============================================================
+       Section 01: Anatomy SVG & 30-Day Timing Simulator
+       ============================================================ */
+    const ANATOMY_DETAILS = {
+      salary: {
+        title: `薪水入帳（固定流入時間）`,
+        body: `薪水是大多數人最大的現金流入。關鍵不只在「領多少」，還在於「幾號進帳」——如果入帳日落在大額帳單之後，月中就容易發生周轉壓力。`
+      },
+      side: {
+        title: `兼職與額外收入（彈性補充）`,
+        body: `兼職或接案能增加總流量，但由於入帳時間較不固定，建議當作加速建立預備金或清償負債的額外動能，不要把固定生活費全壓在不確定收入上。`
+      },
+      tank: {
+        title: `帳戶存款蓄水池（某一刻的靜態餘額）`,
+        body: `存款只代表「某一天打開網銀看到的餘額」。如果沒有看清進出管線的時間差，月初看似有錢，扣完房租與帳單後可能瞬間跌破警戒線。`
+      },
+      fixed: {
+        title: `每月固定扣款與日常習慣`,
+        body: `包含房租、貸款、保險、水電、交通、吃飯與各項訂閱。固定扣款金額與日期通常明確，但日常習慣支出常因每日小額支付而被低估。`
+      },
+      irregular: {
+        title: `偶發但必然的大額支出`,
+        body: `看病、修車、換家電或三年換一次手機。這類支出不是每個月都扣，一旦發生卻很大筆；把它們平均攤提到每個月提撥，能大幅降低突發衝擊。`
+      }
+    };
+
+    function selectAnatomyNode(nodeKey) {
+      const detail = ANATOMY_DETAILS[nodeKey];
+      if (!detail) return;
+      const titleEl = document.getElementById('anatomy-detail-title');
+      const bodyEl = document.getElementById('anatomy-detail-body');
+      if (titleEl) titleEl.textContent = detail.title;
+      if (bodyEl) bodyEl.textContent = detail.body;
+
+      ['salary', 'side', 'tank', 'fixed', 'irregular'].forEach((k) => {
+        const node = document.getElementById(`node-${k}`);
+        if (node) {
+          if (k === nodeKey) node.classList.add('is-selected');
+          else node.classList.remove('is-selected');
+        }
+      });
+    }
+
+    function handleSvgKey(event, nodeKey) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectAnatomyNode(nodeKey);
+      }
+    }
+
+    function applyTimingPreset(mode) {
+      const paydayEl = document.getElementById('timing-payday');
+      const billdayEl = document.getElementById('timing-billday');
+      const btnMismatch = document.getElementById('preset-mismatch-btn');
+      const btnAligned = document.getElementById('preset-aligned-btn');
+
+      if (mode === 'mismatch') {
+        appState.timing.payday = 15;
+        appState.timing.billday = 5;
+        appState.timing.buffer = 5000;
+        if (btnMismatch) btnMismatch.classList.add('is-active');
+        if (btnAligned) btnAligned.classList.remove('is-active');
+      } else {
+        appState.timing.payday = 5;
+        appState.timing.billday = 10;
+        appState.timing.buffer = 5000;
+        if (btnAligned) btnAligned.classList.add('is-active');
+        if (btnMismatch) btnMismatch.classList.remove('is-active');
+      }
+
+      if (paydayEl) paydayEl.value = String(appState.timing.payday);
+      if (billdayEl) billdayEl.value = String(appState.timing.billday);
+      const sliderEl = document.getElementById('timing-buffer-slider');
+      const numEl = document.getElementById('timing-buffer-num');
+      if (sliderEl) sliderEl.value = String(appState.timing.buffer);
+      if (numEl) numEl.value = String(appState.timing.buffer);
+
+      renderTimingSimulation();
+      queueSaveState();
+    }
+
+    function syncTimingBufferFromSlider(val) {
+      const numEl = document.getElementById('timing-buffer-num');
+      if (numEl) numEl.value = val;
+      appState.timing.buffer = Math.max(0, Number(val) || 0);
+      renderTimingSimulation();
+      queueSaveState();
+    }
+
+    function syncTimingBufferFromNumber(val) {
+      const parsed = Math.min(35000, Math.max(0, Number(val) || 0));
+      const sliderEl = document.getElementById('timing-buffer-slider');
+      if (sliderEl) sliderEl.value = String(parsed);
+      appState.timing.buffer = parsed;
+      renderTimingSimulation();
+      queueSaveState();
+    }
+
+    function updateTimingSim() {
+      const paydayEl = document.getElementById('timing-payday');
+      const billdayEl = document.getElementById('timing-billday');
+      if (paydayEl) appState.timing.payday = Number(paydayEl.value) || 15;
+      if (billdayEl) appState.timing.billday = Number(billdayEl.value) || 5;
+      renderTimingSimulation();
+      queueSaveState();
+    }
+
+    function renderTimingSimulation() {
+      const payday = appState.timing.payday;
+      const billday = appState.timing.billday;
+      const startBuffer = appState.timing.buffer;
+
+      /* Monthly balanced baseline: NT$50,000 salary in, NT$30,000 fixed bills on billday + NT$20,000 daily living (~NT$667/day) */
+      const days = [];
+      const balances = [];
+      let running = startBuffer;
+      let minBalance = running;
+      let minDay = 1;
+
+      for (let d = 1; d <= 30; d++) {
+        if (d === payday) running += 50000;
+        if (d === billday) running -= 30000;
+        const dailySpend = d < 30 ? 667 : (20000 - 667 * 29);
+        running -= dailySpend;
+        days.push(`${d}日`);
+        balances.push(Math.round(running));
+        if (running < minBalance) {
+          minBalance = running;
+          minDay = d;
+        }
+      }
+
+      /* Update SVG Reservoir Visual */
+      const paydayLabel = document.getElementById('svg-payday-label');
+      const billdayLabel = document.getElementById('svg-billday-label');
+      const tankMinText = document.getElementById('svg-tank-min-text');
+      const waterRect = document.getElementById('svg-water-rect');
+      const badge = document.getElementById('reservoir-status-badge');
+
+      if (paydayLabel) paydayLabel.textContent = `每月 ${payday} 日進帳 NT$50,000`;
+      if (billdayLabel) billdayLabel.textContent = `主要帳單扣款：每月 ${billday} 日`;
+      if (tankMinText) tankMinText.textContent = `月中最低預估水位：${formatCurrency(minBalance)}（第 ${minDay} 日）`;
+
+      if (waterRect) {
+        /* Map minBalance [-35000..45000] to tank height */
+        const ratio = Math.max(0.08, Math.min(0.95, (minBalance + 30000) / 75000));
+        const maxH = 110;
+        const h = Math.round(maxH * ratio);
+        const y = 254 - h;
+        waterRect.setAttribute('y', String(y));
+        waterRect.setAttribute('height', String(h));
+        if (minBalance < 0) {
+          waterRect.style.fill = 'var(--error-container)';
+        } else if (minBalance < 5000) {
+          waterRect.style.fill = 'var(--warning-container)';
+        } else {
+          waterRect.style.fill = 'var(--primary-container)';
+        }
+      }
+
+      if (badge) {
+        if (minBalance < 0) {
+          badge.textContent = `第 ${minDay} 日發生周轉缺口`;
+          badge.setAttribute('data-status', 'alert');
+        } else if (minBalance < 5000) {
+          badge.textContent = `低緩衝緊繃狀態`;
+          badge.setAttribute('data-status', 'watch');
+        } else {
+          badge.textContent = `蓄水周轉安全`;
+          badge.setAttribute('data-status', 'ok');
+        }
+      }
+
+      /* Update Summary & Chip */
+      const sumText = document.getElementById('timing-summary-text');
+      const riskChip = document.getElementById('timing-risk-chip');
+      if (sumText) {
+        if (minBalance < 0) {
+          sumText.textContent = `整月收支雖為 NT$50,000 打平，但因扣款日(${billday}日)早於發薪或緩衝不足，第 ${minDay} 日帳戶短缺 ${formatCurrency(minBalance)}。`;
+        } else {
+          sumText.textContent = `整月收支打平下，第 ${minDay} 日最低水位仍有 ${formatCurrency(minBalance)}，無月中斷流風險。`;
+        }
+      }
+      if (riskChip) {
+        if (minBalance < 0) {
+          riskChip.textContent = `周轉缺口 ${formatCurrency(minBalance)}`;
+          riskChip.setAttribute('data-status', 'alert');
+        } else {
+          riskChip.textContent = `最低水位 ${formatCurrency(minBalance)}`;
+          riskChip.setAttribute('data-status', 'ok');
+        }
+      }
+
+      /* Render Chart.js 30-day timeline */
+      const canvas = document.getElementById('timingChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      const colorPrimary = getThemeColor('--data-1');
+      const colorError = getThemeColor('--error');
+      const colorOk = getThemeColor('--tertiary');
+      const colorGrid = getThemeColor('--outline-variant');
+      const colorText = getThemeColor('--on-surface-variant');
+
+      if (timingChartInstance) timingChartInstance.destroy();
+      timingChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: days,
+          datasets: [
+            {
+              label: `帳戶每日現金餘額`,
+              data: balances,
+              borderColor: minBalance < 0 ? colorError : colorPrimary,
+              backgroundColor: minBalance < 0 ? getThemeColor('--error-fill') : getThemeColor('--data-1-fill'),
+              borderWidth: 2.5,
+              pointRadius: (ctxArg) => {
+                const idx = ctxArg.dataIndex + 1;
+                return (idx === payday || idx === billday || idx === minDay) ? 5 : 0;
+              },
+              pointBackgroundColor: (ctxArg) => {
+                const val = ctxArg.raw;
+                return val < 0 ? colorError : colorOk;
+              },
+              fill: true,
+              tension: 0.15
+            },
+            {
+              label: `零元警戒線`,
+              data: days.map(() => 0),
+              borderColor: colorError,
+              borderWidth: 1.5,
+              borderDash: [5, 4],
+              pointRadius: 0,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (item) => `${item.dataset.label}：${formatCurrency(item.raw)}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: colorText, maxTicksLimit: 8 }
+            },
+            y: {
+              grid: { color: colorGrid },
+              ticks: {
+                color: colorText,
+                callback: (val) => `NT$${(val / 1000).toFixed(0)}k`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* ============================================================
+       Section 02: Data Explorer Dashboard (Drip vs. Amortized Big)
+       ============================================================ */
+    function getExplorerMetrics() {
+      const items = appState.explorer.items;
+      /* Drink: 65/cup * days/week * 52.14 weeks ≈ 365/7 * days */
+      const drinkYearly = items.drink.active ? Math.round((65 * 365 * items.drink.val) / 7) : 0;
+      const drinkMonthly = Math.round(drinkYearly / 12);
+
+      /* Delivery: 100/time * times/week * 52 weeks */
+      const deliveryYearly = items.delivery.active ? Math.round(100 * 52 * items.delivery.val) : 0;
+      const deliveryMonthly = Math.round(deliveryYearly / 12);
+
+      /* Subscriptions: 200/month * count */
+      const subsMonthly = items.subs.active ? Math.round(200 * items.subs.val) : 0;
+      const subsYearly = subsMonthly * 12;
+
+      /* Phone: 30,000 / years */
+      const phoneYearly = items.phone.active ? Math.round(30000 / items.phone.val) : 0;
+      const phoneMonthly = Math.round(phoneYearly / 12);
+
+      /* Repair / Medical: annual amount */
+      const repairYearly = items.repair.active ? Math.round(items.repair.val) : 0;
+      const repairMonthly = Math.round(repairYearly / 12);
+
+      const dripYearly = drinkYearly + deliveryYearly + subsYearly;
+      const dripMonthly = drinkMonthly + deliveryMonthly + subsMonthly;
+
+      const lumpYearly = phoneYearly + repairYearly;
+      const lumpMonthly = phoneMonthly + repairMonthly;
+
+      return {
+        drink: { monthly: drinkMonthly, yearly: drinkYearly },
+        delivery: { monthly: deliveryMonthly, yearly: deliveryYearly },
+        subs: { monthly: subsMonthly, yearly: subsYearly },
+        phone: { monthly: phoneMonthly, yearly: phoneYearly },
+        repair: { monthly: repairMonthly, yearly: repairYearly },
+        drip: { monthly: dripMonthly, yearly: dripYearly },
+        lump: { monthly: lumpMonthly, yearly: lumpYearly },
+        total: { monthly: dripMonthly + lumpMonthly, yearly: dripYearly + lumpYearly }
+      };
+    }
+
+    function setExplorerUnit(unit) {
+      appState.explorer.unit = unit;
+      const mBtn = document.getElementById('unit-monthly-btn');
+      const yBtn = document.getElementById('unit-yearly-btn');
+      if (mBtn && yBtn) {
+        if (unit === 'monthly') {
+          mBtn.className = 'btn btn-primary';
+          yBtn.className = 'btn btn-secondary';
+        } else {
+          mBtn.className = 'btn btn-secondary';
+          yBtn.className = 'btn btn-primary';
+        }
+      }
+      renderExplorerDashboard();
+      queueSaveState();
+    }
+
+    function toggleExplorerItem(key) {
+      const item = appState.explorer.items[key];
+      if (!item) return;
+      item.active = !item.active;
+      renderExplorerDashboard();
+      queueSaveState();
+    }
+
+    function updateExplorerItem(key, val) {
+      const item = appState.explorer.items[key];
+      if (!item) return;
+      item.val = Number(val);
+      if (item.val === 0) item.active = false;
+      else item.active = true;
+      renderExplorerDashboard();
+      queueSaveState();
+    }
+
+    function resetExplorerDefaults() {
+      appState.explorer = JSON.parse(JSON.stringify(DEFAULT_STATE.explorer));
+      syncExplorerSliders();
+      setExplorerUnit(appState.explorer.unit);
+      renderExplorerDashboard();
+      queueSaveState();
+    }
+
+    function syncExplorerSliders() {
+      const items = appState.explorer.items;
+      const sDrink = document.getElementById('slider-drink-days');
+      const sDeliv = document.getElementById('slider-delivery-times');
+      const sSubs = document.getElementById('slider-subs-count');
+      const sPhone = document.getElementById('slider-phone-years');
+      const sRepair = document.getElementById('slider-repair-amount');
+      if (sDrink) sDrink.value = String(items.drink.val);
+      if (sDeliv) sDeliv.value = String(items.delivery.val);
+      if (sSubs) sSubs.value = String(items.subs.val);
+      if (sPhone) sPhone.value = String(items.phone.val);
+      if (sRepair) sRepair.value = String(items.repair.val);
+    }
+
+    function renderExplorerDashboard() {
+      const m = getExplorerMetrics();
+      const unit = appState.explorer.unit;
+      const items = appState.explorer.items;
+
+      /* Labels on sliders */
+      const lblDrink = document.getElementById('label-drink-days');
+      const lblDeliv = document.getElementById('label-delivery-times');
+      const lblSubs = document.getElementById('label-subs-count');
+      const lblPhone = document.getElementById('label-phone-years');
+      const lblRepair = document.getElementById('label-repair-amount');
+
+      if (lblDrink) lblDrink.textContent = `${items.drink.val} 天/週`;
+      if (lblDeliv) lblDeliv.textContent = `${items.delivery.val} 次/週`;
+      if (lblSubs) lblSubs.textContent = `${items.subs.val} 項/月`;
+      if (lblPhone) lblPhone.textContent = `每 ${items.phone.val} 年換一次`;
+      if (lblRepair) lblRepair.textContent = `${formatCurrency(items.repair.val)} / 年`;
+
+      /* Card active visual state & numbers */
+      ['drink', 'delivery', 'subs', 'phone', 'repair'].forEach((key) => {
+        const card = document.getElementById(`exp-card-${key}`);
+        const btn = document.getElementById(`btn-toggle-${key}`);
+        const mainEl = document.getElementById(`val-${key}-main`);
+        const subEl = document.getElementById(`val-${key}-sub`);
+        const isActive = items[key].active;
+
+        if (card) {
+          card.classList.toggle('is-active', isActive);
+          card.classList.toggle('is-muted', !isActive);
+        }
+        if (btn) {
+          btn.textContent = isActive ? `已計入` : `已排除`;
+          btn.classList.toggle('is-active', isActive);
+        }
+        if (mainEl && subEl) {
+          if (unit === 'monthly') {
+            mainEl.textContent = `${formatCurrency(m[key].monthly)} / 月`;
+            subEl.textContent = `年花 ${formatCurrency(m[key].yearly)}`;
+          } else {
+            mainEl.textContent = `${formatCurrency(m[key].yearly)} / 年`;
+            subEl.textContent = `月均 ${formatCurrency(m[key].monthly)}`;
+          }
+        }
+      });
+
+      /* KPI Cards */
+      const kpiDrip = document.getElementById('kpi-drip-total');
+      const kpiDripSub = document.getElementById('kpi-drip-sub');
+      const kpiLump = document.getElementById('kpi-lump-total');
+      const kpiLumpSub = document.getElementById('kpi-lump-sub');
+      const kpiComb = document.getElementById('kpi-combined-total');
+      const kpiCombSub = document.getElementById('kpi-combined-sub');
+      const ratioChip = document.getElementById('drink-vs-phone-chip');
+
+      const dripShare = m.total.yearly > 0 ? Math.round((m.drip.yearly / m.total.yearly) * 100) : 0;
+      if (kpiDrip) kpiDrip.textContent = unit === 'monthly' ? `${formatCurrency(m.drip.monthly)} / 月` : `${formatCurrency(m.drip.yearly)} / 年`;
+      if (kpiDripSub) kpiDripSub.textContent = unit === 'monthly'
+        ? `一年累積 ${formatCurrency(m.drip.yearly)}（占目前選擇項目 ${dripShare}%）`
+        : `平均每月流走 ${formatCurrency(m.drip.monthly)}（占總額 ${dripShare}%）`;
+
+      if (kpiLump) kpiLump.textContent = unit === 'monthly' ? `${formatCurrency(m.lump.monthly)} / 月` : `${formatCurrency(m.lump.yearly)} / 年`;
+      if (kpiLumpSub) kpiLumpSub.textContent = unit === 'monthly'
+        ? `一年合計 ${formatCurrency(m.lump.yearly)}（可拆成月攤提準備）`
+        : `平均每月預留 ${formatCurrency(m.lump.monthly)}`;
+
+      if (kpiComb) kpiComb.textContent = unit === 'monthly' ? `${formatCurrency(m.total.monthly)} / 月` : `${formatCurrency(m.total.yearly)} / 年`;
+      if (kpiCombSub) kpiCombSub.textContent = unit === 'monthly'
+        ? `每年合計 ${formatCurrency(m.total.yearly)}，提前掌握才不會手忙腳亂`
+        : `相當於每月需準備 ${formatCurrency(m.total.monthly)}`;
+
+      if (ratioChip) {
+        if (m.phone.monthly > 0 && m.drink.monthly > 0) {
+          const ratio = (m.drink.monthly / m.phone.monthly).toFixed(2);
+          ratioChip.textContent = `飲料 vs. 手機：${ratio} 倍`;
+        } else {
+          ratioChip.textContent = `飲料 vs. 手機：未同時啟用`;
+        }
+      }
+
+      renderExplorerCharts(m, unit);
+    }
+
+    function renderExplorerCharts(m, unit) {
+      const colorDrip = getThemeColor('--data-3');
+      const colorLump = getThemeColor('--data-1');
+      const colorLump2 = getThemeColor('--data-4');
+      const colorGrid = getThemeColor('--outline-variant');
+      const colorText = getThemeColor('--on-surface-variant');
+
+      /* Chart 1: Comparison Bar Chart */
+      const barCanvas = document.getElementById('comparisonBarChart');
+      if (barCanvas && typeof Chart !== 'undefined') {
+        const barCtx = barCanvas.getContext('2d');
+        const values = unit === 'monthly'
+          ? [m.drink.monthly, m.delivery.monthly, m.subs.monthly, m.repair.monthly, m.phone.monthly]
+          : [m.drink.yearly, m.delivery.yearly, m.subs.yearly, m.repair.yearly, m.phone.yearly];
+
+        if (comparisonChartInstance) comparisonChartInstance.destroy();
+        comparisonChartInstance = new Chart(barCtx, {
+          type: 'bar',
+          data: {
+            labels: [`每日飲料`, `外送加價`, `數位訂閱`, `年度修車／醫療`, `換手機準備金`],
+            datasets: [{
+              label: unit === 'monthly' ? `每月平均攤提 (NT$)` : `一年總花費 (NT$)`,
+              data: values,
+              backgroundColor: [colorDrip, colorDrip, colorDrip, colorLump2, colorLump],
+              borderRadius: 4
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (item) => `${formatCurrency(item.raw)}`
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { color: colorGrid },
+                ticks: {
+                  color: colorText,
+                  callback: (val) => `NT$${val.toLocaleString('en-US')}`
+                }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: colorText }
+              }
+            }
+          }
+        });
+      }
+
+      /* Chart 2: 12-Month Cumulative Curve (Drip vs. Lump-Sum) */
+      const cumCanvas = document.getElementById('cumulativeDripChart');
+      if (cumCanvas && typeof Chart !== 'undefined') {
+        const cumCtx = cumCanvas.getContext('2d');
+        const months = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+        const dripSeries = months.map((_, idx) => Math.round((m.drip.yearly / 12) * (idx + 1)));
+        /* Phone amortized yearly + Repair hitting at Month 8 as lump-sum illustration */
+        const lumpActualSeries = months.map((_, idx) => {
+          const phoneShare = Math.round((m.phone.yearly / 12) * (idx + 1));
+          const repairHit = idx >= 7 ? m.repair.yearly : 0;
+          return phoneShare + repairHit;
+        });
+
+        if (cumulativeChartInstance) cumulativeChartInstance.destroy();
+        cumulativeChartInstance = new Chart(cumCtx, {
+          type: 'line',
+          data: {
+            labels: months,
+            datasets: [
+              {
+                label: `日常小額累積總額`,
+                data: dripSeries,
+                borderColor: colorDrip,
+                backgroundColor: getThemeColor('--data-3-fill'),
+                borderWidth: 2.5,
+                tension: 0.2,
+                fill: true
+              },
+              {
+                label: `偶發大額支出（含第 8 月一次大筆支出）`,
+                data: lumpActualSeries,
+                borderColor: colorLump,
+                borderWidth: 2.5,
+                stepped: false,
+                tension: 0.1,
+                fill: false
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { color: colorText, boxWidth: 12 }
+              },
+              tooltip: {
+                callbacks: {
+                  label: (item) => `${item.dataset.label}：${formatCurrency(item.raw)}`
+                }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: colorText } },
+              y: {
+                grid: { color: colorGrid },
+                ticks: {
+                  color: colorText,
+                  callback: (val) => `NT$${(val / 1000).toFixed(0)}k`
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    /* ============================================================
+       Section 03: Cash-Flow Scenario Calculator & Custom Tracker
+       ============================================================ */
+    const SCENARIO_PRESETS = {
+      breakeven: { salary: 50000, side: 0, fixed: 43100, habit: 4080, lump: 2820 },
+      retain5k:  { salary: 50000, side: 0, fixed: 38500, habit: 4000, lump: 2500 },
+      optimized: { salary: 50000, side: 4000, fixed: 38500, habit: 2000, lump: 2800 },
+      blank:     { salary: 0, side: 0, fixed: 0, habit: 0, lump: 0 }
+    };
+
+    function applyScenarioPreset(key) {
+      const p = SCENARIO_PRESETS[key];
+      if (!p) return;
+      appState.calculator.preset = key;
+      appState.calculator.salary = p.salary;
+      appState.calculator.side = p.side;
+      appState.calculator.fixed = p.fixed;
+      appState.calculator.habit = p.habit;
+      appState.calculator.lump = p.lump;
+
+      syncCalculatorInputsToDom();
+      updateScenarioPresetButtons(key);
+      renderCalculatorOutputs();
+      queueSaveState();
+    }
+
+    function updateScenarioPresetButtons(activeKey) {
+      ['breakeven', 'retain5k', 'optimized', 'blank'].forEach((k) => {
+        const btn = document.getElementById(`sc-btn-${k}`);
+        if (!btn) return;
+        btn.className = (k === activeKey) ? 'btn btn-primary' : 'btn btn-secondary';
+      });
+    }
+
+    function syncCalculatorInputsToDom() {
+      const c = appState.calculator;
+      const fields = ['salary', 'side', 'fixed', 'habit', 'lump'];
+      fields.forEach((f) => {
+        const sl = document.getElementById(`in-${f}-slider`);
+        const nu = document.getElementById(`in-${f}-num`);
+        if (sl) sl.value = String(c[f]);
+        if (nu) nu.value = String(c[f]);
+      });
+    }
+
+    /* Dedicated slider/number handlers to prevent snap-back */
+    function syncCalcFromSlider(field, val) {
+      const numEl = document.getElementById(`in-${field}-num`);
+      if (numEl) numEl.value = val;
+      appState.calculator[field] = Math.max(0, Number(val) || 0);
+      appState.calculator.preset = 'custom';
+      updateScenarioPresetButtons('');
+      renderCalculatorOutputs();
+      queueSaveState();
+    }
+
+    function syncCalcFromNumber(field, val) {
+      const parsed = Math.max(0, Number(val) || 0);
+      const slEl = document.getElementById(`in-${field}-slider`);
+      if (slEl) {
+        const maxVal = Number(slEl.max) || 200000;
+        slEl.value = String(Math.min(maxVal, parsed));
+      }
+      appState.calculator[field] = parsed;
+      appState.calculator.preset = 'custom';
+      updateScenarioPresetButtons('');
+      renderCalculatorOutputs();
+      queueSaveState();
+    }
+
+    /* Custom Cash-flow Tracker */
+    function addCustomCashflowItem() {
+      const nameEl = document.getElementById('custom-item-name');
+      const typeEl = document.getElementById('custom-item-type');
+      const amtEl = document.getElementById('custom-item-amount');
+      const msgEl = document.getElementById('custom-form-msg');
+
+      const name = nameEl ? nameEl.value.trim() : '';
+      const type = typeEl ? typeEl.value : 'fixed';
+      const amount = amtEl ? Number(amtEl.value) : 0;
+
+      if (!name) {
+        if (msgEl) {
+          msgEl.textContent = `請輸入項目名稱（例如：交通月票或年度保險攤提）。`;
+          msgEl.style.color = 'var(--error)';
+        }
+        return;
+      }
+      if (!amount || amount <= 0) {
+        if (msgEl) {
+          msgEl.textContent = `請輸入大於 0 的每月金額。`;
+          msgEl.style.color = 'var(--error)';
+        }
+        return;
+      }
+
+      appState.calculator.customItems.push({
+        id: `ci_${Date.now()}`,
+        name: name,
+        type: type,
+        amount: Math.round(amount),
+        active: true
+      });
+
+      if (nameEl) nameEl.value = '';
+      if (msgEl) {
+        msgEl.textContent = `已新增「${name}」並計入現金流試算。`;
+        msgEl.style.color = 'var(--secondary)';
+      }
+
+      renderCustomLedger();
+      renderCalculatorOutputs();
+      queueSaveState();
+    }
+
+    function toggleCustomItem(id) {
+      const item = appState.calculator.customItems.find((x) => x.id === id);
+      if (!item) return;
+      item.active = !item.active;
+      renderCustomLedger();
+      renderCalculatorOutputs();
+      queueSaveState();
+    }
+
+    function removeCustomItem(id) {
+      appState.calculator.customItems = appState.calculator.customItems.filter((x) => x.id !== id);
+      renderCustomLedger();
+      renderCalculatorOutputs();
+      queueSaveState();
+    }
+
+    function renderCustomLedger() {
+      const listEl = document.getElementById('custom-ledger-list');
+      if (!listEl) return;
+      const items = appState.calculator.customItems || [];
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<p class="muted-note" style="padding: var(--space-sm); background: var(--surface-container-low); border-radius: var(--rounded); border: 1px dashed var(--outline-variant);">目前尚未新增額外自訂項目。可利用上方表單加入個別保費、房貸或副業項目進行追蹤。</p>`;
+        return;
+      }
+
+      const typeLabelMap = {
+        fixed: `固定支出`,
+        habit: `習慣訂閱`,
+        lump: `大額攤提`,
+        inflow: `額外流入`
+      };
+
+      listEl.innerHTML = '';
+      items.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'ledger-row';
+
+        const chk = document.createElement('input');
+        chk.type = 'checkbox';
+        chk.checked = item.active;
+        chk.setAttribute('aria-label', `啟用 ${item.name}`);
+        chk.addEventListener('change', () => toggleCustomItem(item.id));
+
+        const titleSpan = document.createElement('span');
+        titleSpan.textContent = item.name;
+        if (!item.active) {
+          titleSpan.style.textDecoration = 'line-through';
+          titleSpan.style.color = 'var(--on-surface-variant)';
+        }
+
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.setAttribute('data-status', item.type === 'inflow' ? 'ok' : 'info');
+        chip.textContent = typeLabelMap[item.type] || `支出`;
+
+        const amt = document.createElement('span');
+        amt.className = `ledger-amount ${item.type === 'inflow' ? 'is-inflow' : 'is-outflow'}`;
+        amt.textContent = `${item.type === 'inflow' ? '+' : '-'}${formatCurrency(item.amount)}`;
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-danger-ghost';
+        delBtn.style.minHeight = '36px';
+        delBtn.style.padding = '2px 10px';
+        delBtn.textContent = `刪除`;
+        delBtn.addEventListener('click', () => removeCustomItem(item.id));
+
+        row.appendChild(chk);
+        row.appendChild(titleSpan);
+        row.appendChild(chip);
+        row.appendChild(amt);
+        row.appendChild(delBtn);
+        listEl.appendChild(row);
+      });
+    }
+
+    function computeCalculatorTotals() {
+      const c = appState.calculator;
+      let inflow = c.salary + c.side;
+      let fixed = c.fixed;
+      let habit = c.habit;
+      let lump = c.lump;
+
+      (c.customItems || []).forEach((item) => {
+        if (!item.active) return;
+        if (item.type === 'inflow') inflow += item.amount;
+        else if (item.type === 'fixed') fixed += item.amount;
+        else if (item.type === 'habit') habit += item.amount;
+        else if (item.type === 'lump') lump += item.amount;
+      });
+
+      const outflow = fixed + habit + lump;
+      const surplus = inflow - outflow;
+      return { inflow, fixed, habit, lump, outflow, surplus };
+    }
+
+    function renderCalculatorOutputs() {
+      const t = computeCalculatorTotals();
+      const outInflow = document.getElementById('calc-out-inflow');
+      const outOutflow = document.getElementById('calc-out-outflow');
+      const outRatio = document.getElementById('calc-out-expense-ratio');
+      const outSurplus = document.getElementById('calc-out-surplus');
+      const outYearly = document.getElementById('calc-out-yearly');
+      const out3yr = document.getElementById('calc-out-3yr');
+      const surplusCard = document.getElementById('calc-surplus-card');
+      const surplusChip = document.getElementById('calc-surplus-chip');
+      const surplusCap = document.getElementById('calc-surplus-caption');
+
+      if (outInflow) outInflow.textContent = formatCurrency(t.inflow);
+      if (outOutflow) outOutflow.textContent = formatCurrency(t.outflow);
+
+      const expPct = t.inflow > 0 ? ((t.outflow / t.inflow) * 100).toFixed(1) : '0.0';
+      const savePct = t.inflow > 0 ? ((t.surplus / t.inflow) * 100).toFixed(1) : '0.0';
+      if (outRatio) outRatio.textContent = `占總流入 ${expPct}%`;
+
+      if (outSurplus) outSurplus.textContent = formatCurrency(t.surplus);
+      if (outYearly) outYearly.textContent = formatCurrency(t.surplus * 12);
+      if (out3yr) out3yr.textContent = `三年累積約 ${formatCurrency(t.surplus * 36)}`;
+
+      if (surplusCard && surplusChip && surplusCap) {
+        if (t.surplus > 0) {
+          surplusCard.setAttribute('data-status', 'ok');
+          surplusChip.setAttribute('data-status', 'ok');
+          surplusChip.textContent = `穩定留存中`;
+          surplusCap.className = 'stat-caption is-ok';
+          surplusCap.textContent = `留存率 ${savePct}% — 建議入帳當日優先轉出`;
+        } else if (t.surplus === 0) {
+          surplusCard.setAttribute('data-status', 'watch');
+          surplusChip.setAttribute('data-status', 'watch');
+          surplusChip.textContent = `收支打平無餘裕`;
+          surplusCap.className = 'stat-caption';
+          surplusCap.textContent = `留存率 0% — 年底仍難多出存款`;
+        } else {
+          surplusCard.setAttribute('data-status', 'alert');
+          surplusChip.setAttribute('data-status', 'alert');
+          surplusChip.textContent = `每月赤字耗損`;
+          surplusCap.className = 'stat-caption is-alert';
+          surplusCap.textContent = `透支 ${formatCurrency(Math.abs(t.surplus))} — 正在消耗既有存款`;
+        }
+      }
+
+      /* Update SVG Allocation Diagram */
+      updateAllocationSvg(t, savePct);
+      /* Update Goal Ladder */
+      updateGoalLadder(t);
+      /* Update 36-Month Projection Chart */
+      renderProjectionChart(t);
+    }
+
+    function updateAllocationSvg(t, savePct) {
+      const denom = Math.max(1, t.inflow);
+      const maxBarW = 276;
+      const pct = (v) => Math.max(0, Math.round((v / denom) * 100));
+      const barW = (v) => Math.min(maxBarW, Math.max(0, Math.round((v / denom) * maxBarW)));
+
+      const totalInEl = document.getElementById('svg-flow-total-in');
+      const retainPctEl = document.getElementById('svg-flow-retain-pct');
+      if (totalInEl) totalInEl.textContent = formatCurrency(t.inflow);
+      if (retainPctEl) {
+        retainPctEl.textContent = `留存率 ${savePct}%`;
+        retainPctEl.style.fill = t.surplus >= 0 ? 'var(--secondary)' : 'var(--error)';
+      }
+
+      const barFixed = document.getElementById('bar-flow-fixed');
+      const txtFixed = document.getElementById('txt-flow-fixed');
+      if (barFixed) barFixed.setAttribute('width', String(barW(t.fixed)));
+      if (txtFixed) txtFixed.textContent = `${formatCurrency(t.fixed)} (${pct(t.fixed)}%)`;
+
+      const barHabit = document.getElementById('bar-flow-habit');
+      const txtHabit = document.getElementById('txt-flow-habit');
+      if (barHabit) barHabit.setAttribute('width', String(barW(t.habit)));
+      if (txtHabit) txtHabit.textContent = `${formatCurrency(t.habit)} (${pct(t.habit)}%)`;
+
+      const barLump = document.getElementById('bar-flow-lump');
+      const txtLump = document.getElementById('txt-flow-lump');
+      if (barLump) barLump.setAttribute('width', String(barW(t.lump)));
+      if (txtLump) txtLump.textContent = `${formatCurrency(t.lump)} (${pct(t.lump)}%)`;
+
+      const barSurplus = document.getElementById('bar-flow-surplus');
+      const txtSurplus = document.getElementById('txt-flow-surplus');
+      const boxSurplus = document.getElementById('box-flow-surplus');
+      const pathSurplus = document.getElementById('svg-flow-surplus-path');
+
+      if (barSurplus) {
+        barSurplus.setAttribute('width', String(t.surplus > 0 ? barW(t.surplus) : 0));
+        barSurplus.style.fill = t.surplus >= 0 ? 'var(--tertiary)' : 'var(--error)';
+      }
+      if (txtSurplus) {
+        txtSurplus.textContent = `${formatCurrency(t.surplus)} (${savePct}%)`;
+        txtSurplus.style.fill = t.surplus >= 0 ? 'var(--secondary)' : 'var(--error)';
+      }
+      if (boxSurplus) {
+        boxSurplus.style.fill = t.surplus >= 0 ? 'var(--positive-container)' : 'var(--error-container)';
+        boxSurplus.style.stroke = t.surplus >= 0 ? 'var(--tertiary)' : 'var(--error)';
+      }
+      if (pathSurplus) {
+        pathSurplus.style.stroke = t.surplus >= 0 ? 'var(--tertiary)' : 'var(--error)';
+      }
+    }
+
+    function updateGoalLadder(t) {
+      const efTarget = Math.max(30000, t.fixed * 3);
+      const efTargetEl = document.getElementById('ladder-ef-target');
+      const efBar = document.getElementById('ladder-ef-bar');
+      const efTime = document.getElementById('ladder-ef-time');
+      const debtBar = document.getElementById('ladder-debt-bar');
+      const investBar = document.getElementById('ladder-invest-bar');
+
+      if (efTargetEl) efTargetEl.textContent = `目標：${formatCurrency(efTarget)}（3 個月必要固定支出）`;
+
+      if (t.surplus <= 0) {
+        if (efBar) efBar.style.width = '0%';
+        if (debtBar) debtBar.style.width = '0%';
+        if (investBar) investBar.style.width = '0%';
+        if (efTime) {
+          efTime.className = 'stat-caption is-alert';
+          efTime.textContent = `目前無正留存，尚無法啟動緊急預備金累積`;
+        }
+        return;
+      }
+
+      const year1Saved = t.surplus * 12;
+      const pct12 = Math.min(100, Math.round((year1Saved / efTarget) * 100));
+      const monthsNeeded = (efTarget / t.surplus).toFixed(1);
+
+      if (efBar) efBar.style.width = `${pct12}%`;
+      if (efTime) {
+        efTime.className = 'stat-caption is-ok';
+        efTime.textContent = `一年達成 ${pct12}%（約 ${monthsNeeded} 個月存滿緊急預備金）`;
+      }
+
+      const surplusAfterEF = Math.max(0, t.surplus * 36 - efTarget);
+      const debtProgress = Math.min(100, Math.round((surplusAfterEF / 100000) * 100));
+      const investProgress = Math.min(100, Math.max(0, Math.round(((t.surplus * 36 - efTarget - 60000) / 120000) * 100)));
+      if (debtBar) debtBar.style.width = `${debtProgress}%`;
+      if (investBar) investBar.style.width = `${investProgress}%`;
+    }
+
+    function renderProjectionChart(t) {
+      const canvas = document.getElementById('projectionChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+
+      const labels = ['起點', '第3月', '第6月', '第9月', '第12月', '第18月', '第24月', '第30月', '第36月'];
+      const stepMonths = [0, 3, 6, 9, 12, 18, 24, 30, 36];
+
+      const userSeries = stepMonths.map((m) => Math.round(t.surplus * m));
+      const ref5kSeries = stepMonths.map((m) => 5000 * m);
+      const zeroSeries = stepMonths.map(() => 0);
+
+      const colorUser = t.surplus >= 0 ? getThemeColor('--data-2') : getThemeColor('--error');
+      const colorRef = getThemeColor('--data-1');
+      const colorZero = getThemeColor('--data-context');
+      const colorGrid = getThemeColor('--outline-variant');
+      const colorText = getThemeColor('--on-surface-variant');
+
+      if (projectionChartInstance) projectionChartInstance.destroy();
+      projectionChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `你的測試情境（${formatCurrency(t.surplus)}/月）`,
+              data: userSeries,
+              borderColor: colorUser,
+              backgroundColor: t.surplus >= 0 ? getThemeColor('--data-2-fill') : getThemeColor('--error-fill'),
+              borderWidth: 3,
+              fill: true,
+              tension: 0.15
+            },
+            {
+              label: `來源示範基準：月留 NT$5,000（年存 6 萬）`,
+              data: ref5kSeries,
+              borderColor: colorRef,
+              borderWidth: 2,
+              borderDash: [6, 4],
+              fill: false,
+              tension: 0.15
+            },
+            {
+              label: `收支打平線（NT$0）`,
+              data: zeroSeries,
+              borderColor: colorZero,
+              borderWidth: 1.5,
+              pointRadius: 0,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: colorText, boxWidth: 12 }
+            },
+            tooltip: {
+              callbacks: {
+                label: (item) => `${item.dataset.label}：${formatCurrency(item.raw)}`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: colorText } },
+            y: {
+              grid: { color: colorGrid },
+              ticks: {
+                color: colorText,
+                callback: (val) => `NT$${(val / 1000).toFixed(0)}k`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* ============================================================
+       Export CSV & Two-Step Inline Reset
+       ============================================================ */
+    function exportScenarioCsv() {
+      const t = computeCalculatorTotals();
+      const rows = [
+        ['項目', '每月金額(TWD)', '一年累計(TWD)'],
+        ['薪水與額外總流入', t.inflow, t.inflow * 12],
+        ['必要固定支出', t.fixed, t.fixed * 12],
+        ['日常習慣與訂閱', t.habit, t.habit * 12],
+        ['偶發大額月攤提', t.lump, t.lump * 12],
+        ['每月總流出', t.outflow, t.outflow * 12],
+        ['每月淨留存餘裕', t.surplus, t.surplus * 12]
+      ];
+      const csvContent = '\uFEFF' + rows.map((r) => r.join(',')).join('\n');
+      const feedbackEl = document.getElementById('system-feedback');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'cashflow_scenario_report.csv'
+        });
+        if (feedbackEl) feedbackEl.textContent = `已匯出 cashflow_scenario_report.csv。`;
+      } else {
+        if (feedbackEl) feedbackEl.textContent = `報表內容已就緒（需在 Notebook 容器內進行檔案下載）。`;
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      const labelEl = document.getElementById('reset-btn-label');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        if (labelEl) labelEl.textContent = `請再點擊一次確認重設`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            if (labelEl) labelEl.textContent = `重設所有試算與紀錄`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      if (labelEl) labelEl.textContent = `重設所有試算與紀錄`;
+
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      applyAllStateToDom();
+      queueSaveState();
+
+      const feedbackEl = document.getElementById('system-feedback');
+      if (feedbackEl) feedbackEl.textContent = `已還原所有預設示範數值與檢核清單。`;
+    }
+
+    /* ============================================================
+       Section 04: Action Checklist
+       ============================================================ */
+    function toggleChecklistItem(key, isChecked) {
+      appState.checklist[key] = Boolean(isChecked);
+      renderChecklist();
+      queueSaveState();
+    }
+
+    function renderChecklist() {
+      let doneCount = 0;
+      [1, 2, 3, 4].forEach((idx) => {
+        const key = `chk${idx}`;
+        const checked = Boolean(appState.checklist[key]);
+        if (checked) doneCount++;
+        const box = document.getElementById(`chk-${idx}`);
+        const wrap = document.getElementById(`chk-wrap-${idx}`);
+        if (box) box.checked = checked;
+        if (wrap) wrap.classList.toggle('is-done', checked);
+      });
+      const lbl = document.getElementById('checklist-progress-label');
+      if (lbl) lbl.textContent = `已完成 ${doneCount} / 4 項行動檢核`;
+    }
+
+    /* ============================================================
+       Boot & State Hydration
+       ============================================================ */
+    function applyAllStateToDom() {
+      /* Section 01 */
+      const paydayEl = document.getElementById('timing-payday');
+      const billdayEl = document.getElementById('timing-billday');
+      const bufSlider = document.getElementById('timing-buffer-slider');
+      const bufNum = document.getElementById('timing-buffer-num');
+      if (paydayEl) paydayEl.value = String(appState.timing.payday);
+      if (billdayEl) billdayEl.value = String(appState.timing.billday);
+      if (bufSlider) bufSlider.value = String(appState.timing.buffer);
+      if (bufNum) bufNum.value = String(appState.timing.buffer);
+      renderTimingSimulation();
+
+      /* Section 02 */
+      syncExplorerSliders();
+      setExplorerUnit(appState.explorer.unit || 'monthly');
+
+      /* Section 03 */
+      syncCalculatorInputsToDom();
+      updateScenarioPresetButtons(appState.calculator.preset || 'retain5k');
+      renderCustomLedger();
+      renderCalculatorOutputs();
+
+      /* Section 04 */
+      renderChecklist();
+    }
+
+    async function initApp() {
+      initScrollReveal();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              timing: Object.assign({}, DEFAULT_STATE.timing, saved.timing || {}),
+              explorer: {
+                unit: (saved.explorer && saved.explorer.unit) || DEFAULT_STATE.explorer.unit,
+                items: Object.assign({}, DEFAULT_STATE.explorer.items, (saved.explorer && saved.explorer.items) || {})
+              },
+              calculator: Object.assign({}, DEFAULT_STATE.calculator, saved.calculator || {}),
+              checklist: Object.assign({}, DEFAULT_STATE.checklist, saved.checklist || {})
+            };
+          }
+        }
+      } catch (e) {
+        appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      applyAllStateToDom();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

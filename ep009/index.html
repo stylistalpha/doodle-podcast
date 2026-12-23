@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>光進銅退與 AI 資料中心互連革命：從銅纜物理牆到 Micro LED CPO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Aurora Style Tokens */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #63c7d6;
+      --data-1-fill: rgba(99, 199, 214, 0.14);
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      --font-headline: 'Noto Sans TC', 'Instrument Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --hero-glow: radial-gradient(circle at 82% 14%, rgba(99, 199, 214, 0.12), transparent 52%);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.04em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* 2. Shared Semantic & Focus Tokens */
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+
+      /* 3. Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* 4. Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.22;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    p {
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose-col {
+      max-width: 65ch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.22rem);
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+      max-width: 62ch;
+    }
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .ascii-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero-banner {
+      background-color: var(--surface-container-low);
+      background-image: var(--hero-glow);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .hero-headline-accent {
+      color: var(--primary);
+    }
+    .hero-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.625rem, 1.35rem + 1vw, 2.25rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .kpi-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .kpi-delta.warn { color: var(--data-3); }
+    .kpi-delta.cyan { color: var(--primary); }
+
+    /* Anchor Navigation Strip */
+    .section-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .index-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .index-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Section Architecture */
+    .chapter {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+    .chapter-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chapter-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    /* Panels & Wells (Aurora treatments) */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Status chips */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      width: fit-content;
+    }
+    .status-chip.cyan {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .status-chip.amber {
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 35%, transparent);
+    }
+    .status-chip.coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    /* Interactive Buttons & Segmented Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .btn.danger {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+    }
+
+    /* Asymmetric Grid Layouts */
+    .split-grid-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-even {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Container-queried cards */
+    .card-wrapper { container-type: inline-size; }
+    .spec-compare-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    @container (min-width: 440px) {
+      .spec-compare-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    /* SVG Interactive Diagrams */
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-clickable {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-clickable:hover {
+      opacity: 0.88;
+    }
+
+    /* Animated optical/copper flow lines */
+    @keyframes signalFlow {
+      from { stroke-dashoffset: 48; }
+      to { stroke-dashoffset: 0; }
+    }
+    .flow-line {
+      stroke-dasharray: 10 6;
+      animation: signalFlow 1.4s linear infinite;
+    }
+    .flow-line-fast {
+      stroke-dasharray: 12 6;
+      animation: signalFlow 0.7s linear infinite;
+    }
+    .flow-line-degraded {
+      stroke-dasharray: 4 10;
+      animation: signalFlow 2.6s linear infinite;
+    }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+    }
+    .chart-box-tall {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .input-box, select.input-box {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      font-family: var(--font-label);
+    }
+    select.input-box {
+      padding-right: var(--space-xl);
+    }
+    .range-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.data-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    table.data-table td.num, table.data-table th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    table.data-table tr:hover td {
+      background: var(--surface-container-high);
+    }
+
+    /* Spec Checklist Rows */
+    .check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+    }
+    .dd-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .dd-item:hover {
+      background: var(--surface-container-high);
+    }
+    .dd-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Progress bar track */
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Inline feedback banner */
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      min-height: 1.4em;
+    }
+    .inline-feedback.error {
+      color: var(--error);
+    }
+
+    /* Collapsible details */
+    details.method-note {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.method-note summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    details.method-note[open] summary {
+      margin-bottom: var(--space-sm);
+    }
+
+    .source-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .split-grid-wide, .split-grid-even {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .hero-banner {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .range-pair {
+        grid-template-columns: minmax(0, 1fr) 78px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<main class="page-grid">
+
+  <!-- HERO & HEADLINE TELEMETRY -->
+  <header class="hero-banner">
+    <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+      <span class="data-label">AI 資料中心架構與光通訊產業深度圖解 · 2026 研究綜述</span>
+      <h1>AI 算力撞上物理牆：<span class="hero-headline-accent">光進銅退</span>與 Micro LED CPO 的資料中心革命</h1>
+      <p class="lede">
+        當大語言模型持續擴張，GPU 之間的連線數成長速度已經超越 GPU 本身。在邁向 800G 與 1.6T 的高速時代，傳統銅纜正面臨傳輸距離崩跌與散熱失控的雙重死穴，促使資料中心架構從銅線走向矽光子與 Micro LED 共封裝光學（CPO），同時改寫台美光通訊與台灣光電供應鏈的戰略地位。
+      </p>
+    </div>
+
+    <div class="hero-kpi-strip" aria-label="核心產業指標摘要">
+      <div class="kpi-tile">
+        <span class="data-label">1.6T 傳統銅纜極限距離</span>
+        <span class="kpi-value">&lt; 1 公尺</span>
+        <span class="kpi-delta warn">單位能耗 &gt; 10 pJ/bit，高頻衰減加劇</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="data-label">Micro LED CPO 功耗降幅</span>
+        <span class="kpi-value">僅銅纜 5%</span>
+        <span class="kpi-delta">1.6T 模組由 ~30W 降至 ~1.6W（近 20 倍）</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="data-label">三大雲端巨頭 2028 CapEx</span>
+        <span class="kpi-value">$816B</span>
+        <span class="kpi-delta cyan">2026 年 $499B 持續擴張至 $816B（美銀）</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="data-label">全球資料中心 2030 用電</span>
+        <span class="kpi-value">219 GW</span>
+        <span class="kpi-delta cyan">較 2023 年 55 GW 成長近 4 倍（McKinsey）</span>
+      </div>
+    </div>
+
+    <nav class="section-index" aria-label="章節快速導覽">
+      <a class="index-link" href="#sec-physics">01 銅纜物理牆模擬器</a>
+      <a class="index-link" href="#sec-dashboard">02 資本支出與頻寬儀表板</a>
+      <a class="index-link" href="#sec-microled">03 Micro LED 寬而慢架構</a>
+      <a class="index-link" href="#sec-calculator">04 功耗情境計算與追蹤器</a>
+      <a class="index-link" href="#sec-supplychain">05 台美供應鏈與檢核表</a>
+    </nav>
+  </header>
+
+  <!-- CHAPTER 1: INTERACTIVE PHYSICS SIMULATOR -->
+  <section id="sec-physics" class="chapter reveal-section">
+    <div class="chapter-head">
+      <span class="chapter-kicker"><i data-lucide="zap" aria-hidden="true" style="width:16px;height:16px;"></i> 第一章 · 物理瓶頸解析</span>
+      <h2>當傳輸速率奔向 1.6T，銅線為何在 1 公尺內就開始「融化」？</h2>
+      <div class="prose-col">
+        <p>
+          若把 GPU 比喻為 AI 的超級大腦，負責在晶片與機櫃間傳遞訊號的互連系統，就是決定反應速度的「神經系統」。Marvell 執行副總裁 Loi Nguyen 在 2026 年 4 月指出，隨著大語言模型擴張，GPU 之間的連線數成長速度已超越 GPU 本身。
+        </p>
+        <p>
+          在 100G 至 400G 時代，銅線憑藉低成本與耐用度主導機櫃內短距連接；但當單埠頻寬推進至 800G 乃至 1.6T 時，高頻電訊號在銅線中會遭遇劇烈衰減與集膚效應，必須耗費額外電力補償訊號，導致能耗急升、發熱失控。相較之下，光纖以光波全反射傳遞資訊，幾無電阻發熱且不受電磁干擾（EMI），讓「光進銅退」成為資料中心的生存必然。
+        </p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+        <div>
+          <h3>互動實驗室：切換傳輸世代與距離，觀察訊號衰減與交換器熱負載</h3>
+          <span class="data-label">點擊不同速率與鏈路距離，或點擊圖中元件檢視物理機制</span>
+        </div>
+        <div class="btn-row" role="group" aria-label="選擇傳輸速率">
+          <button type="button" class="btn active" id="sim-rate-400" onclick="setSimRate('400G')">400G</button>
+          <button type="button" class="btn" id="sim-rate-800" onclick="setSimRate('800G')">800G</button>
+          <button type="button" class="btn" id="sim-rate-1600" onclick="setSimRate('1.6T')">1.6T</button>
+        </div>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="選擇互連距離場景">
+        <span class="data-label">測試距離：</span>
+        <button type="button" class="btn active" id="sim-dist-05" onclick="setSimDist('0.5m')">0.5 公尺（機櫃內晶片鄰接）</button>
+        <button type="button" class="btn" id="sim-dist-2" onclick="setSimDist('2m')">2 公尺（跨層/機櫃背板）</button>
+        <button type="button" class="btn" id="sim-dist-100" onclick="setSimDist('100m')">100 公尺（跨機櫃 Scale-out）</button>
+        <button type="button" class="btn" id="sim-dist-60k" onclick="setSimDist('60km')">60 公里（跨資料中心 DCI）</button>
+      </div>
+
+      <div class="split-grid-wide">
+        <!-- Interactive Physics SVG Schematic -->
+        <div class="svg-stage">
+          <svg id="physics-svg" viewBox="0 0 720 410" role="img" aria-label="銅纜、傳統可插拔光模組與 Micro LED CPO 傳輸物理比較互動圖">
+            <!-- Background grid -->
+            <line x1="20" y1="65" x2="700" y2="65" stroke="var(--outline-variant)" stroke-dasharray="3 4" />
+            <line x1="20" y1="185" x2="700" y2="185" stroke="var(--outline-variant)" stroke-dasharray="3 4" />
+            <line x1="20" y1="305" x2="700" y2="305" stroke="var(--outline-variant)" stroke-dasharray="3 4" />
+
+            <!-- Header labels -->
+            <text x="24" y="34" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="12">GPU / 交換晶片端</text>
+            <text x="355" y="34" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="12" id="svg-dist-label">鏈路距離：0.5 公尺 · 規格：400G</text>
+            <text x="696" y="34" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="12">接收端 (48 埠滿載熱負載)</text>
+
+            <!-- LANE 1: COPPER DAC -->
+            <g class="svg-clickable" onclick="inspectPhysicsNode('copper')">
+              <rect x="20" y="78" width="128" height="74" rx="8" fill="var(--surface-container)" stroke="var(--data-3)" stroke-width="1.5" />
+              <text x="84" y="108" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">傳統銅纜 DAC</text>
+              <text x="84" y="130" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-label)" font-size="11">電訊號 · &gt;10 pJ/bit</text>
+
+              <!-- Signal channel -->
+              <rect x="158" y="103" width="372" height="24" rx="12" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1" />
+              <path id="svg-copper-wave" d="M 168 115 Q 200 102, 232 115 T 296 115 T 360 115 T 424 115 T 488 115 L 520 115" fill="none" stroke="var(--data-3)" stroke-width="2.5" class="flow-line" />
+
+              <!-- Receiver Heat Box -->
+              <rect id="svg-copper-rx" x="540" y="78" width="160" height="74" rx="8" fill="var(--surface-container)" stroke="var(--data-3)" stroke-width="1.5" />
+              <text id="svg-copper-status" x="620" y="106" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-label)" font-size="13" font-weight="600">穩定傳輸</text>
+              <text id="svg-copper-power" x="620" y="130" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">短距功耗較低</text>
+            </g>
+
+            <!-- LANE 2: PLUGGABLE OPTICAL / LASER -->
+            <g class="svg-clickable" onclick="inspectPhysicsNode('pluggable')">
+              <rect x="20" y="198" width="128" height="74" rx="8" fill="var(--surface-container)" stroke="var(--data-1)" stroke-width="1.5" />
+              <text x="84" y="226" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">可插拔光模組</text>
+              <text x="84" y="248" text-anchor="middle" fill="var(--data-1)" font-family="var(--font-label)" font-size="11">傳統雷射 · 需溫控</text>
+
+              <!-- Glass fiber core with total internal reflection bounce -->
+              <rect x="158" y="223" width="372" height="24" rx="12" fill="var(--primary-container)" stroke="var(--data-1)" stroke-width="1" />
+              <path d="M 168 235 L 204 227 L 240 243 L 276 227 L 312 243 L 348 227 L 384 243 L 420 227 L 456 243 L 492 227 L 520 235" fill="none" stroke="var(--data-1)" stroke-width="2" class="flow-line-fast" />
+
+              <rect id="svg-opt-rx" x="540" y="198" width="160" height="74" rx="8" fill="var(--surface-container)" stroke="var(--data-1)" stroke-width="1.5" />
+              <text id="svg-opt-status" x="620" y="226" text-anchor="middle" fill="var(--data-1)" font-family="var(--font-label)" font-size="13" font-weight="600">624W / 48埠</text>
+              <text id="svg-opt-power" x="620" y="248" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">單支 ~13W（須散熱）</text>
+            </g>
+
+            <!-- LANE 3: MICRO LED CPO -->
+            <g class="svg-clickable" onclick="inspectPhysicsNode('microled')">
+              <rect x="20" y="318" width="128" height="74" rx="8" fill="var(--surface-container)" stroke="var(--data-2)" stroke-width="1.5" />
+              <text x="84" y="346" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">Micro LED CPO</text>
+              <text x="84" y="368" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="11">寬而慢 · 1–2 pJ/bit</text>
+
+              <!-- Multi-lane parallel bundle -->
+              <rect x="158" y="336" width="372" height="38" rx="8" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1" />
+              <line x1="168" y1="344" x2="520" y2="344" stroke="var(--data-2)" stroke-width="1.6" class="flow-line" />
+              <line x1="168" y1="351" x2="520" y2="351" stroke="var(--data-2)" stroke-width="1.6" class="flow-line" />
+              <line x1="168" y1="359" x2="520" y2="359" stroke="var(--data-2)" stroke-width="1.6" class="flow-line" />
+              <line x1="168" y1="366" x2="520" y2="366" stroke="var(--data-2)" stroke-width="1.6" class="flow-line" />
+
+              <rect id="svg-mled-rx" x="540" y="318" width="160" height="74" rx="8" fill="var(--surface-container)" stroke="var(--data-2)" stroke-width="1.5" />
+              <text id="svg-mled-status" x="620" y="346" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="13" font-weight="600">~76.8W / 48埠</text>
+              <text id="svg-mled-power" x="620" y="368" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">機櫃內短距節能極致</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Contextual Inspector Panel -->
+        <div class="well" style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="status-chip cyan" id="physics-badge">即時物理診斷</span>
+            <span class="data-label" id="physics-tag">點擊左側任一通道深入檢視</span>
+          </div>
+          <h3 id="physics-title">400G · 0.5 公尺：銅纜仍保有性價比</h3>
+          <p id="physics-desc" style="color:var(--on-surface-variant); font-size:0.95rem;">
+            在 400G 速率與機櫃內 0.5 公尺短距下，傳統銅纜 DAC 訊號衰減仍在可控範圍內，因此過去長期主導機櫃內部互連。但當速率升至 800G 與 1.6T，銅線的距離極限會急遽收縮。
+          </p>
+
+          <div style="display:flex; flex-direction:column; gap:var(--space-sm); border-top:var(--hairline); padding-top:var(--space-md);">
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                <span class="data-label">銅纜訊號完整度</span>
+                <span class="data-label mono" id="bar-copper-label">92%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="bar-copper" style="width:92%; background:var(--data-3);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                <span class="data-label">傳統光通訊（全反射光纖）可行性</span>
+                <span class="data-label mono" id="bar-fiber-label">98%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="bar-fiber" style="width:98%; background:var(--data-1);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                <span class="data-label">Micro LED CPO 適配度（機櫃內短距）</span>
+                <span class="data-label mono" id="bar-mled-label">96%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="bar-mled" style="width:96%; background:var(--data-2);"></div></div>
+            </div>
+          </div>
+
+          <details class="method-note">
+            <summary>光纖全反射與銅線差異補充說明</summary>
+            <p style="font-size:0.875rem; color:var(--on-surface-variant);">
+              光纖由極細玻璃纖維製成，利用光波在纖芯內不斷全反射推進，幾乎沒有電阻發熱且完全不受電磁干擾（EMI）。銅線在網路佈線超過 100 公尺即顯著掉速，在 1.6T 伺服器互連下更縮短至不足 1 公尺；而單模光纖即使拉至 60 公里仍清晰穩定，透過 DWDM 密集波分復用更可讓單條光纖載送數十至上千波長，實現 100Gbps 以上極致頻寬。
+            </p>
+          </details>
+        </div>
+      </div>
+
+      <p class="source-note">資料來源：TrendForce（2026 年 3 月）、商周財富網〈理財彥究院〉、仟亞電訊技術指南。</p>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2: DATA EXPLORER DASHBOARD -->
+  <section id="sec-dashboard" class="chapter reveal-section">
+    <div class="chapter-head">
+      <span class="chapter-kicker"><i data-lucide="bar-chart-3" aria-hidden="true" style="width:16px;height:16px;"></i> 第二章 · 宏觀趨勢與頻寬儀表板</span>
+      <h2>雲端資本支出擴張近 6 成，推動 800G 放量與 1.6T 世代交替</h2>
+      <div class="prose-col">
+        <p>
+          AI 基礎設施競賽已從單顆晶片算力，延伸至整套網路骨幹。美銀研究估算 Alphabet、Meta 與 Amazon 三大雲端巨頭 2026 至 2028 年合計資本支出將從 4,990 億美元一路攀升至 8,160 億美元；麥肯錫（McKinsey）更推估全球資料中心運算功率需求將自 2023 年的 55 GW 躍升至 2030 年基準情境的 219 GW。
+        </p>
+      </div>
+    </div>
+
+    <!-- Dashboard Grid -->
+    <div class="split-grid-even">
+      <!-- Left Chart: CapEx & Data Center GW -->
+      <div class="panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:var(--space-sm);">
+          <div>
+            <h3>雲端巨頭資本支出與全球資料中心用電推估</h3>
+            <span class="data-label">切換檢視指標與麥肯錫 2030 年情境模型</span>
+          </div>
+          <div class="btn-row" role="group" aria-label="資料中心儀表板檢視模式">
+            <button type="button" class="btn active" id="dash-mode-capex" onclick="setDashChartMode('capex')">三大雲端 CapEx ($B)</button>
+            <button type="button" class="btn" id="dash-mode-gw" onclick="setDashChartMode('gw')">全球算力功耗 (GW)</button>
+          </div>
+        </div>
+
+        <div id="gw-scenario-bar" class="btn-row" style="display:none;" role="group" aria-label="麥肯錫 2030 情境">
+          <span class="data-label">2030 情境：</span>
+          <button type="button" class="btn" id="gw-low" onclick="setGwScenario('low')">保守 171 GW</button>
+          <button type="button" class="btn active" id="gw-mid" onclick="setGwScenario('mid')">基準 219 GW</button>
+          <button type="button" class="btn" id="gw-high" onclick="setGwScenario('high')">積極 298 GW</button>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="macro-chart"></canvas>
+        </div>
+        <p class="source-note" id="macro-chart-caption">
+          資料來源：BofA Global Research、永豐金證券整理（Alphabet + Meta + Amazon 合計資本支出：2026 年 $499B、2027 年 $705B、2028 年 $816B）。
+        </p>
+      </div>
+
+      <!-- Right Interactive Explorer: SerDes Lanes & CPO Timeline -->
+      <div class="panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:var(--space-sm);">
+          <div>
+            <h3>用「高速公路車道」看懂 SerDes 與 CPO 演進</h3>
+            <span class="data-label">點選傳輸世代，檢視通道配置與光學引擎封裝位置</span>
+          </div>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="選擇 SerDes 世代">
+          <button type="button" class="btn" id="serdes-400" onclick="setSerdesGen('400G')">400G (成熟部署)</button>
+          <button type="button" class="btn active" id="serdes-800" onclick="setSerdesGen('800G')">800G (目前放量)</button>
+          <button type="button" class="btn" id="serdes-1600" onclick="setSerdesGen('1.6T')">1.6T (成長主軸)</button>
+          <button type="button" class="btn" id="serdes-cpo" onclick="setSerdesGen('CPO')">3.2T / CPO (2028+)</button>
+        </div>
+
+        <!-- Interactive SerDes Lane SVG -->
+        <div class="svg-stage">
+          <svg id="serdes-svg" viewBox="0 0 560 220" role="img" aria-label="SerDes 通道速率與光學引擎距交換晶片距離示意圖">
+            <!-- ASIC block -->
+            <rect x="18" y="34" width="120" height="152" rx="8" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="78" y="102" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">Switch ASIC</text>
+            <text x="78" y="124" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">SerDes 引擎</text>
+
+            <!-- Lanes group (8 parallel lanes) -->
+            <g id="serdes-lanes-group">
+              <line x1="138" y1="48" x2="368" y2="48" stroke="var(--data-1)" stroke-width="3" class="flow-line" />
+              <line x1="138" y1="66" x2="368" y2="66" stroke="var(--data-1)" stroke-width="3" class="flow-line" />
+              <line x1="138" y1="84" x2="368" y2="84" stroke="var(--data-1)" stroke-width="3" class="flow-line" />
+              <line x1="138" y1="102" x2="368" y2="102" stroke="var(--data-1)" stroke-width="3" class="flow-line" />
+              <line x1="138" y1="120" x2="368" y2="120" stroke="var(--data-1)" stroke-width="3" class="flow-line" />
+              <line x1="138" y1="138" x2="368" y2="138" stroke="var(--data-1)" stroke-width="3" class="flow-line" />
+              <line x1="138" y1="156" x2="368" y2="156" stroke="var(--data-1)" stroke-width="3" class="flow-line" />
+              <line x1="138" y1="174" x2="368" y2="174" stroke="var(--data-1)" stroke-width="3" class="flow-line" />
+            </g>
+
+            <!-- Distance annotation -->
+            <text id="serdes-lane-text" x="253" y="28" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">8 條車道 × 100 Gbps/lane = 800G</text>
+
+            <!-- Optical Engine Block (moves closer in CPO mode) -->
+            <g id="serdes-engine-box">
+              <rect x="368" y="34" width="170" height="152" rx="8" fill="var(--surface-container)" stroke="var(--data-2)" stroke-width="1.5" />
+              <text id="serdes-engine-title" x="453" y="96" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">可插拔光模組</text>
+              <text id="serdes-engine-sub" x="453" y="118" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="11">位於面板前緣（PCB 走線）</text>
+              <text id="serdes-engine-power" x="453" y="140" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">單支功耗 ~13W</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="well" id="serdes-insight-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <span class="status-chip cyan" id="serdes-badge">800G 主流部署期</span>
+            <span class="data-label mono" id="serdes-timing">2025–2026 放量主力</span>
+          </div>
+          <p id="serdes-insight-text" style="font-size:0.9375rem; color:var(--on-surface-variant);">
+            SerDes 就像高速公路車道：單通道速率 100 Gbps 乘上 8 條車道即組成 800G 頻寬。現階段可插拔 800G 光模組已進入大規模部署，光學引擎仍位於面板插槽，透過 PCB 銅走線與交換晶片溝通。
+          </p>
+        </div>
+        <p class="source-note">資料來源：FiberMall、TrendForce（2026 年 3 月）、永豐金證券研究整理。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3: MICRO LED CPO & ARCHITECTURE ROUTE WAR -->
+  <section id="sec-microled" class="chapter reveal-section">
+    <div class="chapter-head">
+      <span class="chapter-kicker"><i data-lucide="cpu" aria-hidden="true" style="width:16px;height:16px;"></i> 第三章 · 逆向思維與架構路線之爭</span>
+      <h2>「寬而慢」Micro LED 顛覆傳統雷射，三大算力巨頭分進合擊</h2>
+      <div class="prose-col">
+        <p>
+          當市場緊盯傳統高功率雷射晶片（如 EML）並面臨磷化銦（InP）材料短缺時，微軟拋出的 MOSAIC 專案採取截然不同的逆向思維：既然追求單通道極速既昂貴又高耗能，何不改用數百條「慢一點」的通道並行？這套「寬而慢」（Wide-and-Slow）架構改採 Micro LED 作為發光源，功耗僅傳統雷射的 32%、傳統銅纜的 5%，故障率更比雷射低 100 倍。
+        </p>
+        <p>
+          同時，市場上關於「光進銅退」與「銅進光退」的爭論並非零和遊戲——Broadcom 主張在客製化 ASIC 的機櫃內（Scale-up）沿用銅纜壓低成本；NVIDIA 則砸 40 億美元入股 Lumentum 與 Coherent，全力推動通用型 GPU 邁向 CPO。然而一旦跨出機櫃進入 Scale-out 與跨資料中心 Scale-across，光通訊仍是不可取代的剛性需求。
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive Architecture Comparator -->
+    <div class="panel">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+        <div>
+          <h3>深度互動圖解：點選技術路線與網路層級，比較光與銅的真實戰場</h3>
+          <span class="data-label">切換光源架構對決，或切換三大資料中心互連層級</span>
+        </div>
+        <div class="btn-row" role="group" aria-label="架構比較視角">
+          <button type="button" class="btn active" id="arch-view-source" onclick="setArchView('source')">光源對決：傳統雷射 vs Micro LED</button>
+          <button type="button" class="btn" id="arch-view-tier" onclick="setArchView('tier')">網路三層：Broadcom vs NVIDIA vs 微軟</button>
+        </div>
+      </div>
+
+      <!-- View A: Laser vs Micro LED SVG + NVIDIA CPO Specs -->
+      <div id="arch-panel-source" class="split-grid-wide">
+        <div class="svg-stage">
+          <svg viewBox="0 0 660 360" role="img" aria-label="傳統雷射單通道高速與 Micro LED 寬而慢並行架構對比圖">
+            <!-- Top half: Traditional Laser -->
+            <rect x="16" y="16" width="628" height="150" rx="10" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.2" />
+            <text x="32" y="42" fill="var(--data-4)" font-family="var(--font-headline)" font-size="15" font-weight="600">傳統雷射架構（EML / CW Laser）：單通道高速、高熱且仰賴溫控</text>
+
+            <rect x="32" y="60" width="124" height="84" rx="6" fill="var(--surface-container)" stroke="var(--outline)" />
+            <text x="94" y="96" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">雷射二極體</text>
+            <text x="94" y="116" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="11">+ TEC 精密溫控</text>
+
+            <line x1="156" y1="102" x2="450" y2="102" stroke="var(--data-4)" stroke-width="6" class="flow-line-fast" />
+            <text x="303" y="88" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">少數極高速通道（200G/lane）</text>
+
+            <rect x="450" y="60" width="176" height="84" rx="6" fill="var(--surface-container)" stroke="var(--data-4)" />
+            <text x="538" y="88" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="14" font-weight="600">1.6T 模組 ~30W</text>
+            <text x="538" y="110" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">對溫度極敏感、交期長</text>
+            <text x="538" y="128" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">基準失效率 100x</text>
+
+            <!-- Bottom half: Micro LED Wide-and-Slow -->
+            <rect x="16" y="186" width="628" height="158" rx="10" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.5" />
+            <text x="32" y="212" fill="var(--data-2)" font-family="var(--font-headline)" font-size="15" font-weight="600">Micro LED CPO（微軟 MOSAIC / LightBundle）：「寬而慢」百通道並行</text>
+
+            <rect x="32" y="230" width="124" height="94" rx="6" fill="var(--surface-container)" stroke="var(--data-2)" />
+            <text x="94" y="264" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">&lt;50μm 陣列</text>
+            <text x="94" y="284" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="11">直接整合 CMOS</text>
+            <text x="94" y="302" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">免精密溫控裝置</text>
+
+            <!-- Many parallel slow lanes -->
+            <g>
+              <line x1="156" y1="242" x2="450" y2="242" stroke="var(--data-2)" stroke-width="1.5" class="flow-line" />
+              <line x1="156" y1="252" x2="450" y2="252" stroke="var(--data-2)" stroke-width="1.5" class="flow-line" />
+              <line x1="156" y1="262" x2="450" y2="262" stroke="var(--data-2)" stroke-width="1.5" class="flow-line" />
+              <line x1="156" y1="272" x2="450" y2="272" stroke="var(--data-2)" stroke-width="1.5" class="flow-line" />
+              <line x1="156" y1="282" x2="450" y2="282" stroke="var(--data-2)" stroke-width="1.5" class="flow-line" />
+              <line x1="156" y1="292" x2="450" y2="292" stroke="var(--data-2)" stroke-width="1.5" class="flow-line" />
+              <line x1="156" y1="302" x2="450" y2="302" stroke="var(--data-2)" stroke-width="1.5" class="flow-line" />
+              <line x1="156" y1="312" x2="450" y2="312" stroke="var(--data-2)" stroke-width="1.5" class="flow-line" />
+            </g>
+            <text x="303" y="330" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="11">數百條低速光通道並行（抗高溫無機結構）</text>
+
+            <rect x="450" y="230" width="176" height="94" rx="6" fill="var(--surface-container)" stroke="var(--data-2)" />
+            <text x="538" y="258" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="14" font-weight="600">1.6T 降至 ~1.6W</text>
+            <text x="538" y="280" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">功耗為雷射 32% / 銅纜 5%</text>
+            <text x="538" y="298" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">故障率較雷射低 100 倍</text>
+          </svg>
+        </div>
+
+        <div class="well" style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <h3>NVIDIA CPO 三大核心規格門檻檢視</h3>
+          <p style="font-size:0.9375rem; color:var(--on-surface-variant);">
+            輝達已為矽光子 CPO 設下嚴格技術門檻，Micro LED CPO 憑藉極微小晶片尺寸與 CMOS 驅動整合，在機櫃內垂直擴展（Scale-up）場景高度貼合目標：
+          </p>
+          <div class="check-row">
+            <div>
+              <strong style="font-size:0.95rem;">低單位能耗目標</strong>
+              <div class="data-label">Micro LED CPO 實測達 1–2 pJ/bit</div>
+            </div>
+            <span class="status-chip">&lt; 1.5 pJ/bit</span>
+          </div>
+          <div class="check-row">
+            <div>
+              <strong style="font-size:0.95rem;">極致小型化密度</strong>
+              <div class="data-label">&lt; 50 微米像素陣列緊密封裝</div>
+            </div>
+            <span class="status-chip cyan">&gt; 0.5 Tbps/mm²</span>
+          </div>
+          <div class="check-row">
+            <div>
+              <strong style="font-size:0.95rem;">超高長期信賴度</strong>
+              <div class="data-label">十億小時低於 1 次故障（無機結構抗高溫）</div>
+            </div>
+            <span class="status-chip">&lt; 10 FIT</span>
+          </div>
+          <div class="check-row">
+            <div>
+              <strong style="font-size:0.95rem;">量產成本優勢</strong>
+              <div class="data-label">沿用成熟顯示器產線與 CMOS 製程</div>
+            </div>
+            <span class="status-chip amber">免精密 TEC 溫控</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- View B: 3-Tier Network Topology & Giant Strategy -->
+      <div id="arch-panel-tier" style="display:none;" class="split-grid-wide">
+        <div class="svg-stage">
+          <svg viewBox="0 0 660 360" role="img" aria-label="Scale-up、Scale-out 與 Scale-across 三層網路與大廠策略圖">
+            <!-- Tier 1: Scale-up -->
+            <g class="svg-clickable" onclick="selectTierDetail('scaleup')">
+              <rect id="tier-box-scaleup" x="20" y="20" width="620" height="96" rx="8" fill="var(--surface-container)" stroke="var(--data-3)" stroke-width="2" />
+              <text x="38" y="48" fill="var(--data-3)" font-family="var(--font-headline)" font-size="16" font-weight="600">1. Scale-up（機櫃內垂直擴展 · 數十公分至數公尺）</text>
+              <text x="38" y="72" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13">Broadcom 陣營：Custom ASIC + 200G/400G SerDes 續用 DAC 銅纜省成本</text>
+              <text x="38" y="94" fill="var(--data-2)" font-family="var(--font-body)" font-size="13">NVIDIA / 微軟：導入 SiPh CPO 與 Micro LED MOSAIC 突破密度與散熱牆</text>
+            </g>
+
+            <!-- Tier 2: Scale-out -->
+            <g class="svg-clickable" onclick="selectTierDetail('scaleout')">
+              <rect id="tier-box-scaleout" x="20" y="132" width="620" height="96" rx="8" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5" />
+              <text x="38" y="160" fill="var(--data-1)" font-family="var(--font-headline)" font-size="16" font-weight="600">2. Scale-out（跨機櫃水平擴展 · 數十公尺至數百公尺）</text>
+              <text x="38" y="184" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13">連結數萬顆 GPU 的乙太網 / InfiniBand 網路層，以及 Google OCS 全光交換</text>
+              <text x="38" y="206" fill="var(--primary)" font-family="var(--font-label)" font-size="12">絕對光通訊剛需：800G 放量 + 1.6T 光模組快速導入</text>
+            </g>
+
+            <!-- Tier 3: Scale-across -->
+            <g class="svg-clickable" onclick="selectTierDetail('scaleacross')">
+              <rect id="tier-box-scaleacross" x="20" y="244" width="620" height="96" rx="8" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.5" />
+              <text x="38" y="272" fill="var(--tertiary)" font-family="var(--font-headline)" font-size="16" font-weight="600">3. Scale-across / DCI（跨資料中心互連 · 數十公里以上）</text>
+              <text x="38" y="296" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13">串聯不同地理位置的分散式算力中心，銅線完全無法抵達的領域</text>
+              <text x="38" y="318" fill="var(--tertiary)" font-family="var(--font-label)" font-size="12">絕對光通訊剛需：相干光傳輸（Coherent Optics）+ DWDM 長距光纖</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="well" style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <span class="status-chip amber" id="tier-badge">層級 1 · 路線激戰區</span>
+          <h3 id="tier-title">Scale-up 機櫃內：光銅並行，依晶片商業模式分道揚鑣</h3>
+          <p id="tier-desc" style="font-size:0.95rem; color:var(--on-surface-variant);">
+            Broadcom 服務大型客製化 ASIC 客戶，在極短距機櫃內善用 200G/400G SerDes 搭配 DAC 銅纜，追求極致性價比；NVIDIA 面對公版通用 GPU 龐大密度需求，選擇砸 40 億美元綁定 Lumentum 與 Coherent，於 ISSCC 2026 發表 3D 堆疊 DWDM 矽光子 CPO 方案。
+          </p>
+          <div style="border-top:var(--hairline); padding-top:var(--space-sm);">
+            <span class="data-label">投資結論：</span>
+            <p id="tier-takeaway" style="font-size:0.9375rem; margin-top:4px;">
+              銅纜在 Scale-up 守住特定 ASIC 版圖，並不會侵蝕光模組在 Scale-out 與 Scale-across 的龐大基本盤；在 AI 算力大餅急速擴張下，光與銅正同步受惠。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="source-note">資料來源：TrendForce（2026 年 3 月）、財訊雙週刊、Simple Tech Trend（2026 年 3 月）、商周財富網。</p>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4: INTERACTIVE POWER & SCENARIO CALCULATOR + STATEFUL TRACKER -->
+  <section id="sec-calculator" class="chapter reveal-section">
+    <div class="chapter-head">
+      <span class="chapter-kicker"><i data-lucide="calculator" aria-hidden="true" style="width:16px;height:16px;"></i> 第四章 · 互動計算機與情境追蹤器</span>
+      <h2>AI 資料中心互連功耗模擬器：測算「光進銅退」真實省電效益</h2>
+      <div class="prose-col">
+        <p>
+          調整資料中心的交換器數量、單台埠數、傳輸規格與機房 PUE 散熱係數，立即對比「傳統銅纜 DAC」、「現行可插拔光模組」與「Micro LED CPO」在總功耗、年電費與散熱壓力上的巨大差距，並可將不同配置儲存至下方的情境追蹤比較表。
+        </p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <!-- Quick Presets -->
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+        <span class="data-label">載入預設叢集情境：</span>
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="loadCalcPreset('small')">小型推論機櫃（4 台 · 800G）</button>
+          <button type="button" class="btn" onclick="loadCalcPreset('medium')">大型訓練叢集（32 台 · 1.6T）</button>
+          <button type="button" class="btn" onclick="loadCalcPreset('hyperscale')">超大規模 AI 工廠（128 台 · 1.6T）</button>
+        </div>
+      </div>
+
+      <!-- Inputs Grid -->
+      <div class="well">
+        <div class="form-grid">
+          <div class="field">
+            <label for="calc-switches-slider">交換器數量（台）</label>
+            <div class="range-pair">
+              <input type="range" id="calc-switches-slider" min="1" max="256" step="1" value="32" oninput="syncSwitchesFromSlider(this.value)">
+              <input type="number" id="calc-switches-num" class="input-box" min="1" max="256" step="1" value="32" oninput="syncSwitchesFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="calc-ports">每台交換器埠數（預設 48 埠）</label>
+            <select id="calc-ports" class="input-box" onchange="updateCalculator()">
+              <option value="24">24 埠</option>
+              <option value="48" selected>48 埠（標準滿載）</option>
+              <option value="64">64 埠（高密度機櫃）</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="calc-speed">目標傳輸速率</label>
+            <select id="calc-speed" class="input-box" onchange="updateCalculator()">
+              <option value="800G">800G (100G × 8 lanes)</option>
+              <option value="1.6T" selected>1.6T (200G × 8 lanes)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="calc-pue-slider">資料中心 PUE 散熱係數</label>
+            <div class="range-pair">
+              <input type="range" id="calc-pue-slider" min="1.10" max="1.60" step="0.05" value="1.25" oninput="syncPueFromSlider(this.value)">
+              <input type="number" id="calc-pue-num" class="input-box" min="1.10" max="1.60" step="0.05" value="1.25" oninput="syncPueFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="calc-elec-rate">工業電價（NT$ / 度）</label>
+            <input type="number" id="calc-elec-rate" class="input-box" min="1.0" max="12.0" step="0.1" value="4.2" oninput="updateCalculator()">
+          </div>
+
+          <div class="field">
+            <label for="calc-scenario-name">自訂情境名稱（用於儲存比較）</label>
+            <input type="text" id="calc-scenario-name" class="input-box" value="32 台 1.6T 訓練叢集" placeholder="輸入情境名稱">
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Computed KPIs -->
+      <div class="card-grid">
+        <div class="kpi-tile">
+          <span class="data-label">總互連鏈路數</span>
+          <span class="kpi-value" id="out-total-ports">1,536 埠</span>
+          <span class="kpi-delta cyan" id="out-total-bw">總吞吐頻寬 2,457.6 Tbps</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="data-label">現行可插拔光模組總耗電（含 PUE）</span>
+          <span class="kpi-value" id="out-pluggable-kw">57.6 kW</span>
+          <span class="kpi-delta warn" id="out-pluggable-switch">單台交換器互連發熱 1,440 W</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="data-label">Micro LED CPO 方案總耗電（含 PUE）</span>
+          <span class="kpi-value" id="out-mled-kw" style="color:var(--tertiary);">3.1 kW</span>
+          <span class="kpi-delta" id="out-mled-saving">較可插拔光模組省電 94.7%</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="data-label">改採 Micro LED CPO 年省電費</span>
+          <span class="kpi-value" id="out-annual-ntd" style="color:var(--primary);">NT$ 200.6 萬</span>
+          <span class="kpi-delta" id="out-annual-kwh">年省 47.8 萬度電（24/7 運轉）</span>
+        </div>
+      </div>
+
+      <!-- Live Comparison Bar Chart + Save Actions -->
+      <div class="split-grid-wide">
+        <div class="well">
+          <h3 style="margin-bottom:var(--space-xs);">四大互連方案實時功耗對比（kW，含機房 PUE 散熱負載）</h3>
+          <span class="data-label">隨上方叢集參數即時重算（Micro LED CPO 假設 1.6W @ 1.6T / 0.8W @ 800G；銅纜推估 &gt;10 pJ/bit）</span>
+          <div class="chart-box" style="min-height:270px; margin-top:var(--space-sm);">
+            <canvas id="calc-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="well" style="display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-md);">
+          <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+            <h3>物理熱感測解讀</h3>
+            <p id="calc-thermal-note" style="font-size:0.9375rem; color:var(--on-surface-variant);">
+              單台插滿 48 個 1.6T 傳統光模組發熱達 1,440W，相當於在交換器機箱內持續使用電磁爐煮火鍋；切換至 Micro LED CPO 後，單台互連發熱僅 76.8W，大幅減輕液冷與風扇負荷。
+            </p>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+            <div class="btn-row">
+              <button type="button" class="btn primary" onclick="saveCurrentScenario()">
+                <i data-lucide="bookmark-plus" aria-hidden="true" style="width:16px;height:16px;"></i> 儲存至情境追蹤表
+              </button>
+              <button type="button" class="btn" id="btn-export-csv" onclick="exportScenariosCsv()">
+                <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i> 匯出 CSV
+              </button>
+              <button type="button" class="btn danger" id="btn-reset-scenarios" onclick="handleResetScenarios(this)">
+                清空紀錄
+              </button>
+            </div>
+            <div class="inline-feedback" id="calc-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Scenarios Tracker Table -->
+      <div class="well">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+          <h3>已儲存情境追蹤比較表（自動保存跨工作階段狀態）</h3>
+          <span class="data-label mono" id="scenario-count-label">目前共 0 筆情境</span>
+        </div>
+        <div id="scenario-empty-state" style="padding:var(--space-lg); text-align:center; border:1px dashed var(--outline); border-radius:var(--rounded);">
+          <p style="color:var(--on-surface-variant); margin-bottom:var(--space-sm);">
+            尚未儲存任何自訂模擬情境。調整上方參數後點擊「儲存至情境追蹤表」，即可橫向比較不同叢集規模的省電與散熱表現。
+          </p>
+          <button type="button" class="btn" onclick="saveCurrentScenario()">立即儲存目前配置</button>
+        </div>
+        <div id="scenario-table-wrap" class="table-scroll" style="display:none;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>情境名稱</th>
+                <th class="num">規模（台×埠）</th>
+                <th>規格</th>
+                <th class="num">可插拔 (kW)</th>
+                <th class="num">Micro LED (kW)</th>
+                <th class="num">年省電費</th>
+                <th class="num">操作</th>
+              </tr>
+            </thead>
+            <tbody id="scenario-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 5: SUPPLY CHAIN EXPLORER & DUE DILIGENCE TRACKER -->
+  <section id="sec-supplychain" class="chapter reveal-section">
+    <div class="chapter-head">
+      <span class="chapter-kicker"><i data-lucide="network" aria-hidden="true" style="width:16px;height:16px;"></i> 第五章 · 台美股供應鏈地圖與檢核工具</span>
+      <h2>六大光通訊關鍵環節與台灣光電「Micro LED 二度春」聯盟</h2>
+      <div class="prose-col">
+        <p>
+          光通訊不是單一零組件，而是橫跨交換器晶片、雷射光源、光被動元件、高速介面與耦合封測的精密生態系。與此同時，過去承受價格競爭壓力的台灣面板與 LED 大廠，正透過垂直整合搶占資料中心短距光互連的新門票。
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive Supply Chain Flow Map + Detail Drawer -->
+    <div class="panel">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+        <div>
+          <h3>互動式供應鏈星圖：點選任一產業環節或台灣光電聯盟，檢視指標標的與受惠邏輯</h3>
+          <span class="data-label">點擊節點切換檢視；依產業環節篩選完整清單</span>
+        </div>
+        <div class="btn-row" role="group" aria-label="篩選供應鏈類別">
+          <button type="button" class="btn active" id="sc-filter-all" onclick="filterSupplyChain('all')">全部環節</button>
+          <button type="button" class="btn" id="sc-filter-optics" onclick="filterSupplyChain('optics')">傳統光通訊六環</button>
+          <button type="button" class="btn" id="sc-filter-microled" onclick="filterSupplyChain('microled')">台灣光電 Micro LED 聯盟</button>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Ecosystem Map -->
+      <div class="svg-stage">
+        <svg viewBox="0 0 760 270" role="img" aria-label="光通訊六大環節與台灣光電 Micro LED 聯盟結構互動圖">
+          <!-- Connection lines -->
+          <line x1="130" y1="68" x2="630" y2="68" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 4" />
+          <line x1="250" y1="120" x2="510" y2="120" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="380" y1="120" x2="380" y2="168" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="3 3" />
+
+          <!-- Top 6 Nodes -->
+          <g class="svg-clickable" onclick="selectSupplyNode('switch')">
+            <rect id="sc-node-switch" x="16" y="30" width="110" height="76" rx="8" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.8" />
+            <text x="71" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">交換器 / ASIC</text>
+            <text x="71" y="82" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">智邦 · ANET</text>
+          </g>
+          <g class="svg-clickable" onclick="selectSupplyNode('dsp')">
+            <rect id="sc-node-dsp" x="140" y="30" width="110" height="76" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2" />
+            <text x="195" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">高速介面 DSP</text>
+            <text x="195" y="82" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">創意 · MRVL</text>
+          </g>
+          <g class="svg-clickable" onclick="selectSupplyNode('laser')">
+            <rect id="sc-node-laser" x="264" y="30" width="110" height="76" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2" />
+            <text x="319" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">雷射 / InP 矽光</text>
+            <text x="319" y="82" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">聯亞 · LITE</text>
+          </g>
+          <g class="svg-clickable" onclick="selectSupplyNode('passive')">
+            <rect id="sc-node-passive" x="388" y="30" width="110" height="76" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2" />
+            <text x="443" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">光被動 / FAU</text>
+            <text x="443" y="82" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">上詮 · 光聖</text>
+          </g>
+          <g class="svg-clickable" onclick="selectSupplyNode('module')">
+            <rect id="sc-node-module" x="512" y="30" width="110" height="76" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2" />
+            <text x="567" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">光收發模組</text>
+            <text x="567" y="82" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">華星光 · COHR</text>
+          </g>
+          <g class="svg-clickable" onclick="selectSupplyNode('osat')">
+            <rect id="sc-node-osat" x="636" y="30" width="108" height="76" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2" />
+            <text x="690" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">耦光封測</text>
+            <text x="690" y="82" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">訊芯-KY · 旺矽</text>
+          </g>
+
+          <!-- Micro LED Taiwan Alliances -->
+          <text x="18" y="158" fill="var(--data-2)" font-family="var(--font-label)" font-size="12">台灣光電 Micro LED CPO 三大整合聯盟 + 國際先行者</text>
+          <g class="svg-clickable" onclick="selectSupplyNode('auo')">
+            <rect id="sc-node-auo" x="16" y="174" width="232" height="76" rx="8" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.2" />
+            <text x="132" y="204" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">友達 (AUO) + 富采 + 鼎元</text>
+            <text x="132" y="226" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="11">整合 Micro LED 與光接收器技術</text>
+          </g>
+          <g class="svg-clickable" onclick="selectSupplyNode('innolux')">
+            <rect id="sc-node-innolux" x="264" y="174" width="232" height="76" rx="8" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.2" />
+            <text x="380" y="204" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">群創 (Innolux) + 先發電光</text>
+            <text x="380" y="226" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="11">取得 Micro LED 磊晶整合資源</text>
+          </g>
+          <g class="svg-clickable" onclick="selectSupplyNode('playnitride')">
+            <rect id="sc-node-playnitride" x="512" y="174" width="232" height="76" rx="8" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.2" />
+            <text x="628" y="204" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">錼創 (PlayNitride) + 光循</text>
+            <text x="628" y="226" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="11">展開光互連合作 · 對標 MOSAIC</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Selected Node Spotlight -->
+      <div class="well" id="sc-spotlight">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+          <span class="status-chip cyan" id="sc-spot-badge">產業環節 01</span>
+          <span class="data-label mono" id="sc-spot-tickers">台股：智邦 (2345) ｜ 美股：Arista (ANET)、Broadcom (AVGO)、Cisco (CSCO)</span>
+        </div>
+        <h3 id="sc-spot-title">交換器與網路 ASIC</h3>
+        <p id="sc-spot-desc" style="color:var(--on-surface-variant); margin-top:var(--space-xs);">
+          受惠 AI 後端網路擴建，推動 800G 與 1.6T 高速交換器與客製化網路 ASIC 升級。此環節直接決定機櫃內外連接密度與對 CPO 封裝的導入時程。
+        </p>
+      </div>
+
+      <!-- Complete Filterable Reference Table -->
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>產業環節 / 聯盟</th>
+              <th>台股代表標的</th>
+              <th>美股 / 國際關鍵廠商</th>
+              <th>核心受惠與技術邏輯</th>
+            </tr>
+          </thead>
+          <tbody id="sc-table-body"></tbody>
+        </table>
+      </div>
+      <p class="source-note">資料來源：永豐金證券研究整理、財訊雙週刊、TrendForce（註：表列公司僅供產業鏈結構說明，部分尚處驗證階段，不構成投資建議）。</p>
+    </div>
+
+    <!-- Interactive Due Diligence Checklist & Risks (Persisted) -->
+    <div class="split-grid-even">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <div>
+            <h3>評估光通訊標的四道檢核表（自動存檔）</h3>
+            <span class="data-label">勾選已完成查核的項目，避免只追題材卻忽略量產時差</span>
+          </div>
+          <span class="status-chip" id="dd-progress-chip">完成 0 / 4</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+          <label class="dd-item">
+            <input type="checkbox" id="dd-check-1" onchange="toggleChecklistItem(0, this.checked)">
+            <div>
+              <strong>1. 營收純度驗證</strong>
+              <p style="font-size:0.9rem; color:var(--on-surface-variant);">確認光通訊或矽光子相關營收實際占比，區分為主力核心業務，抑或僅屬初期題材布局。</p>
+            </div>
+          </label>
+          <label class="dd-item">
+            <input type="checkbox" id="dd-check-2" onchange="toggleChecklistItem(1, this.checked)">
+            <div>
+              <strong>2. 產品世代卡位</strong>
+              <p style="font-size:0.9rem; color:var(--on-surface-variant);">檢視產品線是否停留在 400G/800G，或已實質進入 200G/lane、1.6T 乃至 CPO 送樣驗證階段。</p>
+            </div>
+          </label>
+          <label class="dd-item">
+            <input type="checkbox" id="dd-check-3" onchange="toggleChecklistItem(2, this.checked)">
+            <div>
+              <strong>3. 客戶認證與量產時點</strong>
+              <p style="font-size:0.9rem; color:var(--on-surface-variant);">確認是否取得主要雲端業者或光模組廠認證，並追蹤何時能從送樣轉為規模量產（CPO 預估 2028 年後加速滲透）。</p>
+            </div>
+          </label>
+          <label class="dd-item">
+            <input type="checkbox" id="dd-check-4" onchange="toggleChecklistItem(3, this.checked)">
+            <div>
+              <strong>4. 評價水位與下檔風險</strong>
+              <p style="font-size:0.9rem; color:var(--on-surface-variant);">評估當前股價是否已提前反映多年成長預期；若技術驗證或良率進度延後，估值是否具承受修正能力。</p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>產業三大核心風險提醒</h3>
+        <span class="data-label">題材出現不等於營收立刻認列，佈局須同步追蹤基本面</span>
+        <div style="display:flex; flex-direction:column; gap:var(--space-md); margin-top:var(--space-xs);">
+          <div class="well">
+            <span class="status-chip amber" style="margin-bottom:var(--space-xs);">風險 01 · 資本支出週期</span>
+            <p style="font-size:0.9375rem; color:var(--on-surface-variant);">
+              雲端巨頭資本支出是重要領先指標，但同步增加折舊與現金流壓力。若未來 AI 服務變現放緩、業者下修建置預算，光模組與交換器拉貨動能將低於預期。
+            </p>
+          </div>
+          <div class="well">
+            <span class="status-chip coral" style="margin-bottom:var(--space-xs);">風險 02 · 良率與整合延遲</span>
+            <p style="font-size:0.9375rem; color:var(--on-surface-variant);">
+              1.6T 元件與 CPO 涉及極高精密度的光纖耦合、散熱與供應鏈整合，加上磷化銦（InP）等上游材料緊缺，若良率卡關將直接推遲營收認列時點。
+            </p>
+          </div>
+          <div class="well">
+            <span class="status-chip cyan" style="margin-bottom:var(--space-xs);">風險 03 · 估值與題材過熱</span>
+            <p style="font-size:0.9375rem; color:var(--on-surface-variant);">
+              高成長產業題材常提前反映數年遠景，即便產業長期基本面持續改善，短期仍可能因市場預期修正而出現劇烈估值收縮。若欲分散單一技術路線風險，亦可透過主題型或半導體 ETF 參與。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER SOURCES -->
+  <footer style="border-top:var(--hairline); padding-top:var(--space-lg); display:flex; flex-direction:column; gap:var(--space-xs);">
+    <span class="data-label">綜合資料來源與研究引用</span>
+    <p class="source-note">
+      商周財富網〈AI 算力撞上物理牆！「光進銅退」大戲開幕〉（2026.04.16）｜財訊雙週刊〈光進銅退加速！Micro LED CPO 能耗僅銅纜 5%〉（2026.03.04，引 TrendForce 調查）｜永豐金證券豐雲學堂〈光進銅退是什麼？光通訊怎麼投資？〉（2026.08.17，引 BofA、McKinsey、TrendForce）｜Simple Tech Trend〈光進銅退還是銅進光退？〉（2026.03.05）｜口袋學堂〈光通訊概念股全解析〉（2026.04.01）｜仟亞電訊〈光纖線與網路線差別比較〉（2026.04.16）。
+    </p>
+  </footer>
+
+</main>
+
+<api-shim></api-shim>
+
+<script>
+// ============================================================
+// GLOBAL STATE & THEME TOKEN HELPERS
+// ============================================================
+const appState = {
+  simRate: '400G',
+  simDist: '0.5m',
+  dashMode: 'capex',
+  gwScenario: 'mid',
+  serdesGen: '800G',
+  archView: 'source',
+  tierSelected: 'scaleup',
+  scFilter: 'all',
+  savedScenarios: [],
+  checklist: [false, false, false, false]
+};
+
+let macroChartInstance = null;
+let calcChartInstance = null;
+
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+// ============================================================
+// CHAPTER 1: PHYSICS SIMULATOR DATA & INTERACTION
+// ============================================================
+const SIM_RATE_SPECS = {
+  '400G': { plugW: 7.5, mledW: 0.5, copperLimitM: 3.0, label: `400G` },
+  '800G': { plugW: 13.0, mledW: 0.8, copperLimitM: 2.0, label: `800G` },
+  '1.6T': { plugW: 30.0, mledW: 1.6, copperLimitM: 0.9, label: `1.6T` }
+};
+
+const SIM_DIST_SPECS = {
+  '0.5m': { label: `0.5 公尺`, meters: 0.5, scene: `機櫃內晶片鄰接` },
+  '2m': { label: `2 公尺`, meters: 2.0, scene: `跨層 / 機櫃背板` },
+  '100m': { label: `100 公尺`, meters: 100.0, scene: `跨機櫃 Scale-out` },
+  '60km': { label: `60 公里`, meters: 60000.0, scene: `跨資料中心 DCI` }
+};
+
+function setSimRate(rate) {
+  appState.simRate = rate;
+  ['400', '800', '1600'].forEach(function(id) {
+    const el = document.getElementById('sim-rate-' + id);
+    if (el) el.classList.remove('active');
+  });
+  const activeMap = { '400G': 'sim-rate-400', '800G': 'sim-rate-800', '1.6T': 'sim-rate-1600' };
+  const activeBtn = document.getElementById(activeMap[rate]);
+  if (activeBtn) activeBtn.classList.add('active');
+  renderPhysicsSim();
+}
+
+function setSimDist(dist) {
+  appState.simDist = dist;
+  ['05', '2', '100', '60k'].forEach(function(id) {
+    const el = document.getElementById('sim-dist-' + id);
+    if (el) el.classList.remove('active');
+  });
+  const activeMap = { '0.5m': 'sim-dist-05', '2m': 'sim-dist-2', '100m': 'sim-dist-100', '60km': 'sim-dist-60k' };
+  const activeBtn = document.getElementById(activeMap[dist]);
+  if (activeBtn) activeBtn.classList.add('active');
+  renderPhysicsSim();
+}
+
+function renderPhysicsSim() {
+  const rateSpec = SIM_RATE_SPECS[appState.simRate];
+  const distSpec = SIM_DIST_SPECS[appState.simDist];
+  if (!rateSpec || !distSpec) return;
+
+  const distLabel = document.getElementById('svg-dist-label');
+  if (distLabel) distLabel.textContent = `鏈路距離：${distSpec.label} · 規格：${rateSpec.label}`;
+
+  // Calculate Copper integrity
+  let copperIntegrity = 94;
+  let copperStatus = `穩定傳輸`;
+  let copperPowerText = `短距延遲低`;
+  let copperColor = `var(--data-3)`;
+
+  if (distSpec.meters > rateSpec.copperLimitM && distSpec.meters <= 5) {
+    copperIntegrity = appState.simRate === '1.6T' ? 28 : 65;
+    copperStatus = appState.simRate === '1.6T' ? `嚴重衰減（超限）` : `需訊號補償`;
+    copperPowerText = appState.simRate === '1.6T' ? `突破 <1m 極限！` : `補償功耗上升`;
+    copperColor = appState.simRate === '1.6T' ? `var(--error)` : `var(--data-3)`;
+  } else if (distSpec.meters > 5) {
+    copperIntegrity = 5;
+    copperStatus = `訊號無法抵達`;
+    copperPowerText = `超過銅纜物理極限`;
+    copperColor = `var(--error)`;
+  }
+
+  // Pluggable 48-port switch power
+  const plug48W = Math.round(rateSpec.plugW * 48);
+  const mled48W = (rateSpec.mledW * 48).toFixed(1);
+
+  const cStatusEl = document.getElementById('svg-copper-status');
+  const cPowerEl = document.getElementById('svg-copper-power');
+  const cRxEl = document.getElementById('svg-copper-rx');
+  const cWaveEl = document.getElementById('svg-copper-wave');
+  if (cStatusEl) {
+    cStatusEl.textContent = copperStatus;
+    cStatusEl.setAttribute('fill', copperColor);
+  }
+  if (cPowerEl) cPowerEl.textContent = copperPowerText;
+  if (cRxEl) cRxEl.setAttribute('stroke', copperColor);
+  if (cWaveEl) {
+    cWaveEl.setAttribute('stroke', copperColor);
+    cWaveEl.setAttribute('class', copperIntegrity < 40 ? 'flow-line-degraded' : 'flow-line');
+  }
+
+  const optStatusEl = document.getElementById('svg-opt-status');
+  const optPowerEl = document.getElementById('svg-opt-power');
+  const optRxEl = document.getElementById('svg-opt-rx');
+  const optStroke = plug48W >= 1000 ? `var(--data-4)` : `var(--data-1)`;
+  if (optStatusEl) {
+    optStatusEl.textContent = `${plug48W.toLocaleString()}W / 48埠`;
+    optStatusEl.setAttribute('fill', optStroke);
+  }
+  if (optPowerEl) optPowerEl.textContent = `單支 ~${rateSpec.plugW}W（${plug48W >= 1000 ? '熱度如煮火鍋' : '需精密溫控'}）`;
+  if (optRxEl) optRxEl.setAttribute('stroke', optStroke);
+
+  const mledStatusEl = document.getElementById('svg-mled-status');
+  const mledPowerEl = document.getElementById('svg-mled-power');
+  const mledFeasibility = distSpec.meters <= 10 ? 96 : (distSpec.meters <= 150 ? 60 : 15);
+  if (mledStatusEl) {
+    mledStatusEl.textContent = distSpec.meters <= 100 ? `~${mled48W}W / 48埠` : `不適用超長距`;
+  }
+  if (mledPowerEl) {
+    mledPowerEl.textContent = distSpec.meters <= 10 ? `單埠 ~${rateSpec.mledW}W（免溫控）` : (distSpec.meters <= 100 ? `主力聚焦機櫃內` : `長距須改用相干雷射`);
+  }
+
+  // Update inspector text & bars
+  const titleEl = document.getElementById('physics-title');
+  const descEl = document.getElementById('physics-desc');
+  const badgeEl = document.getElementById('physics-badge');
+  if (titleEl && descEl && badgeEl) {
+    badgeEl.textContent = `${rateSpec.label} · ${distSpec.label}`;
+    if (appState.simRate === '1.6T' && distSpec.meters >= 2) {
+      titleEl.textContent = `1.6T 遇上銅線物理牆：傳輸距離已縮短至 1 公尺不到`;
+      descEl.textContent = `在 1.6T 速率與 ${distSpec.label} 距離下，傳統銅纜電訊號發生劇烈衰減與功耗暴增（超過 10 pJ/bit）。同時現行 1.6T 可插拔光模組單支耗電高達 ~30W，插滿 48 埠即達 1,440W，唯有將光學引擎推向矽光子與 Micro LED CPO（約 1.6W/埠），才能解開散熱僵局。`;
+    } else if (distSpec.meters >= 100) {
+      titleEl.textContent = `${distSpec.label} 跨機櫃 / 跨中心：光纖全反射成唯一解法`;
+      descEl.textContent = `超過百公尺後銅線完全無法支撐高速傳輸；光纖玻璃纖維利用全反射傳輸光波，抗電磁干擾且即使拉至 60 公里仍無感衰減。長距跨中心（DCI）仍仰賴雷射搭配相干光與 DWDM 技術。`;
+    } else {
+      titleEl.textContent = `${rateSpec.label} · ${distSpec.label}：短距「光銅競合」與節能拐點`;
+      descEl.textContent = `在 ${distSpec.scene} 場景中，傳統銅線在 ${appState.simRate === '1.6T' ? '接近 1 公尺極限邊緣' : '尚具成本優勢'}。若改採 Micro LED CPO 方案，單位傳輸功耗可降至傳統銅纜的 5% 左右，整台 48 埠交換器互連發熱僅約 ${mled48W}W。`;
+    }
+  }
+
+  setMeter('bar-copper', copperIntegrity, copperIntegrity < 40 ? `var(--error)` : `var(--data-3)`);
+  setMeter('bar-fiber', 98, `var(--data-1)`);
+  setMeter('bar-mled', mledFeasibility, `var(--data-2)`);
+}
+
+function setMeter(id, pct, color) {
+  const fill = document.getElementById(id);
+  const label = document.getElementById(id + '-label');
+  if (fill) {
+    fill.style.width = pct + '%';
+    fill.style.backgroundColor = color;
+  }
+  if (label) label.textContent = pct + '%';
+}
+
+function inspectPhysicsNode(kind) {
+  const titleEl = document.getElementById('physics-title');
+  const descEl = document.getElementById('physics-desc');
+  const badgeEl = document.getElementById('physics-badge');
+  if (!titleEl || !descEl || !badgeEl) return;
+
+  if (kind === 'copper') {
+    badgeEl.textContent = `元件解析 · 傳統銅纜 DAC`;
+    titleEl.textContent = `銅纜瓶頸：10 pJ/bit 以上能耗與 < 1 公尺的 1.6T 極限`;
+    descEl.textContent = `銅纜以電訊號傳輸，就像在普通公路上跑超跑，速度越快摩擦生熱越嚴重。到達 1.6T 世代，傳輸距離跌破 1 公尺，唯有透過 Broadcom 等高階 200G/400G SerDes 強化等化補償才能勉強維持極短距應用。`;
+  } else if (kind === 'pluggable') {
+    badgeEl.textContent = `元件解析 · 可插拔光模組`;
+    titleEl.textContent = `現行 800G / 1.6T 光模組：距離優勢但面臨模組散熱壓力`;
+    descEl.textContent = `一支 800G 光模組耗電約 13W、1.6T 高達 30W；插滿 48 埠的交換器發熱量高達 624W 至 1,440W，熱度足以煮火鍋，且傳統雷射晶片極度仰賴精密溫控裝置（TEC）並受限於上游 InP 缺貨。`;
+  } else {
+    badgeEl.textContent = `元件解析 · Micro LED CPO`;
+    titleEl.textContent = `Micro LED CPO：「寬而慢」架構使 1.6T 功耗降至 1.6W`;
+    descEl.textContent = `利用 <50 微米無機結構 Micro LED 陣列搭配 CMOS 驅動電路，放棄單通道極速改用數百通道並行，達成 1–2 pJ/bit 超低能耗，抗高溫且失效率比傳統雷射低 100 倍，專攻機櫃內 Scale-up 短距互連。`;
+  }
+}
+
+// ============================================================
+// CHAPTER 2: MACRO DASHBOARD (CHART.JS) & SERDES EXPLORER
+// ============================================================
+function setDashChartMode(mode) {
+  appState.dashMode = mode;
+  const cBtn = document.getElementById('dash-mode-capex');
+  const gBtn = document.getElementById('dash-mode-gw');
+  const gwBar = document.getElementById('gw-scenario-bar');
+  if (cBtn) cBtn.classList.toggle('active', mode === 'capex');
+  if (gBtn) gBtn.classList.toggle('active', mode === 'gw');
+  if (gwBar) gwBar.style.display = mode === 'gw' ? 'flex' : 'none';
+  renderMacroChart();
+}
+
+function setGwScenario(sc) {
+  appState.gwScenario = sc;
+  ['low', 'mid', 'high'].forEach(function(k) {
+    const el = document.getElementById('gw-' + k);
+    if (el) el.classList.toggle('active', k === sc);
+  });
+  renderMacroChart();
+}
+
+function renderMacroChart() {
+  const canvas = document.getElementById('macro-chart');
+  if (!canvas || typeof Chart === 'undefined') return;
+
+  if (macroChartInstance) {
+    macroChartInstance.destroy();
+  }
+
+  const c1 = cssVar('--data-1');
+  const c2 = cssVar('--data-2');
+  const cCtx = cssVar('--data-context');
+  const cText = cssVar('--on-surface-variant');
+  const cGrid = cssVar('--outline-variant');
+  const captionEl = document.getElementById('macro-chart-caption');
+
+  if (appState.dashMode === 'capex') {
+    if (captionEl) {
+      captionEl.textContent = `資料來源：BofA Global Research、永豐金證券整理（Alphabet + Meta + Amazon 合計資本支出：2026 年 $499B、2027 年 $705B、2028 年 $816B）。`;
+    }
+    macroChartInstance = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: ['2026E', '2027E', '2028E'],
+        datasets: [{
+          label: '三大雲端巨頭合計資本支出（億美元）',
+          data: [499, 705, 816],
+          backgroundColor: [cCtx, c1, c2],
+          borderRadius: 4,
+          barPercentage: 0.55
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: cText, font: { family: 'Geist Mono' } } },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) { return ` 合計資本支出：$${ctx.parsed.y}B`; }
+            }
+          }
+        },
+        scales: {
+          x: { ticks: { color: cText }, grid: { display: false } },
+          y: {
+            beginAtZero: true,
+            max: 950,
+            ticks: { color: cText, callback: function(v) { return '$' + v + 'B'; } },
+            grid: { color: cGrid }
+          }
+        }
+      }
+    });
+  } else {
+    const target2030 = appState.gwScenario === 'low' ? 171 : (appState.gwScenario === 'high' ? 298 : 219);
+    const scLabel = appState.gwScenario === 'low' ? '保守情境 (171 GW)' : (appState.gwScenario === 'high' ? '積極情境 (298 GW)' : '基準情境 (219 GW)');
+    if (captionEl) {
+      captionEl.textContent = `資料來源：McKinsey Data Center Demand Model（全球資料中心運算容量功率需求：2023 年 55 GW → 2030 年 171–298 GW，當前檢視 ${scLabel}）。`;
+    }
+    macroChartInstance = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: ['2023 基準', '2026 推估軌跡', '2030 預測'],
+        datasets: [{
+          label: `全球資料中心功率需求 GW（${scLabel}）`,
+          data: [55, Math.round((55 + target2030) / 2), target2030],
+          borderColor: c1,
+          backgroundColor: cssVar('--data-1-fill'),
+          borderWidth: 3,
+          pointRadius: 6,
+          pointBackgroundColor: c2,
+          fill: true,
+          tension: 0.25
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: cText, font: { family: 'Geist Mono' } } },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) { return ` 功率規模：${ctx.parsed.y} GW`; }
+            }
+          }
+        },
+        scales: {
+          x: { ticks: { color: cText }, grid: { display: false } },
+          y: {
+            beginAtZero: true,
+            max: 320,
+            ticks: { color: cText, callback: function(v) { return v + ' GW'; } },
+            grid: { color: cGrid }
+          }
+        }
+      }
+    });
+  }
+}
+
+const SERDES_DATA = {
+  '400G': {
+    btn: 'serdes-400',
+    badge: `400G 成熟期`,
+    timing: `已大規模導入 CSP`,
+    laneText: `8 條車道 × 50 Gbps/lane = 400G`,
+    engineTitle: `可插拔 400G 光模組`,
+    engineSub: `距離 ASIC 較遠（PCB 長走線）`,
+    enginePower: `銅纜尚具高性價比`,
+    insight: `≤ 400 Gbps 規格已被大型雲端服務商廣泛採用。在此速率下，機櫃內短距仍大量依賴成熟銅纜，光通訊主要負責跨機櫃連線。`,
+    engineX: 368,
+    lineColor: 'var(--data-context)'
+  },
+  '800G': {
+    btn: 'serdes-800',
+    badge: `800G 主流部署期`,
+    timing: `2025–2026 放量主力`,
+    laneText: `8 條車道 × 100 Gbps/lane = 800G`,
+    engineTitle: `可插拔 800G 光模組`,
+    engineSub: `位於面板前緣（PCB 走線）`,
+    enginePower: `單支功耗 ~13W`,
+    insight: `SerDes 就像高速公路車道：單通道 100 Gbps 乘上 8 條車道組成 800G。現階段可插拔 800G 已進入大規模部署，但滿載 48 埠即產生約 624W 熱能。`,
+    engineX: 368,
+    lineColor: 'var(--data-1)'
+  },
+  '1.6T': {
+    btn: 'serdes-1600',
+    badge: `1.6T 成長主軸`,
+    timing: `2026 加速導入`,
+    laneText: `8 條車道 × 200 Gbps/lane = 1.6T`,
+    engineTitle: `1.6T 光模組 / NPO`,
+    engineSub: `200G/lane 迫使電走線縮短`,
+    enginePower: `可插拔功耗 ~30W`,
+    insight: `邁向 200G/lane × 8 通道形成 1.6T，銅纜距離跌破 1 公尺且可插拔光模組功耗跳升至 ~30W，推動光學引擎一步步向交換晶片靠近，考驗 InP 雷射與封測良率。`,
+    engineX: 300,
+    lineColor: 'var(--data-3)'
+  },
+  'CPO': {
+    btn: 'serdes-cpo',
+    badge: `3.2T / CPO 封裝革命`,
+    timing: `2028 年後加速滲透`,
+    laneText: `共封裝極短距直連（免長距離銅線）`,
+    engineTitle: `CPO 共封裝光學引擎`,
+    engineSub: `與 Switch ASIC 同封裝基板`,
+    enginePower: `Micro LED 可降至 ~1.6W`,
+    insight: `TrendForce 預估 CPO 將自 2028 年後加速滲透：光學引擎直接「住進」晶片封裝旁，大幅消除 PCB 電訊號損耗，為 3.2T 世代與萬卡級 AI 叢集鋪路。`,
+    engineX: 162,
+    lineColor: 'var(--data-2)'
+  }
+};
+
+function setSerdesGen(gen) {
+  appState.serdesGen = gen;
+  ['serdes-400', 'serdes-800', 'serdes-1600', 'serdes-cpo'].forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active');
+  });
+  const d = SERDES_DATA[gen];
+  if (!d) return;
+  const activeBtn = document.getElementById(d.btn);
+  if (activeBtn) activeBtn.classList.add('active');
+
+  const laneText = document.getElementById('serdes-lane-text');
+  const engTitle = document.getElementById('serdes-engine-title');
+  const engSub = document.getElementById('serdes-engine-sub');
+  const engPower = document.getElementById('serdes-engine-power');
+  const badge = document.getElementById('serdes-badge');
+  const timing = document.getElementById('serdes-timing');
+  const insight = document.getElementById('serdes-insight-text');
+
+  if (laneText) laneText.textContent = d.laneText;
+  if (engTitle) engTitle.textContent = d.engineTitle;
+  if (engSub) engSub.textContent = d.engineSub;
+  if (engPower) engPower.textContent = d.enginePower;
+  if (badge) badge.textContent = d.badge;
+  if (timing) timing.textContent = d.timing;
+  if (insight) insight.textContent = d.insight;
+
+  // Move optical engine box closer to ASIC in SVG
+  const offset = d.engineX - 368;
+  const engGroup = document.getElementById('serdes-engine-box');
+  if (engGroup) {
+    engGroup.setAttribute('transform', `translate(${offset}, 0)`);
+  }
+  const lanesGroup = document.getElementById('serdes-lanes-group');
+  if (lanesGroup) {
+    const lines = lanesGroup.querySelectorAll('line');
+    lines.forEach(function(line) {
+      line.setAttribute('x2', String(d.engineX));
+      line.setAttribute('stroke', d.lineColor);
+    });
+  }
+}
+
+// ============================================================
+// CHAPTER 3: ARCHITECTURE VIEW & TIER SELECTOR
+// ============================================================
+function setArchView(view) {
+  appState.archView = view;
+  const bSource = document.getElementById('arch-view-source');
+  const bTier = document.getElementById('arch-view-tier');
+  const pSource = document.getElementById('arch-panel-source');
+  const pTier = document.getElementById('arch-panel-tier');
+  if (bSource) bSource.classList.toggle('active', view === 'source');
+  if (bTier) bTier.classList.toggle('active', view === 'tier');
+  if (pSource) pSource.style.display = view === 'source' ? 'grid' : 'none';
+  if (pTier) pTier.style.display = view === 'tier' ? 'grid' : 'none';
+}
+
+const TIER_INFO = {
+  scaleup: {
+    badge: `層級 1 · 路線激戰區`,
+    chipClass: `status-chip amber`,
+    title: `Scale-up 機櫃內：光銅並行，依晶片商業模式分道揚鑣`,
+    desc: `Broadcom 服務大型客製化 ASIC 客戶，在極短距機櫃內善用 200G/400G SerDes 搭配 DAC 銅纜，追求極致性價比；NVIDIA 面對公版通用 GPU 龐大密度需求，選擇砸 40 億美元綁定 Lumentum 與 Coherent，於 ISSCC 2026 發表 3D 堆疊 DWDM 矽光子 CPO 方案。`,
+    takeaway: `銅纜在 Scale-up 守住特定 ASIC 版圖，並不會侵蝕光模組在 Scale-out 與 Scale-across 的龐大基本盤；在 AI 算力大餅急速擴張下，光與銅正同步受惠。`
+  },
+  scaleout: {
+    badge: `層級 2 · 光模組絕對剛需`,
+    chipClass: `status-chip cyan`,
+    title: `Scale-out 跨機櫃：萬卡叢集引爆 800G 與 1.6T 光模組需求`,
+    desc: `一旦跨出單一機櫃，進入連接數萬顆 GPU 的乙太網或 InfiniBand 網路層，銅線因長度與衰減完全出局。包含 Google 的 OCS（全光電路交換機）架構在內，核心皆需大量依賴高速光收發模組與光被動連接元件。`,
+    takeaway: `這是光通訊廠短期業績能見度最高的戰場：800G 放量加上 1.6T 導入，帶動上游 InP 磷化銦材料持續緊缺，訂單動能明確。`
+  },
+  scaleacross: {
+    badge: `層級 3 · 跨資料中心 DCI`,
+    chipClass: `status-chip`,
+    title: `Scale-across / DCI：分散式算力中心全賴相干光長距傳輸`,
+    desc: `單一園區電力供給有限，大型雲端業者必須串聯不同地理位置的資料中心共同訓練大型模型。相干光傳輸（Coherent Optics）結合 DWDM 多波長技術，是唯一能跨數十至數百公里維持極低延遲與海量吞吐的骨幹技術。`,
+    takeaway: `隨著全球資料中心功率規模邁向 219 GW，跨區算力調度只會更頻繁，長距高速光通訊設備具備結構性長線護城河。`
+  }
+};
+
+function selectTierDetail(tier) {
+  appState.tierSelected = tier;
+  ['scaleup', 'scaleout', 'scaleacross'].forEach(function(t) {
+    const box = document.getElementById('tier-box-' + t);
+    if (box) {
+      box.setAttribute('fill', t === tier ? 'var(--surface-container)' : 'var(--surface-container-low)');
+      box.setAttribute('stroke-width', t === tier ? '2.2' : '1.2');
+    }
+  });
+  const info = TIER_INFO[tier];
+  if (!info) return;
+  const badge = document.getElementById('tier-badge');
+  const title = document.getElementById('tier-title');
+  const desc = document.getElementById('tier-desc');
+  const takeaway = document.getElementById('tier-takeaway');
+  if (badge) {
+    badge.textContent = info.badge;
+    badge.className = info.chipClass;
+  }
+  if (title) title.textContent = info.title;
+  if (desc) desc.textContent = info.desc;
+  if (takeaway) takeaway.textContent = info.takeaway;
+}
+
+// ============================================================
+// CHAPTER 4: INTERACTIVE CALCULATOR & STATEFUL TRACKER
+// ============================================================
+function syncSwitchesFromSlider(val) {
+  const n = Math.min(256, Math.max(1, parseInt(val, 10) || 1));
+  const numEl = document.getElementById('calc-switches-num');
+  if (numEl) numEl.value = n;
+  updateCalculator();
+}
+function syncSwitchesFromNumber(val) {
+  const n = Math.min(256, Math.max(1, parseInt(val, 10) || 1));
+  const sEl = document.getElementById('calc-switches-slider');
+  if (sEl) sEl.value = n;
+  updateCalculator();
+}
+function syncPueFromSlider(val) {
+  const p = Math.min(1.6, Math.max(1.1, parseFloat(val) || 1.25));
+  const numEl = document.getElementById('calc-pue-num');
+  if (numEl) numEl.value = p.toFixed(2);
+  updateCalculator();
+}
+function syncPueFromNumber(val) {
+  const p = Math.min(1.6, Math.max(1.1, parseFloat(val) || 1.25));
+  const sEl = document.getElementById('calc-pue-slider');
+  if (sEl) sEl.value = p.toFixed(2);
+  updateCalculator();
+}
+
+function loadCalcPreset(preset) {
+  const swSlider = document.getElementById('calc-switches-slider');
+  const swNum = document.getElementById('calc-switches-num');
+  const ports = document.getElementById('calc-ports');
+  const speed = document.getElementById('calc-speed');
+  const nameInput = document.getElementById('calc-scenario-name');
+
+  if (preset === 'small') {
+    if (swSlider) swSlider.value = 4;
+    if (swNum) swNum.value = 4;
+    if (ports) ports.value = '48';
+    if (speed) speed.value = '800G';
+    if (nameInput) nameInput.value = `小型推論機櫃 (4台·800G)`;
+  } else if (preset === 'medium') {
+    if (swSlider) swSlider.value = 32;
+    if (swNum) swNum.value = 32;
+    if (ports) ports.value = '48';
+    if (speed) speed.value = '1.6T';
+    if (nameInput) nameInput.value = `大型訓練叢集 (32台·1.6T)`;
+  } else {
+    if (swSlider) swSlider.value = 128;
+    if (swNum) swNum.value = 128;
+    if (ports) ports.value = '64';
+    if (speed) speed.value = '1.6T';
+    if (nameInput) nameInput.value = `超大規模 AI 工廠 (128台·1.6T)`;
+  }
+  updateCalculator();
+}
+
+function getCurrentCalcMetrics() {
+  const sw = Math.min(256, Math.max(1, parseInt((document.getElementById('calc-switches-num') || {}).value, 10) || 32));
+  const portsPerSw = parseInt((document.getElementById('calc-ports') || {}).value, 10) || 48;
+  const speed = (document.getElementById('calc-speed') || {}).value || '1.6T';
+  const pue = Math.min(1.6, Math.max(1.1, parseFloat((document.getElementById('calc-pue-num') || {}).value) || 1.25));
+  const elecRate = Math.max(1.0, parseFloat((document.getElementById('calc-elec-rate') || {}).value) || 4.2);
+
+  const totalPorts = sw * portsPerSw;
+  const portGbps = speed === '1.6T' ? 1.6 : 0.8;
+  const totalTbps = totalPorts * portGbps;
+
+  // Source-grounded per-port power:
+  // 800G: Pluggable ~13W, Laser CPO ~2.5W (MLED is 32% of laser -> 0.8W), MLED ~0.8W (5% of copper -> copper ~16W)
+  // 1.6T: Pluggable ~30W, Laser CPO ~5.0W (MLED is 32% of laser -> 1.6W), MLED ~1.6W (5% of copper -> copper ~32W / >10 pJ/bit)
+  const perPort = speed === '1.6T'
+    ? { copper: 32.0, pluggable: 30.0, laserCpo: 5.0, mledCpo: 1.6 }
+    : { copper: 16.0, pluggable: 13.0, laserCpo: 2.5, mledCpo: 0.8 };
+
+  const copperKw = (totalPorts * perPort.copper * pue) / 1000;
+  const pluggableKw = (totalPorts * perPort.pluggable * pue) / 1000;
+  const laserCpoKw = (totalPorts * perPort.laserCpo * pue) / 1000;
+  const mledKw = (totalPorts * perPort.mledCpo * pue) / 1000;
+
+  const pluggableSwitchW = Math.round(portsPerSw * perPort.pluggable);
+  const mledSwitchW = (portsPerSw * perPort.mledCpo).toFixed(1);
+
+  const savedKw = pluggableKw - mledKw;
+  const savedPct = ((savedKw / pluggableKw) * 100).toFixed(1);
+  const annualSavedKwh = savedKw * 24 * 365;
+  const annualSavedNtdWan = (annualSavedKwh * elecRate) / 10000;
+
+  return {
+    sw,
+    portsPerSw,
+    speed,
+    pue,
+    elecRate,
+    totalPorts,
+    totalTbps,
+    copperKw,
+    pluggableKw,
+    laserCpoKw,
+    mledKw,
+    pluggableSwitchW,
+    mledSwitchW,
+    savedPct,
+    annualSavedKwh,
+    annualSavedNtdWan
+  };
+}
+
+function updateCalculator() {
+  const m = getCurrentCalcMetrics();
+
+  const elPorts = document.getElementById('out-total-ports');
+  const elBw = document.getElementById('out-total-bw');
+  const elPlugKw = document.getElementById('out-pluggable-kw');
+  const elPlugSw = document.getElementById('out-pluggable-switch');
+  const elMledKw = document.getElementById('out-mled-kw');
+  const elMledSav = document.getElementById('out-mled-saving');
+  const elNtd = document.getElementById('out-annual-ntd');
+  const elKwh = document.getElementById('out-annual-kwh');
+  const elTherm = document.getElementById('calc-thermal-note');
+
+  if (elPorts) elPorts.textContent = `${m.totalPorts.toLocaleString()} 埠`;
+  if (elBw) elBw.textContent = `總吞吐頻寬 ${m.totalTbps.toLocaleString(undefined, { maximumFractionDigits: 1 })} Tbps`;
+  if (elPlugKw) elPlugKw.textContent = `${m.pluggableKw.toFixed(1)} kW`;
+  if (elPlugSw) elPlugSw.textContent = `單台交換器互連發熱 ${m.pluggableSwitchW.toLocaleString()} W`;
+  if (elMledKw) elMledKw.textContent = `${m.mledKw.toFixed(1)} kW`;
+  if (elMledSav) elMledSav.textContent = `較可插拔光模組省電 ${m.savedPct}%`;
+  if (elNtd) elNtd.textContent = `NT$ ${m.annualSavedNtdWan.toFixed(1)} 萬`;
+  if (elKwh) elKwh.textContent = `年省 ${(m.annualSavedKwh / 10000).toFixed(1)} 萬度電（24/7 運轉）`;
+  if (elTherm) {
+    elTherm.textContent = `目前配置單台插滿 ${m.portsPerSw} 個 ${m.speed} 可插拔光模組，發熱量達 ${m.pluggableSwitchW.toLocaleString()}W（高密度熱源如電磁爐煮火鍋）；切換至 Micro LED CPO 後，單台互連發熱僅 ${m.mledSwitchW}W，整座叢集互連電力由 ${m.pluggableKw.toFixed(1)} kW 驟降至 ${m.mledKw.toFixed(1)} kW。`;
+  }
+
+  renderCalcChart(m);
+}
+
+function renderCalcChart(m) {
+  const canvas = document.getElementById('calc-chart');
+  if (!canvas || typeof Chart === 'undefined') return;
+
+  const c1 = cssVar('--data-1');
+  const c2 = cssVar('--data-2');
+  const c3 = cssVar('--data-3');
+  const c4 = cssVar('--data-4');
+  const cText = cssVar('--on-surface-variant');
+  const cGrid = cssVar('--outline-variant');
+
+  const vals = [
+    Number(m.copperKw.toFixed(2)),
+    Number(m.pluggableKw.toFixed(2)),
+    Number(m.laserCpoKw.toFixed(2)),
+    Number(m.mledKw.toFixed(2))
+  ];
+
+  if (calcChartInstance) {
+    calcChartInstance.data.datasets[0].data = vals;
+    calcChartInstance.update();
+    return;
+  }
+
+  calcChartInstance = new Chart(canvas, {
+    type: 'bar',
+    data: {
+      labels: ['傳統銅纜 (>10 pJ/bit)', '現行可插拔光模組', '傳統雷射 CPO', 'Micro LED CPO'],
+      datasets: [{
+        label: '含 PUE 總電力負載 (kW)',
+        data: vals,
+        backgroundColor: [c3, c4, c1, c2],
+        borderRadius: 4,
+        barThickness: 26
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(ctx) { return ` 總耗電：${ctx.parsed.x} kW`; }
+          }
+        }
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          ticks: { color: cText, callback: function(v) { return v + ' kW'; } },
+          grid: { color: cGrid }
+        },
+        y: {
+          ticks: { color: cText, font: { size: 12 } },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+}
+
+async function saveCurrentScenario() {
+  const m = getCurrentCalcMetrics();
+  const nameInput = document.getElementById('calc-scenario-name');
+  const rawName = nameInput ? nameInput.value.trim() : '';
+  const name = rawName || `${m.sw} 台 ${m.speed} 叢集`;
+
+  const entry = {
+    id: 'sc-' + Date.now(),
+    name: name,
+    sw: m.sw,
+    portsPerSw: m.portsPerSw,
+    speed: m.speed,
+    pue: m.pue,
+    pluggableKw: Number(m.pluggableKw.toFixed(1)),
+    mledKw: Number(m.mledKw.toFixed(1)),
+    annualSavedNtdWan: Number(m.annualSavedNtdWan.toFixed(1))
+  };
+
+  appState.savedScenarios.unshift(entry);
+  if (appState.savedScenarios.length > 20) {
+    appState.savedScenarios = appState.savedScenarios.slice(0, 20);
+  }
+  renderSavedScenarios();
+  await persistAppState();
+
+  const fb = document.getElementById('calc-feedback');
+  if (fb) {
+    fb.className = 'inline-feedback';
+    fb.textContent = `已儲存情境「${name}」並寫入工作階段保存紀錄。`;
+  }
+}
+
+async function deleteScenario(id) {
+  appState.savedScenarios = appState.savedScenarios.filter(function(item) { return item.id !== id; });
+  renderSavedScenarios();
+  await persistAppState();
+}
+
+async function handleResetScenarios(btn) {
+  if (!btn) return;
+  if (appState.savedScenarios.length === 0) {
+    const fb = document.getElementById('calc-feedback');
+    if (fb) {
+      fb.className = 'inline-feedback error';
+      fb.textContent = `目前沒有可清空的情境紀錄。`;
+    }
+    return;
+  }
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `再次點擊確認清空`;
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = `清空紀錄`;
+  appState.savedScenarios = [];
+  renderSavedScenarios();
+  await persistAppState();
+
+  const fb = document.getElementById('calc-feedback');
+  if (fb) {
+    fb.className = 'inline-feedback';
+    fb.textContent = `已清空所有已儲存情境。`;
+  }
+}
+
+function renderSavedScenarios() {
+  const emptyEl = document.getElementById('scenario-empty-state');
+  const wrapEl = document.getElementById('scenario-table-wrap');
+  const tbody = document.getElementById('scenario-tbody');
+  const countLabel = document.getElementById('scenario-count-label');
+
+  const count = appState.savedScenarios.length;
+  if (countLabel) countLabel.textContent = `目前共 ${count} 筆情境`;
+
+  if (count === 0) {
+    if (emptyEl) emptyEl.style.display = 'block';
+    if (wrapEl) wrapEl.style.display = 'none';
+    return;
+  }
+
+  if (emptyEl) emptyEl.style.display = 'none';
+  if (wrapEl) wrapEl.style.display = 'block';
+  if (!tbody) return;
+
+  tbody.innerHTML = appState.savedScenarios.map(function(s) {
+    return `
+      <tr>
+        <td><strong>${escapeHtml(s.name)}</strong><div class="data-label">PUE ${s.pue}</div></td>
+        <td class="num">${s.sw} × ${s.portsPerSw}</td>
+        <td><span class="status-chip cyan">${escapeHtml(s.speed)}</span></td>
+        <td class="num">${s.pluggableKw} kW</td>
+        <td class="num" style="color:var(--tertiary);">${s.mledKw} kW</td>
+        <td class="num" style="color:var(--primary);">NT$ ${s.annualSavedNtdWan} 萬</td>
+        <td class="num">
+          <button type="button" class="btn" style="min-height:36px; padding:4px 10px;" onclick="deleteScenario('${escapeHtml(s.id)}')">刪除</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function exportScenariosCsv() {
+  const fb = document.getElementById('calc-feedback');
+  if (appState.savedScenarios.length === 0) {
+    if (fb) {
+      fb.className = 'inline-feedback error';
+      fb.textContent = `請先至少儲存一筆情境，再匯出 CSV 報表。`;
+    }
+    return;
+  }
+
+  const header = `情境名稱,交換器台數,每台埠數,傳輸規格,PUE,可插拔光模組功耗(kW),Micro LED CPO功耗(kW),年省電費(新台幣萬元)`;
+  const rows = appState.savedScenarios.map(function(s) {
+    return `"${s.name.replace(/"/g, '""')}",${s.sw},${s.portsPerSw},${s.speed},${s.pue},${s.pluggableKw},${s.mledKw},${s.annualSavedNtdWan}`;
+  });
+  const csvContent = '\uFEFF' + [header].concat(rows).join('\n');
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({
+      content: csvContent,
+      contentType: 'text/csv',
+      encoding: 'UTF-8',
+      filename: 'ai-interconnect-scenarios.csv'
+    });
+    if (fb) {
+      fb.className = 'inline-feedback';
+      fb.textContent = `已匯出 ${appState.savedScenarios.length} 筆模擬情境 CSV。`;
+    }
+  }
+}
+
+// ============================================================
+// CHAPTER 5: SUPPLY CHAIN EXPLORER & DUE DILIGENCE CHECKLIST
+// ============================================================
+const SUPPLY_CHAIN_DATA = [
+  {
+    id: 'switch',
+    cat: 'optics',
+    stage: `交換器 / 網路 ASIC`,
+    tw: `智邦 (2345)`,
+    us: `Arista (ANET)、Broadcom (AVGO)、Cisco (CSCO)`,
+    logic: `受惠 AI 後端網路擴建，推動 800G 與 1.6T 高速交換器與客製化網路 ASIC 升級。`,
+    badge: `傳統光通訊環節 01`
+  },
+  {
+    id: 'dsp',
+    cat: 'optics',
+    stage: `高速介面 / ASIC 設計`,
+    tw: `創意 (3443)、世芯-KY (3661)`,
+    us: `Marvell (MRVL)、Credo (CRDO)、Broadcom (AVGO)`,
+    logic: `PAM4 DSP、200G/400G 高速 SerDes 與客製化網路運算晶片需求全面提升。`,
+    badge: `傳統光通訊環節 02`
+  },
+  {
+    id: 'laser',
+    cat: 'optics',
+    stage: `雷射 / InP / 矽光晶片`,
+    tw: `聯亞 (3081)、IET-KY (4971)`,
+    us: `Lumentum (LITE)、Coherent (COHR)、Broadcom (AVGO)`,
+    logic: `200G/lane 推進帶動 EML、CW Laser、磷化銦（InP）磊晶與矽光光源需求，輝達已重金綁定 LITE 與 COHR。`,
+    badge: `傳統光通訊環節 03`
+  },
+  {
+    id: 'passive',
+    cat: 'optics',
+    stage: `光被動元件 / 連接`,
+    tw: `上詮 (3363)、波若威 (3163)、光聖 (6442)`,
+    us: `Corning (GLW)、Amphenol (APH)`,
+    logic: `光纖陣列單元（FAU）、高密度光纖連接器與機櫃內部高密度佈線需求大幅提高。`,
+    badge: `傳統光通訊環節 04`
+  },
+  {
+    id: 'module',
+    cat: 'optics',
+    stage: `光模組 / 光收發器`,
+    tw: `眾達-KY (4977)、華星光 (4979)、光環 (3234)、聯鈞`,
+    us: `Coherent (COHR)、Lumentum (LITE)、AAOI`,
+    logic: `800G 規模放量與 1.6T 導入，在 Scale-out 與 Scale-across 領域直接受惠高速收發模組換代。`,
+    badge: `傳統光通訊環節 05`
+  },
+  {
+    id: 'osat',
+    cat: 'optics',
+    stage: `製造 / 封裝 / 測試`,
+    tw: `訊芯-KY (6451)、旺矽 (6223)`,
+    us: `Fabrinet (FN)、VIAVI (VIAV)`,
+    logic: `CPO 時代對精密耦光對準、量產組裝、高速測試介面與良率控制的技術門檻愈趨關鍵。`,
+    badge: `傳統光通訊環節 06`
+  },
+  {
+    id: 'auo',
+    cat: 'microled',
+    stage: `台灣光電聯盟：友達體系`,
+    tw: `友達 (AUO) + 富采 (Ennostar) + 鼎元 (Tyntek)`,
+    us: `對標微軟 MOSAIC / Avicena LightBundle™`,
+    logic: `整合富采 Micro LED 光源資源與鼎元光接收器技術，憑藉面板大廠光學設計與量產經驗進軍短距光互連。`,
+    badge: `台灣光電 Micro LED 聯盟`
+  },
+  {
+    id: 'innolux',
+    cat: 'microled',
+    stage: `台灣光電聯盟：群創體系`,
+    tw: `群創 (Innolux) + 先發電光 (best Epitaxy)`,
+    us: `對標 Credo (收購 Hyperlume)`,
+    logic: `透過先發電光的磊晶整合優勢取得 Micro LED 資源，結合顯示器產線與 CMOS 製程建立垂直整合門檻。`,
+    badge: `台灣光電 Micro LED 聯盟`
+  },
+  {
+    id: 'playnitride',
+    cat: 'microled',
+    stage: `台灣光電聯盟：錼創體系`,
+    tw: `錼創-KY (PlayNitride) + 光循 (Brillink)`,
+    us: `對標全球 <50μm Micro LED CPO 先鋒`,
+    logic: `在極微小化晶片（<50 微米）與巨量轉移技術具備深厚基礎，已與光循展開光互連合作布局。`,
+    badge: `台灣光電 Micro LED 聯盟`
+  }
+];
+
+function selectSupplyNode(id) {
+  const item = SUPPLY_CHAIN_DATA.find(function(d) { return d.id === id; });
+  if (!item) return;
+
+  SUPPLY_CHAIN_DATA.forEach(function(d) {
+    const rect = document.getElementById('sc-node-' + d.id);
+    if (rect) {
+      const isSelected = d.id === id;
+      rect.setAttribute('stroke-width', isSelected ? '2.4' : '1.2');
+      rect.setAttribute('stroke', isSelected ? 'var(--primary)' : (d.cat === 'microled' ? 'var(--data-2)' : 'var(--outline)'));
+    }
+  });
+
+  const badge = document.getElementById('sc-spot-badge');
+  const tickers = document.getElementById('sc-spot-tickers');
+  const title = document.getElementById('sc-spot-title');
+  const desc = document.getElementById('sc-spot-desc');
+  if (badge) badge.textContent = item.badge;
+  if (tickers) tickers.textContent = `台股：${item.tw} ｜ 美股/國際：${item.us}`;
+  if (title) title.textContent = item.stage;
+  if (desc) desc.textContent = item.logic;
+}
+
+function filterSupplyChain(cat) {
+  appState.scFilter = cat;
+  ['all', 'optics', 'microled'].forEach(function(k) {
+    const btn = document.getElementById('sc-filter-' + k);
+    if (btn) btn.classList.toggle('active', k === cat);
+  });
+  renderSupplyTable();
+}
+
+function renderSupplyTable() {
+  const tbody = document.getElementById('sc-table-body');
+  if (!tbody) return;
+  const rows = SUPPLY_CHAIN_DATA.filter(function(item) {
+    return appState.scFilter === 'all' || item.cat === appState.scFilter;
+  });
+
+  tbody.innerHTML = rows.map(function(item) {
+    const chipClass = item.cat === 'microled' ? 'status-chip' : 'status-chip cyan';
+    return `
+      <tr onclick="selectSupplyNode('${escapeHtml(item.id)}')" style="cursor:pointer;">
+        <td><span class="${chipClass}" style="margin-bottom:4px;">${escapeHtml(item.badge)}</span><div><strong>${escapeHtml(item.stage)}</strong></div></td>
+        <td>${escapeHtml(item.tw)}</td>
+        <td style="color:var(--on-surface-variant);">${escapeHtml(item.us)}</td>
+        <td style="color:var(--on-surface-variant);">${escapeHtml(item.logic)}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function toggleChecklistItem(idx, checked) {
+  appState.checklist[idx] = Boolean(checked);
+  renderChecklistProgress();
+  await persistAppState();
+}
+
+function renderChecklistProgress() {
+  const doneCount = appState.checklist.filter(Boolean).length;
+  const chip = document.getElementById('dd-progress-chip');
+  if (chip) {
+    chip.textContent = `完成 ${doneCount} / 4`;
+  }
+  for (let i = 0; i < 4; i++) {
+    const cb = document.getElementById('dd-check-' + (i + 1));
+    if (cb) cb.checked = Boolean(appState.checklist[i]);
+  }
+}
+
+// ============================================================
+// PERSISTENCE SHIM INTEGRATION & LIFECYCLE
+// ============================================================
+async function persistAppState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState({
+        savedScenarios: appState.savedScenarios,
+        checklist: appState.checklist
+      });
+    }
+  } catch (err) {
+    // Graceful fallback if shim unavailable
+  }
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function initScrollReveals() {
+  const sections = document.querySelectorAll('.reveal-section');
+  if (typeof IntersectionObserver === 'undefined') {
+    sections.forEach(function(s) { s.classList.add('is-visible'); });
+    return;
+  }
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  sections.forEach(function(s) { observer.observe(s); });
+}
+
+async function initApp() {
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        if (Array.isArray(saved.savedScenarios)) {
+          appState.savedScenarios = saved.savedScenarios;
+        }
+        if (Array.isArray(saved.checklist) && saved.checklist.length === 4) {
+          appState.checklist = saved.checklist;
+        }
+      }
+    }
+  } catch (err) {
+    // Continue with defaults
+  }
+
+  renderPhysicsSim();
+  renderMacroChart();
+  setSerdesGen('800G');
+  selectTierDetail('scaleup');
+  updateCalculator();
+  renderSavedScenarios();
+  renderSupplyTable();
+  selectSupplyNode('switch');
+  renderChecklistProgress();
+  initScrollReveals();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

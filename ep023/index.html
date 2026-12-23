@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>跨年免稅贈與與雙保單傳承指南｜2,352 萬合法移轉架構解析</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Charter Core Palette */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Derived token mixes (no inline colors in rules) */
+      --title-brass: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-lede: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --title-border: color-mix(in srgb, var(--outline) 40%, var(--primary));
+      --secondary-tint: color-mix(in srgb, var(--secondary) 11%, var(--surface-container-low));
+      --tertiary-tint: color-mix(in srgb, var(--tertiary) 11%, var(--surface-container-low));
+      --error-tint: color-mix(in srgb, var(--error) 10%, var(--surface-container-low));
+      --navy-tint: color-mix(in srgb, var(--primary) 7%, var(--surface-container-low));
+      --slate-tint: color-mix(in srgb, var(--data-4) 14%, var(--surface-container-low));
+
+      /* Fonts (CJK listed first per design_foundation.md) */
+      --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'IBM Plex Mono', monospace;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --navy-rule: 1px solid var(--primary);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Shared Semantic & Focus */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus Rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title Band (Charter Treatment 1 & 2) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: var(--brass-thick);
+    }
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--title-brass);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-primary);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+    .title-band .lede {
+      font-size: clamp(1rem, 0.95rem + 0.35vw, 1.1875rem);
+      line-height: 1.65;
+      max-width: 65ch;
+      margin: 0;
+      color: var(--title-lede);
+    }
+    .anchor-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--title-border);
+      margin-top: var(--space-sm);
+    }
+    .anchor-link {
+      color: var(--on-primary);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--title-border);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .anchor-link:hover {
+      background: color-mix(in srgb, var(--on-primary) 12%, var(--primary));
+      border-color: var(--outline);
+    }
+    .anchor-link:focus-visible {
+      outline: 3px solid var(--title-brass);
+      outline-offset: 2px;
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Statement Figure Row (Charter Treatment 3 & 4) */
+    .figure-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      line-height: 1.45;
+    }
+    .figure-delta.positive {
+      color: var(--secondary);
+    }
+
+    /* Section Headings (Charter Treatment 5) */
+    .report-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      letter-spacing: 0.04em;
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Narrative Prose + Asymmetric Split */
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+    .prose strong {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asymmetric-split-balanced {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Panels & Callouts */
+    .leaf-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .cream-note {
+      background: var(--surface-container);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .cream-note-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin: 0;
+    }
+
+    /* Squared Charter Tags */
+    .charter-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      line-height: 1.2;
+    }
+    .charter-tag.positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--secondary-tint);
+    }
+
+    /* Buttons (Charter: 2px corners, no shadows) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn-primary, .btn-secondary, .step-btn, .tab-btn {
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: var(--navy-rule);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--error);
+      border: 1px solid var(--error);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-tint);
+    }
+    .btn-danger-outline[data-armed="true"] {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .step-btn, .tab-btn {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline);
+      text-align: left;
+    }
+    .step-btn:hover, .tab-btn:hover {
+      background: var(--surface-container);
+    }
+    .step-btn.active, .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Form Controls */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field label, .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    input[type="number"], input[type="text"], select {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="number"]:focus, input[type="text"]:focus, select:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Checkbox Elder Cards */
+    .elder-toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .elder-check {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .elder-check:hover {
+      background: var(--surface-container);
+    }
+    .elder-check.selected {
+      background: var(--primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .elder-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    /* Interactive SVG Styling (100% token driven) */
+    .svg-stage {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .svg-frame {
+      width: 100%;
+      overflow: hidden;
+      border: var(--hairline);
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    svg.diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* SVG Element Classes */
+    .svg-bg-paper { fill: var(--background); }
+    .svg-card-leaf { fill: var(--surface-container-low); stroke: var(--outline-variant); stroke-width: 1.5; }
+    .svg-card-cream { fill: var(--surface-container); stroke: var(--outline); stroke-width: 1.5; }
+    .svg-card-navy { fill: var(--primary); stroke: var(--outline); stroke-width: 2; }
+    .svg-card-green { fill: var(--secondary-tint); stroke: var(--secondary); stroke-width: 1.5; }
+    .svg-card-brass { fill: var(--tertiary-tint); stroke: var(--outline); stroke-width: 1.5; }
+    .svg-rule-brass { stroke: var(--outline); stroke-width: 2; }
+    .svg-rule-hair { stroke: var(--outline-variant); stroke-width: 1; }
+    .svg-cutoff-line { stroke: var(--error); stroke-width: 2; stroke-dasharray: 6 4; }
+    .svg-bar-track { fill: var(--surface-container); stroke: var(--outline-variant); stroke-width: 1; }
+    .svg-bar-y1 { fill: var(--data-1); transition: height var(--dur-long) var(--ease-out), y var(--dur-long) var(--ease-out), width var(--dur-long) var(--ease-out); }
+    .svg-bar-y2 { fill: var(--data-2); transition: height var(--dur-long) var(--ease-out), y var(--dur-long) var(--ease-out), width var(--dur-long) var(--ease-out); }
+    .svg-bar-wed { fill: var(--data-3); transition: height var(--dur-long) var(--ease-out), y var(--dur-long) var(--ease-out), width var(--dur-long) var(--ease-out); }
+    .svg-bar-slate { fill: var(--data-4); transition: width var(--dur-long) var(--ease-out); }
+
+    .svg-text-dark { fill: var(--on-surface); font-family: var(--font-body); }
+    .svg-text-muted { fill: var(--on-surface-variant); font-family: var(--font-body); }
+    .svg-text-cream { fill: var(--on-primary); font-family: var(--font-body); }
+    .svg-text-brass { fill: var(--tertiary); font-family: var(--font-body); }
+    .svg-text-green { fill: var(--secondary); font-family: var(--font-body); }
+    .svg-text-error { fill: var(--error); font-family: var(--font-body); }
+    .svg-num { font-family: var(--font-headline); font-variant-numeric: tabular-nums; }
+    .svg-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* Interactive SVG Nodes */
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .svg-node:hover .node-box {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .svg-node.is-inactive {
+      opacity: 0.36;
+    }
+    .svg-node.is-focused .node-box {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+      fill: var(--primary-container);
+    }
+    .svg-flow {
+      fill: none;
+      stroke: var(--outline);
+      stroke-width: 2.5;
+      transition: opacity var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .svg-flow.active {
+      stroke: var(--primary);
+      stroke-dasharray: 8 6;
+      animation: flowDash 1.4s linear infinite;
+    }
+    .svg-flow.marriage {
+      stroke: var(--secondary);
+    }
+    .svg-flow.inactive {
+      stroke: var(--outline-variant);
+      opacity: 0.35;
+      animation: none;
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -28; }
+    }
+
+    /* Tables (Charter: no vertical lines, header band, hairline rows, brass total rule) */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.charter-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    table.charter-table thead th.num,
+    table.charter-table tbody td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+    table.charter-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+    table.charter-table tbody tr {
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.charter-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    table.charter-table tbody tr.is-highlight {
+      background: var(--primary-container);
+      font-weight: 600;
+    }
+    table.charter-table tfoot td {
+      padding: var(--space-md);
+      border-top: var(--brass-rule);
+      font-weight: 700;
+      background: var(--surface-container-low);
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      min-height: 340px;
+      width: 100%;
+    }
+
+    /* Checklist & Tracker */
+    .checklist {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container);
+    }
+    .check-item.done {
+      background: var(--secondary-tint);
+      border-color: var(--secondary);
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Status Pill */
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border-left: 3px solid var(--secondary);
+      background: var(--secondary-tint);
+      color: var(--on-surface);
+    }
+    .status-banner.warn {
+      border-left-color: var(--tertiary);
+      background: var(--tertiary-tint);
+    }
+    .status-banner.err {
+      border-left-color: var(--error);
+      background: var(--error-tint);
+    }
+
+    /* Container Query Adaptation */
+    .card-wrapper { container-type: inline-size; }
+    .card-inner-grid {
+      display: grid;
+      gap: var(--space-md);
+      grid-template-columns: 1fr;
+    }
+    @container (min-width: 520px) {
+      .card-inner-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Scroll Reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+      .page-grid { padding: var(--space-lg) var(--space-md) var(--space-2xl); gap: var(--space-xl); }
+      .asymmetric-split,
+      .asymmetric-split-balanced { grid-template-columns: 1fr; }
+      .leaf-panel, .svg-stage { padding: var(--space-md); }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Charter Navy Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="title-kicker">
+        <i data-lucide="landmark" width="16" height="16" aria-hidden="true"></i>
+        <span>跨年資產傳承與稅務規劃視覺指南 · 2026–2027 實務架構</span>
+      </div>
+      <h1>跨年免稅贈與與「2,352 萬」雙保單傳承策略</h1>
+      <p class="lede">
+        許多人誤以為資產傳承是富豪才需要思考的課題，事實上，凡是有房產、存款或保單資產的家庭都應提早布局。善用每年 12 月 31 日結算的時間差、每人每年 244 萬元法定免稅額與婚嫁贈與加碼，父母雙方與雙方長輩可在短短一個月內合法免稅移轉高達 2,352 萬元，並透過「純壽險＋月配息保單」建立穩健現金流。
+      </p>
+      <nav class="anchor-strip" aria-label="章節快速導覽">
+        <a class="anchor-link" href="#sec-timeline">01 跨年時間差機制</a>
+        <a class="anchor-link" href="#sec-explorer">02 四長輩匯流與數據儀表板</a>
+        <a class="anchor-link" href="#sec-calculator">03 互動情境計算機</a>
+        <a class="anchor-link" href="#sec-insurance">04 雙保單被動收入階梯</a>
+        <a class="anchor-link" href="#sec-tracker">05 跨年執行追蹤清單</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Key Statement Figures -->
+    <section aria-label="核心免稅額度摘要">
+      <div class="figure-row">
+        <div class="figure-card">
+          <div class="figure-label">個人法定免稅贈與額</div>
+          <div class="figure-value">244 萬元</div>
+          <div class="figure-delta">每位贈與人每年額度，雙親合計 488 萬元</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">單方父母跨年兩次合計</div>
+          <div class="figure-value">976 萬元</div>
+          <div class="figure-delta">12 月底贈與 488 萬 ＋ 1 月初再贈與 488 萬</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">單方父母含婚嫁贈與</div>
+          <div class="figure-value">1,176 萬元</div>
+          <div class="figure-delta positive">結婚前後半年內，父母可各再多贈 100 萬元</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">雙方四長輩聯手上限</div>
+          <div class="figure-value">2,352 萬元</div>
+          <div class="figure-delta positive">四位長輩於跨年一個月內免稅移轉給小倆口</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 1: Interactive Cross-Year Timeline Visual -->
+    <section id="sec-timeline" class="report-section reveal-section">
+      <div class="section-head">
+        <span class="section-index">01 / 時間差與結算機制</span>
+        <h2>12 月 31 日結算日，如何讓 488 萬在一個月內放大成 1,176 萬</h2>
+        <p class="section-sub">
+          贈與稅是以每年 12 月 31 日為年度結算日。只要在 12 月底完成第一年度贈與、隔年 1 月初立刻執行新年度贈與，兩次時間相隔不到幾週，卻橫跨兩個課稅年度，法定免稅額因此翻倍。
+        </p>
+      </div>
+
+      <div class="asymmetric-split">
+        <!-- Interactive SVG #1: Cross-Year Reservoir & Timeline -->
+        <div class="svg-stage">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <div>
+              <span class="charter-tag">互動機制圖解 01</span>
+              <strong style="margin-left:var(--space-xs); color:var(--primary);">跨年額度水庫與時間軸模擬</strong>
+            </div>
+            <div class="btn-row" role="group" aria-label="跨年階段切換">
+              <button type="button" class="step-btn active" id="tl-btn-1" onclick="setTimelineStage(1)">12 月底首波</button>
+              <button type="button" class="step-btn" id="tl-btn-2" onclick="setTimelineStage(2)">12/31 結算重置</button>
+              <button type="button" class="step-btn" id="tl-btn-3" onclick="setTimelineStage(3)">1 月初跨年</button>
+              <button type="button" class="step-btn" id="tl-btn-4" onclick="setTimelineStage(4)">婚嫁加碼</button>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg class="diagram" viewBox="0 0 740 340" role="img" aria-labelledby="svg1-title svg1-desc">
+              <title id="svg1-title">跨年免稅贈與時間軸與額度水庫圖</title>
+              <desc id="svg1-desc">顯示第一年度十二月底、十二月三十一日結算線、次年一月初與婚嫁贈與如何累積單方父母一千一百七十六萬元免稅額。</desc>
+
+              <!-- Background Zones -->
+              <rect x="16" y="16" width="224" height="248" class="svg-card-leaf"></rect>
+              <rect x="256" y="16" width="224" height="248" class="svg-card-leaf"></rect>
+              <rect x="496" y="16" width="228" height="248" class="svg-card-green"></rect>
+
+              <!-- Zone Headers -->
+              <text x="28" y="42" font-size="13" font-weight="700" class="svg-text-dark">第一年度 · 12 月底前</text>
+              <text x="28" y="60" font-size="11" class="svg-text-muted">父 244 萬 ＋ 母 244 萬</text>
+
+              <text x="268" y="42" font-size="13" font-weight="700" class="svg-text-dark">第二年度 · 1 月初起</text>
+              <text x="268" y="60" font-size="11" class="svg-text-muted">新年度額度立即重置</text>
+
+              <text x="508" y="42" font-size="13" font-weight="700" class="svg-text-green">婚嫁贈與 · 前後半年內</text>
+              <text x="508" y="60" font-size="11" class="svg-text-green">父母各額外 ＋100 萬元</text>
+
+              <!-- Dec 31 Vertical Cutoff Divider -->
+              <line x1="248" y1="12" x2="248" y2="274" class="svg-cutoff-line"></line>
+              <rect x="192" y="276" width="112" height="24" class="svg-card-cream"></rect>
+              <text x="248" y="292" text-anchor="middle" font-size="11" font-weight="700" class="svg-text-error">12/31 結算分水嶺</text>
+
+              <!-- Year 1 Reservoir Bar (max height 140px = 488) -->
+              <rect x="64" y="92" width="128" height="140" class="svg-bar-track"></rect>
+              <rect id="svg1-bar-y1" x="64" y="92" width="128" height="140" class="svg-bar-y1"></rect>
+              <text x="128" y="84" text-anchor="middle" font-size="12" font-weight="700" class="svg-text-dark svg-mono">上限 488 萬</text>
+              <text id="svg1-val-y1" x="128" y="166" text-anchor="middle" font-size="20" font-weight="700" class="svg-text-cream svg-num">488 萬</text>
+              <text x="128" y="250" text-anchor="middle" font-size="11" class="svg-text-muted">12 月底撥付完成</text>
+
+              <!-- Year 2 Reservoir Bar -->
+              <rect x="304" y="92" width="128" height="140" class="svg-bar-track"></rect>
+              <rect id="svg1-bar-y2" x="304" y="232" width="128" height="0" class="svg-bar-y2"></rect>
+              <text x="368" y="84" text-anchor="middle" font-size="12" font-weight="700" class="svg-text-dark svg-mono">上限 488 萬</text>
+              <text id="svg1-val-y2" x="368" y="166" text-anchor="middle" font-size="20" font-weight="700" class="svg-text-dark svg-num">0 萬</text>
+              <text x="368" y="250" text-anchor="middle" font-size="11" class="svg-text-muted">1 月初額度重新計入</text>
+
+              <!-- Marriage Reservoir Bar (200萬 proportional height ~58px, drawn clearly) -->
+              <rect x="546" y="92" width="128" height="140" class="svg-bar-track"></rect>
+              <rect id="svg1-bar-wed" x="546" y="232" width="128" height="0" class="svg-bar-wed"></rect>
+              <text x="610" y="84" text-anchor="middle" font-size="12" font-weight="700" class="svg-text-green svg-mono">加碼 200 萬</text>
+              <text id="svg1-val-wed" x="610" y="206" text-anchor="middle" font-size="18" font-weight="700" class="svg-text-dark svg-num">0 萬</text>
+              <text x="610" y="250" text-anchor="middle" font-size="11" class="svg-text-green">結婚前後 6 個月適用</text>
+
+              <!-- Cumulative Brass Summary Strip -->
+              <rect x="16" y="306" width="708" height="28" class="svg-card-navy"></rect>
+              <text x="30" y="324" font-size="12" class="svg-text-cream">單方父母累計免稅贈與總額：</text>
+              <text id="svg1-total-text" x="710" y="325" text-anchor="end" font-size="15" font-weight="700" class="svg-text-cream svg-num">488 萬元（0 贈與稅）</text>
+            </svg>
+          </div>
+
+          <div class="field">
+            <label for="timeline-slider">拖曳時間軸進度檢視額度變化（階段 1 至 階段 4）</label>
+            <input type="range" id="timeline-slider" min="1" max="4" step="1" value="1" oninput="setTimelineStage(Number(this.value))">
+          </div>
+        </div>
+
+        <!-- Synchronized Narrative & Stage Inspector -->
+        <div class="leaf-panel">
+          <div id="timeline-stage-badge" class="charter-tag">階段 01 / 第一年度 12 月底</div>
+          <h3 id="timeline-stage-title" style="font-family:var(--font-headline); font-weight:700; font-size:var(--subhead-size); margin:0; color:var(--primary);">
+            把握年底結算前，先用足當年度 488 萬免稅空間
+          </h3>
+          <p id="timeline-stage-desc" class="prose">
+            依照規定，每位贈與人每年有 244 萬元免稅贈與額度，父母兩人分別贈與給子女，合計就是 488 萬元。若等到隔年才動作，當年度未使用的 488 萬元額度將在 12 月 31 日後作廢，無法遞延累積。
+          </p>
+
+          <div class="cream-note">
+            <h4 class="cream-note-title">為何不該等到退休後才一次規劃？</h4>
+            <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+              時間本身就是免稅額度的生產器。無論資產形式是房產、現金存款或保單，提早啟動跨年移轉，不僅能大幅減輕未來的遺產或贈與稅務負擔，也能確保資產按照父母自己的意願與節奏精準流動。
+            </p>
+          </div>
+
+          <div style="border-top:var(--hairline); padding-top:var(--space-md); display:grid; gap:var(--space-xs);">
+            <span class="figure-label">目前模擬階段累計移轉額</span>
+            <div id="timeline-stage-amount" class="figure-value" style="font-size:1.875rem;">488 萬元</div>
+            <span id="timeline-stage-note" class="figure-delta">單方父母第一波額度已鎖定</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Interactive 4-Grandparent Flow Schematic + Pattern Explorer Dashboard -->
+    <section id="sec-explorer" class="report-section reveal-section">
+      <div class="section-head">
+        <span class="section-index">02 / 家族乘數結構與統計模式儀表板</span>
+        <h2>從 1,176 萬到 2,352 萬：四位長輩聯手的乘數效應與結構分析</h2>
+        <p class="section-sub">
+          單方家庭父母在跨年與婚嫁窗口可合法移轉 1,176 萬元；若新婚夫妻雙方父母（共四位長輩）皆依相同規則操作，小倆口可在一個月內收到高達 2,352 萬元免稅資金。點擊下方建築圖中的長輩節點或切換數據模式，深入探索各項配置差異。
+        </p>
+      </div>
+
+      <!-- Interactive SVG #2: 4-Grandparent Family Flow Schematic -->
+      <div class="asymmetric-split-balanced">
+        <div class="svg-stage">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <div>
+              <span class="charter-tag">互動建築圖解 02</span>
+              <strong style="margin-left:var(--space-xs); color:var(--primary);">點擊長輩節點開關參與配置</strong>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="step-btn active" id="flow-cross-toggle" onclick="toggleFlowOption('cross')">跨年雙次（×2）</button>
+              <button type="button" class="step-btn active" id="flow-wed-toggle" onclick="toggleFlowOption('wed')">含婚嫁贈與（+100萬/人）</button>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg class="diagram" viewBox="0 0 680 420" role="img" aria-labelledby="svg2-title svg2-desc">
+              <title id="svg2-title">四位長輩聯手贈與家族資金匯流圖</title>
+              <desc id="svg2-desc">可點擊切換男方父母與女方父母共四位長輩的參與狀態，即時計算單方家庭與小倆口總免稅移轉金額。</desc>
+
+              <!-- Conduits (Left to Hub, Hub to Vault) -->
+              <path id="flow-line-0" d="M 190 54 C 260 54, 260 110, 316 110" class="svg-flow active"></path>
+              <path id="flow-line-1" d="M 190 144 C 260 144, 260 120, 316 120" class="svg-flow active"></path>
+              <path id="flow-line-2" d="M 190 276 C 260 276, 260 300, 316 300" class="svg-flow active"></path>
+              <path id="flow-line-3" d="M 190 366 C 260 366, 260 310, 316 310" class="svg-flow active"></path>
+
+              <path id="hub-line-a" d="M 456 115 C 495 115, 495 188, 524 195" class="svg-flow active"></path>
+              <path id="hub-line-b" d="M 456 305 C 495 305, 495 232, 524 225" class="svg-flow active"></path>
+
+              <!-- Elder Node 0: 男方父親 -->
+              <g id="elder-node-0" class="svg-node" tabindex="0" role="button" aria-pressed="true" onclick="toggleFlowElder(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlowElder(0);}">
+                <rect x="16" y="20" width="174" height="68" class="svg-card-leaf node-box"></rect>
+                <text x="28" y="44" font-size="13" font-weight="700" class="svg-text-dark">男方父親（長輩 1）</text>
+                <text id="elder-amt-0" x="28" y="68" font-size="16" font-weight="700" class="svg-text-brass svg-num">588 萬元</text>
+                <text x="178" y="44" text-anchor="end" font-size="10" class="svg-text-muted">點擊切換</text>
+              </g>
+
+              <!-- Elder Node 1: 男方母親 -->
+              <g id="elder-node-1" class="svg-node" tabindex="0" role="button" aria-pressed="true" onclick="toggleFlowElder(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlowElder(1);}">
+                <rect x="16" y="110" width="174" height="68" class="svg-card-leaf node-box"></rect>
+                <text x="28" y="134" font-size="13" font-weight="700" class="svg-text-dark">男方母親（長輩 2）</text>
+                <text id="elder-amt-1" x="28" y="158" font-size="16" font-weight="700" class="svg-text-brass svg-num">588 萬元</text>
+                <text x="178" y="134" text-anchor="end" font-size="10" class="svg-text-muted">點擊切換</text>
+              </g>
+
+              <!-- Elder Node 2: 女方父親 -->
+              <g id="elder-node-2" class="svg-node" tabindex="0" role="button" aria-pressed="true" onclick="toggleFlowElder(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlowElder(2);}">
+                <rect x="16" y="242" width="174" height="68" class="svg-card-leaf node-box"></rect>
+                <text x="28" y="266" font-size="13" font-weight="700" class="svg-text-dark">女方父親（長輩 3）</text>
+                <text id="elder-amt-2" x="28" y="290" font-size="16" font-weight="700" class="svg-text-brass svg-num">588 萬元</text>
+                <text x="178" y="266" text-anchor="end" font-size="10" class="svg-text-muted">點擊切換</text>
+              </g>
+
+              <!-- Elder Node 3: 女方母親 -->
+              <g id="elder-node-3" class="svg-node" tabindex="0" role="button" aria-pressed="true" onclick="toggleFlowElder(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlowElder(3);}">
+                <rect x="16" y="332" width="174" height="68" class="svg-card-leaf node-box"></rect>
+                <text x="28" y="356" font-size="13" font-weight="700" class="svg-text-dark">女方母親（長輩 4）</text>
+                <text id="elder-amt-3" x="28" y="380" font-size="16" font-weight="700" class="svg-text-brass svg-num">588 萬元</text>
+                <text x="178" y="356" text-anchor="end" font-size="10" class="svg-text-muted">點擊切換</text>
+              </g>
+
+              <!-- Family Hub A -->
+              <rect x="316" y="78" width="140" height="74" class="svg-card-brass"></rect>
+              <text x="386" y="104" text-anchor="middle" font-size="12" font-weight="700" class="svg-text-dark">男方家庭小計</text>
+              <text id="hub-amt-a" x="386" y="132" text-anchor="middle" font-size="18" font-weight="700" class="svg-text-brass svg-num">1,176 萬</text>
+
+              <!-- Family Hub B -->
+              <rect x="316" y="268" width="140" height="74" class="svg-card-brass"></rect>
+              <text x="386" y="294" text-anchor="middle" font-size="12" font-weight="700" class="svg-text-dark">女方家庭小計</text>
+              <text id="hub-amt-b" x="386" y="322" text-anchor="middle" font-size="18" font-weight="700" class="svg-text-brass svg-num">1,176 萬</text>
+
+              <!-- Recipient Final Vault -->
+              <rect x="524" y="148" width="142" height="124" class="svg-card-navy"></rect>
+              <text x="595" y="178" text-anchor="middle" font-size="12" class="svg-text-cream">小倆口實收免稅額</text>
+              <text id="vault-total" x="595" y="216" text-anchor="middle" font-size="24" font-weight="700" class="svg-text-cream svg-num">2,352 萬</text>
+              <line x1="544" y1="232" x2="646" y2="232" class="svg-rule-brass"></line>
+              <text id="vault-note" x="595" y="254" text-anchor="middle" font-size="11" class="svg-text-cream">4 位長輩全額啟動</text>
+            </svg>
+          </div>
+          <p id="flow-inspector-msg" class="status-banner" style="margin:0;">
+            目前啟用 4 位長輩，搭配「跨年兩次 ＋ 婚嫁加碼」，每位長輩移轉 588 萬（244 萬＋244 萬＋100 萬），小倆口合計可合法免稅取得 2,352 萬元。
+          </p>
+        </div>
+
+        <!-- Pattern Explorer Dashboard (Chart.js) -->
+        <div class="leaf-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <div>
+              <span class="charter-tag positive">統計模式探索主頁</span>
+              <h3 style="font-family:var(--font-headline); font-weight:700; font-size:var(--subhead-size); margin:var(--space-xs) 0 0; color:var(--primary);">
+                六種法定組合免稅額度結構對比
+              </h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="圖表檢視模式">
+              <button type="button" class="tab-btn active" id="chart-mode-stack" onclick="setExplorerChartMode('stack')">結構拆解（萬元）</button>
+              <button type="button" class="tab-btn" id="chart-mode-years" onclick="setExplorerChartMode('years')">等同單人贈與年數</button>
+            </div>
+          </div>
+
+          <p id="explorer-chart-caption" style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            清楚比較「第一年度 244 萬額度」、「跨年第二年度額度」與「婚嫁贈與加碼」在六種家庭規模下的貢獻比例。
+          </p>
+
+          <div class="chart-box">
+            <canvas id="explorerChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Structured Reference Matrix Table -->
+      <div class="table-wrap">
+        <table class="charter-table" aria-label="各種免稅贈與組合結構比較表">
+          <thead>
+            <tr>
+              <th scope="col">操作模式</th>
+              <th scope="col" class="num">贈與人數</th>
+              <th scope="col" class="num">第一年度 (12月)</th>
+              <th scope="col" class="num">跨年次波 (1月)</th>
+              <th scope="col" class="num">婚嫁加碼</th>
+              <th scope="col" class="num">短期免稅總額</th>
+              <th scope="col">核心策略意義</th>
+            </tr>
+          </thead>
+          <tbody id="pattern-table-body">
+            <tr>
+              <td>單人單年度基本額</td>
+              <td class="num">1 位</td>
+              <td class="num">244 萬</td>
+              <td class="num">0 萬</td>
+              <td class="num">0 萬</td>
+              <td class="num"><strong>244 萬</strong></td>
+              <td>最基礎個人免稅空間，若單靠個人需 9.6 年才能達 2,352 萬</td>
+            </tr>
+            <tr>
+              <td>單方父母單年度</td>
+              <td class="num">2 位</td>
+              <td class="num">488 萬</td>
+              <td class="num">0 萬</td>
+              <td class="num">0 萬</td>
+              <td class="num"><strong>488 萬</strong></td>
+              <td>適合有年幼子女家庭逐年穩健配置雙保單</td>
+            </tr>
+            <tr>
+              <td>單方父母跨年操作</td>
+              <td class="num">2 位</td>
+              <td class="num">488 萬</td>
+              <td class="num">488 萬</td>
+              <td class="num">0 萬</td>
+              <td class="num"><strong>976 萬</strong></td>
+              <td>善用 12/31 結算分水嶺，一個跨年檔期即突破近千萬</td>
+            </tr>
+            <tr>
+              <td>單方父母跨年 ＋ 婚嫁</td>
+              <td class="num">2 位</td>
+              <td class="num">488 萬</td>
+              <td class="num">488 萬</td>
+              <td class="num">200 萬</td>
+              <td class="num"><strong>1,176 萬</strong></td>
+              <td>子女前後半年內結婚，單方父母即可合法移轉逾千萬</td>
+            </tr>
+            <tr>
+              <td>雙方四長輩跨年（未含婚嫁）</td>
+              <td class="num">4 位</td>
+              <td class="num">976 萬</td>
+              <td class="num">976 萬</td>
+              <td class="num">0 萬</td>
+              <td class="num"><strong>1,952 萬</strong></td>
+              <td>兩邊長輩同步支援子女購屋或創業基金，無需結婚事由亦可執行</td>
+            </tr>
+            <tr class="is-highlight">
+              <td>雙方四長輩跨年 ＋ 婚嫁極限</td>
+              <td class="num">4 位</td>
+              <td class="num">976 萬</td>
+              <td class="num">976 萬</td>
+              <td class="num">400 萬</td>
+              <td class="num"><strong>2,352 萬</strong></td>
+              <td>短時間一個月內小倆口收到的合法免稅贈與極大化架構</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Interactive Scenario Calculator -->
+    <section id="sec-calculator" class="report-section reveal-section">
+      <div class="section-head">
+        <span class="section-index">03 / 互動情境計算機與沙盤推演</span>
+        <h2>測試你的家庭情境：試算短期移轉總額與長期資產累計</h2>
+        <p class="section-sub">
+          選擇參與贈與的長輩人數、是否運用跨年時間差與婚嫁加碼，並調整每人單次規劃金額，即時掌握免稅移轉架構與節省時間成本的效益。
+        </p>
+      </div>
+
+      <div class="asymmetric-split">
+        <!-- Calculator Inputs -->
+        <div class="leaf-panel">
+          <div style="display:grid; gap:var(--space-xs);">
+            <span class="field-label">快速情境範本</span>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" onclick="applyCalcPreset('single')">單親年存 244 萬</button>
+              <button type="button" class="btn-secondary" onclick="applyCalcPreset('parents_cross')">父母跨年 976 萬</button>
+              <button type="button" class="btn-secondary" onclick="applyCalcPreset('one_wedding')">單方婚嫁 1,176 萬</button>
+              <button type="button" class="btn-primary" onclick="applyCalcPreset('max_2352')">四長輩極限 2,352 萬</button>
+            </div>
+          </div>
+
+          <div style="display:grid; gap:var(--space-xs);">
+            <span class="field-label">步驟 1：勾選參與本次贈與的長輩（每人法定年額 244 萬）</span>
+            <div class="elder-toggle-grid">
+              <label class="elder-check selected" id="calc-wrap-e0">
+                <input type="checkbox" id="calc-e0" checked onchange="recalculateScenario()">
+                <span>男方父親</span>
+              </label>
+              <label class="elder-check selected" id="calc-wrap-e1">
+                <input type="checkbox" id="calc-e1" checked onchange="recalculateScenario()">
+                <span>男方母親</span>
+              </label>
+              <label class="elder-check selected" id="calc-wrap-e2">
+                <input type="checkbox" id="calc-e2" checked onchange="recalculateScenario()">
+                <span>女方父親</span>
+              </label>
+              <label class="elder-check selected" id="calc-wrap-e3">
+                <input type="checkbox" id="calc-e3" checked onchange="recalculateScenario()">
+                <span>女方母親</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-grid">
+            <div class="field">
+              <label for="calc-timing">步驟 2：贈與時間跨度策略</label>
+              <select id="calc-timing" onchange="recalculateScenario()">
+                <option value="2">跨年雙次（12 月底 ＋ 1 月初）</option>
+                <option value="1">單一年度（僅執行 1 次）</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="calc-wedding">步驟 3：婚嫁贈與條件（前後半年內結婚）</label>
+              <select id="calc-wedding" onchange="recalculateScenario()">
+                <option value="100">適用（每位長輩額外 ＋100 萬元）</option>
+                <option value="0">不適用（無近期結婚計劃）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-grid">
+            <div class="field">
+              <label for="calc-per-slider">步驟 4：每位長輩單次贈與金額（滑桿 50–244 萬）</label>
+              <input type="range" id="calc-per-slider" min="50" max="244" step="1" value="244" oninput="syncPerAmountFromSlider(this.value)">
+            </div>
+            <div class="field">
+              <label for="calc-per-input">精準輸入金額（萬元，法定上限 244 萬）</label>
+              <input type="number" id="calc-per-input" min="1" max="244" step="1" value="244" oninput="syncPerAmountFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-grid">
+            <div class="field">
+              <label for="calc-years-slider">步驟 5：若每年持續常態贈與之追蹤年數（1–10 年）</label>
+              <input type="range" id="calc-years-slider" min="1" max="10" step="1" value="5" oninput="syncYearsFromSlider(this.value)">
+            </div>
+            <div class="field">
+              <label for="calc-years-input">長期持續規劃年數（年）</label>
+              <input type="number" id="calc-years-input" min="1" max="10" step="1" value="5" oninput="syncYearsFromNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculator Output Statement -->
+        <div class="leaf-panel card-wrapper">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+            <span class="charter-tag positive">即時試算結算單</span>
+            <span id="calc-elder-count-badge" style="font-family:var(--font-mono); font-size:var(--label-size); color:var(--on-surface-variant);">已選 4 位長輩</span>
+          </div>
+
+          <div style="border-bottom:var(--hairline); padding-bottom:var(--space-md);">
+            <div class="figure-label">本次跨年檔期合法免稅移轉總額</div>
+            <div id="calc-total-out" class="figure-value" style="font-size:clamp(2.1rem, 1.5rem + 2vw, 3rem); color:var(--primary);">2,352 萬元</div>
+            <div id="calc-subtitle-out" class="figure-delta positive">4 位長輩 × 跨年 2 次 × 244 萬 ＋ 婚嫁 400 萬（贈與稅 0 元）</div>
+          </div>
+
+          <div class="card-inner-grid">
+            <div style="background:var(--background); padding:var(--space-md); border:var(--hairline); border-radius:var(--rounded);">
+              <div class="figure-label">第一年度（12 月底額度）</div>
+              <div id="calc-y1-out" class="figure-value" style="font-size:1.5rem;">976 萬元</div>
+            </div>
+            <div style="background:var(--background); padding:var(--space-md); border:var(--hairline); border-radius:var(--rounded);">
+              <div class="figure-label">第二年度（1 月初跨年）</div>
+              <div id="calc-y2-out" class="figure-value" style="font-size:1.5rem;">976 萬元</div>
+            </div>
+            <div style="background:var(--background); padding:var(--space-md); border:var(--hairline); border-radius:var(--rounded);">
+              <div class="figure-label">婚嫁贈與特別加碼</div>
+              <div id="calc-wed-out" class="figure-value" style="font-size:1.5rem; color:var(--secondary);">400 萬元</div>
+            </div>
+            <div style="background:var(--background); padding:var(--space-md); border:var(--hairline); border-radius:var(--rounded);">
+              <div class="figure-label" id="calc-long-label">5 年長期累計（含婚嫁）</div>
+              <div id="calc-long-out" class="figure-value" style="font-size:1.5rem; color:var(--tertiary);">5,280 萬元</div>
+            </div>
+          </div>
+
+          <div id="calc-insight-banner" class="status-banner">
+            若僅靠「單一贈與人每年 244 萬」慢慢移轉，要達到 2,352 萬元需要將近 9.64 年；透過此跨年組合，一個月內即可合法完成！
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="applyCalcToTrackerTarget()">
+              <i data-lucide="arrow-down-right" width="16" height="16" aria-hidden="true"></i>
+              <span>套用為追蹤清單目標金額</span>
+            </button>
+            <button type="button" class="btn-secondary" onclick="syncCalcYearsToPolicy()">
+              <span>同步年數至雙保單階梯圖</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Dual-Policy Strategy for Young Children -->
+    <section id="sec-insurance" class="report-section reveal-section">
+      <div class="section-head">
+        <span class="section-index">04 / 未成年子女資產配置：雙保單黃金策略</span>
+        <h2>小孩還小怕亂花錢？「244 萬純壽險 ＋ 244 萬月配息保單」兼顧鎖本與零花錢</h2>
+        <p class="section-sub">
+          若子女年紀尚小，父母擔心一次給予大筆現金容易任意揮霍，可將雙親合計的 488 萬元（父 244 萬 ＋ 母 244 萬）拆分為兩張功能互補的保單工具，同時達成資產保全、未來財力證明與逐年倍增的被動收入。
+        </p>
+      </div>
+
+      <div class="asymmetric-split-balanced">
+        <!-- Interactive SVG #3: Dual-Policy Engine -->
+        <div class="svg-stage">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <div>
+              <span class="charter-tag">互動配置圖解 03</span>
+              <strong style="margin-left:var(--space-xs); color:var(--primary);">雙保單運作機制與資金彈性</strong>
+            </div>
+            <div class="btn-row" role="group" aria-label="純壽險運用情境">
+              <button type="button" class="step-btn active" id="pol-btn-hold" onclick="setPolicyMode('hold')">常態持有累積</button>
+              <button type="button" class="step-btn" id="pol-btn-proof" onclick="setPolicyMode('proof')">未來財力證明</button>
+              <button type="button" class="step-btn" id="pol-btn-loan" onclick="setPolicyMode('loan')">急用保單借款</button>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg class="diagram" viewBox="0 0 680 370" role="img" aria-labelledby="svg3-title svg3-desc">
+              <title id="svg3-title">純壽險與投資型月配息雙保單架構圖</title>
+              <desc id="svg3-desc">展示父母每年四百八十八萬元如何拆分為兩百四十四萬純壽險保單與兩百四十四萬投資型月配息保單，並隨著執行年數增加每月被動收入。</desc>
+
+              <!-- Top Parent Pool -->
+              <rect x="200" y="14" width="280" height="58" class="svg-card-navy"></rect>
+              <text x="340" y="36" text-anchor="middle" font-size="12" class="svg-text-cream">父母每年合法免稅贈與總額</text>
+              <text id="svg3-annual-pool" x="340" y="59" text-anchor="middle" font-size="17" font-weight="700" class="svg-text-cream svg-num">488 萬元 / 年（244 萬 × 2）</text>
+
+              <!-- Split Conduits -->
+              <path d="M 270 72 C 270 104, 165 92, 165 124" class="svg-flow active"></path>
+              <path d="M 410 72 C 410 104, 515 92, 515 124" class="svg-flow active marriage"></path>
+
+              <!-- Left Engine: 純壽險保單 -->
+              <rect x="20" y="124" width="290" height="226" class="svg-card-leaf"></rect>
+              <rect x="20" y="124" width="290" height="36" class="svg-card-cream"></rect>
+              <text x="34" y="147" font-size="13" font-weight="700" class="svg-text-dark">第一張：純壽險保單（244 萬/年）</text>
+
+              <text x="34" y="182" font-size="11" class="svg-text-muted">累積投入保單價值準備金規模</text>
+              <text id="svg3-life-cum" x="34" y="210" font-size="22" font-weight="700" class="svg-text-dark svg-num">244 萬元</text>
+
+              <rect id="svg3-life-badge-bg" x="34" y="226" width="262" height="62" class="svg-card-brass"></rect>
+              <text id="svg3-life-mode-title" x="46" y="248" font-size="12" font-weight="700" class="svg-text-brass">模式：保單價值金穩健滾存</text>
+              <text id="svg3-life-mode-desc" x="46" y="270" font-size="11" class="svg-text-dark">不讓小孩直接拿到大筆現金，資產安全鎖定</text>
+
+              <text x="34" y="314" font-size="11" class="svg-text-muted">運用彈性：可做財力證明、保單借款或解約</text>
+              <text x="34" y="334" font-size="11" class="svg-text-brass">兼具保障與跨世代資產調度後盾</text>
+
+              <!-- Right Engine: 投資型月配息保單 -->
+              <rect x="370" y="124" width="290" height="226" class="svg-card-green"></rect>
+              <rect x="370" y="124" width="290" height="36" class="svg-card-cream"></rect>
+              <text x="384" y="147" font-size="13" font-weight="700" class="svg-text-green">第二張：投資型月配息保單（244 萬/年）</text>
+
+              <text x="384" y="182" font-size="11" class="svg-text-muted">鎖定累積本金（操作得當本金一毛未少）</text>
+              <text id="svg3-div-cum" x="384" y="210" font-size="22" font-weight="700" class="svg-text-green svg-num">244 萬元</text>
+
+              <rect x="384" y="226" width="262" height="62" class="svg-card-navy"></rect>
+              <text x="396" y="248" font-size="11" class="svg-text-cream">每月產生被動零花錢現金流：</text>
+              <text id="svg3-monthly-income" x="396" y="274" font-size="20" font-weight="700" class="svg-text-cream svg-num">約 2 萬元 / 月（年領 24 萬）</text>
+
+              <text x="384" y="314" font-size="11" class="svg-text-dark">每年持續投入：2 萬 → 4 萬 → 6 萬 → 8 萬…</text>
+              <text x="384" y="334" font-size="11" class="svg-text-green">本金留給孩子長大，自己提前鋪路悠哉退休</text>
+            </svg>
+          </div>
+
+          <div class="control-grid">
+            <div class="field">
+              <label for="policy-years-slider">連續操作雙保單年數（第 1 年 ～ 第 6 年）</label>
+              <input type="range" id="policy-years-slider" min="1" max="6" step="1" value="4" oninput="setPolicyYears(Number(this.value))">
+            </div>
+            <div class="field">
+              <label for="policy-years-select">快速跳轉檢視年度</label>
+              <select id="policy-years-select" onchange="setPolicyYears(Number(this.value))">
+                <option value="1">第 1 年（月配 2 萬）</option>
+                <option value="2">第 2 年（月配 4 萬）</option>
+                <option value="3">第 3 年（月配 6 萬）</option>
+                <option value="4" selected>第 4 年（月配 8 萬）</option>
+                <option value="5">第 5 年（月配 10 萬）</option>
+                <option value="6">第 6 年（月配 12 萬）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Passive Income Trajectory Chart -->
+        <div class="leaf-panel">
+          <div>
+            <span class="charter-tag positive">複利被動收入成長軌跡</span>
+            <h3 style="font-family:var(--font-headline); font-weight:700; font-size:var(--subhead-size); margin:var(--space-xs) 0 0; color:var(--primary);">
+              月配息階梯倍增與雙保單總資產累積圖
+            </h3>
+            <p id="policy-chart-summary" style="margin:var(--space-xs) 0 0; font-size:0.9375rem; color:var(--on-surface-variant);">
+              連續第 4 年每年操作 488 萬元，累計移轉 1,952 萬元，月配息現金流已成長至約 8 萬元/月（相當於每年 96 萬元被動收入），且投資型保單本金仍維持 976 萬元。
+            </p>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="policyChart"></canvas>
+          </div>
+
+          <div class="cream-note">
+            <h4 class="cream-note-title">降稅、累積、退休的三重綜效</h4>
+            <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+              透過每年定額將資產轉入子女名下保單，父母能逐年降低自身未來的稅負基數，子女資產持續放大且不易亂花，同時透過長期理財工具讓往後的退休生活更從容。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Interactive Cross-Year Execution Tracker (with notebookAppApi Persistence) -->
+    <section id="sec-tracker" class="report-section reveal-section">
+      <div class="section-head">
+        <span class="section-index">05 / 跨年執行檢核與家族贈與追蹤器</span>
+        <h2>將藍圖化為行動：跨年操作檢核表與撥付進度追蹤</h2>
+        <p class="section-sub">
+          規劃不僅停留在試算。利用下方檢核表確認 12 月底前與 1 月初後的關鍵動作，並登錄每位長輩的預計或實際撥付紀錄；所有進度會自動安全保存於您的筆記本工作區中。
+        </p>
+      </div>
+
+      <div class="asymmetric-split">
+        <!-- Execution Checklist -->
+        <div class="leaf-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <div>
+              <span class="charter-tag">實務執行檢核</span>
+              <h3 style="font-family:var(--font-headline); font-weight:700; font-size:var(--subhead-size); margin:var(--space-xs) 0 0;">
+                跨年四步驟必備檢核清單
+              </h3>
+            </div>
+            <span id="checklist-pct" style="font-family:var(--font-mono); font-weight:700; color:var(--secondary);">0 / 4 完成</span>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="checklist-progress-bar" class="progress-fill"></div>
+          </div>
+
+          <div class="checklist" id="execution-checklist">
+            <label class="check-item" id="chk-row-0">
+              <input type="checkbox" id="chk-0" onchange="toggleChecklistItem(0)">
+              <div>
+                <strong>12 月中旬前：盤點長輩參與人數與工具選擇</strong>
+                <div style="font-size:var(--label-size); color:var(--on-surface-variant);">確認雙方父母共幾位參與，決定採直接轉帳、購置純壽險或投資型月配息保單。</div>
+              </div>
+            </label>
+
+            <label class="check-item" id="chk-row-1">
+              <input type="checkbox" id="chk-1" onchange="toggleChecklistItem(1)">
+              <div>
+                <strong>12 月 31 日結算前：完成第一年度資金匯出</strong>
+                <div style="font-size:var(--label-size); color:var(--on-surface-variant);">由贈與人本人帳戶匯入受贈人（或指定保單繳費帳戶），務必保留匯款水單與完整金流紀錄。</div>
+              </div>
+            </label>
+
+            <label class="check-item" id="chk-row-2">
+              <input type="checkbox" id="chk-2" onchange="toggleChecklistItem(2)">
+              <div>
+                <strong>1 月 1 日跨年後：執行第二年度免稅額度撥付</strong>
+                <div style="font-size:var(--label-size); color:var(--on-surface-variant);">年度額度已於 1/1 歸零重置，完成第二波每人最高 244 萬元之合法移轉。</div>
+              </div>
+            </label>
+
+            <label class="check-item" id="chk-row-3">
+              <input type="checkbox" id="chk-3" onchange="toggleChecklistItem(3)">
+              <div>
+                <strong>婚嫁前後半年內：備妥結婚登記證明辦理婚嫁贈與</strong>
+                <div style="font-size:var(--label-size); color:var(--on-surface-variant);">若符合子女結婚前後 6 個月期間，辦理父母每人額外 100 萬元婚嫁免稅贈與與相關申報備查。</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Transfer Ledger Tracker -->
+        <div class="leaf-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <div>
+              <span class="charter-tag positive">家族撥付追蹤帳本</span>
+              <h3 style="font-family:var(--font-headline); font-weight:700; font-size:var(--subhead-size); margin:var(--space-xs) 0 0;">
+                家族贈與登錄與目標進度
+              </h3>
+            </div>
+            <div style="text-align:right;">
+              <div class="figure-label">目標達成進度</div>
+              <div id="tracker-progress-label" style="font-family:var(--font-mono); font-weight:700; color:var(--primary);">0 / 2,352 萬元 (0%)</div>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="tracker-progress-bar" class="progress-fill" style="background:var(--primary);"></div>
+          </div>
+
+          <!-- Add Entry Form -->
+          <form onsubmit="addLedgerEntry(event)" style="display:grid; gap:var(--space-sm); background:var(--background); padding:var(--space-md); border:var(--hairline); border-radius:var(--rounded);">
+            <div class="control-grid">
+              <div class="field">
+                <label for="entry-donor">贈與長輩</label>
+                <select id="entry-donor">
+                  <option value="男方父親">男方父親</option>
+                  <option value="男方母親">男方母親</option>
+                  <option value="女方父親">女方父親</option>
+                  <option value="女方母親">女方母親</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="entry-batch">贈與時點批次</label>
+                <select id="entry-batch">
+                  <option value="12月底首波">12 月底首波（上限 244 萬）</option>
+                  <option value="1月初跨年">1 月初跨年（上限 244 萬）</option>
+                  <option value="婚嫁贈與">婚嫁贈與（上限 100 萬）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="entry-amount">金額（萬元）</label>
+                <input type="number" id="entry-amount" min="1" max="244" value="244" required>
+              </div>
+              <div class="field">
+                <label for="entry-tool">配置工具</label>
+                <select id="entry-tool">
+                  <option value="純壽險保單">純壽險保單</option>
+                  <option value="投資型月配息保單">投資型月配息保單</option>
+                  <option value="子女專戶存款">子女專戶存款</option>
+                </select>
+              </div>
+            </div>
+            <div class="btn-row" style="justify-content:space-between;">
+              <div class="btn-row">
+                <button type="submit" class="btn-primary">
+                  <i data-lucide="plus" width="16" height="16" aria-hidden="true"></i>
+                  <span>新增一筆撥付紀錄</span>
+                </button>
+                <button type="button" class="btn-secondary" onclick="loadSampleLedger()">載入四長輩 2,352 萬標準範例</button>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn-secondary" onclick="exportLedgerCSV()">匯出 CSV</button>
+                <button type="button" class="btn-danger-outline" id="reset-tracker-btn" data-armed="false" onclick="resetTrackerData(this)">重設紀錄</button>
+              </div>
+            </div>
+            <div id="tracker-form-msg" style="font-size:var(--label-size); color:var(--secondary); min-height:1.2em;"></div>
+          </form>
+
+          <!-- Empty State vs Populated Ledger Table -->
+          <div id="ledger-empty-state" class="cream-note">
+            <h4 class="cream-note-title">尚未建立家族贈與執行紀錄</h4>
+            <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+              請使用上方表單登錄每位長輩預計於 12 月底、1 月初或婚嫁期間撥付的金額，或點擊「載入四長輩 2,352 萬標準範例」直接演練完整配置表。
+            </p>
+          </div>
+
+          <div id="ledger-table-wrap" class="table-wrap" style="display:none;">
+            <table class="charter-table" aria-label="家族贈與撥付紀錄表">
+              <thead>
+                <tr>
+                  <th scope="col">贈與長輩</th>
+                  <th scope="col">批次</th>
+                  <th scope="col">工具</th>
+                  <th scope="col" class="num">金額</th>
+                  <th scope="col">狀態</th>
+                  <th scope="col" class="num">操作</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-tbody"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3">累計登錄金額（已完成 / 總登錄）</td>
+                  <td class="num" id="ledger-total-cell">0 萬元</td>
+                  <td colspan="2" id="ledger-status-cell" style="font-size:var(--label-size); color:var(--secondary);">—</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources & Compliance Caveats -->
+    <footer style="border-top:var(--brass-rule); padding-top:var(--space-lg); display:grid; gap:var(--space-sm); color:var(--on-surface-variant); font-size:var(--label-size);">
+      <div style="font-weight:700; color:var(--primary);">資料來源與實務風險備忘</div>
+      <p style="margin:0; max-width:75ch;">
+        本互動視覺指南內容整理並改編自〈跨年就能省下百萬稅！父母聯手操作「 2,352 萬免稅贈與術」教你合法轉資產！〉。文中所列每人每年 244 萬元一般免稅贈與額、12 月 31 日年度結算基準與婚嫁前後半年內每人加碼 100 萬元免稅額度，係依現行台灣遺產及贈與稅法規範推演。
+      </p>
+      <p style="margin:0; max-width:75ch;">
+        實務提醒：執行贈與時應保留清楚之資金匯款證明；婚嫁贈與須具備合法結婚登記事實並於規定期間內辦理；若選擇投資型月配息保單，實際月配息金額與本金價值仍受投資標的績效、匯率及保單相關費用影響，建議執行前先諮詢專業會計師、稅務顧問或認證理財規劃顧問。
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       State & Configuration
+    ========================================================================= */
+    const APP_STATE = {
+      timelineStage: 1,
+      flowElders: [true, true, true, true],
+      flowCross: true,
+      flowWed: true,
+      explorerMode: 'stack',
+      calcElders: [true, true, true, true],
+      calcTiming: 2,
+      calcWedding: 100,
+      calcPerAmount: 244,
+      calcYears: 5,
+      policyMode: 'hold',
+      policyYears: 4,
+      checklist: [false, false, false, false],
+      trackerTarget: 2352,
+      ledger: []
+    };
+
+    const ELDER_NAMES = [`男方父親`, `男方母親`, `女方父親`, `女方母親`];
+
+    let explorerChartInstance = null;
+    let policyChartInstance = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function formatWan(num) {
+      return Number(num).toLocaleString(`zh-Hant`) + ` 萬元`;
+    }
+
+    function formatWanShort(num) {
+      return Number(num).toLocaleString(`zh-Hant`) + ` 萬`;
+    }
+
+    /* =========================================================================
+       Persistence via notebookAppApi (with defensive guard)
+    ========================================================================= */
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(APP_STATE);
+        }
+      } catch (err) {
+        // Non-fatal in preview environments
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.timelineStage === 'number') APP_STATE.timelineStage = saved.timelineStage;
+            if (Array.isArray(saved.flowElders) && saved.flowElders.length === 4) APP_STATE.flowElders = saved.flowElders;
+            if (typeof saved.flowCross === 'boolean') APP_STATE.flowCross = saved.flowCross;
+            if (typeof saved.flowWed === 'boolean') APP_STATE.flowWed = saved.flowWed;
+            if (typeof saved.explorerMode === 'string') APP_STATE.explorerMode = saved.explorerMode;
+            if (Array.isArray(saved.calcElders) && saved.calcElders.length === 4) APP_STATE.calcElders = saved.calcElders;
+            if (typeof saved.calcTiming === 'number') APP_STATE.calcTiming = saved.calcTiming;
+            if (typeof saved.calcWedding === 'number') APP_STATE.calcWedding = saved.calcWedding;
+            if (typeof saved.calcPerAmount === 'number') APP_STATE.calcPerAmount = saved.calcPerAmount;
+            if (typeof saved.calcYears === 'number') APP_STATE.calcYears = saved.calcYears;
+            if (typeof saved.policyMode === 'string') APP_STATE.policyMode = saved.policyMode;
+            if (typeof saved.policyYears === 'number') APP_STATE.policyYears = saved.policyYears;
+            if (Array.isArray(saved.checklist) && saved.checklist.length === 4) APP_STATE.checklist = saved.checklist;
+            if (typeof saved.trackerTarget === 'number') APP_STATE.trackerTarget = saved.trackerTarget;
+            if (Array.isArray(saved.ledger)) APP_STATE.ledger = saved.ledger;
+          }
+        }
+      } catch (err) {
+        // Safe fallback to defaults
+      }
+    }
+
+    /* =========================================================================
+       Section 1: Cross-Year Timeline Interactive SVG
+    ========================================================================= */
+    const TIMELINE_DATA = {
+      1: {
+        badge: `階段 01 / 第一年度 12 月底`,
+        title: `把握年底結算前，先用足當年度 488 萬免稅空間`,
+        desc: `依照規定，每位贈與人每年有 244 萬元免稅贈與額度，父母兩人分別贈與給子女，合計就是 488 萬元。若等到隔年才動作，當年度未使用的 488 萬元額度將在 12 月 31 日後歸零，無法累積到明年。`,
+        amount: `488 萬元`,
+        note: `單方父母第一年度額度已鎖定（父 244 萬 ＋ 母 244 萬）`,
+        y1: 488, y2: 0, wed: 0
+      },
+      2: {
+        badge: `階段 02 / 12 月 31 日午夜結算分水嶺`,
+        title: `跨過 12 月 31 日結算線，免稅額度即刻重新啟用`,
+        desc: `贈與稅以 12 月 31 日為結算日。只要在 12 月底完成第一筆贈與並保留清楚金流憑證，跨入新年度 1 月 1 日後，每位父母都立刻重新獲得新一年的 244 萬元免稅贈與空間。`,
+        amount: `488 萬元（準備跨年啟動）`,
+        note: `兩筆贈與時間僅隔數天，在稅法上屬於兩個完全獨立的年度`,
+        y1: 488, y2: 0, wed: 0
+      },
+      3: {
+        badge: `階段 03 / 新年度 1 月初跨年次波`,
+        title: `1 月初再贈與 488 萬，短期內合法移轉 976 萬元`,
+        desc: `12 月底給一次 488 萬元，1 月初再給一次 488 萬元，兩次加起來就是 488 萬 × 2 = 976 萬元！前後不到一個月的時間，單方父母就完成了近千萬元的免稅資產移轉。`,
+        amount: `976 萬元`,
+        note: `488 萬（12 月）＋ 488 萬（1 月）＝ 976 萬元免稅空間`,
+        y1: 488, y2: 488, wed: 0
+      },
+      4: {
+        badge: `階段 04 / 婚嫁前後半年內額外加碼`,
+        title: `疊加婚嫁贈與 200 萬，單方父母上限衝上 1,176 萬元`,
+        desc: `若子女剛好在這段時間前後半年內結婚，還能額外運用「婚嫁贈與」免稅額度。父母各自可再多贈與 100 萬元（合計 ＋200 萬），讓單方父母一個跨年檔期合法移轉高達 1,176 萬元。`,
+        amount: `1,176 萬元`,
+        note: `單方 1,176 萬；若雙方四位長輩聯手則翻倍至 2,352 萬元`,
+        y1: 488, y2: 488, wed: 200
+      }
+    };
+
+    function setTimelineStage(stage) {
+      const s = Math.max(1, Math.min(4, Number(stage) || 1));
+      APP_STATE.timelineStage = s;
+      const data = TIMELINE_DATA[s];
+      if (!data) return;
+
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`tl-btn-${i}`);
+        if (btn) btn.classList.toggle(`active`, i === s);
+      }
+      const slider = document.getElementById(`timeline-slider`);
+      if (slider) slider.value = String(s);
+
+      // Update SVG bars (max height 140px at 488)
+      const hY1 = Math.round((data.y1 / 488) * 140);
+      const hY2 = Math.round((data.y2 / 488) * 140);
+      const hWed = Math.round((data.wed / 488) * 140);
+
+      const barY1 = document.getElementById(`svg1-bar-y1`);
+      const barY2 = document.getElementById(`svg1-bar-y2`);
+      const barWed = document.getElementById(`svg1-bar-wed`);
+      if (barY1) { barY1.setAttribute(`y`, String(232 - hY1)); barY1.setAttribute(`height`, String(hY1)); }
+      if (barY2) { barY2.setAttribute(`y`, String(232 - hY2)); barY2.setAttribute(`height`, String(hY2)); }
+      if (barWed) { barWed.setAttribute(`y`, String(232 - hWed)); barWed.setAttribute(`height`, String(hWed)); }
+
+      const valY1 = document.getElementById(`svg1-val-y1`);
+      const valY2 = document.getElementById(`svg1-val-y2`);
+      const valWed = document.getElementById(`svg1-val-wed`);
+      if (valY1) valY1.textContent = `${data.y1} 萬`;
+      if (valY2) {
+        valY2.textContent = `${data.y2} 萬`;
+        valY2.setAttribute(`class`, data.y2 > 0 ? `svg-text-cream svg-num` : `svg-text-dark svg-num`);
+      }
+      if (valWed) {
+        valWed.textContent = `${data.wed} 萬`;
+        valWed.setAttribute(`class`, data.wed > 0 ? `svg-text-cream svg-num` : `svg-text-dark svg-num`);
+      }
+
+      const total = data.y1 + data.y2 + data.wed;
+      const totalEl = document.getElementById(`svg1-total-text`);
+      if (totalEl) totalEl.textContent = `${total.toLocaleString(`zh-Hant`)} 萬元（0 贈與稅）`;
+
+      const badge = document.getElementById(`timeline-stage-badge`);
+      const title = document.getElementById(`timeline-stage-title`);
+      const desc = document.getElementById(`timeline-stage-desc`);
+      const amt = document.getElementById(`timeline-stage-amount`);
+      const note = document.getElementById(`timeline-stage-note`);
+      if (badge) badge.textContent = data.badge;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (amt) amt.textContent = data.amount;
+      if (note) note.textContent = data.note;
+
+      persistState();
+    }
+
+    /* =========================================================================
+       Section 2: Interactive 4-Grandparent Flow Schematic
+    ========================================================================= */
+    function toggleFlowElder(idx) {
+      if (idx < 0 || idx > 3) return;
+      APP_STATE.flowElders[idx] = !APP_STATE.flowElders[idx];
+      renderFlowDiagram();
+      persistState();
+    }
+
+    function toggleFlowOption(opt) {
+      if (opt === 'cross') APP_STATE.flowCross = !APP_STATE.flowCross;
+      if (opt === 'wed') APP_STATE.flowWed = !APP_STATE.flowWed;
+      renderFlowDiagram();
+      persistState();
+    }
+
+    function renderFlowDiagram() {
+      const perBase = APP_STATE.flowCross ? 488 : 244;
+      const perWed = APP_STATE.flowWed ? 100 : 0;
+      const perTotal = perBase + perWed;
+
+      const crossBtn = document.getElementById(`flow-cross-toggle`);
+      const wedBtn = document.getElementById(`flow-wed-toggle`);
+      if (crossBtn) crossBtn.classList.toggle(`active`, APP_STATE.flowCross);
+      if (wedBtn) wedBtn.classList.toggle(`active`, APP_STATE.flowWed);
+
+      let hubA = 0;
+      let hubB = 0;
+      let activeCount = 0;
+
+      for (let i = 0; i < 4; i++) {
+        const active = APP_STATE.flowElders[i];
+        if (active) {
+          activeCount++;
+          if (i < 2) hubA += perTotal;
+          else hubB += perTotal;
+        }
+        const node = document.getElementById(`elder-node-${i}`);
+        const amtText = document.getElementById(`elder-amt-${i}`);
+        const flowLine = document.getElementById(`flow-line-${i}`);
+        if (node) {
+          node.classList.toggle(`is-inactive`, !active);
+          node.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        }
+        if (amtText) amtText.textContent = active ? `${perTotal} 萬元` : `0 萬元（未啟用）`;
+        if (flowLine) {
+          flowLine.classList.toggle(`active`, active);
+          flowLine.classList.toggle(`inactive`, !active);
+        }
+      }
+
+      const hubLineA = document.getElementById(`hub-line-a`);
+      const hubLineB = document.getElementById(`hub-line-b`);
+      if (hubLineA) {
+        hubLineA.classList.toggle(`active`, hubA > 0);
+        hubLineA.classList.toggle(`inactive`, hubA === 0);
+      }
+      if (hubLineB) {
+        hubLineB.classList.toggle(`active`, hubB > 0);
+        hubLineB.classList.toggle(`inactive`, hubB === 0);
+      }
+
+      const hubAmtA = document.getElementById(`hub-amt-a`);
+      const hubAmtB = document.getElementById(`hub-amt-b`);
+      const vaultTotal = document.getElementById(`vault-total`);
+      const vaultNote = document.getElementById(`vault-note`);
+      const total = hubA + hubB;
+
+      if (hubAmtA) hubAmtA.textContent = formatWanShort(hubA);
+      if (hubAmtB) hubAmtB.textContent = formatWanShort(hubB);
+      if (vaultTotal) vaultTotal.textContent = formatWanShort(total);
+      if (vaultNote) vaultNote.textContent = `${activeCount} 位長輩參與`;
+
+      const msg = document.getElementById(`flow-inspector-msg`);
+      if (msg) {
+        if (activeCount === 0) {
+          msg.className = `status-banner warn`;
+          msg.textContent = `目前未啟用任何長輩節點，請點擊圖中任一位長輩卡片啟動額度計算。`;
+        } else {
+          msg.className = `status-banner`;
+          const timingLabel = APP_STATE.flowCross ? `跨年兩次（244 萬 × 2）` : `單年度一次（244 萬）`;
+          const wedLabel = APP_STATE.flowWed ? `＋ 婚嫁 100 萬` : `（未含婚嫁）`;
+          msg.textContent = `目前啟用 ${activeCount} 位長輩，每位依「${timingLabel} ${wedLabel}」計算為 ${perTotal} 萬元，小倆口合計可合法免稅取得 ${total.toLocaleString(`zh-Hant`)} 萬元。`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       Section 2b: Pattern Explorer Chart.js
+    ========================================================================= */
+    function setExplorerChartMode(mode) {
+      APP_STATE.explorerMode = mode === 'years' ? 'years' : 'stack';
+      const btnStack = document.getElementById(`chart-mode-stack`);
+      const btnYears = document.getElementById(`chart-mode-years`);
+      if (btnStack) btnStack.classList.toggle(`active`, APP_STATE.explorerMode === 'stack');
+      if (btnYears) btnYears.classList.toggle(`active`, APP_STATE.explorerMode === 'years');
+      renderExplorerChart();
+      persistState();
+    }
+
+    function renderExplorerChart() {
+      const canvas = document.getElementById(`explorerChart`);
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      if (explorerChartInstance) {
+        explorerChartInstance.destroy();
+        explorerChartInstance = null;
+      }
+
+      const labels = [
+        `單人單年`,
+        `父母單年`,
+        `父母跨年`,
+        `父母跨年+婚嫁`,
+        `四長輩跨年`,
+        `四長輩跨年+婚嫁`
+      ];
+
+      const c1 = getCssToken(`--data-1`);
+      const c2 = getCssToken(`--data-2`);
+      const c3 = getCssToken(`--data-3`);
+      const c4 = getCssToken(`--data-4`);
+      const ink = getCssToken(`--on-surface`);
+      const muted = getCssToken(`--on-surface-variant`);
+      const grid = getCssToken(`--outline-variant`);
+
+      const caption = document.getElementById(`explorer-chart-caption`);
+
+      if (APP_STATE.explorerMode === 'stack') {
+        if (caption) caption.textContent = `清楚比較「第一年度 244 萬額度」、「跨年第二年度額度」與「婚嫁贈與加碼」在六種家庭規模下的貢獻比例。`;
+        explorerChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: `第一年度 (12 月底)`,
+                data: [244, 488, 488, 488, 976, 976],
+                backgroundColor: c1,
+                borderRadius: 2
+              },
+              {
+                label: `跨年第二年度 (1 月初)`,
+                data: [0, 0, 488, 488, 976, 976],
+                backgroundColor: c2,
+                borderRadius: 2
+              },
+              {
+                label: `婚嫁贈與加碼`,
+                data: [0, 0, 0, 200, 0, 400],
+                backgroundColor: c3,
+                borderRadius: 2
+              }
+            ]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: {
+                stacked: true,
+                grid: { color: grid },
+                ticks: {
+                  color: muted,
+                  callback: function(val) { return val.toLocaleString(`zh-Hant`) + ` 萬`; }
+                }
+              },
+              y: {
+                stacked: true,
+                grid: { display: false },
+                ticks: { color: ink, font: { weight: '600' } }
+              }
+            },
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { color: ink, boxWidth: 12, padding: 14 }
+              },
+              tooltip: {
+                callbacks: {
+                  footer: function(items) {
+                    let sum = 0;
+                    items.forEach(function(item) { sum += item.parsed.x || 0; });
+                    return `組合總計：` + sum.toLocaleString(`zh-Hant`) + ` 萬元`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      } else {
+        if (caption) caption.textContent = `換算為「單一贈與人每年僅送 244 萬」所需耗費的年數：四長輩聯手操作一個月，等於單人慢慢送 9.64 年。`;
+        explorerChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: `等同單人逐年贈與所需年數（年）`,
+                data: [1.0, 2.0, 4.0, 4.82, 8.0, 9.64],
+                backgroundColor: [c4, c4, c1, c2, c1, c3],
+                borderRadius: 2
+              }
+            ]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: {
+                grid: { color: grid },
+                ticks: {
+                  color: muted,
+                  callback: function(val) { return val + ` 年`; }
+                }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: ink, font: { weight: '600' } }
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(item) {
+                    return `相當於單人贈與 ` + item.parsed.x + ` 年的免稅空間`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    /* =========================================================================
+       Section 3: Interactive Scenario Calculator
+    ========================================================================= */
+    function applyCalcPreset(preset) {
+      if (preset === 'single') {
+        APP_STATE.calcElders = [true, false, false, false];
+        APP_STATE.calcTiming = 1;
+        APP_STATE.calcWedding = 0;
+        APP_STATE.calcPerAmount = 244;
+      } else if (preset === 'parents_cross') {
+        APP_STATE.calcElders = [true, true, false, false];
+        APP_STATE.calcTiming = 2;
+        APP_STATE.calcWedding = 0;
+        APP_STATE.calcPerAmount = 244;
+      } else if (preset === 'one_wedding') {
+        APP_STATE.calcElders = [true, true, false, false];
+        APP_STATE.calcTiming = 2;
+        APP_STATE.calcWedding = 100;
+        APP_STATE.calcPerAmount = 244;
+      } else {
+        APP_STATE.calcElders = [true, true, true, true];
+        APP_STATE.calcTiming = 2;
+        APP_STATE.calcWedding = 100;
+        APP_STATE.calcPerAmount = 244;
+      }
+      syncCalcInputsFromState();
+      recalculateScenario();
+    }
+
+    function syncCalcInputsFromState() {
+      for (let i = 0; i < 4; i++) {
+        const cb = document.getElementById(`calc-e${i}`);
+        if (cb) cb.checked = APP_STATE.calcElders[i];
+      }
+      const timingSel = document.getElementById(`calc-timing`);
+      const wedSel = document.getElementById(`calc-wedding`);
+      const perSlider = document.getElementById(`calc-per-slider`);
+      const perInput = document.getElementById(`calc-per-input`);
+      const yrsSlider = document.getElementById(`calc-years-slider`);
+      const yrsInput = document.getElementById(`calc-years-input`);
+      if (timingSel) timingSel.value = String(APP_STATE.calcTiming);
+      if (wedSel) wedSel.value = String(APP_STATE.calcWedding);
+      if (perSlider) perSlider.value = String(APP_STATE.calcPerAmount);
+      if (perInput) perInput.value = String(APP_STATE.calcPerAmount);
+      if (yrsSlider) yrsSlider.value = String(APP_STATE.calcYears);
+      if (yrsInput) yrsInput.value = String(APP_STATE.calcYears);
+    }
+
+    function syncPerAmountFromSlider(val) {
+      const n = Math.max(1, Math.min(244, Number(val) || 244));
+      APP_STATE.calcPerAmount = n;
+      const numEl = document.getElementById(`calc-per-input`);
+      if (numEl) numEl.value = String(n);
+      recalculateScenario();
+    }
+
+    function syncPerAmountFromNumber(val) {
+      let n = Number(val);
+      if (isNaN(n)) return;
+      n = Math.max(1, Math.min(244, Math.round(n)));
+      APP_STATE.calcPerAmount = n;
+      const sliderEl = document.getElementById(`calc-per-slider`);
+      if (sliderEl) sliderEl.value = String(n);
+      recalculateScenario();
+    }
+
+    function syncYearsFromSlider(val) {
+      const n = Math.max(1, Math.min(10, Number(val) || 1));
+      APP_STATE.calcYears = n;
+      const numEl = document.getElementById(`calc-years-input`);
+      if (numEl) numEl.value = String(n);
+      recalculateScenario();
+    }
+
+    function syncYearsFromNumber(val) {
+      let n = Number(val);
+      if (isNaN(n)) return;
+      n = Math.max(1, Math.min(10, Math.round(n)));
+      APP_STATE.calcYears = n;
+      const sliderEl = document.getElementById(`calc-years-slider`);
+      if (sliderEl) sliderEl.value = String(n);
+      recalculateScenario();
+    }
+
+    function recalculateScenario() {
+      let count = 0;
+      for (let i = 0; i < 4; i++) {
+        const cb = document.getElementById(`calc-e${i}`);
+        const wrap = document.getElementById(`calc-wrap-e${i}`);
+        const checked = cb ? cb.checked : APP_STATE.calcElders[i];
+        APP_STATE.calcElders[i] = checked;
+        if (checked) count++;
+        if (wrap) wrap.classList.toggle(`selected`, checked);
+      }
+
+      const timingSel = document.getElementById(`calc-timing`);
+      const wedSel = document.getElementById(`calc-wedding`);
+      const timing = timingSel ? Number(timingSel.value) : APP_STATE.calcTiming;
+      const wedPer = wedSel ? Number(wedSel.value) : APP_STATE.calcWedding;
+      APP_STATE.calcTiming = timing;
+      APP_STATE.calcWedding = wedPer;
+
+      const perAmt = APP_STATE.calcPerAmount;
+      const yrs = APP_STATE.calcYears;
+
+      const y1Total = count * perAmt;
+      const y2Total = timing === 2 ? count * perAmt : 0;
+      const wedTotal = count * wedPer;
+      const shortTotal = y1Total + y2Total + wedTotal;
+      const longTotal = (count * perAmt * yrs) + wedTotal;
+
+      const countBadge = document.getElementById(`calc-elder-count-badge`);
+      const totalOut = document.getElementById(`calc-total-out`);
+      const subOut = document.getElementById(`calc-subtitle-out`);
+      const y1Out = document.getElementById(`calc-y1-out`);
+      const y2Out = document.getElementById(`calc-y2-out`);
+      const wedOut = document.getElementById(`calc-wed-out`);
+      const longLabel = document.getElementById(`calc-long-label`);
+      const longOut = document.getElementById(`calc-long-out`);
+      const insight = document.getElementById(`calc-insight-banner`);
+
+      if (countBadge) countBadge.textContent = `已選 ${count} 位長輩`;
+      if (totalOut) totalOut.textContent = formatWan(shortTotal);
+      if (y1Out) y1Out.textContent = formatWan(y1Total);
+      if (y2Out) y2Out.textContent = formatWan(y2Total);
+      if (wedOut) wedOut.textContent = formatWan(wedTotal);
+      if (longLabel) longLabel.textContent = wedPer > 0 ? `${yrs} 年持續贈與累計（含婚嫁）` : `${yrs} 年持續贈與累計`;
+      if (longOut) longOut.textContent = formatWan(longTotal);
+
+      if (subOut) {
+        if (count === 0) {
+          subOut.textContent = `請至少勾選 1 位參與贈與的長輩`;
+          subOut.className = `figure-delta`;
+        } else {
+          const tDesc = timing === 2 ? `跨年 2 次` : `單年 1 次`;
+          const wDesc = wedPer > 0 ? ` ＋ 婚嫁 ${wedTotal.toLocaleString(`zh-Hant`)} 萬` : ``;
+          subOut.textContent = `${count} 位長輩 × ${tDesc} × ${perAmt} 萬${wDesc}（贈與稅 0 元）`;
+          subOut.className = `figure-delta positive`;
+        }
+      }
+
+      if (insight) {
+        if (count === 0) {
+          insight.className = `status-banner warn`;
+          insight.textContent = `目前尚未選擇任何長輩。請勾選至少一位長輩以計算免稅移轉架構。`;
+        } else {
+          const equivSingleYears = (shortTotal / 244).toFixed(2);
+          const unutilized = (4 - count) * (perAmt * timing + wedPer) + (244 - perAmt) * count * timing;
+          insight.className = `status-banner`;
+          insight.textContent = `若單靠一位贈與人每年 244 萬慢慢移轉，累積 ${shortTotal.toLocaleString(`zh-Hant`)} 萬元需耗時 ${equivSingleYears} 年；此配置尚有約 ${unutilized.toLocaleString(`zh-Hant`)} 萬元潛在家族最高額度空間（與 2,352 萬上限相比）。`;
+        }
+      }
+
+      persistState();
+    }
+
+    function applyCalcToTrackerTarget() {
+      let count = 0;
+      for (let i = 0; i < 4; i++) {
+        if (APP_STATE.calcElders[i]) count++;
+      }
+      const shortTotal = count * APP_STATE.calcPerAmount * APP_STATE.calcTiming + count * APP_STATE.calcWedding;
+      APP_STATE.trackerTarget = Math.max(244, shortTotal);
+      renderLedger();
+      persistState();
+      const targetSec = document.getElementById(`sec-tracker`);
+      if (targetSec) targetSec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function syncCalcYearsToPolicy() {
+      const capped = Math.max(1, Math.min(6, APP_STATE.calcYears));
+      setPolicyYears(capped);
+      const targetSec = document.getElementById(`sec-insurance`);
+      if (targetSec) targetSec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       Section 4: Dual-Policy Strategy Interactive SVG & Chart.js
+    ========================================================================= */
+    const POLICY_MODES = {
+      hold: {
+        title: `模式：保單價值金穩健滾存`,
+        desc: `避免年幼子女拿現金亂花，資產鎖定於保單價值準備金`
+      },
+      proof: {
+        title: `模式：未來銀行或留學財力證明`,
+        desc: `累積之高額保單價值準備金，可作為子女未來重要財力證明`
+      },
+      loan: {
+        title: `模式：急用保單借款／解約調度`,
+        desc: `哪一年真有資金需求時，可隨時解約或辦理保單借款，運用超彈性`
+      }
+    };
+
+    function setPolicyMode(mode) {
+      if (!POLICY_MODES[mode]) return;
+      APP_STATE.policyMode = mode;
+      [`hold`, `proof`, `loan`].forEach(function(m) {
+        const btn = document.getElementById(`pol-btn-${m}`);
+        if (btn) btn.classList.toggle(`active`, m === mode);
+      });
+      const titleEl = document.getElementById(`svg3-life-mode-title`);
+      const descEl = document.getElementById(`svg3-life-mode-desc`);
+      if (titleEl) titleEl.textContent = POLICY_MODES[mode].title;
+      if (descEl) descEl.textContent = POLICY_MODES[mode].desc;
+      persistState();
+    }
+
+    function setPolicyYears(yrs) {
+      const y = Math.max(1, Math.min(6, Number(yrs) || 1));
+      APP_STATE.policyYears = y;
+
+      const slider = document.getElementById(`policy-years-slider`);
+      const sel = document.getElementById(`policy-years-select`);
+      if (slider) slider.value = String(y);
+      if (sel) sel.value = String(y);
+
+      const cumEach = y * 244;
+      const cumTotal = y * 488;
+      const monthly = y * 2;
+      const yearlyDiv = monthly * 12;
+
+      const lifeEl = document.getElementById(`svg3-life-cum`);
+      const divEl = document.getElementById(`svg3-div-cum`);
+      const monEl = document.getElementById(`svg3-monthly-income`);
+      const sumEl = document.getElementById(`policy-chart-summary`);
+
+      if (lifeEl) lifeEl.textContent = formatWan(cumEach);
+      if (divEl) divEl.textContent = formatWan(cumEach);
+      if (monEl) monEl.textContent = `約 ${monthly} 萬元 / 月（年領 ${yearlyDiv} 萬）`;
+      if (sumEl) {
+        sumEl.textContent = `連續第 ${y} 年每年操作 488 萬元，累計免稅移轉 ${cumTotal.toLocaleString(`zh-Hant`)} 萬元，月配息現金流已成長至約 ${monthly} 萬元/月（相當於每年 ${yearlyDiv} 萬元被動收入），且投資型保單本金仍維持 ${cumEach.toLocaleString(`zh-Hant`)} 萬元。`;
+      }
+
+      renderPolicyChart();
+      persistState();
+    }
+
+    function renderPolicyChart() {
+      const canvas = document.getElementById(`policyChart`);
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      if (policyChartInstance) {
+        policyChartInstance.destroy();
+        policyChartInstance = null;
+      }
+
+      const activeYear = APP_STATE.policyYears;
+      const years = [`第1年`, `第2年`, `第3年`, `第4年`, `第5年`, `第6年`];
+      const divPrincipal = [244, 488, 732, 976, 1220, 1464];
+      const lifePrincipal = [244, 488, 732, 976, 1220, 1464];
+      const monthlyCash = [2, 4, 6, 8, 10, 12];
+
+      const c1 = getCssToken(`--data-1`);
+      const c2 = getCssToken(`--data-2`);
+      const c3 = getCssToken(`--data-3`);
+      const ctxColor = getCssToken(`--data-context`);
+      const ink = getCssToken(`--on-surface`);
+      const muted = getCssToken(`--on-surface-variant`);
+      const grid = getCssToken(`--outline-variant`);
+
+      const barColorsDiv = years.map(function(_, idx) { return idx < activeYear ? c3 : ctxColor; });
+      const barColorsLife = years.map(function(_, idx) { return idx < activeYear ? c1 : ctxColor; });
+
+      policyChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: years,
+          datasets: [
+            {
+              label: `純壽險保單累計（萬元）`,
+              data: lifePrincipal,
+              backgroundColor: barColorsLife,
+              yAxisID: 'y',
+              borderRadius: 2
+            },
+            {
+              label: `月配息保單本金累計（萬元）`,
+              data: divPrincipal,
+              backgroundColor: barColorsDiv,
+              yAxisID: 'y',
+              borderRadius: 2
+            },
+            {
+              label: `每月被動配息（萬元/月）`,
+              data: monthlyCash,
+              type: 'line',
+              borderColor: c2,
+              backgroundColor: c2,
+              borderWidth: 2.5,
+              pointRadius: 4,
+              tension: 0.15,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: ink, font: { weight: '600' } }
+            },
+            y: {
+              type: 'linear',
+              position: 'left',
+              stacked: true,
+              grid: { color: grid },
+              ticks: {
+                color: muted,
+                callback: function(v) { return v.toLocaleString(`zh-Hant`) + ` 萬`; }
+              }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              min: 0,
+              max: 14,
+              grid: { drawOnChartArea: false },
+              ticks: {
+                color: c2,
+                callback: function(v) { return v + ` 萬/月`; }
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: ink, boxWidth: 12, padding: 12 }
+            }
+          }
+        }
+      });
+    }
+
+    /* =========================================================================
+       Section 5: Checklist & Family Transfer Ledger Tracker
+    ========================================================================= */
+    function toggleChecklistItem(idx) {
+      if (idx < 0 || idx > 3) return;
+      const cb = document.getElementById(`chk-${idx}`);
+      APP_STATE.checklist[idx] = cb ? cb.checked : !APP_STATE.checklist[idx];
+      renderChecklist();
+      persistState();
+    }
+
+    function renderChecklist() {
+      let doneCount = 0;
+      for (let i = 0; i < 4; i++) {
+        const done = Boolean(APP_STATE.checklist[i]);
+        if (done) doneCount++;
+        const cb = document.getElementById(`chk-${i}`);
+        const row = document.getElementById(`chk-row-${i}`);
+        if (cb) cb.checked = done;
+        if (row) row.classList.toggle(`done`, done);
+      }
+      const pctEl = document.getElementById(`checklist-pct`);
+      const barEl = document.getElementById(`checklist-progress-bar`);
+      if (pctEl) pctEl.textContent = `${doneCount} / 4 完成`;
+      if (barEl) barEl.style.width = `${(doneCount / 4) * 100}%`;
+    }
+
+    function addLedgerEntry(evt) {
+      if (evt) evt.preventDefault();
+      const donorEl = document.getElementById(`entry-donor`);
+      const batchEl = document.getElementById(`entry-batch`);
+      const amtEl = document.getElementById(`entry-amount`);
+      const toolEl = document.getElementById(`entry-tool`);
+      const msgEl = document.getElementById(`tracker-form-msg`);
+
+      const donor = donorEl ? donorEl.value : `男方父親`;
+      const batch = batchEl ? batchEl.value : `12月底首波`;
+      const amount = amtEl ? Number(amtEl.value) : 244;
+      const tool = toolEl ? toolEl.value : `純壽險保單`;
+
+      if (isNaN(amount) || amount <= 0) {
+        if (msgEl) { msgEl.style.color = `var(--error)`; msgEl.textContent = `請輸入大於 0 的有效金額（萬元）。`; }
+        return;
+      }
+      if (batch === `婚嫁贈與` && amount > 100) {
+        if (msgEl) { msgEl.style.color = `var(--error)`; msgEl.textContent = `單一長輩婚嫁贈與免稅額度上限為 100 萬元，請調整金額。`; }
+        return;
+      }
+      if (batch !== `婚嫁贈與` && amount > 244) {
+        if (msgEl) { msgEl.style.color = `var(--error)`; msgEl.textContent = `單一長輩單年度一般免稅額度上限為 244 萬元，請調整金額。`; }
+        return;
+      }
+
+      APP_STATE.ledger.push({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        donor,
+        batch,
+        tool,
+        amount,
+        done: false
+      });
+
+      if (msgEl) {
+        msgEl.style.color = `var(--secondary)`;
+        msgEl.textContent = `已登錄：${donor}（${batch}）${amount} 萬元。`;
+      }
+
+      renderLedger();
+      persistState();
+    }
+
+    function loadSampleLedger() {
+      APP_STATE.trackerTarget = 2352;
+      APP_STATE.ledger = [];
+      let seq = 1;
+      ELDER_NAMES.forEach(function(donor, idx) {
+        APP_STATE.ledger.push({
+          id: 1000 + seq++,
+          donor,
+          batch: `12月底首波`,
+          tool: idx % 2 === 0 ? `純壽險保單` : `投資型月配息保單`,
+          amount: 244,
+          done: true
+        });
+        APP_STATE.ledger.push({
+          id: 1000 + seq++,
+          donor,
+          batch: `1月初跨年`,
+          tool: idx % 2 === 0 ? `投資型月配息保單` : `純壽險保單`,
+          amount: 244,
+          done: false
+        });
+        APP_STATE.ledger.push({
+          id: 1000 + seq++,
+          donor,
+          batch: `婚嫁贈與`,
+          tool: `子女專戶存款`,
+          amount: 100,
+          done: false
+        });
+      });
+
+      const msgEl = document.getElementById(`tracker-form-msg`);
+      if (msgEl) {
+        msgEl.style.color = `var(--secondary)`;
+        msgEl.textContent = `已載入四位長輩 2,352 萬元完整跨年＋婚嫁標準規劃清單（共 12 筆明細）。`;
+      }
+      renderLedger();
+      persistState();
+    }
+
+    function toggleLedgerRowDone(id) {
+      for (let i = 0; i < APP_STATE.ledger.length; i++) {
+        if (APP_STATE.ledger[i].id === id) {
+          APP_STATE.ledger[i].done = !APP_STATE.ledger[i].done;
+          break;
+        }
+      }
+      renderLedger();
+      persistState();
+    }
+
+    function deleteLedgerRow(id) {
+      APP_STATE.ledger = APP_STATE.ledger.filter(function(item) { return item.id !== id; });
+      renderLedger();
+      persistState();
+    }
+
+    function resetTrackerData(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再按一次確認清空`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `重設紀錄`;
+      APP_STATE.ledger = [];
+      APP_STATE.checklist = [false, false, false, false];
+      const msgEl = document.getElementById(`tracker-form-msg`);
+      if (msgEl) {
+        msgEl.style.color = `var(--on-surface-variant)`;
+        msgEl.textContent = `已清空家族撥付紀錄與檢核進度。`;
+      }
+      renderChecklist();
+      renderLedger();
+      persistState();
+    }
+
+    function renderLedger() {
+      const emptyEl = document.getElementById(`ledger-empty-state`);
+      const wrapEl = document.getElementById(`ledger-table-wrap`);
+      const tbody = document.getElementById(`ledger-tbody`);
+      const totalCell = document.getElementById(`ledger-total-cell`);
+      const statusCell = document.getElementById(`ledger-status-cell`);
+      const progLabel = document.getElementById(`tracker-progress-label`);
+      const progBar = document.getElementById(`tracker-progress-bar`);
+
+      const target = Math.max(1, APP_STATE.trackerTarget || 2352);
+      let plannedSum = 0;
+      let doneSum = 0;
+
+      APP_STATE.ledger.forEach(function(item) {
+        plannedSum += Number(item.amount) || 0;
+        if (item.done) doneSum += Number(item.amount) || 0;
+      });
+
+      const pct = Math.min(100, Math.round((plannedSum / target) * 100));
+      if (progLabel) progLabel.textContent = `${plannedSum.toLocaleString(`zh-Hant`)} / ${target.toLocaleString(`zh-Hant`)} 萬元 (${pct}%)`;
+      if (progBar) progBar.style.width = `${pct}%`;
+
+      if (APP_STATE.ledger.length === 0) {
+        if (emptyEl) emptyEl.style.display = `grid`;
+        if (wrapEl) wrapEl.style.display = `none`;
+        return;
+      }
+
+      if (emptyEl) emptyEl.style.display = `none`;
+      if (wrapEl) wrapEl.style.display = `block`;
+
+      if (tbody) {
+        tbody.innerHTML = ``;
+        APP_STATE.ledger.forEach(function(row) {
+          const tr = document.createElement(`tr`);
+          if (row.done) tr.className = `is-highlight`;
+
+          const tdDonor = document.createElement(`td`);
+          tdDonor.textContent = row.donor;
+
+          const tdBatch = document.createElement(`td`);
+          tdBatch.textContent = row.batch;
+
+          const tdTool = document.createElement(`td`);
+          tdTool.textContent = row.tool;
+
+          const tdAmt = document.createElement(`td`);
+          tdAmt.className = `num`;
+          tdAmt.textContent = `${Number(row.amount).toLocaleString(`zh-Hant`)} 萬`;
+
+          const tdState = document.createElement(`td`);
+          const toggleBtn = document.createElement(`button`);
+          toggleBtn.type = `button`;
+          toggleBtn.className = row.done ? `btn-primary` : `btn-secondary`;
+          toggleBtn.style.minHeight = `34px`;
+          toggleBtn.style.padding = `var(--space-xs) var(--space-sm)`;
+          toggleBtn.textContent = row.done ? `已完成匯款` : `規劃中`;
+          toggleBtn.onclick = function() { toggleLedgerRowDone(row.id); };
+          tdState.appendChild(toggleBtn);
+
+          const tdAction = document.createElement(`td`);
+          tdAction.className = `num`;
+          const delBtn = document.createElement(`button`);
+          delBtn.type = `button`;
+          delBtn.className = `btn-danger-outline`;
+          delBtn.style.minHeight = `34px`;
+          delBtn.style.padding = `var(--space-xs) var(--space-sm)`;
+          delBtn.textContent = `移除`;
+          delBtn.onclick = function() { deleteLedgerRow(row.id); };
+          tdAction.appendChild(delBtn);
+
+          tr.appendChild(tdDonor);
+          tr.appendChild(tdBatch);
+          tr.appendChild(tdTool);
+          tr.appendChild(tdAmt);
+          tr.appendChild(tdState);
+          tr.appendChild(tdAction);
+          tbody.appendChild(tr);
+        });
+      }
+
+      if (totalCell) totalCell.textContent = `${doneSum.toLocaleString(`zh-Hant`)} / ${plannedSum.toLocaleString(`zh-Hant`)} 萬`;
+      if (statusCell) statusCell.textContent = `共 ${APP_STATE.ledger.length} 筆（目標 ${target.toLocaleString(`zh-Hant`)} 萬）`;
+    }
+
+    function exportLedgerCSV() {
+      const msgEl = document.getElementById(`tracker-form-msg`);
+      if (APP_STATE.ledger.length === 0) {
+        if (msgEl) {
+          msgEl.style.color = `var(--tertiary)`;
+          msgEl.textContent = `目前尚無紀錄可匯出，請先新增撥付項目或載入範例。`;
+        }
+        return;
+      }
+
+      const header = `贈與長輩,時間批次,配置工具,金額(萬元),執行狀態\n`;
+      const rows = APP_STATE.ledger.map(function(r) {
+        return `${r.donor},${r.batch},${r.tool},${r.amount},${r.done ? `已完成匯款` : `規劃中`}`;
+      }).join(`\n`);
+      const csvContent = `\uFEFF` + header + rows;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'cross_year_gift_plan.csv'
+        });
+      } else {
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'cross_year_gift_plan.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      if (msgEl) {
+        msgEl.style.color = `var(--secondary)`;
+        msgEl.textContent = `已匯出跨年贈與配置紀錄（cross_year_gift_plan.csv）。`;
+      }
+    }
+
+    /* =========================================================================
+       Scroll Reveal & Initialization
+    ========================================================================= */
+    function initScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(function(s) { s.classList.add('is-visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function(sec) { obs.observe(sec); });
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      initScrollReveal();
+
+      setTimelineStage(APP_STATE.timelineStage);
+      renderFlowDiagram();
+      setExplorerChartMode(APP_STATE.explorerMode);
+      syncCalcInputsFromState();
+      recalculateScenario();
+      setPolicyMode(APP_STATE.policyMode);
+      setPolicyYears(APP_STATE.policyYears);
+      renderChecklist();
+      renderLedger();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

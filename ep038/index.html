@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>保險初心與價值：互動式視覺指南、模式儀表板與情境實踐工具</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Derived semantic & surface mixes */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+      --title-band-lede: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+      --title-band-brass: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --wash-positive: color-mix(in srgb, var(--secondary) 10%, var(--surface-container-low));
+      --wash-warning: color-mix(in srgb, var(--tertiary) 10%, var(--surface-container-low));
+      --wash-error: color-mix(in srgb, var(--error) 9%, var(--surface-container-low));
+      --wash-navy: color-mix(in srgb, var(--primary) 7%, var(--surface-container-low));
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts (Traditional Chinese + Charter pairing) */
+      --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+
+      /* Shape (2px Charter squared corners) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Charter Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--title-band-brass);
+      margin-bottom: var(--space-sm);
+      letter-spacing: 0.04em;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-primary);
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--title-band-lede);
+      max-width: 62ch;
+      margin: 0;
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--title-band-brass);
+    }
+    .title-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+      justify-content: space-between;
+      margin-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--title-band-lede);
+    }
+    .anchor-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .anchor-nav a {
+      color: var(--on-primary);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      font-size: var(--label-size);
+      font-weight: 500;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .anchor-nav a:hover {
+      border-bottom-color: var(--title-band-brass);
+    }
+
+    /* Typography & Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-summary {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Charter Figure Cards */
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+    .figure-delta.is-positive { color: var(--positive); }
+    .figure-delta.is-negative { color: var(--error); }
+    .figure-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin-top: var(--space-xs);
+    }
+
+    /* Asymmetric Editorial Split Layouts */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-balanced {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-tool {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Leaf Panels & Quote Blocks */
+    .leaf-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .leaf-panel-quiet {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .quote-rule {
+      border-left: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      margin: var(--space-md) 0;
+    }
+    .quote-rule p {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    /* Tags & Stamps */
+    .charter-tag {
+      display: inline-block;
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      line-height: 1.4;
+    }
+    .charter-tag.is-positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .charter-tag.is-error {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Buttons (Charter 2px squared corners, min 44px touch target) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-danger {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger:hover {
+      background: var(--wash-error);
+    }
+    .btn-danger.is-armed {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Interactive SVG Stage Styling */
+    .svg-stage {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .svg-stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+    .svg-caption-bar {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+
+    /* Interactive SVG Elements */
+    .svg-interactive-group {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .svg-interactive-group:focus-visible {
+      outline: none;
+    }
+    .svg-interactive-group:focus-visible .svg-focus-ring {
+      stroke: var(--focus);
+      stroke-width: 2.5;
+      stroke-dasharray: 4 2;
+    }
+    .svg-tier-box {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .svg-interactive-group:hover .svg-tier-box,
+    .svg-interactive-group.is-active .svg-tier-box {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.2;
+    }
+    .svg-tier-foundation {
+      fill: var(--primary);
+      stroke: var(--outline);
+      stroke-width: 2;
+    }
+    .svg-interactive-group.is-active .svg-tier-foundation,
+    .svg-interactive-group:hover .svg-tier-foundation {
+      fill: color-mix(in srgb, var(--primary) 88%, var(--secondary));
+    }
+
+    /* Temple Inversion State */
+    .temple-stress-layer {
+      opacity: 0;
+      transition: opacity var(--dur-short) var(--ease-out);
+      pointer-events: none;
+    }
+    .temple-svg.is-inverted .temple-stress-layer {
+      opacity: 1;
+    }
+    .temple-svg.is-inverted .temple-pillar-rect {
+      stroke: var(--error);
+      stroke-dasharray: 5 3;
+    }
+    .temple-svg.is-inverted .temple-roof-group {
+      transform: translateY(8px);
+    }
+    .temple-roof-group {
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Panorama Scene Modes */
+    .scene-office-group,
+    .scene-market-group {
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .panorama-svg.focus-office .scene-market-group { opacity: 0.35; }
+    .panorama-svg.focus-market .scene-office-group { opacity: 0.35; }
+
+    .svg-hotspot-circle {
+      fill: var(--surface-container-low);
+      stroke: var(--primary);
+      stroke-width: 2;
+      transition: fill var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .svg-interactive-group:hover .svg-hotspot-circle,
+    .svg-interactive-group.is-active .svg-hotspot-circle {
+      fill: var(--primary);
+    }
+    .svg-hotspot-text {
+      fill: var(--primary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .svg-interactive-group:hover .svg-hotspot-text,
+    .svg-interactive-group.is-active .svg-hotspot-text {
+      fill: var(--on-primary);
+    }
+
+    /* Scale Beam Animation */
+    .scale-beam-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .evidence-block-rect {
+      fill: var(--surface-container);
+      stroke: var(--outline-variant);
+      stroke-width: 1.5;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .svg-interactive-group.is-verified .evidence-block-rect {
+      fill: var(--wash-positive);
+      stroke: var(--secondary);
+      stroke-width: 2;
+    }
+
+    /* Quadrant Node States */
+    .quad-node {
+      cursor: pointer;
+    }
+    .quad-node-ring {
+      fill: var(--surface-container-low);
+      stroke: var(--primary);
+      stroke-width: 2;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .quad-node.is-active .quad-node-ring {
+      fill: var(--primary);
+      stroke: var(--outline);
+      stroke-width: 2.5;
+    }
+    .quad-node.is-active .quad-node-code {
+      fill: var(--on-primary);
+    }
+    .quad-node-code {
+      fill: var(--primary);
+      font-family: var(--font-label);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Dashboard & Chart Containers */
+    .chart-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chart-box {
+      position: relative;
+      min-height: 320px;
+      width: 100%;
+    }
+
+    /* Charter Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.charter-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+      white-space: nowrap;
+    }
+    table.charter-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    table.charter-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.charter-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    table.charter-table tbody tr.is-selected {
+      background: var(--primary-container);
+    }
+    .num-cell {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Form Controls & Sliders (Always-visible labels above inputs) */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    label.field-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 84px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 6px;
+      cursor: pointer;
+    }
+    input[type="number"],
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: 2rem;
+    }
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    /* Checklist & Log Tracker */
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: start;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container);
+    }
+    .check-item.is-checked {
+      background: var(--wash-positive);
+      border-color: var(--secondary);
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0 0;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .check-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .check-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .log-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .log-entry {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      border-top: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: var(--space-md);
+    }
+    .empty-state {
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+    }
+
+    /* Inline Form Message */
+    .inline-status {
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-height: 1.25rem;
+    }
+    .inline-status.is-error { color: var(--error); }
+    .inline-status.is-success { color: var(--positive); }
+
+    /* Callout Banner */
+    .diagnosis-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--primary);
+      background: var(--wash-navy);
+    }
+    .diagnosis-box.is-healthy {
+      border-left-color: var(--secondary);
+      background: var(--wash-positive);
+    }
+    .diagnosis-box.is-warning {
+      border-left-color: var(--tertiary);
+      background: var(--wash-warning);
+    }
+    .diagnosis-box.is-critical {
+      border-left-color: var(--error);
+      background: var(--wash-error);
+    }
+
+    /* Footer */
+    .charter-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .split-editorial,
+      .split-balanced,
+      .split-tool {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .title-band {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .dual-input-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Charter Full-Bleed Navy Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="title-kicker">保險專業倫理與組織實踐互動指南</div>
+      <h1>保險初心與價值</h1>
+      <p class="lede">
+        在保險業想讓更多人看見自己，最重要的不是刻意製造話題，而是清楚說出自己相信什麼，並用實際行動證明。當我們把客戶、夥伴和責任放在對的位置，業績才有長遠的意義。
+      </p>
+      <div class="title-meta-row">
+        <span>取材自個人筆記〈保險初心與價值〉｜核心原則與組織動態模型</span>
+        <nav class="anchor-nav" aria-label="章節導覽">
+          <a href="#sec-hierarchy">01 價值順位結構</a>
+          <a href="#sec-field">02 辦公室與市場</a>
+          <a href="#sec-advocacy">03 事實發聲天平</a>
+          <a href="#sec-dashboard">04 組織模式儀表板</a>
+          <a href="#sec-simulator">05 情境模擬計算機</a>
+          <a href="#sec-tracker">06 初心實踐追蹤器</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Opening Statement Figures: The Four-Tier Priority Order -->
+    <section aria-label="保險業務工作的輕重順序">
+      <div class="card-grid-4">
+        <article class="figure-card">
+          <span class="figure-label">第一順位 · 業務工作的根本</span>
+          <div class="figure-value">客戶的需求</div>
+          <div class="figure-delta is-positive">立場永遠擺在第一位</div>
+          <p class="figure-note">了解家庭真正需要的保障，提供適合建議；若只看成交數字，再漂亮的成績也失去意義。</p>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">第二順位 · 創造價值的核心</span>
+          <div class="figure-value">前線的夥伴</div>
+          <div class="figure-delta">承擔市場競爭與拒絕</div>
+          <p class="figure-note">每天實際拜訪客戶、整理需求、解決問題，為客戶與組織帶來實際成果的業務夥伴。</p>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">第三順位 · 制度與護盾</span>
+          <div class="figure-value">主管的支持</div>
+          <div class="figure-delta">釐清事實、維護合理對待</div>
+          <p class="figure-note">不只是分配目標與追蹤業績，更要在夥伴遇困時提供資源、依事實發聲與承擔。</p>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">最後順位 · 信任的副產品</span>
+          <div class="figure-value">公司的面子</div>
+          <div class="figure-delta is-negative">不可凌駕客戶與夥伴之上</div>
+          <p class="figure-note">組織形象終究建立在客戶信任與夥伴投入之上；只顧維護表面，長久便留不住信任。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 1: Interactive Visual Guide — The 4-Tier Architectural Hierarchy -->
+    <section id="sec-hierarchy" class="section-block reveal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">視覺指南 01｜結構與順位</span>
+          <h2>把客戶與夥伴放回承重位置：四層價值的建築秩序</h2>
+        </div>
+        <div class="btn-row" role="group" aria-label="架構狀態切換">
+          <button type="button" id="btn-order-proper" class="btn btn-secondary is-active" onclick="setTempleMode('proper')">正序架構：初心為本</button>
+          <button type="button" id="btn-order-inverted" class="btn btn-secondary" onclick="setTempleMode('inverted')">倒置架構：只顧面子與數字</button>
+        </div>
+      </div>
+
+      <p class="section-summary">
+        保險不是只談商品或業績。點擊下圖中任意一層建築結構，檢視該角色在組織中應有的位置，或切換至「倒置架構」觀察當面子與業績壓力壓過客戶需求時，團隊會如何產生結構裂痕。
+      </p>
+
+      <div class="split-editorial">
+        <!-- Interactive Architectural SVG #1 -->
+        <div class="svg-stage">
+          <div class="svg-stage-header">
+            <span class="charter-tag" id="temple-mode-tag">目前視角：正序穩固架構</span>
+            <span class="field-hint">點擊建築各層可檢視深度解析</span>
+          </div>
+
+          <svg id="temple-svg" class="temple-svg" viewBox="0 0 640 420" role="img" aria-label="保險組織四層價值建築結構互動圖">
+            <!-- Architectural background rule grid -->
+            <line x1="24" y1="380" x2="616" y2="380" stroke="var(--outline-variant)" stroke-width="1"></line>
+            <line x1="40" y1="36" x2="600" y2="36" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"></line>
+
+            <!-- Tier 4: Roof / Company Image -->
+            <g class="svg-interactive-group temple-roof-group" id="tier-group-4" tabindex="0" role="button" aria-label="第四順位：公司面子" onclick="selectTier(4)" onkeydown="handleSvgKey(event, 4, selectTier)">
+              <polygon class="svg-tier-box svg-focus-ring" points="90,96 320,34 550,96"></polygon>
+              <rect class="svg-tier-box" x="108" y="96" width="424" height="28"></rect>
+              <circle cx="320" cy="68" r="11" fill="none" stroke="var(--outline)" stroke-width="1.5"></circle>
+              <text x="320" y="72" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="700">04</text>
+              <text x="320" y="115" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15" font-weight="600">公司面子與外在形象（結果，而非目的）</text>
+            </g>
+
+            <!-- Tier 3: Support Beam / Leader Support -->
+            <g class="svg-interactive-group" id="tier-group-3" tabindex="0" role="button" aria-label="第三順位：主管提供的支持" onclick="selectTier(3)" onkeydown="handleSvgKey(event, 3, selectTier)">
+              <rect class="svg-tier-box svg-focus-ring" x="116" y="132" width="408" height="48"></rect>
+              <line x1="116" y1="136" x2="524" y2="136" stroke="var(--outline)" stroke-width="2"></line>
+              <rect x="132" y="145" width="28" height="22" fill="var(--primary)" rx="2"></rect>
+              <text x="146" y="160" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="11" font-weight="700">03</text>
+              <text x="330" y="161" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15" font-weight="600">主管支持：釐清問題、提供資源、依事實維護公平</text>
+            </g>
+
+            <!-- Tier 2: Four Pillars / Partners -->
+            <g class="svg-interactive-group is-active" id="tier-group-2" tabindex="0" role="button" aria-label="第二順位：前線業務夥伴" onclick="selectTier(2)" onkeydown="handleSvgKey(event, 2, selectTier)">
+              <rect class="svg-focus-ring" x="118" y="186" width="404" height="114" fill="transparent"></rect>
+              <!-- Pillar 1 -->
+              <rect class="svg-tier-box temple-pillar-rect" x="130" y="190" width="78" height="106"></rect>
+              <text x="169" y="236" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">持續拜訪</text>
+              <text x="169" y="256" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">承受拒絕</text>
+              <!-- Pillar 2 -->
+              <rect class="svg-tier-box temple-pillar-rect" x="228" y="190" width="78" height="106"></rect>
+              <text x="267" y="236" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">整理需求</text>
+              <text x="267" y="256" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">專業分析</text>
+              <!-- Pillar 3 -->
+              <rect class="svg-tier-box temple-pillar-rect" x="334" y="190" width="78" height="106"></rect>
+              <text x="373" y="236" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">解決問題</text>
+              <text x="373" y="256" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">創造成果</text>
+              <!-- Pillar 4 -->
+              <rect class="svg-tier-box temple-pillar-rect" x="432" y="190" width="78" height="106"></rect>
+              <text x="471" y="236" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">服務客戶</text>
+              <text x="471" y="256" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">順位 #02</text>
+            </g>
+
+            <!-- Tier 1: Foundation / Client Needs -->
+            <g class="svg-interactive-group" id="tier-group-1" tabindex="0" role="button" aria-label="第一順位：客戶需求與信任" onclick="selectTier(1)" onkeydown="handleSvgKey(event, 1, selectTier)">
+              <rect class="svg-tier-foundation svg-focus-ring" x="72" y="304" width="496" height="68"></rect>
+              <line x1="72" y1="308" x2="568" y2="308" stroke="var(--outline)" stroke-width="2"></line>
+              <rect x="92" y="324" width="32" height="26" fill="var(--outline)" rx="2"></rect>
+              <text x="108" y="342" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="12" font-weight="700">01</text>
+              <text x="332" y="336" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-headline)" font-size="17" font-weight="600">客戶的需求與信任（業務工作的根本與起點）</text>
+              <text x="332" y="357" text-anchor="middle" fill="var(--title-band-lede)" font-family="var(--font-body)" font-size="12">站在客戶立場提供適合的家庭保障建議</text>
+            </g>
+
+            <!-- Stress / Crack Vectors shown when Inverted -->
+            <g class="temple-stress-layer" aria-hidden="true">
+              <path d="M169,190 L162,218 L175,244 L165,280" fill="none" stroke="var(--error)" stroke-width="2.5"></path>
+              <path d="M373,190 L382,224 L367,252 L378,288" fill="none" stroke="var(--error)" stroke-width="2.5"></path>
+              <path d="M295,132 L315,156 L304,180" fill="none" stroke="var(--error)" stroke-width="2.5"></path>
+              <rect x="190" y="14" width="260" height="26" fill="var(--wash-error)" stroke="var(--error)" stroke-width="1.5"></rect>
+              <text x="320" y="31" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="12" font-weight="700">警示：面子與業績倒置，支柱出現流失裂痕</text>
+            </g>
+          </svg>
+
+          <div class="svg-caption-bar">
+            <span>互動提示：點選建築任意一層，右側將同步顯示該層的定位與檢驗標準。</span>
+            <span id="temple-active-label">已選取：第二順位｜前線夥伴</span>
+          </div>
+        </div>
+
+        <!-- Inspector Panel -->
+        <aside class="leaf-panel" aria-live="polite">
+          <div id="tier-inspector-content">
+            <!-- Populated by JS -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Visual Guide — Office Comfort vs. Market Reality -->
+    <section id="sec-field" class="section-block reveal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">視覺指南 02｜業務世界的現實選擇</span>
+          <h2>進辦公室吃便當交朋友，還是走向市場創造保障？</h2>
+        </div>
+        <div class="btn-row" role="group" aria-label="場景視角聚焦">
+          <button type="button" id="btn-scene-both" class="btn btn-secondary is-active" onclick="setSceneFocus('both')">全景對照</button>
+          <button type="button" id="btn-scene-office" class="btn btn-secondary" onclick="setSceneFocus('office')">檢視內勤舒適圈</button>
+          <button type="button" id="btn-scene-market" class="btn btn-secondary" onclick="setSceneFocus('market')">檢視市場行動力</button>
+        </div>
+      </div>
+
+      <p class="section-summary">
+        同事之間的情誼很珍貴，但業務工作不能只停留在人際往來。點擊插畫中的「01–05 關鍵節點」，對照業務現場每天面對的真實選擇。
+      </p>
+
+      <div class="split-editorial">
+        <!-- Interactive Panorama SVG #2 -->
+        <div class="svg-stage">
+          <div class="svg-stage-header">
+            <span class="charter-tag">業務日常雙景互動圖</span>
+            <span class="field-hint">點擊編號圓點（01–05）深入探索現場細節</span>
+          </div>
+
+          <svg id="panorama-svg" class="panorama-svg" viewBox="0 0 720 360" role="img" aria-label="辦公室舒適圈與市場服務雙景互動插畫">
+            <!-- Background split -->
+            <rect x="12" y="16" width="336" height="328" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+            <rect x="372" y="16" width="336" height="328" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+
+            <!-- Center Threshold / Doorway -->
+            <line x1="360" y1="12" x2="360" y2="348" stroke="var(--primary)" stroke-width="2" stroke-dasharray="6 4"></line>
+            <rect x="328" y="24" width="64" height="24" fill="var(--primary)"></rect>
+            <text x="360" y="40" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="11" font-weight="600">行動門檻</text>
+
+            <!-- LEFT SCENE: Office Comfort Zone -->
+            <g class="scene-office-group">
+              <text x="32" y="46" fill="var(--on-surface-variant)" font-family="var(--font-headline)" font-size="15" font-weight="700">辦公室舒適圈：停留在人際往來</text>
+              <!-- Wall Quota Board (Numbers without meaning) -->
+              <rect x="44" y="72" width="136" height="78" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="56" y="92" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">月度成交數字牆</text>
+              <polyline points="56,134 86,120 116,126 146,104 168,96" fill="none" stroke="var(--data-context)" stroke-width="2"></polyline>
+              <line x1="56" y1="138" x2="168" y2="138" stroke="var(--outline-variant)" stroke-width="1"></line>
+
+              <!-- Office Table with Bento Box & Tea -->
+              <rect x="52" y="206" width="236" height="14" fill="var(--outline-variant)"></rect>
+              <rect x="76" y="220" width="10" height="82" fill="var(--outline-variant)"></rect>
+              <rect x="254" y="220" width="10" height="82" fill="var(--outline-variant)"></rect>
+
+              <!-- Bento Box Illustration -->
+              <rect x="92" y="176" width="66" height="30" fill="var(--surface-container-low)" stroke="var(--on-surface-variant)" stroke-width="1.5"></rect>
+              <line x1="125" y1="176" x2="125" y2="206" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <line x1="92" y1="191" x2="125" y2="191" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <text x="125" y="168" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">便當與閒聊</text>
+
+              <!-- Coffee Cup -->
+              <rect x="182" y="184" width="22" height="22" fill="var(--surface-container-low)" stroke="var(--on-surface-variant)" stroke-width="1.5"></rect>
+              <path d="M204,189 C212,189 212,201 204,201" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5"></path>
+
+              <!-- Chat Bubbles -->
+              <rect x="206" y="114" width="112" height="44" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="218" y="133" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">同事情誼很珍貴</text>
+              <text x="218" y="149" fill="var(--error)" font-family="var(--font-body)" font-size="11">但非工作核心成果</text>
+
+              <!-- Hotspot 01: Bento & Friendship -->
+              <g class="svg-interactive-group is-active" id="hotspot-group-1" tabindex="0" role="button" aria-label="節點 01：吃便當與交朋友" onclick="selectHotspot(1)" onkeydown="handleSvgKey(event, 1, selectHotspot)">
+                <circle class="svg-hotspot-circle svg-focus-ring" cx="125" cy="236" r="15"></circle>
+                <text class="svg-hotspot-text" x="125" y="240" text-anchor="middle">01</text>
+              </g>
+
+              <!-- Hotspot 02: Numbers Only -->
+              <g class="svg-interactive-group" id="hotspot-group-2" tabindex="0" role="button" aria-label="節點 02：只看成交數字的盲點" onclick="selectHotspot(2)" onkeydown="handleSvgKey(event, 2, selectHotspot)">
+                <circle class="svg-hotspot-circle svg-focus-ring" cx="164" cy="86" r="15"></circle>
+                <text class="svg-hotspot-text" x="164" y="90" text-anchor="middle">02</text>
+              </g>
+            </g>
+
+            <!-- RIGHT SCENE: Market & Client Value -->
+            <g class="scene-market-group">
+              <text x="392" y="46" fill="var(--primary)" font-family="var(--font-headline)" font-size="15" font-weight="700">市場前線：建立關係與促成保障</text>
+
+              <!-- Family Home Silhouette under Protection Shield -->
+              <path d="M518,128 L592,82 L666,128" fill="none" stroke="var(--secondary)" stroke-width="2.5"></path>
+              <rect x="536" y="128" width="112" height="72" fill="var(--wash-positive)" stroke="var(--secondary)" stroke-width="1.5"></rect>
+              <!-- Protective Shield Icon inside SVG -->
+              <path d="M592,140 L614,148 L614,166 C614,180 604,190 592,195 C580,190 570,180 570,166 L570,148 Z" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"></path>
+              <polyline points="583,167 590,174 603,159" fill="none" stroke="var(--secondary)" stroke-width="2"></polyline>
+              <text x="592" y="218" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">適合的家庭保障</text>
+
+              <!-- Consultation Table & Need Analysis Dossier -->
+              <rect x="398" y="252" width="150" height="12" fill="var(--primary)"></rect>
+              <rect x="414" y="264" width="8" height="54" fill="var(--primary)"></rect>
+              <rect x="524" y="264" width="8" height="54" fill="var(--primary)"></rect>
+
+              <!-- Dossier Document -->
+              <rect x="434" y="212" width="76" height="40" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <line x1="444" y1="224" x2="498" y2="224" stroke="var(--primary)" stroke-width="1.5"></line>
+              <line x1="444" y1="234" x2="488" y2="234" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <line x1="444" y1="242" x2="478" y2="242" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+
+              <!-- Client Trust Trajectory Arc -->
+              <path d="M396,176 Q462,126 520,164" fill="none" stroke="var(--outline)" stroke-width="2"></path>
+              <text x="456" y="138" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">持續拜訪與解決問題</text>
+
+              <!-- Hotspot 03: Market Pressure & Rejection -->
+              <g class="svg-interactive-group" id="hotspot-group-3" tabindex="0" role="button" aria-label="節點 03：承受競爭與客戶拒絕" onclick="selectHotspot(3)" onkeydown="handleSvgKey(event, 3, selectHotspot)">
+                <circle class="svg-hotspot-circle svg-focus-ring" cx="412" cy="112" r="15"></circle>
+                <text class="svg-hotspot-text" x="412" y="116" text-anchor="middle">03</text>
+              </g>
+
+              <!-- Hotspot 04: Need Analysis & Solutions -->
+              <g class="svg-interactive-group" id="hotspot-group-4" tabindex="0" role="button" aria-label="節點 04：整理需求與解決問題" onclick="selectHotspot(4)" onkeydown="handleSvgKey(event, 4, selectHotspot)">
+                <circle class="svg-hotspot-circle svg-focus-ring" cx="472" cy="232" r="15"></circle>
+                <text class="svg-hotspot-text" x="472" y="236" text-anchor="middle">04</text>
+              </g>
+
+              <!-- Hotspot 05: Improving Lives Together -->
+              <g class="svg-interactive-group" id="hotspot-group-5" tabindex="0" role="button" aria-label="節點 05：促成保障與改善彼此生活" onclick="selectHotspot(5)" onkeydown="handleSvgKey(event, 5, selectHotspot)">
+                <circle class="svg-hotspot-circle svg-focus-ring" cx="592" cy="168" r="15"></circle>
+                <text class="svg-hotspot-text" x="592" y="172" text-anchor="middle">05</text>
+              </g>
+            </g>
+          </svg>
+
+          <div class="svg-caption-bar">
+            <span>點擊插畫中的 01–05 節點，探索「人際往來」與「實質服務」的關鍵分水嶺。</span>
+            <span id="hotspot-active-label">目前檢視：01 便當與同事情誼</span>
+          </div>
+        </div>
+
+        <!-- Hotspot Detail Panel -->
+        <aside class="leaf-panel" aria-live="polite">
+          <div id="hotspot-inspector-content">
+            <!-- Populated by JS -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Visual Guide — Fact-Based Advocacy & Leadership Scale -->
+    <section id="sec-advocacy" class="section-block reveal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">視覺指南 03｜公平與事實檢驗</span>
+          <h2>為夥伴發聲的重量：在沉默掩蓋與情緒指責之間守住事實</h2>
+        </div>
+        <div class="btn-row" role="group" aria-label="主管回應立場預設">
+          <button type="button" id="btn-stance-silent" class="btn btn-secondary" onclick="applyLeadershipStance('silent')">沉默自保（掩蓋）</button>
+          <button type="button" id="btn-stance-emotional" class="btn btn-secondary" onclick="applyLeadershipStance('emotional')">情緒指責（未查證）</button>
+          <button type="button" id="btn-stance-factual" class="btn btn-secondary is-active" onclick="applyLeadershipStance('factual')">事實承擔（有力量）</button>
+        </div>
+      </div>
+
+      <p class="section-summary">
+        當有人在組織中受到不公平對待，主管不該視而不見；但為夥伴發聲，也不代表只憑情緒或不必查證。點擊下方天平右側的四塊「事實驗證積木」，親自組裝經得起檢驗的發聲。
+      </p>
+
+      <div class="split-editorial">
+        <!-- Interactive Scale SVG #3 -->
+        <div class="svg-stage">
+          <div class="svg-stage-header">
+            <span class="charter-tag" id="scale-status-tag">平衡狀態：事實成立・信任穩固</span>
+            <span class="field-hint">點擊右側積木塊可切換查證項目</span>
+          </div>
+
+          <svg id="scale-svg" viewBox="0 0 640 340" role="img" aria-label="事實檢驗與領導承擔互動天平圖">
+            <!-- Base & Fulcrum Pillar -->
+            <rect x="220" y="294" width="200" height="22" fill="var(--primary)"></rect>
+            <rect x="308" y="138" width="24" height="156" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"></rect>
+            <polygon points="320,118 302,146 338,146" fill="var(--outline)"></polygon>
+
+            <!-- Rotating Balance Beam -->
+            <g id="scale-beam-group" class="scale-beam-group" style="transform: rotate(0deg);">
+              <line x1="110" y1="126" x2="530" y2="126" stroke="var(--primary)" stroke-width="4"></line>
+              <circle cx="320" cy="126" r="8" fill="var(--outline)" stroke="var(--primary)" stroke-width="2"></circle>
+
+              <!-- Left Pan: Pressure / Unfairness / Emotional Noise -->
+              <line x1="128" y1="126" x2="96" y2="214" stroke="var(--on-surface-variant)" stroke-width="1.5"></line>
+              <line x1="128" y1="126" x2="160" y2="214" stroke="var(--on-surface-variant)" stroke-width="1.5"></line>
+              <rect x="74" y="214" width="108" height="12" fill="var(--on-surface-variant)"></rect>
+              <rect x="88" y="176" width="80" height="38" fill="var(--wash-error)" stroke="var(--error)" stroke-width="1.5"></rect>
+              <text x="128" y="193" text-anchor="middle" fill="var(--error)" font-family="var(--font-body)" font-size="11" font-weight="600">組織爭議與</text>
+              <text x="128" y="207" text-anchor="middle" fill="var(--error)" font-family="var(--font-body)" font-size="11" font-weight="600">不公平對待</text>
+
+              <!-- Right Pan: Factual Evidence Platform -->
+              <line x1="512" y1="126" x2="462" y2="214" stroke="var(--primary)" stroke-width="1.5"></line>
+              <line x1="512" y1="126" x2="562" y2="214" stroke="var(--primary)" stroke-width="1.5"></line>
+              <rect x="434" y="214" width="156" height="12" fill="var(--primary)"></rect>
+              <text x="512" y="242" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">可檢驗的事實證據盤</text>
+            </g>
+
+            <!-- Clickable Evidence Blocks (Fixed clickable dock aligned visually near right pan) -->
+            <g class="svg-interactive-group is-verified" id="ev-block-1" tabindex="0" role="button" aria-label="事實要素 1：說清楚事情經過" onclick="toggleEvidenceBlock(1)" onkeydown="handleSvgKey(event, 1, toggleEvidenceBlock)">
+              <rect class="evidence-block-rect svg-focus-ring" x="424" y="26" width="192" height="34"></rect>
+              <text x="440" y="47" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">01 說清楚事情經過</text>
+              <text id="ev-mark-1" x="602" y="47" text-anchor="end" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="700">已納入</text>
+            </g>
+
+            <g class="svg-interactive-group is-verified" id="ev-block-2" tabindex="0" role="button" aria-label="事實要素 2：提出可檢視的資料" onclick="toggleEvidenceBlock(2)" onkeydown="handleSvgKey(event, 2, toggleEvidenceBlock)">
+              <rect class="evidence-block-rect svg-focus-ring" x="424" y="66" width="192" height="34"></rect>
+              <text x="440" y="87" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">02 提出可檢視的資料</text>
+              <text id="ev-mark-2" x="602" y="87" text-anchor="end" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="700">已納入</text>
+            </g>
+
+            <g class="svg-interactive-group is-verified" id="ev-block-3" tabindex="0" role="button" aria-label="事實要素 3：證明專業與實際付出" onclick="toggleEvidenceBlock(3)" onkeydown="handleSvgKey(event, 3, toggleEvidenceBlock)">
+              <rect class="evidence-block-rect svg-focus-ring" x="424" y="254" width="192" height="34"></rect>
+              <text x="440" y="275" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">03 證明專業與實際付出</text>
+              <text id="ev-mark-3" x="602" y="275" text-anchor="end" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="700">已納入</text>
+            </g>
+
+            <g class="svg-interactive-group is-verified" id="ev-block-4" tabindex="0" role="button" aria-label="事實要素 4：願意接受事實檢驗" onclick="toggleEvidenceBlock(4)" onkeydown="handleSvgKey(event, 4, toggleEvidenceBlock)">
+              <rect class="evidence-block-rect svg-focus-ring" x="424" y="294" width="192" height="34"></rect>
+              <text x="440" y="315" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">04 願意接受事實檢驗</text>
+              <text id="ev-mark-4" x="602" y="315" text-anchor="end" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="700">已納入</text>
+            </g>
+
+            <!-- Left Annotation Label -->
+            <rect x="24" y="26" width="218" height="70" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+            <text x="36" y="47" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="700">領導信任動態評估</text>
+            <text id="scale-svg-verdict" x="36" y="68" fill="var(--secondary)" font-family="var(--font-headline)" font-size="14" font-weight="700">具備事實基礎｜團隊相信努力有價值</text>
+            <text id="scale-svg-sub" x="36" y="86" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">已核實 4 / 4 項事實要素</text>
+          </svg>
+
+          <div class="svg-caption-bar">
+            <span>當我們談公平，也要願意接受事實的檢驗。</span>
+            <span id="scale-degree-readout">天平傾角：0°（平衡承擔）</span>
+          </div>
+        </div>
+
+        <!-- Leadership Outcome Explanation Card -->
+        <aside class="leaf-panel" aria-live="polite">
+          <div id="scale-inspector-content">
+            <!-- Populated by JS -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 4: Exploratory Pattern Dashboard -->
+    <section id="sec-dashboard" class="section-block reveal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">模式資訊主頁｜質化模型推演</span>
+          <h2>組織價值取向儀表板：四種常見團隊模式的連鎖效應</h2>
+        </div>
+        <div class="btn-row" role="group" aria-label="組織模式篩選">
+          <button type="button" class="btn btn-secondary is-active" data-archetype="authentic" onclick="selectArchetype('authentic')">A. 初心實踐型</button>
+          <button type="button" class="btn btn-secondary" data-archetype="facade" onclick="selectArchetype('facade')">B. 面子掩蓋型</button>
+          <button type="button" class="btn btn-secondary" data-archetype="comfort" onclick="selectArchetype('comfort')">C. 辦公室安逸型</button>
+          <button type="button" class="btn btn-secondary" data-archetype="emotional" onclick="selectArchetype('emotional')">D. 情緒對立型</button>
+        </div>
+      </div>
+
+      <p class="section-summary">
+        說明：本儀表板採用<strong>基於原始文本架構的質化模型指數（0–100 模擬指標，非外部市場抽樣統計）</strong>，用以視覺化對比不同領導與工作取向對客戶信任、夥伴留任及組織凝聚力的結構性影響。點擊下方四象限節點或表格列皆可連動更新全部圖表。
+      </p>
+
+      <!-- Headline KPI Strip for Active Archetype -->
+      <div class="card-grid-4" id="dashboard-kpi-strip" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Quadrant Matrix + Profile Comparison Bar Chart -->
+      <div class="split-balanced">
+        <!-- Interactive Quadrant Matrix SVG -->
+        <div class="chart-panel">
+          <div class="svg-stage-header">
+            <h3>組織行為四象限圖（市場實質行動 × 領導事實承擔）</h3>
+            <span class="charter-tag">點擊節點連動篩選</span>
+          </div>
+          <svg id="quadrant-svg" viewBox="0 0 520 360" role="img" aria-label="組織行為四象限分布互動圖">
+            <!-- Quadrant backgrounds -->
+            <rect x="70" y="24" width="210" height="142" fill="var(--wash-warning)"></rect>
+            <rect x="280" y="24" width="210" height="142" fill="var(--wash-positive)"></rect>
+            <rect x="70" y="166" width="210" height="142" fill="var(--wash-error)"></rect>
+            <rect x="280" y="166" width="210" height="142" fill="var(--surface-container)"></rect>
+
+            <!-- Grid Axes -->
+            <line x1="70" y1="166" x2="490" y2="166" stroke="var(--outline)" stroke-width="1.5"></line>
+            <line x1="280" y1="24" x2="280" y2="308" stroke="var(--outline)" stroke-width="1.5"></line>
+            <rect x="70" y="24" width="420" height="284" fill="none" stroke="var(--outline-variant)" stroke-width="1"></rect>
+
+            <!-- Quadrant Labels -->
+            <text x="82" y="44" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">情緒意氣區（高表態・低查證行動）</text>
+            <text x="478" y="44" text-anchor="end" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">初心典範區（高承擔・深耕市場）</text>
+            <text x="82" y="296" fill="var(--error)" font-family="var(--font-label)" font-size="11" font-weight="600">人際內耗區（安逸停滯・逃避問題）</text>
+            <text x="478" y="296" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="600">數字壓榨區（拼業績・面子掩蓋）</text>
+
+            <!-- Axis Titles -->
+            <text x="280" y="336" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="600">市場實質服務行動力（拜訪客戶・整理需求・解決問題）→</text>
+            <text x="24" y="166" text-anchor="middle" transform="rotate(-90 24 166)" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="600">主管事實承擔與公平維護 →</text>
+
+            <!-- 4 Interactive Nodes -->
+            <g class="quad-node is-active" id="quad-node-authentic" tabindex="0" role="button" aria-label="模式 A 初心實踐型" onclick="selectArchetype('authentic')" onkeydown="handleSvgKey(event, 'authentic', selectArchetype)">
+              <circle class="quad-node-ring" cx="418" cy="76" r="22"></circle>
+              <text class="quad-node-code" x="418" y="81" text-anchor="middle">A</text>
+              <text x="418" y="114" text-anchor="middle" fill="var(--primary)" font-family="var(--font-body)" font-size="12" font-weight="700">初心實踐型</text>
+            </g>
+
+            <g class="quad-node" id="quad-node-facade" tabindex="0" role="button" aria-label="模式 B 面子掩蓋型" onclick="selectArchetype('facade')" onkeydown="handleSvgKey(event, 'facade', selectArchetype)">
+              <circle class="quad-node-ring" cx="378" cy="238" r="22"></circle>
+              <text class="quad-node-code" x="378" y="243" text-anchor="middle">B</text>
+              <text x="378" y="276" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">面子掩蓋型</text>
+            </g>
+
+            <g class="quad-node" id="quad-node-comfort" tabindex="0" role="button" aria-label="模式 C 辦公室安逸型" onclick="selectArchetype('comfort')" onkeydown="handleSvgKey(event, 'comfort', selectArchetype)">
+              <circle class="quad-node-ring" cx="148" cy="238" r="22"></circle>
+              <text class="quad-node-code" x="148" y="243" text-anchor="middle">C</text>
+              <text x="148" y="276" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">辦公室安逸型</text>
+            </g>
+
+            <g class="quad-node" id="quad-node-emotional" tabindex="0" role="button" aria-label="模式 D 情緒對立型" onclick="selectArchetype('emotional')" onkeydown="handleSvgKey(event, 'emotional', selectArchetype)">
+              <circle class="quad-node-ring" cx="176" cy="94" r="22"></circle>
+              <text class="quad-node-code" x="176" y="99" text-anchor="middle">D</text>
+              <text x="176" y="132" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">情緒對立型</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Chart.js Dimensions Breakdown -->
+        <div class="chart-panel">
+          <div class="svg-stage-header">
+            <h3 id="bar-chart-title">五項核心價值指標對照（與初心基準線比較）</h3>
+            <span class="charter-tag">指標滿分 100</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="dimensionBarChart" aria-label="五項核心價值指標對照長條圖"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12-Quarter Trajectory Chart -->
+      <div class="chart-panel">
+        <div class="svg-stage-header">
+          <div>
+            <h3>信任累積與夥伴留任 12 季推演曲線</h3>
+            <span class="field-hint">反映筆記論點：「信任一旦流失，夥伴就會離開；公平尊重事實，大家才願意一起走下去。」</span>
+          </div>
+          <span class="charter-tag" id="trajectory-tag">模式 A：穩健正向複利</span>
+        </div>
+        <div class="chart-box" style="min-height: 340px;">
+          <canvas id="trajectoryLineChart" aria-label="十二季客戶信任與夥伴留任推演折線圖"></canvas>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="table-wrap">
+        <table class="charter-table" aria-label="四種組織模式特徵與結局對照表">
+          <thead>
+            <tr>
+              <th>模式代碼與名稱</th>
+              <th>客戶定位</th>
+              <th>夥伴日常與壓力</th>
+              <th>主管處事方式</th>
+              <th class="num-cell">長期凝聚指標</th>
+              <th class="num-cell">客戶信任指標</th>
+            </tr>
+          </thead>
+          <tbody id="archetype-table-body">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive Scenario Simulator & Calculator -->
+    <section id="sec-simulator" class="section-block reveal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">互動計算機｜決策情境壓力測試</span>
+          <h2>組織信任與永續業績情境模擬器</h2>
+        </div>
+        <div class="btn-row" role="group" aria-label="模擬器預設情境">
+          <button type="button" class="btn btn-secondary" onclick="loadSimPreset('ideal')">初心典範</button>
+          <button type="button" class="btn btn-secondary" onclick="loadSimPreset('quotaOnly')">只追成交數字</button>
+          <button type="button" class="btn btn-secondary" onclick="loadSimPreset('silentBoss')">主管沉默自保</button>
+          <button type="button" class="btn btn-secondary" onclick="loadSimPreset('lunchClub')">吃便當安逸圈</button>
+        </div>
+      </div>
+
+      <p class="section-summary">
+        調整四項關鍵行為參數，測試不同情境下「客戶信任穩固度」、「團隊凝聚留存力」與「長期業績意義指數」的即時變化。系統亦會保存您最後一次測試的參數設定。
+      </p>
+
+      <div class="split-tool">
+        <!-- Left: Inputs -->
+        <div class="leaf-panel" style="display: grid; gap: var(--space-lg);">
+          <h3>輸入情境參數（0–100）</h3>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="field-label" for="input-client">1. 客戶需求優先度（先了解需要再建議商品）</label>
+              <span class="field-hint">權重基礎</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-client" aria-label="客戶需求優先度滑桿" min="0" max="100" value="85" oninput="syncSimFromSlider('client', this.value)">
+              <input type="number" id="input-client" min="0" max="100" value="85" oninput="syncSimFromNumber('client', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="field-label" for="input-field">2. 市場實質服務投入（走出辦公室拜訪與解決問題）</label>
+              <span class="field-hint">行動核心</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-field" aria-label="市場實質服務投入滑桿" min="0" max="100" value="80" oninput="syncSimFromSlider('field', this.value)">
+              <input type="number" id="input-field" min="0" max="100" value="80" oninput="syncSimFromNumber('field', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="field-label" for="input-leader">3. 主管事實查證與為夥伴發聲的承擔度</label>
+              <span class="field-hint">公平護盾</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-leader" aria-label="主管事實查證與承擔度滑桿" min="0" max="100" value="82" oninput="syncSimFromSlider('leader', this.value)">
+              <input type="number" id="input-leader" min="0" max="100" value="82" oninput="syncSimFromNumber('leader', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="field-label" for="input-facade">4. 只顧公司面子與掩蓋問題的防衛傾向（反向折損）</label>
+              <span class="field-hint">信任耗損</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-facade" aria-label="公司面子防衛傾向滑桿" min="0" max="100" value="15" oninput="syncSimFromSlider('facade', this.value)">
+              <input type="number" id="input-facade" min="0" max="100" value="15" oninput="syncSimFromNumber('facade', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Outputs (Lead with the Result!) -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="card-grid-3">
+            <article class="figure-card">
+              <span class="figure-label">模擬結果 A</span>
+              <div class="figure-value" id="sim-out-trust">84 分</div>
+              <div class="figure-delta is-positive" id="sim-tag-trust">信任穩固</div>
+            </article>
+            <article class="figure-card">
+              <span class="figure-label">模擬結果 B</span>
+              <div class="figure-value" id="sim-out-cohesion">83 分</div>
+              <div class="figure-delta is-positive" id="sim-tag-cohesion">願意共同成長</div>
+            </article>
+            <article class="figure-card">
+              <span class="figure-label">模擬結果 C</span>
+              <div class="figure-value" id="sim-out-sustainability">84 分</div>
+              <div class="figure-delta is-positive" id="sim-tag-sustainability">業績具長遠意義</div>
+            </article>
+          </div>
+
+          <div class="diagnosis-box is-healthy" id="sim-diagnosis-box" aria-live="polite">
+            <h3 id="sim-diagnosis-title">診斷結論：價值順位正確，信任形成良性循環</h3>
+            <p id="sim-diagnosis-body" style="margin-bottom: 0;"></p>
+          </div>
+
+          <!-- Show Your Work Breakdown -->
+          <div class="leaf-panel-quiet">
+            <h3>計算邏輯拆解（模型透明度說明）</h3>
+            <div id="sim-math-breakdown" style="font-size: 0.9375rem; color: var(--on-surface-variant); display: grid; gap: var(--space-xs);">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Interactive Action & Evidence Tracker (Persisted via notebookAppApi) -->
+    <section id="sec-tracker" class="section-block reveal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">實踐追蹤工具｜本機工作區自動保存</span>
+          <h2>初心行動與事實驗證檢核追蹤器</h2>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="exportTrackerCsv()">匯出實踐紀錄 (CSV)</button>
+          <button type="button" id="btn-reset-tracker" class="btn btn-danger" onclick="handleResetTracker(this)">重設追蹤紀錄</button>
+        </div>
+      </div>
+
+      <p class="section-summary">
+        信念必須用實際行動證明。勾選您今天或本週落實的九項初心準則，並在右側紀錄具體的客戶服務行動或可檢視的事實經過，資料將透過筆記本工作區安全保存。
+      </p>
+
+      <!-- Live Tracker Progress Summary -->
+      <div class="leaf-panel" style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-md);">
+          <div>
+            <span class="figure-label">目前實踐進度</span>
+            <div class="figure-value" id="tracker-summary-count">已完成 0 / 9 項檢核</div>
+          </div>
+          <div style="text-align: right;">
+            <span class="figure-label">已登錄具體事證 / 行動日誌</span>
+            <div class="figure-value" id="tracker-log-count">0 筆紀錄</div>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="tracker-progressbar">
+          <div class="progress-fill" id="tracker-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="split-balanced">
+        <!-- Left: 9 Action Checkpoints -->
+        <div class="leaf-panel-quiet" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <h3 style="margin: 0;">三大支柱實踐檢核清單</h3>
+            <div class="btn-row" role="group" aria-label="檢核分類篩選">
+              <button type="button" class="btn btn-secondary is-active" data-check-filter="all" onclick="setCheckFilter('all')">全部</button>
+              <button type="button" class="btn btn-secondary" data-check-filter="client" onclick="setCheckFilter('client')">客戶立場</button>
+              <button type="button" class="btn btn-secondary" data-check-filter="field" onclick="setCheckFilter('field')">市場行動</button>
+              <button type="button" class="btn btn-secondary" data-check-filter="fact" onclick="setCheckFilter('fact')">事實承擔</button>
+            </div>
+          </div>
+          <div class="checklist-grid" id="checklist-container">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Personal Action & Evidence Log (Starts Empty) -->
+        <div class="leaf-panel-quiet" style="display: grid; gap: var(--space-md);">
+          <h3>新增實踐行動或事實經過紀錄</h3>
+
+          <div class="control-group">
+            <label class="field-label" for="log-category">行動所屬價值面向</label>
+            <select id="log-category">
+              <option value="客戶需求優先">客戶需求優先（站在客戶立場釐清保障）</option>
+              <option value="市場實質拜訪">市場實質拜訪（整理需求、解決問題）</option>
+              <option value="事實查證紀錄">事實查證紀錄（說清經過、保存可檢視資料）</option>
+              <option value="主管與團隊支持">主管與團隊支持（維護公平對待、承擔責任）</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="log-note">具體行動內容或可檢視的事實摘要</label>
+            <textarea id="log-note" placeholder="例如：今日拜訪客戶林先生，先盤點家庭既有保障缺口後再調整建議方案，並記錄完整需求確認表。"></textarea>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span id="log-form-status" class="inline-status" aria-live="polite"></span>
+            <button type="button" class="btn btn-primary" onclick="addPracticeLog()">新增並保存紀錄</button>
+          </div>
+
+          <div style="border-top: var(--hairline); padding-top: var(--space-md);">
+            <h3 style="margin-bottom: var(--space-sm);">已保存之行動與事證列表</h3>
+            <div id="log-list-container" class="log-list">
+              <!-- Empty state or entries populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Manifesto & Grounding Note -->
+    <section class="section-block reveal-section" aria-label="結語與資料來源">
+      <div class="quote-rule">
+        <p>「真正的專業，是願意回到客戶需求；真正的領導，是願意承擔責任；真正的團隊，是彼此創造價值，也彼此尊重。」</p>
+      </div>
+      <footer class="charter-footer">
+        <span>內容來源：使用者筆記〈保險初心與價值〉完整原則整理與結構化演繹。</span>
+        <span>註：本頁儀表板與情境計算機之數值均為概念關係推演指標，用於輔助理解組織信任與價值順位之因果邏輯。</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       1. DATA MODELS (Grounded in Source Note, Backtick Strings, No Trailing Commas)
+       ========================================================================= */
+
+    const TIER_DATA = {
+      1: {
+        rank: `第一順位｜價值根基`,
+        title: `客戶的需求永遠放在第一位`,
+        tag: `立場與信任的起點`,
+        quote: `客戶願意把家庭保障交給我們，是因為相信我們會站在他的立場，了解他的需要，再提供適合的建議。`,
+        healthy: [
+          `先盤點客戶與家庭的真實風險與需要，再提供合適的保障建議。`,
+          `將信任視為業務工作的根本，不為了短期成交數字而推銷不合適的商品。`,
+          `業務工作改善的是客戶與自己彼此的生活，這份信任是一切成績的意義所在。`
+        ],
+        inverted: `當這層地基被忽視、只看成交數字時，即使報表再漂亮，也失去了客戶為何需要保障的初衷與意義。`
+      },
+      2: {
+        rank: `第二順位｜價值創造者`,
+        title: `每天實際服務客戶、創造績效的夥伴`,
+        tag: `承擔市場前線壓力`,
+        quote: `業務員承受著市場競爭、客戶拒絕和業績壓力，仍然持續拜訪、整理需求、解決問題，為客戶和組織創造價值。`,
+        healthy: [
+          `走出辦公室，在市場上與客戶建立真實關係並促成保障。`,
+          `以專業整理需求、解決客戶問題，創造實際的服務成果。`,
+          `夥伴的專業與付出值得在組織中獲得尊重與公平對待。`
+        ],
+        inverted: `若組織忽略真正創造價值的業務夥伴，甚至在夥伴受委屈時要求吞忍，夥伴就會離開，團隊失去凝聚力。`
+      },
+      3: {
+        rank: `第三順位｜制度支撐`,
+        title: `主管提供的支持與責任承擔`,
+        tag: `依事實維護合理對待`,
+        quote: `主管不只是分配目標、追蹤業績的人，更是夥伴遇到困難時，應該協助釐清問題、提供資源、維護合理對待的人。`,
+        healthy: [
+          `夥伴受到不公平對待時不視而不見，也不因怕影響自身利益而沉默掩蓋。`,
+          `發聲建立在事實與可檢視的資料之上，願意接受事實驗證。`,
+          `讓團隊看見努力有價值，大家才願意共同承擔目標、持續成長。`
+        ],
+        inverted: `若主管只在乎自身利益而選擇沉默或掩蓋問題，受損的不只是單一業務員，而是整個團隊對主管的信任。`
+      },
+      4: {
+        rank: `第四順位｜最後考量`,
+        title: `公司的面子與外在形象`,
+        tag: `信任的結果，而非目的`,
+        quote: `組織的形象，終究建立在客戶的信任和夥伴的投入之上。若只顧著維護表面，長久下來就很難留住信任。`,
+        healthy: [
+          `好的組織不必害怕面對問題，願意檢討與改善才是真正的專業形象。`,
+          `當客戶信任、夥伴投入、主管承擔，公司的聲譽自然水到渠成。`
+        ],
+        inverted: `一旦把「公司面子」擺在第一順位，就會用掩蓋問題取代解決問題，表面看似平靜，實則加速信任流失。`
+      }
+    };
+
+    const HOTSPOT_DATA = {
+      1: {
+        code: `節點 01｜內勤舒適圈`,
+        title: `進辦公室吃便當、交朋友的盲點`,
+        status: `警訊：人際不能替代成果`,
+        body: `同事之間的情誼確實珍貴，但業務的世界很現實——每天進辦公室若只停留在吃便當、聊是非與人際往來，卻沒有走進市場服務客戶，就偏離了業務工作的核心。`,
+        action: `把辦公室當作整理資料與充電的後勤基地，而非躲避市場拒絕的避風港。`
+      },
+      2: {
+        code: `節點 02｜數字迷思`,
+        title: `只看成交數字，忘了保障初衷`,
+        status: `警示：失去了業績的意義`,
+        body: `保險不是只談商品或業績。如果一切只看成交數字、忘了客戶為什麼需要保障，那麼就算短期成績再漂亮，也失去了業務工作的根本意義。`,
+        action: `檢視每一張保單背後：我們是否真的站在客戶立場解決了他的風險？`
+      },
+      3: {
+        code: `節點 03｜前線磨練`,
+        title: `承受市場競爭與客戶拒絕的韌性`,
+        status: `肯定：值得被認真對待`,
+        body: `前線業務員每天都要承受市場競爭、客戶拒絕與業績壓力，卻仍然願意持續走進市場拜訪。這份真實的付出，正是整個組織最應該珍惜與維護的資產。`,
+        action: `主管與組織應看見夥伴在市場上的真實艱辛，給予資源與公平對待。`
+      },
+      4: {
+        code: `節點 04｜專業核心`,
+        title: `持續拜訪、整理需求與解決問題`,
+        status: `核心：專業回到客戶需求`,
+        body: `能不能持續服務客戶、幫客戶整理複雜的家庭需求、解決實際遇到的問題並創造成果，才是保險業務工作不可取代的專業核心。`,
+        action: `用清楚的文字與紀錄整理客戶需求，讓每一份建議都禁得起檢視。`
+      },
+      5: {
+        code: `節點 05｜雙向價值`,
+        title: `促成適合保障，改善彼此的生活`,
+        status: `願景：客戶與夥伴共好`,
+        body: `當業務員願意走到市場上與客戶建立深厚關係，客戶獲得適合的家庭保障，業務員也獲得有尊嚴的回報——這才是真正改善彼此生活的長久事業。`,
+        action: `堅持「客戶得到適合保障、認真夥伴被公平對待」的雙重標準。`
+      }
+    };
+
+    const STANCE_DATA = {
+      silent: {
+        tag: `立場一：沉默掩蓋（負向損耗）`,
+        tagClass: `is-error`,
+        title: `只顧自身利益而沉默，摧毀整個團隊的信任`,
+        verdict: `團隊信任快速流失｜夥伴選擇離開`,
+        degree: `-14`,
+        body: `當夥伴受到不公平對待，主管若只在乎自己會不會受影響，選擇視而不見或把問題掩蓋過去，受傷的絕不只是某一位業務員的感受，而是整個團隊對主管的徹底失望。沒有人願意長期待在只要求付出、需要支持時卻找不到人的組織。`,
+        bullets: [
+          `只顧維護公司與個人表面和諧，卻放任實質問題惡化。`,
+          `前線夥伴感到孤立無援，對組織凝聚力造成不可逆的傷害。`
+        ]
+      },
+      emotional: {
+        tag: `立場二：情緒盲從（基礎不足）`,
+        tagClass: `is-error`,
+        title: `只憑情緒指責而未查證，無法形成有力量的發聲`,
+        verdict: `說服力不足｜難以通過事實驗驗`,
+        degree: `-7`,
+        body: `為夥伴發聲，不代表可以只憑情緒指責，也不代表所有說法都不必查證。若缺乏事情經過的清楚還原與客觀資料佐證，即使出發點是維護夥伴，也很容易被外界質疑為護短或情緒化，反而無法真正幫到夥伴。`,
+        bullets: [
+          `有發聲的意願，但缺少可檢視的資料與時間線佐證。`,
+          `當我們要求公平對待時，自己也必須願意接受事實的檢驗。`
+        ]
+      },
+      factual: {
+        tag: `立場三：事實承擔（正向平衡）`,
+        tagClass: `is-positive`,
+        title: `以事實為本的發聲，讓努力有價值、團隊願意同行`,
+        verdict: `具備事實基礎｜團隊相信努力有價值`,
+        degree: `0`,
+        body: `真正有力量的發聲，應該建立在事實上：說清楚事情經過，提出可檢視的資料，證明業務員的專業和付出值得被認真對待。當主管願意公平處理問題、尊重事實並承擔責任，大家才會相信努力有價值，願意一起承擔目標、持續成長。`,
+        bullets: [
+          `四項事實驗證要素完整，既維護夥伴尊嚴，也經得起組織檢驗。`,
+          `好的組織不必害怕面對問題，解決問題正是信任累積的開始。`
+        ]
+      }
+    };
+
+    const ARCHETYPE_DATA = {
+      authentic: {
+        code: `A`,
+        name: `初心實踐型組織`,
+        shortName: `初心實踐型`,
+        clientRole: `絕對第一順位：先懂需求再建議保障`,
+        partnerLife: `深耕市場拜訪、整理需求並獲得公平對待`,
+        leaderRole: `釐清事實、提供資源、敢於承擔並為夥伴發聲`,
+        scores: [95, 92, 94, 90, 93], // 客戶需求, 夥伴保障, 主管承擔, 市場行動, 團隊凝聚
+        trustTrend: [72, 75, 78, 81, 83, 86, 88, 90, 91, 93, 94, 95],
+        cohesionTrend: [70, 74, 77, 80, 82, 85, 87, 89, 90, 92, 93, 94],
+        summaryTag: `良性成長曲線`,
+        tagClass: `is-positive`
+      },
+      facade: {
+        code: `B`,
+        name: `面子掩蓋型組織`,
+        shortName: `面子掩蓋型`,
+        clientRole: `被業績數字擠壓：重成交勝過客戶真正需要`,
+        partnerLife: `承受高壓與委屈，付出與尊嚴被表面和諧掩蓋`,
+        leaderRole: `只顧自身利益與公司面子，選擇沉默或掩蓋問題`,
+        scores: [42, 34, 22, 68, 25],
+        trustTrend: [66, 63, 58, 53, 48, 44, 40, 36, 33, 30, 27, 25],
+        cohesionTrend: [64, 58, 50, 44, 38, 33, 29, 26, 24, 22, 20, 18],
+        summaryTag: `信任流失警訊`,
+        tagClass: `is-error`
+      },
+      comfort: {
+        code: `C`,
+        name: `辦公室安逸型團隊`,
+        shortName: `辦公室安逸型`,
+        clientRole: `服務斷層：缺乏主動拜訪與深度需求檢視`,
+        partnerLife: `進辦公室吃便當、交朋友，停留於人際往來`,
+        leaderRole: `無具體目標引導與市場支援，得過且過`,
+        scores: [52, 48, 40, 26, 44],
+        trustTrend: [60, 58, 56, 54, 51, 49, 47, 45, 43, 41, 40, 38],
+        cohesionTrend: [68, 65, 61, 57, 53, 49, 46, 43, 41, 39, 37, 35],
+        summaryTag: `實質成果萎縮`,
+        tagClass: ``
+      },
+      emotional: {
+        code: `D`,
+        name: `情緒對立型文化`,
+        shortName: `情緒對立型`,
+        clientRole: `內耗分散精力，難以專注客戶長期規劃`,
+        partnerLife: `遭遇問題時彼此情緒指責，缺乏客觀舉證習慣`,
+        leaderRole: `願意表態但未經事實查證，容易引發派系與誤解`,
+        scores: [60, 54, 58, 48, 42],
+        trustTrend: [62, 60, 57, 55, 53, 50, 49, 48, 47, 46, 45, 44],
+        cohesionTrend: [58, 54, 52, 49, 47, 45, 44, 43, 42, 41, 40, 39],
+        summaryTag: `說服力與穩定度不足`,
+        tagClass: ``
+      }
+    };
+
+    const CHECKLIST_ITEMS = [
+      { id: `chk-1`, cat: `client`, catLabel: `客戶立場`, title: `先了解家庭保障缺口，再推薦合適商品`, desc: `站在客戶立場思考「為何需要保障」，不為成交數字硬推方案。` },
+      { id: `chk-2`, cat: `client`, catLabel: `客戶立場`, title: `完整揭露保障範圍與限制條件`, desc: `讓客戶清楚理解建議內容，用透明專業累積長期信任。` },
+      { id: `chk-3`, cat: `client`, catLabel: `客戶立場`, title: `主動檢視舊保單是否仍貼合現階段需求`, desc: `將服務延伸至簽約之後，持續守護客戶家庭生活。` },
+      { id: `chk-4`, cat: `field`, catLabel: `市場行動`, title: `走出辦公室進行實質市場拜訪`, desc: `不被便當閒聊與安逸圈留住腳步，主動與市場建立連結。` },
+      { id: `chk-5`, cat: `field`, catLabel: `市場行動`, title: `系統化整理客戶需求與問題清單`, desc: `將每次拜訪轉化為具體的需求筆記與解決方案。` },
+      { id: `chk-6`, cat: `field`, catLabel: `市場行動`, title: `正面面對拒絕並持續優化溝通方式`, desc: `承認業務世界的現實與壓力，把每次拒絕化為精進養分。` },
+      { id: `chk-7`, cat: `fact`, catLabel: `事實承擔`, title: `遇爭議時先還原完整時間軸與經過`, desc: `不憑情緒指責，先說清楚事情發生的來龍去脈。` },
+      { id: `chk-8`, cat: `fact`, catLabel: `事實承擔`, title: `備妥可檢視的客觀紀錄與專業付出證明`, desc: `提出對話紀錄、服務歷程或數據資料，願意接受事實驗證。` },
+      { id: `chk-9`, cat: `fact`, catLabel: `事實承擔`, title: `不因維護表面和諧或自身利益而選擇沉默`, desc: `在夥伴受到不公平對待時，依事實發聲、維護合理對待。` }
+    ];
+
+    /* =========================================================================
+       2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+       ========================================================================= */
+
+    const appState = {
+      activeTier: 2,
+      templeMode: `proper`,
+      activeHotspot: 1,
+      sceneFocus: `both`,
+      evidenceBlocks: { 1: true, 2: true, 3: true, 4: true },
+      activeStance: `factual`,
+      activeArchetype: `authentic`,
+      simInputs: { client: 85, field: 80, leader: 82, facade: 15 },
+      checkFilter: `all`,
+      checkedIds: [],
+      practiceLogs: []
+    };
+
+    let barChartInstance = null;
+    let lineChartInstance = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            activeTier: appState.activeTier,
+            templeMode: appState.templeMode,
+            activeHotspot: appState.activeHotspot,
+            sceneFocus: appState.sceneFocus,
+            evidenceBlocks: appState.evidenceBlocks,
+            activeArchetype: appState.activeArchetype,
+            simInputs: appState.simInputs,
+            checkedIds: appState.checkedIds,
+            practiceLogs: appState.practiceLogs
+          });
+        }
+      } catch (err) {
+        // Silent fallback in preview environments without host shim
+      }
+    }
+
+    /* =========================================================================
+       3. KEYBOARD HELPER & SECTION 1: TEMPLE ARCHITECTURE
+       ========================================================================= */
+
+    function handleSvgKey(event, arg, fn) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        fn(arg);
+      }
+    }
+
+    function selectTier(tierNum) {
+      appState.activeTier = tierNum;
+      for (let i = 1; i <= 4; i++) {
+        const g = document.getElementById(`tier-group-${i}`);
+        if (g) {
+          g.classList.toggle(`is-active`, i === tierNum);
+        }
+      }
+      renderTierInspector();
+      persistAppState();
+    }
+
+    function setTempleMode(mode) {
+      appState.templeMode = mode;
+      const svg = document.getElementById(`temple-svg`);
+      const tag = document.getElementById(`temple-mode-tag`);
+      const btnProper = document.getElementById(`btn-order-proper`);
+      const btnInv = document.getElementById(`btn-order-inverted`);
+
+      if (svg) svg.classList.toggle(`is-inverted`, mode === `inverted`);
+      if (btnProper) btnProper.classList.toggle(`is-active`, mode === `proper`);
+      if (btnInv) btnInv.classList.toggle(`is-active`, mode === `inverted`);
+      if (tag) {
+        tag.textContent = mode === `proper`
+          ? `目前視角：正序穩固架構`
+          : `警示視角：面子與業績倒置（信任裂痕）`;
+        tag.className = mode === `proper` ? `charter-tag is-positive` : `charter-tag is-error`;
+      }
+      renderTierInspector();
+      persistAppState();
+    }
+
+    function renderTierInspector() {
+      const box = document.getElementById(`tier-inspector-content`);
+      const activeLabel = document.getElementById(`temple-active-label`);
+      const d = TIER_DATA[appState.activeTier];
+      if (!box || !d) return;
+
+      if (activeLabel) {
+        activeLabel.textContent = `已選取：${d.rank}｜${d.title}`;
+      }
+
+      const modeWarning = appState.templeMode === `inverted`
+        ? `<div class="diagnosis-box is-critical" style="margin-top: var(--space-md);">
+             <strong>倒置狀態影響：</strong>${d.inverted}
+           </div>`
+        : ``;
+
+      const listItems = d.healthy.map(item => `<li>${item}</li>`).join(``);
+
+      box.innerHTML = `
+        <span class="charter-tag">${d.rank}</span>
+        <h3 style="margin-top: var(--space-sm);">${d.title}</h3>
+        <p style="font-size: var(--label-size); color: var(--tertiary); font-weight: 600; margin-bottom: var(--space-sm);">${d.tag}</p>
+        <div class="quote-rule">
+          <p>「${d.quote}」</p>
+        </div>
+        <ul style="padding-left: 1.25rem; margin: var(--space-md) 0 0 0; display: grid; gap: var(--space-xs); color: var(--on-surface-variant); font-size: 0.95rem;">
+          ${listItems}
+        </ul>
+        ${modeWarning}
+      `;
+    }
+
+    /* =========================================================================
+       4. SECTION 2: OFFICE VS MARKET PANORAMA
+       ========================================================================= */
+
+    function selectHotspot(num) {
+      appState.activeHotspot = num;
+      for (let i = 1; i <= 5; i++) {
+        const g = document.getElementById(`hotspot-group-${i}`);
+        if (g) g.classList.toggle(`is-active`, i === num);
+      }
+      renderHotspotInspector();
+      persistAppState();
+    }
+
+    function setSceneFocus(mode) {
+      appState.sceneFocus = mode;
+      const svg = document.getElementById(`panorama-svg`);
+      const btnBoth = document.getElementById(`btn-scene-both`);
+      const btnOffice = document.getElementById(`btn-scene-office`);
+      const btnMarket = document.getElementById(`btn-scene-market`);
+
+      if (svg) {
+        svg.classList.remove(`focus-office`, `focus-market`);
+        if (mode === `office`) svg.classList.add(`focus-office`);
+        if (mode === `market`) svg.classList.add(`focus-market`);
+      }
+      if (btnBoth) btnBoth.classList.toggle(`is-active`, mode === `both`);
+      if (btnOffice) btnOffice.classList.toggle(`is-active`, mode === `office`);
+      if (btnMarket) btnMarket.classList.toggle(`is-active`, mode === `market`);
+      persistAppState();
+    }
+
+    function renderHotspotInspector() {
+      const box = document.getElementById(`hotspot-inspector-content`);
+      const activeLabel = document.getElementById(`hotspot-active-label`);
+      const d = HOTSPOT_DATA[appState.activeHotspot];
+      if (!box || !d) return;
+
+      if (activeLabel) {
+        activeLabel.textContent = `目前檢視：${d.code}`;
+      }
+
+      box.innerHTML = `
+        <span class="charter-tag">${d.code}</span>
+        <h3 style="margin-top: var(--space-sm);">${d.title}</h3>
+        <p style="font-size: var(--label-size); color: var(--secondary); font-weight: 600; margin-bottom: var(--space-md);">${d.status}</p>
+        <p>${d.body}</p>
+        <div class="diagnosis-box" style="margin-top: var(--space-md);">
+          <strong style="display: block; margin-bottom: var(--space-xs); color: var(--primary);">實踐對策</strong>
+          <span>${d.action}</span>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       5. SECTION 3: FACT-VERIFICATION & LEADERSHIP SCALE
+       ========================================================================= */
+
+    function toggleEvidenceBlock(id) {
+      appState.evidenceBlocks[id] = !appState.evidenceBlocks[id];
+      updateScaleVisuals();
+      persistAppState();
+    }
+
+    function applyLeadershipStance(stance) {
+      appState.activeStance = stance;
+      if (stance === `silent`) {
+        appState.evidenceBlocks = { 1: false, 2: false, 3: false, 4: false };
+      } else if (stance === `emotional`) {
+        appState.evidenceBlocks = { 1: true, 2: false, 3: true, 4: false };
+      } else {
+        appState.evidenceBlocks = { 1: true, 2: true, 3: true, 4: true };
+      }
+      updateScaleVisuals();
+      persistAppState();
+    }
+
+    function updateScaleVisuals() {
+      let count = 0;
+      for (let i = 1; i <= 4; i++) {
+        const verified = !!appState.evidenceBlocks[i];
+        if (verified) count++;
+        const block = document.getElementById(`ev-block-${i}`);
+        const mark = document.getElementById(`ev-mark-${i}`);
+        if (block) block.classList.toggle(`is-verified`, verified);
+        if (mark) {
+          mark.textContent = verified ? `已納入` : `未納入`;
+          mark.setAttribute(`fill`, verified ? `var(--secondary)` : `var(--on-surface-variant)`);
+        }
+      }
+
+      let derivedStance = `factual`;
+      if (count === 0) derivedStance = `silent`;
+      else if (count < 4) derivedStance = `emotional`;
+
+      const deg = (4 - count) * -3.5;
+      const beam = document.getElementById(`scale-beam-group`);
+      if (beam) beam.style.transform = `rotate(${deg}deg)`;
+
+      const btnSilent = document.getElementById(`btn-stance-silent`);
+      const btnEmo = document.getElementById(`btn-stance-emotional`);
+      const btnFact = document.getElementById(`btn-stance-factual`);
+      if (btnSilent) btnSilent.classList.toggle(`is-active`, derivedStance === `silent`);
+      if (btnEmo) btnEmo.classList.toggle(`is-active`, derivedStance === `emotional`);
+      if (btnFact) btnFact.classList.toggle(`is-active`, derivedStance === `factual`);
+
+      const statusTag = document.getElementById(`scale-status-tag`);
+      const verdictText = document.getElementById(`scale-svg-verdict`);
+      const subText = document.getElementById(`scale-svg-sub`);
+      const degreeReadout = document.getElementById(`scale-degree-readout`);
+
+      const stanceInfo = STANCE_DATA[derivedStance];
+      if (statusTag) {
+        statusTag.textContent = count === 4 ? `平衡狀態：事實成立・信任穩固` : `失衡警示：僅具備 ${count} / 4 項事證`;
+        statusTag.className = count === 4 ? `charter-tag is-positive` : `charter-tag is-error`;
+      }
+      if (verdictText) {
+        verdictText.textContent = stanceInfo.verdict;
+        verdictText.setAttribute(`fill`, count === 4 ? `var(--secondary)` : `var(--error)`);
+      }
+      if (subText) subText.textContent = `已核實 ${count} / 4 項事實要素`;
+      if (degreeReadout) {
+        degreeReadout.textContent = `天平傾角：${deg}°（${count === 4 ? `平衡承擔` : `事證傾斜不足`}）`;
+      }
+
+      const panel = document.getElementById(`scale-inspector-content`);
+      if (panel && stanceInfo) {
+        const bulletsHtml = stanceInfo.bullets.map(b => `<li>${b}</li>`).join(``);
+        panel.innerHTML = `
+          <span class="charter-tag ${stanceInfo.tagClass}">${stanceInfo.tag}</span>
+          <h3 style="margin-top: var(--space-sm);">${stanceInfo.title}</h3>
+          <p>${stanceInfo.body}</p>
+          <ul style="padding-left: 1.25rem; margin: var(--space-md) 0 0 0; display: grid; gap: var(--space-xs); color: var(--on-surface-variant); font-size: 0.95rem;">
+            ${bulletsHtml}
+          </ul>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       6. SECTION 4: EXPLORATORY PATTERN DASHBOARD
+       ========================================================================= */
+
+    function selectArchetype(key) {
+      if (!ARCHETYPE_DATA[key]) return;
+      appState.activeArchetype = key;
+
+      const btns = document.querySelectorAll(`[data-archetype]`);
+      btns.forEach(btn => {
+        btn.classList.toggle(`is-active`, btn.dataset.archetype === key);
+      });
+
+      Object.keys(ARCHETYPE_DATA).forEach(k => {
+        const node = document.getElementById(`quad-node-${k}`);
+        if (node) node.classList.toggle(`is-active`, k === key);
+      });
+
+      renderDashboardKpis();
+      renderArchetypeTable();
+      updateDashboardCharts();
+      persistAppState();
+    }
+
+    function renderDashboardKpis() {
+      const strip = document.getElementById(`dashboard-kpi-strip`);
+      const d = ARCHETYPE_DATA[appState.activeArchetype];
+      if (!strip || !d) return;
+
+      const avg = Math.round(d.scores.reduce((a, b) => a + b, 0) / d.scores.length);
+      const trustEnd = d.trustTrend[d.trustTrend.length - 1];
+      const cohesionEnd = d.cohesionTrend[d.cohesionTrend.length - 1];
+      const deltaClass = d.tagClass === `is-positive` ? `is-positive` : (d.tagClass === `is-error` ? `is-negative` : ``);
+
+      strip.innerHTML = `
+        <article class="figure-card">
+          <span class="figure-label">選取模式</span>
+          <div class="figure-value" style="font-size: 1.5rem;">${d.code}. ${d.shortName}</div>
+          <div class="figure-delta ${deltaClass}">${d.summaryTag}</div>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">五維健康總均分</span>
+          <div class="figure-value">${avg} <span style="font-size: 1rem; color: var(--on-surface-variant);">/ 100</span></div>
+          <div class="figure-delta ${deltaClass}">與初心基準（93）差距 ${avg - 93}</div>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">第 12 季客戶信任指數</span>
+          <div class="figure-value">${trustEnd}</div>
+          <div class="figure-delta ${trustEnd >= 75 ? `is-positive` : `is-negative`}">趨勢終點模擬值</div>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">第 12 季夥伴凝聚指數</span>
+          <div class="figure-value">${cohesionEnd}</div>
+          <div class="figure-delta ${cohesionEnd >= 75 ? `is-positive` : `is-negative`}">留任與共擔意願</div>
+        </article>
+      `;
+    }
+
+    function renderArchetypeTable() {
+      const tbody = document.getElementById(`archetype-table-body`);
+      if (!tbody) return;
+
+      tbody.innerHTML = Object.keys(ARCHETYPE_DATA).map(key => {
+        const d = ARCHETYPE_DATA[key];
+        const isSel = key === appState.activeArchetype;
+        const cohesion = d.cohesionTrend[d.cohesionTrend.length - 1];
+        const trust = d.trustTrend[d.trustTrend.length - 1];
+        return `
+          <tr class="${isSel ? `is-selected` : ``}" onclick="selectArchetype('${key}')">
+            <td><strong>${d.code}. ${d.name}</strong></td>
+            <td>${d.clientRole}</td>
+            <td>${d.partnerLife}</td>
+            <td>${d.leaderRole}</td>
+            <td class="num-cell">${cohesion}</td>
+            <td class="num-cell">${trust}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function initDashboardCharts() {
+      if (typeof Chart === `undefined`) return;
+
+      const navy = getCssToken(`--data-1`);
+      const brass = getCssToken(`--data-2`);
+      const green = getCssToken(`--data-3`);
+      const context = getCssToken(`--data-context`);
+      const gridColor = getCssToken(`--outline-variant`);
+      const textColor = getCssToken(`--on-surface-variant`);
+
+      Chart.defaults.font.family = getCssToken(`--font-body`);
+      Chart.defaults.color = textColor;
+
+      const barCtx = document.getElementById(`dimensionBarChart`);
+      if (barCtx) {
+        barChartInstance = new Chart(barCtx, {
+          type: `bar`,
+          data: {
+            labels: [`客戶需求導向`, `夥伴付出保障`, `主管事實承擔`, `市場實質行動`, `團隊長期凝聚`],
+            datasets: [
+              {
+                label: `目前選定模式`,
+                data: ARCHETYPE_DATA[appState.activeArchetype].scores,
+                backgroundColor: navy,
+                borderRadius: 2
+              },
+              {
+                label: `初心典範基準`,
+                data: ARCHETYPE_DATA.authentic.scores,
+                backgroundColor: context,
+                borderRadius: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100,
+                grid: { color: gridColor }
+              },
+              x: {
+                grid: { display: false }
+              }
+            },
+            plugins: {
+              legend: { position: `top`, align: `end` }
+            }
+          }
+        });
+      }
+
+      const lineCtx = document.getElementById(`trajectoryLineChart`);
+      if (lineCtx) {
+        const qLabels = [`Q1`, `Q2`, `Q3`, `Q4`, `Q5`, `Q6`, `Q7`, `Q8`, `Q9`, `Q10`, `Q11`, `Q12`];
+        const active = ARCHETYPE_DATA[appState.activeArchetype];
+        lineChartInstance = new Chart(lineCtx, {
+          type: `line`,
+          data: {
+            labels: qLabels,
+            datasets: [
+              {
+                label: `客戶信任指數`,
+                data: active.trustTrend,
+                borderColor: navy,
+                backgroundColor: navy,
+                borderWidth: 2.5,
+                pointRadius: 3.5,
+                tension: 0.2
+              },
+              {
+                label: `夥伴留任與凝聚指數`,
+                data: active.cohesionTrend,
+                borderColor: green,
+                backgroundColor: green,
+                borderWidth: 2.5,
+                pointRadius: 3.5,
+                tension: 0.2
+              },
+              {
+                label: `警戒臨界線（60 分）`,
+                data: qLabels.map(() => 60),
+                borderColor: brass,
+                borderDash: [5, 5],
+                borderWidth: 1.5,
+                pointRadius: 0
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100,
+                grid: { color: gridColor }
+              },
+              x: {
+                grid: { display: false }
+              }
+            },
+            plugins: {
+              legend: { position: `top`, align: `end` }
+            }
+          }
+        });
+      }
+    }
+
+    function updateDashboardCharts() {
+      const active = ARCHETYPE_DATA[appState.activeArchetype];
+      if (!active) return;
+
+      const titleEl = document.getElementById(`bar-chart-title`);
+      const trajTag = document.getElementById(`trajectory-tag`);
+      if (titleEl) titleEl.textContent = `五項核心價值指標對照：${active.name}`;
+      if (trajTag) {
+        trajTag.textContent = `模式 ${active.code}：${active.summaryTag}`;
+        trajTag.className = `charter-tag ${active.tagClass}`;
+      }
+
+      if (barChartInstance) {
+        barChartInstance.data.datasets[0].label = active.shortName;
+        barChartInstance.data.datasets[0].data = active.scores;
+        barChartInstance.update();
+      }
+      if (lineChartInstance) {
+        lineChartInstance.data.datasets[0].data = active.trustTrend;
+        lineChartInstance.data.datasets[1].data = active.cohesionTrend;
+        lineChartInstance.update();
+      }
+    }
+
+    /* =========================================================================
+       7. SECTION 5: SCENARIO SIMULATOR & CALCULATOR (Dedicated Dual Handlers)
+       ========================================================================= */
+
+    function clampVal(v) {
+      const n = Number(v);
+      if (Number.isNaN(n)) return 0;
+      return Math.max(0, Math.min(100, Math.round(n)));
+    }
+
+    function syncSimFromSlider(key, val) {
+      const clean = clampVal(val);
+      appState.simInputs[key] = clean;
+      const numEl = document.getElementById(`input-${key}`);
+      if (numEl) numEl.value = clean;
+      recomputeSimulation();
+      persistAppState();
+    }
+
+    function syncSimFromNumber(key, val) {
+      const clean = clampVal(val);
+      appState.simInputs[key] = clean;
+      const sliderEl = document.getElementById(`slider-${key}`);
+      if (sliderEl) sliderEl.value = clean;
+      recomputeSimulation();
+      persistAppState();
+    }
+
+    function loadSimPreset(presetKey) {
+      const presets = {
+        ideal: { client: 92, field: 86, leader: 90, facade: 10 },
+        quotaOnly: { client: 25, field: 78, leader: 35, facade: 75 },
+        silentBoss: { client: 68, field: 64, leader: 15, facade: 85 },
+        lunchClub: { client: 55, field: 18, leader: 45, facade: 40 }
+      };
+      const p = presets[presetKey];
+      if (!p) return;
+      appState.simInputs = { client: p.client, field: p.field, leader: p.leader, facade: p.facade };
+      applySimInputsToDom();
+      recomputeSimulation();
+      persistAppState();
+    }
+
+    function applySimInputsToDom() {
+      [`client`, `field`, `leader`, `facade`].forEach(k => {
+        const s = document.getElementById(`slider-${k}`);
+        const n = document.getElementById(`input-${k}`);
+        if (s) s.value = appState.simInputs[k];
+        if (n) n.value = appState.simInputs[k];
+      });
+    }
+
+    function recomputeSimulation() {
+      const { client, field, leader, facade } = appState.simInputs;
+
+      // Grounded model weights reflecting the note's exact causal logic:
+      // 1. Client Trust depends heavily on Client-First (55%), Field Service (25%), minus Facade cover-up penalty (25%).
+      const trustRaw = client * 0.58 + field * 0.27 + leader * 0.15 - facade * 0.28 + 10;
+      const trustScore = Math.max(0, Math.min(100, Math.round(trustRaw)));
+
+      // 2. Team Cohesion & Retention depends heavily on Leader Factual Support (52%), Field shared purpose (28%), minus Facade silence penalty (35%).
+      const cohesionRaw = leader * 0.55 + field * 0.25 + client * 0.20 - facade * 0.35 + 12;
+      const cohesionScore = Math.max(0, Math.min(100, Math.round(cohesionRaw)));
+
+      // 3. Long-term Meaningful Performance requires both Trust and Cohesion (cannot sustain if either collapses)
+      const sustainScore = Math.round(Math.sqrt(Math.max(1, trustScore) * Math.max(1, cohesionScore)));
+
+      const elTrust = document.getElementById(`sim-out-trust`);
+      const elCoh = document.getElementById(`sim-out-cohesion`);
+      const elSus = document.getElementById(`sim-out-sustainability`);
+      if (elTrust) elTrust.textContent = `${trustScore} 分`;
+      if (elCoh) elCoh.textContent = `${cohesionScore} 分`;
+      if (elSus) elSus.textContent = `${sustainScore} 分`;
+
+      updateSimTag(`sim-tag-trust`, trustScore, `信任穩固`, `信任動搖`, `信任危機`);
+      updateSimTag(`sim-tag-cohesion`, cohesionScore, `願意共同成長`, `凝聚力下滑`, `夥伴加速流失`);
+      updateSimTag(`sim-tag-sustainability`, sustainScore, `業績具長遠意義`, `短期可撐・長期存疑`, `失去長遠意義`);
+
+      const diagBox = document.getElementById(`sim-diagnosis-box`);
+      const diagTitle = document.getElementById(`sim-diagnosis-title`);
+      const diagBody = document.getElementById(`sim-diagnosis-body`);
+
+      let cls = `diagnosis-box is-healthy`;
+      let title = `診斷結論：價值順位清晰，組織具備長遠生命力`;
+      let body = `您將客戶需求（${client}）與市場實質服務（${field}）放在核心，且主管具備依事實承擔的勇氣（${leader}），不會為了表面面子掩蓋問題。這樣的團隊既能讓客戶獲得適合的保障，也能留住認真付出的夥伴。`;
+
+      if (facade >= 65 && leader <= 40) {
+        cls = `diagnosis-box is-critical`;
+        title = `危險訊號：主管沉默掩蓋與面子優先，正在瓦解團隊信任`;
+        body = `面子防衛傾向高達 ${facade}，而主管支持度僅 ${leader}。正如筆記所警示：「受損的不只是某一位業務員的感受，而是整個團隊對主管的信任。」信任一旦流失，夥伴終將離開。`;
+      } else if (client <= 40) {
+        cls = `diagnosis-box is-critical`;
+        title = `初心偏離警示：忘了客戶為什麼需要保障`;
+        body = `客戶需求優先度僅 ${client}。若一切只看成交數字或商品推銷，即使短期數字好看，也已失去保險業務工作的根本意義。`;
+      } else if (field <= 35) {
+        cls = `diagnosis-box is-warning`;
+        title = `行動力警訊：停留在辦公室安逸圈，缺乏市場成果`;
+        body = `市場實質服務投入僅 ${field}。同事間的情誼固然珍貴，但業務工作不能只停留在吃便當與交朋友，必須走進市場解決客戶問題。`;
+      } else if (sustainScore < 65) {
+        cls = `diagnosis-box is-warning`;
+        title = `失衡提醒：部分價值環節偏弱，建議補強`;
+        body = `目前永續表現指數為 ${sustainScore} 分。請檢視較弱的項目（客戶需求、市場投入或主管事實承擔），避免短期業績掩蓋長期結構風險。`;
+      }
+
+      if (diagBox) diagBox.className = cls;
+      if (diagTitle) diagTitle.textContent = title;
+      if (diagBody) diagBody.textContent = body;
+
+      const mathBox = document.getElementById(`sim-math-breakdown`);
+      if (mathBox) {
+        mathBox.innerHTML = `
+          <div>• <strong>客戶信任穩固度 (${trustScore})</strong> ＝ 客戶立場 (${client}×0.58) ＋ 市場行動 (${field}×0.27) ＋ 主管支持 (${leader}×0.15) − 面子掩蓋折損 (${facade}×0.28) ＋ 基準 10</div>
+          <div>• <strong>團隊凝聚留存力 (${cohesionScore})</strong> ＝ 主管事實承擔 (${leader}×0.55) ＋ 市場投入 (${field}×0.25) ＋ 客戶正當性 (${client}×0.20) − 面子掩蓋折損 (${facade}×0.35) ＋ 基準 12</div>
+          <div>• <strong>長期業績意義指數 (${sustainScore})</strong> ＝ 客戶信任與團隊凝聚之幾何平均（任一端崩解，長期意義隨之歸零）</div>
+        `;
+      }
+    }
+
+    function updateSimTag(elId, score, highText, midText, lowText) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (score >= 70) {
+        el.textContent = highText;
+        el.className = `figure-delta is-positive`;
+      } else if (score >= 45) {
+        el.textContent = midText;
+        el.className = `figure-delta`;
+      } else {
+        el.textContent = lowText;
+        el.className = `figure-delta is-negative`;
+      }
+    }
+
+    /* =========================================================================
+       8. SECTION 6: PRACTICE & EVIDENCE TRACKER (Persisted State + Empty Start)
+       ========================================================================= */
+
+    function setCheckFilter(cat) {
+      appState.checkFilter = cat;
+      const btns = document.querySelectorAll(`[data-check-filter]`);
+      btns.forEach(b => b.classList.toggle(`is-active`, b.dataset.checkFilter === cat));
+      renderChecklist();
+    }
+
+    function toggleCheckItem(id) {
+      const idx = appState.checkedIds.indexOf(id);
+      if (idx === -1) appState.checkedIds.push(id);
+      else appState.checkedIds.splice(idx, 1);
+
+      renderChecklist();
+      renderTrackerSummary();
+      persistAppState();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-container`);
+      if (!container) return;
+
+      const filtered = CHECKLIST_ITEMS.filter(item =>
+        appState.checkFilter === `all` || item.cat === appState.checkFilter
+      );
+
+      container.innerHTML = filtered.map(item => {
+        const checked = appState.checkedIds.includes(item.id);
+        return `
+          <label class="check-item ${checked ? `is-checked` : ``}" for="${item.id}">
+            <input type="checkbox" id="${item.id}" ${checked ? `checked` : ``} onchange="toggleCheckItem('${item.id}')">
+            <div>
+              <div class="check-title">${item.title}</div>
+              <div class="check-desc">${item.desc}</div>
+            </div>
+            <span class="charter-tag ${checked ? `is-positive` : ``}">${item.catLabel}</span>
+          </label>
+        `;
+      }).join(``);
+    }
+
+    function addPracticeLog() {
+      const catEl = document.getElementById(`log-category`);
+      const noteEl = document.getElementById(`log-note`);
+      const statusEl = document.getElementById(`log-form-status`);
+      if (!catEl || !noteEl || !statusEl) return;
+
+      const noteText = noteEl.value.trim();
+      if (noteText.length < 4) {
+        statusEl.textContent = `請至少輸入 4 個字元，說明具體行動或可檢視的事實經過。`;
+        statusEl.className = `inline-status is-error`;
+        return;
+      }
+
+      const now = new Date();
+      const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, `0`)}-${String(now.getDate()).padStart(2, `0`)} ${String(now.getHours()).padStart(2, `0`)}:${String(now.getMinutes()).padStart(2, `0`)}`;
+
+      appState.practiceLogs.unshift({
+        id: `log-${Date.now()}`,
+        category: catEl.value,
+        note: noteText,
+        timestamp: stamp
+      });
+
+      noteEl.value = ``;
+      statusEl.textContent = `已記錄並同步保存至工作區。`;
+      statusEl.className = `inline-status is-success`;
+
+      renderLogList();
+      renderTrackerSummary();
+      persistAppState();
+    }
+
+    function deletePracticeLog(logId) {
+      appState.practiceLogs = appState.practiceLogs.filter(entry => entry.id !== logId);
+      renderLogList();
+      renderTrackerSummary();
+      persistAppState();
+    }
+
+    function renderLogList() {
+      const container = document.getElementById(`log-list-container`);
+      if (!container) return;
+
+      if (appState.practiceLogs.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <strong style="display: block; color: var(--on-surface); margin-bottom: var(--space-xs);">尚未建立個人實踐紀錄</strong>
+            <span>將理念化為行動：請在上方選擇價值面向並寫下今日完成的一件客戶服務或事實驗證紀錄，系統會自動保留您的累積歷程。</span>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = appState.practiceLogs.map(entry => {
+        const safeText = escapeHtml(entry.note);
+        return `
+          <article class="log-entry">
+            <div>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; margin-bottom: var(--space-xs);">
+                <span class="charter-tag">${escapeHtml(entry.category)}</span>
+                <span class="field-hint">${escapeHtml(entry.timestamp)}</span>
+              </div>
+              <p style="margin: 0; font-size: 0.95rem;">${safeText}</p>
+            </div>
+            <button type="button" class="btn btn-secondary" style="min-height: 36px; padding: 0 10px; font-size: 0.8125rem;" onclick="deletePracticeLog('${entry.id}')">刪除</button>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function renderTrackerSummary() {
+      const countEl = document.getElementById(`tracker-summary-count`);
+      const logCountEl = document.getElementById(`tracker-log-count`);
+      const bar = document.getElementById(`tracker-progressbar`);
+      const fill = document.getElementById(`tracker-progress-fill`);
+
+      const done = appState.checkedIds.length;
+      const total = CHECKLIST_ITEMS.length;
+      const pct = Math.round((done / total) * 100);
+
+      if (countEl) countEl.textContent = `已完成 ${done} / ${total} 項檢核（${pct}%）`;
+      if (logCountEl) logCountEl.textContent = `${appState.practiceLogs.length} 筆紀錄`;
+      if (bar) bar.setAttribute(`aria-valuenow`, String(done));
+      if (fill) fill.style.width = `${pct}%`;
+    }
+
+    function handleResetTracker(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        btn.textContent = `再次點擊確認重設`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`is-armed`);
+            btn.textContent = `重設追蹤紀錄`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`is-armed`);
+      btn.textContent = `重設追蹤紀錄`;
+
+      appState.checkedIds = [];
+      appState.practiceLogs = [];
+      const statusEl = document.getElementById(`log-form-status`);
+      if (statusEl) {
+        statusEl.textContent = `已重設所有檢核與實踐紀錄。`;
+        statusEl.className = `inline-status`;
+      }
+      renderChecklist();
+      renderLogList();
+      renderTrackerSummary();
+      persistAppState();
+    }
+
+    function exportTrackerCsv() {
+      const rows = [`類型,分類,時間或狀態,內容`];
+      CHECKLIST_ITEMS.forEach(item => {
+        const done = appState.checkedIds.includes(item.id) ? `已完成` : `未完成`;
+        rows.push(`"檢核項目","${item.catLabel}","${done}","${item.title.replace(/"/g, `""`)}"`);
+      });
+      appState.practiceLogs.forEach(entry => {
+        rows.push(`"實踐日誌","${entry.category.replace(/"/g, `""`)}","${entry.timestamp}","${entry.note.replace(/"/g, `""`)}"`);
+      });
+
+      const csvContent = `\uFEFF` + rows.join(`\n`);
+      const statusEl = document.getElementById(`log-form-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `insurance-values-practice-log.csv`
+        });
+        if (statusEl) {
+          statusEl.textContent = `已匯出 CSV 實踐紀錄檔。`;
+          statusEl.className = `inline-status is-success`;
+        }
+      } else if (statusEl) {
+        statusEl.textContent = `目前預覽環境未啟用檔案下載介面。`;
+        statusEl.className = `inline-status`;
+      }
+    }
+
+    /* =========================================================================
+       9. SCROLL REVEAL & INITIALIZATION
+       ========================================================================= */
+
+    function setupScrollReveal() {
+      const els = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(el => el.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => obs.observe(el));
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.activeTier === `number`) appState.activeTier = saved.activeTier;
+            if (typeof saved.templeMode === `string`) appState.templeMode = saved.templeMode;
+            if (typeof saved.activeHotspot === `number`) appState.activeHotspot = saved.activeHotspot;
+            if (typeof saved.sceneFocus === `string`) appState.sceneFocus = saved.sceneFocus;
+            if (saved.evidenceBlocks && typeof saved.evidenceBlocks === `object`) appState.evidenceBlocks = saved.evidenceBlocks;
+            if (typeof saved.activeArchetype === `string` && ARCHETYPE_DATA[saved.activeArchetype]) appState.activeArchetype = saved.activeArchetype;
+            if (saved.simInputs && typeof saved.simInputs === `object`) appState.simInputs = saved.simInputs;
+            if (Array.isArray(saved.checkedIds)) appState.checkedIds = saved.checkedIds;
+            if (Array.isArray(saved.practiceLogs)) appState.practiceLogs = saved.practiceLogs;
+          }
+        }
+      } catch (err) {
+        // Ignore load errors if shim is unavailable
+      }
+
+      // Render all sections
+      selectTier(appState.activeTier);
+      setTempleMode(appState.templeMode);
+      selectHotspot(appState.activeHotspot);
+      setSceneFocus(appState.sceneFocus);
+      updateScaleVisuals();
+
+      initDashboardCharts();
+      selectArchetype(appState.activeArchetype);
+
+      applySimInputsToDom();
+      recomputeSimulation();
+
+      renderChecklist();
+      renderLogList();
+      renderTrackerSummary();
+
+      setupScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

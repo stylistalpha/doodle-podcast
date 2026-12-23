@@ -1,0 +1,3005 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>複利人生：讓時間成為槓桿的長期架構指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Derived harmonious tokens for subtle fills & brass on dark */
+      --title-brass: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-lede: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --positive-wash: color-mix(in srgb, var(--secondary) 10%, var(--surface-container-low));
+      --error-wash: color-mix(in srgb, var(--error) 8%, var(--surface-container-low));
+      --brass-wash: color-mix(in srgb, var(--outline) 14%, var(--surface-container-low));
+      --navy-wash-subtle: color-mix(in srgb, var(--primary) 6%, var(--surface-container-low));
+
+      /* Fonts (Non-Latin first per foundation) */
+      --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Shared Semantic & Focus */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Accessibility focus */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.15;
+    }
+
+    h2 {
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .label-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .tabular-num {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* 1. Navy Title Band (Charter signature) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-sm);
+    }
+
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--title-brass);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .title-band h1 {
+      color: var(--on-primary);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .title-highlight {
+      color: var(--title-brass);
+    }
+
+    .title-lede {
+      color: var(--title-lede);
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      margin-top: var(--space-lg);
+      max-width: 56ch;
+    }
+
+    .title-quote-strip {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .title-pillar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .title-pillar-label {
+      font-size: var(--label-size);
+      color: var(--title-brass);
+      font-weight: 600;
+    }
+
+    .title-pillar-text {
+      font-size: 0.9375rem;
+      color: var(--on-primary);
+      line-height: 1.5;
+    }
+
+    /* Section Index Bar (in-flow flush-left navigation) */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      align-items: center;
+    }
+
+    .chapter-link {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .chapter-link:hover,
+    .chapter-link.active {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Section Head (Charter brass rule) */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .section-lead {
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      max-width: 65ch;
+    }
+
+    /* Editorial prose + asymmetric grid */
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .asymmetric-split-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Charter Bright Leaf Figure Card */
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .figure-delta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    .figure-delta.positive {
+      color: var(--secondary);
+    }
+
+    .figure-delta.negative {
+      color: var(--error);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Panels */
+    .leaf-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .cream-note {
+      background: var(--surface-container);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .pull-quote {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--primary);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+      margin: var(--space-sm) 0;
+    }
+
+    /* Buttons (Charter 2px corners, no pills, no shadows) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 85%, var(--on-surface));
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary.active {
+      background: var(--primary-container);
+    }
+
+    .btn-cream {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-cream:hover,
+    .btn-cream.active {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .btn-danger:hover {
+      background: var(--error-wash);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      font-size: var(--label-size);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tags (squared stamp) */
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.125rem 0.5rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      background: transparent;
+      white-space: nowrap;
+    }
+
+    .stamp-tag.positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .stamp-tag.negative {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Form Controls */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md) var(--space-lg);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .input-control,
+    .select-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+
+    .input-control:focus,
+    .select-control:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 88px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+      margin: 0;
+    }
+
+    /* Interactive Visual Canvases & SVG Containers */
+    .visual-stage {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .visual-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .svg-frame {
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Interactive SVG Node styling */
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .svg-node:hover {
+      opacity: 0.85;
+    }
+
+    /* Dual Visual Comparison (Section 1) */
+    .visual-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .visual-subbox {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      height: 360px;
+    }
+
+    .chart-box-sm {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      height: 280px;
+    }
+
+    /* Tables (Charter style) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .charter-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+
+    .charter-table thead th.num,
+    .charter-table tbody td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .charter-table tbody tr {
+      border-bottom: var(--hairline);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .charter-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+
+    .charter-table tbody tr.selected-row {
+      background: var(--primary-container);
+    }
+
+    .charter-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+
+    /* Three Pillars Interactive Visual Labs (Container Query enabled) */
+    .lab-wrapper {
+      container-type: inline-size;
+    }
+
+    .lab-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (max-width: 720px) {
+      .lab-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+
+    .lab-panel {
+      display: none;
+    }
+
+    .lab-panel.active {
+      display: block;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out) forwards;
+    }
+
+    /* Tracker list & items */
+    .tracker-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .tracker-item.linear-type {
+      border-left-color: var(--error);
+    }
+
+    .tracker-item.compound-type {
+      border-left-color: var(--secondary);
+    }
+
+    .tracker-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-xs);
+    }
+
+    .empty-state {
+      background: var(--surface-container);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+
+    .inline-msg {
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-height: 1.25rem;
+      color: var(--secondary);
+    }
+
+    .inline-msg.error {
+      color: var(--error);
+    }
+
+    /* Footer */
+    .charter-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Animations */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-section.will-animate {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .asymmetric-split,
+      .asymmetric-split-reverse,
+      .visual-compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .title-band {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .dual-input-row {
+        grid-template-columns: 1fr;
+      }
+      .tracker-item {
+        grid-template-columns: 1fr;
+      }
+      .chart-box {
+        min-height: 300px;
+        height: 300px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Navy Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="title-kicker">
+        <span>深度視覺指南與推演模型</span>
+        <span>·</span>
+        <span>財富 · 知識 · 信任</span>
+      </div>
+      <h1>複利人生：拉開人生差距的不是努力，<span class="title-highlight">而是複利</span></h1>
+      <p class="title-lede">
+        你現在做的事情，十年後還會為你創造價值嗎？為什麼有些人越活越輕鬆，有些人卻永遠在重新開始？當你的資產、能力與信用能夠持續疊加，時間就不再只是消耗的成本，而是放大選擇的槓桿。
+      </p>
+      <div class="title-quote-strip">
+        <div class="title-pillar">
+          <span class="title-pillar-label">01 · 財富的本質</span>
+          <span class="title-pillar-text">富人累積的不是金錢本身，而是持續創造金錢的能力與資產系統。</span>
+        </div>
+        <div class="title-pillar">
+          <span class="title-pillar-label">02 · 知識的價值</span>
+          <span class="title-pillar-text">真正值錢的不是你知道多少，而是你能用知識做出多少正確的判斷。</span>
+        </div>
+        <div class="title-pillar">
+          <span class="title-pillar-label">03 · 關係的境界</span>
+          <span class="title-pillar-text">人脈的最高境界，不是認識多少人，而是多少人長期信任你。</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Chapter Navigation -->
+    <nav class="chapter-nav" aria-label="章節導覽">
+      <button type="button" class="chapter-link active" onclick="scrollToSection('sec-mechanics', this)">01 累積機制圖解</button>
+      <button type="button" class="chapter-link" onclick="scrollToSection('sec-dashboard', this)">02 複利規律資訊主頁</button>
+      <button type="button" class="chapter-link" onclick="scrollToSection('sec-visual-labs', this)">03 三大支柱深度圖解</button>
+      <button type="button" class="chapter-link" onclick="scrollToSection('sec-simulator', this)">04 人生情境模擬計算機</button>
+      <button type="button" class="chapter-link" onclick="scrollToSection('sec-tracker', this)">05 個人十年價值追蹤器</button>
+    </nav>
+
+    <!-- SECTION 01: Visual Mechanics (Linear vs Compounding) -->
+    <section id="sec-mechanics" class="section-block reveal-section">
+      <div class="section-head">
+        <span class="section-kicker">01 · 核心結構對照</span>
+        <h2>今天的成果，能否參與明天的成長？</h2>
+        <p class="section-lead">
+          線性累積是「每一次付出換取一次回報」，一旦停止投入，產出立刻歸零；複利累積則是「讓過去的成果成為下一次成長的基礎」，形成自我強化的正回饋飛輪。
+        </p>
+      </div>
+
+      <!-- Interactive Visual Comparison Stage -->
+      <div class="visual-stage">
+        <div class="visual-header">
+          <div>
+            <h3>互動機制圖譜：線性推石迴圈 vs. 複利飛輪系統</h3>
+            <p class="label-text">拖曳下方時間軸或模擬「暫停投入一年」，觀察兩種人生結構在二十年內的形變。</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-cream btn-sm" onclick="setMechanicsYear(1)">第 1 年 · 起步</button>
+            <button type="button" class="btn btn-cream btn-sm" onclick="setMechanicsYear(4)">第 4 年 · 潛伏期</button>
+            <button type="button" class="btn btn-cream btn-sm" onclick="setMechanicsYear(8)">第 8 年 · 交叉點</button>
+            <button type="button" class="btn btn-cream btn-sm" onclick="setMechanicsYear(15)">第 15 年 · 加速期</button>
+            <button type="button" class="btn btn-cream btn-sm" onclick="setMechanicsYear(20)">第 20 年 · 槓桿</button>
+          </div>
+        </div>
+
+        <!-- Year Scrubber & Pause Toggle -->
+        <div class="control-grid">
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="mech-year-slider" class="field-label">時間推演進度（年）</label>
+              <span id="mech-year-readout" class="field-hint tabular-num">第 10 年</span>
+            </div>
+            <input type="range" id="mech-year-slider" min="1" max="20" step="1" value="10" oninput="updateMechanicsYear(this.value)">
+          </div>
+          <div class="field-group">
+            <span class="field-label">抗脆弱壓力測試</span>
+            <button type="button" id="mech-pause-btn" class="btn btn-secondary" onclick="toggleMechanicsPause()">
+              <i data-lucide="pause-circle" style="width:18px;height:18px;"></i>
+              <span id="mech-pause-label">模擬「暫停主動投入 1 年」：目前正常投入</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Interactive SVG Diagrams -->
+        <div class="visual-compare-grid">
+          <!-- Left SVG: Linear Effort -->
+          <div class="visual-subbox">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-family:var(--font-headline);">A. 線性累積（永遠在重新開始）</strong>
+              <span id="mech-linear-badge" class="stamp-tag negative">單次交換</span>
+            </div>
+            <div class="svg-frame">
+              <svg id="svg-linear" viewBox="0 0 460 270" role="img" aria-label="線性累積結構示意圖">
+                <!-- Background gridlines -->
+                <line x1="30" y1="220" x2="430" y2="220" stroke="var(--outline-variant)" stroke-width="1"/>
+                <line x1="30" y1="160" x2="430" y2="160" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="30" y1="100" x2="430" y2="100" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="30" y1="40" x2="430" y2="40" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+                <!-- Slope ramp (never gets easier) -->
+                <polygon points="40,220 420,220 420,105" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <line x1="40" y1="220" x2="420" y2="105" stroke="var(--on-surface-variant)" stroke-width="2"/>
+                <!-- Isolated daily effort blocks (drawn by JS) -->
+                <g id="svg-linear-blocks"></g>
+                <!-- Output indicator bar -->
+                <rect x="40" y="232" width="380" height="8" fill="var(--surface-container)" rx="1"/>
+                <rect id="svg-linear-bar" x="40" y="232" width="140" height="8" fill="var(--error)" rx="1"/>
+                <text x="40" y="256" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-body)">今年產出需靠今年重新推起</text>
+                <text id="svg-linear-val" x="420" y="256" font-size="12" font-weight="700" text-anchor="end" fill="var(--error)" font-family="var(--font-body)">1.0x / 年</text>
+              </svg>
+            </div>
+            <p id="mech-linear-desc" class="label-text">
+              過去九年的付出已消耗完畢，第 10 年仍須付出同樣體力才能換取 1.0x 回報。
+            </p>
+          </div>
+
+          <!-- Right SVG: Compounding Flywheel & Root System -->
+          <div class="visual-subbox">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-family:var(--font-headline);">B. 複利累積（過去成為明日基礎）</strong>
+              <span id="mech-comp-badge" class="stamp-tag positive">疊加槓桿</span>
+            </div>
+            <div class="svg-frame">
+              <svg id="svg-compound" viewBox="0 0 460 270" role="img" aria-label="複利飛輪與根系結構示意圖">
+                <!-- Horizon baseline -->
+                <line x1="30" y1="165" x2="430" y2="165" stroke="var(--outline)" stroke-width="1.5"/>
+                <!-- Underground Root Network (Trust + Knowledge base) -->
+                <g id="svg-comp-roots"></g>
+                <!-- Above-ground Concentric Flywheel & Canopy Rings -->
+                <g id="svg-comp-rings"></g>
+                <!-- Reinvestment feedback arc -->
+                <path id="svg-comp-arc" d="M 320 95 C 365 95, 365 190, 290 205" fill="none" stroke="var(--outline)" stroke-width="2" stroke-dasharray="5 3"/>
+                <polygon points="286,205 296,199 294,211" fill="var(--outline)"/>
+                <text x="348" y="148" font-size="11" font-weight="600" fill="var(--tertiary)" font-family="var(--font-body)">成果回流疊加</text>
+                <!-- Output gauge -->
+                <rect x="40" y="232" width="380" height="8" fill="var(--surface-container)" rx="1"/>
+                <rect id="svg-comp-bar" x="40" y="232" width="220" height="8" fill="var(--secondary)" rx="1"/>
+                <text x="40" y="256" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-body)">累積基座放大單次選擇回報</text>
+                <text id="svg-comp-val" x="420" y="256" font-size="12" font-weight="700" text-anchor="end" fill="var(--secondary)" font-family="var(--font-body)">3.1x / 年</text>
+              </svg>
+            </div>
+            <p id="mech-comp-desc" class="label-text">
+              過去九年的資産、判斷與信用持續疊加，第 10 年的同等付出將被放大為數倍價值。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Key Statement Figures -->
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="figure-label">線性模式（第 <span id="kpi-yr-1" class="tabular-num">10</span> 年單年產出）</span>
+          <span id="kpi-linear-annual" class="figure-value">1.00x</span>
+          <span id="kpi-linear-cum" class="figure-delta negative">累計總產出：10.0 單位</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">複利模式（第 <span id="kpi-yr-2" class="tabular-num">10</span> 年單年產出）</span>
+          <span id="kpi-comp-annual" class="figure-value">3.11x</span>
+          <span id="kpi-comp-cum" class="figure-delta positive">累計總產出：20.3 單位（假設年複利 15%）</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">單年產出差距倍數</span>
+          <span id="kpi-gap-ratio" class="figure-value">3.1x</span>
+          <span id="kpi-gap-note" class="figure-delta">時間正在放大起初的微小選擇</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">若停止努力 1 年之保留率</span>
+          <span id="kpi-resilience" class="figure-value">100%</span>
+          <span class="figure-delta positive">線性模式歸零，複利底座持續運轉</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: Exploratory Dashboard & Pattern Explorer -->
+    <section id="sec-dashboard" class="section-block reveal-section">
+      <div class="section-head">
+        <span class="section-kicker">02 · 資訊主頁與模式探索</span>
+        <h2>為什麼前半段總覺得沒差別？探索複利的時間曲線與結構規律</h2>
+        <p class="section-lead">
+          複利最反直覺的地方在於前期的「潛伏期」：在前幾年，線性努力與複利累積看似相去不遠；然而一旦跨過臨界點，財富、知識與信任的三重效應便會呈現指數分歧。
+        </p>
+      </div>
+
+      <div class="leaf-panel">
+        <div class="visual-header">
+          <div>
+            <h3>長期累積曲線探索儀表板</h3>
+            <p class="label-text">切換觀察年限與複利維度，點擊下方對照表可高亮對應曲線與結構解析。</p>
+          </div>
+          <div class="btn-group" role="group" aria-label="觀察年限選擇">
+            <button type="button" class="btn btn-cream btn-sm dash-horizon-btn" data-years="5" onclick="setDashHorizon(5, this)">5 年（潛伏期）</button>
+            <button type="button" class="btn btn-cream btn-sm dash-horizon-btn active" data-years="10" onclick="setDashHorizon(10, this)">10 年（分水嶺）</button>
+            <button type="button" class="btn btn-cream btn-sm dash-horizon-btn" data-years="20" onclick="setDashHorizon(20, this)">20 年（指數拉開）</button>
+            <button type="button" class="btn btn-cream btn-sm dash-horizon-btn" data-years="30" onclick="setDashHorizon(30, this)">30 年（終局槓桿）</button>
+          </div>
+        </div>
+
+        <div class="btn-group" role="group" aria-label="維度篩選">
+          <button type="button" class="btn btn-secondary btn-sm dash-focus-btn active" data-focus="all" onclick="setDashFocus('all', this)">全部維度對照</button>
+          <button type="button" class="btn btn-secondary btn-sm dash-focus-btn" data-focus="wealth" onclick="setDashFocus('wealth', this)">財富創造能力（年化 12%）</button>
+          <button type="button" class="btn btn-secondary btn-sm dash-focus-btn" data-focus="knowledge" onclick="setDashFocus('knowledge', this)">知識與判斷力（年化 15%）</button>
+          <button type="button" class="btn btn-secondary btn-sm dash-focus-btn" data-focus="trust" onclick="setDashFocus('trust', this)">人脈信任密度（年化 18%）</button>
+        </div>
+
+        <div class="asymmetric-split">
+          <div>
+            <div class="chart-box">
+              <canvas id="dash-curve-chart"></canvas>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--space-md);">
+            <div class="figure-card">
+              <span class="figure-label" id="dash-focus-title">綜合複利基準（10 年期）</span>
+              <span class="figure-value" id="dash-focus-metric">3.89x</span>
+              <span class="figure-delta positive" id="dash-focus-delta">相較線性基準高出 +289%</span>
+            </div>
+            <div class="cream-note">
+              <strong id="dash-insight-heading">潛伏期法則：前 3 年是放棄率最高的區間</strong>
+              <p id="dash-insight-body" style="font-size:0.9375rem;">
+                在基準推演模型中，第 1 至第 3 年複利曲線與線性曲線極為貼近，造成「努力似乎沒有回報」的錯覺。一旦熬過第 5 年的臨界點，過去累積的成果開始參與每年成長，曲線斜率急遽攀升。
+              </p>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">72 法則 · 價值翻倍週期試算</span>
+              <span class="figure-value" id="dash-rule72-val">4.8 年</span>
+              <span class="figure-delta" id="dash-rule72-note">以年複利 15% 計，每 4.8 年個人價值密度翻倍一次</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Structured Pattern Comparison Table -->
+        <div class="table-wrap">
+          <table class="charter-table" aria-label="人生三大支柱：線性思維與複利思維對照表">
+            <thead>
+              <tr>
+                <th>核心維度</th>
+                <th>線性思維（歸零型付出）</th>
+                <th>複利思維（疊加型累積）</th>
+                <th class="num">模型年複利</th>
+                <th class="num" id="table-horizon-col">10 年倍數</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="selected-row" onclick="selectTablePillar('wealth', this)">
+                <td><strong>財富與資源</strong></td>
+                <td>只累積單次工資或現金，停止勞動即停止進帳</td>
+                <td>累積持續創造金錢的能力、系統與生息資產</td>
+                <td class="num">12.0%</td>
+                <td class="num" id="tbl-wealth-mult">3.11x</td>
+              </tr>
+              <tr onclick="selectTablePillar('knowledge', this)">
+                <td><strong>知識與能力</strong></td>
+                <td>追逐碎片化資訊與熱點，記憶隨時間遺忘</td>
+                <td>建構底層心智模型，用知識做出高勝率正確判斷</td>
+                <td class="num">15.0%</td>
+                <td class="num" id="tbl-knowledge-mult">4.05x</td>
+              </tr>
+              <tr onclick="selectTablePillar('trust', this)">
+                <td><strong>關係與人脈</strong></td>
+                <td>大量交換名片與無效社交，只算認識多少人</td>
+                <td>長期交付承諾與信用，累積多少人無條件信任你</td>
+                <td class="num">18.0%</td>
+                <td class="num" id="tbl-trust-mult">5.23x</td>
+              </tr>
+              <tr onclick="selectTablePillar('all', this)">
+                <td><strong>線性基準組</strong></td>
+                <td>每次付出換取單次回報，缺乏可重用資產沉澱</td>
+                <td>無複利疊加（基準對照線，永遠從 1.00x 重新開始）</td>
+                <td class="num">0.0%</td>
+                <td class="num" id="tbl-linear-mult">1.00x</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: Three Interactive Deep-Dive Visual Labs -->
+    <section id="sec-visual-labs" class="section-block reveal-section">
+      <div class="section-head">
+        <span class="section-kicker">03 · 三大支柱深度互動圖解</span>
+        <h2>拆解財富、知識與信任的底層結構</h2>
+        <p class="section-lead">
+          點擊下方三個視覺實驗室的圖面節點與開關，直接觀察「資訊如何轉化為判斷」、「名片如何轉化為信任重力」，以及「現金如何轉化為造血引擎」。
+        </p>
+      </div>
+
+      <div class="leaf-panel lab-wrapper">
+        <div class="lab-tabs" role="tablist" aria-label="三大支柱視覺實驗室">
+          <button type="button" class="btn btn-primary lab-tab-btn" role="tab" aria-selected="true" onclick="switchVisualLab('lab-knowledge', this)">
+            <i data-lucide="compass" style="width:17px;height:17px;"></i>
+            <span>圖解一：知識與判斷力稜鏡</span>
+          </button>
+          <button type="button" class="btn btn-secondary lab-tab-btn" role="tab" aria-selected="false" onclick="switchVisualLab('lab-trust', this)">
+            <i data-lucide="network" style="width:17px;height:17px;"></i>
+            <span>圖解二：信任網絡重力場</span>
+          </button>
+          <button type="button" class="btn btn-secondary lab-tab-btn" role="tab" aria-selected="false" onclick="switchVisualLab('lab-wealth', this)">
+            <i data-lucide="cog" style="width:17px;height:17px;"></i>
+            <span>圖解三：持續創富引擎藍圖</span>
+          </button>
+        </div>
+
+        <!-- Lab 1: Knowledge -> Judgment Prism -->
+        <div id="lab-knowledge" class="lab-panel active">
+          <div class="lab-layout">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-sm);">
+                <span class="label-text">點擊圖中四個「心智稜鏡節點」，或切換模式觀察資訊流向：</span>
+                <div class="btn-group">
+                  <button type="button" id="prism-mode-raw" class="btn btn-cream btn-sm" onclick="setPrismMode('raw')">散亂資訊堆積</button>
+                  <button type="button" id="prism-mode-model" class="btn btn-primary btn-sm" onclick="setPrismMode('model')">判斷力稜鏡聚焦</button>
+                </div>
+              </div>
+              <div class="svg-frame">
+                <svg id="svg-prism" viewBox="0 0 600 340" role="img" aria-label="知識轉化為正確判斷的稜鏡示意圖">
+                  <!-- Left zone: Raw Data Particles -->
+                  <rect x="16" y="16" width="150" height="308" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <text x="91" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-body)">碎片化資訊輸入</text>
+                  <!-- Scattered input lines -->
+                  <g id="prism-input-rays"></g>
+
+                  <!-- Center: Mental Model Prism -->
+                  <polygon id="prism-triangle" points="235,280 315,75 395,280" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2.5"/>
+                  <text x="315" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)" font-family="var(--font-headline)">判斷力心智稜鏡</text>
+
+                  <!-- Clickable nodes inside / around prism -->
+                  <g class="svg-node" onclick="selectKnowledgeNode(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectKnowledgeNode(0);}" tabindex="0" role="button" aria-label="第一性原理節點">
+                    <circle id="knode-0" cx="315" cy="128" r="16" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+                    <text x="315" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)" font-family="var(--font-body)">本質</text>
+                  </g>
+                  <g class="svg-node" onclick="selectKnowledgeNode(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectKnowledgeNode(1);}" tabindex="0" role="button" aria-label="機會成本節點">
+                    <circle id="knode-1" cx="280" cy="200" r="16" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"/>
+                    <text x="280" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">取捨</text>
+                  </g>
+                  <g class="svg-node" onclick="selectKnowledgeNode(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectKnowledgeNode(2);}" tabindex="0" role="button" aria-label="長尾效應節點">
+                    <circle id="knode-2" cx="350" cy="200" r="16" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"/>
+                    <text x="350" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">複利</text>
+                  </g>
+                  <g class="svg-node" onclick="selectKnowledgeNode(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectKnowledgeNode(3);}" tabindex="0" role="button" aria-label="反脆弱風險節點">
+                    <circle id="knode-3" cx="315" cy="252" r="16" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"/>
+                    <text x="315" y="257" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">風控</text>
+                  </g>
+
+                  <!-- Right zone: Output Decisions -->
+                  <g id="prism-output-rays"></g>
+                  <rect x="455" y="16" width="129" height="308" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <text x="519" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-body)">關鍵決策標的</text>
+                  <!-- Target circles -->
+                  <circle cx="519" cy="115" r="24" fill="none" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                  <circle cx="519" cy="115" r="8" fill="var(--secondary)"/>
+                  <text x="519" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="var(--secondary)" font-family="var(--font-body)">高複利選擇</text>
+                  <circle cx="519" cy="228" r="24" fill="none" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                  <circle cx="519" cy="228" r="8" fill="var(--data-context)"/>
+                  <text x="519" y="267" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">低價值雜訊</text>
+                </svg>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-md);">
+              <div class="pull-quote">「真正只值錢的不是你知道多少，而是你能用知識，做出多少正確的判斷。」</div>
+              <div class="figure-card">
+                <span class="figure-label" id="knode-tag">判斷核心 · 01 / 04</span>
+                <h3 id="knode-title" style="margin-top:var(--space-xs);">第一性原理：穿透表象看結構</h3>
+                <p id="knode-desc" style="font-size:0.9375rem;margin-top:var(--space-xs);">
+                  知道 100 條流行術語不會產生複利；理解事物底層不變的因果機制，才能讓十年前學到的知識在十年後依然有效。
+                </p>
+              </div>
+              <div class="cream-note">
+                <span class="label-text">目前稜鏡模式效能</span>
+                <strong id="prism-efficiency" style="font-family:var(--font-headline);font-size:1.25rem;color:var(--secondary);">決策準確率提升 3.4x · 減少 70% 無效努力</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 2: Trust Network Gravity -->
+        <div id="lab-trust" class="lab-panel">
+          <div class="lab-layout">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-sm);">
+                <span class="label-text">點擊圖中任意「信任節點」，觀察信用波紋如何跨層級引介機會：</span>
+                <div class="btn-group">
+                  <button type="button" id="trust-mode-shallow" class="btn btn-cream btn-sm" onclick="setTrustMode('shallow')">泛泛之交（數量導向）</button>
+                  <button type="button" id="trust-mode-deep" class="btn btn-primary btn-sm" onclick="setTrustMode('deep')">深度信任（信用重力）</button>
+                </div>
+              </div>
+              <div class="svg-frame">
+                <svg id="svg-trust" viewBox="0 0 600 340" role="img" aria-label="淺層人脈與深度信任網絡對比圖">
+                  <g id="trust-links"></g>
+                  <g id="trust-ripples"></g>
+                  <!-- Center Self Node -->
+                  <circle cx="300" cy="170" r="24" fill="var(--primary)" stroke="var(--outline)" stroke-width="3"/>
+                  <text x="300" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary)" font-family="var(--font-body)">你</text>
+                  <g id="trust-nodes"></g>
+                </svg>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-md);">
+              <div class="pull-quote">「人脈的最高境界，不是認識多少人，而是多少人信任你。」</div>
+              <div class="figure-card">
+                <span class="figure-label">互動節點信用推演</span>
+                <span class="figure-value" id="trust-reach-val">15 位核心信任者 → 120+ 潛在機會</span>
+                <span class="figure-delta positive" id="trust-reach-note">信用會自主擴散，不需每天應酬維護</span>
+              </div>
+              <div class="cream-note">
+                <strong id="trust-node-title">點擊左側任一外圍節點</strong>
+                <p id="trust-node-desc" style="font-size:0.9375rem;">
+                  在深度信任網絡中，每一次履約與利他都會沉澱為信用資本。當關鍵機會出現時，信任你的人會主動成為你的二階槓桿節點。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 3: Value Creation Engine -->
+        <div id="lab-wealth" class="lab-panel">
+          <div class="lab-layout">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-sm);">
+                <span class="label-text">開啟下方三個「創富系統閥門」，觀察引擎運轉與年複利變化：</span>
+                <div class="btn-group">
+                  <button type="button" id="valve-skill" class="btn btn-secondary btn-sm active" onclick="toggleWealthValve('skill', this)">1. 專業能力產品化</button>
+                  <button type="button" id="valve-reinvest" class="btn btn-secondary btn-sm active" onclick="toggleWealthValve('reinvest', this)">2. 現金流再投資</button>
+                  <button type="button" id="valve-system" class="btn btn-secondary btn-sm" onclick="toggleWealthValve('system', this)">3. 可複製系統/槓桿</button>
+                </div>
+              </div>
+              <div class="svg-frame">
+                <svg id="svg-wealth" viewBox="0 0 600 340" role="img" aria-label="持續創造金錢能力之系統引擎藍圖">
+                  <!-- Blueprint grid -->
+                  <line x1="0" y1="85" x2="600" y2="85" stroke="var(--outline-variant)" stroke-width="0.7" stroke-dasharray="3 3"/>
+                  <line x1="0" y1="170" x2="600" y2="170" stroke="var(--outline-variant)" stroke-width="0.7" stroke-dasharray="3 3"/>
+                  <line x1="0" y1="255" x2="600" y2="255" stroke="var(--outline-variant)" stroke-width="0.7" stroke-dasharray="3 3"/>
+
+                  <!-- Conduit pipes -->
+                  <path id="pipe-labor" d="M 60 170 L 175 170" stroke="var(--primary)" stroke-width="6" fill="none"/>
+                  <path id="pipe-skill" d="M 225 170 L 340 170" stroke="var(--secondary)" stroke-width="6" fill="none"/>
+                  <path id="pipe-system" d="M 390 170 L 505 170" stroke="var(--outline)" stroke-width="6" fill="none"/>
+                  <path id="pipe-reinvest" d="M 520 205 C 520 290, 200 290, 200 205" stroke="var(--tertiary)" stroke-width="5" stroke-dasharray="8 4" fill="none"/>
+                  <polygon id="arrow-reinvest" points="200,198 193,210 207,210" fill="var(--tertiary)"/>
+
+                  <!-- Stage 1: Time & Effort Input -->
+                  <rect x="25" y="128" width="90" height="84" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" rx="2"/>
+                  <text x="70" y="165" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">時間與專注</text>
+                  <text x="70" y="185" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">初始動能</text>
+
+                  <!-- Stage 2: Skill Gear -->
+                  <circle id="gear-skill-ring" cx="200" cy="170" r="38" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3"/>
+                  <text x="200" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">核心能力</text>
+                  <text id="gear-skill-status" x="200" y="184" text-anchor="middle" font-size="10" font-weight="600" fill="var(--secondary)" font-family="var(--font-body)">閥門開啟</text>
+
+                  <!-- Stage 3: System Gear -->
+                  <circle id="gear-sys-ring" cx="365" cy="170" r="38" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="3"/>
+                  <text x="365" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">複製系統</text>
+                  <text id="gear-sys-status" x="365" y="184" text-anchor="middle" font-size="10" font-weight="600" fill="var(--on-surface-variant)" font-family="var(--font-body)">尚未開啟</text>
+
+                  <!-- Stage 4: Compounding Asset Reservoir -->
+                  <rect x="475" y="110" width="100" height="110" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" rx="2"/>
+                  <rect id="wealth-tank-fill" x="477" y="160" width="96" height="58" fill="var(--brass-wash)"/>
+                  <text x="525" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)" font-family="var(--font-headline)">造血資產池</text>
+                  <text id="wealth-tank-rate" x="525" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="var(--tertiary)" font-family="var(--font-headline)">11.0% / 年</text>
+                  <text x="360" y="302" text-anchor="middle" font-size="12" font-weight="600" fill="var(--tertiary)" font-family="var(--font-body)">複利回流管路：過去收益持續購買未來的創造力</text>
+                </svg>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-md);">
+              <div class="pull-quote">「富人累積的不是金錢，而是持續創造金錢的能力。」</div>
+              <div class="figure-card">
+                <span class="figure-label">系統年化複利動能</span>
+                <span class="figure-value" id="wealth-lab-rate">11.0%</span>
+                <span class="figure-delta positive" id="wealth-lab-10yr">10 年能力與資產乘數：2.84x</span>
+              </div>
+              <div class="cream-note">
+                <strong>結構診斷</strong>
+                <p id="wealth-lab-diag" style="font-size:0.9375rem;">
+                  目前已啟動「專業能力產品化」與「現金流再投資」。若進一步開啟「可複製系統/槓桿」，你的產出將徹底脫離個人工時上限。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: Interactive Scenario Simulator & Calculator -->
+    <section id="sec-simulator" class="section-block reveal-section">
+      <div class="section-head">
+        <span class="section-kicker">04 · 情境測試計算機</span>
+        <h2>選對值得投入的事，然後讓時間放大你的選擇</h2>
+        <p class="section-lead">
+          在這裡測試不同的人生配置：比較「高工時低複利」與「穩健紀律複利」在 5 到 35 年後的驚人分歧。這個模型同時納入財務投資、知識判斷加成與信任機會密度的複合效應。
+        </p>
+      </div>
+
+      <div class="leaf-panel">
+        <!-- Scenario Presets -->
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-md);padding-bottom:var(--space-md);border-bottom:var(--hairline);">
+          <div>
+            <h3>快速情境預設</h3>
+            <p class="label-text">點選典型情境，或手動微調下方各項複利參數進行敏感度測試。</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-cream btn-sm" onclick="applySimPreset('balanced')">穩健複利者</button>
+            <button type="button" class="btn btn-cream btn-sm" onclick="applySimPreset('hustle')">只靠努力的線性陷阱</button>
+            <button type="button" class="btn btn-cream btn-sm" onclick="applySimPreset('leverage')">知識與信任高槓桿者</button>
+            <button type="button" class="btn btn-cream btn-sm" onclick="applySimPreset('latebloom')">25 年長坡厚雪</button>
+          </div>
+        </div>
+
+        <!-- Calculator Inputs (Dedicated dual handlers, visible labels above) -->
+        <div class="control-grid">
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="input-capital" class="field-label">每年可留存並投入的基礎資源（萬元）</label>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-capital" min="5" max="120" step="5" value="24" oninput="syncCapitalSlider(this.value)">
+              <input type="number" id="input-capital" class="input-control tabular-num" min="1" max="500" step="1" value="24" oninput="syncCapitalNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="input-wealth-rate" class="field-label">資產與財務年複利報酬（%）</label>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-wealth-rate" min="0" max="20" step="0.5" value="8" oninput="syncWealthSlider(this.value)">
+              <input type="number" id="input-wealth-rate" class="input-control tabular-num" min="0" max="30" step="0.5" value="8" oninput="syncWealthNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="input-skill-rate" class="field-label">知識判斷力年複利成長（%）</label>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-skill-rate" min="0" max="15" step="0.5" value="5" oninput="syncSkillSlider(this.value)">
+              <input type="number" id="input-skill-rate" class="input-control tabular-num" min="0" max="25" step="0.5" value="5" oninput="syncSkillNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="input-trust-rate" class="field-label">信任資本年複利加成（%）</label>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-trust-rate" min="0" max="15" step="0.5" value="4" oninput="syncTrustSlider(this.value)">
+              <input type="number" id="input-trust-rate" class="input-control tabular-num" min="0" max="25" step="0.5" value="4" oninput="syncTrustNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="input-sim-years" class="field-label">複利推演時間跨度（年）</label>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-sim-years" min="5" max="35" step="1" value="20" oninput="syncYearsSlider(this.value)">
+              <input type="number" id="input-sim-years" class="input-control tabular-num" min="5" max="40" step="1" value="20" oninput="syncYearsNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Result KPIs -->
+        <div class="card-grid" style="margin-top:var(--space-sm);">
+          <div class="figure-card">
+            <span class="figure-label">人生綜合複利總價值（第 <span id="sim-yr-label" class="tabular-num">20</span> 年）</span>
+            <span id="sim-total-compound" class="figure-value">2,648 萬</span>
+            <span id="sim-total-breakdown" class="figure-delta positive">含資本複利＋判斷與信任倍增效應</span>
+          </div>
+          <div class="figure-card">
+            <span class="figure-label">純線性存儲對照（無複利疊加）</span>
+            <span id="sim-total-linear" class="figure-value">480 萬</span>
+            <span class="figure-delta">僅以每年相同投入簡單相加</span>
+          </div>
+          <div class="figure-card">
+            <span class="figure-label">複利拉開差距倍數</span>
+            <span id="sim-gap-mult" class="figure-value">5.52x</span>
+            <span id="sim-crossover-yr" class="figure-delta positive">時間槓桿淨增值：+2,168 萬</span>
+          </div>
+          <div class="figure-card">
+            <span class="figure-label">單靠延長工時 +20% vs 複利率 +3%</span>
+            <span id="sim-sensitivity-winner" class="figure-value">方向勝過蠻力</span>
+            <span id="sim-sensitivity-detail" class="figure-delta">提升複利結構多創造數倍終值</span>
+          </div>
+        </div>
+
+        <!-- Chart + Sensitivity Insight -->
+        <div class="asymmetric-split">
+          <div class="chart-box">
+            <canvas id="sim-projection-chart"></canvas>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--space-md);">
+            <div class="cream-note">
+              <h3>結構拆解：錢、能力與信用的乘數關係</h3>
+              <p style="font-size:0.9375rem;">
+                在本模型中，每年投入的基礎資源會先獲得「知識判斷與信任加成」的放大（反映你能看懂好機會、且有人願意與你合作），再進入資產池以財務複利率滾存。
+              </p>
+              <div style="border-top:var(--hairline);padding-top:var(--space-sm);margin-top:var(--space-xs);display:flex;flex-direction:column;gap:var(--space-xs);">
+                <div style="display:flex;justify-content:space-between;font-size:0.9375rem;">
+                  <span>第 1 年個人機會乘數</span>
+                  <strong class="tabular-num">1.00x</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:0.9375rem;">
+                  <span>期末個人機會乘數（知識＋信任）</span>
+                  <strong id="sim-end-multiplier" class="tabular-num" style="color:var(--secondary);">5.60x</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:0.9375rem;">
+                  <span>純財富複利終值（不含能力信任）</span>
+                  <strong id="sim-pure-wealth" class="tabular-num">1,098 萬</strong>
+                </div>
+              </div>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">選擇檢核結論</span>
+              <p id="sim-verdict-text" style="font-size:0.9375rem;margin-top:var(--space-xs);">
+                當你同時累積資產與個人信用，最後 5 年所創造的總價值往往超越前 15 年的總和。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: Personal Action Audit & Compounding Tracker (Persisted via notebookAppApi) -->
+    <section id="sec-tracker" class="section-block reveal-section">
+      <div class="section-head">
+        <span class="section-kicker">05 · 個人行動檢核與追蹤器</span>
+        <h2>你現在做的事情，十年後還會為你創造價值嗎？</h2>
+        <p class="section-lead">
+          盤點你每週固定投入時間與精力的具體事項，區分哪些是「做完即歸零的線性消耗」，哪些是「能參與明天成長的複利資產」。你的檢核紀錄會自動儲存在本指南中，並支援匯出 CSV。
+        </p>
+      </div>
+
+      <div class="asymmetric-split-reverse">
+        <!-- Left Column: Add Form + Summary Metrics -->
+        <div style="display:flex;flex-direction:column;gap:var(--space-md);">
+          <div class="leaf-panel">
+            <h3>新增一項日常投入盤點</h3>
+            <div class="field-group">
+              <label for="trk-name" class="field-label">正在做的事情或習慣</label>
+              <input type="text" id="trk-name" class="input-control" placeholder="例如：每週撰寫深度產業筆記、維護關鍵客戶信任">
+            </div>
+            <div class="control-grid">
+              <div class="field-group">
+                <label for="trk-pillar" class="field-label">歸屬支柱</label>
+                <select id="trk-pillar" class="select-control">
+                  <option value="wealth">財富與創富能力</option>
+                  <option value="knowledge">知識與判斷力</option>
+                  <option value="trust">關係與信任資本</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="trk-type" class="field-label">累積屬性</label>
+                <select id="trk-type" class="select-control">
+                  <option value="compound">複利疊加型（累積基礎）</option>
+                  <option value="linear">線性歸零型（單次交換）</option>
+                </select>
+              </div>
+            </div>
+            <div class="control-grid">
+              <div class="field-group">
+                <label for="trk-hours" class="field-label">每週投入時數（小時）</label>
+                <input type="number" id="trk-hours" class="input-control tabular-num" min="0.5" max="80" step="0.5" value="4">
+              </div>
+              <div class="field-group">
+                <label for="trk-retention" class="field-label">十年後價值留存評估（1–5 分）</label>
+                <select id="trk-retention" class="select-control">
+                  <option value="5">5 分 · 十年後成為核心護城河</option>
+                  <option value="4" selected>4 分 · 十年後持續複利產生回報</option>
+                  <option value="3">3 分 · 留下部分經驗但需重製</option>
+                  <option value="2">2 分 · 幾年後價值大幅折舊</option>
+                  <option value="1">1 分 · 做完即歸零的純消耗</option>
+                </select>
+              </div>
+            </div>
+            <div id="trk-form-msg" class="inline-msg" aria-live="polite"></div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" onclick="addTrackerItem()">
+                <i data-lucide="plus" style="width:17px;height:17px;"></i>
+                <span>加入複利盤點清單</span>
+              </button>
+              <button type="button" class="btn btn-cream" onclick="loadSampleAuditItems()">載入參考範例（供測試）</button>
+            </div>
+          </div>
+
+          <div class="card-grid">
+            <div class="figure-card">
+              <span class="figure-label">個人複利純度指數</span>
+              <span id="trk-compound-ratio" class="figure-value">0%</span>
+              <span id="trk-ratio-note" class="figure-delta">複利型投入時數佔總盤點時數比例</span>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">每週複利 vs 線性時數</span>
+              <span id="trk-hours-split" class="figure-value">0 / 0 hr</span>
+              <span id="trk-avg-score" class="figure-delta">平均十年價值分數：—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: List & Visual Breakdown -->
+        <div class="leaf-panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);padding-bottom:var(--space-sm);border-bottom:var(--hairline);">
+            <div>
+              <h3>我的十年複利檢核清單</h3>
+              <p class="label-text">標記本週已執行的複利行動，或檢視應逐步淘汰的線性消耗。</p>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportTrackerCSV()">
+                <i data-lucide="download" style="width:15px;height:15px;"></i>
+                <span>匯出 CSV</span>
+              </button>
+              <button type="button" id="trk-reset-btn" class="btn btn-danger btn-sm" onclick="resetTrackerList(this)">清空清單</button>
+            </div>
+          </div>
+
+          <div id="trk-list-container" style="display:flex;flex-direction:column;gap:var(--space-sm);"></div>
+
+          <div id="trk-chart-wrap" style="display:none;margin-top:var(--space-md);">
+            <span class="label-text" style="display:block;margin-bottom:var(--space-xs);">三大支柱與累積屬性時數分布</span>
+            <div class="chart-box-sm">
+              <canvas id="trk-breakdown-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: Closing Synthesis & Source Attribution -->
+    <section class="section-block reveal-section">
+      <div class="section-head">
+        <span class="section-kicker">06 · 結語與長期行動準則</span>
+        <h2>時間是平庸者的成本，卻是複利者的槓桿</h2>
+      </div>
+      <div class="asymmetric-split">
+        <div class="pull-quote">
+          「真正重要的，不是今天得到多少，而是今天的成果能否參與明天的成長。選對值得投入的事，然後讓時間放大你的選擇。」
+        </div>
+        <div class="cream-note">
+          <strong>投入任何新目標前的三個檢核提問</strong>
+          <p style="font-size:0.9375rem;">1. 這件事累積的是單次報酬，還是可持續複用的能力、資產與信用？</p>
+          <p style="font-size:0.9375rem;">2. 我今天花的時間，五年、十年後是否依然在幫我工作？</p>
+          <p style="font-size:0.9375rem;">3. 這項成果是否能提升我下一次做判斷的勝率，或吸引更多長期信任？</p>
+        </div>
+      </div>
+      <footer class="charter-footer">
+        <span>資料來源與編製說明：本互動指南核心觀點與語句取材自使用者筆記〈複利人生〉；時間曲線、敏感度計算與系統圖譜為基於複利數學模型（V = P(1+r)^t）建構之視覺化探索示範，供長期決策推演與自我檢核參考。</span>
+      </footer>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================
+       Utility: Read CSS design tokens safely (no inline hex in JS)
+       ========================================================= */
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* =========================================================
+       State Management (Persisted via notebookAppApi)
+       ========================================================= */
+    const APP_STATE = {
+      mechYear: 10,
+      mechPaused: false,
+      dashHorizon: 10,
+      dashFocus: 'all',
+      activeLab: 'lab-knowledge',
+      prismMode: 'model',
+      selectedKnowledgeIdx: 0,
+      trustMode: 'deep',
+      selectedTrustNodeId: null,
+      wealthValves: {
+        skill: true,
+        reinvest: true,
+        system: false
+      },
+      sim: {
+        capital: 24,
+        wealthRate: 8,
+        skillRate: 5,
+        trustRate: 4,
+        years: 20
+      },
+      trackerItems: []
+    };
+
+    const KNOWLEDGE_NODES = [
+      {
+        tag: `判斷核心 · 01 / 04`,
+        title: `第一性原理：穿透表象看結構`,
+        desc: `知道 100 條流行術語不會產生複利；理解事物底層不變的因果機制，才能讓十年前學到的知識在十年後依然有效。`
+      },
+      {
+        tag: `判斷核心 · 02 / 04`,
+        title: `機會成本：拒絕低複利忙碌`,
+        desc: `選對值得投入的事，核心在於主動放棄那些「今天看似忙碌、十年後歸零」的選項，把稀缺注意力集中在可疊加的賽道。`
+      },
+      {
+        tag: `判斷核心 · 03 / 04`,
+        title: `長期疊加：讓經驗產生復用率`,
+        desc: `將每次專案的經驗沉澱為標準框架與方法論，讓過去的成果直接成為明天決策的起點，而非從零摸索。`
+      },
+      {
+        tag: `判斷核心 · 04 / 04`,
+        title: `風險控管：避免複利鏈條中斷`,
+        desc: `任何大於零的數字乘以零都是零。正確的判斷不只是追求高報酬，更要避開會讓資產與信用一次歸零的致命風險。`
+      }
+    ];
+
+    const SAMPLE_TRUST_DEEP = [
+      { id: 1, x: 205, y: 95, label: `長期合夥人`, sub: `12 年共同履約，主動轉介 4 個關鍵機會`, degree2: 3 },
+      { id: 2, x: 395, y: 90, label: `產業導師`, sub: `深度信任你的判斷力，願為你的信用背書`, degree2: 4 },
+      { id: 3, x: 430, y: 185, label: `核心客戶`, sub: `連續 6 年續約並主動推薦同業合作`, degree2: 3 },
+      { id: 4, x: 370, y: 265, label: `跨界同儕`, sub: `關鍵時刻互換稀缺情報與高品質資源`, degree2: 2 },
+      { id: 5, x: 215, y: 258, label: `團隊骨幹`, sub: `認同長期價值觀，主動承擔系統運作`, degree2: 3 },
+      { id: 6, x: 165, y: 175, label: `投資與支持者`, sub: `看重你的長期信用紀錄而非短期波動`, degree2: 2 }
+    ];
+
+    let dashChartInstance = null;
+    let simChartInstance = null;
+    let trkChartInstance = null;
+
+    async function savePersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            sim: APP_STATE.sim,
+            trackerItems: APP_STATE.trackerItems,
+            mechYear: APP_STATE.mechYear,
+            dashHorizon: APP_STATE.dashHorizon,
+            wealthValves: APP_STATE.wealthValves
+          });
+        }
+      } catch (err) {
+        console.warn(`State save skipped:`, err);
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.sim && typeof saved.sim === 'object') {
+              APP_STATE.sim = Object.assign({}, APP_STATE.sim, saved.sim);
+            }
+            if (Array.isArray(saved.trackerItems)) {
+              APP_STATE.trackerItems = saved.trackerItems;
+            }
+            if (typeof saved.mechYear === 'number') {
+              APP_STATE.mechYear = saved.mechYear;
+            }
+            if (typeof saved.dashHorizon === 'number') {
+              APP_STATE.dashHorizon = saved.dashHorizon;
+            }
+            if (saved.wealthValves && typeof saved.wealthValves === 'object') {
+              APP_STATE.wealthValves = Object.assign({}, APP_STATE.wealthValves, saved.wealthValves);
+            }
+          }
+        }
+      } catch (err) {
+        console.warn(`State load skipped:`, err);
+      }
+    }
+
+    /* =========================================================
+       Navigation & Scroll Reveal
+       ========================================================= */
+    function scrollToSection(id, btnEl) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const links = document.querySelectorAll('.chapter-link');
+      links.forEach(function (el) { el.classList.remove('active'); });
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function initScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) return;
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            entry.target.classList.remove('will-animate');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      sections.forEach(function (sec) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.9) {
+          sec.classList.add('will-animate');
+        }
+        observer.observe(sec);
+      });
+    }
+
+    /* =========================================================
+       Section 01: Visual Mechanics (Linear vs Compounding)
+       ========================================================= */
+    function setMechanicsYear(yr) {
+      const slider = document.getElementById('mech-year-slider');
+      if (slider) slider.value = yr;
+      updateMechanicsYear(yr);
+    }
+
+    function updateMechanicsYear(val) {
+      const yr = Math.max(1, Math.min(20, parseInt(val, 10) || 10));
+      APP_STATE.mechYear = yr;
+      renderMechanicsVisual();
+      savePersistedState();
+    }
+
+    function toggleMechanicsPause() {
+      APP_STATE.mechPaused = !APP_STATE.mechPaused;
+      renderMechanicsVisual();
+    }
+
+    function renderMechanicsVisual() {
+      const yr = APP_STATE.mechYear;
+      const paused = APP_STATE.mechPaused;
+      const rate = 0.15;
+
+      const readout = document.getElementById('mech-year-readout');
+      if (readout) readout.textContent = `第 ${yr} 年`;
+
+      const pauseBtn = document.getElementById('mech-pause-btn');
+      const pauseLabel = document.getElementById('mech-pause-label');
+      if (pauseBtn && pauseLabel) {
+        if (paused) {
+          pauseBtn.classList.add('active');
+          pauseLabel.textContent = `模擬「暫停主動投入 1 年」：已暫停（檢視抗脆弱度）`;
+        } else {
+          pauseBtn.classList.remove('active');
+          pauseLabel.textContent = `模擬「暫停主動投入 1 年」：目前正常投入`;
+        }
+      }
+
+      // Compute metrics
+      const linearAnnual = paused ? 0 : 1.0;
+      const linearCum = paused ? Math.max(0, yr - 1) * 1.0 : yr * 1.0;
+      const compBase = Math.pow(1 + rate, yr - 1);
+      const compAnnual = paused ? compBase * 0.85 : compBase;
+      let compCum = 0;
+      for (let i = 0; i < yr; i++) {
+        if (paused && i === yr - 1) {
+          compCum += Math.pow(1 + rate, i) * 0.85;
+        } else {
+          compCum += Math.pow(1 + rate, i);
+        }
+      }
+
+      // Draw Linear SVG blocks
+      const linGroup = document.getElementById('svg-linear-blocks');
+      if (linGroup) {
+        let blocksHtml = '';
+        const visibleCount = Math.min(yr, 12);
+        const startX = 52;
+        const stepX = 28;
+        for (let i = 0; i < visibleCount; i++) {
+          const bx = startX + i * stepX;
+          const isLast = (i === visibleCount - 1);
+          const fill = (isLast && paused) ? 'var(--surface-container-high)' : (isLast ? 'var(--error)' : 'var(--data-context)');
+          const dash = (isLast && paused) ? 'stroke-dasharray="3 2" stroke="var(--error)"' : 'stroke="var(--on-surface-variant)"';
+          blocksHtml += `<rect x="${bx}" y="182" width="20" height="32" fill="${fill}" ${dash} stroke-width="1.2" rx="1"/>`;
+        }
+        // Moving boulder on slope
+        const boulderY = paused ? 202 : 126;
+        const boulderX = paused ? 78 : 320;
+        const boulderFill = paused ? 'var(--data-context)' : 'var(--primary)';
+        blocksHtml += `<circle cx="${boulderX}" cy="${boulderY}" r="18" fill="${boulderFill}" stroke="var(--outline)" stroke-width="2"/>`;
+        blocksHtml += `<text x="${boulderX}" y="${boulderY + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-primary)" font-family="var(--font-body)">${paused ? '歸零' : '1.0x'}</text>`;
+        linGroup.innerHTML = blocksHtml;
+      }
+
+      const linBar = document.getElementById('svg-linear-bar');
+      const linVal = document.getElementById('svg-linear-val');
+      if (linBar) linBar.setAttribute('width', paused ? '4' : '110');
+      if (linVal) linVal.textContent = `${linearAnnual.toFixed(2)}x / 年`;
+
+      // Draw Compounding SVG rings & roots
+      const rootGroup = document.getElementById('svg-comp-roots');
+      const ringGroup = document.getElementById('svg-comp-rings');
+      if (rootGroup && ringGroup) {
+        let rootsHtml = '';
+        const rootCount = Math.min(yr, 14);
+        for (let r = 0; r < rootCount; r++) {
+          const spread = (r - (rootCount - 1) / 2) * 18;
+          const depth = 178 + Math.min(42, 14 + yr * 1.4);
+          rootsHtml += `<path d="M 210 165 Q ${210 + spread * 0.5} 185, ${210 + spread} ${depth}" fill="none" stroke="var(--secondary)" stroke-width="1.8" opacity="0.85"/>`;
+        }
+        rootGroup.innerHTML = rootsHtml;
+
+        let ringsHtml = '';
+        const maxR = 22 + Math.min(68, yr * 3.3);
+        const ringsToShow = Math.min(yr, 8);
+        for (let k = ringsToShow; k >= 1; k--) {
+          const radius = 14 + ((maxR - 14) * k) / ringsToShow;
+          const strokeCol = k === ringsToShow ? 'var(--outline)' : 'var(--outline-variant)';
+          const fillCol = k === ringsToShow ? 'var(--brass-wash)' : 'none';
+          ringsHtml += `<circle cx="210" cy="100" r="${radius.toFixed(1)}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="${k === ringsToShow ? 2.2 : 1}"/>`;
+        }
+        ringsHtml += `<circle cx="210" cy="100" r="14" fill="var(--primary)"/>`;
+        ringsHtml += `<text x="210" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-primary)" font-family="var(--font-body)">${yr}Y</text>`;
+        ringGroup.innerHTML = ringsHtml;
+      }
+
+      const compBar = document.getElementById('svg-comp-bar');
+      const compVal = document.getElementById('svg-comp-val');
+      const barWidth = Math.min(380, Math.max(40, (compAnnual / 14.23) * 380));
+      if (compBar) compBar.setAttribute('width', barWidth.toFixed(0));
+      if (compVal) compVal.textContent = `${compAnnual.toFixed(2)}x / 年`;
+
+      // Descriptions & KPIs
+      const linDesc = document.getElementById('mech-linear-desc');
+      const compDesc = document.getElementById('mech-comp-desc');
+      const linBadge = document.getElementById('mech-linear-badge');
+      const compBadge = document.getElementById('mech-comp-badge');
+
+      if (paused) {
+        if (linBadge) linBadge.textContent = `停擺即歸零`;
+        if (compBadge) compBadge.textContent = `被動慣性持續輸出`;
+        if (linDesc) linDesc.textContent = `第 ${yr} 年一旦暫停投入，沒有過往資產與系統支撐，當年主動產出立刻跌回 0.00x。`;
+        if (compDesc) compDesc.textContent = `即使第 ${yr} 年暫停主動投入，過去累積的資產、方法與信用依然為你產生 ${compAnnual.toFixed(2)}x 的既有槓桿回報。`;
+      } else {
+        if (linBadge) linBadge.textContent = `單次交換`;
+        if (compBadge) compBadge.textContent = `疊加槓桿`;
+        if (linDesc) linDesc.textContent = `過去 ${yr - 1} 年的付出已消耗完畢，第 ${yr} 年仍須付出同樣體力才能換取 1.00x 回報。`;
+        if (compDesc) compDesc.textContent = `過去 ${yr - 1} 年的資產、判斷與信用持續疊加，第 ${yr} 年同等付出已被放大為 ${compAnnual.toFixed(2)}x。`;
+      }
+
+      const elY1 = document.getElementById('kpi-yr-1');
+      const elY2 = document.getElementById('kpi-yr-2');
+      const elLinA = document.getElementById('kpi-linear-annual');
+      const elLinC = document.getElementById('kpi-linear-cum');
+      const elCompA = document.getElementById('kpi-comp-annual');
+      const elCompC = document.getElementById('kpi-comp-cum');
+      const elGapR = document.getElementById('kpi-gap-ratio');
+      const elGapN = document.getElementById('kpi-gap-note');
+      const elRes = document.getElementById('kpi-resilience');
+
+      if (elY1) elY1.textContent = yr;
+      if (elY2) elY2.textContent = yr;
+      if (elLinA) elLinA.textContent = `${linearAnnual.toFixed(2)}x`;
+      if (elLinC) elLinC.textContent = `累計總產出：${linearCum.toFixed(1)} 單位`;
+      if (elCompA) elCompA.textContent = `${compAnnual.toFixed(2)}x`;
+      if (elCompC) elCompC.textContent = `累計總產出：${compCum.toFixed(1)} 單位（年複利 15%）`;
+      if (elGapR) elGapR.textContent = paused ? `∞（線性歸零）` : `${(compAnnual / linearAnnual).toFixed(1)}x`;
+      if (elGapN) elGapN.textContent = yr <= 4 ? `處於潛伏期，差異尚不明顯，最需耐心` : `已跨過臨界點，時間開始大幅放大差距`;
+      if (elRes) elRes.textContent = paused ? `85% 留存` : `100% 疊加`;
+    }
+
+    /* =========================================================
+       Section 02: Exploratory Dashboard & Pattern Table
+       ========================================================= */
+    function setDashHorizon(years, btn) {
+      APP_STATE.dashHorizon = years;
+      document.querySelectorAll('.dash-horizon-btn').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      renderDashboard();
+      savePersistedState();
+    }
+
+    function setDashFocus(focus, btn) {
+      APP_STATE.dashFocus = focus;
+      document.querySelectorAll('.dash-focus-btn').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      renderDashboard();
+    }
+
+    function selectTablePillar(focus, rowEl) {
+      APP_STATE.dashFocus = focus;
+      document.querySelectorAll('.charter-table tbody tr').forEach(function (tr) { tr.classList.remove('selected-row'); });
+      if (rowEl) rowEl.classList.add('selected-row');
+      document.querySelectorAll('.dash-focus-btn').forEach(function (b) {
+        if (b.dataset.focus === focus) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+      renderDashboard();
+    }
+
+    function renderDashboard() {
+      const years = APP_STATE.dashHorizon;
+      const focus = APP_STATE.dashFocus;
+
+      const labels = [];
+      const linearSeries = [];
+      const wealthSeries = [];
+      const knowledgeSeries = [];
+      const trustSeries = [];
+
+      for (let t = 0; t <= years; t++) {
+        labels.push(`第 ${t} 年`);
+        linearSeries.push(1.0);
+        wealthSeries.push(Number(Math.pow(1.12, t).toFixed(2)));
+        knowledgeSeries.push(Number(Math.pow(1.15, t).toFixed(2)));
+        trustSeries.push(Number(Math.pow(1.18, t).toFixed(2)));
+      }
+
+      // Update Table Column
+      const tblCol = document.getElementById('table-horizon-col');
+      const tblW = document.getElementById('tbl-wealth-mult');
+      const tblK = document.getElementById('tbl-knowledge-mult');
+      const tblT = document.getElementById('tbl-trust-mult');
+      if (tblCol) tblCol.textContent = `${years} 年倍數`;
+      if (tblW) tblW.textContent = `${Math.pow(1.12, years).toFixed(2)}x`;
+      if (tblK) tblK.textContent = `${Math.pow(1.15, years).toFixed(2)}x`;
+      if (tblT) tblT.textContent = `${Math.pow(1.18, years).toFixed(2)}x`;
+
+      // Update Focus Readout
+      const titleEl = document.getElementById('dash-focus-title');
+      const metricEl = document.getElementById('dash-focus-metric');
+      const deltaEl = document.getElementById('dash-focus-delta');
+      const insHead = document.getElementById('dash-insight-heading');
+      const insBody = document.getElementById('dash-insight-body');
+      const r72Val = document.getElementById('dash-rule72-val');
+      const r72Note = document.getElementById('dash-rule72-note');
+
+      let activeRate = 15;
+      let activeLabel = `知識與判斷力複利（${years} 年期）`;
+      let activeVal = Math.pow(1.15, years);
+      let insightH = `潛伏期法則：前 3 年是放棄率最高的區間`;
+      let insightB = `在基準推演模型中，第 1 至第 3 年複利曲線與線性曲線極為貼近，造成「努力似乎沒有回報」的錯覺。一旦熬過第 5 年的臨界點，曲線斜率急遽攀升。`;
+
+      if (focus === 'wealth') {
+        activeRate = 12;
+        activeLabel = `財富創造能力複利（${years} 年期）`;
+        activeVal = Math.pow(1.12, years);
+        insightH = `創造金錢的能力，遠比單次存下的金錢更有彈性`;
+        insightB = `當資金與創富能力以 12% 年化複利累積，${years} 年後的單年產出倍率達到 ${activeVal.toFixed(2)}x，後期每年新增回報將超過初期全部投入。`;
+      } else if (focus === 'trust') {
+        activeRate = 18;
+        activeLabel = `人脈信任密度複利（${years} 年期）`;
+        activeVal = Math.pow(1.18, years);
+        insightH = `信任是人類社會複利斜率最高的槓桿`;
+        insightB = `18% 的信任年複利在 ${years} 年後能產生 ${activeVal.toFixed(2)}x 的機會放大效應。這解釋了為何少數高度可信者總能毫不費力地獲得頂級合作。`;
+      } else if (focus === 'all') {
+        activeRate = 15;
+        activeLabel = `三大支柱綜合基準（${years} 年期）`;
+        activeVal = (Math.pow(1.12, years) + Math.pow(1.15, years) + Math.pow(1.18, years)) / 3;
+      }
+
+      if (titleEl) titleEl.textContent = activeLabel;
+      if (metricEl) metricEl.textContent = `${activeVal.toFixed(2)}x`;
+      if (deltaEl) deltaEl.textContent = `相較線性基準（1.00x）高出 +${Math.round((activeVal - 1) * 100)}%`;
+      if (insHead) insHead.textContent = insightH;
+      if (insBody) insBody.textContent = insightB;
+      if (r72Val) r72Val.textContent = `${(72 / activeRate).toFixed(1)} 年`;
+      if (r72Note) r72Note.textContent = `以年複利 ${activeRate}% 計，每 ${(72 / activeRate).toFixed(1)} 年價值密度翻倍一次`;
+
+      // Chart.js render
+      const canvas = document.getElementById('dash-curve-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+
+      const c1 = getToken('--data-1');
+      const c2 = getToken('--data-2');
+      const c3 = getToken('--data-3');
+      const cCtx = getToken('--data-context');
+      const cGrid = getToken('--outline-variant');
+      const cText = getToken('--on-surface-variant');
+
+      const datasets = [
+        {
+          label: `信任資本（18%）`,
+          data: trustSeries,
+          borderColor: (focus === 'all' || focus === 'trust') ? c3 : cCtx,
+          borderWidth: focus === 'trust' ? 3 : 2,
+          pointRadius: 0,
+          pointHoverRadius: 5,
+          tension: 0.25
+        },
+        {
+          label: `知識判斷力（15%）`,
+          data: knowledgeSeries,
+          borderColor: (focus === 'all' || focus === 'knowledge') ? c1 : cCtx,
+          borderWidth: focus === 'knowledge' ? 3 : 2,
+          pointRadius: 0,
+          pointHoverRadius: 5,
+          tension: 0.25
+        },
+        {
+          label: `財富創富力（12%）`,
+          data: wealthSeries,
+          borderColor: (focus === 'all' || focus === 'wealth') ? c2 : cCtx,
+          borderWidth: focus === 'wealth' ? 3 : 2,
+          pointRadius: 0,
+          pointHoverRadius: 5,
+          tension: 0.25
+        },
+        {
+          label: `線性基準（0%）`,
+          data: linearSeries,
+          borderColor: cCtx,
+          borderWidth: 1.5,
+          borderDash: [5, 4],
+          pointRadius: 0,
+          tension: 0
+        }
+      ];
+
+      if (dashChartInstance) {
+        dashChartInstance.data.labels = labels;
+        dashChartInstance.data.datasets = datasets;
+        dashChartInstance.update();
+      } else {
+        dashChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: { labels: labels, datasets: datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                align: 'start',
+                labels: {
+                  color: cText,
+                  boxWidth: 14,
+                  usePointStyle: false
+                }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function (context) {
+                    return `${context.dataset.label}: ${context.parsed.y.toFixed(2)}x`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: cText, maxTicksLimit: 7 }
+              },
+              y: {
+                beginAtZero: true,
+                grid: { color: cGrid },
+                ticks: {
+                  color: cText,
+                  callback: function (val) { return `${val}x`; }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    /* =========================================================
+       Section 03: Three Interactive Deep-Dive Visual Labs
+       ========================================================= */
+    function switchVisualLab(labId, btn) {
+      APP_STATE.activeLab = labId;
+      document.querySelectorAll('.lab-panel').forEach(function (p) { p.classList.remove('active'); });
+      const target = document.getElementById(labId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.lab-tab-btn').forEach(function (b) {
+        b.classList.remove('btn-primary');
+        b.classList.add('btn-secondary');
+        b.setAttribute('aria-selected', 'false');
+      });
+      if (btn) {
+        btn.classList.remove('btn-secondary');
+        btn.classList.add('btn-primary');
+        btn.setAttribute('aria-selected', 'true');
+      }
+
+      if (labId === 'lab-knowledge') renderPrismLab();
+      if (labId === 'lab-trust') renderTrustLab();
+      if (labId === 'lab-wealth') renderWealthLab();
+    }
+
+    /* Lab 1: Knowledge Prism */
+    function setPrismMode(mode) {
+      APP_STATE.prismMode = mode;
+      renderPrismLab();
+    }
+
+    function selectKnowledgeNode(idx) {
+      APP_STATE.selectedKnowledgeIdx = idx;
+      APP_STATE.prismMode = 'model';
+      renderPrismLab();
+    }
+
+    function renderPrismLab() {
+      const mode = APP_STATE.prismMode;
+      const idx = APP_STATE.selectedKnowledgeIdx;
+
+      const btnRaw = document.getElementById('prism-mode-raw');
+      const btnMod = document.getElementById('prism-mode-model');
+      if (btnRaw && btnMod) {
+        btnRaw.className = mode === 'raw' ? 'btn btn-primary btn-sm' : 'btn btn-cream btn-sm';
+        btnMod.className = mode === 'model' ? 'btn btn-primary btn-sm' : 'btn btn-cream btn-sm';
+      }
+
+      const inRays = document.getElementById('prism-input-rays');
+      const outRays = document.getElementById('prism-output-rays');
+      const tri = document.getElementById('prism-triangle');
+      const eff = document.getElementById('prism-efficiency');
+
+      if (inRays && outRays && tri) {
+        let inHtml = '';
+        const yVals = [80, 125, 170, 215, 260];
+        yVals.forEach(function (y, i) {
+          const targetY = 140 + i * 25;
+          inHtml += `<line x1="35" y1="${y}" x2="262" y2="${targetY}" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 3"/>`;
+          inHtml += `<circle cx="${55 + i * 16}" cy="${y + (i % 2 === 0 ? -6 : 6)}" r="4" fill="var(--on-surface-variant)"/>`;
+        });
+        inRays.innerHTML = inHtml;
+
+        if (mode === 'model') {
+          tri.setAttribute('fill', 'var(--brass-wash)');
+          tri.setAttribute('stroke', 'var(--primary)');
+          let outHtml = '';
+          [140, 165, 190, 215, 240].forEach(function (y) {
+            outHtml += `<line x1="365" y1="${y}" x2="495" y2="115" stroke="var(--secondary)" stroke-width="2.5"/>`;
+          });
+          outHtml += `<circle cx="519" cy="115" r="14" fill="var(--secondary)" opacity="0.25"/>`;
+          outRays.innerHTML = outHtml;
+          if (eff) {
+            eff.textContent = `決策準確率提升 3.4x · 減少 70% 無效努力`;
+            eff.style.color = 'var(--secondary)';
+          }
+        } else {
+          tri.setAttribute('fill', 'var(--surface-container)');
+          tri.setAttribute('stroke', 'var(--data-context)');
+          let outHtml = '';
+          [100, 150, 200, 250, 285].forEach(function (y, i) {
+            outHtml += `<line x1="365" y1="${150 + i * 22}" x2="495" y2="${y}" stroke="var(--error)" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+          });
+          outRays.innerHTML = outHtml;
+          if (eff) {
+            eff.textContent = `資訊分散失焦 · 決策品質停留在隨機猜測水準`;
+            eff.style.color = 'var(--error)';
+          }
+        }
+      }
+
+      for (let i = 0; i < 4; i++) {
+        const c = document.getElementById(`knode-${i}`);
+        if (c) {
+          const isSel = (i === idx && mode === 'model');
+          c.setAttribute('fill', isSel ? 'var(--primary)' : 'var(--surface-container-low)');
+          const txt = c.nextElementSibling;
+          if (txt) txt.setAttribute('fill', isSel ? 'var(--on-primary)' : 'var(--on-surface)');
+        }
+      }
+
+      const info = KNOWLEDGE_NODES[idx] || KNOWLEDGE_NODES[0];
+      const tagEl = document.getElementById('knode-tag');
+      const titleEl = document.getElementById('knode-title');
+      const descEl = document.getElementById('knode-desc');
+      if (tagEl) tagEl.textContent = info.tag;
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+    }
+
+    /* Lab 2: Trust Network */
+    function setTrustMode(mode) {
+      APP_STATE.trustMode = mode;
+      APP_STATE.selectedTrustNodeId = null;
+      renderTrustLab();
+    }
+
+    function selectTrustNode(nodeId) {
+      APP_STATE.selectedTrustNodeId = nodeId;
+      renderTrustLab();
+    }
+
+    function renderTrustLab() {
+      const mode = APP_STATE.trustMode;
+      const selId = APP_STATE.selectedTrustNodeId;
+
+      const btnSh = document.getElementById('trust-mode-shallow');
+      const btnDp = document.getElementById('trust-mode-deep');
+      if (btnSh && btnDp) {
+        btnSh.className = mode === 'shallow' ? 'btn btn-primary btn-sm' : 'btn btn-cream btn-sm';
+        btnDp.className = mode === 'deep' ? 'btn btn-primary btn-sm' : 'btn btn-cream btn-sm';
+      }
+
+      const linksG = document.getElementById('trust-links');
+      const nodesG = document.getElementById('trust-nodes');
+      const ripG = document.getElementById('trust-ripples');
+      const reachVal = document.getElementById('trust-reach-val');
+      const reachNote = document.getElementById('trust-reach-note');
+      const nodeTitle = document.getElementById('trust-node-title');
+      const nodeDesc = document.getElementById('trust-node-desc');
+
+      if (!linksG || !nodesG || !ripG) return;
+
+      if (mode === 'shallow') {
+        let lHtml = '';
+        let nHtml = '';
+        for (let i = 0; i < 28; i++) {
+          const angle = (i / 28) * Math.PI * 2;
+          const dist = 95 + (i % 3) * 45;
+          const nx = 300 + Math.cos(angle) * dist;
+          const ny = 170 + Math.sin(angle) * (dist * 0.72);
+          lHtml += `<line x1="300" y1="170" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--data-context)" stroke-width="1" stroke-dasharray="3 4"/>`;
+          nHtml += `<circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="6" fill="var(--surface-container-high)" stroke="var(--data-context)" stroke-width="1"/>`;
+        }
+        linksG.innerHTML = lHtml;
+        nodesG.innerHTML = nHtml;
+        ripG.innerHTML = '';
+
+        if (reachVal) reachVal.textContent = `280+ 名片接觸 → 接近 0 次主動推薦`;
+        if (reachNote) {
+          reachNote.textContent = `無長期信任沉澱，一旦停止社交便迅速淡忘`;
+          reachNote.className = 'figure-delta negative';
+        }
+        if (nodeTitle) nodeTitle.textContent = `弱連結困境：認識很多人，卻無人為你擔保`;
+        if (nodeDesc) nodeDesc.textContent = `只追求認識人數會讓時間被低效應酬稀釋。沒有深度交付與信任背書，關鍵機會並不會沿著這條線傳遞給你。`;
+      } else {
+        let lHtml = '';
+        let nHtml = '';
+        let rHtml = '';
+
+        SAMPLE_TRUST_DEEP.forEach(function (n) {
+          const isSel = selId === n.id;
+          lHtml += `<line x1="300" y1="170" x2="${n.x}" y2="${n.y}" stroke="${isSel ? 'var(--outline)' : 'var(--secondary)'}" stroke-width="${isSel ? 3.5 : 2.2}"/>`;
+
+          // Second-degree opportunity nodes around each trusted node
+          for (let d = 0; d < n.degree2; d++) {
+            const dx = n.x + (n.x > 300 ? 55 : -55) + (d - 1) * 18;
+            const dy = n.y + (n.y > 170 ? 35 : -35) + (d % 2 === 0 ? -16 : 16);
+            lHtml += `<line x1="${n.x}" y1="${n.y}" x2="${dx}" y2="${dy}" stroke="${isSel ? 'var(--secondary)' : 'var(--outline-variant)'}" stroke-width="${isSel ? 2 : 1.2}"/>`;
+            nHtml += `<circle cx="${dx}" cy="${dy}" r="5" fill="${isSel ? 'var(--secondary)' : 'var(--surface-container)'}" stroke="var(--outline)" stroke-width="1"/>`;
+          }
+
+          if (isSel) {
+            rHtml += `<circle cx="${n.x}" cy="${n.y}" r="34" fill="none" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+            rHtml += `<circle cx="${n.x}" cy="${n.y}" r="48" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>`;
+          }
+
+          nHtml += `<g class="svg-node" onclick="selectTrustNode(${n.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTrustNode(${n.id});}" tabindex="0" role="button" aria-label="${n.label}">`;
+          nHtml += `<circle cx="${n.x}" cy="${n.y}" r="18" fill="${isSel ? 'var(--primary)' : 'var(--surface-container-low)'}" stroke="${isSel ? 'var(--outline)' : 'var(--secondary)'}" stroke-width="2.5"/>`;
+          nHtml += `<text x="${n.x}" y="${n.y + 30}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">${n.label}</text>`;
+          nHtml += `</g>`;
+        });
+
+        linksG.innerHTML = lHtml;
+        nodesG.innerHTML = nHtml;
+        ripG.innerHTML = rHtml;
+
+        if (reachVal) reachVal.textContent = `6 大核心信任群 → 持續自動轉介網絡`;
+        if (reachNote) {
+          reachNote.textContent = `信任成為你的二階引力，在未見面時仍幫你創造機會`;
+          reachNote.className = 'figure-delta positive';
+        }
+
+        const selNode = SAMPLE_TRUST_DEEP.find(function (x) { return x.id === selId; });
+        if (selNode) {
+          if (nodeTitle) nodeTitle.textContent = `信任節點：${selNode.label}`;
+          if (nodeDesc) nodeDesc.textContent = `${selNode.sub}。這一個節點同時連結了 ${selNode.degree2} 個高品質的二階延伸機會。`;
+        } else {
+          if (nodeTitle) nodeTitle.textContent = `點擊左側任一信任節點以觸發信用波紋`;
+          if (nodeDesc) nodeDesc.textContent = `在深度信任網絡中，每一次履約與利他都會沉澱為信用資本。當關鍵機會出現時，信任你的人會主動成為你的二階槓桿節點。`;
+        }
+      }
+    }
+
+    /* Lab 3: Wealth Value Engine */
+    function toggleWealthValve(key, btn) {
+      APP_STATE.wealthValves[key] = !APP_STATE.wealthValves[key];
+      renderWealthLab();
+      savePersistedState();
+    }
+
+    function renderWealthLab() {
+      const v = APP_STATE.wealthValves;
+      const btnS = document.getElementById('valve-skill');
+      const btnR = document.getElementById('valve-reinvest');
+      const btnSys = document.getElementById('valve-system');
+
+      if (btnS) btnS.classList.toggle('active', v.skill);
+      if (btnR) btnR.classList.toggle('active', v.reinvest);
+      if (btnSys) btnSys.classList.toggle('active', v.system);
+
+      let rate = 3.0;
+      if (v.skill) rate += 4.0;
+      if (v.reinvest) rate += 4.0;
+      if (v.system) rate += 6.0;
+
+      const mult10 = Math.pow(1 + rate / 100, 10);
+
+      const gearSkillRing = document.getElementById('gear-skill-ring');
+      const gearSkillStatus = document.getElementById('gear-skill-status');
+      const pipeSkill = document.getElementById('pipe-skill');
+      if (gearSkillRing && gearSkillStatus && pipeSkill) {
+        gearSkillRing.setAttribute('stroke', v.skill ? 'var(--secondary)' : 'var(--outline-variant)');
+        gearSkillStatus.textContent = v.skill ? '閥門開啟' : '尚未開啟';
+        gearSkillStatus.setAttribute('fill', v.skill ? 'var(--secondary)' : 'var(--on-surface-variant)');
+        pipeSkill.setAttribute('stroke', v.skill ? 'var(--secondary)' : 'var(--data-context)');
+      }
+
+      const gearSysRing = document.getElementById('gear-sys-ring');
+      const gearSysStatus = document.getElementById('gear-sys-status');
+      const pipeSys = document.getElementById('pipe-system');
+      if (gearSysRing && gearSysStatus && pipeSys) {
+        gearSysRing.setAttribute('stroke', v.system ? 'var(--outline)' : 'var(--outline-variant)');
+        gearSysStatus.textContent = v.system ? '槓桿運轉' : '尚未開啟';
+        gearSysStatus.setAttribute('fill', v.system ? 'var(--tertiary)' : 'var(--on-surface-variant)');
+        pipeSys.setAttribute('stroke', v.system ? 'var(--outline)' : 'var(--data-context)');
+      }
+
+      const pipeReinvest = document.getElementById('pipe-reinvest');
+      const arrowReinvest = document.getElementById('arrow-reinvest');
+      if (pipeReinvest && arrowReinvest) {
+        pipeReinvest.setAttribute('stroke', v.reinvest ? 'var(--tertiary)' : 'var(--data-context)');
+        arrowReinvest.setAttribute('fill', v.reinvest ? 'var(--tertiary)' : 'var(--data-context)');
+      }
+
+      const tankFill = document.getElementById('wealth-tank-fill');
+      const tankRate = document.getElementById('wealth-tank-rate');
+      const labRate = document.getElementById('wealth-lab-rate');
+      const lab10 = document.getElementById('wealth-lab-10yr');
+      const labDiag = document.getElementById('wealth-lab-diag');
+
+      const fillHeight = Math.round(25 + (rate / 17) * 75);
+      if (tankFill) {
+        tankFill.setAttribute('y', String(218 - fillHeight));
+        tankFill.setAttribute('height', String(fillHeight));
+      }
+      if (tankRate) tankRate.textContent = `${rate.toFixed(1)}% / 年`;
+      if (labRate) labRate.textContent = `${rate.toFixed(1)}%`;
+      if (lab10) lab10.textContent = `10 年能力與資產乘數：${mult10.toFixed(2)}x`;
+
+      if (labDiag) {
+        if (v.skill && v.reinvest && v.system) {
+          labDiag.textContent = `三大創富引擎全數啟動！你的收入不再受限於個人工時，資產與複製系統形成雙重複利迴圈。`;
+        } else if (!v.skill && !v.reinvest && !v.system) {
+          labDiag.textContent = `目前僅仰賴單純時間換取報酬，容易陷入通膨消耗與體力瓶頸。建議至少開啟一項價值放大閥門。`;
+        } else {
+          const missing = [];
+          if (!v.skill) missing.push(`「專業能力產品化」`);
+          if (!v.reinvest) missing.push(`「現金流再投資」`);
+          if (!v.system) missing.push(`「可複製系統/槓桿」`);
+          labDiag.textContent = `目前系統已具備基礎動能，若再開啟 ${missing.join(' 與 ')}，10 年資產乘數將進一步躍升。`;
+        }
+      }
+    }
+
+    /* =========================================================
+       Section 04: Interactive Scenario Simulator & Calculator
+       ========================================================= */
+    function syncCapitalSlider(val) {
+      const n = Math.max(1, parseFloat(val) || 24);
+      const inp = document.getElementById('input-capital');
+      if (inp) inp.value = n;
+      APP_STATE.sim.capital = n;
+      updateSimulation();
+    }
+    function syncCapitalNumber(val) {
+      const n = Math.max(1, Math.min(500, parseFloat(val) || 1));
+      const sld = document.getElementById('slider-capital');
+      if (sld) sld.value = Math.min(120, n);
+      APP_STATE.sim.capital = n;
+      updateSimulation();
+    }
+
+    function syncWealthSlider(val) {
+      const n = Math.max(0, parseFloat(val) || 0);
+      const inp = document.getElementById('input-wealth-rate');
+      if (inp) inp.value = n;
+      APP_STATE.sim.wealthRate = n;
+      updateSimulation();
+    }
+    function syncWealthNumber(val) {
+      const n = Math.max(0, Math.min(30, parseFloat(val) || 0));
+      const sld = document.getElementById('slider-wealth-rate');
+      if (sld) sld.value = Math.min(20, n);
+      APP_STATE.sim.wealthRate = n;
+      updateSimulation();
+    }
+
+    function syncSkillSlider(val) {
+      const n = Math.max(0, parseFloat(val) || 0);
+      const inp = document.getElementById('input-skill-rate');
+      if (inp) inp.value = n;
+      APP_STATE.sim.skillRate = n;
+      updateSimulation();
+    }
+    function syncSkillNumber(val) {
+      const n = Math.max(0, Math.min(25, parseFloat(val) || 0));
+      const sld = document.getElementById('slider-skill-rate');
+      if (sld) sld.value = Math.min(15, n);
+      APP_STATE.sim.skillRate = n;
+      updateSimulation();
+    }
+
+    function syncTrustSlider(val) {
+      const n = Math.max(0, parseFloat(val) || 0);
+      const inp = document.getElementById('input-trust-rate');
+      if (inp) inp.value = n;
+      APP_STATE.sim.trustRate = n;
+      updateSimulation();
+    }
+    function syncTrustNumber(val) {
+      const n = Math.max(0, Math.min(25, parseFloat(val) || 0));
+      const sld = document.getElementById('slider-trust-rate');
+      if (sld) sld.value = Math.min(15, n);
+      APP_STATE.sim.trustRate = n;
+      updateSimulation();
+    }
+
+    function syncYearsSlider(val) {
+      const n = Math.max(5, parseInt(val, 10) || 20);
+      const inp = document.getElementById('input-sim-years');
+      if (inp) inp.value = n;
+      APP_STATE.sim.years = n;
+      updateSimulation();
+    }
+    function syncYearsNumber(val) {
+      const n = Math.max(5, Math.min(40, parseInt(val, 10) || 5));
+      const sld = document.getElementById('slider-sim-years');
+      if (sld) sld.value = Math.min(35, n);
+      APP_STATE.sim.years = n;
+      updateSimulation();
+    }
+
+    function applySimPreset(preset) {
+      if (preset === 'balanced') {
+        APP_STATE.sim = { capital: 24, wealthRate: 8, skillRate: 5, trustRate: 4, years: 20 };
+      } else if (preset === 'hustle') {
+        APP_STATE.sim = { capital: 36, wealthRate: 1.5, skillRate: 1, trustRate: 0.5, years: 20 };
+      } else if (preset === 'leverage') {
+        APP_STATE.sim = { capital: 20, wealthRate: 10, skillRate: 8, trustRate: 7, years: 20 };
+      } else if (preset === 'latebloom') {
+        APP_STATE.sim = { capital: 15, wealthRate: 9, skillRate: 6, trustRate: 5, years: 25 };
+      }
+      syncInputsFromState();
+      updateSimulation();
+    }
+
+    function syncInputsFromState() {
+      const s = APP_STATE.sim;
+      const pairs = [
+        ['slider-capital', 'input-capital', s.capital],
+        ['slider-wealth-rate', 'input-wealth-rate', s.wealthRate],
+        ['slider-skill-rate', 'input-skill-rate', s.skillRate],
+        ['slider-trust-rate', 'input-trust-rate', s.trustRate],
+        ['slider-sim-years', 'input-sim-years', s.years]
+      ];
+      pairs.forEach(function (p) {
+        const el1 = document.getElementById(p[0]);
+        const el2 = document.getElementById(p[1]);
+        if (el1) el1.value = p[2];
+        if (el2) el2.value = p[2];
+      });
+    }
+
+    function computeSimulationCurve(capital, wRate, sRate, tRate, years) {
+      const rW = wRate / 100;
+      const rS = sRate / 100;
+      const rT = tRate / 100;
+
+      const labels = [];
+      const linearArr = [];
+      const pureWealthArr = [];
+      const fullCompoundArr = [];
+
+      let linSum = 0;
+      let pureW = 0;
+      let fullC = 0;
+
+      for (let t = 1; t <= years; t++) {
+        labels.push(`第 ${t} 年`);
+        linSum += capital;
+        pureW = (pureW + capital) * (1 + rW);
+        const oppMult = Math.pow(1 + rS, t - 1) * Math.pow(1 + rT, t - 1);
+        fullC = (fullC + capital * oppMult) * (1 + rW);
+
+        linearArr.push(Math.round(linSum));
+        pureWealthArr.push(Math.round(pureW));
+        fullCompoundArr.push(Math.round(fullC));
+      }
+
+      const endMult = Math.pow(1 + rS, years - 1) * Math.pow(1 + rT, years - 1);
+      return {
+        labels: labels,
+        linearArr: linearArr,
+        pureWealthArr: pureWealthArr,
+        fullCompoundArr: fullCompoundArr,
+        endLinear: linSum,
+        endPureWealth: pureW,
+        endFull: fullC,
+        endMult: endMult
+      };
+    }
+
+    function formatWan(num) {
+      if (num >= 10000) {
+        return `${(num / 10000).toFixed(2)} 億`;
+      }
+      return `${Math.round(num).toLocaleString('zh-TW')} 萬`;
+    }
+
+    function updateSimulation() {
+      const s = APP_STATE.sim;
+      const res = computeSimulationCurve(s.capital, s.wealthRate, s.skillRate, s.trustRate, s.years);
+
+      // Sensitivity: +20% capital effort vs +3% wealth compounding rate
+      const effortPlus = computeSimulationCurve(s.capital * 1.2, s.wealthRate, s.skillRate, s.trustRate, s.years);
+      const ratePlus = computeSimulationCurve(s.capital, s.wealthRate + 3, s.skillRate, s.trustRate, s.years);
+
+      const yrLabel = document.getElementById('sim-yr-label');
+      const elFull = document.getElementById('sim-total-compound');
+      const elLin = document.getElementById('sim-total-linear');
+      const elGap = document.getElementById('sim-gap-mult');
+      const elCross = document.getElementById('sim-crossover-yr');
+      const elSensW = document.getElementById('sim-sensitivity-winner');
+      const elSensD = document.getElementById('sim-sensitivity-detail');
+      const elEndM = document.getElementById('sim-end-multiplier');
+      const elPureW = document.getElementById('sim-pure-wealth');
+      const elVerd = document.getElementById('sim-verdict-text');
+
+      if (yrLabel) yrLabel.textContent = s.years;
+      if (elFull) elFull.textContent = formatWan(res.endFull);
+      if (elLin) elLin.textContent = formatWan(res.endLinear);
+      const multRatio = res.endLinear > 0 ? (res.endFull / res.endLinear) : 1;
+      if (elGap) elGap.textContent = `${multRatio.toFixed(2)}x`;
+      if (elCross) elCross.textContent = `時間槓桿淨增值：+${formatWan(res.endFull - res.endLinear)}`;
+      if (elEndM) elEndM.textContent = `${res.endMult.toFixed(2)}x`;
+      if (elPureW) elPureW.textContent = formatWan(res.endPureWealth);
+
+      if (elSensW && elSensD) {
+        if (ratePlus.endFull >= effortPlus.endFull) {
+          const diff = ratePlus.endFull - effortPlus.endFull;
+          elSensW.textContent = `選對複利勝出`;
+          elSensD.textContent = `複利率 +3% 比多加班 20% 多創造 ${formatWan(diff)}`;
+        } else {
+          const diff = effortPlus.endFull - ratePlus.endFull;
+          elSensW.textContent = `前期本金勝出`;
+          elSensD.textContent = `目前年期較短，增加基礎投入多創造 ${formatWan(diff)}`;
+        }
+      }
+
+      if (elVerd) {
+        if (s.wealthRate + s.skillRate + s.trustRate <= 4) {
+          elVerd.textContent = `目前複利結構偏弱，價值主要來自每年線性投入，建議優先檢視如何把單次勞動轉化為可複用資產或信任資本。`;
+        } else {
+          elVerd.textContent = `在 ${s.years} 年跨度下，知識判斷與信任資本將你的基礎創造力放大了 ${res.endMult.toFixed(1)} 倍，真正實現「越往後越輕鬆」。`;
+        }
+      }
+
+      // Render Simulation Chart
+      const canvas = document.getElementById('sim-projection-chart');
+      if (canvas && typeof Chart !== 'undefined') {
+        const ctx = canvas.getContext('2d');
+        const c1 = getToken('--data-1');
+        const c2 = getToken('--data-2');
+        const cCtx = getToken('--data-context');
+        const cGrid = getToken('--outline-variant');
+        const cText = getToken('--on-surface-variant');
+
+        const datasets = [
+          {
+            label: `人生綜合複利（財富＋知識＋信任）`,
+            data: res.fullCompoundArr,
+            borderColor: c1,
+            backgroundColor: getToken('--primary-container'),
+            fill: false,
+            borderWidth: 3,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            tension: 0.25
+          },
+          {
+            label: `純財富複利（不含知識與信任加成）`,
+            data: res.pureWealthArr,
+            borderColor: c2,
+            borderWidth: 2,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            tension: 0.25
+          },
+          {
+            label: `線性累積對照（無複利疊加）`,
+            data: res.linearArr,
+            borderColor: cCtx,
+            borderWidth: 1.5,
+            borderDash: [5, 4],
+            pointRadius: 0,
+            tension: 0
+          }
+        ];
+
+        if (simChartInstance) {
+          simChartInstance.data.labels = res.labels;
+          simChartInstance.data.datasets = datasets;
+          simChartInstance.update();
+        } else {
+          simChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: { labels: res.labels, datasets: datasets },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              plugins: {
+                legend: {
+                  position: 'top',
+                  align: 'start',
+                  labels: { color: cText, boxWidth: 14 }
+                },
+                tooltip: {
+                  callbacks: {
+                    label: function (context) {
+                      return `${context.dataset.label}: ${formatWan(context.parsed.y)}`;
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  grid: { display: false },
+                  ticks: { color: cText, maxTicksLimit: 8 }
+                },
+                y: {
+                  beginAtZero: true,
+                  grid: { color: cGrid },
+                  ticks: {
+                    color: cText,
+                    callback: function (val) { return formatWan(val); }
+                  }
+                }
+              }
+            }
+          });
+        }
+      }
+
+      savePersistedState();
+    }
+
+    /* =========================================================
+       Section 05: Personal Action Audit & Compounding Tracker
+       ========================================================= */
+    function addTrackerItem() {
+      const nameEl = document.getElementById('trk-name');
+      const pillarEl = document.getElementById('trk-pillar');
+      const typeEl = document.getElementById('trk-type');
+      const hoursEl = document.getElementById('trk-hours');
+      const retEl = document.getElementById('trk-retention');
+      const msgEl = document.getElementById('trk-form-msg');
+
+      const name = nameEl ? nameEl.value.trim() : '';
+      if (!name || name.length < 2) {
+        if (msgEl) {
+          msgEl.textContent = `請輸入至少 2 個字的日常投入項目名稱。`;
+          msgEl.className = 'inline-msg error';
+        }
+        return;
+      }
+
+      const item = {
+        id: `itm-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        name: name,
+        pillar: pillarEl ? pillarEl.value : 'knowledge',
+        type: typeEl ? typeEl.value : 'compound',
+        hours: Math.max(0.5, parseFloat(hoursEl ? hoursEl.value : '2') || 2),
+        retention: parseInt(retEl ? retEl.value : '4', 10) || 4,
+        doneThisWeek: false
+      };
+
+      APP_STATE.trackerItems.unshift(item);
+      if (nameEl) nameEl.value = '';
+      if (msgEl) {
+        msgEl.textContent = `已新增「${item.name}」至十年價值盤點清單。`;
+        msgEl.className = 'inline-msg';
+      }
+
+      renderTracker();
+      savePersistedState();
+    }
+
+    function loadSampleAuditItems() {
+      const samples = [
+        { id: `smp-1-${Date.now()}`, name: `每週撰寫結構化產業復盤與決策筆記`, pillar: `knowledge`, type: `compound`, hours: 4, retention: 5, doneThisWeek: true },
+        { id: `smp-2-${Date.now()}`, name: `深度協助關鍵合作夥伴解決棘手問題`, pillar: `trust`, type: `compound`, hours: 3, retention: 5, doneThisWeek: false },
+        { id: `smp-3-${Date.now()}`, name: `建置自動化工具與可複用投資研究模型`, pillar: `wealth`, type: `compound`, hours: 5, retention: 4, doneThisWeek: true },
+        { id: `smp-4-${Date.now()}`, name: `無目的瀏覽即時碎片新聞與低價值應酬`, pillar: `knowledge`, type: `linear`, hours: 6, retention: 1, doneThisWeek: false }
+      ];
+      APP_STATE.trackerItems = samples.concat(APP_STATE.trackerItems);
+      const msgEl = document.getElementById('trk-form-msg');
+      if (msgEl) {
+        msgEl.textContent = `已載入 4 筆典型參考範例，您可以自由編輯測試或清空重設。`;
+        msgEl.className = 'inline-msg';
+      }
+      renderTracker();
+      savePersistedState();
+    }
+
+    function toggleTrackerDone(id) {
+      const item = APP_STATE.trackerItems.find(function (x) { return x.id === id; });
+      if (item) {
+        item.doneThisWeek = !item.doneThisWeek;
+        renderTracker();
+        savePersistedState();
+      }
+    }
+
+    function deleteTrackerItem(id) {
+      APP_STATE.trackerItems = APP_STATE.trackerItems.filter(function (x) { return x.id !== id; });
+      renderTracker();
+      savePersistedState();
+    }
+
+    function resetTrackerList(btn) {
+      if (APP_STATE.trackerItems.length === 0) return;
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再點一次確認清空`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `清空清單`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `清空清單`;
+      }
+      APP_STATE.trackerItems = [];
+      renderTracker();
+      savePersistedState();
+    }
+
+    function exportTrackerCSV() {
+      const items = APP_STATE.trackerItems;
+      const msgEl = document.getElementById('trk-form-msg');
+      if (items.length === 0) {
+        if (msgEl) {
+          msgEl.textContent = `目前清單為空，請先新增至少一筆項目再匯出。`;
+          msgEl.className = 'inline-msg error';
+        }
+        return;
+      }
+      const pillarMap = { wealth: `財富與創富能力`, knowledge: `知識與判斷力`, trust: `關係與信任資本` };
+      const typeMap = { compound: `複利疊加型`, linear: `線性歸零型` };
+      const lines = [`項目名稱,歸屬支柱,累積屬性,每週時數,十年價值分數,本週已完成`];
+      items.forEach(function (it) {
+        const cleanName = `"${String(it.name).replace(/"/g, '""')}"`;
+        lines.push(`${cleanName},${pillarMap[it.pillar] || it.pillar},${typeMap[it.type] || it.type},${it.hours},${it.retention},${it.doneThisWeek ? '是' : '否'}`);
+      });
+      const csvContent = `\uFEFF` + lines.join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: `compounding-life-audit.csv`
+        });
+        if (msgEl) {
+          msgEl.textContent = `已匯出複利盤點 CSV 檔案。`;
+          msgEl.className = 'inline-msg';
+        }
+      }
+    }
+
+    function renderTracker() {
+      const container = document.getElementById('trk-list-container');
+      const chartWrap = document.getElementById('trk-chart-wrap');
+      const ratioEl = document.getElementById('trk-compound-ratio');
+      const ratioNoteEl = document.getElementById('trk-ratio-note');
+      const hoursEl = document.getElementById('trk-hours-split');
+      const scoreEl = document.getElementById('trk-avg-score');
+
+      if (!container) return;
+
+      const items = APP_STATE.trackerItems;
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <strong>尚未建立個人十年價值盤點項目</strong>
+            <p style="font-size:0.9375rem;color:var(--on-surface-variant);">
+              檢視自己目前的時間投資：在左側輸入一項你每週固定投入的習慣或工作，系統將立即計算你的「個人複利純度指數」。若想先體驗效果，可點擊「載入參考範例」。
+            </p>
+          </div>`;
+        if (chartWrap) chartWrap.style.display = 'none';
+        if (ratioEl) ratioEl.textContent = `0%`;
+        if (ratioNoteEl) ratioNoteEl.textContent = `尚無盤點資料`;
+        if (hoursEl) hoursEl.textContent = `0 / 0 hr`;
+        if (scoreEl) scoreEl.textContent = `平均十年價值分數：—`;
+        return;
+      }
+
+      const pillarLabel = { wealth: `財富能力`, knowledge: `知識判斷`, trust: `信任人脈` };
+      let compHrs = 0;
+      let linHrs = 0;
+      let weightedScoreSum = 0;
+      let totalHrs = 0;
+
+      const pillarComp = { wealth: 0, knowledge: 0, trust: 0 };
+      const pillarLin = { wealth: 0, knowledge: 0, trust: 0 };
+
+      let html = '';
+      items.forEach(function (it) {
+        totalHrs += it.hours;
+        weightedScoreSum += it.retention * it.hours;
+        if (it.type === 'compound') {
+          compHrs += it.hours;
+          pillarComp[it.pillar] = (pillarComp[it.pillar] || 0) + it.hours;
+        } else {
+          linHrs += it.hours;
+          pillarLin[it.pillar] = (pillarLin[it.pillar] || 0) + it.hours;
+        }
+
+        const typeTag = it.type === 'compound'
+          ? `<span class="stamp-tag positive">複利疊加型</span>`
+          : `<span class="stamp-tag negative">線性歸零型</span>`;
+
+        html += `
+          <div class="tracker-item ${it.type === 'compound' ? 'compound-type' : 'linear-type'}">
+            <div>
+              <div style="font-weight:600;${it.doneThisWeek ? 'text-decoration:line-through;color:var(--on-surface-variant);' : ''}">${escapeHtml(it.name)}</div>
+              <div class="tracker-meta">
+                ${typeTag}
+                <span class="stamp-tag">${pillarLabel[it.pillar] || it.pillar}</span>
+                <span class="label-text tabular-num">${it.hours} 小時/週 · 十年價值 ${it.retention}/5 分</span>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-cream btn-sm" onclick="toggleTrackerDone('${it.id}')">
+                ${it.doneThisWeek ? '已完成本週' : '標記本週執行'}
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteTrackerItem('${it.id}')" aria-label="刪除此項目">刪除</button>
+            </div>
+          </div>`;
+      });
+
+      container.innerHTML = html;
+
+      const ratio = totalHrs > 0 ? Math.round((compHrs / totalHrs) * 100) : 0;
+      const avgScore = totalHrs > 0 ? (weightedScoreSum / totalHrs).toFixed(1) : '0.0';
+
+      if (ratioEl) ratioEl.textContent = `${ratio}%`;
+      if (ratioNoteEl) {
+        ratioNoteEl.textContent = ratio >= 60 ? `時間結構健全，多數投入能參與長期成長` : `線性消耗比例偏高，建議逐步轉換投入方向`;
+        ratioNoteEl.className = ratio >= 60 ? `figure-delta positive` : `figure-delta negative`;
+      }
+      if (hoursEl) hoursEl.textContent = `${compHrs.toFixed(1)} / ${linHrs.toFixed(1)} hr`;
+      if (scoreEl) scoreEl.textContent = `加權十年價值分數：${avgScore} / 5.0`;
+
+      // Breakdown Chart
+      if (chartWrap) chartWrap.style.display = 'block';
+      const canvas = document.getElementById('trk-breakdown-chart');
+      if (canvas && typeof Chart !== 'undefined') {
+        const ctx = canvas.getContext('2d');
+        const cComp = getToken('--secondary');
+        const cLin = getToken('--error');
+        const cGrid = getToken('--outline-variant');
+        const cText = getToken('--on-surface-variant');
+
+        const dataObj = {
+          labels: [`財富與創富能力`, `知識與判斷力`, `關係與信任資本`],
+          datasets: [
+            {
+              label: `複利疊加型（小時/週）`,
+              data: [pillarComp.wealth, pillarComp.knowledge, pillarComp.trust],
+              backgroundColor: cComp
+            },
+            {
+              label: `線性歸零型（小時/週）`,
+              data: [pillarLin.wealth, pillarLin.knowledge, pillarLin.trust],
+              backgroundColor: cLin
+            }
+          ]
+        };
+
+        if (trkChartInstance) {
+          trkChartInstance.data = dataObj;
+          trkChartInstance.update();
+        } else {
+          trkChartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: dataObj,
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: 'top', align: 'start', labels: { color: cText, boxWidth: 14 } }
+              },
+              scales: {
+                x: { stacked: true, grid: { display: false }, ticks: { color: cText } },
+                y: { stacked: true, beginAtZero: true, grid: { color: cGrid }, ticks: { color: cText } }
+              }
+            }
+          });
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* =========================================================
+       App Bootstrapping
+       ========================================================= */
+    async function initApp() {
+      await loadPersistedState();
+
+      // Sync UI controls from loaded state
+      const mechSlider = document.getElementById('mech-year-slider');
+      if (mechSlider) mechSlider.value = APP_STATE.mechYear;
+
+      document.querySelectorAll('.dash-horizon-btn').forEach(function (b) {
+        b.classList.toggle('active', parseInt(b.dataset.years, 10) === APP_STATE.dashHorizon);
+      });
+
+      syncInputsFromState();
+
+      renderMechanicsVisual();
+      renderDashboard();
+      renderPrismLab();
+      renderTrustLab();
+      renderWealthLab();
+      updateSimulation();
+      renderTracker();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

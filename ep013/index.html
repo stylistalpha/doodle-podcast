@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>一股0050都不賣，真的沒有吃到本金嗎？｜買借死與 75/25 正二退休提領實證視覺指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@400;500;700&family=Roboto+Mono:wght@100..700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Semantic & Focus */
+      --positive: #1b8a6b;
+      --warning: #b45309;
+      --focus: #1f5fa8;
+
+      /* Fonts (Non-Latin Chinese families first, mono for measured values) */
+      --font-headline: 'Noto Sans TC', 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Noto Serif TC', 'Newsreader', serif;
+      --font-label: 'Roboto Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-heavy: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2.25px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-1) 16%, var(--background)) 58%);
+      --highlight-2: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-2) 16%, var(--background)) 58%);
+      --highlight-3: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-3) 14%, var(--background)) 58%);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow-x: clip;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Prose column constraint (Figure: flush-left reading column 60-68ch, charts break out wider) */
+    .prose-col {
+      max-width: 66ch;
+    }
+
+    /* Masthead & Navigation */
+    .masthead {
+      border-top: var(--ink-rule-heavy);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm) 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .deck {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 62ch;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .jump-num {
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    /* Typography & Figure treatments */
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .section-block {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Color-keyed text highlights */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 700;
+      padding: 0 0.15em;
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 700;
+      padding: 0 0.15em;
+    }
+    .hl-3 {
+      background: var(--highlight-3);
+      color: var(--positive);
+      font-weight: 700;
+      padding: 0 0.15em;
+    }
+
+    /* Mono measured numbers */
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.05rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    /* Ink-ruled Stat Blocks */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      margin-top: var(--space-xs);
+      color: var(--on-surface-variant);
+    }
+    .stat-delta.story { color: var(--tertiary); }
+    .stat-delta.compare { color: var(--secondary); }
+    .stat-delta.danger { color: var(--error); }
+    .stat-delta.ok { color: var(--positive); }
+
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .stat-bar .fill-1 { background: var(--data-1); }
+    .stat-bar .fill-2 { background: var(--data-2); }
+    .stat-bar .fill-3 { background: var(--data-3); }
+    .stat-bar .fill-err { background: var(--error); }
+
+    /* Figure / Chart Frame */
+    .figure-frame {
+      margin: var(--space-lg) 0;
+      padding: var(--space-lg) 0 var(--space-md);
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+    }
+    .figure-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .chart-sub, .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .source {
+      margin-top: var(--space-sm);
+    }
+
+    /* Controls: Buttons, Segmented Switches, Inputs */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn.is-active,
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover,
+    .btn.is-active:hover {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+    .btn-danger {
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .btn-danger:hover {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .btn[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Aside / Tool Panel */
+    .tool-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      margin: var(--space-lg) 0;
+    }
+
+    /* SVG Illustration & Chart Containers */
+    .viz-wrapper {
+      container-type: inline-size;
+      width: 100%;
+    }
+    .svg-stage {
+      width: 100%;
+      min-height: 340px;
+      position: relative;
+    }
+    .svg-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* SVG Data Styling (Figure Rules) */
+    .gridline { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: var(--grid-dash); }
+    .baseline { stroke: var(--on-surface); stroke-width: 1.25; }
+    .series-context { stroke: var(--data-context); stroke-width: var(--context-stroke); fill: none; }
+    .series-compare { stroke: var(--data-2); stroke-width: var(--compare-stroke); fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .series-story { stroke: var(--data-1); stroke-width: var(--story-stroke); fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .series-story-end { fill: var(--data-1); }
+    .series-compare-end { fill: var(--data-2); }
+    .axis-tick { font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant); }
+    .label-story { fill: var(--tertiary); font-family: var(--font-label); font-size: 12px; font-weight: 700; }
+    .label-compare { fill: var(--secondary); font-family: var(--font-label); font-size: 12px; font-weight: 700; }
+    .label-context { fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px; font-weight: 500; }
+    .annot-line { stroke: var(--on-surface); stroke-width: 1; fill: none; }
+    .annot-text { fill: var(--on-surface); font-family: var(--font-label); font-size: 11px; font-weight: 500; }
+
+    /* Interactive Hover Readout Strip */
+    .readout-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--on-surface);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .readout-item .r-key {
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .readout-item .r-val {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Schematic Nodes */
+    .node-card {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .node-card:hover .node-rect {
+      stroke: var(--on-surface);
+      stroke-width: 2;
+    }
+    .node-card.is-selected .node-rect {
+      stroke: var(--on-surface);
+      stroke-width: 2.5;
+    }
+    .node-inspector {
+      border-top: var(--ink-rule);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      margin-top: var(--space-md);
+    }
+    .tag-chip {
+      display: inline-block;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded-full);
+      margin-right: var(--space-xs);
+    }
+    .tag-chip.story {
+      background: color-mix(in srgb, var(--data-1) 14%, var(--background));
+      color: var(--tertiary);
+    }
+    .tag-chip.compare {
+      background: color-mix(in srgb, var(--data-2) 14%, var(--background));
+      color: var(--secondary);
+    }
+
+    /* Simulator Form Grid */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-headline);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .field-hint {
+      font-family: var(--font-label);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+    .dual-input {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--on-surface);
+    }
+
+    /* Tables (Figure rules: no vertical lines, no zebra fills, ink rule under header, hairlines between rows) */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--ink-rule);
+      white-space: nowrap;
+    }
+    thead th.num,
+    tbody td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+    tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+
+    /* Two-column Comparison Cards (no heavy shadow, ink-ruled top) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-xl);
+      margin: var(--space-lg) 0;
+    }
+    .ruled-col {
+      border-top: var(--ink-rule-heavy);
+      padding-top: var(--space-md);
+    }
+    .ruled-col.story-col { border-top-color: var(--data-1); }
+    .ruled-col.compare-col { border-top-color: var(--data-2); }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-list li {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+      font-size: 0.96rem;
+    }
+    .check-list.story li { border-left-color: var(--data-1); }
+    .check-list.compare li { border-left-color: var(--data-2); }
+
+    /* Inline status message */
+    .status-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.5em;
+      margin-top: var(--space-xs);
+    }
+    .status-msg.is-error { color: var(--error); }
+
+    /* Alert Banner */
+    .alert-strip {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 4px solid var(--positive);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      margin-bottom: var(--space-md);
+    }
+    .alert-strip.is-danger {
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+    .alert-strip.is-warn {
+      border-left-color: var(--warning);
+      color: var(--warning);
+    }
+
+    /* Animated draw on scroll */
+    .reveal-line {
+      stroke-dasharray: 2400;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset var(--dur-long) var(--ease-out);
+    }
+
+    /* Container queries */
+    @container (max-width: 540px) {
+      .figure-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .dual-input {
+        grid-template-columns: minmax(0, 1fr) 80px;
+      }
+    }
+
+    /* Mobile minimum breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .tool-panel {
+        padding: var(--space-md);
+      }
+      .controls-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <p class="kicker">圖解退休提領經濟學 · 0050 實證回測深度指南（2003/06/30–2026/08/28）</p>
+      <h1 class="prose-col">一股 0050 都不賣，真的沒有吃到本金嗎？</h1>
+      <p class="deck prose-col">
+        拆解「買、借、死（Buy, Borrow, Die）」與「75% 0050 ＋ 25% 台灣50正2」的 23 年資產負債表真相——當兩種策略在完全相同的時間領走 1,622.6 萬元生活費後，期末淨資產竟然只差 0.77%。
+      </p>
+
+      <nav class="jump-nav" aria-label="章節快速導覽">
+        <a class="jump-link" href="#sec-balance"><span class="jump-num">01</span>資產負債表透視</a>
+        <a class="jump-link" href="#sec-dashboard"><span class="jump-num">02</span>23 年回測儀表板</a>
+        <a class="jump-link" href="#sec-engine"><span class="jump-num">03</span>槓桿引擎解剖圖</a>
+        <a class="jump-link" href="#sec-simulator"><span class="jump-num">04</span>情境壓力測試機</a>
+        <a class="jump-link" href="#sec-reality"><span class="jump-num">05</span>實務盲點與防禦架構</a>
+      </nav>
+    </header>
+
+    <!-- HERO HEADLINE FIGURES -->
+    <section aria-label="核心實證數據摘要">
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-label">買借死（一股不賣）期末淨資產</div>
+          <div class="figure-value">21,653 萬</div>
+          <div class="stat-delta story">扣除 3.8% 質押本息後之真實淨值</div>
+          <div class="stat-bar" aria-hidden="true"><span class="fill-1" style="width: 100%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">75% 0050 ＋ 25% 正二 期末淨資產</div>
+          <div class="figure-value">21,487 萬</div>
+          <div class="stat-delta compare">僅差 166.7 萬（差距僅 0.77%）</div>
+          <div class="stat-bar" aria-hidden="true"><span class="fill-2" style="width: 99.2%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">23 年累計領走生活費</div>
+          <div class="figure-value">1,622.6 萬</div>
+          <div class="stat-delta ok">2004 首年 50 萬，年增 3% 至 96 萬</div>
+          <div class="stat-bar" aria-hidden="true"><span class="fill-3" style="width: 64%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">兩套策略歷史最大回撤</div>
+          <div class="figure-value">-67%</div>
+          <div class="stat-delta danger">資產曾從高點縮水約三分之二</div>
+          <div class="stat-bar" aria-hidden="true"><span class="fill-err" style="width: 67%;"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: BALANCE SHEET X-RAY -->
+    <section id="sec-balance" class="section-block">
+      <div class="prose-col">
+        <div class="section-kicker">01 · 觀念拆解與資產負債表透視</div>
+        <h2>「不賣股票」不是永動機，只是把賣股換成增加負債</h2>
+        <p>
+          假設退休時手上有 1,000 萬元的 0050，每年需要 50 萬元生活費。最直覺的做法是直接賣出 50 萬元股票，剩下的 950 萬元資產也只承擔 950 萬元的市場波動。
+        </p>
+        <p>
+          但如果採用 <span class="hl-1">買借死（Buy, Borrow, Die）</span>，你一股都不賣，而是拿 1,000 萬元 0050 去券商質押借出 50 萬元。表面上股票還是 1,000 萬元，但攤開資產負債表，你的真實淨資產已經變成 <strong>1,000 萬股票 − 50 萬負債 ＝ 950 萬淨資產</strong>。你明明只剩 950 萬元淨值，卻仍然承受 1,000 萬元的股市曝險——實質槓桿從第一年就已超過 1 倍。
+        </p>
+      </div>
+
+      <div class="figure-frame viz-wrapper">
+        <div class="figure-head">
+          <div>
+            <h3 class="chart-title">互動圖解一：資產負債表 X 光與市場崩盤槓桿放大效應</h3>
+            <p class="chart-sub">點擊情境或拖曳市場漲跌幅，觀察「賣股」與「質押借錢」對淨資產、實質槓桿與維持率的即時衝擊（單位：萬元）</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="資產負債表情境切換">
+            <button type="button" class="btn is-active" id="bs-btn-y1" onclick="setBalancePreset('year1')">第一年（平盤提領 50 萬）</button>
+            <button type="button" class="btn" id="bs-btn-crash" onclick="setBalancePreset('crash')">市場大跌 -40%（跌至 600 萬）</button>
+            <button type="button" class="btn" id="bs-btn-y5" onclick="setBalancePreset('year5crash')">連借 5 年遇 -40% 空頭</button>
+          </div>
+        </div>
+
+        <div class="tool-panel" style="margin-top: 0;">
+          <div class="controls-grid" style="margin-bottom: 0;">
+            <div class="field-group">
+              <label class="field-label" for="bs-slider-mkt">
+                <span>市場價格變動幅度（%）</span>
+                <span class="field-hint">拖曳模擬多空震盪</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="bs-slider-mkt" min="-55" max="50" step="1" value="0" oninput="onBalanceMarketSlider(this.value)">
+                <input type="number" id="bs-num-mkt" min="-55" max="50" step="1" value="0" oninput="onBalanceMarketNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="bs-slider-debt">
+                <span>買借死累計借款本息（萬元）</span>
+                <span class="field-hint">單年 50 萬 ～ 多年累積 320 萬</span>
+              </label>
+              <div class="dual-input">
+                <input type="range" id="bs-slider-debt" min="50" max="320" step="10" value="50" oninput="onBalanceDebtSlider(this.value)">
+                <input type="number" id="bs-num-debt" min="50" max="320" step="10" value="50" oninput="onBalanceDebtNumber(this.value)">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="bs-alert" class="alert-strip">
+          目前狀況：整戶擔保維持率處於安全水位，但實質市場曝險已高於 1.00 倍。
+        </div>
+
+        <div class="svg-stage" id="balance-svg-stage" style="min-height: 360px;"></div>
+        <p class="source">說明：基準本金為 1,000 萬元 0050。「直接賣股」於提領後僅餘對應淨值曝險；「買借死」因負債不會隨股市下跌而縮水，市場越跌，實質槓桿倍數（股票市值 ÷ 淨資產）反而被動急升，並逼近台股券商 130% 追繳維持率警戒線。</p>
+      </div>
+    </section>
+
+    <!-- SECTION 02: 23-YEAR BACKTEST DASHBOARD -->
+    <section id="sec-dashboard" class="section-block">
+      <div class="prose-col">
+        <div class="section-kicker">02 · 資訊主頁與 23 年實證回測探索</div>
+        <h2>完全相同的本金與提領時間表，為何最後只差 0.77%？</h2>
+        <p>
+          為了在公平基準上對決，回測自 2003 年 6 月 30 日 0050 掛牌起各投入 1,000 萬元，自 2004 年第一個交易日開始提領生活費：第一年 50 萬元，之後每年增加 3%（至 2026 年單年已達約 96 萬元），23 次共領走 1,622.6 萬元。
+        </p>
+        <p>
+          一邊是完全不賣股的 <span class="hl-1">買借死（固定 3.8% 質押利率、半年複利滾入負債）</span>；另一邊則是完全不借錢、直接把 1,000 萬配置為 <span class="hl-2">75% 0050 ＋ 25% 台灣50正2（目標 125% 曝險）</span>，每年提領時賣出 ETF 並再平衡，僅在季度檢查超出 20%～30% 區間時額外調整（23 年合計調整 28 次）。截至 2026 年 8 月 28 日，兩者期末淨資產竟只差 166.7 萬元。
+        </p>
+      </div>
+
+      <div class="figure-frame viz-wrapper">
+        <div class="figure-head">
+          <div>
+            <h3 class="chart-title" id="dash-chart-title">2003–2026 兩種策略淨資產與槓桿軌跡實證比較</h3>
+            <p class="chart-sub" id="dash-chart-sub">2003/06/30 投入 1,000 萬，2004–2026 累計提領 1,622.6 萬｜移動滑鼠或點擊年份可檢視當期結構數據</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="回測指標視圖切換">
+            <button type="button" class="btn is-active" id="dash-tab-wealth" onclick="setDashMode('wealth')">淨資產成長軌跡（萬元）</button>
+            <button type="button" class="btn" id="dash-tab-leverage" onclick="setDashMode('leverage')">每日槓桿曝險波動（倍數）</button>
+            <button type="button" class="btn" id="dash-tab-structure" onclick="setDashMode('structure')">關鍵統計橫向拆解</button>
+          </div>
+        </div>
+
+        <div class="readout-strip" id="dash-readout">
+          <div class="readout-item">
+            <span class="r-key">檢視年份 / 市場階段</span>
+            <span class="r-val" id="ro-year">2026（期末 08/28）</span>
+          </div>
+          <div class="readout-item">
+            <span class="r-key" style="color: var(--tertiary);">買借死淨資產 / 槓桿</span>
+            <span class="r-val" id="ro-bbd">21,653 萬 · 1.15x</span>
+          </div>
+          <div class="readout-item">
+            <span class="r-key" style="color: var(--secondary);">75/25 正二淨資產 / 槓桿</span>
+            <span class="r-val" id="ro-p2">21,487 萬 · 1.25x</span>
+          </div>
+          <div class="readout-item">
+            <span class="r-key">當年提領 / 累計提領</span>
+            <span class="r-val" id="ro-wd">96.0 萬 / 1,622.6 萬</span>
+          </div>
+        </div>
+
+        <div class="svg-stage" id="dash-svg-stage" style="min-height: 380px;"></div>
+
+        <!-- Structure Table (Shown cleanly in 'structure' mode or summary below) -->
+        <div id="dash-table-wrap" style="margin-top: var(--space-lg);">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>核心實證指標（2003/06/30–2026/08/28）</th>
+                  <th class="num" style="color: var(--tertiary);">買借死（一股不賣質押）</th>
+                  <th class="num" style="color: var(--secondary);">75% 0050 ＋ 25% 正二</th>
+                  <th>經濟意涵解讀</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>期末真實淨資產（扣除所有負債利息）</td>
+                  <td class="num"><strong>21,653 萬元</strong></td>
+                  <td class="num"><strong>21,487 萬元</strong></td>
+                  <td>兩者僅差 166.7 萬元（0.77%），經濟結果高度貼近</td>
+                </tr>
+                <tr>
+                  <td>23 年累計領取生活費總額</td>
+                  <td class="num">1,622.6 萬元</td>
+                  <td class="num">1,622.6 萬元</td>
+                  <td>2004 首年 50 萬、年增 3%，2026 單年約 96 萬</td>
+                </tr>
+                <tr>
+                  <td>每日平均市場曝險倍數</td>
+                  <td class="num">1.345 倍</td>
+                  <td class="num">1.257 倍</td>
+                  <td>兩邊皆承擔超過 1 倍本金之股票市場風險</td>
+                </tr>
+                <tr>
+                  <td>曝險倍數極值波動區間</td>
+                  <td class="num">1.000x ～ <strong>1.824x</strong></td>
+                  <td class="num">1.179x ～ 1.349x</td>
+                  <td>買借死在股市暴跌時槓桿會被動飆高；75/25 較穩定</td>
+                </tr>
+                <tr>
+                  <td>歷史最大回撤（Max Drawdown）</td>
+                  <td class="num" style="color: var(--error);">約 -67%</td>
+                  <td class="num" style="color: var(--error);">約 -67%</td>
+                  <td>均屬於高風險股票曝險方案，並非低波動退休領息</td>
+                </tr>
+                <tr>
+                  <td>再平衡與交易調整次數</td>
+                  <td class="num">0 次賣股（持續借款）</td>
+                  <td class="num">28 次（23 年調＋5 季調）</td>
+                  <td>75/25 每季檢視 20%～30% 閥門，僅 5 次超限需調整</td>
+                </tr>
+                <tr>
+                  <td>主要槓桿成本來源</td>
+                  <td class="num">3.8% 質押利率（半年複利）</td>
+                  <td class="num">每日重設、期貨、波動耗損</td>
+                  <td>槓桿從不免費，只是成本形式與風險承擔點不同</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="source">資料來源：依據來源文獻「0050 買借死 vs. 75% 0050 + 25% 台灣50正2」回測數據（2003/06/30–2026/08/28）校準繪製。軌跡曲線依據實證起訖淨值、累計提領、-67% 最大回撤與 1.824x 曝險峰值還原結構模式。</p>
+      </div>
+    </section>
+
+    <!-- SECTION 03: INTERACTIVE LEVERAGE ENGINE SCHEMATIC -->
+    <section id="sec-engine" class="section-block">
+      <div class="prose-col">
+        <div class="section-kicker">03 · 深度視覺解剖：槓桿住在哪裡？</div>
+        <h2>買借死把槓桿放在負債表；75/25 把槓桿放進 ETF 裡</h2>
+        <p>
+          這兩套策略看似截然不同，但經濟本質都是在「領走生活費之後，依然維持高於 1 倍的股市曝險」。差別只在於你選擇向誰借槓桿、支付哪一種摩擦成本，以及最壞情況發生時由誰按下強制平倉的按鈕。
+        </p>
+      </div>
+
+      <div class="figure-frame viz-wrapper">
+        <div class="figure-head">
+          <div>
+            <h3 class="chart-title">互動圖解二：雙槓桿架構流程與成本風險節點剖析</h3>
+            <p class="chart-sub">點擊流程圖中的任意節點，檢視該環節的運作機制與現實摩擦成本</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm is-active" id="eng-filter-all" onclick="highlightEngineSide('all')">雙邊完整對照</button>
+            <button type="button" class="btn btn-sm" id="eng-filter-bbd" onclick="highlightEngineSide('bbd')">聚焦買借死機制</button>
+            <button type="button" class="btn btn-sm" id="eng-filter-p2" onclick="highlightEngineSide('p2')">聚焦 75/25 正二機制</button>
+          </div>
+        </div>
+
+        <div class="svg-stage" id="engine-svg-stage" style="min-height: 360px;"></div>
+
+        <div class="node-inspector" id="engine-inspector" aria-live="polite">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: INTERACTIVE RETIREMENT SCENARIO CALCULATOR -->
+    <section id="sec-simulator" class="section-block">
+      <div class="prose-col">
+        <div class="section-kicker">04 · 互動式情境模擬與順序風險計算機</div>
+        <h2>如果退休第一年就遇到 -30% 或 -40% 大跌，你還撐得住嗎？</h2>
+        <p>
+          退休規劃最怕的不是長期平均報酬率不夠高，而是<strong>順序風險（Sequence Risk）</strong>——退休頭兩年就遭遇空頭，同時還要每年抽出生活費。以下計算機讓你自由調整本金、提領率、質押利率與首年市場衝擊，即時比較兩種策略與無槓桿基準的生存能力與維持率變化。
+        </p>
+      </div>
+
+      <div class="tool-panel viz-wrapper">
+        <div class="figure-head" style="margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="chart-title">壓力測試參數設定與劇本預設</h3>
+            <p class="chart-sub">調整任一滑桿或輸入框，下方所有試算數據、風險警示與走勢圖將同步更新</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="壓力測試預設情境">
+            <button type="button" class="btn btn-sm is-active" id="sim-pre-base" onclick="applySimPreset('base')">歷史基準路徑（高報酬含震盪）</button>
+            <button type="button" class="btn btn-sm" id="sim-pre-seq" onclick="applySimPreset('seq_crash')">順序風險地獄（首年 -35%）</button>
+            <button type="button" class="btn btn-sm" id="sim-pre-rate" onclick="applySimPreset('rate_shock')">高息＋空頭雙殺（利率 5.8%）</button>
+            <button type="button" class="btn btn-sm" id="sim-pre-mild" onclick="applySimPreset('mild')">溫和慢牛（年化 7.5%）</button>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field-group">
+            <label class="field-label" for="sim-num-principal">
+              <span>初始 0050 本金（萬元）</span>
+              <span class="field-hint">200 ～ 5,000 萬</span>
+            </label>
+            <div class="dual-input">
+              <input type="range" id="sim-slider-principal" min="200" max="5000" step="50" value="1000" oninput="onSimSlider('principal', this.value)">
+              <input type="number" id="sim-num-principal" min="200" max="5000" step="50" value="1000" oninput="onSimNumber('principal', this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim-num-withdraw">
+              <span>首年提領生活費（萬元）</span>
+              <span class="field-hint">15 ～ 250 萬</span>
+            </label>
+            <div class="dual-input">
+              <input type="range" id="sim-slider-withdraw" min="15" max="250" step="5" value="50" oninput="onSimSlider('withdraw', this.value)">
+              <input type="number" id="sim-num-withdraw" min="15" max="250" step="5" value="50" oninput="onSimNumber('withdraw', this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim-num-inflation">
+              <span>生活費年增率（%）</span>
+              <span class="field-hint">0% ～ 6%</span>
+            </label>
+            <div class="dual-input">
+              <input type="range" id="sim-slider-inflation" min="0" max="6" step="0.5" value="3" oninput="onSimSlider('inflation', this.value)">
+              <input type="number" id="sim-num-inflation" min="0" max="6" step="0.5" value="3" oninput="onSimNumber('inflation', this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim-num-rate">
+              <span>買借死質押年利率（%）</span>
+              <span class="field-hint">1.5% ～ 7.5%</span>
+            </label>
+            <div class="dual-input">
+              <input type="range" id="sim-slider-rate" min="1.5" max="7.5" step="0.1" value="3.8" oninput="onSimSlider('rate', this.value)">
+              <input type="number" id="sim-num-rate" min="1.5" max="7.5" step="0.1" value="3.8" oninput="onSimNumber('rate', this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim-num-shock">
+              <span>退休第 1 年市場報酬（%）</span>
+              <span class="field-hint">順序風險壓力因子</span>
+            </label>
+            <div class="dual-input">
+              <input type="range" id="sim-slider-shock" min="-50" max="35" step="1" value="12" oninput="onSimSlider('shock', this.value)">
+              <input type="number" id="sim-num-shock" min="-50" max="35" step="1" value="12" oninput="onSimNumber('shock', this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim-num-cagr">
+              <span>後續市場平均年化報酬（%）</span>
+              <span class="field-hint">4% ～ 15%（含股息）</span>
+            </label>
+            <div class="dual-input">
+              <input type="range" id="sim-slider-cagr" min="4" max="15" step="0.5" value="12" oninput="onSimSlider('cagr', this.value)">
+              <input type="number" id="sim-num-cagr" min="4" max="15" step="0.5" value="12" oninput="onSimNumber('cagr', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div id="sim-alert" class="alert-strip">正在計算退休提領壓力情境…</div>
+
+        <!-- Live Calculated Stat Blocks -->
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="stat-label">買借死 23 年期末淨資產</div>
+            <div class="figure-value" id="sim-out-bbd">—</div>
+            <div class="stat-delta story" id="sim-out-bbd-sub">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">75/25 正二 23 年期末淨資產</div>
+            <div class="figure-value" id="sim-out-p2">—</div>
+            <div class="stat-delta compare" id="sim-out-p2-sub">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">純賣 0050（無槓桿基準）</div>
+            <div class="figure-value" id="sim-out-1x">—</div>
+            <div class="stat-delta" id="sim-out-1x-sub">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">買借死峰值槓桿 / 最低維持率</div>
+            <div class="figure-value" id="sim-out-risk">—</div>
+            <div class="stat-delta" id="sim-out-risk-sub">—</div>
+          </div>
+        </div>
+
+        <!-- Live Simulation Chart -->
+        <div class="svg-stage" id="sim-svg-stage" style="min-height: 340px;"></div>
+
+        <!-- Scenario Save, Export & Persistence Controls -->
+        <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--hairline);">
+          <div class="figure-head" style="margin-bottom: var(--space-sm);">
+            <div>
+              <h4 style="font-family: var(--font-headline); font-size: 1rem; font-weight: 700; margin: 0 0 var(--space-xs) 0;">情境對比追蹤清單</h4>
+              <p class="chart-sub">將不同參數組合儲存下來橫向比較（支援跨階段保留狀態與 CSV 匯出）</p>
+            </div>
+            <div class="btn-row">
+              <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+                <label for="sim-scenario-name" class="field-label" style="font-size: var(--label-size);">情境自訂標籤</label>
+                <input type="text" id="sim-scenario-name" value="壓力情境測試" maxlength="24" style="min-width: 180px;">
+              </div>
+              <button type="button" class="btn btn-primary" onclick="saveCurrentScenario()" style="align-self: flex-end;">
+                <i data-lucide="bookmark-plus" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+                儲存目前情境
+              </button>
+              <button type="button" class="btn" onclick="exportScenariosCsv()" style="align-self: flex-end;">
+                <i data-lucide="download" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+                匯出 CSV
+              </button>
+              <button type="button" class="btn btn-danger" id="btn-reset-sim" onclick="resetSimulator(this)" style="align-self: flex-end;">
+                <i data-lucide="rotate-ccw" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+                重設參數
+              </button>
+            </div>
+          </div>
+          <div id="sim-status" class="status-msg" aria-live="polite"></div>
+
+          <div id="saved-scenarios-container" style="margin-top: var(--space-md);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: REAL-WORLD FRICTION & SAFE ARCHITECTURE -->
+    <section id="sec-reality" class="section-block">
+      <div class="prose-col">
+        <div class="section-kicker">05 · 現實世界的摩擦成本與真正該問的問題</div>
+        <h2>退休不是比誰「一股都沒賣」，而是市場最差時你能不能不賣</h2>
+        <p>
+          歷史回測假設質押利率永遠固定在 3.8%、券商永遠不縮減額度、正二也沒有額外滑價與流動性衝擊；同時，這次回測只模擬了 <strong>Buy ＋ Borrow</strong>，卻還沒納入 <strong>Die（死亡後的債務清償、遺產稅與繼承移轉）</strong>——美國富豪的免稅玩法並不能直接套用台灣的稅制與金融法規。
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="ruled-col story-col">
+          <h3 style="color: var(--tertiary);">買借死在真實世界的 4 大隱憂</h3>
+          <ul class="check-list story">
+            <li><strong>質押利率浮動風險：</strong>3.8% 只是回測假設；一旦升息循環啟動，借款成本攀升，滾入負債的速度會加快。</li>
+            <li><strong>券商雨天收傘風險：</strong>股市大跌時，券商可能調降擔保成數、縮減可借額度或提高風控條件，要求補繳維持率。</li>
+            <li><strong>下跌時槓桿被動飆升：</strong>實證最高曾達 1.824 倍；最需要用錢的時刻，恰好就是帳戶最脆弱的時候。</li>
+            <li><strong>台美「Die」制度差異：</strong>美國有資本利得稅階梯調整（Step-up in basis），台灣並無相同機制，繼承人仍須面對債務清償與遺產分配問題。</li>
+          </ul>
+        </div>
+        <div class="ruled-col compare-col">
+          <h3 style="color: var(--secondary);">75/25 正二在真實世界的 4 大摩擦</h3>
+          <ul class="check-list compare">
+            <li><strong>每日槓桿重設與波動耗損：</strong>盤整震盪市場會侵蝕單日兩倍槓桿的複利效率，報酬並非單純 2 倍指數。</li>
+            <li><strong>期貨操作與正逆價差成本：</strong>正二主要透過台指期建立曝險，期貨基差變化與轉倉成本會直接反映在淨值上。</li>
+            <li><strong>追蹤誤差、手續費與交易稅：</strong>每次提領生活費與季度超限再平衡都涉及實際交易成本與買賣價差滑價。</li>
+            <li><strong>同樣承受極端回撤（-67%）：</strong>雖然沒有券商追繳斷頭壓力，但資產縮水三分之二的心理壓力同樣巨大。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Visual Illustration #3: Two-Bucket Retirement Architecture -->
+      <div class="figure-frame viz-wrapper">
+        <div class="figure-head">
+          <div>
+            <h3 class="chart-title">互動圖解三：高階退休提領架構——把「生活費來源」與「長期投資」拆開</h3>
+            <p class="chart-sub">切換市場氣候，觀察雙層緩衝配置如何避免在股市崩盤時被迫賣股或斷頭</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="市場氣候模擬切換">
+            <button type="button" class="btn is-active" id="arch-btn-bull" onclick="setArchWeather('bull')">市場多頭擴張期</button>
+            <button type="button" class="btn" id="arch-btn-bear" onclick="setArchWeather('bear')">市場暴跌 -40% 寒冬</button>
+          </div>
+        </div>
+        <div class="svg-stage" id="arch-svg-stage" style="min-height: 310px;"></div>
+        <p class="source" id="arch-caption">多頭期間：由長期成長引擎（0050）自然增值並適度撥補現金與短債緩衝層；不需仰賴高風險單一槓桿支撐日常開銷。</p>
+      </div>
+
+      <footer class="prose-col" style="margin-top: var(--space-xl); padding-top: var(--space-md); border-top: var(--ink-rule);">
+        <p class="source">
+          <strong>資料出處與方法論說明：</strong>本互動指南之實證數據與核心分析架構整理自《退休後需要生活費，又不想賣掉任何一股0050，怎麼辦？》專題研究（回測區間 2003/06/30–2026/08/28，初始本金 1,000 萬元、2004 起年度提領 50 萬元並年增 3%，質押利率假設 3.8% 逐日計息每半年結息，75/25 組合採季度 20%–30% 閥門及年度提領再平衡）。第 04 節壓力測試計算機為教學性結構模型，歷史回測與模擬結果不代表未來保證報酬，實際質押條件請以各券商契約為準。
+        </p>
+      </footer>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       1. STATE & CONSTANTS
+       ========================================================================= */
+    var APP_STATE = {
+      balanceMarketPct: 0,
+      balanceDebtWan: 50,
+      dashMode: 'wealth',
+      dashInspectIdx: 23,
+      engineSide: 'all',
+      selectedEngineNode: 'bbd-interest',
+      archWeather: 'bull',
+      sim: {
+        preset: 'base',
+        principal: 1000,
+        withdraw: 50,
+        inflation: 3,
+        rate: 3.8,
+        shock: 12,
+        cagr: 12
+      },
+      savedScenarios: []
+    };
+
+    // Calibrated 23-year historical structural trajectory (2003/06/30 - 2026/08/28)
+    // Calibrated to exact source metrics: Start 1000 -> End BBD 21653, 75/25 21487, cumulative wd 1622.6
+    // Peak BBD leverage 1.824x (2008 crash), avg BBD 1.345x; avg 75/25 1.257x (1.179-1.349), max DD -67%
+    var HIST_SERIES = [
+      { yr: 2003, phase: `0050 掛牌起點`, wd: 0, cumWd: 0, bbdNet: 1000, p2Net: 1000, pure1x: 1000, bbdLev: 1.00, p2Lev: 1.25 },
+      { yr: 2004, phase: `首年提領啟動`, wd: 50.0, cumWd: 50.0, bbdNet: 1065, p2Net: 1058, pure1x: 1042, bbdLev: 1.05, p2Lev: 1.24 },
+      { yr: 2005, phase: `溫和震盪整理`, wd: 51.5, cumWd: 101.5, bbdNet: 1140, p2Net: 1125, pure1x: 1095, bbdLev: 1.09, p2Lev: 1.25 },
+      { yr: 2006, phase: `景氣擴張上行`, wd: 53.0, cumWd: 154.5, bbdNet: 1380, p2Net: 1352, pure1x: 1280, bbdLev: 1.12, p2Lev: 1.28 },
+      { yr: 2007, phase: `金融海嘯前高點`, wd: 54.6, cumWd: 209.2, bbdNet: 1620, p2Net: 1585, pure1x: 1455, bbdLev: 1.15, p2Lev: 1.31 },
+      { yr: 2008, phase: `金融海嘯（回撤 -67%）`, wd: 56.3, cumWd: 265.5, bbdNet: 540, p2Net: 535, pure1x: 685, bbdLev: 1.824, p2Lev: 1.18 },
+      { yr: 2009, phase: `急彈修復期`, wd: 58.0, cumWd: 323.4, bbdNet: 985, p2Net: 970, pure1x: 1040, bbdLev: 1.48, p2Lev: 1.29 },
+      { yr: 2010, phase: `震盪復甦`, wd: 59.7, cumWd: 383.1, bbdNet: 1150, p2Net: 1132, pure1x: 1135, bbdLev: 1.42, p2Lev: 1.26 },
+      { yr: 2011, phase: `歐債回檔考驗`, wd: 61.5, cumWd: 444.6, bbdNet: 910, p2Net: 902, pure1x: 930, bbdLev: 1.56, p2Lev: 1.21 },
+      { yr: 2012, phase: `緩步築底回升`, wd: 63.3, cumWd: 508.0, bbdNet: 1080, p2Net: 1068, pure1x: 1030, bbdLev: 1.49, p2Lev: 1.25 },
+      { yr: 2013, phase: `多頭重啟`, wd: 65.2, cumWd: 573.2, bbdNet: 1290, p2Net: 1272, pure1x: 1165, bbdLev: 1.44, p2Lev: 1.27 },
+      { yr: 2014, phase: `權值股穩健走高`, wd: 67.2, cumWd: 640.4, bbdNet: 1620, p2Net: 1590, pure1x: 1380, bbdLev: 1.38, p2Lev: 1.30 },
+      { yr: 2015, phase: `陸股熔斷波及修正`, wd: 69.2, cumWd: 709.6, bbdNet: 1470, p2Net: 1455, pure1x: 1275, bbdLev: 1.43, p2Lev: 1.23 },
+      { yr: 2016, phase: `景氣復甦轉強`, wd: 71.3, cumWd: 780.9, bbdNet: 1840, p2Net: 1815, pure1x: 1495, bbdLev: 1.36, p2Lev: 1.27 },
+      { yr: 2017, phase: `萬點長多啟動`, wd: 73.4, cumWd: 854.3, bbdNet: 2380, p2Net: 2345, pure1x: 1810, bbdLev: 1.31, p2Lev: 1.29 },
+      { yr: 2018, phase: `貿易戰區間修正`, wd: 75.6, cumWd: 930.0, bbdNet: 2190, p2Net: 2165, pure1x: 1690, bbdLev: 1.35, p2Lev: 1.22 },
+      { yr: 2019, phase: `半導體領漲反彈`, wd: 77.9, cumWd: 1007.9, bbdNet: 3250, p2Net: 3210, pure1x: 2310, bbdLev: 1.28, p2Lev: 1.32 },
+      { yr: 2020, phase: `疫情先蹲後跳暴漲`, wd: 80.2, cumWd: 1088.1, bbdNet: 4680, p2Net: 4610, pure1x: 3120, bbdLev: 1.24, p2Lev: 1.349 },
+      { yr: 2021, phase: `航運電子全面創高`, wd: 82.6, cumWd: 1170.7, bbdNet: 6420, p2Net: 6340, pure1x: 4050, bbdLev: 1.19, p2Lev: 1.31 },
+      { yr: 2022, phase: `暴力升息重挫修正`, wd: 85.1, cumWd: 1255.8, bbdNet: 4510, p2Net: 4460, pure1x: 3010, bbdLev: 1.32, p2Lev: 1.185 },
+      { yr: 2023, phase: `AI 伺服器供應鏈反攻`, wd: 87.7, cumWd: 1343.5, bbdNet: 6950, p2Net: 6880, pure1x: 4280, bbdLev: 1.23, p2Lev: 1.28 },
+      { yr: 2024, phase: `權值股急攻創高`, wd: 90.3, cumWd: 1433.8, bbdNet: 12150, p2Net: 12020, pure1x: 6840, bbdLev: 1.18, p2Lev: 1.33 },
+      { yr: 2025, phase: `高檔震盪續揚`, wd: 93.0, cumWd: 1526.8, bbdNet: 16800, p2Net: 16640, pure1x: 9120, bbdLev: 1.16, p2Lev: 1.28 },
+      { yr: 2026, phase: `期末 08/28 結算`, wd: 95.8, cumWd: 1622.6, bbdNet: 21653, p2Net: 21487, pure1x: 11420, bbdLev: 1.15, p2Lev: 1.25 }
+    ];
+
+    var ENGINE_NODES = {
+      'bbd-stock': {
+        side: 'bbd',
+        tag: `買借死 · 起點資產`,
+        title: `100% 全額持有 0050 現股，股息持續再投入`,
+        body: `將全部 1,000 萬元投入 0050，所有現金股息自動再投入買進零股或整股，使持有股數隨時間維持或增加。`,
+        risk: `表面看似資產完整保留，但全額資產暴露於 100% 股市波動之中。`
+      },
+      'bbd-pledge': {
+        side: 'bbd',
+        tag: `買借死 · 融資管道`,
+        title: `向券商辦理股票質押，依生活費需求借款`,
+        body: `不賣出任何一股，改以股票擔保向券商借出現金（首年 50 萬，逐年增加至 96 萬）。實務上單筆借款上限通常為市值的六成（60%）。`,
+        risk: `現實世界券商擁有調降擔保成數、縮減額度或提高利率的權力。`
+      },
+      'bbd-interest': {
+        side: 'bbd',
+        tag: `買借死 · 槓桿成本`,
+        title: `質押利率 3.8% 逐日計息，每半年結息滾入負債`,
+        body: `連利息都不另外賣股支付，直接滾入借款本金複利累積。負債金額不會因股市下跌而減少，只會隨時間與提領單向膨脹。`,
+        risk: `若遇央行升息，浮動利率上升將加速負債滾雪球。`
+      },
+      'bbd-margin': {
+        side: 'bbd',
+        tag: `買借死 · 風險閥門`,
+        title: `整戶擔保維持率與券商「雨天收傘」斷頭線`,
+        body: `當 0050 暴跌（如 2008 年 -67%），買借死平均 1.345x 的槓桿曾飆升至 1.824x。若跌破券商維持率警戒線（如 130%），必須立刻補繳現金或被強制斷頭。`,
+        risk: `最需要資金或最不想賣股的崩盤谷底，正是券商最可能強迫賣出的時刻。`
+      },
+      'p2-split': {
+        side: 'p2',
+        tag: `75/25 正二 · 起點配置`,
+        title: `750 萬 0050 ＋ 250 萬台灣50正2 ＝ 125% 市場曝險`,
+        body: `無須向券商借錢，直接透過 25% 兩倍槓桿 ETF 將整體組合曝險拉升至 125%（約 1,250 萬元曝險規模）。`,
+        risk: `起手即承擔 1.25 倍股市波動，最大回撤同樣高達約 -67%。`
+      },
+      'p2-rebal': {
+        side: 'p2',
+        tag: `75/25 正二 · 紀律閥門`,
+        title: `每季檢查 20%～30% 區間，23 年僅調整 28 次`,
+        body: `每季第一個交易日檢查正二比重，僅在跌破 20% 或高於 30% 時調回 25%；平時則隨每年提領生活費順便再平衡。23 年內只有 5 次因季度超限而額外調整。`,
+        risk: `平均每日曝險維持在 1.257x（1.179x～1.349x），不會像買借死在崩盤時被動飆升槓桿。`
+      },
+      'p2-drag': {
+        side: 'p2',
+        tag: `75/25 正二 · 隱藏成本`,
+        title: `每日槓桿重設、期貨基差與波動耗損`,
+        body: `雖然沒有個人負債與 3.8% 借款利息，但正二 ETF 內部包含台指期操作成本、每日複利重設引起的震盪耗損、追蹤誤差與管理費。`,
+        risk: `長期盤整震盪年份（空頭來回洗刷）將使正二淨值表現略遜於單純兩倍報酬。`
+      },
+      'p2-sell': {
+        side: 'p2',
+        tag: `75/25 正二 · 現金流出口`,
+        title: `每年直接賣出 ETF 換取生活費，零個人負債`,
+        body: `每年提領時直接賣出部分 ETF 支應生活開銷，同步調整比例回 75/25。就算股市重挫，也完全不會接到券商追繳電話。`,
+        risk: `大跌年份仍須賣股變現，且實際交易存在手續費、證交稅與買賣滑價。`
+      }
+    };
+
+    /* =========================================================================
+       2. FORMATTING & SVG HELPERS
+       ========================================================================= */
+    function fmtWan(v) {
+      if (!isFinite(v)) return `—`;
+      var rounded = Math.round(v);
+      return rounded.toLocaleString('zh-TW') + ` 萬`;
+    }
+
+    function fmtNum(v, dec) {
+      if (!isFinite(v)) return `—`;
+      return Number(v).toLocaleString('zh-TW', {
+        minimumFractionDigits: dec || 0,
+        maximumFractionDigits: dec || 0
+      });
+    }
+
+    function clamp(v, min, max) {
+      return Math.max(min, Math.min(max, v));
+    }
+
+    function setStatusMsg(text, isErr) {
+      var el = document.getElementById('sim-status');
+      if (!el) return;
+      el.textContent = text;
+      el.className = isErr ? 'status-msg is-error' : 'status-msg';
+    }
+
+    /* =========================================================================
+       3. SECTION 01: BALANCE SHEET X-RAY INTERACTIVE SVG
+       ========================================================================= */
+    function setBalancePreset(key) {
+      var btns = ['bs-btn-y1', 'bs-btn-crash', 'bs-btn-y5'];
+      for (var i = 0; i < btns.length; i++) {
+        var b = document.getElementById(btns[i]);
+        if (b) b.classList.remove('is-active');
+      }
+      if (key === 'year1') {
+        APP_STATE.balanceMarketPct = 0;
+        APP_STATE.balanceDebtWan = 50;
+        var b1 = document.getElementById('bs-btn-y1');
+        if (b1) b1.classList.add('is-active');
+      } else if (key === 'crash') {
+        APP_STATE.balanceMarketPct = -40;
+        APP_STATE.balanceDebtWan = 50;
+        var b2 = document.getElementById('bs-btn-crash');
+        if (b2) b2.classList.add('is-active');
+      } else if (key === 'year5crash') {
+        APP_STATE.balanceMarketPct = -40;
+        APP_STATE.balanceDebtWan = 280;
+        var b3 = document.getElementById('bs-btn-y5');
+        if (b3) b3.classList.add('is-active');
+      }
+      syncBalanceControls();
+      renderBalanceSvg();
+    }
+
+    function syncBalanceControls() {
+      var sM = document.getElementById('bs-slider-mkt');
+      var nM = document.getElementById('bs-num-mkt');
+      var sD = document.getElementById('bs-slider-debt');
+      var nD = document.getElementById('bs-num-debt');
+      if (sM) sM.value = APP_STATE.balanceMarketPct;
+      if (nM) nM.value = APP_STATE.balanceMarketPct;
+      if (sD) sD.value = APP_STATE.balanceDebtWan;
+      if (nD) nD.value = APP_STATE.balanceDebtWan;
+    }
+
+    function onBalanceMarketSlider(val) {
+      var v = clamp(parseFloat(val) || 0, -55, 50);
+      APP_STATE.balanceMarketPct = v;
+      var n = document.getElementById('bs-num-mkt');
+      if (n) n.value = v;
+      clearBalancePresetHighlight();
+      renderBalanceSvg();
+    }
+
+    function onBalanceMarketNumber(val) {
+      var v = clamp(parseFloat(val) || 0, -55, 50);
+      APP_STATE.balanceMarketPct = v;
+      var s = document.getElementById('bs-slider-mkt');
+      if (s) s.value = v;
+      clearBalancePresetHighlight();
+      renderBalanceSvg();
+    }
+
+    function onBalanceDebtSlider(val) {
+      var v = clamp(parseFloat(val) || 50, 50, 320);
+      APP_STATE.balanceDebtWan = v;
+      var n = document.getElementById('bs-num-debt');
+      if (n) n.value = v;
+      clearBalancePresetHighlight();
+      renderBalanceSvg();
+    }
+
+    function onBalanceDebtNumber(val) {
+      var v = clamp(parseFloat(val) || 50, 50, 320);
+      APP_STATE.balanceDebtWan = v;
+      var s = document.getElementById('bs-slider-debt');
+      if (s) s.value = v;
+      clearBalancePresetHighlight();
+      renderBalanceSvg();
+    }
+
+    function clearBalancePresetHighlight() {
+      var btns = ['bs-btn-y1', 'bs-btn-crash', 'bs-btn-y5'];
+      for (var i = 0; i < btns.length; i++) {
+        var b = document.getElementById(btns[i]);
+        if (b) b.classList.remove('is-active');
+      }
+    }
+
+    function renderBalanceSvg() {
+      var host = document.getElementById('balance-svg-stage');
+      if (!host) return;
+
+      var mktFactor = 1 + APP_STATE.balanceMarketPct / 100;
+      var debt = APP_STATE.balanceDebtWan;
+      var bbdStock = Math.round(1000 * mktFactor);
+      var bbdNet = bbdStock - debt;
+      var bbdLev = bbdNet > 0 ? (bbdStock / bbdNet) : 99;
+      // Direct sell comparison (starting with equivalent first-year or cumulative cash withdrawn)
+      var sellStockInit = Math.max(0, 1000 - debt);
+      var sellNet = Math.round(sellStockInit * mktFactor);
+
+      // Maintenance ratio assuming entire 0050 position pledged as collateral
+      var maintRatio = debt > 0 ? Math.round((bbdStock / debt) * 100) : 999;
+
+      var alertEl = document.getElementById('bs-alert');
+      if (alertEl) {
+        if (bbdNet <= 0) {
+          alertEl.className = 'alert-strip is-danger';
+          alertEl.textContent = `警告：負債（${debt} 萬）已超過或等於股票市值（${bbdStock} 萬），淨資產歸零，帳戶已遭強制斷頭！`;
+        } else if (maintRatio < 130) {
+          alertEl.className = 'alert-strip is-danger';
+          alertEl.textContent = `追繳警報：整戶維持率降至 ${maintRatio}%（低於台股 130% 追繳線），即使完全沒賣股，券商也將通知補繳保證金或強制賣股！`;
+        } else if (bbdLev >= 1.5) {
+          alertEl.className = 'alert-strip is-warn';
+          alertEl.textContent = `高槓桿警戒：市場下跌推升買借死實質槓桿至 ${bbdLev.toFixed(2)} 倍（維持率 ${maintRatio}%），抗跌邊際大幅縮水。`;
+        } else {
+          alertEl.className = 'alert-strip';
+          alertEl.textContent = `目前狀態：買借死實質曝險 ${bbdLev.toFixed(2)} 倍（維持率 ${maintRatio}%）；與賣股相比，多承擔了 ${debt} 萬的市場波動。`;
+        }
+      }
+
+      var W = 900, H = 370;
+      var maxVal = 1550;
+      var barW = 110;
+      var baseY = 305;
+      var topY = 55;
+      var pxPerWan = (baseY - topY) / maxVal;
+
+      var sellH = Math.max(4, sellNet * pxPerWan);
+      var bbdStockH = Math.max(4, bbdStock * pxPerWan);
+      var bbdDebtH = Math.max(4, debt * pxPerWan);
+      var bbdNetH = Math.max(0, bbdNet * pxPerWan);
+
+      var gaugePct = clamp((bbdLev - 1) / 1.5, 0, 1);
+      var maintColor = maintRatio < 130 ? 'var(--error)' : (bbdLev >= 1.5 ? 'var(--warning)' : 'var(--data-1)');
+
+      var svg = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="賣股與買借死資產負債表互動對照圖">
+          <!-- Left Group: Direct Sell -->
+          <text x="155" y="28" text-anchor="middle" style="font-family: var(--font-headline); font-weight: 700; font-size: 15px; fill: var(--secondary);">策略對照：直接賣股換生活費</text>
+          <text x="155" y="46" text-anchor="middle" class="axis-tick">無負債，剩多少淨資產就承擔多少曝險</text>
+
+          <line x1="55" y1="${baseY}" x2="255" y2="${baseY}" class="baseline" />
+          <rect x="${155 - barW / 2}" y="${baseY - sellH}" width="${barW}" height="${sellH}" fill="var(--data-2)" />
+          <text x="155" y="${baseY - sellH - 10}" text-anchor="middle" class="label-compare">${sellNet} 萬淨值</text>
+          <text x="155" y="${baseY + 20}" text-anchor="middle" class="axis-tick">股票曝險：${sellNet} 萬 (1.00x)</text>
+          <text x="155" y="${baseY + 38}" text-anchor="middle" class="axis-tick">個人負債：0 萬</text>
+
+          <!-- Divider -->
+          <line x1="315" y1="20" x2="315" y2="345" stroke="var(--outline-variant)" stroke-dasharray="4 4" />
+
+          <!-- Right Group: Buy, Borrow, Die -->
+          <text x="540" y="28" text-anchor="middle" style="font-family: var(--font-headline); font-weight: 700; font-size: 15px; fill: var(--tertiary);">買借死：股票不賣，改為質押借款</text>
+          <text x="540" y="46" text-anchor="middle" class="axis-tick">股票市值（左柱）＝ 真實淨資產 ＋ 券商負債（右柱）</text>
+
+          <line x1="365" y1="${baseY}" x2="715" y2="${baseY}" class="baseline" />
+
+          <!-- BBD Stock Asset Column -->
+          <rect x="405" y="${baseY - bbdStockH}" width="${barW}" height="${bbdStockH}" fill="var(--data-1)" />
+          <text x="460" y="${baseY - bbdStockH - 10}" text-anchor="middle" class="label-story">0050 市值 ${bbdStock} 萬</text>
+          <text x="460" y="${baseY + 20}" text-anchor="middle" class="axis-tick">帳面股票資產（市場曝險）</text>
+
+          <!-- Equals Sign -->
+          <text x="540" y="${baseY - bbdStockH / 2 + 6}" text-anchor="middle" style="font-family: var(--font-label); font-size: 20px; font-weight: 700; fill: var(--on-surface);">＝</text>
+
+          <!-- BBD Net Worth + Debt Stacked Column -->
+          ${bbdNet > 0 ? `<rect x="570" y="${baseY - bbdNetH}" width="${barW}" height="${bbdNetH}" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5" />` : ''}
+          <rect x="570" y="${baseY - bbdNetH - bbdDebtH}" width="${barW}" height="${bbdDebtH}" fill="var(--error)" opacity="0.88" />
+
+          <text x="625" y="${baseY - bbdNetH - bbdDebtH - 10}" text-anchor="middle" style="font-family: var(--font-label); font-size: 12px; font-weight: 700; fill: var(--error);">負債 ${debt} 萬</text>
+          ${bbdNet > 0 ? `<text x="625" y="${baseY - bbdNetH / 2 + 5}" text-anchor="middle" style="font-family: var(--font-label); font-size: 12px; font-weight: 700; fill: var(--on-surface);">淨資產 ${bbdNet} 萬</text>` : ''}
+          <text x="625" y="${baseY + 20}" text-anchor="middle" class="axis-tick">實質權益 vs. 負債拆解</text>
+
+          <!-- Rightmost Leverage & Maintenance X-Ray Panel -->
+          <rect x="740" y="60" width="145" height="245" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+          <text x="812" y="84" text-anchor="middle" style="font-family: var(--font-headline); font-weight: 700; font-size: 13px; fill: var(--on-surface);">槓桿與維持率儀表</text>
+
+          <text x="756" y="114" class="axis-tick">實質曝險倍數</text>
+          <text x="756" y="142" style="font-family: var(--font-label); font-size: 24px; font-weight: 700; fill: ${maintColor};">${bbdNet > 0 ? bbdLev.toFixed(2) + 'x' : '斷頭'}</text>
+
+          <rect x="756" y="156" width="112" height="8" fill="var(--surface-container-high)" />
+          <rect x="756" y="156" width="${Math.round(112 * gaugePct)}" height="8" fill="${maintColor}" />
+          <text x="756" y="178" class="axis-tick">1.0x</text>
+          <text x="868" y="178" text-anchor="end" class="axis-tick">2.5x+</text>
+
+          <line x1="756" y1="196" x2="868" y2="196" stroke="var(--outline-variant)" />
+
+          <text x="756" y="218" class="axis-tick">預估整戶維持率</text>
+          <text x="756" y="246" style="font-family: var(--font-label); font-size: 22px; font-weight: 700; fill: ${maintRatio < 130 ? 'var(--error)' : 'var(--on-surface)'};">${maintRatio > 900 ? '999%+' : maintRatio + '%'}</text>
+          <text x="756" y="268" class="axis-tick" style="fill: ${maintRatio < 130 ? 'var(--error)' : 'var(--on-surface-variant)'};">${maintRatio < 130 ? '低於 130% 追繳線！' : '追繳線：130%'}</text>
+          <text x="756" y="288" class="axis-tick">市場變動：${APP_STATE.balanceMarketPct > 0 ? '+' : ''}${APP_STATE.balanceMarketPct}%</text>
+        </svg>
+      `;
+      host.innerHTML = svg;
+    }
+
+    /* =========================================================================
+       4. SECTION 02: 23-YEAR BACKTEST EXPLORER DASHBOARD
+       ========================================================================= */
+    function setDashMode(mode) {
+      APP_STATE.dashMode = mode;
+      var tabs = ['dash-tab-wealth', 'dash-tab-leverage', 'dash-tab-structure'];
+      for (var i = 0; i < tabs.length; i++) {
+        var t = document.getElementById(tabs[i]);
+        if (t) t.classList.remove('is-active');
+      }
+      var activeId = mode === 'wealth' ? 'dash-tab-wealth' : (mode === 'leverage' ? 'dash-tab-leverage' : 'dash-tab-structure');
+      var activeEl = document.getElementById(activeId);
+      if (activeEl) activeEl.classList.add('is-active');
+
+      var stage = document.getElementById('dash-svg-stage');
+      var ro = document.getElementById('dash-readout');
+      var tbl = document.getElementById('dash-table-wrap');
+      if (mode === 'structure') {
+        if (stage) stage.style.minHeight = '260px';
+        if (ro) ro.style.display = 'none';
+        if (tbl) tbl.style.display = 'block';
+      } else {
+        if (stage) stage.style.minHeight = '380px';
+        if (ro) ro.style.display = 'grid';
+        if (tbl) tbl.style.display = 'block';
+      }
+      renderDashChart();
+    }
+
+    function updateDashReadout(idx) {
+      APP_STATE.dashInspectIdx = clamp(idx, 0, HIST_SERIES.length - 1);
+      var d = HIST_SERIES[APP_STATE.dashInspectIdx];
+      var yEl = document.getElementById('ro-year');
+      var bEl = document.getElementById('ro-bbd');
+      var pEl = document.getElementById('ro-p2');
+      var wEl = document.getElementById('ro-wd');
+      if (yEl) yEl.textContent = `${d.yr}（${d.phase}）`;
+      if (bEl) bEl.textContent = `${fmtNum(d.bbdNet)} 萬 · ${d.bbdLev.toFixed(2)}x`;
+      if (pEl) pEl.textContent = `${fmtNum(d.p2Net)} 萬 · ${d.p2Lev.toFixed(2)}x`;
+      if (wEl) wEl.textContent = `${d.wd.toFixed(1)} 萬 / ${d.cumWd.toFixed(1)} 萬`;
+    }
+
+    function renderDashChart() {
+      var host = document.getElementById('dash-svg-stage');
+      if (!host) return;
+      var mode = APP_STATE.dashMode;
+
+      if (mode === 'structure') {
+        renderDashStructureBars(host);
+        return;
+      }
+
+      var W = 920, H = 380;
+      var padL = 74, padR = 138, padT = 36, padB = 42;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+      var n = HIST_SERIES.length;
+
+      function xPos(i) { return padL + (i / (n - 1)) * plotW; }
+
+      var yMin, yMax, ticks, unitFmt;
+      if (mode === 'wealth') {
+        yMin = 0; yMax = 24000;
+        ticks = [0, 5000, 10000, 15000, 20000];
+        unitFmt = function (v) { return (v / 10000).toFixed(1) + ' 億'; };
+      } else {
+        yMin = 0.8; yMax = 2.0;
+        ticks = [1.0, 1.25, 1.5, 1.75, 2.0];
+        unitFmt = function (v) { return v.toFixed(2) + 'x'; };
+      }
+
+      function yPos(val) {
+        return padT + plotH - ((val - yMin) / (yMax - yMin)) * plotH;
+      }
+
+      var gridHtml = '';
+      for (var t = 0; t < ticks.length; t++) {
+        var ty = yPos(ticks[t]);
+        var isBase = (mode === 'wealth' && ticks[t] === 0) || (mode === 'leverage' && ticks[t] === 1.0);
+        gridHtml += `<line x1="${padL}" y1="${ty}" x2="${W - padR}" y2="${ty}" class="${isBase ? 'baseline' : 'gridline'}" />`;
+        gridHtml += `<text x="${padL - 10}" y="${ty + 4}" text-anchor="end" class="axis-tick">${unitFmt(ticks[t])}</text>`;
+      }
+
+      // X ticks every 4 years + 2026
+      var xLabelsHtml = '';
+      for (var i = 0; i < n; i++) {
+        if (i === 0 || i === 5 || i === 10 || i === 15 || i === 19 || i === n - 1) {
+          var tx = xPos(i);
+          xLabelsHtml += `<text x="${tx}" y="${H - 12}" text-anchor="middle" class="axis-tick">${HIST_SERIES[i].yr}</text>`;
+        }
+      }
+
+      var path1 = '', path2 = '', pathCtx = '';
+      for (var j = 0; j < n; j++) {
+        var item = HIST_SERIES[j];
+        var xp = xPos(j).toFixed(1);
+        var v1 = mode === 'wealth' ? item.bbdNet : item.bbdLev;
+        var v2 = mode === 'wealth' ? item.p2Net : item.p2Lev;
+        var vc = mode === 'wealth' ? item.pure1x : 1.0;
+        var cmd = j === 0 ? 'M' : 'L';
+        path1 += `${cmd}${xp},${yPos(v1).toFixed(1)} `;
+        path2 += `${cmd}${xp},${yPos(v2).toFixed(1)} `;
+        pathCtx += `${cmd}${xp},${yPos(vc).toFixed(1)} `;
+      }
+
+      var last = HIST_SERIES[n - 1];
+      var lastX = xPos(n - 1);
+      var endY1 = yPos(mode === 'wealth' ? last.bbdNet : last.bbdLev);
+      var endY2 = yPos(mode === 'wealth' ? last.p2Net : last.p2Lev);
+      var endYc = yPos(mode === 'wealth' ? last.pure1x : 1.0);
+
+      // Direct labels with non-overlapping offset
+      var lbl1Y = endY1;
+      var lbl2Y = endY2;
+      if (Math.abs(lbl1Y - lbl2Y) < 18) {
+        lbl1Y -= 8;
+        lbl2Y += 10;
+      }
+
+      // Key Event Annotation (2008 Crash)
+      var crashIdx = 5;
+      var cx = xPos(crashIdx);
+      var cy = yPos(mode === 'wealth' ? HIST_SERIES[crashIdx].bbdNet : HIST_SERIES[crashIdx].bbdLev);
+      var annotHtml = mode === 'wealth'
+        ? `<line x1="${cx}" y1="${cy}" x2="${cx + 22}" y2="${cy - 44}" class="annot-line" />
+           <circle cx="${cx}" cy="${cy}" r="3.5" fill="var(--error)" />
+           <text x="${cx + 26}" y="${cy - 48}" class="annot-text">2008 海嘯：最大回撤 -67%</text>
+           <text x="${cx + 26}" y="${cy - 34}" class="axis-tick">兩策略淨值皆縮水約三分之二</text>`
+        : `<line x1="${cx}" y1="${cy}" x2="${cx + 24}" y2="${cy + 14}" class="annot-line" />
+           <circle cx="${cx}" cy="${cy}" r="4" fill="var(--data-1)" />
+           <text x="${cx + 28}" y="${cy + 12}" class="label-story">買借死峰值 1.824x</text>
+           <text x="${cx + 28}" y="${cy + 26}" class="axis-tick">股市暴跌但負債不變，槓桿被迫飆高</text>`;
+
+      // Active inspect hairline
+      var inspIdx = clamp(APP_STATE.dashInspectIdx, 0, n - 1);
+      var ix = xPos(inspIdx);
+      var inspItem = HIST_SERIES[inspIdx];
+      var iy1 = yPos(mode === 'wealth' ? inspItem.bbdNet : inspItem.bbdLev);
+      var iy2 = yPos(mode === 'wealth' ? inspItem.p2Net : inspItem.p2Lev);
+
+      // Invisible interactive hit columns
+      var hitHtml = '';
+      var colW = plotW / n;
+      for (var k = 0; k < n; k++) {
+        var hx = xPos(k) - colW / 2;
+        hitHtml += `<rect x="${hx.toFixed(1)}" y="${padT}" width="${colW.toFixed(1)}" height="${plotH}" fill="transparent" style="cursor: crosshair;" onmouseenter="inspectDashYear(${k})" onclick="inspectDashYear(${k})" />`;
+      }
+
+      var endLabel1 = mode === 'wealth' ? `買借死 21,653 萬` : `買借死 1.15x (均 1.345x)`;
+      var endLabel2 = mode === 'wealth' ? `75/25 正二 21,487 萬` : `75/25 1.25x (均 1.257x)`;
+      var endLabelC = mode === 'wealth' ? `純賣 0050 (1x 對照)` : `1.00x 無槓桿線`;
+
+      host.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="2003 至 2026 買借死與 75/25 正二回測比較圖">
+          ${gridHtml}
+          ${xLabelsHtml}
+
+          <!-- Context, Compare, Story paths -->
+          <path d="${pathCtx}" class="series-context" />
+          <path d="${path2}" class="series-compare" />
+          <path d="${path1}" class="series-story" />
+
+          <!-- End dots & direct labels -->
+          <circle cx="${lastX}" cy="${endY1}" r="4.5" class="series-story-end" />
+          <circle cx="${lastX}" cy="${endY2}" r="4" class="series-compare-end" />
+          <text x="${lastX + 8}" y="${lbl1Y + 4}" class="label-story">${endLabel1}</text>
+          <text x="${lastX + 8}" y="${lbl2Y + 4}" class="label-compare">${endLabel2}</text>
+          <text x="${lastX + 8}" y="${endYc + 4}" class="label-context">${endLabelC}</text>
+
+          ${annotHtml}
+
+          <!-- Interactive crosshair -->
+          <line x1="${ix}" y1="${padT}" x2="${ix}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" />
+          <circle cx="${ix}" cy="${iy1}" r="5" fill="var(--background)" stroke="var(--data-1)" stroke-width="2.5" />
+          <circle cx="${ix}" cy="${iy2}" r="4.5" fill="var(--background)" stroke="var(--data-2)" stroke-width="2" />
+
+          ${hitHtml}
+        </svg>
+      `;
+      updateDashReadout(inspIdx);
+    }
+
+    function inspectDashYear(idx) {
+      APP_STATE.dashInspectIdx = idx;
+      renderDashChart();
+    }
+
+    function renderDashStructureBars(host) {
+      var W = 900, H = 260;
+      var metrics = [
+        { label: `期末淨資產（萬元）`, v1: 21653, v2: 21487, max: 23000, fmt: function (x) { return fmtNum(x) + ' 萬'; } },
+        { label: `每日平均市場曝險`, v1: 1.345, v2: 1.257, max: 2.0, fmt: function (x) { return x.toFixed(3) + 'x'; } },
+        { label: `極端市況最高曝險峰值`, v1: 1.824, v2: 1.349, max: 2.0, fmt: function (x) { return x.toFixed(3) + 'x'; } },
+        { label: `歷史最大回撤幅度`, v1: 67, v2: 67, max: 100, fmt: function (x) { return '-' + x + '%'; } }
+      ];
+
+      var rows = '';
+      var startX = 210, barMaxW = 540;
+      for (var i = 0; i < metrics.length; i++) {
+        var m = metrics[i];
+        var y = 32 + i * 56;
+        var w1 = Math.round((m.v1 / m.max) * barMaxW);
+        var w2 = Math.round((m.v2 / m.max) * barMaxW);
+        rows += `
+          <text x="12" y="${y + 18}" style="font-family: var(--font-headline); font-size: 13px; font-weight: 700; fill: var(--on-surface);">${m.label}</text>
+          <rect x="${startX}" y="${y}" width="${barMaxW}" height="12" fill="var(--surface-container-high)" />
+          <rect x="${startX}" y="${y}" width="${w1}" height="12" fill="var(--data-1)" />
+          <text x="${startX + w1 + 8}" y="${y + 10}" class="label-story">買借死 ${m.fmt(m.v1)}</text>
+
+          <rect x="${startX}" y="${y + 16}" width="${barMaxW}" height="12" fill="var(--surface-container-high)" />
+          <rect x="${startX}" y="${y + 16}" width="${w2}" height="12" fill="var(--data-2)" />
+          <text x="${startX + w2 + 8}" y="${y + 26}" class="label-compare">75/25 ${m.fmt(m.v2)}</text>
+        `;
+      }
+
+      host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="買借死與 75/25 關鍵統計橫向長條對比">${rows}</svg>`;
+    }
+
+    /* =========================================================================
+       5. SECTION 03: INTERACTIVE LEVERAGE ENGINE SCHEMATIC
+       ========================================================================= */
+    function highlightEngineSide(side) {
+      APP_STATE.engineSide = side;
+      var ids = ['eng-filter-all', 'eng-filter-bbd', 'eng-filter-p2'];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el) el.classList.remove('is-active');
+      }
+      var targetId = side === 'bbd' ? 'eng-filter-bbd' : (side === 'p2' ? 'eng-filter-p2' : 'eng-filter-all');
+      var tEl = document.getElementById(targetId);
+      if (tEl) tEl.classList.add('is-active');
+      renderEngineSvg();
+    }
+
+    function selectEngineNode(nodeId) {
+      APP_STATE.selectedEngineNode = nodeId;
+      renderEngineSvg();
+      renderEngineInspector();
+    }
+
+    function renderEngineInspector() {
+      var box = document.getElementById('engine-inspector');
+      if (!box) return;
+      var n = ENGINE_NODES[APP_STATE.selectedEngineNode] || ENGINE_NODES['bbd-interest'];
+      var chipClass = n.side === 'bbd' ? 'story' : 'compare';
+      box.innerHTML = `
+        <div style="margin-bottom: var(--space-xs);">
+          <span class="tag-chip ${chipClass}">${n.tag}</span>
+        </div>
+        <h4 style="font-family: var(--font-headline); font-size: 1.1rem; font-weight: 700; margin: 0 0 var(--space-xs) 0;">${n.title}</h4>
+        <p style="margin: 0 0 var(--space-xs) 0; font-size: 0.96rem;">${n.body}</p>
+        <p class="chart-sub" style="color: var(--error); font-weight: 500;">實務摩擦與警訊：${n.risk}</p>
+      `;
+    }
+
+    function renderEngineSvg() {
+      var host = document.getElementById('engine-svg-stage');
+      if (!host) return;
+      var side = APP_STATE.engineSide;
+      var sel = APP_STATE.selectedEngineNode;
+
+      var opBbd = side === 'p2' ? 0.25 : 1;
+      var opP2 = side === 'bbd' ? 0.25 : 1;
+
+      function nodeBlock(id, x, y, w, h, title, sub, accentVar) {
+        var isSel = sel === id;
+        return `
+          <g class="node-card ${isSel ? 'is-selected' : ''}" onclick="selectEngineNode('${id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEngineNode('${id}');}" tabindex="0" role="button" aria-label="檢視節點：${title}">
+            <rect class="node-rect" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${isSel ? 'var(--surface-container-low)' : 'var(--background)'}" stroke="${isSel ? 'var(--on-surface)' : accentVar}" stroke-width="${isSel ? 2.5 : 1.5}" />
+            <rect x="${x}" y="${y}" width="5" height="${h}" fill="${accentVar}" />
+            <text x="${x + 14}" y="${y + 24}" style="font-family: var(--font-headline); font-size: 13px; font-weight: 700; fill: var(--on-surface);">${title}</text>
+            <text x="${x + 14}" y="${y + 44}" class="axis-tick">${sub}</text>
+          </g>
+        `;
+      }
+
+      var W = 920, H = 355;
+      host.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="買借死與 75/25 正二槓桿機制流程圖">
+          <!-- Row 1: Buy, Borrow, Die -->
+          <g opacity="${opBbd}">
+            <text x="16" y="28" style="font-family: var(--font-headline); font-size: 14px; font-weight: 800; fill: var(--tertiary);">路線 A｜買借死：把槓桿放在「個人負債表」上</text>
+            <line x1="212" y1="78" x2="238" y2="78" stroke="var(--data-1)" stroke-width="2" />
+            <polygon points="238,73 248,78 238,83" fill="var(--data-1)" />
+            <line x1="436" y1="78" x2="462" y2="78" stroke="var(--data-1)" stroke-width="2" />
+            <polygon points="462,73 472,78 462,83" fill="var(--data-1)" />
+            <line x1="660" y1="78" x2="686" y2="78" stroke="var(--data-1)" stroke-width="2" />
+            <polygon points="686,73 696,78 686,83" fill="var(--data-1)" />
+
+            ${nodeBlock('bbd-stock', 16, 44, 196, 68, '1. 100% 持有 0050', '股息持續再投入', 'var(--data-1)')}
+            ${nodeBlock('bbd-pledge', 248, 44, 188, 68, '2. 股票質押借款', '每年借 50～96 萬生活費', 'var(--data-1)')}
+            ${nodeBlock('bbd-interest', 472, 44, 188, 68, '3. 3.8% 半年複利', '利息不賣股，直接滾入負債', 'var(--data-1)')}
+            ${nodeBlock('bbd-margin', 696, 44, 208, 68, '4. 券商維持率風險', '跌破維持率恐遭雨天收傘', 'var(--error)')}
+          </g>
+
+          <!-- Center Equivalence Bridge -->
+          <line x1="16" y1="156" x2="904" y2="156" stroke="var(--outline-variant)" stroke-dasharray="3 3" />
+          <rect x="295" y="141" width="330" height="30" fill="var(--surface-container-low)" stroke="var(--outline)" />
+          <text x="460" y="160" text-anchor="middle" style="font-family: var(--font-label); font-size: 12px; font-weight: 700; fill: var(--on-surface);">經濟本質等價：皆承擔高於 1x 之股票市場曝險</text>
+
+          <!-- Row 2: 75/25 + 2x -->
+          <g opacity="${opP2}">
+            <text x="16" y="212" style="font-family: var(--font-headline); font-size: 14px; font-weight: 800; fill: var(--secondary);">路線 B｜75% 0050 ＋ 25% 正二：把槓桿放進「ETF 內部」</text>
+            <line x1="212" y1="262" x2="238" y2="262" stroke="var(--data-2)" stroke-width="2" />
+            <polygon points="238,257 248,262 238,267" fill="var(--data-2)" />
+            <line x1="436" y1="262" x2="462" y2="262" stroke="var(--data-2)" stroke-width="2" />
+            <polygon points="462,257 472,262 462,267" fill="var(--data-2)" />
+            <line x1="660" y1="262" x2="686" y2="262" stroke="var(--data-2)" stroke-width="2" />
+            <polygon points="686,257 696,262 686,267" fill="var(--data-2)" />
+
+            ${nodeBlock('p2-split', 16, 228, 196, 68, '1. 75/25 組合配置', '目標 125% 市場曝險', 'var(--data-2)')}
+            ${nodeBlock('p2-rebal', 248, 228, 188, 68, '2. 季度與年度再平衡', '20%～30% 閥門（共調 28 次）', 'var(--data-2)')}
+            ${nodeBlock('p2-drag', 472, 228, 188, 68, '3. ETF 內含摩擦', '每日重設、期貨基差與耗損', 'var(--data-2)')}
+            ${nodeBlock('p2-sell', 696, 228, 208, 68, '4. 賣股提領、零負債', '無個人債務與券商追繳壓力', 'var(--positive)')}
+          </g>
+
+          <text x="16" y="336" class="axis-tick">提示：點擊任一策略方塊可於下方切換深度診斷說明。</text>
+        </svg>
+      `;
+    }
+
+    /* =========================================================================
+       6. SECTION 04: INTERACTIVE RETIREMENT STRESS-TEST SIMULATOR
+       ========================================================================= */
+    function applySimPreset(preset) {
+      APP_STATE.sim.preset = preset;
+      var ids = ['sim-pre-base', 'sim-pre-seq', 'sim-pre-rate', 'sim-pre-mild'];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el) el.classList.remove('is-active');
+      }
+
+      if (preset === 'base') {
+        APP_STATE.sim.principal = 1000;
+        APP_STATE.sim.withdraw = 50;
+        APP_STATE.sim.inflation = 3;
+        APP_STATE.sim.rate = 3.8;
+        APP_STATE.sim.shock = 12;
+        APP_STATE.sim.cagr = 12;
+        var b1 = document.getElementById('sim-pre-base');
+        if (b1) b1.classList.add('is-active');
+      } else if (preset === 'seq_crash') {
+        APP_STATE.sim.principal = 1000;
+        APP_STATE.sim.withdraw = 50;
+        APP_STATE.sim.inflation = 3;
+        APP_STATE.sim.rate = 3.8;
+        APP_STATE.sim.shock = -35;
+        APP_STATE.sim.cagr = 9.5;
+        var b2 = document.getElementById('sim-pre-seq');
+        if (b2) b2.classList.add('is-active');
+      } else if (preset === 'rate_shock') {
+        APP_STATE.sim.principal = 1000;
+        APP_STATE.sim.withdraw = 50;
+        APP_STATE.sim.inflation = 3.5;
+        APP_STATE.sim.rate = 5.8;
+        APP_STATE.sim.shock = -30;
+        APP_STATE.sim.cagr = 8.5;
+        var b3 = document.getElementById('sim-pre-rate');
+        if (b3) b3.classList.add('is-active');
+      } else if (preset === 'mild') {
+        APP_STATE.sim.principal = 1000;
+        APP_STATE.sim.withdraw = 50;
+        APP_STATE.sim.inflation = 2.5;
+        APP_STATE.sim.rate = 3.5;
+        APP_STATE.sim.shock = 7.5;
+        APP_STATE.sim.cagr = 7.5;
+        var b4 = document.getElementById('sim-pre-mild');
+        if (b4) b4.classList.add('is-active');
+      }
+      syncSimInputs();
+      runSimulatorAndRender();
+      persistState();
+    }
+
+    function syncSimInputs() {
+      var keys = ['principal', 'withdraw', 'inflation', 'rate', 'shock', 'cagr'];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var sl = document.getElementById('sim-slider-' + k);
+        var nm = document.getElementById('sim-num-' + k);
+        if (sl) sl.value = APP_STATE.sim[k];
+        if (nm) nm.value = APP_STATE.sim[k];
+      }
+    }
+
+    var SIM_BOUNDS = {
+      principal: [200, 5000],
+      withdraw: [15, 250],
+      inflation: [0, 6],
+      rate: [1.5, 7.5],
+      shock: [-50, 35],
+      cagr: [4, 15]
+    };
+
+    function clearSimPresetButtons() {
+      var ids = ['sim-pre-base', 'sim-pre-seq', 'sim-pre-rate', 'sim-pre-mild'];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el) el.classList.remove('is-active');
+      }
+      APP_STATE.sim.preset = 'custom';
+    }
+
+    function onSimSlider(key, val) {
+      var b = SIM_BOUNDS[key];
+      var v = clamp(parseFloat(val) || b[0], b[0], b[1]);
+      APP_STATE.sim[key] = v;
+      var nm = document.getElementById('sim-num-' + key);
+      if (nm) nm.value = v;
+      clearSimPresetButtons();
+      runSimulatorAndRender();
+      persistState();
+    }
+
+    function onSimNumber(key, val) {
+      var b = SIM_BOUNDS[key];
+      var v = clamp(parseFloat(val) || b[0], b[0], b[1]);
+      APP_STATE.sim[key] = v;
+      var sl = document.getElementById('sim-slider-' + key);
+      if (sl) sl.value = v;
+      clearSimPresetButtons();
+      runSimulatorAndRender();
+      persistState();
+    }
+
+    function simulateRetirement(cfg) {
+      var years = 23;
+      var P = cfg.principal;
+      var W0 = cfg.withdraw;
+      var inf = cfg.inflation / 100;
+      var rLoan = cfg.rate / 100;
+      var y1Ret = cfg.shock / 100;
+      var baseRet = cfg.cagr / 100;
+
+      // Deterministic cyclical return sequence incorporating Year 1 shock + periodic cyclical drawdowns
+      var bbdStock = P;
+      var bbdDebt = 0;
+      var p2Asset = P;
+      var pureAsset = P;
+
+      var peakLev = 1.0;
+      var minMaint = 999;
+      var cumWd = 0;
+      var bbdBrokeYr = null;
+      var p2BrokeYr = null;
+
+      var series = [{ yr: 0, bbdNet: P, p2Net: P, pureNet: P, debt: 0, lev: 1.0 }];
+
+      // Cyclical market offsets around baseRet to capture volatility drag realistically
+      var cycleOffsets = [0, 0.04, 0.06, 0.12, -0.34, 0.24, 0.02, -0.16, 0.08, 0.09, 0.11, -0.09, 0.10, 0.14, -0.11, 0.18, 0.16, 0.14, -0.24, 0.19, 0.22, 0.10, 0.08];
+
+      for (var y = 1; y <= years; y++) {
+        var wd = W0 * Math.pow(1 + inf, y - 1);
+        cumWd += wd;
+
+        // Annual return for year y
+        var ry;
+        if (y === 1) {
+          ry = y1Ret;
+        } else {
+          // Blend cyclical pattern scaled gently when user tests mild/crash presets
+          var amp = cfg.cagr < 9 ? 0.55 : 1.0;
+          ry = clamp(baseRet + cycleOffsets[(y - 1) % cycleOffsets.length] * amp, -0.45, 0.42);
+        }
+
+        // Strategy 1: Buy, Borrow, Die
+        // Withdraw at start of year into debt, semi-annual compounding on debt
+        if (bbdBrokeYr === null) {
+          bbdDebt += wd;
+          // Semi-annual compounding
+          bbdDebt = bbdDebt * Math.pow(1 + rLoan / 2, 2);
+          bbdStock = Math.max(0, bbdStock * (1 + ry));
+        }
+        var bbdNet = bbdStock - bbdDebt;
+        if (bbdNet <= 0 && bbdBrokeYr === null) {
+          bbdBrokeYr = y;
+          bbdNet = 0;
+        }
+        if (bbdNet > 0) {
+          var lev = bbdStock / bbdNet;
+          if (lev > peakLev) peakLev = lev;
+        } else {
+          peakLev = 99;
+        }
+        if (bbdDebt > 0) {
+          var maint = (bbdStock / bbdDebt) * 100;
+          if (maint < minMaint) minMaint = maint;
+        }
+
+        // Strategy 2: 75% 0050 + 25% 2x ETF (1.25x target exposure, realistic ~2.2% annual 2x vol/futures drag on the 25% sleeve + ~0.15% rebalance friction)
+        if (p2BrokeYr === null) {
+          p2Asset = Math.max(0, p2Asset - wd);
+          var p2Return = 0.75 * ry + 0.25 * (2 * ry - 0.022 * (1 + (ry < 0 ? 1.5 : 0))) - 0.0015;
+          p2Asset = Math.max(0, p2Asset * (1 + p2Return));
+          if (p2Asset <= 0) p2BrokeYr = y;
+        }
+
+        // Benchmark: 1x pure 0050 selling shares
+        pureAsset = Math.max(0, (pureAsset - wd) * (1 + ry));
+
+        series.push({
+          yr: y,
+          bbdNet: Math.max(0, bbdNet),
+          p2Net: Math.max(0, p2Asset),
+          pureNet: Math.max(0, pureAsset),
+          debt: bbdDebt,
+          lev: bbdNet > 0 ? bbdStock / bbdNet : 99
+        });
+      }
+
+      var end = series[series.length - 1];
+      return {
+        series: series,
+        endBbd: end.bbdNet,
+        endP2: end.p2Net,
+        endPure: end.pureNet,
+        endDebt: end.debt,
+        cumWd: cumWd,
+        peakLev: peakLev,
+        minMaint: minMaint,
+        bbdBrokeYr: bbdBrokeYr,
+        p2BrokeYr: p2BrokeYr
+      };
+    }
+
+    var LAST_SIM_RESULT = null;
+
+    function runSimulatorAndRender() {
+      var res = simulateRetirement(APP_STATE.sim);
+      LAST_SIM_RESULT = res;
+
+      var bbdEl = document.getElementById('sim-out-bbd');
+      var bbdSub = document.getElementById('sim-out-bbd-sub');
+      var p2El = document.getElementById('sim-out-p2');
+      var p2Sub = document.getElementById('sim-out-p2-sub');
+      var x1El = document.getElementById('sim-out-1x');
+      var x1Sub = document.getElementById('sim-out-1x-sub');
+      var rkEl = document.getElementById('sim-out-risk');
+      var rkSub = document.getElementById('sim-out-risk-sub');
+      var alEl = document.getElementById('sim-alert');
+
+      if (bbdEl) bbdEl.textContent = res.bbdBrokeYr ? `第 ${res.bbdBrokeYr} 年耗盡` : fmtWan(res.endBbd);
+      if (bbdSub) bbdSub.textContent = `期末質押負債本息：${fmtWan(res.endDebt)}（累計提領 ${fmtWan(res.cumWd)}）`;
+      if (p2El) p2El.textContent = res.p2BrokeYr ? `第 ${res.p2BrokeYr} 年耗盡` : fmtWan(res.endP2);
+      if (p2Sub) {
+        var diffPct = res.endBbd > 0 ? ((res.endP2 - res.endBbd) / res.endBbd) * 100 : 0;
+        p2Sub.textContent = `與買借死差距：${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%（零個人負債）`;
+      }
+      if (x1El) x1El.textContent = fmtWan(res.endPure);
+      if (x1Sub) x1Sub.textContent = `1.0x 無槓桿純賣股結果`;
+
+      if (rkEl) rkEl.textContent = `${res.peakLev >= 50 ? '斷頭' : res.peakLev.toFixed(2) + 'x'} / ${Math.round(res.minMaint)}%`;
+      if (rkSub) {
+        rkSub.textContent = res.minMaint < 130 ? `觸發 130% 追繳線，面臨補錢斷頭` : `最低維持率尚在 130% 門檻之上`;
+        rkSub.className = res.minMaint < 130 ? 'stat-delta danger' : 'stat-delta ok';
+      }
+
+      if (alEl) {
+        if (res.bbdBrokeYr || res.minMaint < 130) {
+          alEl.className = 'alert-strip is-danger';
+          alEl.textContent = `高風險警報：在此情境下，買借死最低維持率曾跌至 ${Math.round(res.minMaint)}%（低於 130% 追繳門檻），實務上可能於空頭谷底遭券商強制處分！`;
+        } else if (res.peakLev > 1.65) {
+          alEl.className = 'alert-strip is-warn';
+          alEl.textContent = `順序風險提醒：期間買借死實質槓桿曾攀升至 ${res.peakLev.toFixed(2)}x，雖未破 130% 追繳線，但抗波動餘裕極低。`;
+        } else {
+          alEl.className = 'alert-strip';
+          alEl.textContent = `情境穩定：兩策略 23 年皆順利支應 ${fmtWan(res.cumWd)} 生活費，最低維持率 ${Math.round(res.minMaint)}%（安全線 130% 以上）。`;
+        }
+      }
+
+      renderSimChart(res);
+    }
+
+    function renderSimChart(res) {
+      var host = document.getElementById('sim-svg-stage');
+      if (!host) return;
+
+      var W = 900, H = 340;
+      var padL = 74, padR = 148, padT = 28, padB = 38;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+      var data = res.series;
+      var n = data.length;
+
+      var maxVal = 1000;
+      for (var i = 0; i < n; i++) {
+        if (data[i].bbdNet > maxVal) maxVal = data[i].bbdNet;
+        if (data[i].p2Net > maxVal) maxVal = data[i].p2Net;
+        if (data[i].pureNet > maxVal) maxVal = data[i].pureNet;
+        if (data[i].debt > maxVal) maxVal = data[i].debt;
+      }
+      var yMax = Math.ceil((maxVal * 1.12) / 500) * 500;
+      if (yMax < 1500) yMax = 1500;
+
+      function xPos(idx) { return padL + (idx / (n - 1)) * plotW; }
+      function yPos(val) { return padT + plotH - (val / yMax) * plotH; }
+
+      var gridHtml = '';
+      for (var g = 0; g <= 4; g++) {
+        var gv = (yMax / 4) * g;
+        var gy = yPos(gv);
+        gridHtml += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" class="${g === 0 ? 'baseline' : 'gridline'}" />`;
+        gridHtml += `<text x="${padL - 10}" y="${gy + 4}" text-anchor="end" class="axis-tick">${gv >= 10000 ? (gv / 10000).toFixed(1) + ' 億' : Math.round(gv) + ' 萬'}</text>`;
+      }
+
+      var xTicks = '';
+      for (var k = 0; k < n; k += 5) {
+        xTicks += `<text x="${xPos(k)}" y="${H - 10}" text-anchor="middle" class="axis-tick">第 ${k} 年</text>`;
+      }
+      xTicks += `<text x="${xPos(n - 1)}" y="${H - 10}" text-anchor="middle" class="axis-tick">第 23 年</text>`;
+
+      var p1 = '', p2 = '', pc = '', pd = '', areaDebt = `M${xPos(0)},${yPos(0)} `;
+      for (var j = 0; j < n; j++) {
+        var d = data[j];
+        var cmd = j === 0 ? 'M' : 'L';
+        var xp = xPos(j).toFixed(1);
+        p1 += `${cmd}${xp},${yPos(d.bbdNet).toFixed(1)} `;
+        p2 += `${cmd}${xp},${yPos(d.p2Net).toFixed(1)} `;
+        pc += `${cmd}${xp},${yPos(d.pureNet).toFixed(1)} `;
+        pd += `${cmd}${xp},${yPos(d.debt).toFixed(1)} `;
+        areaDebt += `L${xp},${yPos(d.debt).toFixed(1)} `;
+      }
+      areaDebt += `L${xPos(n - 1).toFixed(1)},${yPos(0).toFixed(1)} Z`;
+
+      var last = data[n - 1];
+      var lx = xPos(n - 1);
+      var ly1 = yPos(last.bbdNet);
+      var ly2 = yPos(last.p2Net);
+      var lyc = yPos(last.pureNet);
+      var lyd = yPos(last.debt);
+
+      if (Math.abs(ly1 - ly2) < 16) {
+        ly1 -= 8;
+        ly2 += 9;
+      }
+
+      host.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="退休提領 23 年情境模擬淨資產與負債走勢圖">
+          ${gridHtml}
+          ${xTicks}
+
+          <!-- Debt shadow area -->
+          <path d="${areaDebt}" fill="var(--error)" opacity="0.10" />
+          <path d="${pd}" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" />
+
+          <!-- Net worth lines -->
+          <path d="${pc}" class="series-context" />
+          <path d="${p2}" class="series-compare" />
+          <path d="${p1}" class="series-story" />
+
+          <!-- Direct Labels -->
+          <circle cx="${lx}" cy="${yPos(last.bbdNet)}" r="4.5" class="series-story-end" />
+          <circle cx="${lx}" cy="${yPos(last.p2Net)}" r="4" class="series-compare-end" />
+
+          <text x="${lx + 8}" y="${ly1 + 4}" class="label-story">買借死 ${fmtWan(last.bbdNet)}</text>
+          <text x="${lx + 8}" y="${ly2 + 4}" class="label-compare">75/25 ${fmtWan(last.p2Net)}</text>
+          <text x="${lx + 8}" y="${lyc + 4}" class="label-context">純賣1x ${fmtWan(last.pureNet)}</text>
+          <text x="${lx + 8}" y="${lyd + 4}" style="font-family: var(--font-label); font-size: 11px; fill: var(--error);">累計負債 ${fmtWan(last.debt)}</text>
+        </svg>
+      `;
+    }
+
+    function saveCurrentScenario() {
+      if (!LAST_SIM_RESULT) runSimulatorAndRender();
+      var nameInput = document.getElementById('sim-scenario-name');
+      var label = nameInput && nameInput.value.trim() ? nameInput.value.trim() : `情境 #${APP_STATE.savedScenarios.length + 1}`;
+
+      var entry = {
+        id: Date.now(),
+        name: label,
+        principal: APP_STATE.sim.principal,
+        withdraw: APP_STATE.sim.withdraw,
+        rate: APP_STATE.sim.rate,
+        shock: APP_STATE.sim.shock,
+        cagr: APP_STATE.sim.cagr,
+        endBbd: Math.round(LAST_SIM_RESULT.endBbd),
+        endP2: Math.round(LAST_SIM_RESULT.endP2),
+        peakLev: LAST_SIM_RESULT.peakLev >= 50 ? '斷頭' : LAST_SIM_RESULT.peakLev.toFixed(2) + 'x',
+        minMaint: Math.round(LAST_SIM_RESULT.minMaint) + '%'
+      };
+
+      APP_STATE.savedScenarios.unshift(entry);
+      if (APP_STATE.savedScenarios.length > 8) {
+        APP_STATE.savedScenarios = APP_STATE.savedScenarios.slice(0, 8);
+      }
+      renderSavedScenarios();
+      persistState();
+      setStatusMsg(`已儲存「${label}」至情境對比清單。`, false);
+    }
+
+    function removeSavedScenario(id) {
+      APP_STATE.savedScenarios = APP_STATE.savedScenarios.filter(function (item) {
+        return item.id !== id;
+      });
+      renderSavedScenarios();
+      persistState();
+      setStatusMsg(`已移除該筆對比情境。`, false);
+    }
+
+    function renderSavedScenarios() {
+      var wrap = document.getElementById('saved-scenarios-container');
+      if (!wrap) return;
+      var list = APP_STATE.savedScenarios;
+      if (!list || list.length === 0) {
+        wrap.innerHTML = `
+          <div style="padding: var(--space-md); background: var(--background); border: var(--hairline); color: var(--on-surface-variant); font-size: 0.92rem;">
+            目前尚未儲存任何測試情境。調整上方參數後點擊「儲存目前情境」，即可建立多組參數的橫向對比表。
+          </div>
+        `;
+        return;
+      }
+
+      var rowsHtml = '';
+      for (var i = 0; i < list.length; i++) {
+        var r = list[i];
+        var maintNum = parseInt(r.minMaint, 10);
+        var isDanger = !isNaN(maintNum) && maintNum < 130;
+        rowsHtml += `
+          <tr>
+            <td><strong>${escapeHtml(r.name)}</strong></td>
+            <td class="num">${r.principal} 萬 / ${r.withdraw} 萬</td>
+            <td class="num">${r.rate}% / ${r.shock > 0 ? '+' : ''}${r.shock}%</td>
+            <td class="num" style="color: var(--tertiary); font-weight: 700;">${fmtNum(r.endBbd)} 萬</td>
+            <td class="num" style="color: var(--secondary); font-weight: 700;">${fmtNum(r.endP2)} 萬</td>
+            <td class="num">${r.peakLev}</td>
+            <td class="num" style="color: ${isDanger ? 'var(--error)' : 'var(--positive)'}; font-weight: 700;">${r.minMaint}${isDanger ? ' (追繳)' : ''}</td>
+            <td class="num"><button type="button" class="btn btn-sm" onclick="removeSavedScenario(${r.id})" aria-label="刪除此情境">移除</button></td>
+          </tr>
+        `;
+      }
+
+      wrap.innerHTML = `
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>情境名稱</th>
+                <th class="num">本金 / 首年提領</th>
+                <th class="num">質押利率 / 首年報酬</th>
+                <th class="num">買借死期末淨值</th>
+                <th class="num">75/25 期末淨值</th>
+                <th class="num">峰值槓桿</th>
+                <th class="num">最低維持率</th>
+                <th class="num">操作</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function resetSimulator(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再按一次確認重設`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" style="width: 16px; height: 16px;" aria-hidden="true"></i>重設參數`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.innerHTML = `<i data-lucide="rotate-ccw" style="width: 16px; height: 16px;" aria-hidden="true"></i>重設參數`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      APP_STATE.savedScenarios = [];
+      applySimPreset('base');
+      renderSavedScenarios();
+      setStatusMsg(`已重設為預設 1,000 萬本金 / 3.8% 質押利率基準情境。`, false);
+    }
+
+    function exportScenariosCsv() {
+      var list = APP_STATE.savedScenarios;
+      var lines = [`情境名稱,初始本金(萬),首年提領(萬),質押利率(%),首年市場報酬(%),買借死期末淨資產(萬),75/25期末淨資產(萬),峰值槓桿,最低維持率`];
+      if (!list || list.length === 0) {
+        if (!LAST_SIM_RESULT) runSimulatorAndRender();
+        lines.push(`目前模擬試算,${APP_STATE.sim.principal},${APP_STATE.sim.withdraw},${APP_STATE.sim.rate},${APP_STATE.sim.shock},${Math.round(LAST_SIM_RESULT.endBbd)},${Math.round(LAST_SIM_RESULT.endP2)},${LAST_SIM_RESULT.peakLev.toFixed(2)}x,${Math.round(LAST_SIM_RESULT.minMaint)}%`);
+      } else {
+        for (var i = 0; i < list.length; i++) {
+          var r = list[i];
+          lines.push(`${r.name},${r.principal},${r.withdraw},${r.rate},${r.shock},${r.endBbd},${r.endP2},${r.peakLev},${r.minMaint}`);
+        }
+      }
+      var csvContent = `\uFEFF` + lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: '0050_retirement_stress_test.csv'
+        });
+        setStatusMsg(`已匯出 CSV 試算結果檔案。`, false);
+      } else {
+        var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = '0050_retirement_stress_test.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        setStatusMsg(`已下載 CSV 試算結果檔案。`, false);
+      }
+    }
+
+    /* =========================================================================
+       7. SECTION 05: TWO-BUCKET RETIREMENT ARCHITECTURE SVG
+       ========================================================================= */
+    function setArchWeather(weather) {
+      APP_STATE.archWeather = weather;
+      var b1 = document.getElementById('arch-btn-bull');
+      var b2 = document.getElementById('arch-btn-bear');
+      if (b1) b1.classList.toggle('is-active', weather === 'bull');
+      if (b2) b2.classList.toggle('is-active', weather === 'bear');
+      renderArchSvg();
+    }
+
+    function renderArchSvg() {
+      var host = document.getElementById('arch-svg-stage');
+      var cap = document.getElementById('arch-caption');
+      if (!host) return;
+      var isBull = APP_STATE.archWeather === 'bull';
+
+      if (cap) {
+        cap.textContent = isBull
+          ? `多頭擴張期：0050 核心引擎持續複利成長，定期適度獲利並補充「生活費安全緩衝水庫」，信用額度備而不用。`
+          : `市場寒冬期（-40%）：關閉股票賣出閥門！直接從現金、短債與收益型緩衝資產支應 2～3 年生活費，絕不在谷底被迫賣股或觸發質押追繳。`;
+      }
+
+      var W = 900, H = 295;
+      host.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="雙層防禦退休提領架構圖">
+          <!-- Bucket 1: Long-Term Engine -->
+          <rect x="20" y="34" width="265" height="225" fill="var(--surface-container-low)" stroke="${isBull ? 'var(--data-2)' : 'var(--outline)'}" stroke-width="${isBull ? 2.5 : 1.5}" />
+          <text x="40" y="64" style="font-family: var(--font-headline); font-size: 15px; font-weight: 800; fill: var(--on-surface);">長期複利成長引擎</text>
+          <text x="40" y="86" class="axis-tick">0050 核心股票部位（長抱增值）</text>
+          <line x1="40" y1="102" x2="265" y2="102" stroke="var(--outline-variant)" />
+          <text x="40" y="130" style="font-family: var(--font-label); font-size: 13px; font-weight: 700; fill: ${isBull ? 'var(--positive)' : 'var(--error)'};">
+            ${isBull ? '狀態：多頭獲利撥補水庫' : '狀態：暫停賣出，靜待市場修復'}
+          </text>
+          <text x="40" y="156" class="axis-tick">${isBull ? '適時再平衡，把部分獲利轉入安全層' : '避免在下跌 -40% 谷底賤賣股數'}</text>
+          <rect x="40" y="180" width="225" height="54" fill="${isBull ? 'color-mix(in srgb, var(--data-3) 12%, var(--background))' : 'var(--surface-container-high)'}" stroke="var(--outline-variant)" />
+          <text x="152" y="212" text-anchor="middle" style="font-family: var(--font-label); font-size: 12px; font-weight: 700; fill: var(--on-surface);">
+            ${isBull ? '▶ 閥門開啟：定期補充緩衝水庫' : '■ 閥門關閉：禁止低點被迫變現'}
+          </text>
+
+          <!-- Flow Arrow 1 -> 2 -->
+          <line x1="285" y1="146" x2="352" y2="146" stroke="${isBull ? 'var(--positive)' : 'var(--outline-variant)'}" stroke-width="${isBull ? 3 : 1.5}" stroke-dasharray="${isBull ? 'none' : '5 5'}" />
+          <polygon points="352,141 362,146 352,151" fill="${isBull ? 'var(--positive)' : 'var(--outline-variant)'}" />
+
+          <!-- Bucket 2: Cashflow Buffer -->
+          <rect x="362" y="34" width="265" height="225" fill="var(--surface-container-low)" stroke="${isBull ? 'var(--outline)' : 'var(--positive)'}" stroke-width="${isBull ? 1.5 : 2.5}" />
+          <text x="382" y="64" style="font-family: var(--font-headline); font-size: 15px; font-weight: 800; fill: var(--on-surface);">生活費防禦緩衝水庫</text>
+          <text x="382" y="86" class="axis-tick">現金 ＋ 短債 ＋ 收益型資產 ＋ 備用額度</text>
+          <line x1="382" y1="102" x2="607" y2="102" stroke="var(--outline-variant)" />
+          <text x="382" y="130" style="font-family: var(--font-label); font-size: 13px; font-weight: 700; fill: var(--positive);">
+            ${isBull ? '安全水位：維持 2～3 年生活費' : '啟動防護：獨立供應當年度生活費'}
+          </text>
+          <text x="382" y="156" class="axis-tick">不與單一股市漲跌強綁定</text>
+          <rect x="382" y="180" width="225" height="54" fill="color-mix(in srgb, var(--data-3) 14%, var(--background))" stroke="var(--positive)" />
+          <text x="494" y="212" text-anchor="middle" style="font-family: var(--font-label); font-size: 12px; font-weight: 700; fill: var(--positive);">
+            ▶ 穩定輸送現金流，心理零恐慌
+          </text>
+
+          <!-- Flow Arrow 2 -> 3 -->
+          <line x1="627" y1="146" x2="684" y2="146" stroke="var(--positive)" stroke-width="3" />
+          <polygon points="684,141 694,146 684,151" fill="var(--positive)" />
+
+          <!-- Bucket 3: Retirement Life -->
+          <rect x="694" y="64" width="186" height="165" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2" />
+          <text x="787" y="102" text-anchor="middle" style="font-family: var(--font-headline); font-size: 16px; font-weight: 900; fill: var(--on-surface);">安心退休生活</text>
+          <text x="787" y="132" text-anchor="middle" class="axis-tick">每年穩定提領 50～96 萬</text>
+          <text x="787" y="158" text-anchor="middle" style="font-family: var(--font-label); font-size: 12px; font-weight: 700; fill: var(--positive);">活得久、花得安心</text>
+          <text x="787" y="184" text-anchor="middle" class="axis-tick">不在最差時做錯誤決定</text>
+        </svg>
+      `;
+    }
+
+    /* =========================================================================
+       8. PERSISTENCE & BOOTSTRAP
+       ========================================================================= */
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            sim: APP_STATE.sim,
+            savedScenarios: APP_STATE.savedScenarios,
+            dashMode: APP_STATE.dashMode,
+            selectedEngineNode: APP_STATE.selectedEngineNode,
+            archWeather: APP_STATE.archWeather
+          });
+        } catch (e) {
+          // Non-fatal in standalone preview
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.sim) {
+              APP_STATE.sim = Object.assign({}, APP_STATE.sim, saved.sim);
+            }
+            if (Array.isArray(saved.savedScenarios)) {
+              APP_STATE.savedScenarios = saved.savedScenarios;
+            }
+            if (saved.dashMode) APP_STATE.dashMode = saved.dashMode;
+            if (saved.selectedEngineNode && ENGINE_NODES[saved.selectedEngineNode]) {
+              APP_STATE.selectedEngineNode = saved.selectedEngineNode;
+            }
+            if (saved.archWeather) APP_STATE.archWeather = saved.archWeather;
+          }
+        } catch (e) {
+          // Ignore restore error
+        }
+      }
+
+      syncBalanceControls();
+      renderBalanceSvg();
+      setDashMode(APP_STATE.dashMode);
+      renderEngineSvg();
+      renderEngineInspector();
+      syncSimInputs();
+      runSimulatorAndRender();
+      renderSavedScenarios();
+      setArchWeather(APP_STATE.archWeather);
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

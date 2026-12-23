@@ -1,0 +1,2836 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>保險，是替客戶創造一場不公平｜互動式風險指南與情境試算</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter Style Tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts (Non-Latin TC listed first) */
+      --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-band-edge: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --navy-border: 1px solid var(--primary);
+      --brass-border: 1px solid var(--outline);
+      --error-border: 1px solid var(--error);
+      --secondary-border: 1px solid var(--secondary);
+
+      /* Derived tints via color-mix (zero raw colors in body) */
+      --title-lede: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --title-brass: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      --error-wash: color-mix(in srgb, var(--error) 8%, var(--surface-container-low));
+      --secondary-wash: color-mix(in srgb, var(--secondary) 9%, var(--surface-container-low));
+      --brass-wash: color-mix(in srgb, var(--outline) 14%, var(--surface-container-low));
+      --navy-hover: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+
+      /* 2. Shared Tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Charter Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-band-edge);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .title-band-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .charter-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--title-brass);
+      margin-bottom: var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-primary);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+    .title-band .lede {
+      font-size: clamp(1rem, 0.95rem + 0.35vw, 1.1875rem);
+      line-height: 1.65;
+      color: var(--title-lede);
+      margin: var(--space-md) 0 0;
+      max-width: 60ch;
+    }
+    .title-statement-panel {
+      background: color-mix(in srgb, var(--surface-container-low) 6%, var(--primary));
+      border: 1px solid var(--outline);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .title-statement-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--title-brass);
+      margin-bottom: var(--space-xs);
+    }
+    .title-statement-quote {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-md);
+    }
+    .quick-jump-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-primary);
+      background: transparent;
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: color-mix(in srgb, var(--outline) 20%, var(--primary));
+    }
+
+    /* Section Headers & Narrative Prose */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0 var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .section-index {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-xs) 0 0;
+    }
+
+    .prose-lead {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Charter Figure Cards & Panels */
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-left: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+    .figure-delta.is-positive { color: var(--secondary); }
+    .figure-delta.is-error { color: var(--error); }
+
+    /* Buttons & Squared Tags */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      font-size: var(--label-size);
+      cursor: pointer;
+      border: var(--navy-border);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--navy-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-toggle {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline);
+    }
+    .btn-toggle:hover {
+      background: var(--surface-container);
+    }
+    .btn-toggle.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--brass-border);
+      border-radius: var(--rounded);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: transparent;
+    }
+    .stamp-tag.is-positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--secondary-wash);
+    }
+    .stamp-tag.is-error {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-wash);
+    }
+
+    /* Interactive Hero Scene: Balance & Lifeline */
+    .hero-interactive-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .svg-stage {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .interactive-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-transition {
+      transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out), fill var(--dur-short) var(--ease-out);
+    }
+    .svg-clickable {
+      cursor: pointer;
+    }
+    .svg-clickable:hover opacity,
+    .svg-clickable:focus-visible {
+      outline: none;
+    }
+
+    .gap-inspector {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .gap-btn {
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .gap-btn:hover {
+      background: var(--surface-container);
+    }
+    .gap-btn.is-active {
+      background: var(--primary-container);
+      border-left: 3px solid var(--primary);
+    }
+    .gap-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .gap-btn-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Section 1: 3 Interactive Illustrated Triptych Cards */
+    .triptych-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .scene-card-wrap {
+      container-type: inline-size;
+    }
+    .scene-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      height: 100%;
+      align-content: start;
+    }
+    .scene-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .scene-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .scene-svg-box {
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .scene-comparison {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--error-wash);
+      border-left: 3px solid var(--error);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .scene-comparison.is-protected {
+      background: var(--secondary-wash);
+      border-left-color: var(--secondary);
+    }
+    .scene-comparison-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--error);
+    }
+    .scene-comparison.is-protected .scene-comparison-label {
+      color: var(--secondary);
+    }
+    .scene-comparison p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Charter Contrast Table */
+    .charter-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+    }
+    .charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .charter-table thead {
+      background: var(--surface-container-high);
+    }
+    .charter-table th {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+    .charter-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .charter-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Section 2: Explorer Hub (Life Personas + Blueprint SVG + Chart.js + 6 Questions) */
+    .explorer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .chart-box {
+      position: relative;
+      min-height: 330px;
+      width: 100%;
+    }
+    .blueprint-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+    }
+    .persona-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+    }
+    .persona-stat {
+      padding: var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+    }
+    .persona-stat-k {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .persona-stat-v {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.9375rem;
+    }
+
+    /* 6 Questions Interactive Matrix */
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .q-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .q-card:hover {
+      background: var(--surface-container);
+    }
+    .q-card.is-selected {
+      border-top: var(--brass-rule);
+      background: var(--primary-container);
+    }
+    .q-card-num {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .q-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .q-card-need {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .q-detail-banner {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    /* Section 3: Simulator Calculator + Readiness Tracker */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .sim-inputs-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-block label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .field-hint {
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+    .dual-control {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .charter-input,
+    .charter-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .charter-select {
+      padding-right: var(--space-xl);
+    }
+    .charter-input:focus,
+    .charter-select:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+    .charter-range {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .sim-outputs-col {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-md);
+    }
+    .sim-visual-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .shield-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+    }
+
+    /* Readiness Checklist Tracker */
+    .tracker-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .tracker-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .tracker-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .tracker-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+    }
+    .tracker-item-q {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .tracker-item-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .status-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .status-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .status-btn.is-pending {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .status-btn.is-reviewing {
+      background: var(--brass-wash);
+      color: var(--tertiary);
+      border-color: var(--outline);
+    }
+    .status-btn.is-ready {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Section 4: Heroism & Closing Manifesto */
+    .heroism-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .pillar-step-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .pillar-step-btn {
+      min-height: 44px;
+      padding: var(--space-md) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline-variant);
+      cursor: pointer;
+      text-align: center;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .pillar-step-btn:hover {
+      background: var(--surface-container);
+    }
+    .pillar-step-btn.is-active {
+      border-top: var(--brass-rule);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .pillar-step-btn.is-active .pillar-step-num {
+      color: var(--title-brass);
+    }
+    .pillar-step-num {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .pillar-step-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .closing-charter {
+      background: var(--surface-container);
+      border-top: var(--brass-rule);
+      border-bottom: var(--brass-rule);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .closing-quote {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+      line-height: 1.5;
+      color: var(--primary);
+      margin: 0;
+    }
+    .source-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .inline-feedback {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      min-height: 1.25em;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-pending {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    /* Responsive rules */
+    @media (max-width: 900px) {
+      .title-band-inner,
+      .hero-interactive-grid,
+      .explorer-grid,
+      .q-detail-banner,
+      .sim-layout,
+      .sim-visual-row,
+      .heroism-grid {
+        grid-template-columns: 1fr;
+      }
+      .tracker-item {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .title-band {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .pillar-step-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .dual-control {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Charter Full-Bleed Navy & Brass Opening Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <div class="charter-kicker">
+          <i data-lucide="shield-check" aria-hidden="true"></i>
+          <span>風險策略與選擇權互動指南</span>
+        </div>
+        <h1>保險，是替客戶創造一場不公平</h1>
+        <p class="lede">
+          這個世界本來就不公平——出生資源、家族後援、生病時的治療選擇與失去工作的緩衝各不相同。真正厲害的保險，從來不是讓人突然變得比別人有錢；而是當人生突然發生風險、別人只能接受命運時，替你多留一條路、多爭取一點選擇權。
+        </p>
+      </div>
+      <div class="title-statement-panel">
+        <div class="title-statement-label">核心命題</div>
+        <p class="title-statement-quote">「保險不是因為有人要死，而是因為有人還想活下去；好的規劃不是改變生活，而是防止生活被迫改寫。」</p>
+        <div class="quick-jump-row">
+          <button type="button" class="jump-link" onclick="scrollToSection('sec-myth')">
+            <i data-lucide="layers" aria-hidden="true"></i>
+            <span>三道守護防線</span>
+          </button>
+          <button type="button" class="jump-link" onclick="scrollToSection('sec-explorer')">
+            <i data-lucide="compass" aria-hidden="true"></i>
+            <span>六大人生課題</span>
+          </button>
+          <button type="button" class="jump-link" onclick="scrollToSection('sec-simulator')">
+            <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+            <span>情境試算與盤點</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Opening Interactive Visual Anchor: The Unfair Advantage Diagram -->
+    <section class="section-block" aria-labelledby="hero-diagram-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-index">00｜視覺概念模型</span>
+          <h2 id="hero-diagram-heading">當風險來襲：命運斷裂線 vs. 預備好的選擇權</h2>
+          <p class="section-sub">切換下方的「防線狀態」或點選右側四種現實落差，觀察風險衝擊如何改變人生的延續軌跡。</p>
+        </div>
+        <span class="stamp-tag" id="hero-state-stamp">目前檢視：有預備的「不公平」籌碼</span>
+      </div>
+
+      <div class="hero-interactive-grid">
+        <div class="svg-stage">
+          <div class="stage-toolbar">
+            <div class="control-group" role="group" aria-label="切換風險防線狀態">
+              <button type="button" class="btn btn-toggle is-active" id="btn-hero-protected" onclick="setHeroMode('protected')">
+                <i data-lucide="shield" aria-hidden="true"></i>
+                <span>有籌碼：守住選擇權</span>
+              </button>
+              <button type="button" class="btn btn-toggle" id="btn-hero-unprotected" onclick="setHeroMode('unprotected')">
+                <i data-lucide="alert-triangle" aria-hidden="true"></i>
+                <span>無防線：接受命運改寫</span>
+              </button>
+            </div>
+            <span class="figure-label" id="hero-svg-caption">點擊圖中節點或切換狀態</span>
+          </div>
+
+          <!-- Bespoke Interactive SVG #1: Lifeline & Unfair Advantage Bridge -->
+          <svg id="hero-lifeline-svg" class="interactive-svg" viewBox="0 0 720 330" role="img" aria-label="人生延續線與風險緩衝橋樑互動圖解">
+            <rect x="0" y="0" width="720" height="330" fill="var(--surface-container-low)" />
+            <!-- Subtle drafting grid -->
+            <g stroke="var(--outline-variant)" stroke-width="1" opacity="0.55">
+              <line x1="40" y1="70" x2="680" y2="70" stroke-dasharray="4 4" />
+              <line x1="40" y1="150" x2="680" y2="150" />
+              <line x1="40" y1="230" x2="680" y2="230" stroke-dasharray="4 4" />
+              <line x1="250" y1="30" x2="250" y2="290" stroke-dasharray="4 4" />
+              <line x1="470" y1="30" x2="470" y2="290" stroke-dasharray="4 4" />
+            </g>
+
+            <!-- Zone labels -->
+            <text x="48" y="48" fill="var(--on-surface-variant)" font-size="12" font-weight="600">原本的日常生活（今天）</text>
+            <text x="256" y="48" fill="var(--error)" font-size="12" font-weight="700">風險突然發生</text>
+            <text x="478" y="48" fill="var(--primary)" font-size="12" font-weight="700" id="hero-svg-zone-right">明天的選擇權延續</text>
+
+            <!-- Shock wave arrow -->
+            <g id="hero-shock-wave">
+              <path d="M250,62 L238,106 L256,106 L244,142" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-linejoin="round" />
+              <circle cx="250" cy="150" r="10" fill="var(--error-wash)" stroke="var(--error)" stroke-width="2" />
+            </g>
+
+            <!-- Lifeline before shock -->
+            <line x1="48" y1="150" x2="240" y2="150" stroke="var(--primary)" stroke-width="3.5" />
+            <circle cx="48" cy="150" r="5" fill="var(--primary)" />
+
+            <!-- Unprotected Drop Path -->
+            <g id="hero-path-drop" class="svg-transition" opacity="0.25">
+              <path d="M258,154 C330,175 380,245 470,255 L665,255" fill="none" stroke="var(--error)" stroke-width="3" stroke-dasharray="6 5" />
+              <rect x="472" y="232" width="196" height="46" rx="2" fill="var(--error-wash)" stroke="var(--error)" stroke-width="1.2" />
+              <text x="484" y="252" fill="var(--error)" font-size="12" font-weight="700">被迫拿出明天來填補</text>
+              <text x="484" y="270" fill="var(--on-surface)" font-size="11">休學、放棄治療、變賣房產</text>
+            </g>
+
+            <!-- Protected Bridge Path -->
+            <g id="hero-path-bridge" class="svg-transition" opacity="1">
+              <!-- Brass & bottle green bridge arch -->
+              <path d="M210,150 Q250,95 290,150" fill="none" stroke="var(--outline)" stroke-width="3" />
+              <rect x="206" y="136" width="88" height="28" rx="2" fill="var(--secondary-wash)" stroke="var(--secondary)" stroke-width="1.8" />
+              <text x="250" y="154" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700">預備的籌碼</text>
+              <line x1="294" y1="150" x2="665" y2="150" stroke="var(--secondary)" stroke-width="3.5" />
+              <circle cx="665" cy="150" r="5" fill="var(--secondary)" />
+            </g>
+
+            <!-- 3 Preserved / Vulnerable Pillars on the right -->
+            <g id="hero-pillar-1" class="svg-transition" transform="translate(472, 78)">
+              <rect x="0" y="0" width="196" height="36" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <circle cx="18" cy="18" r="6" fill="var(--secondary)" id="hero-dot-1" />
+              <text x="34" y="22" fill="var(--on-surface)" font-size="12" font-weight="600" id="hero-text-1">孩子繼續念書、家庭不崩塌</text>
+            </g>
+            <g id="hero-pillar-2" class="svg-transition" transform="translate(472, 122)">
+              <rect x="0" y="0" width="196" height="36" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <circle cx="18" cy="18" r="6" fill="var(--secondary)" id="hero-dot-2" />
+              <text x="34" y="22" fill="var(--on-surface)" font-size="12" font-weight="600" id="hero-text-2">病床上專注治療而非餘額</text>
+            </g>
+            <g id="hero-pillar-3" class="svg-transition" transform="translate(472, 166)">
+              <rect x="0" y="0" width="196" height="36" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <circle cx="18" cy="18" r="6" fill="var(--secondary)" id="hero-dot-3" />
+              <text x="34" y="22" fill="var(--on-surface)" font-size="12" font-weight="600" id="hero-text-3">守住累積資產、不必賣房</text>
+            </g>
+
+            <!-- Active Focus Callout Box at bottom-left -->
+            <g transform="translate(40, 212)">
+              <rect x="0" y="0" width="388" height="86" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              <rect x="0" y="0" width="4" height="86" fill="var(--primary)" />
+              <text x="16" y="24" fill="var(--tertiary)" font-size="11" font-weight="700" id="hero-callout-kicker">現實落差 01｜出生資源與後援</text>
+              <text x="16" y="47" fill="var(--on-surface)" font-size="13" font-weight="600" id="hero-callout-line1">有人背後有家族可以接住他，有人只能自己扛。</text>
+              <text x="16" y="69" fill="var(--secondary)" font-size="12" font-weight="600" id="hero-callout-line2">保險的作用：替沒有家族安全網的人，建立制度化的承接點。</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Right Column: 4 Reality Gaps from the Source -->
+        <div class="gap-inspector" role="list" aria-label="四種現實不公平對照">
+          <button type="button" class="gap-btn is-active" id="gap-btn-0" onclick="selectRealityGap(0)">
+            <div class="gap-btn-title">
+              <span>01｜資源起點與家族後援</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </div>
+            <p class="gap-btn-desc">遇到風險時，有人背後有一個家族接住他，有人只能自己扛。</p>
+          </button>
+          <button type="button" class="gap-btn" id="gap-btn-1" onclick="selectRealityGap(1)">
+            <div class="gap-btn-title">
+              <span>02｜生病時的醫療選擇權</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </div>
+            <p class="gap-btn-desc">有人能直接選最好的治療；有人只能先問：「這樣要花多少錢？」</p>
+          </button>
+          <button type="button" class="gap-btn" id="gap-btn-2" onclick="selectRealityGap(2)">
+            <div class="gap-btn-title">
+              <span>03｜失去工作時的緩衝期</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </div>
+            <p class="gap-btn-desc">有人停工只是暫時休息；有人一停下來，全家的生活就跟著停下來。</p>
+          </button>
+          <button type="button" class="gap-btn" id="gap-btn-3" onclick="selectRealityGap(3)">
+            <div class="gap-btn-title">
+              <span>04｜保險創造的「正向不公平」</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </div>
+            <p class="gap-btn-desc">不是欺負別人，而是提前替自己與家人爭取一點人生的籌碼。</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Interactive Visual Guide (Triptych of 3 Core Scenarios) -->
+    <section id="sec-myth" class="section-block reveal" aria-labelledby="sec-myth-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-index">01｜互動式視覺指南</span>
+          <h2 id="sec-myth-heading">風險不是拿走今天，而是逼你拿出「明天不想犧牲的東西」</h2>
+          <p class="section-sub">人們常誤會保險是與「死亡」綁在一起；其實恰恰相反，保險是因為「有人還想活下去」。點擊每幅插畫下方的切換鈕，比較兩種人生結果。</p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="toggleAllTriptych()">
+          <i data-lucide="refresh-cw" aria-hidden="true"></i>
+          <span id="triptych-master-label">全部切換為「守住選擇權」</span>
+        </button>
+      </div>
+
+      <div class="triptych-grid">
+        <!-- Scene 1: Pure Life Insurance & Family Continuity -->
+        <div class="scene-card-wrap">
+          <article class="scene-card">
+            <div class="scene-card-header">
+              <div>
+                <span class="stamp-tag">場景一｜純壽險與家庭責任</span>
+                <h3 style="margin-top: var(--space-xs);">不是期待離開，而是不讓家崩塌</h3>
+              </div>
+            </div>
+
+            <div class="scene-svg-box">
+              <svg id="scene-svg-1" class="interactive-svg" viewBox="0 0 340 200" role="img" aria-label="純壽險守護孩子學業與房貸插畫">
+                <rect width="340" height="200" fill="var(--surface-container-low)" />
+                <!-- House silhouette -->
+                <path d="M40,165 L40,95 L110,45 L180,95 L180,165 Z" fill="var(--background)" stroke="var(--primary)" stroke-width="2" />
+                <!-- Desk and book -->
+                <rect x="65" y="128" width="90" height="6" fill="var(--outline)" />
+                <rect x="78" y="110" width="24" height="18" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+                <!-- Warm lamp light (changes based on state) -->
+                <polygon id="s1-lamp-beam" points="145,90 120,128 170,128" fill="var(--outline)" opacity="0.28" class="svg-transition" />
+                <circle cx="145" cy="88" r="5" fill="var(--tertiary)" />
+                <!-- Mortgage & Care pillars on right -->
+                <g transform="translate(205, 50)">
+                  <rect x="0" y="0" width="115" height="32" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2" />
+                  <text x="12" y="20" font-size="11" font-weight="600" fill="var(--on-surface)">孩子繼續念書</text>
+                  <rect x="0" y="42" width="115" height="32" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2" />
+                  <text x="12" y="62" font-size="11" font-weight="600" fill="var(--on-surface)">房貸繼續按期繳</text>
+                  <rect x="0" y="84" width="115" height="32" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2" />
+                  <text x="12" y="104" font-size="11" font-weight="600" fill="var(--on-surface)">長輩照護不斷鏈</text>
+                </g>
+                <!-- Fracture overlay (shown when unprotected) -->
+                <g id="s1-crack" class="svg-transition" opacity="1">
+                  <path d="M110,45 L98,78 L116,96 L92,135 L108,165" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="4 3" />
+                  <rect x="52" y="14" width="236" height="24" rx="2" fill="var(--error-wash)" stroke="var(--error)" stroke-width="1.2" />
+                  <text x="170" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">無保障衝擊：支柱離去，生活瞬間停擺</text>
+                </g>
+                <!-- Shield arch overlay (shown when protected) -->
+                <g id="s1-shield" class="svg-transition" opacity="0">
+                  <path d="M26,165 L26,88 Q110,20 194,88 L194,165" fill="none" stroke="var(--secondary)" stroke-width="2.5" />
+                  <rect x="52" y="14" width="236" height="24" rx="2" fill="var(--secondary-wash)" stroke="var(--secondary)" stroke-width="1.2" />
+                  <text x="170" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">純壽險替位：家庭運作照常延續</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="scene-comparison" id="s1-box">
+              <span class="scene-comparison-label" id="s1-status-label">無防線時被迫犧牲的明天</span>
+              <p id="s1-desc">原本孩子可以安心念書，卻因為父親突然離世，被迫休學提早工作，家庭生活瞬間崩塌。</p>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="s1-btn" onclick="toggleTriptychCard(1)">
+              <i data-lucide="arrow-left-right" aria-hidden="true"></i>
+              <span>切換檢視：有純壽險保障時</span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Scene 2: Medical Insurance & Focus on Living -->
+        <div class="scene-card-wrap">
+          <article class="scene-card">
+            <div class="scene-card-header">
+              <div>
+                <span class="stamp-tag">場景二｜醫療險與治療尊嚴</span>
+                <h3 style="margin-top: var(--space-xs);">專注「活下來」，而非計算餘額</h3>
+              </div>
+            </div>
+
+            <div class="scene-svg-box">
+              <svg id="scene-svg-2" class="interactive-svg" viewBox="0 0 340 200" role="img" aria-label="醫療險讓病患專注治療而非帳單插畫">
+                <rect width="340" height="200" fill="var(--surface-container-low)" />
+                <!-- Hospital bed & window -->
+                <rect x="30" y="55" width="70" height="58" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <line x1="65" y1="55" x2="65" y2="113" stroke="var(--outline-variant)" stroke-width="1" />
+                <line x1="30" y1="84" x2="100" y2="84" stroke="var(--outline-variant)" stroke-width="1" />
+                <!-- Bed frame -->
+                <rect x="36" y="135" width="136" height="14" rx="2" fill="var(--primary)" />
+                <rect x="36" y="122" width="32" height="13" rx="2" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.2" />
+                <line x1="42" y1="149" x2="42" y2="168" stroke="var(--primary)" stroke-width="3" />
+                <line x1="166" y1="149" x2="166" y2="168" stroke="var(--primary)" stroke-width="3" />
+                <!-- Heartbeat monitor line -->
+                <path d="M118,86 L132,86 L138,68 L146,102 L154,78 L160,86 L176,86" fill="none" stroke="var(--secondary)" stroke-width="2" />
+
+                <!-- Right meter: Worry vs Focus -->
+                <g transform="translate(198, 56)">
+                  <rect x="0" y="0" width="122" height="110" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2" />
+                  <text x="12" y="22" font-size="11" font-weight="700" fill="var(--on-surface-variant)">病床上的注意力</text>
+                  <!-- Account calculator bar -->
+                  <text x="12" y="48" font-size="11" fill="var(--error)" font-weight="600">帳戶餘額焦慮</text>
+                  <rect x="12" y="54" width="98" height="10" fill="var(--surface-container)" />
+                  <rect id="s2-worry-bar" x="12" y="54" width="88" height="10" fill="var(--error)" class="svg-transition" />
+                  <!-- Treatment focus bar -->
+                  <text x="12" y="84" font-size="11" fill="var(--secondary)" font-weight="600">最佳治療專注度</text>
+                  <rect x="12" y="90" width="98" height="10" fill="var(--surface-container)" />
+                  <rect id="s2-focus-bar" x="12" y="90" width="22" height="10" fill="var(--secondary)" class="svg-transition" />
+                </g>
+
+                <g id="s2-badge-unprotected" class="svg-transition" opacity="1">
+                  <rect x="44" y="14" width="252" height="24" rx="2" fill="var(--error-wash)" stroke="var(--error)" stroke-width="1.2" />
+                  <text x="170" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">未備醫療費：被迫先問「要花多少錢」</text>
+                </g>
+                <g id="s2-badge-protected" class="svg-transition" opacity="0">
+                  <rect x="44" y="14" width="252" height="24" rx="2" fill="var(--secondary-wash)" stroke="var(--secondary)" stroke-width="1.2" />
+                  <text x="170" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">醫療險支撐：專注治療「怎麼活下來」</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="scene-comparison" id="s2-box">
+              <span class="scene-comparison-label" id="s2-status-label">無防線時被迫犧牲的明天</span>
+              <p id="s2-desc">原本有機會安心接受最好的醫療方案，卻因自費醫療開銷過高，只能在病床上每天計算餘額，甚至選擇放棄。</p>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="s2-btn" onclick="toggleTriptychCard(2)">
+              <i data-lucide="arrow-left-right" aria-hidden="true"></i>
+              <span>切換檢視：有醫療險保障時</span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Scene 3: Long-term Care & Asset Preservation -->
+        <div class="scene-card-wrap">
+          <article class="scene-card">
+            <div class="scene-card-header">
+              <div>
+                <span class="stamp-tag">場景三｜長照與資產保全</span>
+                <h3 style="margin-top: var(--space-xs);">不讓一生累積，一點一點變現</h3>
+              </div>
+            </div>
+
+            <div class="scene-svg-box">
+              <svg id="scene-svg-3" class="interactive-svg" viewBox="0 0 340 200" role="img" aria-label="長期照護風險與房產資產保全插畫">
+                <rect width="340" height="200" fill="var(--surface-container-low)" />
+                <!-- Asset blocks stacked as a home/building -->
+                <g transform="translate(46, 54)">
+                  <polygon points="0,36 58,0 116,36" fill="var(--primary)" />
+                  <rect x="10" y="36" width="96" height="22" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.2" />
+                  <rect id="s3-block-1" x="10" y="60" width="46" height="24" fill="var(--outline)" opacity="0.45" class="svg-transition" />
+                  <rect id="s3-block-2" x="60" y="60" width="46" height="24" fill="var(--error)" opacity="0.75" class="svg-transition" />
+                  <rect id="s3-block-3" x="10" y="86" width="46" height="24" fill="var(--error)" opacity="0.55" class="svg-transition" />
+                  <rect id="s3-block-4" x="60" y="86" width="46" height="24" fill="var(--outline)" opacity="0.45" class="svg-transition" />
+                  <text x="58" y="128" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">一輩子累積的房子與資產</text>
+                </g>
+
+                <!-- Drain arrow vs Dam wall -->
+                <g id="s3-drain" class="svg-transition" opacity="1">
+                  <path d="M168,118 L215,118" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="4 3" />
+                  <rect x="218" y="72" width="96" height="82" rx="2" fill="var(--error-wash)" stroke="var(--error)" stroke-width="1.2" />
+                  <text x="266" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">資產被迫變現</text>
+                  <text x="266" y="118" text-anchor="middle" font-size="11" fill="var(--on-surface)">填補長期照護</text>
+                  <text x="266" y="136" text-anchor="middle" font-size="11" fill="var(--on-surface)">與生活費黑洞</text>
+                </g>
+                <g id="s3-wall" class="svg-transition" opacity="0">
+                  <line x1="184" y1="54" x2="184" y2="162" stroke="var(--secondary)" stroke-width="4" />
+                  <rect x="200" y="72" width="114" height="82" rx="2" fill="var(--secondary-wash)" stroke="var(--secondary)" stroke-width="1.2" />
+                  <text x="257" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">專屬現金流承接</text>
+                  <text x="257" y="118" text-anchor="middle" font-size="11" fill="var(--on-surface)">守住原有房產</text>
+                  <text x="257" y="136" text-anchor="middle" font-size="11" fill="var(--on-surface)">不被照護拖垮</text>
+                </g>
+
+                <g id="s3-badge-unprotected" class="svg-transition" opacity="1">
+                  <rect x="44" y="14" width="252" height="24" rx="2" fill="var(--error-wash)" stroke="var(--error)" stroke-width="1.2" />
+                  <text x="170" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">無照護準備：變賣資產換取明天</text>
+                </g>
+                <g id="s3-badge-protected" class="svg-transition" opacity="0">
+                  <rect x="44" y="14" width="252" height="24" rx="2" fill="var(--secondary-wash)" stroke="var(--secondary)" stroke-width="1.2" />
+                  <text x="170" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">預先配置防線：資產不必被迫拆賣</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="scene-comparison" id="s3-box">
+              <span class="scene-comparison-label" id="s3-status-label">無防線時被迫犧牲的明天</span>
+              <p id="s3-desc">原本不用賣房子，卻因為長年的醫療與照護開銷，不得不把一輩子累積下來的資產一點一點變現。</p>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="s3-btn" onclick="toggleTriptychCard(3)">
+              <i data-lucide="arrow-left-right" aria-hidden="true"></i>
+              <span>切換檢視：有長照與資產防線時</span>
+            </button>
+          </article>
+        </div>
+      </div>
+
+      <!-- Core Mindset Contrast Table -->
+      <div class="charter-table-wrap">
+        <table class="charter-table" aria-label="保險常見誤解與核心本質對照">
+          <thead>
+            <tr>
+              <th scope="col">觀察維度</th>
+              <th scope="col">常見誤解或話術</th>
+              <th scope="col">〈保險，是替客戶創造一場不公平〉核心觀點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>存在意義</strong></td>
+              <td>跟「死亡」綁在一起，好像快要死了才有意義</td>
+              <td>不是因為有人要死，而是因為<strong>有人還想活下去</strong>；是替人生最壞的那一天預備答案</td>
+            </tr>
+            <tr>
+              <td><strong>對生活的影響</strong></td>
+              <td>「買保險可以改變你的生活」（彷彿會讓人變有錢）</td>
+              <td>保險不會讓你升官或暴富；它真正能做的，是<strong>防止生活因為一場意外而被迫改變</strong></td>
+            </tr>
+            <tr>
+              <td><strong>規劃起點</strong></td>
+              <td>大家都買一模一樣的「罐頭保單」</td>
+              <td>每個人的<strong>家庭、收入、資產、負債、責任</strong>皆不同，必須量身拆解保障、現金流與傳承</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Information Dashboard / Pattern Explorer (6 Questions + 4 Personas) -->
+    <section id="sec-explorer" class="section-block reveal" aria-labelledby="sec-explorer-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-index">02｜資訊主頁與模式探索</span>
+          <h2 id="sec-explorer-heading">拒絕罐頭保單：探索不同人生輪廓下的四大配置與六大課題</h2>
+          <p class="section-sub">因為每個人的家庭、收入、資產、負債、責任都不同，需要的解法也截然不同。切換下方四種人生輪廓，觀察需求權重與家庭責任藍圖如何隨之變化。</p>
+        </div>
+        <span class="stamp-tag">概念權重模型（非單一罐頭比例）</span>
+      </div>
+
+      <!-- Persona Selector Bar -->
+      <div class="explorer-controls" role="group" aria-label="選擇人生輪廓模式">
+        <button type="button" class="btn btn-toggle is-active" id="persona-btn-0" onclick="selectPersona(0)">育兒房貸家庭</button>
+        <button type="button" class="btn btn-toggle" id="persona-btn-1" onclick="selectPersona(1)">三明治照護支柱</button>
+        <button type="button" class="btn btn-toggle" id="persona-btn-2" onclick="selectPersona(2)">單身專業工作者</button>
+        <button type="button" class="btn btn-toggle" id="persona-btn-3" onclick="selectPersona(3)">高資產傳承階段</button>
+      </div>
+
+      <div class="explorer-grid">
+        <!-- Chart.js Needs Breakdown -->
+        <div class="figure-card">
+          <div class="figure-label" id="persona-chart-kicker">四大需求配置權重（依五大維度推導之概念比例）</div>
+          <h3 id="persona-chart-title" style="font-family: var(--font-headline); margin: 0 0 var(--space-sm); font-size: var(--subhead-size);">育兒房貸家庭：高責任期的風險防線優先</h3>
+          <div class="chart-box">
+            <canvas id="persona-radar-chart" aria-label="不同人生階段的保險四大需求權重圖表"></canvas>
+          </div>
+          <p class="figure-label" style="margin-top: var(--space-sm); margin-bottom: 0;" id="persona-chart-note">
+            說明：此圖呈現文章所述「保障、現金流、資產配置、傳承」四類規劃重心之概念結構比較，用以說明為何無法套用同一張罐頭保單。
+          </p>
+        </div>
+
+        <!-- Interactive Architectural Blueprint SVG #2: 5 Personal Factors & Family Responsibility Web -->
+        <div class="blueprint-box">
+          <div>
+            <div class="figure-label">五大評估維度與責任連結藍圖</div>
+            <h3 style="font-family: var(--font-headline); margin: 0 0 var(--space-sm); font-size: var(--subhead-size);" id="blueprint-title">責任集中在「孩子成長」與「房貸延續」</h3>
+          </div>
+
+          <svg id="blueprint-svg" class="interactive-svg" viewBox="0 0 480 260" role="img" aria-label="家庭責任與五大評估條件結構藍圖">
+            <rect width="480" height="260" fill="var(--background)" />
+            <rect x="8" y="8" width="464" height="244" fill="none" stroke="var(--outline-variant)" stroke-width="1" />
+            <!-- Connection lines from Center Self -->
+            <line id="bp-line-parents" x1="240" y1="130" x2="96" y2="58" stroke="var(--outline)" stroke-width="2" />
+            <line id="bp-line-children" x1="240" y1="130" x2="384" y2="58" stroke="var(--primary)" stroke-width="3" />
+            <line id="bp-line-income" x1="240" y1="130" x2="96" y2="202" stroke="var(--secondary)" stroke-width="3" />
+            <line id="bp-line-legacy" x1="240" y1="130" x2="384" y2="202" stroke="var(--outline-variant)" stroke-width="1.5" />
+
+            <!-- Center Node: Self & Core Liability -->
+            <g transform="translate(174, 96)">
+              <rect x="0" y="0" width="132" height="68" rx="2" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+              <text x="66" y="28" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700">核心責任者</text>
+              <text x="66" y="48" text-anchor="middle" fill="var(--title-brass)" font-size="11" id="bp-center-sub">雙薪支柱・房貸負債中</text>
+            </g>
+
+            <!-- Node 1: Parents (Top-Left) -->
+            <g transform="translate(24, 24)">
+              <rect id="bp-box-parents" x="0" y="0" width="144" height="58" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="12" y="23" fill="var(--on-surface)" font-size="12" font-weight="700">父母長輩</text>
+              <text x="12" y="43" fill="var(--on-surface-variant)" font-size="11" id="bp-txt-parents">高齡照護預備：中</text>
+            </g>
+
+            <!-- Node 2: Children (Top-Right) -->
+            <g transform="translate(312, 24)">
+              <rect id="bp-box-children" x="0" y="0" width="144" height="58" rx="2" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+              <text x="12" y="23" fill="var(--on-surface)" font-size="12" font-weight="700">子女與家庭延續</text>
+              <text x="12" y="43" fill="var(--primary)" font-size="11" font-weight="600" id="bp-txt-children">教育與純壽險：極高</text>
+            </g>
+
+            <!-- Node 3: Income & Medical (Bottom-Left) -->
+            <g transform="translate(24, 178)">
+              <rect id="bp-box-income" x="0" y="0" width="144" height="58" rx="2" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+              <text x="12" y="23" fill="var(--on-surface)" font-size="12" font-weight="700">工作收入與健康</text>
+              <text x="12" y="43" fill="var(--secondary)" font-size="11" font-weight="600" id="bp-txt-income">停工醫療緩衝：極高</text>
+            </g>
+
+            <!-- Node 4: Assets & Legacy (Bottom-Right) -->
+            <g transform="translate(312, 178)">
+              <rect id="bp-box-legacy" x="0" y="0" width="144" height="58" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="12" y="23" fill="var(--on-surface)" font-size="12" font-weight="700">資產配置與傳承</text>
+              <text x="12" y="43" fill="var(--on-surface-variant)" font-size="11" id="bp-txt-legacy">資產移轉規劃：低</text>
+            </g>
+          </svg>
+
+          <div class="persona-meta-grid">
+            <div class="persona-stat">
+              <span class="persona-stat-k">家庭與責任</span>
+              <span class="persona-stat-v" id="pm-family">配偶＋年幼子女</span>
+            </div>
+            <div class="persona-stat">
+              <span class="persona-stat-k">收入與負債</span>
+              <span class="persona-stat-v" id="pm-debt">高房貸・固定月薪</span>
+            </div>
+            <div class="persona-stat">
+              <span class="persona-stat-k">首要核心解法</span>
+              <span class="persona-stat-v" id="pm-solution">純壽險＋醫療＋失能</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Core Questions Explorer -->
+      <div>
+        <h3 style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: 0 0 var(--space-md);">
+          客戶真正需要的不是一張保單，而是拆解這六個問題（點擊任一課題查看拆解）
+        </h3>
+        <div class="questions-grid" id="questions-grid">
+          <button type="button" class="q-card is-selected" id="q-card-0" onclick="selectQuestion(0)">
+            <span class="q-card-num">問題 01｜孝親與長照</span>
+            <p class="q-card-title">父母老了，怎麼辦？</p>
+            <span class="q-card-need">對應核心：長照資源與家庭現金流</span>
+          </button>
+          <button type="button" class="q-card" id="q-card-1" onclick="selectQuestion(1)">
+            <span class="q-card-num">問題 02｜責任延續</span>
+            <p class="q-card-title">孩子還沒長大，怎麼辦？</p>
+            <span class="q-card-need">對應核心：純壽險與教育生活保障</span>
+          </button>
+          <button type="button" class="q-card" id="q-card-2" onclick="selectQuestion(2)">
+            <span class="q-card-num">問題 03｜收入中斷</span>
+            <p class="q-card-title">如果自己不能工作，家庭怎麼辦？</p>
+            <span class="q-card-need">對應核心：失能、重大傷病與醫療緩衝</span>
+          </button>
+          <button type="button" class="q-card" id="q-card-3" onclick="selectQuestion(3)">
+            <span class="q-card-num">問題 04｜長壽風險</span>
+            <p class="q-card-title">如果活得夠久，錢不夠用，怎麼辦？</p>
+            <span class="q-card-need">對應核心：退休與長期現金流配置</span>
+          </button>
+          <button type="button" class="q-card" id="q-card-4" onclick="selectQuestion(4)">
+            <span class="q-card-num">問題 05｜財富移轉</span>
+            <p class="q-card-title">如果資產很多，將來怎麼留給下一代？</p>
+            <span class="q-card-need">對應核心：資產配置與定向傳承</span>
+          </button>
+          <button type="button" class="q-card" id="q-card-5" onclick="selectQuestion(5)">
+            <span class="q-card-num">問題 06｜底線安全網</span>
+            <p class="q-card-title">若發生最壞情況，如何讓家人不跟著一起受傷？</p>
+            <span class="q-card-need">對應核心：整合型風險隔離方案</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Detail Banner Adjacent to Selection -->
+      <div class="q-detail-banner" id="q-detail-banner" aria-live="polite">
+        <div>
+          <span class="figure-label" id="qd-label">問題 01 拆解｜父母老了，怎麼辦？</span>
+          <h4 id="qd-title" style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: var(--space-xs) 0;">避免長照壓垮現金流，進而被迫變賣房產</h4>
+          <p id="qd-body" class="prose-lead">長輩年邁後的醫療與長期照護，往往是持續數年的財務消耗。若沒有預先設計穩定的照護現金流或專款防線，家庭最後常得動用原本要留給明天的儲蓄與不動產。</p>
+        </div>
+        <div class="figure-card" style="margin: 0;">
+          <div class="figure-label">專業拆解方向</div>
+          <p id="qd-action" style="margin: 0; font-weight: 600; color: var(--primary);">盤點父母現有醫療與長照資源 → 評估自身月可負擔額度 → 優先建立不侵蝕家庭本金的照護緩衝。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Scenario Simulator & Persistent Tracker -->
+    <section id="sec-simulator" class="section-block reveal" aria-labelledby="sec-sim-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-index">03｜互動式情境試算機與風險盤點追蹤器</span>
+          <h2 id="sec-sim-heading">替人生最壞的那一天，試算你還差多少「不公平」籌碼</h2>
+          <p class="section-sub">調整家庭支出、衝擊情境與現有預備，即時檢視緊急預備金與保險緩衝能守住多少個月的生活不變形，並在下方追蹤你的六大課題盤點進度（自動儲存）。</p>
+        </div>
+        <div class="control-group" role="group" aria-label="載入範例情境基準值">
+          <button type="button" class="btn btn-secondary" onclick="applyPreset('family')">範例：育兒房貸家庭</button>
+          <button type="button" class="btn btn-secondary" onclick="applyPreset('sandwich')">範例：三明治照護族</button>
+          <button type="button" class="btn btn-secondary" onclick="applyPreset('single')">範例：單身自由接案</button>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <!-- Left: Simulator Controls (Always-visible labels above inputs, dual-synced sliders) -->
+        <div class="sim-inputs-panel">
+          <div class="figure-label">試算參數設定（模擬壓力測試）</div>
+
+          <div class="field-block">
+            <label for="sim-scenario">測試風險情境類型</label>
+            <select id="sim-scenario" class="charter-select" onchange="updateSimulation()">
+              <option value="income_stop">情境 A｜無法工作，家庭收入中斷</option>
+              <option value="medical_crisis">情境 B｜重大醫療與自費治療衝擊</option>
+              <option value="pillar_loss">情境 C｜家庭支柱離去，責任長期延續</option>
+            </select>
+          </div>
+
+          <div class="field-block">
+            <label for="input-expense">
+              <span>家庭每月必要支出（含房貸/孝親/生活）</span>
+              <span class="field-hint">單位：萬元/月</span>
+            </label>
+            <div class="dual-control">
+              <input type="range" id="slider-expense" class="charter-range" min="3" max="25" step="0.5" value="8" oninput="syncExpenseFromSlider(this.value)">
+              <input type="number" id="input-expense" class="charter-input" min="3" max="25" step="0.5" value="8" oninput="syncExpenseFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-block">
+            <label for="input-months">
+              <span>風險衝擊持續期間</span>
+              <span class="field-hint">單位：個月</span>
+            </label>
+            <div class="dual-control">
+              <input type="range" id="slider-months" class="charter-range" min="6" max="60" step="3" value="18" oninput="syncMonthsFromSlider(this.value)">
+              <input type="number" id="input-months" class="charter-input" min="6" max="60" step="3" value="18" oninput="syncMonthsFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-block" id="medical-extra-block">
+            <label for="input-medical">
+              <span>額外一次性的醫療 / 自費治療或緊急處置費</span>
+              <span class="field-hint">單位：萬元</span>
+            </label>
+            <div class="dual-control">
+              <input type="range" id="slider-medical" class="charter-range" min="0" max="300" step="10" value="60" oninput="syncMedicalFromSlider(this.value)">
+              <input type="number" id="input-medical" class="charter-input" min="0" max="300" step="10" value="60" oninput="syncMedicalFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-block">
+            <label for="input-savings">
+              <span>現有可立即動用之緊急預備金</span>
+              <span class="field-hint">單位：萬元</span>
+            </label>
+            <div class="dual-control">
+              <input type="range" id="slider-savings" class="charter-range" min="0" max="400" step="10" value="50" oninput="syncSavingsFromSlider(this.value)">
+              <input type="number" id="input-savings" class="charter-input" min="0" max="400" step="10" value="50" oninput="syncSavingsFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-block">
+            <label for="input-insurance">
+              <span>已配置之保險理賠 / 保障緩衝額度</span>
+              <span class="field-hint">單位：萬元</span>
+            </label>
+            <div class="dual-control">
+              <input type="range" id="slider-insurance" class="charter-range" min="0" max="600" step="10" value="180" oninput="syncInsuranceFromSlider(this.value)">
+              <input type="number" id="input-insurance" class="charter-input" min="0" max="600" step="10" value="180" oninput="syncInsuranceFromNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live KPI Statement Figures + Trajectory Chart + Interactive Shield SVG -->
+        <div class="sim-outputs-col">
+          <div class="kpi-row">
+            <div class="figure-card">
+              <div class="figure-label">情境總資金需求</div>
+              <p class="figure-value" id="kpi-need">204 萬元</p>
+              <div class="figure-delta" id="kpi-need-sub">18 個月生活費＋醫療預留</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">無保險時可支撐時間</div>
+              <p class="figure-value" id="kpi-bare-months">0 個月</p>
+              <div class="figure-delta is-error" id="kpi-bare-sub">扣抵醫療費後恐提前耗盡</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">保險創造的選擇權結果</div>
+              <p class="figure-value" id="kpi-net-status">+26 萬元緩衝</p>
+              <div class="figure-delta is-positive" id="kpi-net-sub">守住明天資產，無須被迫變現</div>
+            </div>
+          </div>
+
+          <div class="sim-visual-row">
+            <div class="chart-card">
+              <div class="figure-label">資金水位與資產防線推演（萬元）</div>
+              <div class="chart-box" style="min-height: 290px;">
+                <canvas id="sim-trajectory-chart" aria-label="有無保險緩衝之家庭資金延續推演折線圖"></canvas>
+              </div>
+            </div>
+
+            <!-- Interactive Reactive SVG #3: Tomorrow Asset Defense Meter -->
+            <div class="shield-card">
+              <div>
+                <div class="figure-label">明日資產防護牆（即時連動）</div>
+                <h4 style="font-family: var(--font-headline); margin: 0 0 var(--space-xs); font-size: 1rem;" id="shield-title">選擇權防線穩固</h4>
+              </div>
+              <svg id="sim-shield-svg" class="interactive-svg" viewBox="0 0 260 220" role="img" aria-label="即時連動的明日資產防護水位視覺圖">
+                <rect width="260" height="220" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+                <!-- Risk pressure tide on left -->
+                <rect id="svg-tide-bar" x="18" y="60" width="64" height="130" fill="var(--error-wash)" stroke="var(--error)" stroke-width="1.5" />
+                <text x="50" y="198" text-anchor="middle" font-size="10" font-weight="600" fill="var(--on-surface-variant)">風險衝擊</text>
+                <text x="50" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)" id="svg-tide-val">204萬</text>
+
+                <!-- Shield Wall in middle -->
+                <rect id="svg-wall-bar" x="104" y="45" width="52" height="145" fill="var(--secondary-wash)" stroke="var(--secondary)" stroke-width="2" />
+                <text x="130" y="198" text-anchor="middle" font-size="10" font-weight="600" fill="var(--on-surface-variant)">總緩衝牆</text>
+                <text x="130" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)" id="svg-wall-val">230萬</text>
+
+                <!-- Tomorrow's House / Education Pillar on right -->
+                <g transform="translate(178, 86)">
+                  <polygon points="0,24 32,0 64,24" fill="var(--primary)" />
+                  <rect x="6" y="24" width="52" height="60" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+                  <text x="32" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary)">房產</text>
+                  <text x="32" y="65" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary)">教育</text>
+                  <text x="32" y="112" text-anchor="middle" font-size="10" font-weight="600" fill="var(--secondary)" id="svg-asset-status">完好守住</text>
+                </g>
+              </svg>
+              <p class="figure-label" style="margin: 0;" id="shield-summary">目前籌碼足以承受本次模擬衝擊，不必動用不動產或中斷孩子學業。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Persistent 6-Question Readiness Tracker -->
+      <div class="tracker-panel">
+        <div class="tracker-header-row">
+          <div>
+            <span class="figure-label">個人風險盤點追蹤器（自動儲存於本筆記本工作區）</span>
+            <h3 style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: 0;">把六個問題一個一個拆開：你的「不公平」整備進度</h3>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <span class="stamp-tag is-positive" id="tracker-score-badge">已備妥 0 / 6 項</span>
+            <button type="button" class="btn btn-secondary" onclick="exportChecklist()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>匯出盤點紀錄 (.txt)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-all" onclick="resetTrackerState(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>重設追蹤與試算</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+            <span class="figure-label" style="margin: 0;">整體選擇權整備度</span>
+            <span class="figure-label" style="margin: 0; color: var(--secondary);" id="tracker-percent-label">0% 完成</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tracker-progress-bar">
+            <div class="progress-fill" id="tracker-progress-fill"></div>
+          </div>
+          <div class="inline-feedback" id="tracker-feedback" aria-live="polite" style="margin-top: var(--space-xs);"></div>
+        </div>
+
+        <div class="tracker-list" id="tracker-list">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: The Courage of an Insurance Advisor & Closing Manifesto -->
+    <section class="section-block reveal" aria-labelledby="sec-heroism-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-index">04｜保險人的專業與英勇</span>
+          <h2 id="sec-heroism-heading">真正的「英勇」，不是講得多漂亮，而是出事時你敢站出來</h2>
+          <p class="section-sub">點選四個步驟，看一位值得被稱為「保險人」的守護者，如何在風險發生時把問題解決，而非把保單塞進客戶手裡。</p>
+        </div>
+      </div>
+
+      <div class="heroism-grid">
+        <div style="display: grid; gap: var(--space-md); align-content: start;">
+          <div class="pillar-step-row" role="group" aria-label="保險人四步承諾">
+            <button type="button" class="pillar-step-btn is-active" id="step-btn-0" onclick="selectHeroismStep(0)">
+              <span class="pillar-step-num">STEP 01</span>
+              <span class="pillar-step-title">敢站出來</span>
+            </button>
+            <button type="button" class="pillar-step-btn" id="step-btn-1" onclick="selectHeroismStep(1)">
+              <span class="pillar-step-num">STEP 02</span>
+              <span class="pillar-step-title">敢面對</span>
+            </button>
+            <button type="button" class="pillar-step-btn" id="step-btn-2" onclick="selectHeroismStep(2)">
+              <span class="pillar-step-num">STEP 03</span>
+              <span class="pillar-step-title">敢處理</span>
+            </button>
+            <button type="button" class="pillar-step-btn" id="step-btn-3" onclick="selectHeroismStep(3)">
+              <span class="pillar-step-num">STEP 04</span>
+              <span class="pillar-step-title">敢負責</span>
+            </button>
+          </div>
+
+          <div class="figure-card" id="heroism-detail-card">
+            <span class="figure-label" id="heroism-kicker">01｜敢站出來</span>
+            <h3 id="heroism-title" style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: var(--space-xs) 0;">客戶遇事時不躲避，第一時間成為依靠</h3>
+            <p id="heroism-body" class="prose-lead">真正值得被稱為「保險人」的人，並不是那個最會成交的人，而是在客戶人生最慌亂的時刻，第一個敢站出來接住問題的人。</p>
+          </div>
+        </div>
+
+        <!-- Bespoke Interactive SVG #4: Four Pillars of True Service -->
+        <div class="svg-stage">
+          <svg id="heroism-svg" class="interactive-svg" viewBox="0 0 520 230" role="img" aria-label="保險人四步承諾視覺結構圖">
+            <rect width="520" height="230" fill="var(--surface-container-low)" />
+            <line x1="40" y1="184" x2="480" y2="184" stroke="var(--outline)" stroke-width="2" />
+            <!-- Roof / Canopy -->
+            <polygon points="36,68 260,22 484,68" fill="var(--primary)" />
+            <text x="260" y="54" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="600">「還好，當初有人幫我想過這件事」</text>
+
+            <!-- 4 Interactive Columns -->
+            <g class="svg-clickable" onclick="selectHeroismStep(0)">
+              <rect id="col-rect-0" x="62" y="76" width="76" height="104" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" class="svg-transition" />
+              <text id="col-txt-0" x="100" y="132" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700">站出來</text>
+            </g>
+            <g class="svg-clickable" onclick="selectHeroismStep(1)">
+              <rect id="col-rect-1" x="166" y="76" width="76" height="104" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" class="svg-transition" />
+              <text id="col-txt-1" x="204" y="132" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">敢面對</text>
+            </g>
+            <g class="svg-clickable" onclick="selectHeroismStep(2)">
+              <rect id="col-rect-2" x="270" y="76" width="76" height="104" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" class="svg-transition" />
+              <text id="col-txt-2" x="308" y="132" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">敢處理</text>
+            </g>
+            <g class="svg-clickable" onclick="selectHeroismStep(3)">
+              <rect id="col-rect-3" x="374" y="76" width="76" height="104" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" class="svg-transition" />
+              <text id="col-txt-3" x="412" y="132" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">敢負責</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="closing-charter">
+        <p class="closing-quote">
+          「保險真正創造的，從來不是一張保單上的利益；而是當人生突然變得不公平時，我們早一步替自己與親友準備好選擇權——在生活即將被改變的時候，守住原本的生活，依然有機會好好活下去。」
+        </p>
+        <p class="prose-muted">
+          佛渡有緣人：我們能做的，是把問題講清楚、把風險攤開、把方法準備好。願不願意面對風險、為明天做準備，終究是每個人的選擇。
+        </p>
+      </div>
+
+      <footer class="source-footer">
+        <span>資料來源：節錄〈保險，是替客戶創造一場不公平〉核心理念整理。</span>
+        <span>註：本頁面中之需求權重模型與試算推演僅供風險觀念探索與壓力測試模擬之用，實際保單規劃仍須依個人資產負債狀況評估。</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       Data & Conceptual Models (Backtick template strings throughout)
+       ===================================================================== */
+    const realityGaps = [
+      {
+        kicker: `現實落差 01｜出生資源與家族後援`,
+        line1: `有人遇到風險時，背後有一個家族可以接住他，有人只能自己扛。`,
+        line2: `保險的作用：替沒有家族安全網的人，預先建立制度化的承接橋樑。`
+      },
+      {
+        kicker: `現實落差 02｜生病時的醫療選擇權`,
+        line1: `有人生病可以直接選擇最好的治療；有人只能先問：「這樣要花多少錢？」`,
+        line2: `保險的作用：讓躺在病床上的人，把注意力放在「怎麼活下來」而非餘額。`
+      },
+      {
+        kicker: `現實落差 03｜失去工作時的停工緩衝`,
+        line1: `有人失去工作只是暫時停下來；有人一停下來，全家的生活就跟著停下來。`,
+        line2: `保險的作用：替收入中斷預留緩衝時間，不讓全家人的日常瞬間熄火。`
+      },
+      {
+        kicker: `現實落差 04｜替自己爭取正向的「不公平」`,
+        line1: `不是為了變得比別人有錢，也不是欺負別人，而是預先替自己準備籌碼。`,
+        line2: `保險的作用：在別人只能接受命運的時候，你和家人還多了一條路可以走。`
+      }
+    ];
+
+    const triptychData = {
+      1: {
+        unprotectedLabel: `無防線時被迫犧牲的明天`,
+        unprotectedDesc: `原本孩子可以安心念書，卻因為父親突然離世，被迫休學提早工作，家庭生活瞬間崩塌。`,
+        unprotectedBtn: `切換檢視：有純壽險保障時`,
+        protectedLabel: `有籌碼時守住的選擇權`,
+        protectedDesc: `父母買純壽險不是期待離開，而是確保即使發生風險，孩子仍能繼續長大求學、房貸續繳、長輩照樣受照顧。`,
+        protectedBtn: `切換檢視：無防線時的衝擊`
+      },
+      2: {
+        unprotectedLabel: `無防線時被迫犧牲的明天`,
+        unprotectedDesc: `原本有機會安心接受最好的醫療方案，卻因自費醫療開銷過高，只能在病床上每天計算餘額，甚至選擇放棄。`,
+        unprotectedBtn: `切換檢視：有醫療險保障時`,
+        protectedLabel: `有籌碼時守住的選擇權`,
+        protectedDesc: `買醫療險不是期待生病，而是希望躺在病床上時，能專注在「怎麼活下來」，擁有選擇好治療的底氣。`,
+        protectedBtn: `切換檢視：無防線時的衝擊`
+      },
+      3: {
+        unprotectedLabel: `無防線時被迫犧牲的明天`,
+        unprotectedDesc: `原本不用賣房子，卻因為長年的醫療與照護開銷，不得不把一輩子累積下來的資產一點一點變現。`,
+        unprotectedBtn: `切換檢視：有長照與資產防線時`,
+        protectedLabel: `有籌碼時守住的選擇權`,
+        protectedDesc: `預先配置長照與風險緩衝，讓風險的代價由制度承接，守住多年心血累積的房產與明日資產不被迫拆賣。`,
+        protectedBtn: `切換檢視：無防線時的衝擊`
+      }
+    };
+
+    const personasData = [
+      {
+        title: `育兒房貸家庭：高責任期的風險防線優先`,
+        blueprintTitle: `責任集中在「孩子成長」與「房貸延續」`,
+        centerSub: `雙薪支柱・房貸負債中`,
+        parents: `高齡照護預備：中`,
+        children: `教育與純壽險：極高`,
+        income: `停工醫療緩衝：極高`,
+        legacy: `資產移轉規劃：低`,
+        family: `配偶＋年幼子女`,
+        debt: `高房貸・固定月薪`,
+        solution: `純壽險＋醫療＋失能`,
+        weights: [95, 70, 35, 15],
+        lineWidths: { parents: 2, children: 4, income: 4, legacy: 1.5 }
+      },
+      {
+        title: `三明治照護支柱：上老下小雙向承壓`,
+        blueprintTitle: `雙親照護與自身健康皆不可失守`,
+        centerSub: `家庭核心・雙向責任`,
+        parents: `父母長照需求：極高`,
+        children: `子女責任延續：高`,
+        income: `收入中斷防線：極高`,
+        legacy: `現金流配置：中`,
+        family: `年邁父母＋未成年子女`,
+        debt: `雙邊生活與照護支出`,
+        solution: `醫療＋長照現金流＋壽險`,
+        weights: [90, 88, 45, 25],
+        lineWidths: { parents: 4, children: 3, income: 4, legacy: 2 }
+      },
+      {
+        title: `單身專業工作者：一人停工即全額斷流`,
+        blueprintTitle: `背後無家族接手，首重病床選擇與停工現金流`,
+        centerSub: `獨立生活・靠自己扛`,
+        parents: `父母隱性依賴：中`,
+        children: `子女撫養責任：無`,
+        income: `醫療與失能緩衝：極高`,
+        legacy: `退休現金流準備：高`,
+        family: `單身獨立・需自理風險`,
+        debt: `房租或個人貸款`,
+        solution: `高額醫療＋收入補償＋長壽預備`,
+        weights: [85, 80, 55, 10],
+        lineWidths: { parents: 2, children: 1, income: 4.5, legacy: 2 }
+      },
+      {
+        title: `高資產傳承階段：避免變現損耗與定向移轉`,
+        blueprintTitle: `守住既有資產，規劃「如何留給下一代」`,
+        centerSub: `資產豐厚・重視延續`,
+        parents: `自身長壽準備：高`,
+        children: `下一代資產交接：極高`,
+        income: `醫療品質維持：高`,
+        legacy: `資產配置與傳承：極高`,
+        family: `配偶＋成年或下一代`,
+        debt: `低負債・高資產結構`,
+        solution: `資產配置＋現金流＋定向傳承`,
+        weights: [45, 75, 92, 95],
+        lineWidths: { parents: 2.5, children: 3.5, income: 2, legacy: 4.5 }
+      }
+    ];
+
+    const questionsData = [
+      {
+        label: `問題 01 拆解｜父母老了，怎麼辦？`,
+        title: `避免長照壓垮現金流，進而被迫變賣房產`,
+        body: `長輩年邁後的醫療與長期照護，往往是持續數年的財務消耗。若沒有預先設計穩定的照護現金流或專款防線，家庭最後常得動用原本要留給明天的儲蓄與不動產。`,
+        action: `盤點父母現有醫療與長照資源 → 評估自身月可負擔額度 → 優先建立不侵蝕家庭本金的照護緩衝。`,
+        shortSub: `長輩照護責任與孝親現金流防線`
+      },
+      {
+        label: `問題 02 拆解｜孩子還沒長大，怎麼辦？`,
+        title: `不因一個人的離開，讓孩子的未來被迫休學改寫`,
+        body: `父母投保純壽險不是期待自己離開，而是算清楚：在孩子獨立前，學費、生活費與房貸還需要幾年？先將這段責任期的缺口用保障補齊。`,
+        action: `計算孩子距離獨立尚餘年數 → 加上剩餘房貸與家庭月開銷 → 配置足額定期或純壽險保障。`,
+        shortSub: `孩子成年求學與房貸延續之純壽險責任`
+      },
+      {
+        label: `問題 03 拆解｜如果自己不能工作，家庭怎麼辦？`,
+        title: `解決「人停下來，全家生活就停下來」的停工危機`,
+        body: `失去工作能力或遭遇重病時，最大的恐懼往往不是治療本身，而是日常收入歸零後，房貸、帳單與三餐依然每天發生。`,
+        action: `預留治療期間的醫療自費選擇權 → 建立至少 12 至 24 個月的收入中斷補償與失能現金流。`,
+        shortSub: `重大傷病、自費醫療與收入中斷緩衝`
+      },
+      {
+        label: `問題 04 拆解｜如果活得夠久，錢不夠用，怎麼辦？`,
+        title: `提早預備長壽現金流，讓老後生活不至捉襟見肘`,
+        body: `活得夠久是福氣，但若沒有與生命等長的穩定現金流，晚年反而會因為擔心坐吃山空而失去生活品質與醫療選擇權。`,
+        action: `估算退休後每月基本開銷與醫療預備 → 將部分累積資產轉為可持續領取的穩定現金流。`,
+        shortSub: `長壽風險與退休後穩定現金流規劃`
+      },
+      {
+        label: `問題 05 拆解｜如果資產很多，將來怎麼留給下一代？`,
+        title: `透過資產配置，讓心血平穩、精準地傳遞`,
+        body: `資產多的人需要面對的不是短期斷炊，而是資產如何保全、如何避免移轉過程產生爭議或被迫低價變現。`,
+        action: `區分自用養老資產與可傳承資產 → 善用保險指定受益與資產配置特性，完成平順移轉。`,
+        shortSub: `資產保全、配置與下一代定向傳承`
+      },
+      {
+        label: `問題 06 拆解｜如果發生最壞情況，如何讓家人不跟著受傷？`,
+        title: `為整個家庭築起隔離風險的最後一道牆`,
+        body: `風險最可怕的是連鎖效應——一個人倒下，拖垮配偶、父母與孩子的未來。整合性的風險方案，是讓壞事停在財務層面，不蔓延成全家人的長期創傷。`,
+        action: `每年檢視一次「家庭、收入、資產、負債、責任」變化 → 確保每個脆弱環節都有預先準備的答案。`,
+        shortSub: `整體家庭防護網，阻斷風險連鎖擴散`
+      }
+    ];
+
+    const heroismSteps = [
+      {
+        kicker: `01｜敢站出來`,
+        title: `客戶遇事時不躲避，第一時間成為依靠`,
+        body: `真正值得被稱為「保險人」的人，並不是那個最會成交的人，而是在客戶人生最慌亂的時刻，第一個敢站出來接住問題的人。`
+      },
+      {
+        kicker: `02｜敢面對`,
+        title: `不迴避複雜現況，攤開真實風險與缺口`,
+        body: `不靠漂亮話術掩飾不足，而是與客戶一起把家庭、收入、資產、負債與責任攤開來看，誠實面對最壞情況可能發生的衝擊。`
+      },
+      {
+        kicker: `03｜敢處理`,
+        title: `把問題一個一個拆開，找出對應解法`,
+        body: `拒絕一體適用的罐頭保單。針對保障、現金流、醫療選擇與資產傳承，逐項拆解六大課題，陪客戶把每一個步驟落實。`
+      },
+      {
+        kicker: `04｜敢負責`,
+        title: `讓客戶在需要那天想起：「還好當初有人幫我想過」`,
+        body: `真正好的服務不是強迫塞進保單，而是在風雨真的降臨那天，理賠與方案確實運作，替客戶守住原本的生活與尊嚴。`
+      }
+    ];
+
+    /* =====================================================================
+       Application State (Persisted via notebookAppApi)
+       ===================================================================== */
+    const defaultChecklist = [
+      { status: `pending`, note: `` },
+      { status: `pending`, note: `` },
+      { status: `pending`, note: `` },
+      { status: `pending`, note: `` },
+      { status: `pending`, note: `` },
+      { status: `pending`, note: `` }
+    ];
+
+    const defaultSim = {
+      scenario: `income_stop`,
+      expense: 8,
+      months: 18,
+      medical: 60,
+      savings: 50,
+      insurance: 180
+    };
+
+    let appState = {
+      heroMode: `protected`,
+      realityGapIdx: 0,
+      triptychProtected: { 1: false, 2: false, 3: false },
+      personaIdx: 0,
+      selectedQuestionIdx: 0,
+      heroismStepIdx: 0,
+      sim: Object.assign({}, defaultSim),
+      checklist: JSON.parse(JSON.stringify(defaultChecklist))
+    };
+
+    let personaChartInstance = null;
+    let simChartInstance = null;
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Ignore transient host errors gracefully */
+        }
+      }
+    }
+
+    /* =====================================================================
+       Navigation & Scroll Helpers
+       ===================================================================== */
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    /* =====================================================================
+       Hero Interactive Diagram Functions
+       ===================================================================== */
+    function setHeroMode(mode) {
+      appState.heroMode = mode;
+      const btnProt = document.getElementById(`btn-hero-protected`);
+      const btnUnprot = document.getElementById(`btn-hero-unprotected`);
+      const stamp = document.getElementById(`hero-state-stamp`);
+      const dropPath = document.getElementById(`hero-path-drop`);
+      const bridgePath = document.getElementById(`hero-path-bridge`);
+      const zoneRight = document.getElementById(`hero-svg-zone-right`);
+
+      const isProt = mode === `protected`;
+      if (btnProt) btnProt.classList.toggle(`is-active`, isProt);
+      if (btnUnprot) btnUnprot.classList.toggle(`is-active`, !isProt);
+      if (stamp) {
+        stamp.textContent = isProt ? `目前檢視：有預備的「不公平」籌碼` : `目前檢視：無防線、只能接受命運`;
+        stamp.classList.toggle(`is-positive`, isProt);
+        stamp.classList.toggle(`is-error`, !isProt);
+      }
+      if (dropPath) dropPath.setAttribute(`opacity`, isProt ? `0.22` : `1`);
+      if (bridgePath) bridgePath.setAttribute(`opacity`, isProt ? `1` : `0.15`);
+      if (zoneRight) {
+        zoneRight.textContent = isProt ? `明天的選擇權延續` : `生活被迫改寫與犧牲`;
+        zoneRight.setAttribute(`fill`, isProt ? `var(--secondary)` : `var(--error)`);
+      }
+
+      const pillarTextsProt = [
+        `孩子繼續念書、家庭不崩塌`,
+        `病床上專注治療而非餘額`,
+        `守住累積資產、不必賣房`
+      ];
+      const pillarTextsUnprot = [
+        `孩子可能休學提早分擔家計`,
+        `被迫計算餘額甚至放棄治療`,
+        `長年資產一點一點被迫變現`
+      ];
+
+      for (let i = 1; i <= 3; i++) {
+        const dot = document.getElementById(`hero-dot-` + i);
+        const txt = document.getElementById(`hero-text-` + i);
+        if (dot) dot.setAttribute(`fill`, isProt ? `var(--secondary)` : `var(--error)`);
+        if (txt) txt.textContent = isProt ? pillarTextsProt[i - 1] : pillarTextsUnprot[i - 1];
+      }
+      saveState();
+    }
+
+    function selectRealityGap(idx) {
+      appState.realityGapIdx = idx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`gap-btn-` + i);
+        if (btn) btn.classList.toggle(`is-active`, i === idx);
+      }
+      const gap = realityGaps[idx];
+      if (!gap) return;
+      const kicker = document.getElementById(`hero-callout-kicker`);
+      const l1 = document.getElementById(`hero-callout-line1`);
+      const l2 = document.getElementById(`hero-callout-line2`);
+      if (kicker) kicker.textContent = gap.kicker;
+      if (l1) l1.textContent = gap.line1;
+      if (l2) l2.textContent = gap.line2;
+      saveState();
+    }
+
+    /* =====================================================================
+       Section 1: Triptych Interactive SVG Cards
+       ===================================================================== */
+    function renderTriptychCard(num) {
+      const isProt = !!appState.triptychProtected[num];
+      const data = triptychData[num];
+      if (!data) return;
+
+      const box = document.getElementById(`s` + num + `-box`);
+      const label = document.getElementById(`s` + num + `-status-label`);
+      const desc = document.getElementById(`s` + num + `-desc`);
+      const btn = document.getElementById(`s` + num + `-btn`);
+
+      if (box) box.classList.toggle(`is-protected`, isProt);
+      if (label) label.textContent = isProt ? data.protectedLabel : data.unprotectedLabel;
+      if (desc) desc.textContent = isProt ? data.protectedDesc : data.unprotectedDesc;
+      if (btn) {
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = isProt ? data.protectedBtn : data.unprotectedBtn;
+      }
+
+      if (num === 1) {
+        const crack = document.getElementById(`s1-crack`);
+        const shield = document.getElementById(`s1-shield`);
+        const beam = document.getElementById(`s1-lamp-beam`);
+        if (crack) crack.setAttribute(`opacity`, isProt ? `0` : `1`);
+        if (shield) shield.setAttribute(`opacity`, isProt ? `1` : `0`);
+        if (beam) beam.setAttribute(`opacity`, isProt ? `0.55` : `0.15`);
+      } else if (num === 2) {
+        const bUn = document.getElementById(`s2-badge-unprotected`);
+        const bPr = document.getElementById(`s2-badge-protected`);
+        const worry = document.getElementById(`s2-worry-bar`);
+        const focus = document.getElementById(`s2-focus-bar`);
+        if (bUn) bUn.setAttribute(`opacity`, isProt ? `0` : `1`);
+        if (bPr) bPr.setAttribute(`opacity`, isProt ? `1` : `0`);
+        if (worry) worry.setAttribute(`width`, isProt ? `14` : `88`);
+        if (focus) focus.setAttribute(`width`, isProt ? `94` : `22`);
+      } else if (num === 3) {
+        const bUn = document.getElementById(`s3-badge-unprotected`);
+        const bPr = document.getElementById(`s3-badge-protected`);
+        const drain = document.getElementById(`s3-drain`);
+        const wall = document.getElementById(`s3-wall`);
+        const b2 = document.getElementById(`s3-block-2`);
+        const b3 = document.getElementById(`s3-block-3`);
+        if (bUn) bUn.setAttribute(`opacity`, isProt ? `0` : `1`);
+        if (bPr) bPr.setAttribute(`opacity`, isProt ? `1` : `0`);
+        if (drain) drain.setAttribute(`opacity`, isProt ? `0` : `1`);
+        if (wall) wall.setAttribute(`opacity`, isProt ? `1` : `0`);
+        if (b2) b2.setAttribute(`fill`, isProt ? `var(--secondary)` : `var(--error)`);
+        if (b3) b3.setAttribute(`fill`, isProt ? `var(--secondary)` : `var(--error)`);
+      }
+
+      updateTriptychMasterLabel();
+    }
+
+    function toggleTriptychCard(num) {
+      appState.triptychProtected[num] = !appState.triptychProtected[num];
+      renderTriptychCard(num);
+      saveState();
+    }
+
+    function updateTriptychMasterLabel() {
+      const allProt = appState.triptychProtected[1] && appState.triptychProtected[2] && appState.triptychProtected[3];
+      const lbl = document.getElementById(`triptych-master-label`);
+      if (lbl) {
+        lbl.textContent = allProt ? `全部切回「無防線衝擊」` : `全部切換為「守住選擇權」`;
+      }
+    }
+
+    function toggleAllTriptych() {
+      const allProt = appState.triptychProtected[1] && appState.triptychProtected[2] && appState.triptychProtected[3];
+      const next = !allProt;
+      appState.triptychProtected = { 1: next, 2: next, 3: next };
+      renderTriptychCard(1);
+      renderTriptychCard(2);
+      renderTriptychCard(3);
+      saveState();
+    }
+
+    /* =====================================================================
+       Section 2: Persona Pattern Explorer & 6 Questions
+       ===================================================================== */
+    function initPersonaChart() {
+      const canvas = document.getElementById(`persona-radar-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const navy = getCssVar(`--data-1`);
+      const brass = getCssVar(`--data-2`);
+      const green = getCssVar(`--data-3`);
+      const slate = getCssVar(`--data-4`);
+      const gridColor = getCssVar(`--outline-variant`);
+      const textColor = getCssVar(`--on-surface`);
+
+      const p = personasData[appState.personaIdx] || personasData[0];
+
+      personaChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`風險保障（壽險/醫療）`, `日常與長照現金流`, `資產穩健配置`, `跨代財富傳承`],
+          datasets: [{
+            label: `概念需求權重`,
+            data: p.weights,
+            backgroundColor: [navy, green, brass, slate],
+            borderRadius: 2,
+            barThickness: 28
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return `需求相對比重：${ctx.parsed.x} / 100（依五大評估維度推導）`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 100,
+              grid: { color: gridColor },
+              ticks: { color: textColor }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: textColor, font: { weight: `600` } }
+            }
+          }
+        }
+      });
+    }
+
+    function selectPersona(idx) {
+      appState.personaIdx = idx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`persona-btn-` + i);
+        if (btn) btn.classList.toggle(`is-active`, i === idx);
+      }
+      const p = personasData[idx];
+      if (!p) return;
+
+      const cTitle = document.getElementById(`persona-chart-title`);
+      const bpTitle = document.getElementById(`blueprint-title`);
+      const bpSub = document.getElementById(`bp-center-sub`);
+      const bpParents = document.getElementById(`bp-txt-parents`);
+      const bpChildren = document.getElementById(`bp-txt-children`);
+      const bpIncome = document.getElementById(`bp-txt-income`);
+      const bpLegacy = document.getElementById(`bp-txt-legacy`);
+      const pmFam = document.getElementById(`pm-family`);
+      const pmDebt = document.getElementById(`pm-debt`);
+      const pmSol = document.getElementById(`pm-solution`);
+
+      if (cTitle) cTitle.textContent = p.title;
+      if (bpTitle) bpTitle.textContent = p.blueprintTitle;
+      if (bpSub) bpSub.textContent = p.centerSub;
+      if (bpParents) bpParents.textContent = p.parents;
+      if (bpChildren) bpChildren.textContent = p.children;
+      if (bpIncome) bpIncome.textContent = p.income;
+      if (bpLegacy) bpLegacy.textContent = p.legacy;
+      if (pmFam) pmFam.textContent = p.family;
+      if (pmDebt) pmDebt.textContent = p.debt;
+      if (pmSol) pmSol.textContent = p.solution;
+
+      const lParents = document.getElementById(`bp-line-parents`);
+      const lChildren = document.getElementById(`bp-line-children`);
+      const lIncome = document.getElementById(`bp-line-income`);
+      const lLegacy = document.getElementById(`bp-line-legacy`);
+      if (lParents) lParents.setAttribute(`stroke-width`, p.lineWidths.parents);
+      if (lChildren) lChildren.setAttribute(`stroke-width`, p.lineWidths.children);
+      if (lIncome) lIncome.setAttribute(`stroke-width`, p.lineWidths.income);
+      if (lLegacy) lLegacy.setAttribute(`stroke-width`, p.lineWidths.legacy);
+
+      if (personaChartInstance) {
+        personaChartInstance.data.datasets[0].data = p.weights;
+        personaChartInstance.update();
+      }
+      saveState();
+    }
+
+    function selectQuestion(idx) {
+      appState.selectedQuestionIdx = idx;
+      for (let i = 0; i < 6; i++) {
+        const card = document.getElementById(`q-card-` + i);
+        if (card) card.classList.toggle(`is-selected`, i === idx);
+      }
+      const q = questionsData[idx];
+      if (!q) return;
+      const lbl = document.getElementById(`qd-label`);
+      const title = document.getElementById(`qd-title`);
+      const body = document.getElementById(`qd-body`);
+      const action = document.getElementById(`qd-action`);
+      if (lbl) lbl.textContent = q.label;
+      if (title) title.textContent = q.title;
+      if (body) body.textContent = q.body;
+      if (action) action.textContent = q.action;
+      saveState();
+    }
+
+    /* =====================================================================
+       Section 3: Scenario Simulator Calculator (Dedicated Slider/Number Sync)
+       ===================================================================== */
+    function syncExpenseFromSlider(val) {
+      const num = document.getElementById(`input-expense`);
+      if (num) num.value = val;
+      appState.sim.expense = parseFloat(val) || 8;
+      updateSimulation();
+    }
+    function syncExpenseFromNumber(val) {
+      const sld = document.getElementById(`slider-expense`);
+      const parsed = Math.min(25, Math.max(3, parseFloat(val) || 3));
+      if (sld) sld.value = parsed;
+      appState.sim.expense = parsed;
+      updateSimulation();
+    }
+
+    function syncMonthsFromSlider(val) {
+      const num = document.getElementById(`input-months`);
+      if (num) num.value = val;
+      appState.sim.months = parseInt(val, 10) || 18;
+      updateSimulation();
+    }
+    function syncMonthsFromNumber(val) {
+      const sld = document.getElementById(`slider-months`);
+      const parsed = Math.min(60, Math.max(6, parseInt(val, 10) || 6));
+      if (sld) sld.value = parsed;
+      appState.sim.months = parsed;
+      updateSimulation();
+    }
+
+    function syncMedicalFromSlider(val) {
+      const num = document.getElementById(`input-medical`);
+      if (num) num.value = val;
+      appState.sim.medical = parseFloat(val) || 0;
+      updateSimulation();
+    }
+    function syncMedicalFromNumber(val) {
+      const sld = document.getElementById(`slider-medical`);
+      const parsed = Math.min(300, Math.max(0, parseFloat(val) || 0));
+      if (sld) sld.value = parsed;
+      appState.sim.medical = parsed;
+      updateSimulation();
+    }
+
+    function syncSavingsFromSlider(val) {
+      const num = document.getElementById(`input-savings`);
+      if (num) num.value = val;
+      appState.sim.savings = parseFloat(val) || 0;
+      updateSimulation();
+    }
+    function syncSavingsFromNumber(val) {
+      const sld = document.getElementById(`slider-savings`);
+      const parsed = Math.min(400, Math.max(0, parseFloat(val) || 0));
+      if (sld) sld.value = parsed;
+      appState.sim.savings = parsed;
+      updateSimulation();
+    }
+
+    function syncInsuranceFromSlider(val) {
+      const num = document.getElementById(`input-insurance`);
+      if (num) num.value = val;
+      appState.sim.insurance = parseFloat(val) || 0;
+      updateSimulation();
+    }
+    function syncInsuranceFromNumber(val) {
+      const sld = document.getElementById(`slider-insurance`);
+      const parsed = Math.min(600, Math.max(0, parseFloat(val) || 0));
+      if (sld) sld.value = parsed;
+      appState.sim.insurance = parsed;
+      updateSimulation();
+    }
+
+    function applyPreset(presetName) {
+      if (presetName === `family`) {
+        appState.sim = { scenario: `pillar_loss`, expense: 9, months: 36, medical: 30, savings: 60, insurance: 350 };
+      } else if (presetName === `sandwich`) {
+        appState.sim = { scenario: `medical_crisis`, expense: 10, months: 24, medical: 120, savings: 80, insurance: 220 };
+      } else {
+        appState.sim = { scenario: `income_stop`, expense: 5, months: 12, medical: 50, savings: 30, insurance: 100 };
+      }
+      syncInputsFromSimState();
+      updateSimulation();
+    }
+
+    function syncInputsFromSimState() {
+      const s = appState.sim;
+      const sc = document.getElementById(`sim-scenario`);
+      if (sc) sc.value = s.scenario;
+      const map = [
+        [`expense`, s.expense],
+        [`months`, s.months],
+        [`medical`, s.medical],
+        [`savings`, s.savings],
+        [`insurance`, s.insurance]
+      ];
+      map.forEach(function(pair) {
+        const sl = document.getElementById(`slider-` + pair[0]);
+        const nu = document.getElementById(`input-` + pair[0]);
+        if (sl) sl.value = pair[1];
+        if (nu) nu.value = pair[1];
+      });
+    }
+
+    function initSimChart() {
+      const canvas = document.getElementById(`sim-trajectory-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const navy = getCssVar(`--data-1`);
+      const green = getCssVar(`--data-3`);
+      const err = getCssVar(`--error`);
+      const gridColor = getCssVar(`--outline-variant`);
+      const textColor = getCssVar(`--on-surface`);
+
+      simChartInstance = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels: [],
+          datasets: [
+            {
+              label: `有保險籌碼（預備金＋保障緩衝）`,
+              data: [],
+              borderColor: green,
+              backgroundColor: green,
+              borderWidth: 2.5,
+              tension: 0.15,
+              pointRadius: 2
+            },
+            {
+              label: `無保險防線（僅靠現有預備金）`,
+              data: [],
+              borderColor: err,
+              backgroundColor: err,
+              borderWidth: 2,
+              borderDash: [6, 4],
+              tension: 0.15,
+              pointRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: { color: textColor, boxWidth: 14 }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  const v = ctx.parsed.y;
+                  return `${ctx.dataset.label}：${v} 萬元${v < 0 ? `（資金見底，須動用明日資產）` : ``}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: textColor }
+            },
+            y: {
+              grid: { color: function(c) { return c.tick && c.tick.value === 0 ? navy : gridColor; } },
+              ticks: {
+                color: textColor,
+                callback: function(val) { return val + `萬`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateSimulation() {
+      const scEl = document.getElementById(`sim-scenario`);
+      if (scEl) appState.sim.scenario = scEl.value;
+
+      const s = appState.sim;
+      const totalNeed = Math.round(s.expense * s.months + s.medical);
+      const totalBuffer = Math.round(s.savings + s.insurance);
+      const netMargin = totalBuffer - totalNeed;
+
+      // How many months bare savings last after upfront medical cost
+      const afterMedBare = s.savings - s.medical;
+      const bareMonths = afterMedBare <= 0 ? 0 : Math.min(s.months, Math.floor(afterMedBare / s.expense));
+
+      const kpiNeed = document.getElementById(`kpi-need`);
+      const kpiNeedSub = document.getElementById(`kpi-need-sub`);
+      const kpiBare = document.getElementById(`kpi-bare-months`);
+      const kpiBareSub = document.getElementById(`kpi-bare-sub`);
+      const kpiNet = document.getElementById(`kpi-net-status`);
+      const kpiNetSub = document.getElementById(`kpi-net-sub`);
+
+      if (kpiNeed) kpiNeed.textContent = `${totalNeed} 萬元`;
+      if (kpiNeedSub) kpiNeedSub.textContent = `${s.months} 個月支出（${Math.round(s.expense * s.months)}萬）＋醫療處置 ${s.medical} 萬`;
+
+      if (kpiBare) kpiBare.textContent = `${bareMonths} 個月`;
+      if (kpiBareSub) {
+        kpiBareSub.textContent = bareMonths < s.months
+          ? `距離守住 ${s.months} 個月還差 ${s.months - bareMonths} 個月缺口`
+          : `僅靠現金已可支撐本次設定期間`;
+      }
+
+      if (kpiNet) {
+        kpiNet.textContent = netMargin >= 0 ? `+${netMargin} 萬元餘裕` : `缺口 ${Math.abs(netMargin)} 萬元`;
+      }
+      if (kpiNetSub) {
+        kpiNetSub.classList.remove(`is-positive`, `is-error`);
+        if (netMargin >= 0) {
+          kpiNetSub.classList.add(`is-positive`);
+          kpiNetSub.textContent = `守住選擇權：無須變賣房產或中斷學業`;
+        } else {
+          kpiNetSub.classList.add(`is-error`);
+          kpiNetSub.textContent = `生活恐被迫改寫：仍須補強 ${Math.abs(netMargin)} 萬保障`;
+        }
+      }
+
+      // Update reactive Shield SVG
+      const maxScale = Math.max(totalNeed, totalBuffer, 100);
+      const tideH = Math.max(24, Math.min(145, Math.round((totalNeed / maxScale) * 145)));
+      const wallH = Math.max(24, Math.min(145, Math.round((totalBuffer / maxScale) * 145)));
+
+      const tideBar = document.getElementById(`svg-tide-bar`);
+      const tideVal = document.getElementById(`svg-tide-val`);
+      const wallBar = document.getElementById(`svg-wall-bar`);
+      const wallVal = document.getElementById(`svg-wall-val`);
+      const assetStat = document.getElementById(`svg-asset-status`);
+      const shieldTitle = document.getElementById(`shield-title`);
+      const shieldSummary = document.getElementById(`shield-summary`);
+
+      if (tideBar) {
+        tideBar.setAttribute(`y`, 190 - tideH);
+        tideBar.setAttribute(`height`, tideH);
+      }
+      if (tideVal) {
+        tideVal.setAttribute(`y`, 182 - tideH);
+        tideVal.textContent = `${totalNeed}萬`;
+      }
+      if (wallBar) {
+        wallBar.setAttribute(`y`, 190 - wallH);
+        wallBar.setAttribute(`height`, wallH);
+        wallBar.setAttribute(`fill`, netMargin >= 0 ? `var(--secondary-wash)` : `var(--error-wash)`);
+        wallBar.setAttribute(`stroke`, netMargin >= 0 ? `var(--secondary)` : `var(--error)`);
+      }
+      if (wallVal) {
+        wallVal.setAttribute(`y`, 182 - wallH);
+        wallVal.setAttribute(`fill`, netMargin >= 0 ? `var(--secondary)` : `var(--error)`);
+        wallVal.textContent = `${totalBuffer}萬`;
+      }
+      if (assetStat) {
+        assetStat.textContent = netMargin >= 0 ? `完好守住` : `承壓風險`;
+        assetStat.setAttribute(`fill`, netMargin >= 0 ? `var(--secondary)` : `var(--error)`);
+      }
+      if (shieldTitle) {
+        shieldTitle.textContent = netMargin >= 0 ? `選擇權防線穩固` : `防線出現財務缺口`;
+      }
+      if (shieldSummary) {
+        shieldSummary.textContent = netMargin >= 0
+          ? `目前籌碼足以承受本次模擬衝擊，不必動用不動產或中斷孩子學業。`
+          : `若發生此情境，現有儲蓄與保單仍不足 ${Math.abs(netMargin)} 萬元，可能迫使家庭變賣既有資產。`;
+      }
+
+      // Update trajectory Chart.js
+      if (simChartInstance) {
+        const steps = 6;
+        const stepMonths = Math.max(1, Math.round(s.months / steps));
+        const labels = [];
+        const withIns = [];
+        const noIns = [];
+        for (let i = 0; i <= steps; i++) {
+          const m = i === steps ? s.months : i * stepMonths;
+          labels.push(`第 ${m} 個月`);
+          const spent = s.medical + s.expense * m;
+          withIns.push(Math.round(totalBuffer - spent));
+          noIns.push(Math.round(s.savings - spent));
+        }
+        simChartInstance.data.labels = labels;
+        simChartInstance.data.datasets[0].data = withIns;
+        simChartInstance.data.datasets[1].data = noIns;
+        simChartInstance.update();
+      }
+
+      saveState();
+    }
+
+    /* =====================================================================
+       Section 3B: Persistent 6-Question Readiness Tracker
+       ===================================================================== */
+    function renderChecklist() {
+      const list = document.getElementById(`tracker-list`);
+      if (!list) return;
+      list.innerHTML = ``;
+
+      let readyCount = 0;
+      questionsData.forEach(function(q, idx) {
+        const itemState = appState.checklist[idx] || { status: `pending`, note: `` };
+        if (itemState.status === `ready`) readyCount++;
+
+        const row = document.createElement(`div`);
+        row.className = `tracker-item`;
+
+        const infoDiv = document.createElement(`div`);
+        const pTitle = document.createElement(`p`);
+        pTitle.className = `tracker-item-q`;
+        pTitle.textContent = `0${idx + 1}｜${q.label.split(`｜`)[1]}`;
+        const pSub = document.createElement(`p`);
+        pSub.className = `tracker-item-sub`;
+        pSub.textContent = q.shortSub;
+        infoDiv.appendChild(pTitle);
+        infoDiv.appendChild(pSub);
+
+        const noteDiv = document.createElement(`div`);
+        noteDiv.className = `field-block`;
+        const noteLbl = document.createElement(`label`);
+        noteLbl.setAttribute(`for`, `tracker-note-` + idx);
+        noteLbl.textContent = `家庭備忘（例：缺口年數、現有保單）`;
+        const noteInput = document.createElement(`input`);
+        noteInput.type = `text`;
+        noteInput.id = `tracker-note-` + idx;
+        noteInput.className = `charter-input`;
+        noteInput.value = itemState.note || ``;
+        noteInput.oninput = function() { updateChecklistNote(idx, this.value); };
+        noteDiv.appendChild(noteLbl);
+        noteDiv.appendChild(noteInput);
+
+        const btnGroup = document.createElement(`div`);
+        btnGroup.className = `status-pill-group`;
+
+        const statuses = [
+          { key: `pending`, label: `待盤點`, cls: `is-pending` },
+          { key: `reviewing`, label: `釐清中`, cls: `is-reviewing` },
+          { key: `ready`, label: `已備妥`, cls: `is-ready` }
+        ];
+        statuses.forEach(function(st) {
+          const b = document.createElement(`button`);
+          b.type = `button`;
+          b.className = `status-btn` + (itemState.status === st.key ? ` ` + st.cls : ``);
+          b.textContent = st.label;
+          b.onclick = function() { setChecklistStatus(idx, st.key); };
+          btnGroup.appendChild(b);
+        });
+
+        row.appendChild(infoDiv);
+        row.appendChild(noteDiv);
+        row.appendChild(btnGroup);
+        list.appendChild(row);
+      });
+
+      const pct = Math.round((readyCount / 6) * 100);
+      const badge = document.getElementById(`tracker-score-badge`);
+      const pctLabel = document.getElementById(`tracker-percent-label`);
+      const bar = document.getElementById(`tracker-progress-bar`);
+      const fill = document.getElementById(`tracker-progress-fill`);
+
+      if (badge) badge.textContent = `已備妥 ${readyCount} / 6 項`;
+      if (pctLabel) pctLabel.textContent = `${pct}% 完成`;
+      if (bar) bar.setAttribute(`aria-valuenow`, pct);
+      if (fill) fill.style.width = `${pct}%`;
+    }
+
+    function setChecklistStatus(idx, status) {
+      if (!appState.checklist[idx]) appState.checklist[idx] = { status: `pending`, note: `` };
+      appState.checklist[idx].status = status;
+      renderChecklist();
+      const fb = document.getElementById(`tracker-feedback`);
+      if (fb) fb.textContent = `已更新第 0${idx + 1} 項盤點狀態並儲存。`;
+      saveState();
+    }
+
+    function updateChecklistNote(idx, val) {
+      if (!appState.checklist[idx]) appState.checklist[idx] = { status: `pending`, note: `` };
+      appState.checklist[idx].note = val;
+      saveState();
+    }
+
+    function exportChecklist() {
+      const s = appState.sim;
+      const lines = [
+        `《保險，是替客戶創造一場不公平》個人風險盤點與試算摘要`,
+        `==================================================`,
+        `[情境壓力測試參數]`,
+        `- 測試情境：${s.scenario}`,
+        `- 家庭每月支出：${s.expense} 萬元`,
+        `- 模擬衝擊期間：${s.months} 個月`,
+        `- 醫療／處置費用：${s.medical} 萬元`,
+        `- 緊急預備金：${s.savings} 萬元`,
+        `- 已配置保險緩衝：${s.insurance} 萬元`,
+        ``,
+        `[六大人生課題盤點進度]`
+      ];
+      questionsData.forEach(function(q, i) {
+        const st = appState.checklist[i] || { status: `pending`, note: `` };
+        const stMap = { pending: `待盤點`, reviewing: `釐清中`, ready: `已備妥` };
+        lines.push(`0${i + 1}. ${q.label.split(`｜`)[1]} [${stMap[st.status] || `待盤點`}]`);
+        if (st.note) lines.push(`   備忘：${st.note}`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `insurance-readiness-summary.txt`
+        });
+      }
+      const fb = document.getElementById(`tracker-feedback`);
+      if (fb) fb.textContent = `已匯出個人風險盤點摘要檔案。`;
+    }
+
+    function resetTrackerState(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `再按一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `重設追蹤與試算`;
+
+      appState.sim = Object.assign({}, defaultSim);
+      appState.checklist = JSON.parse(JSON.stringify(defaultChecklist));
+      syncInputsFromSimState();
+      updateSimulation();
+      renderChecklist();
+      const fb = document.getElementById(`tracker-feedback`);
+      if (fb) fb.textContent = `已重設試算參數與六大課題盤點清單。`;
+      saveState();
+    }
+
+    /* =====================================================================
+       Section 4: Heroism 4-Step Selector
+       ===================================================================== */
+    function selectHeroismStep(idx) {
+      appState.heroismStepIdx = idx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`step-btn-` + i);
+        const colRect = document.getElementById(`col-rect-` + i);
+        const colTxt = document.getElementById(`col-txt-` + i);
+        const active = i === idx;
+        if (btn) btn.classList.toggle(`is-active`, active);
+        if (colRect) {
+          colRect.setAttribute(`fill`, active ? `var(--primary)` : `var(--background)`);
+          colRect.setAttribute(`stroke`, active ? `var(--outline)` : `var(--outline-variant)`);
+          colRect.setAttribute(`stroke-width`, active ? `2` : `1.5`);
+        }
+        if (colTxt) {
+          colTxt.setAttribute(`fill`, active ? `var(--on-primary)` : `var(--on-surface)`);
+        }
+      }
+      const step = heroismSteps[idx];
+      if (!step) return;
+      const k = document.getElementById(`heroism-kicker`);
+      const t = document.getElementById(`heroism-title`);
+      const b = document.getElementById(`heroism-body`);
+      if (k) k.textContent = step.kicker;
+      if (t) t.textContent = step.title;
+      if (b) b.textContent = step.body;
+      saveState();
+    }
+
+    /* =====================================================================
+       Initialization & Scroll Reveal
+       ===================================================================== */
+    function setupRevealObserver() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) return;
+      els.forEach(function(el) { el.classList.add(`is-pending`); });
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove(`is-pending`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function(el) { obs.observe(el); });
+    }
+
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.heroMode) appState.heroMode = saved.heroMode;
+            if (typeof saved.realityGapIdx === `number`) appState.realityGapIdx = saved.realityGapIdx;
+            if (saved.triptychProtected) appState.triptychProtected = saved.triptychProtected;
+            if (typeof saved.personaIdx === `number`) appState.personaIdx = saved.personaIdx;
+            if (typeof saved.selectedQuestionIdx === `number`) appState.selectedQuestionIdx = saved.selectedQuestionIdx;
+            if (typeof saved.heroismStepIdx === `number`) appState.heroismStepIdx = saved.heroismStepIdx;
+            if (saved.sim) appState.sim = Object.assign({}, defaultSim, saved.sim);
+            if (Array.isArray(saved.checklist) && saved.checklist.length === 6) appState.checklist = saved.checklist;
+          }
+        } catch (err) {
+          /* Fallback cleanly to default state */
+        }
+      }
+
+      initPersonaChart();
+      initSimChart();
+
+      setHeroMode(appState.heroMode);
+      selectRealityGap(appState.realityGapIdx);
+      renderTriptychCard(1);
+      renderTriptychCard(2);
+      renderTriptychCard(3);
+      selectPersona(appState.personaIdx);
+      selectQuestion(appState.selectedQuestionIdx);
+      syncInputsFromSimState();
+      updateSimulation();
+      renderChecklist();
+      selectHeroismStep(appState.heroismStepIdx);
+      setupRevealObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

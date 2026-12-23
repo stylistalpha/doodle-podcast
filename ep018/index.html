@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>你賣不起高客單，通常不是客戶沒錢｜高價值保障規劃互動指南</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic & light state tints */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+      --tint-danger: #fdf2f2;
+      --tint-danger-border: #e8b3ae;
+      --tint-positive: #eef6f2;
+      --tint-positive-border: #9ec7b5;
+      --tint-gold: #fef7e0;
+      --tint-gold-border: #e6c665;
+      --tint-slate: #eef4f6;
+      --tint-slate-border: #adc8d1;
+
+      /* Fonts (Non-Latin primary first) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p { margin: 0; }
+    .prose-limit { max-width: 65ch; }
+
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .serif-num {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Briefing Defining Treatment #1: Dossier section bar with signal-gold pill */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+
+    /* Briefing Defining Treatment #2: Editorial serif headline with petrol-slate standfirst */
+    .hero-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-xl);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin-bottom: var(--space-md);
+    }
+    .hero-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      max-width: 58ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Briefing Defining Treatment #3: Crisp white bordered figure cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-tight {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .figure-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Briefing Defining Treatment #4: Numbered index badges */
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Briefing Defining Treatment #5: Warm stone callout / aside box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    /* Quick jump navigation inside hero (scroll anchors, never swapping views) */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .nav-anchor {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-anchor:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+      transform: translateY(-1px);
+    }
+
+    /* Section Headers */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: var(--heading-tracking);
+    }
+    .section-deck {
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--secondary);
+      max-width: 65ch;
+      margin-top: var(--space-xs);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Interactive Split Panels */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .equal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary.is-active,
+    .btn-toggle.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline);
+    }
+    .btn-gold:hover {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Interactive SVG Stage */
+    .svg-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .svg-frame {
+      width: 100%;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* SVG Hotspot Accessibility & Interactivity */
+    .svg-hotspot {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-hotspot:hover {
+      opacity: 0.9;
+    }
+    .svg-hotspot-ring {
+      transition: stroke-width var(--dur-micro) var(--ease-out), fill var(--dur-micro) var(--ease-out);
+    }
+
+    /* Hotspot Selector Bar (Keyboard & Touch Equivalent) */
+    .hotspot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .hotspot-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .hotspot-btn:hover {
+      border-color: var(--outline);
+      background: var(--surface-container-high);
+    }
+    .hotspot-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    /* Detail Briefing Card beside SVG */
+    .insight-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quote-strip {
+      border-left: 3px solid var(--primary-container);
+      background: var(--tint-gold);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+    .contrast-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .contrast-item {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+    .contrast-trap {
+      background: var(--tint-danger);
+      border: 1px solid var(--tint-danger-border);
+    }
+    .contrast-pro {
+      background: var(--tint-positive);
+      border: 1px solid var(--tint-positive-border);
+    }
+    .tag-label {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-xs);
+    }
+    .tag-trap {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .tag-pro {
+      background: var(--positive);
+      color: var(--on-error);
+    }
+    .tag-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Form Controls — Always visible label above input */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 128px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: var(--space-xl);
+      font-family: var(--font-body);
+    }
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--secondary);
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+      height: 360px;
+    }
+
+    /* Comparison Table */
+    .dossier-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .dossier-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    .dossier-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .dossier-table tr:last-child td {
+      border-bottom: none;
+    }
+    .dossier-table tr.is-highlighted {
+      background: var(--tint-gold);
+    }
+    .num-col {
+      text-align: right !important;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Calculator Layout */
+    .calc-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .calc-inputs {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .calc-outputs {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .compare-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .plan-card-trap {
+      background: var(--tint-danger);
+      border: 1px solid var(--tint-danger-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .plan-card-pro {
+      background: var(--tint-slate);
+      border: 1px solid var(--tint-slate-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    /* Priority Allocation Tracker inside Calculator */
+    .priority-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .priority-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .priority-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* Self Audit Checklist */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .audit-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .audit-item.is-checked {
+      background: var(--tint-positive);
+      border-color: var(--tint-positive-border);
+    }
+    .audit-toggle-btn {
+      min-height: 44px;
+      min-width: 112px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .audit-toggle-btn.is-on {
+      background: var(--positive);
+      color: var(--on-error);
+      border-color: var(--positive);
+    }
+
+    /* Container Queries for Adaptive Cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 420px) {
+      .priority-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .dual-input-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .audit-item {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Status & Persistence Bar */
+    .status-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .status-msg {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 900px) {
+      .hero-layout,
+      .split-grid,
+      .calc-shell,
+      .audit-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card,
+      .calc-inputs,
+      .insight-panel {
+        padding: var(--space-md);
+      }
+      .chart-box {
+        min-height: 280px;
+        height: 300px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- ==================== HERO DOSSIER HEADER ==================== -->
+    <header class="hero-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">互動策略指南</span>
+          <span class="dossier-meta">ADVISORY DOSSIER · 認知突破與家庭風險規劃</span>
+        </div>
+        <span class="dossier-meta">閱讀與演練時間：約 6 分鐘</span>
+      </div>
+
+      <h1 class="hero-title">你賣不起高客單，通常不是客戶沒錢</h1>
+      <p class="hero-standfirst">
+        客戶的錢，通常比你的膽子多。業務員最昂貴的「窮人思維」，不是商品不熟，而是太熟悉客戶的錢包——客戶還沒說不要，你已經先替他拒絕自己。
+      </p>
+
+      <div class="hero-layout">
+        <div class="aside-box">
+          <p class="prose-limit">
+            在保險顧問實務中，許多人誤以為高客單代表「讓客戶多買一點」或「敢不敢開高保費」。事實恰恰相反：真正的專業，是從<strong>「客戶最多願意花多少？」</strong>切換成<strong>「如果今天真的發生事情，這個家庭真正需要多少保障？」</strong>。
+          </p>
+          <div class="section-nav" role="navigation" aria-label="章節導覽">
+            <a class="nav-anchor" href="#sec-theatre">01 諮詢桌心理劇場</a>
+            <a class="nav-anchor" href="#sec-asymmetry">02 風險與保費落差</a>
+            <a class="nav-anchor" href="#sec-patterns">03 客單天花板模式</a>
+            <a class="nav-anchor" href="#sec-calculator">04 家庭缺口計算機</a>
+            <a class="nav-anchor" href="#sec-objection">05 「貴」字實戰應對</a>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="figure-card-tight">
+            <div class="figure-label">自我設限臨界點</div>
+            <div class="figure-value mono-num">5 分鐘</div>
+            <div class="figure-sub">坐下聊不到五分鐘，便開始替客戶估算月繳上限與負擔能力</div>
+          </div>
+          <div class="figure-card-tight">
+            <div class="figure-label">視角轉換關鍵值</div>
+            <div class="figure-value mono-num">3萬 → 36萬/年</div>
+            <div class="figure-sub">業務眼中的高保費支出，是客戶眼中買下家庭撐得住的確定性</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Persistence & Export Status Bar -->
+      <div class="status-banner" style="margin-top: var(--space-lg);">
+        <div>
+          <span class="dossier-meta">互動工作區狀態：</span>
+          <span id="persistence-status" class="status-msg">就緒（已套用預設情境，調整後的設定與體檢紀錄會自動儲存）</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" onclick="exportBriefingReport()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>匯出分析摘要 (.txt)</span>
+          </button>
+          <button type="button" class="btn-secondary" id="btn-reset-all" onclick="handleResetWorkspace(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>重設全部模擬</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== SECTION 01: INTERACTIVE CONSULTATION SVG ==================== -->
+    <section id="sec-theatre" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">01 · 視覺圖解</span>
+            <span class="dossier-meta">PSYCHOLOGICAL PROJECTION · 自我拒絕機制</span>
+          </div>
+        </div>
+        <h2 class="section-title">客戶還沒說不要，你已經先替他剪掉一半保障</h2>
+        <p class="section-deck">
+          點擊下圖中的互動節點（或切換視角按鈕），拆解一場諮詢是如何從「完整保障規劃」一步步被業務自己剪成「親民卻不夠用的保單」。
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="svg-stage">
+          <div class="btn-row" role="group" aria-label="諮詢桌視角切換">
+            <button type="button" class="btn-secondary is-active" id="btn-view-trap" onclick="setDeskPerspective('trap')">
+              低客單腦內劇本（預設妥協）
+            </button>
+            <button type="button" class="btn-secondary" id="btn-view-pro" onclick="setDeskPerspective('pro')">
+              高價值顧問視角（問題解決）
+            </button>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-consultation" viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="諮詢桌互動圖解：業務員自我拒絕與專業對齊對照">
+              <!-- Warm paper backdrop grid -->
+              <rect x="0" y="0" width="760" height="440" fill="var(--background)"/>
+              <line x1="380" y1="24" x2="380" y2="335" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+
+              <!-- Desk surface -->
+              <rect x="44" y="310" width="672" height="18" rx="2" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="70" y="328" width="16" height="86" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="674" y="328" width="16" height="86" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+
+              <!-- Advisor figure (Left) -->
+              <g id="svg-advisor-group">
+                <circle cx="145" cy="185" r="34" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                <!-- Sweat drops visible in trap mode -->
+                <g id="svg-sweat-drops">
+                  <path d="M104 168 C99 175 101 182 106 182 C111 182 113 175 108 168 Z" fill="var(--data-4)"/>
+                  <path d="M94 184 C90 190 92 195 96 195 C100 195 102 190 98 184 Z" fill="var(--data-4)"/>
+                </g>
+                <path d="M95 310 C95 250 120 228 145 228 C170 228 195 250 195 310 Z" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+                <polygon points="145,232 135,260 145,286 155,260" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.2"/>
+                <text x="145" y="362" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">保險業務顧問</text>
+              </g>
+
+              <!-- Advisor Thought Bubble (Dynamic text via JS) -->
+              <g id="svg-thought-bubble">
+                <rect x="44" y="30" width="276" height="106" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <circle cx="128" cy="144" r="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <circle cx="136" cy="156" r="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text id="svg-bubble-tag" x="60" y="54" font-size="11" font-weight="700" fill="var(--error)">坐下五分鐘的腦內估算</text>
+                <text id="svg-bubble-l1" x="60" y="78" font-size="13" font-weight="600" fill="var(--on-surface)">「他一個月應該只能負擔八千…」</text>
+                <text id="svg-bubble-l2" x="60" y="100" font-size="12.5" fill="var(--on-surface-variant)">「有房貸又有兩個小孩，太貴一定不要」</text>
+                <text id="svg-bubble-l3" x="60" y="121" font-size="12" font-weight="600" fill="var(--tertiary)">→ 尚未開口，已先自我投降</text>
+              </g>
+
+              <!-- Center Policy Blueprint & Scissors -->
+              <g id="svg-policy-center">
+                <!-- Full blueprint outline -->
+                <rect x="302" y="152" width="156" height="148" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"/>
+                <rect x="302" y="152" width="156" height="28" rx="4" fill="var(--secondary)"/>
+                <text x="380" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary)">保障規劃方案</text>
+
+                <!-- Coverage blocks inside policy -->
+                <rect x="318" y="192" width="124" height="20" rx="2" fill="var(--tint-slate)" stroke="var(--secondary)" stroke-width="1"/>
+                <text x="380" y="206" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">經濟支柱收入中斷</text>
+
+                <rect id="svg-policy-cut-1" x="318" y="218" width="124" height="20" rx="2" fill="var(--tint-danger)" stroke="var(--error)" stroke-width="1" stroke-dasharray="3 2"/>
+                <text id="svg-policy-cut-1-txt" x="380" y="232" text-anchor="middle" font-size="11" font-weight="600" fill="var(--error)">重疾與長照附約（被砍）</text>
+
+                <rect id="svg-policy-cut-2" x="318" y="244" width="124" height="20" rx="2" fill="var(--tint-danger)" stroke="var(--error)" stroke-width="1" stroke-dasharray="3 2"/>
+                <text id="svg-policy-cut-2-txt" x="380" y="258" text-anchor="middle" font-size="11" font-weight="600" fill="var(--error)">房貸與教育保額（縮水）</text>
+
+                <!-- Cut line & Scissors visual -->
+                <g id="svg-scissors-mark">
+                  <line x1="286" y1="214" x2="474" y2="214" stroke="var(--error)" stroke-width="2" stroke-dasharray="6 4"/>
+                  <circle cx="288" cy="205" r="7" fill="none" stroke="var(--error)" stroke-width="2"/>
+                  <circle cx="288" cy="223" r="7" fill="none" stroke="var(--error)" stroke-width="2"/>
+                  <line x1="294" y1="208" x2="314" y2="218" stroke="var(--error)" stroke-width="2"/>
+                  <line x1="294" y1="220" x2="314" y2="210" stroke="var(--error)" stroke-width="2"/>
+                </g>
+
+                <text id="svg-policy-footer" x="380" y="286" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--error)">月繳 20,000 → 剪成 8,000</text>
+              </g>
+
+              <!-- Client figure (Right) -->
+              <g id="svg-client-group">
+                <circle cx="615" cy="185" r="34" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                <!-- Furrowed brow -->
+                <path id="svg-client-brow" d="M598 176 L610 180 M632 176 L620 180" stroke="var(--outline)" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M565 310 C565 250 590 228 615 228 C640 228 665 250 665 310 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="615" y="362" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">家庭決策客戶</text>
+              </g>
+
+              <!-- Client Reality Bubble -->
+              <g id="svg-client-bubble">
+                <rect x="448" y="30" width="268" height="106" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <circle cx="632" cy="144" r="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <circle cx="624" cy="156" r="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text id="svg-client-tag" x="464" y="54" font-size="11" font-weight="700" fill="var(--secondary)">客戶真實的內心狀態</text>
+                <text id="svg-client-l1" x="464" y="78" font-size="13" font-weight="600" fill="var(--on-surface)">眉頭動了一下，其實在思考：</text>
+                <text id="svg-client-l2" x="464" y="100" font-size="12.5" fill="var(--on-surface-variant)">「這筆保障，真的能讓家裡撐得住嗎？」</text>
+                <text id="svg-client-l3" x="464" y="121" font-size="12" font-weight="600" fill="var(--secondary)">「這樣夠嗎？差異在哪裡？」</text>
+              </g>
+
+              <!-- 5 Interactive SVG Hotspot Nodes -->
+              <g class="svg-hotspot" id="hs-node-0" tabindex="0" role="button" aria-label="節點1：五分鐘預判錢包" onclick="selectDeskHotspot(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDeskHotspot(0);}">
+                <circle cx="184" cy="136" r="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" class="svg-hotspot-ring"/>
+                <text x="184" y="141" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">1</text>
+              </g>
+              <g class="svg-hotspot" id="hs-node-1" tabindex="0" role="button" aria-label="節點2：客戶眉頭動了一下" onclick="selectDeskHotspot(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDeskHotspot(1);}">
+                <circle cx="578" cy="166" r="16" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" class="svg-hotspot-ring"/>
+                <text x="578" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">2</text>
+              </g>
+              <g class="svg-hotspot" id="hs-node-2" tabindex="0" role="button" aria-label="節點3：動刀砍保額與附約" onclick="selectDeskHotspot(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDeskHotspot(2);}">
+                <circle cx="380" cy="214" r="16" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" class="svg-hotspot-ring"/>
+                <text x="380" y="219" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">3</text>
+              </g>
+              <g class="svg-hotspot" id="hs-node-3" tabindex="0" role="button" aria-label="節點4：看起來親民的保單" onclick="selectDeskHotspot(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDeskHotspot(3);}">
+                <circle cx="485" cy="296" r="16" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" class="svg-hotspot-ring"/>
+                <text x="485" y="301" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">4</text>
+              </g>
+              <g class="svg-hotspot" id="hs-node-4" tabindex="0" role="button" aria-label="節點5：回家安靜的三分鐘" onclick="selectDeskHotspot(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDeskHotspot(4);}">
+                <circle cx="145" cy="396" r="16" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" class="svg-hotspot-ring"/>
+                <text x="145" y="401" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">5</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="hotspot-pills" role="group" aria-label="諮詢桌五個關鍵瞬間">
+            <button type="button" class="hotspot-btn is-active" id="hs-btn-0" onclick="selectDeskHotspot(0)">1. 五分鐘預判錢包</button>
+            <button type="button" class="hotspot-btn" id="hs-btn-1" onclick="selectDeskHotspot(1)">2. 客戶眉頭動了一下</button>
+            <button type="button" class="hotspot-btn" id="hs-btn-2" onclick="selectDeskHotspot(2)">3. 動刀砍保額與附約</button>
+            <button type="button" class="hotspot-btn" id="hs-btn-3" onclick="selectDeskHotspot(3)">4. 看起來親民的保單</button>
+            <button type="button" class="hotspot-btn" id="hs-btn-4" onclick="selectDeskHotspot(4)">5. 回家安靜的三分鐘</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Detail Briefing Card -->
+        <aside class="insight-panel" aria-live="polite">
+          <div class="dossier-bar" style="margin-bottom: 0;">
+            <span class="index-num" id="desk-idx">NODE 01</span>
+            <span class="dossier-meta" id="desk-phase">諮詢前五分鐘</span>
+          </div>
+          <h3 id="desk-title" style="font-size: 1.375rem;">太熟悉客戶的錢包，替他拒絕了自己</h3>
+          <div class="quote-strip" id="desk-quote">
+            「客戶都還沒說不要，你已經替他拒絕自己了。」
+          </div>
+          <p id="desk-body" class="prose-limit">
+            坐下來才聊五分鐘，業務員的大腦已經開始幫客戶精算：這個家庭有房貸、有兩個小孩，一個月最多只能負擔八千。你把主觀猜測當成事實，在簡報還沒展開前，就先把自己降格成「不敢提案的人」。
+          </p>
+          <div class="contrast-box">
+            <div class="contrast-item contrast-trap">
+              <span class="tag-label tag-trap">錯置焦點</span>
+              <div id="desk-trap">先問：「他最多願意花多少？我怎麼不要嚇跑他？」</div>
+            </div>
+            <div class="contrast-item contrast-pro">
+              <span class="tag-label tag-pro">專業重構</span>
+              <div id="desk-pro">先問：「如果完全不考慮成交，這個家庭真正需要什麼？」</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02: RISK vs PREMIUM ASYMMETRY SVG ==================== -->
+    <section id="sec-asymmetry" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">02 · 互動模擬器</span>
+            <span class="dossier-meta">RISK INVARIANCE · 風險不對稱視覺實驗</span>
+          </div>
+        </div>
+        <h2 class="section-title">保費從兩萬降到八千，風險不會跟著從兩萬降到八千</h2>
+        <p class="section-deck">
+          拖動下方的月繳保費滑桿。你會看見：無論你把保費砍得多低，家庭背後的四座風險山峰依然維持原本的高度；唯一縮小的，只有保護家人的那道盾牌。
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="svg-stage">
+          <div class="control-group">
+            <label class="control-label" for="asym-slider">
+              <span>調整提案月繳保費（觀察風險缺口變化）</span>
+              <span class="control-hint mono-num" id="asym-label-readout">NT$ 8,000 / 月（砍半妥協方案）</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="asym-slider" min="5000" max="50000" step="1000" value="8000" oninput="syncAsymFromSlider(this.value)">
+              <input type="number" id="asym-number" min="5000" max="50000" step="1000" value="8000" aria-label="提案月繳保費金額" oninput="syncAsymFromNumber(this.value)">
+            </div>
+            <div class="btn-row" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn-secondary" onclick="presetAsym(8000)">案例：砍到 8,000</button>
+              <button type="button" class="btn-secondary" onclick="presetAsym(20000)">原案：完整 20,000</button>
+              <button type="button" class="btn-secondary" onclick="presetAsym(30000)">高資產：30,000（年36萬）</button>
+              <button type="button" class="btn-secondary" onclick="presetAsym(50000)">全方位：50,000</button>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-risk-mountain" viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="風險山峰與防護盾牌對照圖">
+              <defs>
+                <pattern id="gapHatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="10" stroke="var(--error)" stroke-width="2" opacity="0.45"/>
+                </pattern>
+              </defs>
+
+              <rect x="0" y="0" width="760" height="390" fill="var(--background)"/>
+
+              <!-- Fixed benchmark line: Real Family Risk Horizon -->
+              <line x1="48" y1="76" x2="712" y2="76" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <rect x="52" y="48" width="248" height="22" rx="2" fill="var(--primary)"/>
+              <text x="62" y="63" font-size="11.5" font-weight="700" fill="var(--on-primary)">家庭真實風險高度（恆定不變：100%）</text>
+
+              <!-- 4 Fixed Risk Mountains (Never shrink!) -->
+              <g id="svg-mountains">
+                <!-- Mountain 1: Income Interruption -->
+                <polygon points="65,330 145,86 225,330" fill="var(--surface-container-high)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <!-- Mountain 2: Critical Illness -->
+                <polygon points="210,330 295,104 380,330" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <!-- Mountain 3: Long-term Care -->
+                <polygon points="365,330 455,82 545,330" fill="var(--surface-container-high)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <!-- Mountain 4: Mortgage & Dependents -->
+                <polygon points="525,330 615,96 705,330" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              </g>
+
+              <!-- Exposed Risk Gap Zone (Between y=76 and Shield Top) -->
+              <rect id="svg-gap-zone" x="60" y="76" width="640" height="170" fill="url(#gapHatch)" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+              <!-- Dynamic Coverage Shield Wall -->
+              <rect id="svg-shield-wall" x="60" y="246" width="640" height="84" rx="3" fill="var(--secondary)" fill-opacity="0.88" stroke="var(--outline)" stroke-width="2"/>
+              <line id="svg-shield-cap" x1="56" y1="246" x2="704" y2="246" stroke="var(--primary-container)" stroke-width="4"/>
+
+              <!-- Labels inside Shield & Gap -->
+              <g id="svg-gap-badge">
+                <rect x="242" y="138" width="276" height="40" rx="4" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="1.5"/>
+                <text id="svg-gap-text" x="380" y="163" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--error)">未轉移暴露缺口：60%</text>
+              </g>
+
+              <text id="svg-shield-label" x="380" y="294" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-primary)">目前保單防護盾牌：覆蓋 40%</text>
+
+              <!-- Baseline Ground Labels -->
+              <line x1="48" y1="330" x2="712" y2="330" stroke="var(--outline)" stroke-width="2"/>
+              <text x="145" y="354" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">收入突然中斷</text>
+              <text x="295" y="354" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">重大疾病來襲</text>
+              <text x="455" y="354" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">長期照護與失能</text>
+              <text x="615" y="354" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">房貸與子女父母</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="figure-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="dossier-bar" style="margin-bottom: 0;">
+            <span class="index-num">REAL-TIME READOUT</span>
+            <span class="dossier-meta">價值觀差距檢視</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="aside-box" style="padding: var(--space-md);">
+              <div class="figure-label">年化風險轉移預算</div>
+              <div class="figure-value mono-num" id="asym-annual">NT$ 96,000</div>
+              <div class="figure-sub">每月 <span id="asym-monthly" class="mono-num">8,000</span> 元</div>
+            </div>
+            <div class="aside-box" style="padding: var(--space-md);">
+              <div class="figure-label">家庭風險覆蓋比率</div>
+              <div class="figure-value mono-num" id="asym-cov-pct">40%</div>
+              <div class="figure-sub" id="asym-gap-desc">仍有 60% 風險由家庭自行承擔</div>
+            </div>
+          </div>
+
+          <div class="contrast-box">
+            <div class="contrast-item" style="background: var(--surface-container); border: 1px solid var(--outline-variant);">
+              <span class="tag-label tag-gold">業務看到的視角</span>
+              <div id="asym-advisor-view" style="font-weight: 600;">覺得「少繳一點比較容易成交」，卻沒意識到這只是把風險留給客戶自己扛。</div>
+            </div>
+            <div class="contrast-item" style="background: var(--tint-slate); border: 1px solid var(--tint-slate-border);">
+              <span class="tag-label tag-pro">高價值客戶看到的視角</span>
+              <div id="asym-client-view" style="font-weight: 600;">「我一年花這筆錢，不是支出，是把一部分家庭風險轉出去，買一個出事時撐得住的確定性。」</div>
+            </div>
+          </div>
+
+          <p class="prose-limit" style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+            註：上方覆蓋率以完整方案基準（月繳 20,000 元達基礎防線、30,000–50,000 元達高資產完整轉移）作視覺比例示範；實際家庭缺口請於「第 04 節計算機」依收支結構試算。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: DASHBOARD & PATTERN EXPLORER ==================== -->
+    <section id="sec-patterns" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">03 · 模式資訊主頁</span>
+            <span class="dossier-meta">COGNITIVE CEILING EXPLORER · 價格階梯與模式對照</span>
+          </div>
+        </div>
+        <h2 class="section-title">你服務什麼樣的客戶久了，就會把自己的天花板誤認成市場</h2>
+        <p class="section-deck">
+          探索文章中提及的六個保費階梯（從月繳 5,000 到 50,000 元）：比較「低客單習慣圈」與「完整家庭風險配置」在保障結構與思維上的根本差異。
+        </p>
+      </div>
+
+      <div class="figure-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <h3 style="font-size: 1.25rem;">保費階梯與風險轉移結構圖譜</h3>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant);">
+              切換不同分析維度，或點擊下方表格列高亮檢視特定月繳階梯
+            </p>
+          </div>
+          <div class="btn-row" role="group" aria-label="圖表維度切換">
+            <button type="button" class="btn-secondary is-active" id="btn-chart-stack" onclick="setChartMode('stack')">
+              風險轉移層級結構（對照文章基準）
+            </button>
+            <button type="button" class="btn-secondary" id="btn-chart-mindset" onclick="setChartMode('mindset')">
+              年化投入 vs. 確定性覆蓋曲線
+            </button>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="patternChart"></canvas>
+        </div>
+
+        <div class="dossier-table-wrap">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>月繳保費階梯</th>
+                <th class="num-col">年化保費投入</th>
+                <th>業務心理反應（長期處境）</th>
+                <th>實際能涵蓋的風險範圍</th>
+                <th>高需求客戶的真實反應</th>
+              </tr>
+            </thead>
+            <tbody id="tier-table-body">
+              <tr onclick="highlightTierRow(0)" style="cursor: pointer;">
+                <td><strong>NT$ 5,000</strong></td>
+                <td class="num-col">NT$ 60,000</td>
+                <td>日常習慣區，覺得成交很安全</td>
+                <td>僅基本住院醫療與基礎意外</td>
+                <td>重疾、收入中斷與長照幾乎空白</td>
+              </tr>
+              <tr onclick="highlightTierRow(1)" style="cursor: pointer;" class="is-highlighted">
+                <td><strong>NT$ 8,000</strong></td>
+                <td class="num-col">NT$ 96,000</td>
+                <td>心裡替有房貸家庭設定的「極限」</td>
+                <td>醫療 + 局部壽險，附約已被大幅刪減</td>
+                <td>風險沒變小，但保障被剪掉大半</td>
+              </tr>
+              <tr onclick="highlightTierRow(2)" style="cursor: pointer;">
+                <td><strong>NT$ 10,000</strong></td>
+                <td class="num-col">NT$ 120,000</td>
+                <td>常把所有客戶都當成只能買這個數字</td>
+                <td>中階基本防護，但大病與失能緩衝不足</td>
+                <td>若家庭經濟支柱倒下，僅能支撐短期</td>
+              </tr>
+              <tr onclick="highlightTierRow(3)" style="cursor: pointer;">
+                <td><strong>NT$ 15,000</strong></td>
+                <td class="num-col">NT$ 180,000</td>
+                <td>開始覺得「已經很多了吧？」</td>
+                <td>醫療與重疾較完整，長照仍可能偏低</td>
+                <td>將自己的認知上限誤認為市場天花板</td>
+              </tr>
+              <tr onclick="highlightTierRow(4)" style="cursor: pointer;">
+                <td><strong>NT$ 30,000</strong></td>
+                <td class="num-col">NT$ 360,000</td>
+                <td>業務自己手心先冒汗，覺得太誇張</td>
+                <td>完整轉移醫療、重疾、收入與房貸責任</td>
+                <td>客戶視角：「一年36萬買一個撐得住」</td>
+              </tr>
+              <tr onclick="highlightTierRow(5)" style="cursor: pointer;">
+                <td><strong>NT$ 50,000</strong></td>
+                <td class="num-col">NT$ 600,000</td>
+                <td>還沒講出口，業務就先自己跑掉</td>
+                <td>全家庭風險＋長照＋長壽退休與資產配置</td>
+                <td>重視風險的客戶甚至會問：「這樣夠嗎？」</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04: FAMILY PROTECTION GAP CALCULATOR ==================== -->
+    <section id="sec-calculator" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">04 · 互動計算與追蹤工具</span>
+            <span class="dossier-meta">FAMILY PROTECTION PLANNER · 先算需要，再談預算</span>
+          </div>
+        </div>
+        <h2 class="section-title">先問「這個家庭真正需要什麼」，再用配置回應預算</h2>
+        <p class="section-deck">
+          不要用客戶的信用卡額度決定他的風險有多大。選擇一個典型家庭情境或輸入參數，立即對比「心理妥協方案」與「真實風險需求」的缺口，並制定風險優先順序。
+        </p>
+      </div>
+
+      <!-- Scenario Presets -->
+      <div class="btn-row" role="group" aria-label="家庭情境快速載入">
+        <button type="button" class="btn-secondary is-active" id="preset-btn-0" onclick="applyCalcPreset(0)">
+          情境 A：雙薪房貸＋兩名子女（文章經典案例）
+        </button>
+        <button type="button" class="btn-secondary" id="preset-btn-1" onclick="applyCalcPreset(1)">
+          情境 B：自述月預算 1 萬的家庭支柱
+        </button>
+        <button type="button" class="btn-secondary" id="preset-btn-2" onclick="applyCalcPreset(2)">
+          情境 C：重視資產配置的高收入家庭
+        </button>
+        <button type="button" class="btn-secondary" id="preset-btn-3" onclick="applyCalcPreset(3)">
+          情境 D：單身需照顧父母的青壯族群
+        </button>
+      </div>
+
+      <div class="calc-shell">
+        <!-- Calculator Inputs -->
+        <div class="calc-inputs card-wrapper">
+          <h3 style="font-size: 1.25rem; border-bottom: var(--hairline); padding-bottom: var(--space-sm);">家庭風險參數設定</h3>
+
+          <div class="control-group">
+            <label class="control-label" for="calc-income-slider">
+              <span>家庭主要支柱月收入（萬元）</span>
+              <span class="control-hint mono-num" id="calc-income-hint">10 萬元 / 月</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="calc-income-slider" min="4" max="40" step="1" value="10" oninput="syncIncomeFromSlider(this.value)">
+              <input type="number" id="calc-income-number" min="4" max="40" step="1" value="10" aria-label="主要支柱月收入萬元" oninput="syncIncomeFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="calc-mortgage-slider">
+              <span>房貸與固定負債餘額（萬元）</span>
+              <span class="control-hint mono-num" id="calc-mortgage-hint">1,200 萬元</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="calc-mortgage-slider" min="0" max="4000" step="100" value="1200" oninput="syncMortgageFromSlider(this.value)">
+              <input type="number" id="calc-mortgage-number" min="0" max="4000" step="100" value="1200" aria-label="房貸負債萬元" oninput="syncMortgageFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="calc-dependents">
+              <span>需扶養人數（子女數＋需照護長輩）</span>
+              <span class="control-hint">決定教育與照護責任乘數</span>
+            </label>
+            <select id="calc-dependents" onchange="recomputeCalculator()">
+              <option value="0">0 位（純自身醫療、失能與退休規劃）</option>
+              <option value="1">1 位（單親或單一長輩照顧責任）</option>
+              <option value="2" selected>2 位（經典兩名子女或雙親照顧）</option>
+              <option value="3">3 位（三明治世代：子女＋長輩）</option>
+              <option value="4">4 位以上（高家庭責任負荷）</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="calc-recovery-years">
+              <span>若收入中斷，家庭需要幾年緩衝重建期</span>
+              <span class="control-hint">涵蓋職涯重建或子女成長期</span>
+            </label>
+            <select id="calc-recovery-years" onchange="recomputeCalculator()">
+              <option value="3">3 年（短期轉銜期）</option>
+              <option value="5" selected>5 年（標準家庭風險緩衝）</option>
+              <option value="10">10 年（子女就學關鍵期）</option>
+            </select>
+          </div>
+
+          <div class="control-group" style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+            <label class="control-label" for="calc-assumed-slider">
+              <span>業務「預設只敢談」的月繳保費（元）</span>
+              <span class="control-hint mono-num" id="calc-assumed-hint">NT$ 8,000 / 月</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="calc-assumed-slider" min="5000" max="50000" step="1000" value="8000" oninput="syncAssumedFromSlider(this.value)">
+              <input type="number" id="calc-assumed-number" min="5000" max="50000" step="1000" value="8000" aria-label="業務預設月繳保費" oninput="syncAssumedFromNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculator Outputs & Interactive SVG Pillars -->
+        <div class="calc-outputs">
+          <div class="compare-cards">
+            <div class="plan-card-trap">
+              <span class="tag-label tag-trap">業務猜測的妥協上限</span>
+              <div class="figure-value mono-num" id="out-assumed-monthly">NT$ 8,000 / 月</div>
+              <div class="figure-sub" id="out-assumed-annual">年繳 96,000 元 · 僅覆蓋約 27% 真實需求</div>
+            </div>
+            <div class="plan-card-pro">
+              <span class="tag-label tag-pro">家庭真實所需完整規劃</span>
+              <div class="figure-value mono-num" id="out-needed-monthly">NT$ 29,500 / 月</div>
+              <div class="figure-sub" id="out-needed-annual">年繳 354,000 元 · 覆蓋 100% 核心缺口</div>
+            </div>
+          </div>
+
+          <!-- Interactive SVG 5-Pillar Architecture -->
+          <div class="svg-stage" style="padding: var(--space-md);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+              <h3 style="font-size: 1.125rem;">五大風險支柱覆蓋藍圖（即時連動計算）</h3>
+              <span class="dossier-meta" id="out-total-exposure">總風險敞口：2,640 萬元</span>
+            </div>
+
+            <div class="svg-frame">
+              <svg id="svg-pillars" viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五大風險支柱覆蓋藍圖">
+                <rect x="0" y="0" width="680" height="280" fill="var(--background)"/>
+                <!-- 100% Target Line -->
+                <line x1="36" y1="42" x2="644" y2="42" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <text x="42" y="34" font-size="11" font-weight="700" fill="var(--secondary)">家庭真實保障需求線（100% 足額）</text>
+
+                <!-- 5 Pillar Columns rendered dynamically -->
+                <g id="svg-pillar-bars"></g>
+
+                <line x1="36" y1="226" x2="644" y2="226" stroke="var(--outline)" stroke-width="1.8"/>
+              </svg>
+            </div>
+
+            <!-- Priority Allocation Tracker (What "Planning" actually means) -->
+            <div style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-sm);">
+                <h4 style="font-size: 1rem;">真實預算有限時的「優先序規劃追蹤器」</h4>
+                <span class="dossier-meta" id="priority-summary-badge">已排定優先處理：3 項</span>
+              </div>
+              <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+                若是客戶真有預算限制，不是盲目把全部保額剪半，而是與客戶共同決定「哪些先做、哪些延後」——這才叫做規劃。
+              </p>
+              <div class="priority-list card-wrapper" id="priority-list">
+                <!-- Populated & updated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 05: OBJECTION REFRAMING SVG & SELF-AUDIT ==================== -->
+    <section id="sec-objection" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">05 · 話術重構與自我體檢</span>
+            <span class="dossier-meta">OBJECTION NAVIGATION · 聽到「貴」的實戰分支</span>
+          </div>
+        </div>
+        <h2 class="section-title">聽到「保費太高了」，別急著打折——先分辨它是哪一種「貴」</h2>
+        <p class="section-deck">
+          點擊下方的互動決策樹節點，看一句專業的反問如何將「立刻投降打折」轉化為「共同規劃」或「風險翻譯」。完成後，在最下方檢核你的顧問定錨習慣。
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="svg-stage">
+          <div class="svg-frame">
+            <svg id="svg-decision-tree" viewBox="0 0 740 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="客戶說保費太高時的溝通決策樹">
+              <rect x="0" y="0" width="740" height="400" fill="var(--background)"/>
+
+              <!-- Connectors -->
+              <!-- Root to Wrong -->
+              <path d="M270 64 L145 142" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+              <!-- Root to Question -->
+              <path d="M470 64 L515 138" stroke="var(--secondary)" stroke-width="2.5" fill="none"/>
+              <!-- Question to Branch A -->
+              <path d="M450 208 L365 288" stroke="var(--positive)" stroke-width="2.2" fill="none"/>
+              <!-- Question to Branch B -->
+              <path d="M580 208 L615 288" stroke="var(--tertiary)" stroke-width="2.2" fill="none"/>
+
+              <!-- Node 0: Client says Expensive -->
+              <g class="svg-hotspot" tabindex="0" role="button" aria-label="節點1：客戶說保費太高了" onclick="selectTreeNode(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTreeNode(0);}">
+                <rect id="tree-box-0" x="220" y="24" width="300" height="54" rx="5" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="370" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--on-primary-container)">客戶說：「保費太高了」／眉頭皺起</text>
+                <text x="370" y="67" text-anchor="middle" font-size="11.5" fill="var(--on-primary-container)">點擊檢視：背後隱藏的四種真實原因</text>
+              </g>
+
+              <!-- Node 1: Wrong Knee-jerk Reaction -->
+              <g class="svg-hotspot" tabindex="0" role="button" aria-label="節點2：危險反應立刻投降" onclick="selectTreeNode(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTreeNode(1);}">
+                <rect id="tree-box-1" x="28" y="142" width="234" height="72" rx="5" fill="var(--tint-danger)" stroke="var(--error)" stroke-width="1.8"/>
+                <text x="145" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="var(--error)">危險反應：立刻投降</text>
+                <text x="145" y="188" text-anchor="middle" font-size="11.5" fill="var(--on-surface)">直接砍保額、拿掉附約</text>
+                <text x="145" y="204" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">投降速度比理賠還快</text>
+              </g>
+
+              <!-- Node 2: The Diagnostic Question -->
+              <g class="svg-hotspot" tabindex="0" role="button" aria-label="節點3：專業反問確認貴的本質" onclick="selectTreeNode(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTreeNode(2);}">
+                <rect id="tree-box-2" x="348" y="138" width="356" height="72" rx="5" fill="var(--tint-slate)" stroke="var(--secondary)" stroke-width="2"/>
+                <text x="526" y="163" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">專業反問：確認「貴」的本質</text>
+                <text x="526" y="184" text-anchor="middle" font-size="12" font-weight="600" fill="var(--on-surface)">「是超出預算，還是不確定值不值得？」</text>
+                <text x="526" y="201" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">兩個答案導向完全不同的專業處理</text>
+              </g>
+
+              <!-- Node 3: Branch A - Real Budget Constraint -->
+              <g class="svg-hotspot" tabindex="0" role="button" aria-label="節點4：分支A真的超出預算" onclick="selectTreeNode(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTreeNode(3);}">
+                <rect id="tree-box-3" x="218" y="288" width="234" height="82" rx="5" fill="var(--tint-positive)" stroke="var(--positive)" stroke-width="1.8"/>
+                <text x="335" y="313" text-anchor="middle" font-size="13" font-weight="700" fill="var(--positive)">分支 A：真的超出預算</text>
+                <text x="335" y="334" text-anchor="middle" font-size="12" font-weight="600" fill="var(--on-surface)">重新討論配置（這才叫規劃）</text>
+                <text x="335" y="354" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">哪些風險優先？哪些可延後？</text>
+              </g>
+
+              <!-- Node 4: Branch B - Uncertain Value -->
+              <g class="svg-hotspot" tabindex="0" role="button" aria-label="節點5：分支B不確定值不值得" onclick="selectTreeNode(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTreeNode(4);}">
+                <rect id="tree-box-4" x="480" y="288" width="234" height="82" rx="5" fill="var(--tint-gold)" stroke="var(--tertiary)" stroke-width="1.8"/>
+                <text x="597" y="313" text-anchor="middle" font-size="13" font-weight="700" fill="var(--tertiary)">分支 B：不確定值不值得</text>
+                <text x="597" y="334" text-anchor="middle" font-size="12" font-weight="600" fill="var(--on-surface)">把看不到的「如果」翻譯成現實</text>
+                <text x="597" y="354" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">講清風險、缺口與為何值這個價</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="hotspot-pills" role="group" aria-label="決策樹節點選擇">
+            <button type="button" class="hotspot-btn is-active" id="tree-btn-0" onclick="selectTreeNode(0)">起點：聽到保費太高</button>
+            <button type="button" class="hotspot-btn" id="tree-btn-1" onclick="selectTreeNode(1)">誤區：立刻砍保額</button>
+            <button type="button" class="hotspot-btn" id="tree-btn-2" onclick="selectTreeNode(2)">關鍵反問</button>
+            <button type="button" class="hotspot-btn" id="tree-btn-3" onclick="selectTreeNode(3)">分支 A：預算規劃</button>
+            <button type="button" class="hotspot-btn" id="tree-btn-4" onclick="selectTreeNode(4)">分支 B：價值翻譯</button>
+          </div>
+        </div>
+
+        <aside class="insight-panel" aria-live="polite">
+          <div class="dossier-bar" style="margin-bottom: 0;">
+            <span class="index-num" id="tree-idx">STEP 01</span>
+            <span class="dossier-meta" id="tree-subtitle">診斷客戶真正卡關點</span>
+          </div>
+          <h3 id="tree-title" style="font-size: 1.375rem;">客戶說「貴」，有時根本不是價格問題</h3>
+          <div class="quote-strip" id="tree-quote">
+            「那些一看到保費就皺眉的人——不要急著打折。他可能只是在認真思考。」
+          </div>
+          <p id="tree-body" class="prose-limit">
+            當客戶反應保費太高，背後通常只有四種可能：不知道為什麼需要、不知道差異在哪裡、不知道這個保障解決什麼問題，或只是還沒準備好做決定。在沒問清楚前就降價，等於剝奪他看懂價值的機會。
+          </p>
+          <div class="aside-box" style="padding: var(--space-md);">
+            <div class="figure-label">建議現場開口話術</div>
+            <div id="tree-script" style="font-weight: 600; color: var(--secondary);">
+              「以你的家庭狀況，我不建議你只買這麼少。我們先不看金額，一起確認這幾個缺口哪一塊最讓你在意？」
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Advisor Self-Audit Tracker -->
+      <div class="figure-card" style="margin-top: var(--space-md);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="index-num">SELF-AUDIT TRACKER</span>
+            <span class="dossier-meta">顧問「窮人思維」去標籤化自我體檢</span>
+          </div>
+          <span class="dossier-meta mono-num" id="audit-score-badge">定錨完成度：0 / 6</span>
+        </div>
+
+        <div class="audit-grid">
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);" id="audit-list">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="aside-box" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="figure-label">你的專業定錨指數</div>
+            <div class="figure-value mono-num" id="audit-pct-display">0%</div>
+            <p id="audit-feedback" style="font-size: 0.9375rem;">
+              勾選左側你在最近三次諮詢中已落實的專業習慣，系統會即時儲存你的顧問成長紀錄。
+            </p>
+            <div class="quote-strip" style="font-size: 0.9375rem;">
+              「真正的專業，不是讓每個人都買得起。而是你有能力讓真正需要的人，看懂自己為什麼值得把錢花在這裡。」
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Source Credit -->
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-lg); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); color: var(--on-surface-variant); font-size: 0.875rem;">
+      <div>
+        <strong>資料與觀點來源：</strong>〈你賣不起高客單，通常不是客戶沒錢〉文章摘要（保險顧問價值溝通與高客單認知重構指南）。
+      </div>
+      <div class="mono-num">
+        所有情境計算機數值僅供家庭風險缺口對話示範，實際保額規劃應依個別家庭財務核保條件為準。
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ==================== DEFENSIVE DATA DEFINITIONS (BACKTICKS) ==================== */
+    const DESK_HOTSPOTS = [
+      {
+        idx: `NODE 01`,
+        phase: `諮詢前五分鐘`,
+        title: `太熟悉客戶的錢包，替他拒絕了自己`,
+        quote: `「客戶都還沒說不要，你已經替他拒絕自己了。」`,
+        body: `坐下來才聊五分鐘，業務員的大腦已經開始幫客戶精算：這個家庭有房貸、有兩個小孩，一個月最多只能負擔八千。你把主觀猜測當成事實，在簡報還沒展開前，就先把自己降格成「不敢提案的人」。`,
+        trap: `先問：「他最多願意花多少？我怎麼不要嚇跑他？」`,
+        pro: `先問：「如果完全不考慮成交，這個家庭真正需要什麼？」`
+      },
+      {
+        idx: `NODE 02`,
+        phase: `簡報關鍵時刻`,
+        title: `客戶眉頭動了一下，不代表他在拒絕`,
+        quote: `「他可能只是在認真思考。結果你已經把保額砍掉一半。」`,
+        body: `當我們對高保費心虛時，客戶任何一個微表情都會被解讀為「嫌貴」。事實上，真正重視家庭風險的客戶在面對嚴肅的數字時，皺眉代表他正在評估家庭責任與保障的重量，甚至可能反問你：「這樣夠嗎？」`,
+        trap: `一看到眉頭微皺就立刻退縮：「當然，有預算考量的話可以先做基本的。」`,
+        pro: `穩住節奏，給客戶消化數字的空間，並引導確認他正在思考哪個風險。`
+      },
+      {
+        idx: `NODE 03`,
+        phase: `自我削減保障`,
+        title: `保額砍一點、附約拿掉，剪碎了原本的防護`,
+        quote: `「太在意成交，卻忘了自己原本是在解決問題。」`,
+        body: `原本準備了一套能扛住收入中斷、重大疾病與長期照護的完整方案，卻因為害怕失去成交，自己拿起剪刀把保額砍一點、附約拿掉一個。保費雖然降下來了，但風險並沒有變小，只是保護傘被剪破了。`,
+        trap: `為了換取快速點頭，把完整風險規劃剪成不痛不癢的碎片。`,
+        pro: `坦然告知：「以你的家庭狀況，我不建議你只買這麼少，缺口還在這裡。」`
+      },
+      {
+        idx: `NODE 04`,
+        phase: `表面成交假象`,
+        title: `一張「看起來很親民」卻扛不住風險的保單`,
+        quote: `「用客戶的信用卡額度，決定他的風險有多大。」`,
+        body: `客戶看著被壓低的數字點頭說「喔，這個我可以」，業務員鬆了一口氣喊著「呼～成交！」。但保險買的不是今天看得到的東西，而是「如果」發生時能不能撐得住。親民的保費，在真正出事時往往換來最沉重的遺憾。`,
+        trap: `把「客戶好接受」當作唯一指標，告訴他比較好賣的答案，而非真實需要的答案。`,
+        pro: `讓客戶自己決定要不要調整，而不是由業務員替他做一個他沒要求的決定。`
+      },
+      {
+        idx: `NODE 05`,
+        phase: `散場之後的反思`,
+        title: `回家算佣金，安靜了三分鐘開始思考人生`,
+        quote: `「你不是沒有高客戶，是你還沒講就自己先跑掉了。」`,
+        body: `每天都在做五千、八千、一萬的單，久了會誤以為一萬五已經很多，把自己的價格天花板當成市場天花板。專業之所以有價格，是因為你有能力把客戶看不到的未來風險，翻譯成他聽得懂、也願意面對的現實。`,
+        trap: `長期停留在低客單舒適圈，見到大數字就自己先手心冒汗。`,
+        pro: `把每一次諮詢當作風險教育與確定性的交付，收入天花板自然隨認知打開。`
+      }
+    ];
+
+    const TREE_NODES = [
+      {
+        idx: `STEP 01`,
+        subtitle: `診斷客戶真正卡關點`,
+        title: `客戶說「貴」，有時根本不是價格問題`,
+        quote: `「那些一看到保費就皺眉的人——不要急著打折。他可能只是在認真思考。」`,
+        body: `當客戶反應保費太高，背後通常只有四種可能：不知道為什麼需要、不知道差異在哪裡、不知道這個保障解決什麼問題，或只是還沒準備好做決定。在沒問清楚前就降價，等於剝奪他看懂價值的機會。`,
+        script: `「先別急著調整金額，我們一起看看這張規劃裡，哪一塊讓你最不確定它解決什麼問題？」`
+      },
+      {
+        idx: `STEP 02`,
+        subtitle: `最昂貴的錯誤反應`,
+        title: `聽到「貴」就投降，速度比理賠還快`,
+        quote: `「你不能因為客戶比較容易接受，就只告訴他比較好賣的答案。」`,
+        body: `業務最危險的反射動作，就是一聽到貴，腦袋立刻進入「好，我投降」，馬上主動砍保額、刪附約。這不但沒有解決客戶對保障價值的疑問，反而讓客戶懷疑：原來剛剛那份方案的水分這麼多、原來隨便砍也可以？`,
+        script: `「避開這個反射動作：不要把客戶的猶豫，當成殺價的訊號。」`
+      },
+      {
+        idx: `STEP 03`,
+        subtitle: `分流診斷的核心提問`,
+        title: `用一個精準反問，分開「預算」與「價值」`,
+        quote: `「你覺得貴，是超出預算，還是不確定這個保障值不值得？」`,
+        body: `這是文章中最關鍵的一句分流提問。這兩個答案完全不同：如果是「超出預算」，接下來談的是資源配置的先後順序；如果是「不確定值不值得」，接下來該做的不是降價，而是重新翻譯風險與保障的對應關係。`,
+        script: `「我想先跟你確認一件事：你覺得這個數字高，是目前每月現金流超出預算，還是你不確定這個保障值不值得花這筆錢？」`
+      },
+      {
+        idx: `STEP 04`,
+        subtitle: `分支 A · 真正的規劃`,
+        title: `預算有限時，排定風險優先序才叫「規劃」`,
+        quote: `「哪些風險優先？哪些保障先做？哪些可以延後？這叫做規劃。」`,
+        body: `如果是真的超出預算，專業顧問不會把所有項目同時打折縮水，而是協助家庭盤點：哪一種風險一旦發生會立刻擊垮家庭現金流（例如經濟支柱重疾與身故失能），把它優先保足；次要或可階段性補強的項目排入下一階段。`,
+        script: `「既然每月預算是固定的，我們先把最致命的收入中斷與重疾缺口鎖住，長壽與儲蓄配置放在明年第二階段補齊。」`
+      },
+      {
+        idx: `STEP 05`,
+        subtitle: `分支 B · 價值翻譯`,
+        title: `把看不到的「如果」，翻譯成聽得懂的現實`,
+        quote: `「你看到的是支出；高價值客戶看到的是：買一個確定性。」`,
+        body: `保險買的是看不見的「如果」：如果生病、如果住院、如果失能、如果活得比想像中久、如果家庭主要收入突然消失。當你能說清楚風險在哪、缺口在哪、為何值這個價格，客戶看到的就不再是「月繳三萬的保費」，而是「一年三十六萬把家庭風險轉出去」。`,
+        script: `「以你的家庭責任，這一年三十六萬不是花掉，而是確保萬一發生事情時，房貸與兩個孩子的學費都不用停下來。」`
+      }
+    ];
+
+    const CALC_PRESETS = [
+      { name: `情境 A`, income: 10, mortgage: 1200, dependents: `2`, years: `5`, assumed: 8000 },
+      { name: `情境 B`, income: 8, mortgage: 800, dependents: `1`, years: `5`, assumed: 10000 },
+      { name: `情境 C`, income: 25, mortgage: 2400, dependents: `3`, years: `10`, assumed: 30000 },
+      { name: `情境 D`, income: 7, mortgage: 300, dependents: `2`, years: `5`, assumed: 6000 }
+    ];
+
+    const AUDIT_ITEMS = [
+      { id: `a1`, title: `坐下來前 5 分鐘，不預設客戶只能買幾千元`, desc: `先了解家庭責任、房貸與撫養結構，而不是先猜他的荷包深度。` },
+      { id: `a2`, title: `先做「家庭真正需要的完整方案」，再討論預算`, desc: `不拿簡化打折版當作第一份提案，保留完整的專業基準線。` },
+      { id: `a3`, title: `看到客戶皺眉時，能停頓 3 秒不急著降保額`, desc: `理解沉默與皺眉往往代表對方正在認真思考家庭風險。` },
+      { id: `a4`, title: `聽到「貴」時，先反問是超出預算還是不確定價值`, desc: `把模糊的價格抗拒，精準分流為配置問題或風險翻譯問題。` },
+      { id: `a5`, title: `敢站在客戶面前說：「以你的狀況，我不建議買這麼少」`, desc: `不為了討好成交而隱瞞真實存在的保障缺口。` },
+      { id: `a6`, title: `能把月繳三萬／五萬翻譯成「一年轉出風險買確定性」`, desc: `跳脫支出思維，站在資產配置與家庭防禦的高度對話。` }
+    ];
+
+    /* ==================== APPLICATION STATE ==================== */
+    let appState = {
+      deskPerspective: `trap`,
+      deskHotspot: 0,
+      asymMonthly: 8000,
+      chartMode: `stack`,
+      highlightedTier: 1,
+      calc: {
+        presetIndex: 0,
+        income: 10,
+        mortgage: 1200,
+        dependents: `2`,
+        years: `5`,
+        assumed: 8000,
+        priorities: [`優先處理`, `優先處理`, `優先處理`, `階段規劃`, `延後配置`]
+      },
+      treeNode: 0,
+      auditChecks: { a1: false, a2: false, a3: false, a4: false, a5: false, a6: false }
+    };
+
+    let patternChartInstance = null;
+
+    /* ==================== HELPER: READ CSS TOKENS ==================== */
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function formatNT(val) {
+      return `NT$ ${Math.round(val).toLocaleString('en-US')}`;
+    }
+
+    /* ==================== PERSISTENCE VIA NOTEBOOK SHIM ==================== */
+    let saveTimer = null;
+    function scheduleSaveState() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(async () => {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          try {
+            await window.notebookAppApi.setAppState(appState);
+            const st = document.getElementById('persistence-status');
+            if (st) st.textContent = `已自動儲存目前設定與模擬進度`;
+          } catch (e) {
+            // Silent fallback inside sandbox
+          }
+        }
+      }, 250);
+    }
+
+    /* ==================== SECTION 01: CONSULTATION DESK SVG ==================== */
+    function setDeskPerspective(mode) {
+      appState.deskPerspective = mode;
+      const btnTrap = document.getElementById('btn-view-trap');
+      const btnPro = document.getElementById('btn-view-pro');
+      if (btnTrap) btnTrap.classList.toggle('is-active', mode === 'trap');
+      if (btnPro) btnPro.classList.toggle('is-active', mode === 'pro');
+
+      const sweat = document.getElementById('svg-sweat-drops');
+      const scissors = document.getElementById('svg-scissors-mark');
+      const bTag = document.getElementById('svg-bubble-tag');
+      const bL1 = document.getElementById('svg-bubble-l1');
+      const bL2 = document.getElementById('svg-bubble-l2');
+      const bL3 = document.getElementById('svg-bubble-l3');
+      const cut1 = document.getElementById('svg-policy-cut-1');
+      const cut1Txt = document.getElementById('svg-policy-cut-1-txt');
+      const cut2 = document.getElementById('svg-policy-cut-2');
+      const cut2Txt = document.getElementById('svg-policy-cut-2-txt');
+      const pFooter = document.getElementById('svg-policy-footer');
+      const cBrow = document.getElementById('svg-client-brow');
+
+      if (mode === 'trap') {
+        if (sweat) sweat.style.display = 'inline';
+        if (scissors) scissors.style.display = 'inline';
+        if (bTag) { bTag.textContent = `坐下五分鐘的腦內估算`; bTag.setAttribute('fill', 'var(--error)'); }
+        if (bL1) bL1.textContent = `「他一個月應該只能負擔八千…」`;
+        if (bL2) bL2.textContent = `「有房貸又有兩個小孩，太貴一定不要」`;
+        if (bL3) { bL3.textContent = `→ 尚未開口，已先自我投降`; bL3.setAttribute('fill', 'var(--error)'); }
+        if (cut1) { cut1.setAttribute('fill', 'var(--tint-danger)'); cut1.setAttribute('stroke', 'var(--error)'); cut1.setAttribute('stroke-dasharray', '3 2'); }
+        if (cut1Txt) { cut1Txt.textContent = `重疾與長照附約（被砍）`; cut1Txt.setAttribute('fill', 'var(--error)'); }
+        if (cut2) { cut2.setAttribute('fill', 'var(--tint-danger)'); cut2.setAttribute('stroke', 'var(--error)'); cut2.setAttribute('stroke-dasharray', '3 2'); }
+        if (cut2Txt) { cut2Txt.textContent = `房貸與教育保額（縮水）`; cut2Txt.setAttribute('fill', 'var(--error)'); }
+        if (pFooter) { pFooter.textContent = `月繳 20,000 → 剪成 8,000`; pFooter.setAttribute('fill', 'var(--error)'); }
+        if (cBrow) cBrow.setAttribute('d', 'M598 176 L610 180 M632 176 L620 180');
+      } else {
+        if (sweat) sweat.style.display = 'none';
+        if (scissors) scissors.style.display = 'none';
+        if (bTag) { bTag.textContent = `高價值專業定錨視角`; bTag.setAttribute('fill', 'var(--positive)'); }
+        if (bL1) bL1.textContent = `「如果今天發生事情，家裡需要多少？」`;
+        if (bL2) bL2.textContent = `「我先把完整防護做足，再與他討論配置」`;
+        if (bL3) { bL3.textContent = `→ 把看不見的風險，翻譯成確定性`; bL3.setAttribute('fill', 'var(--secondary)'); }
+        if (cut1) { cut1.setAttribute('fill', 'var(--tint-positive)'); cut1.setAttribute('stroke', 'var(--positive)'); cut1.removeAttribute('stroke-dasharray'); }
+        if (cut1Txt) { cut1Txt.textContent = `重疾與長照防護（完整保留）`; cut1Txt.setAttribute('fill', 'var(--positive)'); }
+        if (cut2) { cut2.setAttribute('fill', 'var(--tint-positive)'); cut2.setAttribute('stroke', 'var(--positive)'); cut2.removeAttribute('stroke-dasharray'); }
+        if (cut2Txt) { cut2Txt.textContent = `房貸與教育足額保障（對齊缺口）`; cut2Txt.setAttribute('fill', 'var(--positive)'); }
+        if (pFooter) { pFooter.textContent = `足額轉移家庭核心風險`; pFooter.setAttribute('fill', 'var(--secondary)'); }
+        if (cBrow) cBrow.setAttribute('d', 'M598 178 L610 178 M632 178 L620 178');
+      }
+      scheduleSaveState();
+    }
+
+    function selectDeskHotspot(idx) {
+      appState.deskHotspot = idx;
+      const item = DESK_HOTSPOTS[idx];
+      if (!item) return;
+
+      for (let i = 0; i < DESK_HOTSPOTS.length; i++) {
+        const btn = document.getElementById(`hs-btn-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+        const node = document.getElementById(`hs-node-${i}`);
+        if (node) {
+          const ring = node.querySelector('circle');
+          const txt = node.querySelector('text');
+          if (ring) {
+            ring.setAttribute('fill', i === idx ? 'var(--primary-container)' : 'var(--surface-container-low)');
+            ring.setAttribute('r', i === idx ? '18' : '15');
+          }
+          if (txt) {
+            txt.setAttribute('fill', i === idx ? 'var(--on-primary-container)' : 'var(--on-surface)');
+          }
+        }
+      }
+
+      const elIdx = document.getElementById('desk-idx');
+      const elPhase = document.getElementById('desk-phase');
+      const elTitle = document.getElementById('desk-title');
+      const elQuote = document.getElementById('desk-quote');
+      const elBody = document.getElementById('desk-body');
+      const elTrap = document.getElementById('desk-trap');
+      const elPro = document.getElementById('desk-pro');
+
+      if (elIdx) elIdx.textContent = item.idx;
+      if (elPhase) elPhase.textContent = item.phase;
+      if (elTitle) elTitle.textContent = item.title;
+      if (elQuote) elQuote.textContent = item.quote;
+      if (elBody) elBody.textContent = item.body;
+      if (elTrap) elTrap.textContent = item.trap;
+      if (elPro) elPro.textContent = item.pro;
+
+      scheduleSaveState();
+    }
+
+    /* ==================== SECTION 02: RISK vs PREMIUM ASYMMETRY ==================== */
+    function updateAsymmetryVisual(rawVal) {
+      let val = parseInt(rawVal, 10);
+      if (isNaN(val)) val = 8000;
+      if (val < 5000) val = 5000;
+      if (val > 50000) val = 50000;
+      appState.asymMonthly = val;
+
+      // Coverage pct mapping: 20,000 = 80% solid core, 30,000+ = 95-100%
+      let covPct = Math.round((val / 25000) * 100);
+      if (val >= 30000) covPct = 100;
+      if (covPct > 100) covPct = 100;
+      if (covPct < 20) covPct = 20;
+      const gapPct = 100 - covPct;
+
+      // SVG coordinate range: y=76 (top of mountain line) to y=330 (ground) -> total height = 254px
+      const totalH = 254;
+      const shieldH = Math.round((covPct / 100) * totalH);
+      const shieldY = 330 - shieldH;
+      const gapH = shieldY - 76;
+
+      const wall = document.getElementById('svg-shield-wall');
+      const cap = document.getElementById('svg-shield-cap');
+      const gapZone = document.getElementById('svg-gap-zone');
+      const gapBadge = document.getElementById('svg-gap-badge');
+      const gapText = document.getElementById('svg-gap-text');
+      const shieldLabel = document.getElementById('svg-shield-label');
+
+      if (wall) {
+        wall.setAttribute('y', shieldY);
+        wall.setAttribute('height', shieldH);
+        wall.setAttribute('fill', covPct >= 80 ? 'var(--secondary)' : (covPct >= 50 ? 'var(--data-2)' : 'var(--data-4)'));
+      }
+      if (cap) {
+        cap.setAttribute('y1', shieldY);
+        cap.setAttribute('y2', shieldY);
+      }
+      if (gapZone) {
+        if (gapH <= 2) {
+          gapZone.style.display = 'none';
+        } else {
+          gapZone.style.display = 'inline';
+          gapZone.setAttribute('height', gapH);
+        }
+      }
+      if (gapBadge) {
+        if (gapPct <= 0) {
+          gapBadge.style.display = 'none';
+        } else {
+          gapBadge.style.display = 'inline';
+          const badgeY = Math.max(82, 76 + (gapH / 2) - 20);
+          const rect = gapBadge.querySelector('rect');
+          if (rect) rect.setAttribute('y', badgeY);
+          if (gapText) {
+            gapText.setAttribute('y', badgeY + 25);
+            gapText.textContent = `未轉移暴露缺口：${gapPct}%`;
+          }
+        }
+      }
+      if (shieldLabel) {
+        const lblY = Math.min(316, shieldY + Math.max(24, shieldH / 2 + 5));
+        shieldLabel.setAttribute('y', lblY);
+        shieldLabel.textContent = covPct === 100
+          ? `足額防護盾牌：家庭核心風險已完整轉移 (100%)`
+          : `目前保單防護盾牌：僅覆蓋 ${covPct}%`;
+      }
+
+      const readout = document.getElementById('asym-label-readout');
+      const annual = document.getElementById('asym-annual');
+      const monthly = document.getElementById('asym-monthly');
+      const covEl = document.getElementById('asym-cov-pct');
+      const gapDesc = document.getElementById('asym-gap-desc');
+      const advView = document.getElementById('asym-advisor-view');
+      const cliView = document.getElementById('asym-client-view');
+
+      let tagText = `部分防護方案`;
+      if (val <= 10000) tagText = `低客單妥協區間`;
+      else if (val >= 30000) tagText = `高資產完整風險轉移`;
+      else if (val >= 20000) tagText = `標準完整防線`;
+
+      if (readout) readout.textContent = `${formatNT(val)} / 月（${tagText}）`;
+      if (annual) annual.textContent = formatNT(val * 12);
+      if (monthly) monthly.textContent = val.toLocaleString('en-US');
+      if (covEl) covEl.textContent = `${covPct}%`;
+      if (gapDesc) {
+        gapDesc.textContent = gapPct > 0
+          ? `仍有 ${gapPct}% 風險由家庭自行承擔`
+          : `核心醫療、重疾、收入與長照缺口已對齊`;
+      }
+      if (advView) {
+        advView.textContent = val < 15000
+          ? `「這個數字比較好成交」——但你只是縮小了保障，沒有縮小任何風險。`
+          : (val < 30000
+            ? `保費來到 ${val.toLocaleString('en-US')} 元，業務容易開始自我懷疑是否太貴。`
+            : `看到月繳 ${val.toLocaleString('en-US')} 元先手心冒汗？其實這正是高需求客戶的基準線。`);
+      }
+      if (cliView) {
+        cliView.textContent = `「我一年花 ${(val * 12 / 10000).toFixed(1)} 萬，不是支出，是買一個萬一真的出事時，家庭能不能撐得住的確定性。」`;
+      }
+      scheduleSaveState();
+    }
+
+    function syncAsymFromSlider(val) {
+      const num = document.getElementById('asym-number');
+      if (num) num.value = val;
+      updateAsymmetryVisual(val);
+    }
+    function syncAsymFromNumber(val) {
+      const slider = document.getElementById('asym-slider');
+      if (slider) slider.value = val;
+      updateAsymmetryVisual(val);
+    }
+    function presetAsym(val) {
+      const slider = document.getElementById('asym-slider');
+      const num = document.getElementById('asym-number');
+      if (slider) slider.value = val;
+      if (num) num.value = val;
+      updateAsymmetryVisual(val);
+    }
+
+    /* ==================== SECTION 03: CHART.JS PATTERN EXPLORER ==================== */
+    function renderPatternChart() {
+      const canvas = document.getElementById('patternChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      if (patternChartInstance) patternChartInstance.destroy();
+
+      const c1 = getToken('--data-1');
+      const c2 = getToken('--data-2');
+      const c3 = getToken('--data-3');
+      const c4 = getToken('--data-4');
+      const cCtx = getToken('--data-context');
+      const ink = getToken('--on-surface');
+      const muted = getToken('--on-surface-variant');
+      const gridColor = getToken('--outline-variant');
+
+      const labels = ['月繳 5,000', '月繳 8,000', '月繳 10,000', '月繳 15,000', '月繳 30,000', '月繳 50,000'];
+
+      if (appState.chartMode === 'stack') {
+        patternChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: '基礎住院醫療',
+                data: [18, 22, 24, 25, 25, 25],
+                backgroundColor: c1,
+                borderRadius: 2
+              },
+              {
+                label: '重大疾病與收入替代',
+                data: [4, 10, 16, 26, 38, 40],
+                backgroundColor: c2,
+                borderRadius: 2
+              },
+              {
+                label: '長期照護與家庭責任資產',
+                data: [0, 3, 5, 11, 30, 35],
+                backgroundColor: c3,
+                borderRadius: 2
+              },
+              {
+                label: '未轉移家庭風險缺口',
+                data: [78, 65, 55, 38, 7, 0],
+                backgroundColor: cCtx,
+                borderRadius: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { color: ink, font: { family: getToken('--font-body'), size: 12 } }
+              },
+              tooltip: {
+                callbacks: {
+                  label: (context) => `${context.dataset.label}：約佔家庭風險結構 ${context.parsed.y}%`
+                }
+              }
+            },
+            scales: {
+              x: {
+                stacked: true,
+                ticks: { color: ink, font: { weight: '600' } },
+                grid: { display: false }
+              },
+              y: {
+                stacked: true,
+                max: 100,
+                ticks: { color: muted, callback: (v) => `${v}%` },
+                grid: { color: gridColor }
+              }
+            }
+          }
+        });
+      } else {
+        patternChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: '高資產視角：年化風險轉移金額（萬元）',
+                data: [6, 9.6, 12, 18, 36, 60],
+                borderColor: c1,
+                backgroundColor: c1,
+                borderWidth: 3,
+                pointRadius: 5,
+                tension: 0.25,
+                yAxisID: 'y'
+              },
+              {
+                label: '家庭整體確定性覆蓋率（%）',
+                data: [22, 35, 45, 62, 93, 100],
+                borderColor: c2,
+                backgroundColor: c2,
+                borderWidth: 3,
+                borderDash: [6, 4],
+                pointRadius: 5,
+                tension: 0.25,
+                yAxisID: 'y1'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { color: ink, font: { family: getToken('--font-body'), size: 12 } }
+              }
+            },
+            scales: {
+              x: {
+                ticks: { color: ink, font: { weight: '600' } },
+                grid: { display: false }
+              },
+              y: {
+                type: 'linear',
+                position: 'left',
+                title: { display: true, text: '年化風險轉移投入（萬元）', color: c1 },
+                ticks: { color: c1, callback: (v) => `${v}萬` },
+                grid: { color: gridColor }
+              },
+              y1: {
+                type: 'linear',
+                position: 'right',
+                min: 0,
+                max: 100,
+                title: { display: true, text: '確定性覆蓋率（%）', color: c2 },
+                ticks: { color: c2, callback: (v) => `${v}%` },
+                grid: { drawOnChartArea: false }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function setChartMode(mode) {
+      appState.chartMode = mode;
+      const b1 = document.getElementById('btn-chart-stack');
+      const b2 = document.getElementById('btn-chart-mindset');
+      if (b1) b1.classList.toggle('is-active', mode === 'stack');
+      if (b2) b2.classList.toggle('is-active', mode === 'mindset');
+      renderPatternChart();
+      scheduleSaveState();
+    }
+
+    function highlightTierRow(rowIndex) {
+      appState.highlightedTier = rowIndex;
+      const tbody = document.getElementById('tier-table-body');
+      if (!tbody) return;
+      const rows = tbody.querySelectorAll('tr');
+      rows.forEach((tr, i) => {
+        tr.classList.toggle('is-highlighted', i === rowIndex);
+      });
+      scheduleSaveState();
+    }
+
+    /* ==================== SECTION 04: FAMILY PROTECTION GAP CALCULATOR ==================== */
+    function applyCalcPreset(idx) {
+      const p = CALC_PRESETS[idx];
+      if (!p) return;
+      appState.calc.presetIndex = idx;
+      appState.calc.income = p.income;
+      appState.calc.mortgage = p.mortgage;
+      appState.calc.dependents = p.dependents;
+      appState.calc.years = p.years;
+      appState.calc.assumed = p.assumed;
+
+      for (let i = 0; i < CALC_PRESETS.length; i++) {
+        const btn = document.getElementById(`preset-btn-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+
+      const incS = document.getElementById('calc-income-slider');
+      const incN = document.getElementById('calc-income-number');
+      const morS = document.getElementById('calc-mortgage-slider');
+      const morN = document.getElementById('calc-mortgage-number');
+      const depS = document.getElementById('calc-dependents');
+      const yrS = document.getElementById('calc-recovery-years');
+      const asS = document.getElementById('calc-assumed-slider');
+      const asN = document.getElementById('calc-assumed-number');
+
+      if (incS) incS.value = p.income;
+      if (incN) incN.value = p.income;
+      if (morS) morS.value = p.mortgage;
+      if (morN) morN.value = p.mortgage;
+      if (depS) depS.value = p.dependents;
+      if (yrS) yrS.value = p.years;
+      if (asS) asS.value = p.assumed;
+      if (asN) asN.value = p.assumed;
+
+      recomputeCalculator();
+    }
+
+    function syncIncomeFromSlider(v) {
+      const el = document.getElementById('calc-income-number');
+      if (el) el.value = v;
+      recomputeCalculator();
+    }
+    function syncIncomeFromNumber(v) {
+      const el = document.getElementById('calc-income-slider');
+      if (el) el.value = v;
+      recomputeCalculator();
+    }
+    function syncMortgageFromSlider(v) {
+      const el = document.getElementById('calc-mortgage-number');
+      if (el) el.value = v;
+      recomputeCalculator();
+    }
+    function syncMortgageFromNumber(v) {
+      const el = document.getElementById('calc-mortgage-slider');
+      if (el) el.value = v;
+      recomputeCalculator();
+    }
+    function syncAssumedFromSlider(v) {
+      const el = document.getElementById('calc-assumed-number');
+      if (el) el.value = v;
+      recomputeCalculator();
+    }
+    function syncAssumedFromNumber(v) {
+      const el = document.getElementById('calc-assumed-slider');
+      if (el) el.value = v;
+      recomputeCalculator();
+    }
+
+    function focusPillarRow(idx) {
+      const sel = document.getElementById(`prio-sel-${idx}`);
+      if (sel) {
+        sel.focus();
+      }
+    }
+
+    function updatePriorityChoice(idx, val) {
+      appState.calc.priorities[idx] = val;
+      recomputeCalculator();
+    }
+
+    function recomputeCalculator() {
+      const incEl = document.getElementById('calc-income-number');
+      const morEl = document.getElementById('calc-mortgage-number');
+      const depEl = document.getElementById('calc-dependents');
+      const yrEl = document.getElementById('calc-recovery-years');
+      const asEl = document.getElementById('calc-assumed-number');
+
+      let income = incEl ? parseFloat(incEl.value) : 10;
+      let mortgage = morEl ? parseFloat(morEl.value) : 1200;
+      let dependents = depEl ? parseInt(depEl.value, 10) : 2;
+      let years = yrEl ? parseInt(yrEl.value, 10) : 5;
+      let assumed = asEl ? parseFloat(asEl.value) : 8000;
+
+      if (isNaN(income) || income < 4) income = 4;
+      if (isNaN(mortgage) || mortgage < 0) mortgage = 0;
+      if (isNaN(dependents) || dependents < 0) dependents = 0;
+      if (isNaN(years) || years < 3) years = 5;
+      if (isNaN(assumed) || assumed < 5000) assumed = 5000;
+
+      appState.calc.income = income;
+      appState.calc.mortgage = mortgage;
+      appState.calc.dependents = String(dependents);
+      appState.calc.years = String(years);
+      appState.calc.assumed = assumed;
+
+      // Update hints
+      const incHint = document.getElementById('calc-income-hint');
+      const morHint = document.getElementById('calc-mortgage-hint');
+      const asHint = document.getElementById('calc-assumed-hint');
+      if (incHint) incHint.textContent = `${income} 萬元 / 月`;
+      if (morHint) morHint.textContent = `${mortgage.toLocaleString('en-US')} 萬元`;
+      if (asHint) asHint.textContent = `${formatNT(assumed)} / 月`;
+
+      // Calculate 5 Risk Pillars (in 萬元):
+      // 1. 收入中斷緩衝 = income * 12 * years * 0.7 (70% essential replacement)
+      const pIncome = Math.round(income * 12 * years * 0.7);
+      // 2. 房貸負債清償 = mortgage
+      const pMortgage = Math.round(mortgage);
+      // 3. 子女教育與父母照顧 = dependents * 250 萬
+      const pCare = Math.round(dependents * 250);
+      // 4. 重大疾病與住院緩衝 = 300 + income * 12
+      const pMedical = Math.round(300 + income * 12);
+      // 5. 長期照護與失能／長壽風險 = 400 + income * 10
+      const pLtc = Math.round(400 + income * 10);
+
+      const totalExposure = pIncome + pMortgage + pCare + pMedical + pLtc;
+
+      // Estimated monthly full-protection planning budget (illustrative model: ~8-12% of income + risk weighting)
+      let neededMonthly = Math.round((income * 10000 * 0.11 + (mortgage * 6) + (dependents * 3200) + (years * 800)) / 500) * 500;
+      if (neededMonthly < 15000) neededMonthly = 15000;
+      if (neededMonthly > 65000) neededMonthly = 65000;
+
+      const coverageRatio = Math.min(100, Math.round((assumed / neededMonthly) * 100));
+
+      const outAsM = document.getElementById('out-assumed-monthly');
+      const outAsA = document.getElementById('out-assumed-annual');
+      const outNdM = document.getElementById('out-needed-monthly');
+      const outNdA = document.getElementById('out-needed-annual');
+      const outTot = document.getElementById('out-total-exposure');
+
+      if (outAsM) outAsM.textContent = `${formatNT(assumed)} / 月`;
+      if (outAsA) outAsA.textContent = `年繳 ${(assumed * 12).toLocaleString('en-US')} 元 · 僅覆蓋約 ${coverageRatio}% 真實需求`;
+      if (outNdM) outNdM.textContent = `${formatNT(neededMonthly)} / 月`;
+      if (outNdA) outNdA.textContent = `年繳 ${(neededMonthly * 12).toLocaleString('en-US')} 元 · 覆蓋 100% 核心缺口`;
+      if (outTot) outTot.textContent = `總風險敞口：${totalExposure.toLocaleString('en-US')} 萬元`;
+
+      // Render SVG 5 Pillars
+      const pillars = [
+        { name: `收入中斷緩衝`, val: pIncome },
+        { name: `房貸負債清償`, val: pMortgage },
+        { name: `子女父母照顧`, val: pCare },
+        { name: `重疾醫療防線`, val: pMedical },
+        { name: `長照失能與長壽`, val: pLtc }
+      ];
+
+      const svgBars = document.getElementById('svg-pillar-bars');
+      if (svgBars) {
+        let html = ``;
+        const startX = 62;
+        const gapX = 118;
+        const barW = 78;
+        const topY = 42;
+        const baseY = 226;
+        const maxH = baseY - topY; // 184px
+
+        pillars.forEach((p, idx) => {
+          const x = startX + idx * gapX;
+          const prio = appState.calc.priorities[idx] || `優先處理`;
+          // Priority adjusts how assumed budget concentrates vs spreads
+          let effectiveCov = coverageRatio;
+          if (prio === `優先處理`) effectiveCov = Math.min(100, Math.round(coverageRatio * 1.25));
+          else if (prio === `延後配置`) effectiveCov = Math.max(10, Math.round(coverageRatio * 0.55));
+
+          const covH = Math.round((effectiveCov / 100) * maxH);
+          const covY = baseY - covH;
+          const fillColor = effectiveCov >= 85 ? 'var(--positive)' : (effectiveCov >= 50 ? 'var(--secondary)' : 'var(--data-2)');
+
+          // Outline of 100% needed pillar wrapped in clickable hotspot
+          html += `<g class="svg-hotspot" tabindex="0" role="button" aria-label="${p.name}：需求${p.val}萬，目前覆蓋${effectiveCov}%" onclick="focusPillarRow(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusPillarRow(${idx});}">`;
+          html += `<rect x="${x}" y="${topY}" width="${barW}" height="${maxH}" rx="2" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.2"/>`;
+          // Filled covered portion
+          html += `<rect x="${x}" y="${covY}" width="${barW}" height="${covH}" rx="2" fill="${fillColor}"/>`;
+          // Top value (need in 萬元)
+          html += `<text x="${x + barW / 2}" y="${topY + 18}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">${p.val}萬</text>`;
+          // Covered pct label
+          html += `<text x="${x + barW / 2}" y="${Math.max(topY + 34, covY + 18)}" text-anchor="middle" font-size="12" font-weight="700" fill="${covH > 26 ? 'var(--on-primary)' : 'var(--on-surface)'}">${effectiveCov}%</text>`;
+          // Pillar label below ground
+          html += `<text x="${x + barW / 2}" y="${baseY + 20}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-surface)">${p.name}</text>`;
+          html += `<text x="${x + barW / 2}" y="${baseY + 38}" text-anchor="middle" font-size="10.5" fill="var(--tertiary)">${prio}</text>`;
+          html += `</g>`;
+        });
+
+        svgBars.innerHTML = html;
+      }
+
+      // Render Priority List rows
+      const plist = document.getElementById('priority-list');
+      const pBadge = document.getElementById('priority-summary-badge');
+      let prioCount = 0;
+      if (plist) {
+        let rowsHtml = ``;
+        pillars.forEach((p, idx) => {
+          const cur = appState.calc.priorities[idx] || `優先處理`;
+          if (cur === `優先處理`) prioCount++;
+          rowsHtml += `
+            <div class="priority-row">
+              <div>
+                <strong>${p.name}</strong>
+                <span class="mono-num" style="font-size: 0.8125rem; color: var(--on-surface-variant); margin-left: var(--space-xs);">(缺口 ${p.val.toLocaleString('en-US')} 萬)</span>
+              </div>
+              <div style="font-size: 0.8125rem; color: var(--secondary);">${cur === '優先處理' ? '第一順位鎖定保障' : (cur === '階段規劃' ? '半年至一年內補齊' : '預算充裕後啟動')}</div>
+              <div>
+                <label for="prio-sel-${idx}" class="control-hint" style="display:block; margin-bottom: var(--space-xs);">配置順位</label>
+                <select id="prio-sel-${idx}" class="priority-select" onchange="updatePriorityChoice(${idx}, this.value)">
+                  <option value="優先處理" ${cur === '優先處理' ? 'selected' : ''}>優先處理</option>
+                  <option value="階段規劃" ${cur === '階段規劃' ? 'selected' : ''}>階段規劃</option>
+                  <option value="延後配置" ${cur === '延後配置' ? 'selected' : ''}>延後配置</option>
+                </select>
+              </div>
+            </div>`;
+        });
+        plist.innerHTML = rowsHtml;
+      }
+      if (pBadge) pBadge.textContent = `已排定優先處理：${prioCount} 項`;
+
+      scheduleSaveState();
+    }
+
+    /* ==================== SECTION 05: DECISION TREE & SELF AUDIT ==================== */
+    function selectTreeNode(idx) {
+      appState.treeNode = idx;
+      const item = TREE_NODES[idx];
+      if (!item) return;
+
+      for (let i = 0; i < TREE_NODES.length; i++) {
+        const btn = document.getElementById(`tree-btn-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+        const box = document.getElementById(`tree-box-${i}`);
+        if (box) {
+          box.setAttribute('stroke-width', i === idx ? '3.5' : '1.8');
+        }
+      }
+
+      const elIdx = document.getElementById('tree-idx');
+      const elSub = document.getElementById('tree-subtitle');
+      const elTitle = document.getElementById('tree-title');
+      const elQuote = document.getElementById('tree-quote');
+      const elBody = document.getElementById('tree-body');
+      const elScript = document.getElementById('tree-script');
+
+      if (elIdx) elIdx.textContent = item.idx;
+      if (elSub) elSub.textContent = item.subtitle;
+      if (elTitle) elTitle.textContent = item.title;
+      if (elQuote) elQuote.textContent = item.quote;
+      if (elBody) elBody.textContent = item.body;
+      if (elScript) elScript.textContent = item.script;
+
+      scheduleSaveState();
+    }
+
+    function renderAuditList() {
+      const container = document.getElementById('audit-list');
+      if (!container) return;
+
+      let checkedCount = 0;
+      let html = ``;
+      AUDIT_ITEMS.forEach((item) => {
+        const isOn = !!appState.auditChecks[item.id];
+        if (isOn) checkedCount++;
+        html += `
+          <div class="audit-item ${isOn ? 'is-checked' : ''}">
+            <div>
+              <div style="font-weight: 700; margin-bottom: var(--space-xs);">${item.title}</div>
+              <div style="font-size: 0.875rem; color: var(--on-surface-variant);">${item.desc}</div>
+            </div>
+            <button type="button" class="audit-toggle-btn ${isOn ? 'is-on' : ''}" onclick="toggleAuditItem('${item.id}')">
+              ${isOn ? '已做到 ✓' : '標記檢核'}
+            </button>
+          </div>`;
+      });
+      container.innerHTML = html;
+
+      const pct = Math.round((checkedCount / AUDIT_ITEMS.length) * 100);
+      const badge = document.getElementById('audit-score-badge');
+      const pctEl = document.getElementById('audit-pct-display');
+      const fbEl = document.getElementById('audit-feedback');
+
+      if (badge) badge.textContent = `定錨完成度：${checkedCount} / ${AUDIT_ITEMS.length}`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fbEl) {
+        if (checkedCount === 0) {
+          fbEl.textContent = `勾選左側你在最近三次諮詢中已落實的專業習慣，系統會即時儲存你的顧問成長紀錄。`;
+        } else if (checkedCount <= 3) {
+          fbEl.textContent = `你已開始覺察自我設限的習慣。下一步：下次坐下來前，先把「預算預設」放到最後一分鐘再談。`;
+        } else if (checkedCount < 6) {
+          fbEl.textContent = `你具備穩健的風險翻譯能力！繼續堅持不因客戶皺眉而自動投降，專業會替你帶來應有的報酬。`;
+        } else {
+          fbEl.textContent = `極佳！你已完全擺脫「窮人思維」，能夠坦然站在客戶面前交付真實需要的保障規劃。`;
+        }
+      }
+    }
+
+    function toggleAuditItem(id) {
+      appState.auditChecks[id] = !appState.auditChecks[id];
+      renderAuditList();
+      scheduleSaveState();
+    }
+
+    /* ==================== EXPORT & INLINE TWO-STEP RESET ==================== */
+    function exportBriefingReport() {
+      const checkedCount = Object.values(appState.auditChecks).filter(Boolean).length;
+      const neededText = (document.getElementById('out-needed-monthly') || {}).textContent || ``;
+      const assumedText = (document.getElementById('out-assumed-monthly') || {}).textContent || ``;
+      const exposureText = (document.getElementById('out-total-exposure') || {}).textContent || ``;
+
+      const lines = [
+        `《你賣不起高客單，通常不是客戶沒錢》— 家庭風險規劃與顧問定錨分析摘要`,
+        `====================================================================`,
+        `1. 模擬家庭參數：`,
+        `   - 主要支柱月收入：${appState.calc.income} 萬元`,
+        `   - 房貸與固定負債：${appState.calc.mortgage} 萬元`,
+        `   - 扶養人數：${appState.calc.dependents} 位 / 重建緩衝期：${appState.calc.years} 年`,
+        `   - ${exposureText}`,
+        ``,
+        `2. 方案對比結果：`,
+        `   - 業務心理預設上限：${assumedText}`,
+        `   - 家庭真實所需規劃：${neededText}`,
+        ``,
+        `3. 顧問專業定錨檢核：已完成 ${checkedCount} / ${AUDIT_ITEMS.length} 項`,
+        `--------------------------------------------------------------------`,
+        `核心提醒：把保費從兩萬降到八千，風險不會跟著降到八千。`,
+        `先問「這個家庭真正需要什麼」，再和客戶討論預算與優先順序。`
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `family_protection_briefing.txt`
+        });
+      }
+      const st = document.getElementById('persistence-status');
+      if (st) st.textContent = `已產生並匯出分析摘要檔 (family_protection_briefing.txt)`;
+    }
+
+    function handleResetWorkspace(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>再次點擊確認重設</span>`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>重設全部模擬</span>`;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>重設全部模擬</span>`;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      appState = {
+        deskPerspective: `trap`,
+        deskHotspot: 0,
+        asymMonthly: 8000,
+        chartMode: `stack`,
+        highlightedTier: 1,
+        calc: {
+          presetIndex: 0,
+          income: 10,
+          mortgage: 1200,
+          dependents: `2`,
+          years: `5`,
+          assumed: 8000,
+          priorities: [`優先處理`, `優先處理`, `優先處理`, `階段規劃`, `延後配置`]
+        },
+        treeNode: 0,
+        auditChecks: { a1: false, a2: false, a3: false, a4: false, a5: false, a6: false }
+      };
+
+      restoreUI();
+      scheduleSaveState();
+      const st = document.getElementById('persistence-status');
+      if (st) st.textContent = `已重設回預設範例情境`;
+    }
+
+    /* ==================== RESTORE & INITIALIZATION ==================== */
+    function restoreUI() {
+      setDeskPerspective(appState.deskPerspective || `trap`);
+      selectDeskHotspot(typeof appState.deskHotspot === 'number' ? appState.deskHotspot : 0);
+      presetAsym(appState.asymMonthly || 8000);
+      setChartMode(appState.chartMode || `stack`);
+      highlightTierRow(typeof appState.highlightedTier === 'number' ? appState.highlightedTier : 1);
+
+      const c = appState.calc || {};
+      const incS = document.getElementById('calc-income-slider');
+      const incN = document.getElementById('calc-income-number');
+      const morS = document.getElementById('calc-mortgage-slider');
+      const morN = document.getElementById('calc-mortgage-number');
+      const depS = document.getElementById('calc-dependents');
+      const yrS = document.getElementById('calc-recovery-years');
+      const asS = document.getElementById('calc-assumed-slider');
+      const asN = document.getElementById('calc-assumed-number');
+
+      if (incS) incS.value = c.income || 10;
+      if (incN) incN.value = c.income || 10;
+      if (morS) morS.value = c.mortgage != null ? c.mortgage : 1200;
+      if (morN) morN.value = c.mortgage != null ? c.mortgage : 1200;
+      if (depS) depS.value = c.dependents || `2`;
+      if (yrS) yrS.value = c.years || `5`;
+      if (asS) asS.value = c.assumed || 8000;
+      if (asN) asN.value = c.assumed || 8000;
+
+      for (let i = 0; i < CALC_PRESETS.length; i++) {
+        const btn = document.getElementById(`preset-btn-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === (c.presetIndex || 0));
+      }
+
+      recomputeCalculator();
+      selectTreeNode(typeof appState.treeNode === 'number' ? appState.treeNode : 0);
+      renderAuditList();
+    }
+
+    function initScrollReveals() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-pending');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      sections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.95) {
+          sec.classList.add('is-pending');
+          observer.observe(sec);
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+            if (saved.calc) appState.calc = Object.assign({}, appState.calc, saved.calc);
+            if (saved.auditChecks) appState.auditChecks = Object.assign({}, appState.auditChecks, saved.auditChecks);
+            const st = document.getElementById('persistence-status');
+            if (st) st.textContent = `已還原上次儲存的模擬進度與體檢紀錄`;
+          }
+        } catch (e) {
+          // Proceed with defaults
+        }
+      }
+
+      restoreUI();
+      initScrollReveals();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

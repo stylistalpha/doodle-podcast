@@ -1,0 +1,2826 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>投資閱讀心法｜互動式視覺指南與知識複利儀表板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter Style Tokens */
+      --background: #f7f4ec;               /* warm cream paper */
+      --surface-container-low: #fffdf8;    /* bright leaf: figure cards, panels */
+      --surface-container: #ece5d4;        /* deeper cream: secondary buttons, subtle bands */
+      --surface-container-high: #e3dac4;   /* table header band, hover fill */
+
+      --on-surface: #1c1f26;               /* near-black ink */
+      --on-surface-variant: #4f5360;       /* graphite: captions, secondary text */
+
+      --outline: #b08d57;                  /* brass: rules and borders */
+      --outline-variant: #d9cfb8;          /* pale brass: hairline dividers */
+
+      --primary: #14213d;                  /* deep navy: title band, primary action */
+      --on-primary: #f7f4ec;               /* cream on navy */
+      --primary-container: #e3e6ee;        /* pale navy wash: selected row, active state */
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;                /* bottle green: favorable notes, second voice */
+      --secondary-container: #e2ece8;      /* pale green wash */
+      --tertiary: #8a6a35;                 /* dark brass: text on cream/leaf only */
+      --tertiary-container: #f3ead7;       /* pale brass wash */
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+      --error-container: #f6e4e4;
+
+      /* Data series */
+      --data-1: #14213d;                   /* navy */
+      --data-2: #8a6a35;                   /* dark brass */
+      --data-3: #2d5a4a;                   /* bottle green */
+      --data-4: #5b7aa0;                   /* slate blue */
+      --data-context: #c2bba9;             /* context series and gridlines */
+
+      /* Fonts (CJK primary + Charter serif/sans/mono) */
+      --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --title-brass-tint: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-lede-tint: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+
+      /* 2. Shared Tokens */
+      --positive: var(--secondary);
+      --warning: var(--tertiary);
+      --focus: var(--primary);
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.25vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .title-band :focus-visible {
+      outline: 2px solid var(--on-primary);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* 1. Navy Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--title-brass-tint);
+      font-weight: 500;
+      margin-bottom: var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-primary);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--title-lede-tint);
+      margin: var(--space-md) 0 0;
+      max-width: 58ch;
+    }
+    .title-thesis-box {
+      border-left: 2px solid var(--outline);
+      padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+      color: var(--title-lede-tint);
+    }
+    .title-thesis-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--title-brass-tint);
+      margin-bottom: var(--space-xs);
+    }
+    .title-thesis-text {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Quick Section Jump Bar */
+    .toc-strip {
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+    }
+    .toc-list {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      list-style: none;
+    }
+    .toc-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-btn:hover {
+      color: var(--primary);
+    }
+    .toc-btn.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+      font-weight: 600;
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Statement Figures Row */
+    .statement-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .figure-delta {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .figure-delta.is-positive {
+      color: var(--secondary);
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-summary {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Asymmetric Editorial Split */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-col {
+      max-width: 65ch;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .prose-col p {
+      margin: 0;
+    }
+    .pull-quote {
+      border-left: var(--brass-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--primary);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-body);
+      font-style: normal;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Side Ledger / Callout */
+    .side-ledger {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .side-ledger h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--primary);
+    }
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .ledger-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .ledger-key {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .ledger-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      text-align: right;
+    }
+
+    /* Interactive Visual Panels (SVG + Inspector) */
+    .visual-stage {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+    .visual-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .visual-title-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .visual-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--primary);
+    }
+    .visual-subtitle {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .visual-body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    @container (max-width: 760px) {
+      .visual-body-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .svg-frame {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive SVG Node Styles */
+    .svg-hotspot {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-hotspot:hover {
+      opacity: 0.88;
+    }
+    .svg-hotspot:focus-visible {
+      outline: 2px solid var(--primary);
+    }
+
+    /* Inspector Panel */
+    .inspector-card {
+      background: var(--surface-container);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .inspector-tag {
+      display: inline-block;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-radius: var(--rounded);
+      width: fit-content;
+    }
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: 0;
+      color: var(--primary);
+    }
+    .inspector-desc {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .inspector-quote {
+      border-left: 2px solid var(--outline);
+      padding-left: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Buttons & Segmented Controls (Charter 2px squared) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-secondary.is-active,
+    .btn-toggle.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-danger {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .btn-danger:hover {
+      background: var(--error-container);
+    }
+    .btn-danger.is-armed {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .tag-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background: transparent;
+      padding: 0.15rem 0.45rem;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      border-radius: var(--rounded);
+    }
+    .tag-stamp.is-green {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    /* Dashboard & Charts */
+    .dashboard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .chart-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .chart-head h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--primary);
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      min-height: 300px;
+      width: 100%;
+    }
+    .chart-caption {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+
+    /* Pattern Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .pattern-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .pattern-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--primary);
+    }
+    .pattern-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Scenario Calculator */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .calc-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .input-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .input-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .input-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 104px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .calc-outputs {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Mind Map Add Node Form */
+    .inline-form-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Tracker Table & Empty State */
+    .tracker-wrap {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .tracker-form-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .tracker-form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.7fr) minmax(0, 0.9fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .tracker-table-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      overflow-x: auto;
+    }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.ledger-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+      white-space: nowrap;
+    }
+    table.ledger-table th.num,
+    table.ledger-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-label);
+    }
+    table.ledger-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+    table.ledger-table tbody tr:hover {
+      background: var(--primary-container);
+    }
+    table.ledger-table tfoot td {
+      border-top: var(--brass-rule);
+      border-bottom: none;
+      font-weight: 600;
+      padding-top: var(--space-md);
+    }
+
+    .empty-state {
+      border: 1px dashed var(--outline);
+      background: var(--background);
+      padding: var(--space-xl);
+      text-align: left;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .empty-state h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--primary);
+    }
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+
+    .status-msg {
+      min-height: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .status-msg.is-error {
+      color: var(--error);
+    }
+
+    /* Footer */
+    .report-footer {
+      border-top: var(--brass-rule);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .title-band-inner,
+      .editorial-split,
+      .calc-layout {
+        grid-template-columns: 1fr;
+      }
+      .tracker-form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .inline-form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .title-band {
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
+      .tracker-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .slider-pair {
+        grid-template-columns: 1fr;
+      }
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+      body {
+        padding: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Navy Title Band (Charter signature cover) -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <div class="title-kicker">
+          <i data-lucide="book-open" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span>投資知識複利指南｜閱讀策略與實踐儀表板</span>
+        </div>
+        <h1>投資閱讀心法：以低風險高報酬的閱讀槓桿，建立投資知識體系</h1>
+        <p class="lede">
+          學投資的第一步不是急著看盤，也不是盲目挑選艱深理論，而是先看書——並從「速讀」與「心智圖筆記」起步，讓有限的時間產生兩倍至五倍以上的複利學習效率。
+        </p>
+      </div>
+      <aside class="title-thesis-box">
+        <div class="title-thesis-label">核心命題</div>
+        <p class="title-thesis-text">
+          花三百元買一本書，就能讀到作者多年濃縮的經驗與世界觀；就算付你三萬元，也不見得寫得出同等級的著作。先把閱讀速度與筆記脈絡練起來，一年閱讀量便有機會從 12 本躍升至 60 本以上。
+        </p>
+      </aside>
+    </div>
+  </header>
+
+  <!-- Sticky-free Jump Navigation -->
+  <nav class="toc-strip" aria-label="章節導覽">
+    <ul class="toc-list">
+      <li><button type="button" class="toc-btn is-active" onclick="scrollToSection('sec-roi', this)"><span class="toc-num">01</span> 書籍價值解剖</button></li>
+      <li><button type="button" class="toc-btn" onclick="scrollToSection('sec-path', this)"><span class="toc-num">02</span> 速讀先行路徑</button></li>
+      <li><button type="button" class="toc-btn" onclick="scrollToSection('sec-dashboard', this)"><span class="toc-num">03</span> 數據與模式探索</button></li>
+      <li><button type="button" class="toc-btn" onclick="scrollToSection('sec-calculator', this)"><span class="toc-num">04</span> 複利情境計算機</button></li>
+      <li><button type="button" class="toc-btn" onclick="scrollToSection('sec-mindmap', this)"><span class="toc-num">05</span> 互動心智圖脈絡</button></li>
+      <li><button type="button" class="toc-btn" onclick="scrollToSection('sec-tracker', this)"><span class="toc-num">06</span> 個人閱讀追蹤器</button></li>
+    </ul>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- Key Statement Figures -->
+    <section aria-label="核心關鍵數據" class="statement-grid">
+      <div class="figure-card">
+        <span class="figure-label">單本書籍取得成本</span>
+        <div class="figure-value">NT$ 300</div>
+        <div class="figure-delta">對比 NT$ 30,000 也難複製之寫作門檻</div>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">速讀實踐速度倍增</span>
+        <div class="figure-value">2× – 5×+</div>
+        <div class="figure-delta is-positive">多數人留意速度並意識運用後可達成</div>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">五倍速效率基準躍升</span>
+        <div class="figure-value">12 → 60+ 本</div>
+        <div class="figure-delta is-positive">每月 1 本提升 5 倍後達每月 5 本／年逾 60 本</div>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">知識整理核心方法</span>
+        <div class="figure-value">心智圖筆記</div>
+        <div class="figure-delta">取代比「重讀」更耗時的事後翻書找重點</div>
+      </div>
+    </section>
+
+    <!-- Chapter 1: Value Leverage & Interactive Anatomy SVG -->
+    <section id="sec-roi" class="section-block reveal">
+      <div class="section-head">
+        <span class="section-kicker">01｜非對稱報酬的起點</span>
+        <h2>花三百元買下作者多年淬鍊：為什麼看書是最划算的投資</h2>
+        <p class="section-summary">
+          看書是一件報酬高、風險低的事。就算身價上億，天天看書依然是最划算的自我投資。點擊下方圖解中的書籍構造與情境切換，檢視知識轉換的槓桿機制。
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <p>
+            剛接觸投資時，許多人會急著研究線圖、打聽明牌或直接投入資金試錯；然而書本裡裝載的不只是文字，而是作者長年累月實戰與思考所凝練出的<strong>經驗、知識體系，乃至於他看待世界的方式</strong>。
+          </p>
+          <blockquote class="pull-quote">
+            「花三百元買一本書，就能讀到作者花了很長時間整理出的心得；但就算付你三萬元，你也不一定寫得出一本同樣的書。」
+            <cite>—— 投資閱讀心法｜學投資的第一步，是看書</cite>
+          </blockquote>
+          <p>
+            這種極端不對稱的成本收益比，解釋了為何許多富有人士始終保有固定閱讀的習慣。與其在市場波動中繳納昂貴的學費，不如先用極低的成本把前人的思考框架內化為自己的底氣。
+          </p>
+        </div>
+
+        <aside class="side-ledger">
+          <h3>書籍報酬結構對照帳</h3>
+          <div class="ledger-row">
+            <span class="ledger-key">購入一本投資書成本</span>
+            <span class="ledger-val">約 NT$ 300</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-key">自行摸索寫出同等深度門檻</span>
+            <span class="ledger-val">NT$ 30,000+ 仍難達成</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-key">市場實戰試錯風險</span>
+            <span class="ledger-val">高（本金虧損風險）</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-key">系統化閱讀風險</span>
+            <span class="ledger-val">極低（僅投入書價與時間）</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Interactive SVG #1: Book Value Anatomy & Leverage Balance -->
+      <div class="visual-stage">
+        <div class="visual-header">
+          <div class="visual-title-group">
+            <h3 class="visual-title">互動圖解一｜一本書的價值槓桿解剖圖</h3>
+            <p class="visual-subtitle">點擊書頁上的 4 個知識層次熱點，或切換右側策略模式以觀察槓桿與風險變化</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="切換投資策略情境">
+            <button type="button" id="btn-mode-book" class="btn btn-secondary is-active" onclick="setRoiMode('book')">
+              <i data-lucide="book-check" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>先看書建立框架</span>
+            </button>
+            <button type="button" id="btn-mode-trial" class="btn btn-secondary" onclick="setRoiMode('trial')">
+              <i data-lucide="alert-triangle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>不看書直接試錯</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="visual-body-grid">
+          <div class="svg-frame">
+            <svg id="svg-book-anatomy" viewBox="0 0 820 390" role="img" aria-label="一本三百元書籍的價值槓桿互動解剖圖">
+              <!-- Subtle grid lines -->
+              <line x1="20" y1="60" x2="800" y2="60" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="20" y1="330" x2="800" y2="330" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+
+              <!-- Left: Input Cost Column -->
+              <g>
+                <rect x="28" y="88" width="168" height="214" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="28" y1="126" x2="196" y2="126" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="44" y="112" fill="var(--tertiary)" font-family="var(--font-label)" font-size="12" font-weight="600">投入端 INPUT</text>
+
+                <!-- Ticket / Coin icon shape -->
+                <rect x="44" y="142" width="136" height="54" fill="var(--primary)" rx="2"/>
+                <text x="112" y="166" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-headline)" font-size="20">NT$ 300</text>
+                <text x="112" y="185" text-anchor="middle" fill="var(--title-brass-tint)" font-family="var(--font-body)" font-size="11">購書成本（極低風險）</text>
+
+                <!-- Time constraint block -->
+                <rect x="44" y="212" width="136" height="72" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="112" y="236" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">有限時間與精力</text>
+                <text x="112" y="256" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">需要搭配效率工具</text>
+                <text x="112" y="272" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">放大單位時間報酬</text>
+              </g>
+
+              <!-- Connecting arrow left -> center -->
+              <path d="M 198 195 L 236 195" stroke="var(--outline)" stroke-width="2" fill="none"/>
+              <polygon points="234,189 246,195 234,201" fill="var(--outline)"/>
+
+              <!-- Center: Open Book 4 Interactive Layers -->
+              <g>
+                <!-- Book shadow & cover -->
+                <rect x="252" y="72" width="290" height="248" fill="var(--primary)" rx="2"/>
+                <rect x="260" y="80" width="274" height="232" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <!-- Book Spine -->
+                <line x1="397" y1="80" x2="397" y2="312" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="397" y="50" text-anchor="middle" fill="var(--primary)" font-family="var(--font-headline)" font-size="15" font-weight="700">點擊書籍內含的 4 層核心資產</text>
+
+                <!-- Layer 1 -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="第 1 層：作者多年實戰經驗" onclick="selectBookLayer(0)" onkeydown="if(event.key==='Enter'||event.key===' ')selectBookLayer(0)">
+                  <rect id="layer-box-0" x="270" y="96" width="116" height="94" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+                  <circle cx="288" cy="115" r="10" fill="var(--primary)"/>
+                  <text x="288" y="119" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="10" font-weight="600">01</text>
+                  <text x="328" y="146" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">多年累積經驗</text>
+                  <text x="328" y="166" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">濃縮失敗與成功</text>
+                </g>
+
+                <!-- Layer 2 -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="第 2 層：系統化知識結晶" onclick="selectBookLayer(1)" onkeydown="if(event.key==='Enter'||event.key===' ')selectBookLayer(1)">
+                  <rect id="layer-box-1" x="270" y="202" width="116" height="94" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                  <circle cx="288" cy="221" r="10" fill="var(--tertiary)"/>
+                  <text x="288" y="225" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="10" font-weight="600">02</text>
+                  <text x="328" y="252" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">結構化知識</text>
+                  <text x="328" y="272" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">非零散碎片的脈絡</text>
+                </g>
+
+                <!-- Layer 3 -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="第 3 層：看待世界的方式" onclick="selectBookLayer(2)" onkeydown="if(event.key==='Enter'||event.key===' ')selectBookLayer(2)">
+                  <rect id="layer-box-2" x="408" y="96" width="116" height="94" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                  <circle cx="426" cy="115" r="10" fill="var(--secondary)"/>
+                  <text x="426" y="119" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="10" font-weight="600">03</text>
+                  <text x="466" y="146" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">看待世界方式</text>
+                  <text x="466" y="166" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">視角與判斷基準</text>
+                </g>
+
+                <!-- Layer 4 -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="第 4 層：可重複複利的習慣" onclick="selectBookLayer(3)" onkeydown="if(event.key==='Enter'||event.key===' ')selectBookLayer(3)">
+                  <rect id="layer-box-3" x="408" y="202" width="116" height="94" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                  <circle cx="426" cy="221" r="10" fill="var(--data-4)"/>
+                  <text x="426" y="225" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="10" font-weight="600">04</text>
+                  <text x="466" y="252" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">跨階層的習慣</text>
+                  <text x="466" y="272" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">身價上億仍持續讀</text>
+                </g>
+              </g>
+
+              <!-- Connecting arrow center -> right -->
+              <path d="M 544 195 L 582 195" stroke="var(--outline)" stroke-width="2" fill="none"/>
+              <polygon points="580,189 592,195 580,201" fill="var(--outline)"/>
+
+              <!-- Right: Output Leverage Meter (Dynamic via JS) -->
+              <g>
+                <rect x="598" y="88" width="194" height="214" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="598" y1="126" x2="792" y2="126" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="614" y="112" fill="var(--secondary)" id="roi-svg-tag" font-family="var(--font-label)" font-size="12" font-weight="600">產出端 OUTPUT</text>
+
+                <!-- Dynamic Leverage Scale Bar -->
+                <text x="614" y="152" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">經驗取得效率</text>
+                <rect x="614" y="160" width="162" height="14" fill="var(--surface-container)"/>
+                <rect id="roi-bar-eff" x="614" y="160" width="152" height="14" fill="var(--secondary)"/>
+
+                <text x="614" y="196" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">資金試錯風險</text>
+                <rect x="614" y="204" width="162" height="14" fill="var(--surface-container)"/>
+                <rect id="roi-bar-risk" x="614" y="204" width="22" height="14" fill="var(--error)"/>
+
+                <rect x="614" y="234" width="162" height="52" fill="var(--secondary-container)" id="roi-summary-box"/>
+                <text id="roi-summary-val" x="695" y="257" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-headline)" font-size="16" font-weight="700">100×+ 經驗槓桿</text>
+                <text id="roi-summary-sub" x="695" y="275" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">三百元換取三萬元難複製之深度</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="inspector-card" id="book-layer-inspector">
+            <div style="display:grid; gap:var(--space-sm);">
+              <span class="inspector-tag" id="layer-ins-tag">第 01 層｜經驗濃縮</span>
+              <h4 class="inspector-title" id="layer-ins-title">作者多年累積的實戰經驗</h4>
+              <p class="inspector-desc" id="layer-ins-desc">
+                一本好書往往凝結了作者數年甚至數十年的市場觀察、錯誤修正與真實交易體悟。讀者用幾個小時的閱讀，就能直接站在作者累積的基準線上。
+              </p>
+            </div>
+            <blockquote class="inspector-quote" id="layer-ins-quote">
+              「花三百元買一本書，就能讀到作者花了很長時間整理出的心得。」
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Speed Reading First Path + Interactive Flowchart SVG -->
+    <section id="sec-path" class="section-block reveal">
+      <div class="section-head">
+        <span class="section-kicker">02｜先求效率，再談門派</span>
+        <h2>面對技術面、基本面、總經分析，為什麼建議先學「速讀」？</h2>
+        <p class="section-summary">
+          當時間與精力有限時，先急著挑選投資門派只會陷入閱讀瓶頸。先讀 2–3 本速讀書籍練好閱讀引擎，理解比速度更重要，再有意識地運用技巧，讓後續閱讀效率自然提升至 2 倍甚至 5 倍以上。
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <p>
+            初學投資最常遇到的疑問是：究竟該先看<strong>技術分析</strong>、<strong>基本面</strong>，還是<strong>總經分析</strong>？乍看沒有標準答案，但如果想讓整個學習曲線的投資報酬率最大化，最佳起手式是先挑選兩、三本關於<strong>「速讀」</strong>的書。
+          </p>
+          <p>
+            市場上許多速讀書由日本作者撰寫，擅長將閱讀動作拆解得極為細緻。然而，速讀最困難的地方不只是讀完技巧本身，而是<strong>真正理解技巧，並在閱讀當下「有意識地運用」</strong>。
+          </p>
+          <p>
+            初期讀得慢完全不必焦慮——<strong>理解永遠比速度重要</strong>。只要開始刻意留意自己的閱讀速度並持續練習，多數人都能提升兩倍甚至五倍以上：原本一個月讀一本，速度提升五倍後，就有機會達到每月五本、一年超過六十本的累積量。
+          </p>
+        </div>
+
+        <aside class="side-ledger">
+          <h3>速讀練習三條鐵律</h3>
+          <div class="ledger-row">
+            <span class="ledger-key">挑書數量</span>
+            <span class="ledger-val">2–3 本（尤推日本拆解式著作）</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-key">真正難點</span>
+            <span class="ledger-val">理解後在閱讀中「有意識運用」</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-key">初期優先序</span>
+            <span class="ledger-val">理解 ＞ 速度（勿盲目求快）</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-key">突破後產出</span>
+            <span class="ledger-val">1 本/月 → 5 本/月（年 60+ 本）</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Interactive SVG #2: Learning Path & Speed Multiplier Schematic -->
+      <div class="visual-stage">
+        <div class="visual-header">
+          <div class="visual-title-group">
+            <h3 class="visual-title">互動圖解二｜投資學習路徑與速讀倍增流程圖</h3>
+            <p class="visual-subtitle">點擊流程節點了解各階段練習重點，或切換倍速等級觀察年度知識吞吐量的變化</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="選擇速讀訓練階段">
+            <button type="button" id="btn-speed-1x" class="btn btn-secondary" onclick="setPathSpeed(1)">1× 未練速讀</button>
+            <button type="button" id="btn-speed-2x" class="btn btn-secondary" onclick="setPathSpeed(2)">2× 基礎練習</button>
+            <button type="button" id="btn-speed-5x" class="btn btn-secondary is-active" onclick="setPathSpeed(5)">5× 心法熟練</button>
+          </div>
+        </div>
+
+        <div class="visual-body-grid">
+          <div class="svg-frame">
+            <svg id="svg-learning-path" viewBox="0 0 820 370" role="img" aria-label="先學速讀再跨入三大投資門派的互動流程圖">
+              <!-- Top comparison track: Traditional slow path -->
+              <rect x="24" y="24" width="772" height="74" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="42" y="48" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="600">對照路徑｜直接啃投資門派書（未練速讀）</text>
+              <text x="42" y="72" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13">時間精力有限 → 單線緩慢閱讀 → 每月 1 本 → 一年僅 12 本，難以兼顧三大面向</text>
+              <rect x="652" y="42" width="124" height="36" fill="var(--surface-container-low)" stroke="var(--data-context)" stroke-width="1.5"/>
+              <text x="714" y="65" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="13" font-weight="600">12 本 / 年</text>
+
+              <!-- Recommended path frame -->
+              <rect x="24" y="118" width="772" height="228" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="42" y="144" fill="var(--tertiary)" font-family="var(--font-label)" font-size="12" font-weight="600">推薦路徑｜先築起閱讀速度引擎，再廣泛吸收投資理財著作</text>
+
+              <!-- Connector lines -->
+              <line x1="168" y1="226" x2="212" y2="226" stroke="var(--primary)" stroke-width="2"/>
+              <line x1="354" y1="226" x2="398" y2="226" stroke="var(--primary)" stroke-width="2"/>
+              <line x1="540" y1="226" x2="584" y2="180" stroke="var(--secondary)" stroke-width="2"/>
+              <line x1="540" y1="226" x2="584" y2="226" stroke="var(--secondary)" stroke-width="2"/>
+              <line x1="540" y1="226" x2="584" y2="272" stroke="var(--secondary)" stroke-width="2"/>
+
+              <!-- Node 1: Speed reading books -->
+              <g class="svg-hotspot" tabindex="0" role="button" aria-label="步驟一：先挑兩三本速讀書" onclick="selectPathStep(0)" onkeydown="if(event.key==='Enter'||event.key===' ')selectPathStep(0)">
+                <rect id="path-node-0" x="40" y="172" width="128" height="108" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="52" y="194" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">STEP 01</text>
+                <text x="104" y="220" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="14" font-weight="700">先讀速讀書</text>
+                <text x="104" y="242" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">挑選 2–3 本入門</text>
+                <text x="104" y="260" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">日本作者拆解細緻</text>
+              </g>
+
+              <!-- Node 2: Comprehension & Conscious Practice -->
+              <g class="svg-hotspot" tabindex="0" role="button" aria-label="步驟二：理解優先與有意識運用" onclick="selectPathStep(1)" onkeydown="if(event.key==='Enter'||event.key===' ')selectPathStep(1)">
+                <rect id="path-node-1" x="212" y="172" width="142" height="108" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <text x="224" y="194" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">STEP 02</text>
+                <text x="283" y="220" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="14" font-weight="700">理解＋刻意運用</text>
+                <text x="283" y="242" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">理解比速度重要</text>
+                <text x="283" y="260" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">閱讀時有意識套用</text>
+              </g>
+
+              <!-- Node 3: Speed Multiplier Gate -->
+              <g class="svg-hotspot" tabindex="0" role="button" aria-label="步驟三：閱讀倍速躍升" onclick="selectPathStep(2)" onkeydown="if(event.key==='Enter'||event.key===' ')selectPathStep(2)">
+                <rect id="path-node-2" x="398" y="172" width="142" height="108" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <text x="410" y="194" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">STEP 03</text>
+                <text id="path-speed-badge" x="469" y="222" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-headline)" font-size="22" font-weight="700">5× 倍速</text>
+                <text id="path-annual-badge" x="469" y="246" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">每月 5 本／年 60+ 本</text>
+                <rect x="414" y="258" width="110" height="10" fill="var(--surface-container)"/>
+                <rect id="path-throughput-bar" x="414" y="258" width="110" height="10" fill="var(--secondary)"/>
+              </g>
+
+              <!-- Node 4: Three Investment Domains -->
+              <g class="svg-hotspot" tabindex="0" role="button" aria-label="步驟四：廣泛閱讀技術面、基本面與總經分析" onclick="selectPathStep(3)" onkeydown="if(event.key==='Enter'||event.key===' ')selectPathStep(3)">
+                <rect id="path-node-3a" x="584" y="160" width="192" height="38" fill="var(--background)" stroke="var(--data-1)" stroke-width="1.5"/>
+                <text x="680" y="184" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">技術分析｜價格與趨勢</text>
+
+                <rect id="path-node-3b" x="584" y="207" width="192" height="38" fill="var(--background)" stroke="var(--data-2)" stroke-width="1.5"/>
+                <text x="680" y="231" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">基本面分析｜財報與價值</text>
+
+                <rect id="path-node-3c" x="584" y="254" width="192" height="38" fill="var(--background)" stroke="var(--data-3)" stroke-width="1.5"/>
+                <text x="680" y="278" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">總經分析｜景氣與政策</text>
+
+                <text x="680" y="318" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">點擊任一門派檢視整合策略</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="inspector-card" id="path-step-inspector">
+            <div style="display:grid; gap:var(--space-sm);">
+              <span class="inspector-tag" id="path-ins-tag">STEP 01｜建立效率引擎</span>
+              <h4 class="inspector-title" id="path-ins-title">先挑選 2–3 本速讀書（推薦日本作者拆解派）</h4>
+              <p class="inspector-desc" id="path-ins-desc">
+                先投資少許時間閱讀 2 到 3 本速讀著作，掌握視線移動、關鍵字抓重點與結構預覽等技巧。日本作者普遍擅長將複雜流程拆解為明確步驟，非常適合新手建立意識。
+              </p>
+            </div>
+            <blockquote class="inspector-quote" id="path-ins-quote">
+              「先把閱讀速度練起來，有限的閱讀時間就能累積更多收穫。等閱讀習慣和速度提升後，再開始廣泛閱讀投資理財的書，學習效率會更好。」
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Interactive Statistics & Pattern Dashboard -->
+    <section id="sec-dashboard" class="section-block reveal">
+      <div class="section-head">
+        <span class="section-kicker">03｜資訊主頁：重要統計模式與效率曲線</span>
+        <h2>從 1 倍到 5 倍速：閱讀量累積與心智圖省時模式探索</h2>
+        <p class="section-summary">
+          探索不同速讀倍率在 1 年、3 年、5 年尺度下的知識複利差異，並比較「事後回頭翻書找重點」與「心智圖脈絡回顧」所消耗的時間結構。
+        </p>
+      </div>
+
+      <div class="dashboard-controls">
+        <div class="control-group">
+          <span class="control-label">探索時間尺度</span>
+          <div class="btn-row" role="group" aria-label="切換圖表年限">
+            <button type="button" id="btn-horizon-1" class="btn btn-secondary is-active" onclick="setDashboardHorizon(1)">1 年期（年度基準）</button>
+            <button type="button" id="btn-horizon-3" class="btn btn-secondary" onclick="setDashboardHorizon(3)">3 年期（中期複利）</button>
+            <button type="button" id="btn-horizon-5" class="btn btn-secondary" onclick="setDashboardHorizon(5)">5 年期（長期護城河）</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">焦點比較倍率</span>
+          <div class="btn-row" role="group" aria-label="切換焦點閱讀倍率">
+            <button type="button" id="btn-focus-2x" class="btn btn-secondary" onclick="setDashboardFocus('2x')">聚焦 2× 基礎提升</button>
+            <button type="button" id="btn-focus-5x" class="btn btn-secondary is-active" onclick="setDashboardFocus('5x')">聚焦 5× 目標躍升</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3>閱讀倍速累積書量曲線</h3>
+            <span class="tag-stamp" id="dash-horizon-badge">1 年期｜基準月讀 1 本</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-cumulative-books" aria-label="不同速讀倍率下的累積書籍本數折線圖"></canvas>
+          </div>
+          <p class="chart-caption" id="dash-books-caption">
+            依原文基準：原本每月讀 1 本（年讀 12 本），速度提升 5 倍後可達每月 5 本、一年突破 60 本；3 年可累計 180 本以上投資與財經著作。
+          </p>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3>知識回顧時間模式：翻書重找 vs 心智圖</h3>
+            <span class="tag-stamp is-green">筆記整理模式比較</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-review-time" aria-label="回頭翻書找重點與心智圖筆記回顧的時間比較長條圖"></canvas>
+          </div>
+          <p class="chart-caption">
+            反映原文洞察：「事後回頭翻書找重點，有時候比重新讀一遍還花時間。」將每本書整理為心智圖，可將單本核心複習時間由重翻全書大幅壓縮，累積本數愈多差距愈顯著。
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Key Pattern Cards -->
+      <div class="card-grid">
+        <article class="pattern-card">
+          <span class="tag-stamp">模式 01｜速度與理解曲線</span>
+          <h3>初期「理解比速度重要」</h3>
+          <p>
+            剛開始練習速讀時讀得慢屬於正常現象。不求快而先求懂，在確保吸收的前提下練習「有意識運用」技巧，速度才不會變成走馬看花。
+          </p>
+        </article>
+        <article class="pattern-card">
+          <span class="tag-stamp">模式 02｜知識網路效應</span>
+          <h3>跨門派觀念的連結成本</h3>
+          <p>
+            單靠線性筆記難以連結技術面、基本面與總經觀點；心智圖的樹狀與網狀結構，能讓不同書籍中的投資觀念彼此呼應。
+          </p>
+        </article>
+        <article class="pattern-card">
+          <span class="tag-stamp is-green">模式 03｜習慣優先原則</span>
+          <h3>工具只是載體，規律才是複利</h3>
+          <p>
+            線上工具與筆記 App 百花齊放，挑選順手的一款即可。決定投資知識能否持續厚植的關鍵，在於能否規律地讀、規律地整理。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Interactive Scenario Calculator -->
+    <section id="sec-calculator" class="section-block reveal">
+      <div class="section-head">
+        <span class="section-kicker">04｜互動式情境計算機</span>
+        <h2>測試你的閱讀效率與知識槓桿情境</h2>
+        <p class="section-summary">
+          調整你目前的每月閱讀基準、預期透過速讀練習達成的倍率、平均購書預算與筆記方式，即時模擬未來數年的書籍累積量、購書成本與回顧效率。
+        </p>
+      </div>
+
+      <!-- Presets -->
+      <div class="btn-row" role="group" aria-label="快速套用模擬情境">
+        <span class="control-label" style="margin-right: var(--space-xs);">快速套用情境：</span>
+        <button type="button" class="btn btn-secondary" onclick="applyCalcPreset('beginner')">起步慢讀期（1×｜未用筆記）</button>
+        <button type="button" class="btn btn-secondary" onclick="applyCalcPreset('steady')">穩定倍增期（2×｜心智圖）</button>
+        <button type="button" class="btn btn-secondary" onclick="applyCalcPreset('master')">高效心法實踐（5×｜心智圖）</button>
+      </div>
+
+      <div class="calc-layout">
+        <!-- Calculator Inputs -->
+        <div class="calc-panel">
+          <div class="input-field">
+            <label class="input-label" for="input-base-books">
+              <span>目前每月基礎閱讀量（本／月）</span>
+              <span class="input-hint">原文基準：1 本/月</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="slider-base-books" min="0.5" max="4" step="0.5" value="1" oninput="syncBaseBooksFromSlider(this.value)">
+              <input type="number" id="input-base-books" min="0.5" max="4" step="0.5" value="1" oninput="syncBaseBooksFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-field">
+            <label class="input-label" for="input-multiplier">
+              <span>速讀練習後提升倍率（×）</span>
+              <span class="input-hint">原文範圍：2× 至 5×+</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="slider-multiplier" min="1" max="6" step="0.5" value="5" oninput="syncMultiplierFromSlider(this.value)">
+              <input type="number" id="input-multiplier" min="1" max="6" step="0.5" value="5" oninput="syncMultiplierFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-field">
+            <label class="input-label" for="input-book-price">
+              <span>平均每本購書成本（NT$）</span>
+              <span class="input-hint">原文舉例：NT$ 300</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="slider-book-price" min="150" max="800" step="50" value="300" oninput="syncPriceFromSlider(this.value)">
+              <input type="number" id="input-book-price" min="150" max="800" step="50" value="300" oninput="syncPriceFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-field">
+            <label class="input-label" for="input-years">
+              <span>累積模擬年限（年）</span>
+              <span class="input-hint">1 至 5 年</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="slider-years" min="1" max="5" step="1" value="1" oninput="syncYearsFromSlider(this.value)">
+              <input type="number" id="input-years" min="1" max="5" step="1" value="1" oninput="syncYearsFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-field">
+            <label class="input-label" for="select-note-method">
+              <span>讀後整理與回顧方式</span>
+              <span class="input-hint">影響複習耗時</span>
+            </label>
+            <select id="select-note-method" onchange="updateCalculator()">
+              <option value="mindmap" selected>心智圖脈絡整理（推薦：快速回顧且利於串聯觀念）</option>
+              <option value="flip">僅畫線、事後回頭翻書找重點（有時比重讀更花時間）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Calculator Outputs -->
+        <div class="calc-outputs">
+          <div class="statement-grid">
+            <div class="figure-card">
+              <span class="figure-label">模擬期間總閱讀量</span>
+              <div class="figure-value" id="calc-out-books">60 本</div>
+              <div class="figure-delta is-positive" id="calc-out-monthly">相當於每月 5.0 本（已達年破 60 本門檻）</div>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">總購書投入成本</span>
+              <div class="figure-value" id="calc-out-cost">NT$ 18,000</div>
+              <div class="figure-delta" id="calc-out-leverage">對照作者經驗寫作門檻：約 NT$ 1,800,000+ 概念價值</div>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">回顧整理時間節省</span>
+              <div class="figure-value" id="calc-out-saved">省下 120 小時</div>
+              <div class="figure-delta is-positive" id="calc-out-note-desc">使用心智圖平均每本僅需 10 分鐘即可完成核心回顧</div>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">建議書單配置比例</span>
+              <div class="figure-value" id="calc-out-allocation">速讀 3 ＋ 投資 57</div>
+              <div class="figure-delta" id="calc-out-alloc-desc">先讀 2–3 本速讀打底，其餘分配技術／基本面／總經</div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3>情境累積曲線與原基準對照</h3>
+              <span class="tag-stamp" id="calc-chart-tag">模擬 1 年期</span>
+            </div>
+            <div class="chart-canvas-wrap" style="min-height: 250px;">
+              <canvas id="chart-calc-projection" aria-label="個人閱讀情境與 1 倍速基準之累積對照圖"></canvas>
+            </div>
+            <p class="chart-caption">
+              註：概念經驗價值比例係依據原文「三百元購書成本 vs 三萬元亦難自行產出同等書籍」（100 倍概念門檻）推算，用以直觀呈現閱讀槓桿，非財務保證報酬。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Interactive SVG Mind-Map Explorer -->
+    <section id="sec-mindmap" class="section-block reveal">
+      <div class="section-head">
+        <span class="section-kicker">05｜知識整理的心法與脈絡</span>
+        <h2>用心智圖把重點連成網路：互動式心智圖節點探索器</h2>
+        <p class="section-summary">
+          事後回頭翻書找重點，有時比重新讀一遍還花時間。點擊下方心智圖任一節點，觀察跨書觀念如何連結；您也可將自己的讀書洞見直接新增至心智圖分支中。
+        </p>
+      </div>
+
+      <div class="visual-stage">
+        <div class="visual-header">
+          <div class="visual-title-group">
+            <h3 class="visual-title">互動圖解三｜投資閱讀心法心智圖（點擊節點探索脈絡）</h3>
+            <p class="visual-subtitle">虛線表示跨分支的觀念連結；點選任一分支節點查看其核心意義與實踐方法</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="selectMindNode('center')">回到核心主題</button>
+          </div>
+        </div>
+
+        <div class="visual-body-grid">
+          <div class="svg-frame" style="min-height: 410px;">
+            <svg id="svg-mindmap" viewBox="0 0 820 430" role="img" aria-label="投資閱讀心法互動式心智圖"></svg>
+          </div>
+
+          <div class="inspector-card">
+            <div style="display:grid; gap:var(--space-sm);">
+              <span class="inspector-tag" id="mm-ins-branch">核心總綱</span>
+              <h4 class="inspector-title" id="mm-ins-title">投資閱讀心法</h4>
+              <p class="inspector-desc" id="mm-ins-desc">
+                透過「低風險高報酬的閱讀起點」＋「速讀效率引擎」＋「心智圖系統整理」，讓每一本投資書籍不再孤立，而是彼此相連的決策知識庫。
+              </p>
+              <blockquote class="inspector-quote" id="mm-ins-quote">
+                「我最推薦用心智圖做筆記：把腦中的理解和想法，整理成清楚的脈絡，幫助自己掌握重點、加深理解，也更容易把不同觀念連起來。」
+              </blockquote>
+            </div>
+
+            <div style="border-top: var(--hairline); padding-top: var(--space-md); display:grid; gap:var(--space-sm);">
+              <span class="control-label">在心智圖新增我的閱讀筆記節點</span>
+              <div class="inline-form-row">
+                <div class="input-field">
+                  <label class="input-label" for="mm-branch-select" style="font-size:0.8rem;">所屬分支</label>
+                  <select id="mm-branch-select">
+                    <option value="b1">01 閱讀報酬觀</option>
+                    <option value="b2">02 先學速讀</option>
+                    <option value="b3">03 投資門派</option>
+                    <option value="b4">04 心智圖持續</option>
+                  </select>
+                </div>
+                <div class="input-field">
+                  <label class="input-label" for="mm-node-input" style="font-size:0.8rem;">節點關鍵詞（限 12 字內）</label>
+                  <input type="text" id="mm-node-input" maxlength="16" placeholder="例如：每週複習心智圖">
+                </div>
+                <button type="button" class="btn btn-primary" onclick="addCustomMindNode()">加入圖譜</button>
+              </div>
+              <div id="mm-form-msg" class="status-msg" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Personal Reading & Mind-Map Tracker -->
+    <section id="sec-tracker" class="section-block reveal">
+      <div class="section-head">
+        <span class="section-kicker">06｜持續與規律的實踐帳本</span>
+        <h2>個人投資閱讀與心智圖筆記追蹤器</h2>
+        <p class="section-summary">
+          工具不是重點，能不能持續、有規律地學習才是。在這裡記錄您的投資閱讀清單、追蹤是否已完成心智圖筆記，並檢視「速讀先行（2–3 本）」的準備進度。所有紀錄將自動保存。
+        </p>
+      </div>
+
+      <!-- Tracker Summary Figures -->
+      <div class="statement-grid">
+        <div class="figure-card">
+          <span class="figure-label">已追蹤書籍總數</span>
+          <div class="figure-value" id="trk-total-books">0 本</div>
+          <div class="figure-delta" id="trk-completed-sub">其中 0 本已讀完</div>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">速讀打底門檻（建議 2–3 本）</span>
+          <div class="figure-value" id="trk-speed-count">0 / 3 本</div>
+          <div class="figure-delta" id="trk-speed-status">尚未記錄速讀入門書</div>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">心智圖整理完成率</span>
+          <div class="figure-value" id="trk-mindmap-rate">0%</div>
+          <div class="figure-delta is-positive" id="trk-mindmap-sub">已完成 0 份心智圖筆記</div>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">累計購書投入成本</span>
+          <div class="figure-value" id="trk-total-cost">NT$ 0</div>
+          <div class="figure-delta" id="trk-cost-sub">低風險高報酬知識資產累積中</div>
+        </div>
+      </div>
+
+      <div class="tracker-wrap">
+        <!-- Add Book Form -->
+        <div class="tracker-form-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3 style="font-family:var(--font-headline); font-weight:700; margin:0; font-size:1.125rem; color:var(--primary);">新增閱讀計畫或已讀書籍</h3>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="exportTrackerCsv()">
+                <i data-lucide="download" style="width:16px;height:16px;" aria-hidden="true"></i>
+                <span>匯出 CSV</span>
+              </button>
+              <button type="button" id="btn-reset-tracker" class="btn btn-danger" onclick="handleResetTracker(this)">重設紀錄</button>
+            </div>
+          </div>
+
+          <div class="tracker-form-grid">
+            <div class="input-field">
+              <label class="input-label" for="trk-title-input">書籍名稱或主題</label>
+              <input type="text" id="trk-title-input" placeholder="例如：高效率速讀術（日本作者拆解版）">
+            </div>
+            <div class="input-field">
+              <label class="input-label" for="trk-cat-select">知識分類</label>
+              <select id="trk-cat-select">
+                <option value="速讀技巧">速讀技巧（建議先讀 2–3 本）</option>
+                <option value="技術分析">技術分析</option>
+                <option value="基本面">基本面分析</option>
+                <option value="總經分析">總經分析</option>
+                <option value="投資心法">投資心法與觀念</option>
+              </select>
+            </div>
+            <div class="input-field">
+              <label class="input-label" for="trk-price-input">書價（NT$）</label>
+              <input type="number" id="trk-price-input" min="0" max="5000" step="10" value="300">
+            </div>
+            <div class="input-field">
+              <label class="input-label" for="trk-status-select">目前狀態</label>
+              <select id="trk-status-select">
+                <option value="閱讀中">閱讀中</option>
+                <option value="已讀完">已讀完</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="addTrackerBook()">新增書籍</button>
+          </div>
+
+          <div id="trk-form-msg" class="status-msg" aria-live="polite"></div>
+        </div>
+
+        <!-- Filter & Table -->
+        <div class="tracker-table-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-md);">
+            <div class="btn-row" role="group" aria-label="篩選閱讀分類">
+              <button type="button" class="btn btn-secondary is-active" data-filter="all" onclick="setTrackerFilter('all', this)">全部</button>
+              <button type="button" class="btn btn-secondary" data-filter="速讀技巧" onclick="setTrackerFilter('速讀技巧', this)">速讀技巧</button>
+              <button type="button" class="btn btn-secondary" data-filter="技術分析" onclick="setTrackerFilter('技術分析', this)">技術分析</button>
+              <button type="button" class="btn btn-secondary" data-filter="基本面" onclick="setTrackerFilter('基本面', this)">基本面</button>
+              <button type="button" class="btn btn-secondary" data-filter="總經分析" onclick="setTrackerFilter('總經分析', this)">總經分析</button>
+              <button type="button" class="btn btn-secondary" data-filter="投資心法" onclick="setTrackerFilter('投資心法', this)">投資心法</button>
+            </div>
+          </div>
+
+          <div id="tracker-content-area"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="report-footer">
+    <div class="footer-grid">
+      <div>
+        <strong>投資閱讀心法｜互動式視覺指南與知識複利儀表板</strong><br>
+        <span>資料來源：使用者保存筆記《投資閱讀心法》——「學投資的第一步，是看書」、「先學速讀，讓閱讀更有效率」、「把重點整理成自己的筆記」。</span>
+      </div>
+      <div>
+        <span>所有情境模擬與回顧耗時對比皆依據原文敘述建立推算模型，供規劃個人學習節奏參考。</span>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. State & Data Definitions (Backtick template literals throughout)
+    // =========================================================================
+    const BOOK_LAYERS = [
+      {
+        tag: `第 01 層｜經驗濃縮`,
+        title: `作者多年累積的實戰經驗`,
+        desc: `一本書裡裝的不只是文字，而是作者長年累積的真實經驗與試錯結晶。讀者付出極低的時間與三百元成本，就能直接繼承作者長時間打磨的思考成果。`,
+        quote: `「花三百元買一本書，就能讀到作者花了很長時間整理出的心得；但就算付你三萬元，你也不一定寫得出一本同樣的書。」`
+      },
+      {
+        tag: `第 02 層｜脈絡結晶`,
+        title: `結構化的知識體系`,
+        desc: `相較於碎片化的網路訊息，書籍經過反覆梳理與章節編排，能提供完整的因果脈絡。搭配心智圖整理後，更能將零散概念組織成可隨時調用的知識網。`,
+        quote: `「事後回頭翻書找重點，有時候比重新讀一遍還花時間。如果能把每本書的重要內容整理成心智圖，之後就能快速回顧。」`
+      },
+      {
+        tag: `第 03 層｜思考維度`,
+        title: `作者看待世界的方式`,
+        desc: `投資決策不只是技術指標的堆砌，更取決於決策者如何解讀市場與世界。閱讀不同作者的著作，能擴展自己的世界觀與風險判讀盲區。`,
+        quote: `「一本書裡裝的，不只是文字，還有作者多年累積的經驗、知識，甚至他看待世界的方式。」`
+      },
+      {
+        tag: `第 04 層｜複利習慣`,
+        title: `跨階層的持續學習習慣`,
+        desc: `書當然是看得越多越好。許多富有的人即使身價上億，依然每天保持固定閱讀習慣，正因看書是少數永遠維持高報酬、低風險的投入。`,
+        quote: `「這樣的回報，值得我們好好把握。就算身價上億，天天看書仍然是很划算的投資。」`
+      }
+    ];
+
+    const PATH_STEPS = [
+      {
+        tag: `STEP 01｜建立效率引擎`,
+        title: `先挑選 2–3 本速讀書（推薦日本作者拆解派）`,
+        desc: `剛開始學投資，在技術分析、基本面與總經之間猶豫前，先投資時間讀兩、三本速讀書。日本作者很擅長把技巧拆解得極為仔細，能幫助新手快速掌握門道。`,
+        quote: `「如果想知道如何讓閱讀投資書籍的效率更高，我會建議你先讀幾本關於『速讀』的書。挑兩、三本來讀就可以。」`
+      },
+      {
+        tag: `STEP 02｜核心修練期`,
+        title: `理解比速度重要，並在閱讀時「有意識地運用」`,
+        desc: `速讀最難的地方不在看懂技巧名稱，而在理解技巧後，實際閱讀時能有意識地運用出來。剛開始讀得慢完全不必焦慮，多練習自然會變快，切勿為了速度犧牲理解。`,
+        quote: `「初期不用刻意追求速度，理解比速度重要。速讀最難的地方不只是學會技巧，而是理解技巧，並在閱讀時有意識地運用。」`
+      },
+      {
+        tag: `STEP 03｜倍速躍升期`,
+        title: `突破瓶頸：從 2 倍邁向 5 倍+（年讀 60 本以上）`,
+        desc: `只要開始留意自己的閱讀速度並持續練習，多數人都能比原本讀得更快。假設原本每月讀一本，提升五倍後就有機會達到每月五本、一年超過六十本的驚人積累。`,
+        quote: `「有人能提升兩倍，甚至五倍以上。假設原本一個月讀一本書，速度提升五倍後，就有機會讀到每月五本、一年超過六十本。」`
+      },
+      {
+        tag: `STEP 04｜全面涉獵整合`,
+        title: `帶著高倍速引擎，跨入技術、基本面與總經書庫`,
+        desc: `當閱讀習慣與速度都穩定提升後，再廣泛閱讀技術分析、基本面分析與總經分析書籍，學習效率會全面放大，也更容易在心智圖中將三大門派的觀念串聯起來。`,
+        quote: `「等閱讀習慣和速度提升後，再開始廣泛閱讀投資理財的書，學習效率會更好。」`
+      }
+    ];
+
+    const DEFAULT_MINDMAP_NODES = [
+      { id: `center`, branch: `center`, label: `投資閱讀心法`, x: 410, y: 215, tag: `核心總綱`, title: `投資閱讀心法`, desc: `透過「低風險高報酬的閱讀起點」＋「速讀效率引擎」＋「心智圖系統整理」，讓每一本投資書籍彼此連結，逐步累積扎實的投資知識。`, quote: `「先從提升閱讀效率開始。先練習讀得更有效率，再持續讀、持續整理，慢慢累積自己的投資知識。」` },
+
+      { id: `b1`, branch: `b1`, label: `01 閱讀報酬觀`, x: 205, y: 105, tag: `分支 01｜閱讀本質`, title: `看書是高報酬、低風險的第一步`, desc: `書籍承載作者的經驗、知識與世界觀。相比市場直接試錯的風險，花三百元買書幾乎沒有下檔風險，卻擁有極高的知識複利回報。`, quote: `「看書，是一件報酬高、風險低的事。」`, links: [`b2`, `b4`] },
+      { id: `b1-1`, branch: `b1`, label: `三百元換多年經驗`, x: 75, y: 48, tag: `01-A｜成本槓桿`, title: `極致不對稱的價值交換`, desc: `三百元購書即可換取作者長年精華；就算付你三萬元，也不見得寫得出同水準著作。`, quote: `「花三百元買一本書，就能讀到作者花了很長時間整理出的心得。」` },
+      { id: `b1-2`, branch: `b1`, label: `富人固定閱讀習慣`, x: 75, y: 155, tag: `01-B｜長期紀律`, title: `身價上億仍天天閱讀`, desc: `許多富有的人都有固定閱讀習慣，因為即使資源充裕，看書依然是最划算的投資。`, quote: `「就算身價上億，天天看書仍然是很划算的投資。」` },
+
+      { id: `b2`, branch: `b2`, label: `02 先學速讀`, x: 615, y: 105, tag: `分支 02｜效率引擎`, title: `先讀 2–3 本速讀書放大產出`, desc: `在時間與精力有限下，先把閱讀速度練起來，能讓後續閱讀投資書籍的單位時間回報倍增。`, quote: `「先把閱讀速度練起來，有限的閱讀時間就能累積更多收穫。」`, links: [`b3`] },
+      { id: `b2-1`, branch: `b2`, label: `理解比速度重要`, x: 740, y: 48, tag: `02-A｜練習原則`, title: `初期切忌盲目求快`, desc: `初學速讀讀得慢不必擔心，重點是真正理解技巧並在閱讀時有意識運用，速度自然會加快。`, quote: `「初期不用刻意追求速度，理解比速度重要。」` },
+      { id: `b2-2`, branch: `b2`, label: `5× 躍升年破六十本`, x: 740, y: 155, tag: `02-B｜倍增目標`, title: `從每月 1 本到每月 5 本`, desc: `多數人練習後可提升兩倍至五倍以上，一年累積閱讀量有機會突破六十本。`, quote: `「速度提升五倍後，就有機會讀到每月五本、一年超過六十本。」` },
+
+      { id: `b3`, branch: `b3`, label: `03 投資門派`, x: 615, y: 325, tag: `分支 03｜投資書庫`, title: `廣泛涉獵投資理財三大領域`, desc: `當閱讀習慣與速度到位後，再全面閱讀技術面、基本面與總經書籍，不再被單一門派侷限。`, quote: `「先看技術分析、基本面，還是總經分析？等閱讀習慣和速度提升後，再開始廣泛閱讀。」`, links: [`b4`] },
+      { id: `b3-1`, branch: `b3`, label: `技術分析`, x: 750, y: 278, tag: `03-A｜市場行為`, title: `技術分析書庫`, desc: `掌握價格走勢、量價結構與進出場紀律，與其他門派互相驗證。`, quote: `「先看技術分析、基本面，還是總經分析？」` },
+      { id: `b3-2`, branch: `b3`, label: `基本面與總經`, x: 742, y: 382, tag: `03-B｜價值與宏觀`, title: `基本面與總經分析書庫`, desc: `從企業財報價值延伸至總體經濟週期，建立立體的投資判斷框架。`, quote: `「更容易把不同觀念連起來。」` },
+
+      { id: `b4`, branch: `b4`, label: `04 心智圖持續`, x: 205, y: 325, tag: `分支 04｜知識留存`, title: `心智圖筆記＋持續規律學習`, desc: `讀完後必須把內容整理下來。心智圖能梳理脈絡、連結不同書籍觀念，並大幅縮短日後回顧時間。`, quote: `「把腦中的理解和想法，整理成清楚的脈絡，幫助自己掌握重點、加深理解。」`, links: [`b1`, `b3`] },
+      { id: `b4-1`, branch: `b4`, label: `取代翻書重找重點`, x: 75, y: 278, tag: `04-A｜時間節省`, title: `解決重翻比整個重讀更花時間的痛點`, desc: `每本書都建置心智圖後，日後只需數分鐘即可快速喚醒整本書的知識精華。`, quote: `「事後回頭翻書找重點，有時候比重新讀一遍還花時間。」` },
+      { id: `b4-2`, branch: `b4`, label: `工具順手・規律優先`, x: 75, y: 382, tag: `04-B｜長期心態`, title: `工具不是重點，持續學習才是`, desc: `線上工具或筆記 App 挑自己順手的即可，真正拉開差距的是能否持續且有規律地累積。`, quote: `「工具不是重點，能不能持續、有規律地學習才是。」` }
+    ];
+
+    // App Persistent State
+    let appState = {
+      customMindNodes: [],
+      trackerBooks: []
+    };
+
+    let currentHorizon = 1;
+    let currentFocus = `5x`;
+    let currentTrackerFilter = `all`;
+    let selectedMindNodeId = `center`;
+
+    let chartCumulative = null;
+    let chartReviewTime = null;
+    let chartCalcProj = null;
+
+    // =========================================================================
+    // 2. Helper: Read Theme Tokens from :root (Zero inline hex in JS!)
+    // =========================================================================
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    // =========================================================================
+    // 3. Navigation & Scroll Reveal
+    // =========================================================================
+    function scrollToSection(id, btn) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      const btns = document.querySelectorAll(`.toc-btn`);
+      btns.forEach(function (b) { b.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+    }
+
+    function initRevealObserver() {
+      const items = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(function (el) { observer.observe(el); });
+    }
+
+    // =========================================================================
+    // 4. Interactive Visual #1: Book Anatomy & ROI Mode
+    // =========================================================================
+    function selectBookLayer(idx) {
+      const layer = BOOK_LAYERS[idx];
+      if (!layer) return;
+
+      for (let i = 0; i < 4; i++) {
+        const box = document.getElementById(`layer-box-` + i);
+        if (box) {
+          if (i === idx) {
+            box.setAttribute(`fill`, `var(--primary-container)`);
+            box.setAttribute(`stroke`, `var(--primary)`);
+            box.setAttribute(`stroke-width`, `2`);
+          } else {
+            box.setAttribute(`fill`, `var(--background)`);
+            box.setAttribute(`stroke`, `var(--outline-variant)`);
+            box.setAttribute(`stroke-width`, `1.5`);
+          }
+        }
+      }
+
+      const tagEl = document.getElementById(`layer-ins-tag`);
+      const titleEl = document.getElementById(`layer-ins-title`);
+      const descEl = document.getElementById(`layer-ins-desc`);
+      const quoteEl = document.getElementById(`layer-ins-quote`);
+      if (tagEl) tagEl.textContent = layer.tag;
+      if (titleEl) titleEl.textContent = layer.title;
+      if (descEl) descEl.textContent = layer.desc;
+      if (quoteEl) quoteEl.textContent = layer.quote;
+    }
+
+    function setRoiMode(mode) {
+      const btnBook = document.getElementById(`btn-mode-book`);
+      const btnTrial = document.getElementById(`btn-mode-trial`);
+      const barEff = document.getElementById(`roi-bar-eff`);
+      const barRisk = document.getElementById(`roi-bar-risk`);
+      const sumBox = document.getElementById(`roi-summary-box`);
+      const sumVal = document.getElementById(`roi-summary-val`);
+      const sumSub = document.getElementById(`roi-summary-sub`);
+      const tag = document.getElementById(`roi-svg-tag`);
+
+      if (mode === `book`) {
+        if (btnBook) btnBook.classList.add(`is-active`);
+        if (btnTrial) btnTrial.classList.remove(`is-active`);
+        if (barEff) {
+          barEff.setAttribute(`width`, `152`);
+          barEff.setAttribute(`fill`, `var(--secondary)`);
+        }
+        if (barRisk) barRisk.setAttribute(`width`, `22`);
+        if (sumBox) sumBox.setAttribute(`fill`, `var(--secondary-container)`);
+        if (sumVal) {
+          sumVal.textContent = `100×+ 經驗槓桿`;
+          sumVal.setAttribute(`fill`, `var(--secondary)`);
+        }
+        if (sumSub) sumSub.textContent = `三百元換取三萬元難複製之深度`;
+        if (tag) {
+          tag.textContent = `產出端｜先看書模式`;
+          tag.setAttribute(`fill`, `var(--secondary)`);
+        }
+      } else {
+        if (btnBook) btnBook.classList.remove(`is-active`);
+        if (btnTrial) btnTrial.classList.add(`is-active`);
+        if (barEff) {
+          barEff.setAttribute(`width`, `44`);
+          barEff.setAttribute(`fill`, `var(--data-2)`);
+        }
+        if (barRisk) barRisk.setAttribute(`width`, `148`);
+        if (sumBox) sumBox.setAttribute(`fill`, `var(--error-container)`);
+        if (sumVal) {
+          sumVal.textContent = `高風險自行試錯`;
+          sumVal.setAttribute(`fill`, `var(--error)`);
+        }
+        if (sumSub) sumSub.textContent = `用本金交學費，且知識碎片難系統化`;
+        if (tag) {
+          tag.textContent = `產出端｜無書試錯模式`;
+          tag.setAttribute(`fill`, `var(--error)`);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. Interactive Visual #2: Learning Path & Speed Multiplier
+    // =========================================================================
+    function selectPathStep(idx) {
+      const step = PATH_STEPS[idx];
+      if (!step) return;
+
+      for (let i = 0; i < 3; i++) {
+        const node = document.getElementById(`path-node-` + i);
+        if (node) {
+          if (i === idx) {
+            node.setAttribute(`fill`, `var(--primary-container)`);
+            node.setAttribute(`stroke`, `var(--primary)`);
+            node.setAttribute(`stroke-width`, `2`);
+          } else {
+            node.setAttribute(`fill`, `var(--background)`);
+            node.setAttribute(`stroke`, `var(--outline-variant)`);
+            node.setAttribute(`stroke-width`, `1.5`);
+          }
+        }
+      }
+
+      const domains = [`path-node-3a`, `path-node-3b`, `path-node-3c`];
+      domains.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.setAttribute(`fill`, idx === 3 ? `var(--primary-container)` : `var(--background)`);
+        }
+      });
+
+      const tagEl = document.getElementById(`path-ins-tag`);
+      const titleEl = document.getElementById(`path-ins-title`);
+      const descEl = document.getElementById(`path-ins-desc`);
+      const quoteEl = document.getElementById(`path-ins-quote`);
+      if (tagEl) tagEl.textContent = step.tag;
+      if (titleEl) titleEl.textContent = step.title;
+      if (descEl) descEl.textContent = step.desc;
+      if (quoteEl) quoteEl.textContent = step.quote;
+    }
+
+    function setPathSpeed(mult) {
+      const b1 = document.getElementById(`btn-speed-1x`);
+      const b2 = document.getElementById(`btn-speed-2x`);
+      const b5 = document.getElementById(`btn-speed-5x`);
+      [b1, b2, b5].forEach(function (b) { if (b) b.classList.remove(`is-active`); });
+      if (mult === 1 && b1) b1.classList.add(`is-active`);
+      if (mult === 2 && b2) b2.classList.add(`is-active`);
+      if (mult === 5 && b5) b5.classList.add(`is-active`);
+
+      const speedBadge = document.getElementById(`path-speed-badge`);
+      const annualBadge = document.getElementById(`path-annual-badge`);
+      const bar = document.getElementById(`path-throughput-bar`);
+
+      const booksYr = mult * 12;
+      if (speedBadge) speedBadge.textContent = mult + `× 倍速`;
+      if (annualBadge) annualBadge.textContent = `每月 ` + mult + ` 本／年 ` + (mult === 5 ? `60+` : booksYr) + ` 本`;
+      if (bar) {
+        const w = Math.round((mult / 5) * 110);
+        bar.setAttribute(`width`, String(w));
+        bar.setAttribute(`fill`, mult === 1 ? `var(--data-context)` : `var(--secondary)`);
+      }
+      selectPathStep(2);
+    }
+
+    // =========================================================================
+    // 6. Dashboard Charts (Chart.js using :root tokens)
+    // =========================================================================
+    function buildDashboardCharts() {
+      const c1 = document.getElementById(`chart-cumulative-books`);
+      const c2 = document.getElementById(`chart-review-time`);
+      if (!c1 || !c2 || typeof Chart === `undefined`) return;
+
+      const navy = getToken(`--data-1`);
+      const brass = getToken(`--data-2`);
+      const green = getToken(`--data-3`);
+      const context = getToken(`--data-context`);
+      const ink = getToken(`--on-surface`);
+      const variant = getToken(`--on-surface-variant`);
+      const rule = getToken(`--outline-variant`);
+
+      const totalMonths = currentHorizon * 12;
+      const labels = [];
+      const data1x = [];
+      const data2x = [];
+      const data5x = [];
+
+      const step = currentHorizon === 1 ? 1 : (currentHorizon === 3 ? 3 : 6);
+      for (let m = step; m <= totalMonths; m += step) {
+        labels.push(currentHorizon === 1 ? (`第 ` + m + ` 月`) : (`第 ` + m + ` 月`));
+        data1x.push(m * 1);
+        data2x.push(m * 2);
+        data5x.push(m * 5);
+      }
+
+      if (chartCumulative) chartCumulative.destroy();
+      chartCumulative = new Chart(c1.getContext(`2d`), {
+        type: `line`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `5× 速讀熟練（月讀 5 本）`,
+              data: data5x,
+              borderColor: currentFocus === `5x` ? navy : context,
+              backgroundColor: currentFocus === `5x` ? navy : context,
+              borderWidth: currentFocus === `5x` ? 2.5 : 1.5,
+              pointRadius: 3,
+              tension: 0.15
+            },
+            {
+              label: `2× 基礎練習（月讀 2 本）`,
+              data: data2x,
+              borderColor: currentFocus === `2x` ? green : brass,
+              backgroundColor: currentFocus === `2x` ? green : brass,
+              borderWidth: currentFocus === `2x` ? 2.5 : 2,
+              pointRadius: 3,
+              tension: 0.15
+            },
+            {
+              label: `1× 未練速讀基準（月讀 1 本）`,
+              data: data1x,
+              borderColor: context,
+              backgroundColor: context,
+              borderDash: [5, 5],
+              borderWidth: 1.5,
+              pointRadius: 2,
+              tension: 0.15
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: { color: ink, boxWidth: 14, padding: 14 }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return ctx.dataset.label + `: ` + ctx.parsed.y + ` 本`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: variant }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: rule },
+              ticks: { color: variant },
+              title: { display: true, text: `累積書籍（本）`, color: variant }
+            }
+          }
+        }
+      });
+
+      // Chart 2: Review time comparison (Flipping through book vs Mind Map)
+      // Modeled transparently on source claim: flipping through a book later can take longer than rereading (e.g., ~2.2 hrs/book) vs mind map quick review (~0.2 hr / 12 min per book)
+      const bookMilestones = currentHorizon === 1 ? [12, 24, 60] : (currentHorizon === 3 ? [36, 72, 180] : [60, 120, 300]);
+      const barLabels = bookMilestones.map(function (b) { return `累計 ` + b + ` 本`; });
+      const flipHours = bookMilestones.map(function (b) { return Math.round(b * 2.2); });
+      const mindmapHours = bookMilestones.map(function (b) { return Math.round(b * 0.2); });
+
+      if (chartReviewTime) chartReviewTime.destroy();
+      chartReviewTime = new Chart(c2.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: barLabels,
+          datasets: [
+            {
+              label: `事後回頭翻書找重點（推估耗時）`,
+              data: flipHours,
+              backgroundColor: brass,
+              borderRadius: 2
+            },
+            {
+              label: `心智圖脈絡快速回顧（推估耗時）`,
+              data: mindmapHours,
+              backgroundColor: green,
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: { color: ink, boxWidth: 14, padding: 14 }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return ctx.dataset.label + `: 約 ` + ctx.parsed.y + ` 小時`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: variant }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: rule },
+              ticks: { color: variant },
+              title: { display: true, text: `累積複習耗時（小時）`, color: variant }
+            }
+          }
+        }
+      });
+    }
+
+    function setDashboardHorizon(yrs) {
+      currentHorizon = yrs;
+      const b1 = document.getElementById(`btn-horizon-1`);
+      const b3 = document.getElementById(`btn-horizon-3`);
+      const b5 = document.getElementById(`btn-horizon-5`);
+      [b1, b3, b5].forEach(function (b) { if (b) b.classList.remove(`is-active`); });
+      if (yrs === 1 && b1) b1.classList.add(`is-active`);
+      if (yrs === 3 && b3) b3.classList.add(`is-active`);
+      if (yrs === 5 && b5) b5.classList.add(`is-active`);
+
+      const badge = document.getElementById(`dash-horizon-badge`);
+      const cap = document.getElementById(`dash-books-caption`);
+      if (badge) badge.textContent = yrs + ` 年期｜基準月讀 1 本`;
+      if (cap) {
+        const b1x = 12 * yrs;
+        const b5x = 60 * yrs;
+        cap.textContent = `在 ` + yrs + ` 年尺度下：原本 1× 累積 ` + b1x + ` 本；練習速讀至 5× 後可累積達 ` + b5x + ` 本以上，拉開 ` + (b5x - b1x) + ` 本的知識量差距。`;
+      }
+      buildDashboardCharts();
+    }
+
+    function setDashboardFocus(focus) {
+      currentFocus = focus;
+      const b2 = document.getElementById(`btn-focus-2x`);
+      const b5 = document.getElementById(`btn-focus-5x`);
+      if (b2) b2.classList.toggle(`is-active`, focus === `2x`);
+      if (b5) b5.classList.toggle(`is-active`, focus === `5x`);
+      buildDashboardCharts();
+    }
+
+    // =========================================================================
+    // 7. Scenario Calculator (Dedicated Slider/Number Sync Handlers)
+    // =========================================================================
+    function syncBaseBooksFromSlider(val) {
+      const el = document.getElementById(`input-base-books`);
+      if (el) el.value = val;
+      updateCalculator();
+    }
+    function syncBaseBooksFromNumber(val) {
+      const el = document.getElementById(`slider-base-books`);
+      if (el) el.value = val;
+      updateCalculator();
+    }
+
+    function syncMultiplierFromSlider(val) {
+      const el = document.getElementById(`input-multiplier`);
+      if (el) el.value = val;
+      updateCalculator();
+    }
+    function syncMultiplierFromNumber(val) {
+      const el = document.getElementById(`slider-multiplier`);
+      if (el) el.value = val;
+      updateCalculator();
+    }
+
+    function syncPriceFromSlider(val) {
+      const el = document.getElementById(`input-book-price`);
+      if (el) el.value = val;
+      updateCalculator();
+    }
+    function syncPriceFromNumber(val) {
+      const el = document.getElementById(`slider-book-price`);
+      if (el) el.value = val;
+      updateCalculator();
+    }
+
+    function syncYearsFromSlider(val) {
+      const el = document.getElementById(`input-years`);
+      if (el) el.value = val;
+      updateCalculator();
+    }
+    function syncYearsFromNumber(val) {
+      const el = document.getElementById(`slider-years`);
+      if (el) el.value = val;
+      updateCalculator();
+    }
+
+    function applyCalcPreset(preset) {
+      const baseSlider = document.getElementById(`slider-base-books`);
+      const baseNum = document.getElementById(`input-base-books`);
+      const multSlider = document.getElementById(`slider-multiplier`);
+      const multNum = document.getElementById(`input-multiplier`);
+      const priceSlider = document.getElementById(`slider-book-price`);
+      const priceNum = document.getElementById(`input-book-price`);
+      const noteSelect = document.getElementById(`select-note-method`);
+
+      if (preset === `beginner`) {
+        if (baseSlider) baseSlider.value = 1;
+        if (baseNum) baseNum.value = 1;
+        if (multSlider) multSlider.value = 1;
+        if (multNum) multNum.value = 1;
+        if (priceSlider) priceSlider.value = 300;
+        if (priceNum) priceNum.value = 300;
+        if (noteSelect) noteSelect.value = `flip`;
+      } else if (preset === `steady`) {
+        if (baseSlider) baseSlider.value = 1;
+        if (baseNum) baseNum.value = 1;
+        if (multSlider) multSlider.value = 2;
+        if (multNum) multNum.value = 2;
+        if (priceSlider) priceSlider.value = 300;
+        if (priceNum) priceNum.value = 300;
+        if (noteSelect) noteSelect.value = `mindmap`;
+      } else {
+        if (baseSlider) baseSlider.value = 1;
+        if (baseNum) baseNum.value = 1;
+        if (multSlider) multSlider.value = 5;
+        if (multNum) multNum.value = 5;
+        if (priceSlider) priceSlider.value = 300;
+        if (priceNum) priceNum.value = 300;
+        if (noteSelect) noteSelect.value = `mindmap`;
+      }
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      const baseEl = document.getElementById(`input-base-books`);
+      const multEl = document.getElementById(`input-multiplier`);
+      const priceEl = document.getElementById(`input-book-price`);
+      const yearsEl = document.getElementById(`input-years`);
+      const noteEl = document.getElementById(`select-note-method`);
+
+      const base = Math.max(0.5, Math.min(4, parseFloat(baseEl ? baseEl.value : 1) || 1));
+      const mult = Math.max(1, Math.min(6, parseFloat(multEl ? multEl.value : 5) || 1));
+      const price = Math.max(100, Math.min(1000, parseFloat(priceEl ? priceEl.value : 300) || 300));
+      const years = Math.max(1, Math.min(5, parseInt(yearsEl ? yearsEl.value : 1, 10) || 1));
+      const noteMethod = noteEl ? noteEl.value : `mindmap`;
+
+      const monthlyBooks = base * mult;
+      const annualBooks = Math.round(monthlyBooks * 12);
+      const totalBooks = annualBooks * years;
+      const totalCost = Math.round(totalBooks * price);
+      const conceptValue = totalCost * 100;
+
+      // Saved hours calculation: 2.2 hrs flipping vs 0.2 hrs mindmap
+      const savedHours = noteMethod === `mindmap` ? Math.round(totalBooks * 2.0) : 0;
+
+      const speedBooks = Math.min(3, totalBooks);
+      const investBooks = Math.max(0, totalBooks - speedBooks);
+
+      const outBooks = document.getElementById(`calc-out-books`);
+      const outMonthly = document.getElementById(`calc-out-monthly`);
+      const outCost = document.getElementById(`calc-out-cost`);
+      const outLev = document.getElementById(`calc-out-leverage`);
+      const outSaved = document.getElementById(`calc-out-saved`);
+      const outNoteDesc = document.getElementById(`calc-out-note-desc`);
+      const outAlloc = document.getElementById(`calc-out-allocation`);
+      const outAllocDesc = document.getElementById(`calc-out-alloc-desc`);
+      const chartTag = document.getElementById(`calc-chart-tag`);
+
+      if (outBooks) outBooks.textContent = totalBooks.toLocaleString(`zh-Hant-TW`) + ` 本`;
+      if (outMonthly) {
+        const hit60 = annualBooks >= 60 ? `（已達年破 60 本門檻）` : `（距年讀 60 本尚差 ` + (60 - annualBooks) + ` 本/年）`;
+        outMonthly.textContent = `相當於每月 ` + monthlyBooks.toFixed(1) + ` 本 ` + hit60;
+      }
+      if (outCost) outCost.textContent = `NT$ ` + totalCost.toLocaleString(`zh-Hant-TW`);
+      if (outLev) outLev.textContent = `對照 100× 寫作門檻：約 NT$ ` + conceptValue.toLocaleString(`zh-Hant-TW`) + ` 經驗價值`;
+      if (outSaved) {
+        outSaved.textContent = noteMethod === `mindmap` ? (`省下 ` + savedHours.toLocaleString(`zh-Hant-TW`) + ` 小時`) : `未省時（約多耗 ` + Math.round(totalBooks * 2.0) + ` 小時）`;
+      }
+      if (outNoteDesc) {
+        outNoteDesc.textContent = noteMethod === `mindmap`
+          ? `心智圖可快速回顧並串聯跨書觀念，大幅避免事後重翻找重點`
+          : `警告：僅靠翻書回找重點，有時比整本重讀一次更耗費時間`;
+      }
+      if (outAlloc) outAlloc.textContent = `速讀 ` + speedBooks + ` ＋ 投資 ` + investBooks;
+      if (outAllocDesc) {
+        outAllocDesc.textContent = `先讀 ` + speedBooks + ` 本速讀書打底，其餘 ` + investBooks + ` 本可分配予技術／基本面／總經`;
+      }
+      if (chartTag) chartTag.textContent = `模擬 ` + years + ` 年期`;
+
+      // Update Calculation Chart
+      const canvas = document.getElementById(`chart-calc-projection`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const navy = getToken(`--data-1`);
+      const green = getToken(`--data-3`);
+      const context = getToken(`--data-context`);
+      const ink = getToken(`--on-surface`);
+      const variant = getToken(`--on-surface-variant`);
+      const rule = getToken(`--outline-variant`);
+
+      const yrLabels = [];
+      const simSeries = [];
+      const baseSeries = [];
+      for (let y = 1; y <= years; y++) {
+        yrLabels.push(`第 ` + y + ` 年`);
+        simSeries.push(annualBooks * y);
+        baseSeries.push(Math.round(base * 12) * y);
+      }
+
+      if (chartCalcProj) chartCalcProj.destroy();
+      chartCalcProj = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: yrLabels,
+          datasets: [
+            {
+              label: `你的模擬情境（` + mult + `× 倍速）`,
+              data: simSeries,
+              backgroundColor: noteMethod === `mindmap` ? green : navy,
+              borderRadius: 2
+            },
+            {
+              label: `未練速讀基準（1×）`,
+              data: baseSeries,
+              backgroundColor: context,
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: { color: ink, boxWidth: 14, padding: 12 }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: variant } },
+            y: { beginAtZero: true, grid: { color: rule }, ticks: { color: variant } }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 8. Interactive SVG Mind-Map Explorer & Custom Node Addition
+    // =========================================================================
+    function getAllMindNodes() {
+      return DEFAULT_MINDMAP_NODES.concat(appState.customMindNodes || []);
+    }
+
+    function getBranchColorVar(branch) {
+      if (branch === `b1`) return `var(--data-1)`;
+      if (branch === `b2`) return `var(--data-2)`;
+      if (branch === `b3`) return `var(--data-4)`;
+      if (branch === `b4`) return `var(--data-3)`;
+      return `var(--primary)`;
+    }
+
+    function renderMindMapSvg() {
+      const svg = document.getElementById(`svg-mindmap`);
+      if (!svg) return;
+
+      const nodes = getAllMindNodes();
+      const centerNode = nodes.find(function (n) { return n.id === `center`; });
+      if (!centerNode) return;
+
+      let html = ``;
+
+      // Cross-branch synergy dashed links (drawn behind)
+      const selected = nodes.find(function (n) { return n.id === selectedMindNodeId; });
+      const activeLinks = (selected && selected.links) ? selected.links : [];
+
+      const crossPairs = [
+        [`b1`, `b2`],
+        [`b2`, `b3`],
+        [`b3`, `b4`],
+        [`b4`, `b1`]
+      ];
+      crossPairs.forEach(function (pair) {
+        const nA = nodes.find(function (n) { return n.id === pair[0]; });
+        const nB = nodes.find(function (n) { return n.id === pair[1]; });
+        if (nA && nB) {
+          const isLit = (selectedMindNodeId === pair[0] && activeLinks.includes(pair[1])) ||
+                        (selectedMindNodeId === pair[1] && activeLinks.includes(pair[0]));
+          html += `<line x1="${nA.x}" y1="${nA.y}" x2="${nB.x}" y2="${nB.y}" stroke="${isLit ? `var(--outline)` : `var(--outline-variant)`}" stroke-width="${isLit ? `2` : `1`}" stroke-dasharray="5 5" opacity="${isLit ? `1` : `0.6`}"/>`;
+        }
+      });
+
+      // Primary curved connections: center -> main branches, main branches -> leaves
+      nodes.forEach(function (node) {
+        if (node.id === `center`) return;
+        const parentId = node.id.length === 2 ? `center` : node.branch;
+        const parent = nodes.find(function (n) { return n.id === parentId; });
+        if (!parent) return;
+
+        const color = getBranchColorVar(node.branch);
+        const mx = (parent.x + node.x) / 2;
+        const isHighlighted = (node.id === selectedMindNodeId || parent.id === selectedMindNodeId);
+        html += `<path d="M ${parent.x} ${parent.y} Q ${mx} ${parent.y} ${node.x} ${node.y}" fill="none" stroke="${color}" stroke-width="${isHighlighted ? `2.5` : `1.5`}" opacity="${isHighlighted ? `1` : `0.72`}"/>`;
+      });
+
+      // Draw Nodes
+      nodes.forEach(function (node) {
+        const isSelected = node.id === selectedMindNodeId;
+        const color = getBranchColorVar(node.branch);
+        const isCenter = node.id === `center`;
+        const isMain = node.id.length === 2 && !isCenter;
+        const w = isCenter ? 154 : (isMain ? 132 : 124);
+        const h = isCenter ? 48 : (isMain ? 38 : 32);
+        const rx = node.x - w / 2;
+        const ry = node.y - h / 2;
+
+        const fill = isCenter
+          ? `var(--primary)`
+          : (isSelected ? `var(--primary-container)` : `var(--surface-container-low)`);
+        const textFill = isCenter ? `var(--on-primary)` : `var(--on-surface)`;
+        const strokeWidth = isSelected ? `2.5` : `1.5`;
+
+        html += `<g class="svg-hotspot" tabindex="0" role="button" aria-label="${escapeHtml(node.label)}" onclick="selectMindNode('${escapeHtml(node.id)}')" onkeydown="if(event.key==='Enter'||event.key===' ')selectMindNode('${escapeHtml(node.id)}')">`;
+        html += `<rect x="${rx}" y="${ry}" width="${w}" height="${h}" rx="2" fill="${fill}" stroke="${isCenter ? `var(--outline)` : color}" stroke-width="${strokeWidth}"/>`;
+        html += `<text x="${node.x}" y="${node.y + 5}" text-anchor="middle" fill="${textFill}" font-family="var(--font-body)" font-size="${isCenter ? `15` : (isMain ? `13` : `12`)}" font-weight="${isCenter || isMain ? `700` : `500`}">${escapeHtml(node.label)}</text>`;
+        html += `</g>`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function selectMindNode(id) {
+      selectedMindNodeId = id;
+      const nodes = getAllMindNodes();
+      const node = nodes.find(function (n) { return n.id === id; });
+      if (!node) return;
+
+      renderMindMapSvg();
+
+      const brEl = document.getElementById(`mm-ins-branch`);
+      const tiEl = document.getElementById(`mm-ins-title`);
+      const deEl = document.getElementById(`mm-ins-desc`);
+      const quEl = document.getElementById(`mm-ins-quote`);
+      if (brEl) brEl.textContent = node.tag || `自訂節點`;
+      if (tiEl) tiEl.textContent = node.title || node.label;
+      if (deEl) deEl.textContent = node.desc || `這是您新增至心智圖分支的個人投資閱讀關鍵節點，能協助日後快速回顧核心思想。`;
+      if (quEl) quEl.textContent = node.quote || `「整理成心智圖後，能更容易把不同觀念連起來。」`;
+    }
+
+    async function addCustomMindNode() {
+      const branchSel = document.getElementById(`mm-branch-select`);
+      const input = document.getElementById(`mm-node-input`);
+      const msg = document.getElementById(`mm-form-msg`);
+      if (!branchSel || !input) return;
+
+      const label = input.value.trim();
+      if (!label) {
+        if (msg) {
+          msg.textContent = `請輸入要加入心智圖的關鍵詞。`;
+          msg.className = `status-msg is-error`;
+        }
+        return;
+      }
+
+      const branch = branchSel.value;
+      const customOnBranch = (appState.customMindNodes || []).filter(function (n) { return n.branch === branch; }).length;
+      if (customOnBranch >= 2) {
+        if (msg) {
+          msg.textContent = `此分支的自訂節點已達上限（2 個），以維持圖譜清晰度。`;
+          msg.className = `status-msg is-error`;
+        }
+        return;
+      }
+
+      // Compute clean non-overlapping coordinate per branch
+      const coords = {
+        b1: [{ x: 240, y: 36 }, { x: 325, y: 62 }],
+        b2: [{ x: 580, y: 36 }, { x: 495, y: 62 }],
+        b3: [{ x: 580, y: 394 }, { x: 495, y: 368 }],
+        b4: [{ x: 240, y: 394 }, { x: 325, y: 368 }]
+      };
+      const pos = coords[branch][customOnBranch];
+      const newId = branch + `-custom-` + Date.now();
+      const newNode = {
+        id: newId,
+        branch: branch,
+        label: label,
+        x: pos.x,
+        y: pos.y,
+        tag: `個人筆記節點`,
+        title: label,
+        desc: `您新增的心智圖觀念節點，已連結至對應的投資閱讀脈絡分支。`,
+        quote: `「把每本書的重要內容整理成心智圖，之後就能快速回顧。」`
+      };
+
+      appState.customMindNodes.push(newNode);
+      input.value = ``;
+      if (msg) {
+        msg.textContent = `已將「` + label + `」加入心智圖並自動保存。`;
+        msg.className = `status-msg`;
+      }
+      selectMindNode(newId);
+      await persistAppState();
+    }
+
+    // =========================================================================
+    // 9. Personal Reading & Mind-Map Tracker (Persisted with notebookAppApi)
+    // =========================================================================
+    async function addTrackerBook() {
+      const titleEl = document.getElementById(`trk-title-input`);
+      const catEl = document.getElementById(`trk-cat-select`);
+      const priceEl = document.getElementById(`trk-price-input`);
+      const statusEl = document.getElementById(`trk-status-select`);
+      const msgEl = document.getElementById(`trk-form-msg`);
+      if (!titleEl || !catEl || !priceEl || !statusEl) return;
+
+      const title = titleEl.value.trim();
+      if (!title) {
+        if (msgEl) {
+          msgEl.textContent = `請輸入書籍名稱或主題後再新增。`;
+          msgEl.className = `status-msg is-error`;
+        }
+        return;
+      }
+
+      const price = Math.max(0, parseInt(priceEl.value, 10) || 300);
+      const book = {
+        id: `bk-` + Date.now(),
+        title: title,
+        category: catEl.value,
+        price: price,
+        status: statusEl.value,
+        hasMindMap: false
+      };
+
+      appState.trackerBooks.unshift(book);
+      titleEl.value = ``;
+      if (msgEl) {
+        msgEl.textContent = `已新增《` + title + `》至您的閱讀追蹤帳本。`;
+        msgEl.className = `status-msg`;
+      }
+      renderTracker();
+      await persistAppState();
+    }
+
+    async function addStarterTemplate(title, category, price) {
+      appState.trackerBooks.push({
+        id: `bk-` + Date.now() + `-` + Math.floor(Math.random() * 1000),
+        title: title,
+        category: category,
+        price: price,
+        status: `閱讀中`,
+        hasMindMap: false
+      });
+      renderTracker();
+      await persistAppState();
+    }
+
+    async function toggleBookStatus(id) {
+      const item = appState.trackerBooks.find(function (b) { return b.id === id; });
+      if (!item) return;
+      item.status = item.status === `已讀完` ? `閱讀中` : `已讀完`;
+      renderTracker();
+      await persistAppState();
+    }
+
+    async function toggleBookMindMap(id) {
+      const item = appState.trackerBooks.find(function (b) { return b.id === id; });
+      if (!item) return;
+      item.hasMindMap = !item.hasMindMap;
+      renderTracker();
+      await persistAppState();
+    }
+
+    async function deleteBook(id) {
+      appState.trackerBooks = appState.trackerBooks.filter(function (b) { return b.id !== id; });
+      renderTracker();
+      await persistAppState();
+    }
+
+    function setTrackerFilter(cat, btn) {
+      currentTrackerFilter = cat;
+      const btns = document.querySelectorAll(`[data-filter]`);
+      btns.forEach(function (b) { b.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+      renderTracker();
+    }
+
+    async function handleResetTracker(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        btn.textContent = `再次點擊確認清空`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`is-armed`);
+            btn.textContent = `重設紀錄`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`is-armed`);
+      btn.textContent = `重設紀錄`;
+      appState.trackerBooks = [];
+      appState.customMindNodes = [];
+      renderTracker();
+      renderMindMapSvg();
+      await persistAppState();
+    }
+
+    function exportTrackerCsv() {
+      const msgEl = document.getElementById(`trk-form-msg`);
+      if (!appState.trackerBooks.length) {
+        if (msgEl) {
+          msgEl.textContent = `目前尚無書籍紀錄可匯出，請先新增書籍。`;
+          msgEl.className = `status-msg is-error`;
+        }
+        return;
+      }
+      const rows = [[`書名`, `分類`, `書價(NT$)`, `狀態`, `心智圖筆記`]];
+      appState.trackerBooks.forEach(function (b) {
+        rows.push([
+          `"` + String(b.title).replace(/"/g, `""`) + `"`,
+          b.category,
+          b.price,
+          b.status,
+          b.hasMindMap ? `已完成` : `未完成`
+        ]);
+      });
+      const csv = `\uFEFF` + rows.map(function (r) { return r.join(`,`); }).join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `investment_reading_tracker.csv`
+        });
+        if (msgEl) {
+          msgEl.textContent = `已匯出您的閱讀追蹤清單（CSV）。`;
+          msgEl.className = `status-msg`;
+        }
+      }
+    }
+
+    function renderTracker() {
+      const books = appState.trackerBooks || [];
+      const total = books.length;
+      const completed = books.filter(function (b) { return b.status === `已讀完`; }).length;
+      const speedBooks = books.filter(function (b) { return b.category === `速讀技巧`; }).length;
+      const mindmapped = books.filter(function (b) { return b.hasMindMap; }).length;
+      const rate = total > 0 ? Math.round((mindmapped / total) * 100) : 0;
+      const totalCost = books.reduce(function (sum, b) { return sum + (Number(b.price) || 0); }, 0);
+
+      const elTotal = document.getElementById(`trk-total-books`);
+      const elCompSub = document.getElementById(`trk-completed-sub`);
+      const elSpeed = document.getElementById(`trk-speed-count`);
+      const elSpeedSub = document.getElementById(`trk-speed-status`);
+      const elMmRate = document.getElementById(`trk-mindmap-rate`);
+      const elMmSub = document.getElementById(`trk-mindmap-sub`);
+      const elCost = document.getElementById(`trk-total-cost`);
+      const elCostSub = document.getElementById(`trk-cost-sub`);
+
+      if (elTotal) elTotal.textContent = total + ` 本`;
+      if (elCompSub) elCompSub.textContent = `其中 ` + completed + ` 本已讀完`;
+      if (elSpeed) elSpeed.textContent = Math.min(3, speedBooks) + ` / 3 本`;
+      if (elSpeedSub) {
+        if (speedBooks >= 2) {
+          elSpeedSub.textContent = `已達成先讀 2–3 本速讀書建議門檻`;
+          elSpeedSub.className = `figure-delta is-positive`;
+        } else {
+          elSpeedSub.textContent = `建議先挑選 2–3 本速讀書建立效率基礎`;
+          elSpeedSub.className = `figure-delta`;
+        }
+      }
+      if (elMmRate) elMmRate.textContent = rate + `%`;
+      if (elMmSub) elMmSub.textContent = `已完成 ` + mindmapped + ` 份心智圖筆記`;
+      if (elCost) elCost.textContent = `NT$ ` + totalCost.toLocaleString(`zh-Hant-TW`);
+      if (elCostSub) elCostSub.textContent = `對照寫作門檻：約 NT$ ` + (totalCost * 100).toLocaleString(`zh-Hant-TW`) + ` 概念價值`;
+
+      const container = document.getElementById(`tracker-content-area`);
+      if (!container) return;
+
+      const filtered = currentTrackerFilter === `all`
+        ? books
+        : books.filter(function (b) { return b.category === currentTrackerFilter; });
+
+      if (books.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h4>您的閱讀與心智圖帳本目前是空的</h4>
+            <p>
+              依據《投資閱讀心法》建議，剛開始學投資時可以先挑選 2–3 本「速讀」書籍把效率練起來，再廣泛涉獵技術面、基本面與總經著作。您可以從上方表單輸入書籍，或直接一鍵加入下方建議起步項目：
+            </p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="addStarterTemplate('速讀技巧入門（日本作者拆解派）', '速讀技巧', 300)">＋ 加入：速讀入門書</button>
+              <button type="button" class="btn btn-secondary" onclick="addStarterTemplate('技術分析基礎架構', '技術分析', 300)">＋ 加入：技術分析書</button>
+              <button type="button" class="btn btn-secondary" onclick="addStarterTemplate('基本面財報解讀', '基本面', 300)">＋ 加入：基本面分析書</button>
+              <button type="button" class="btn btn-secondary" onclick="addStarterTemplate('總體經濟與循環觀察', '總經分析', 300)">＋ 加入：總經分析書</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h4>此分類目前尚未記錄書籍</h4>
+            <p>切換至「全部」分類，或從上方表單新增一本「` + escapeHtml(currentTrackerFilter) + `」主題書籍。</p>
+          </div>
+        `;
+        return;
+      }
+
+      let rowsHtml = ``;
+      filtered.forEach(function (b) {
+        rowsHtml += `
+          <tr>
+            <td><strong>${escapeHtml(b.title)}</strong></td>
+            <td><span class="tag-stamp">${escapeHtml(b.category)}</span></td>
+            <td class="num">NT$ ${Number(b.price).toLocaleString(`zh-Hant-TW`)}</td>
+            <td>
+              <button type="button" class="btn btn-secondary ${b.status === `已讀完` ? `is-active` : ``}" style="min-height:36px; padding:0.25rem 0.65rem; font-size:0.82rem;" onclick="toggleBookStatus('${escapeHtml(b.id)}')">
+                ${escapeHtml(b.status)}
+              </button>
+            </td>
+            <td>
+              <button type="button" class="btn btn-secondary ${b.hasMindMap ? `is-active` : ``}" style="min-height:36px; padding:0.25rem 0.65rem; font-size:0.82rem;" onclick="toggleBookMindMap('${escapeHtml(b.id)}')">
+                ${b.hasMindMap ? `已完成心智圖` : `待整理心智圖`}
+              </button>
+            </td>
+            <td style="text-align:right;">
+              <button type="button" class="btn btn-danger" style="min-height:36px; padding:0.25rem 0.65rem; font-size:0.82rem;" onclick="deleteBook('${escapeHtml(b.id)}')">移除</button>
+            </td>
+          </tr>
+        `;
+      });
+
+      const filteredCost = filtered.reduce(function (s, b) { return s + (Number(b.price) || 0); }, 0);
+      container.innerHTML = `
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>書籍名稱／主題</th>
+              <th>分類</th>
+              <th class="num">書價</th>
+              <th>閱讀進度（點擊切換）</th>
+              <th>心智圖筆記（點擊切換）</th>
+              <th style="text-align:right;">操作</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">篩選小計（${filtered.length} 本）</td>
+              <td class="num">NT$ ${filteredCost.toLocaleString(`zh-Hant-TW`)}</td>
+              <td colspan="3"></td>
+            </tr>
+          </tfoot>
+        </table>
+      `;
+    }
+
+    // =========================================================================
+    // 10. State Persistence via window.notebookAppApi
+    // =========================================================================
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            customMindNodes: appState.customMindNodes || [],
+            trackerBooks: appState.trackerBooks || []
+          });
+        } catch (err) {
+          // Graceful handling in sandbox
+        }
+      }
+    }
+
+    async function initApp() {
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+      initRevealObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.customMindNodes)) appState.customMindNodes = saved.customMindNodes;
+            if (Array.isArray(saved.trackerBooks)) appState.trackerBooks = saved.trackerBooks;
+          }
+        } catch (err) {
+          // Fallback to clean initial state
+        }
+      }
+
+      selectBookLayer(0);
+      setRoiMode(`book`);
+      selectPathStep(0);
+      setPathSpeed(5);
+      buildDashboardCharts();
+      updateCalculator();
+      renderMindMapSvg();
+      renderTracker();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

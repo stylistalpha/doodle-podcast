@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="vitals">
+<title>保單健診與沉睡資產活化：互動式視覺指南與情境試算</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Vitals style tokens */
+  --background: #ffffff;
+  --surface-container-low: #f1f7f8;
+  --surface-container: #e3f1f3;
+  --surface-container-high: #d5e9ec;
+
+  --on-surface: #1b2b33;
+  --on-surface-variant: #46585f;
+
+  --outline: #7b9198;
+  --outline-variant: #d5e3e5;
+
+  --primary: #0f7c8a;
+  --on-primary: #ffffff;
+  --primary-container: #e3f1f3;
+  --on-primary-container: #0a5560;
+  --secondary: #1d5e3a;
+  --tertiary: #2e7d4f;
+  --error: #b3261e;
+  --on-error: #ffffff;
+
+  --data-1: #0f7c8a;
+  --data-2: #2e7d4f;
+  --data-3: #b86e00;
+  --data-4: #5c5fb0;
+  --data-context: #b8c7ca;
+
+  /* Non-Latin CJK font paired first with Vitals fonts */
+  --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+  --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+  --font-label: 'Noto Sans TC', 'Figtree', monospace;
+
+  --rounded: 0.625rem;
+  --rounded-lg: 0.875rem;
+  --rounded-full: 9999px;
+
+  --top-bar: 6px solid var(--primary);
+  --status-bar-width: 4px;
+  --card-border: 1px solid var(--outline-variant);
+  --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+  /* 2. Shared design foundation tokens */
+  --positive: #2e7d4f;
+  --warning: #b86e00;
+  --focus: #0f7c8a;
+
+  /* Narrative type scale */
+  --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.1rem);
+  --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.15rem);
+  --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+  --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.825rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* Computed tint tokens for SVGs & status backgrounds */
+  --ok-tint: color-mix(in srgb, var(--tertiary) 13%, var(--background));
+  --warn-tint: color-mix(in srgb, var(--warning) 12%, var(--background));
+  --alert-tint: color-mix(in srgb, var(--error) 10%, var(--background));
+  --primary-soft: color-mix(in srgb, var(--primary) 10%, var(--background));
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  border-top: var(--top-bar);
+  min-height: 100vh;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.page-grid * { min-width: 0; }
+
+/* Top chapter navigation bar */
+.chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  background: transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.nav-link:hover {
+  background-color: var(--surface-container-low);
+  color: var(--primary);
+}
+.nav-link[aria-current="true"] {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  box-shadow: inset 0 -3px 0 var(--primary);
+}
+
+/* Hero section */
+.hero-header {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-md) 0 var(--space-lg);
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  width: fit-content;
+}
+.title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: 0;
+}
+.lede {
+  font-size: clamp(1.08rem, 1.02rem + 0.35vw, 1.25rem);
+  line-height: 1.65;
+  color: var(--on-surface-variant);
+  max-width: 62ch;
+  margin: 0;
+}
+
+/* Vitals Status Cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+.status-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+.status-card[data-status="warn"] { border-left-color: var(--warning); }
+.status-card[data-status="alert"] { border-left-color: var(--error); }
+
+.card-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+.card-figure {
+  font-family: var(--font-headline);
+  font-size: clamp(1.6rem, 1.35rem + 0.9vw, 2.2rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--on-surface);
+}
+.card-caption {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+.card-caption[data-status="ok"] { color: var(--secondary); font-weight: 700; }
+.card-caption[data-status="alert"] { color: var(--error); font-weight: 700; }
+
+/* Reassurance Chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: var(--ok-tint);
+  color: var(--secondary);
+  width: fit-content;
+}
+.chip[data-status="info"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.chip[data-status="warn"] {
+  background: var(--warn-tint);
+  color: var(--on-surface);
+}
+.chip[data-status="alert"] {
+  background: var(--alert-tint);
+  color: var(--error);
+}
+
+/* Section Layout & Rhythm */
+.narrative-section {
+  display: grid;
+  gap: var(--space-lg);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--outline-variant);
+  scroll-margin-top: var(--space-lg);
+}
+.section-band {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl) var(--space-lg);
+  border: 1px solid var(--outline-variant);
+}
+
+.section-header {
+  display: grid;
+  gap: var(--space-sm);
+}
+.section-heading {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--on-surface);
+  margin: 0;
+}
+.section-prose {
+  max-width: 65ch;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.callout {
+  background: var(--primary-container);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  color: var(--on-primary-container);
+}
+.callout p { margin: 0; }
+
+/* Interactive Split Panels (Spatial Contiguity) */
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.split-equal {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.panel-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* Interactive Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--on-primary-container);
+}
+
+.btn-secondary {
+  background-color: var(--background);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-container-low);
+}
+
+.btn-pill {
+  background-color: var(--background);
+  color: var(--on-surface-variant);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.btn-pill:hover {
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+}
+.btn-pill[aria-pressed="true"] {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Diagnostic Toggle Quiz */
+.diag-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+.diag-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  min-height: 52px;
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.diag-item:hover {
+  background-color: var(--surface-container-low);
+}
+.diag-item[aria-pressed="true"] {
+  background-color: var(--ok-tint);
+  box-shadow: inset 4px 0 0 var(--tertiary);
+}
+.diag-title {
+  font-weight: 700;
+  color: var(--on-surface);
+  display: block;
+}
+.diag-sub {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  display: block;
+}
+.diag-badge {
+  flex-shrink: 0;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded-full);
+  background: var(--surface-container);
+  color: var(--on-primary-container);
+}
+.diag-item[aria-pressed="true"] .diag-badge {
+  background: var(--tertiary);
+  color: var(--on-primary);
+}
+
+/* Interactive SVG Containers */
+.svg-stage {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  overflow: hidden;
+}
+.svg-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.svg-hotspot {
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+}
+.svg-hotspot:hover .hotspot-ring {
+  stroke-width: 3;
+}
+.svg-hotspot[data-active="true"] .hotspot-card {
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  fill: var(--surface-container);
+}
+.svg-hotspot[data-active="true"] .hotspot-dot {
+  fill: var(--tertiary);
+}
+
+.flow-node {
+  cursor: pointer;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.flow-node[data-selected="true"] rect.node-box {
+  stroke-width: 2.5;
+  fill: var(--surface-container-low);
+}
+
+/* Inputs & Sliders */
+.control-group {
+  display: grid;
+  gap: var(--space-xs);
+}
+.control-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--on-surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.control-hint {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+.dual-input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px;
+  gap: var(--space-md);
+  align-items: end;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  min-height: 44px;
+  cursor: pointer;
+  margin: 0;
+}
+input[type="number"], select, textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+input[type="number"]:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-container);
+  outline: none;
+}
+
+/* Chart container with explicit min-height */
+.chart-wrap {
+  position: relative;
+  min-height: 330px;
+  width: 100%;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  background: var(--background);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+th {
+  background: var(--surface-container-low);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  text-align: left;
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+
+/* Action Checklist Tracker */
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.checklist-item[data-done="true"] {
+  background: var(--surface-container-low);
+}
+.check-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--rounded);
+  border: 2px solid var(--outline);
+  background: var(--background);
+  color: var(--on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.checklist-item[data-done="true"] .check-btn {
+  background: var(--tertiary);
+  border-color: var(--tertiary);
+}
+
+.prompt-box {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  font-size: 0.925rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  color: var(--on-surface);
+}
+
+.inline-feedback {
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--secondary);
+  min-height: 1.4em;
+}
+
+/* Source & Footer */
+.doc-footer {
+  border-top: 1px solid var(--outline-variant);
+  padding: var(--space-xl) 0 var(--space-2xl);
+  color: var(--on-surface-variant);
+  font-size: 0.9rem;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+/* Container queries for card adaptation */
+.card-wrapper { container-type: inline-size; }
+@container (max-width: 480px) {
+  .dual-input-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Scroll reveal animation */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 820px) {
+  .split-grid, .split-equal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .section-band {
+    padding: var(--space-lg) var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+  <main class="page-grid">
+
+    <!-- Navigation Rail -->
+    <nav class="chapter-nav" aria-label="章節導覽">
+      <a class="nav-link" href="#sec-myth" aria-current="true">01 破除迷思</a>
+      <a class="nav-link" href="#sec-iceberg">02 沉睡資產解剖</a>
+      <a class="nav-link" href="#sec-dashboard">03 雙軌決策與模式儀表板</a>
+      <a class="nav-link" href="#sec-simulator">04 情境試算天平</a>
+      <a class="nav-link" href="#sec-action">05 健診追蹤與 AI 實戰</a>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <span class="kicker">
+        <i data-lucide="heart-pulse" style="width:16px;height:16px;" aria-hidden="true"></i>
+        保單健診與現代化資產活化指南
+      </span>
+      <h1 class="title">別急著再掏錢買新保單：一場零成本的「保單健診」，如何幫你找出隱藏現金流？</h1>
+      <p class="lede">
+        多數人一聽到「保單健診」就下意識拒絕，擔心業務員只是想推銷。但真正的資產規劃，是在<strong>不影響現下生活品質</strong>的前提下配置保障——透過重新檢視父母輩留下的舊保單與期滿還本資金，往往就能先解決眼前的資金卡關，再為孩子與家庭打造更現代化的保障。
+      </p>
+
+      <!-- 3 Headline Key Figures -->
+      <div class="card-grid">
+        <article class="status-card" data-status="ok">
+          <span class="card-label">健診啟動門檻</span>
+          <div class="card-figure">NT$ 0</div>
+          <p class="card-caption" data-status="ok">不需多花一毛錢，單純多出一次重新抉擇的主動權</p>
+        </article>
+        <article class="status-card">
+          <span class="card-label">理財配置最高原則</span>
+          <div class="card-figure">生活優先</div>
+          <p class="card-caption">不讓保費把日子逼到省吃儉用，避免倒行逆施</p>
+        </article>
+        <article class="status-card" data-status="ok">
+          <span class="card-label">舊約期滿後雙軌選項</span>
+          <div class="card-figure">借款 ／ 轉保</div>
+          <p class="card-caption" data-status="ok">依利息優劣分流：優質約活用借款，低效約釋放重組</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- Section 1: Myth vs Reality & Quick Self-Check -->
+    <section id="sec-myth" class="narrative-section reveal-item">
+      <div class="section-header">
+        <span class="chip" data-status="info">01 · 破除防備心理</span>
+        <h2 class="section-heading">「我已經有人幫忙做了！」——但那些健診，真的有幫你把錢找出來嗎？</h2>
+        <p class="section-prose">
+          很多人過去曾被推銷話術嚇到，只要聽見保單健診就築起高牆。然而，<strong>「有人看過」不等於「全面調整」</strong>。若對方只看保障缺口、要你一直掏錢買不知何時才用得到的「萬一」，卻忽略你手邊既有的保單結構與當前現金流困境，那就只是單向推銷，而不是資產規劃。
+        </p>
+      </div>
+
+      <div class="split-equal">
+        <div class="panel-card">
+          <div class="section-header">
+            <span class="chip" data-status="alert">常見盲點</span>
+            <h3 style="margin:0; font-family:var(--font-headline); font-size:var(--subhead-size);">新手爸媽的真實兩難案例</h3>
+          </div>
+          <p class="section-prose">
+            一位剛迎接新生兒的老朋友，剛好工作卡在轉換點上、資金吃緊，卻又急著問：「有沒有什麼很便宜的新生兒保單可以先買？」
+          </p>
+          <div class="callout">
+            <p><strong>核心判斷準則：</strong>以不影響到現在生活問題為前提再去投保，這才算是一個最優秀的理財規劃；若為了保費各種省吃儉用、把生活過得艱辛，根本就是倒行逆施。</p>
+          </div>
+          <p class="section-prose" style="color:var(--on-surface-variant); font-size:0.95rem;">
+            與其盲目尋找「低價新保單」，不如先把家中抽屜裡的舊保單全部找出來健診一次——往往一個小動作，就能生出一筆原本不知道存在的錢。
+          </p>
+        </div>
+
+        <div class="panel-card">
+          <div class="section-header">
+            <span class="chip" data-status="info">30 秒自我診斷</span>
+            <h3 style="margin:0; font-family:var(--font-headline); font-size:var(--subhead-size);">點擊檢核你過去的健診完整度</h3>
+          </div>
+          <div class="diag-list" id="myth-diag-list">
+            <button type="button" class="diag-item" data-diag="0" aria-pressed="false" onclick="toggleDiag(0)">
+              <span>
+                <span class="diag-title">1. 已盤點父母早年投保的「還本型保單」</span>
+                <span class="diag-sub">確認是否早已期滿、卻未自動撥款到銀行帳戶</span>
+              </span>
+              <span class="diag-badge">未確認</span>
+            </button>
+            <button type="button" class="diag-item" data-diag="1" aria-pressed="false" onclick="toggleDiag(1)">
+              <span>
+                <span class="diag-title">2. 已比較舊約轉存壽險的生息效率</span>
+                <span class="diag-sub">明確列出「保留借款」與「解約轉保」兩種試算</span>
+              </span>
+              <span class="diag-badge">未確認</span>
+            </button>
+            <button type="button" class="diag-item" data-diag="2" aria-pressed="false" onclick="toggleDiag(2)">
+              <span>
+                <span class="diag-title">3. 取得兩位以上專員與 AI 的交叉意見</span>
+                <span class="diag-sub">不盲信單一資深業務，用現代科技輔助決策</span>
+              </span>
+              <span class="diag-badge">未確認</span>
+            </button>
+          </div>
+          <div id="diag-result-box" class="status-card" data-status="alert" aria-live="polite">
+            <span class="card-label">診斷判讀結果</span>
+            <div class="card-figure" id="diag-score-text" style="font-size:1.35rem;">0 / 3 項完成・建議立即啟動健診</div>
+            <p class="card-caption" id="diag-advice-text">你很可能仍有沉睡中的期滿還本金或低效保單尚未活化，建議直接進行第 2 步解剖檢查。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive SVG Iceberg Anatomy Explorer -->
+    <section id="sec-iceberg" class="narrative-section reveal-item">
+      <div class="section-header">
+        <span class="chip" data-status="info">02 · 深度圖解互動</span>
+        <h2 class="section-heading">保單冰山解剖圖：點選四個關鍵層，看見抽屜裡「不知道的錢」</h2>
+        <p class="section-prose">
+          許多家庭只看見水面上的「保費支出」與「想要再買一張便宜保單」，卻沒發現水面下藏著父母輩當年投保的還本型保單——它們期滿多年後沒有自動匯回帳戶，而是默默轉入壽險繼續累計利息。請點擊下方圖中的 <strong>A、B、C、D</strong> 節點深入檢視機制。
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="svg-stage" aria-label="保單資產冰山互動解剖圖">
+          <svg viewBox="0 0 640 430" role="img" aria-labelledby="iceberg-title">
+            <title id="iceberg-title">保單健診冰山解剖圖：水面上的保費焦慮與水面下的沉睡資產</title>
+            <!-- Sky & Water zones -->
+            <rect x="0" y="0" width="640" height="150" fill="var(--background)" />
+            <rect x="0" y="150" width="640" height="280" fill="var(--surface-container-low)" />
+            <!-- Waterline -->
+            <line x1="20" y1="150" x2="620" y2="150" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="6 5" />
+            <text x="28" y="138" fill="var(--primary)" font-size="12" font-weight="700">水面之上：日常體感的保費壓力</text>
+            <text x="28" y="172" fill="var(--on-primary-container)" font-size="12" font-weight="700">水面之下：健診才能找出的隱藏流動性</text>
+
+            <!-- Iceberg Polygon -->
+            <polygon points="315,38 395,150 475,275 390,395 230,395 160,265 235,150"
+              fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <!-- Upper Tip Shade -->
+            <polygon points="315,38 395,150 235,150"
+              fill="var(--background)" stroke="var(--primary)" stroke-width="2" />
+            <!-- Internal Stratum Lines -->
+            <line x1="195" y1="220" x2="440" y2="220" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <line x1="175" y1="305" x2="452" y2="305" stroke="var(--outline-variant)" stroke-width="1.5" />
+
+            <!-- Surface label -->
+            <text x="315" y="98" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">「預算卡關，先買便宜新約？」</text>
+            <text x="315" y="118" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">壓縮現下生活品質</text>
+
+            <!-- Hotspot A: Parents' Endowment Policy -->
+            <g class="svg-hotspot" id="hs-a" data-active="true" tabindex="0" role="button" aria-label="節點 A：父母輩買的還本型保單" onclick="selectIcebergNode('a')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectIcebergNode('a');}">
+              <rect class="hotspot-card" x="200" y="168" width="230" height="44" rx="8" fill="var(--background)" stroke="var(--primary)" stroke-width="2" />
+              <circle class="hotspot-dot" cx="222" cy="190" r="10" fill="var(--tertiary)" />
+              <text x="222" y="194" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="800">A</text>
+              <text x="242" y="187" fill="var(--on-surface)" font-size="13" font-weight="700">早年「還本型保單」已到期</text>
+              <text x="242" y="203" fill="var(--on-surface-variant)" font-size="11">多年前期滿，卻未自動匯入帳戶</text>
+            </g>
+
+            <!-- Hotspot B: Auto Life Insurance Accumulation -->
+            <g class="svg-hotspot" id="hs-b" data-active="false" tabindex="0" role="button" aria-label="節點 B：自動轉入壽險累計利息" onclick="selectIcebergNode('b')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectIcebergNode('b');}">
+              <rect class="hotspot-card" x="182" y="236" width="268" height="50" rx="8" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              <circle class="hotspot-dot" cx="204" cy="261" r="10" fill="var(--primary)" />
+              <text x="204" y="265" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="800">B</text>
+              <text x="224" y="257" fill="var(--on-surface)" font-size="13" font-weight="700">轉入壽險・默默累計利息</text>
+              <text x="224" y="274" fill="var(--on-surface-variant)" font-size="11">形成一筆「你不知道存在的錢」</text>
+            </g>
+
+            <!-- Hotspot C: Modern Comparison -->
+            <g class="svg-hotspot" id="hs-c" data-active="false" tabindex="0" role="button" aria-label="節點 C：評估利息是否優於現代保單" onclick="selectIcebergNode('c')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectIcebergNode('c');}">
+              <rect class="hotspot-card" x="195" y="320" width="245" height="54" rx="8" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              <circle class="hotspot-dot" cx="217" cy="347" r="10" fill="var(--primary)" />
+              <text x="217" y="351" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="800">C</text>
+              <text x="237" y="342" fill="var(--on-surface)" font-size="13" font-weight="700">利率與保障效率比對</text>
+              <text x="237" y="359" fill="var(--on-surface-variant)" font-size="11">優秀→保單借款 ｜ 落後→解約轉保</text>
+            </g>
+
+            <!-- Hotspot D: Outcome Arrow to Life & Newborn -->
+            <g class="svg-hotspot" id="hs-d" data-active="false" tabindex="0" role="button" aria-label="節點 D：解鎖急迫資金與新生兒規劃" onclick="selectIcebergNode('d')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectIcebergNode('d');}">
+              <path d="M 460 260 C 515 260, 520 115, 485 88" fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="4 3" />
+              <polygon points="482,82 493,86 485,95" fill="var(--tertiary)" />
+              <rect class="hotspot-card" x="455" y="34" width="166" height="62" rx="8" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1.5" />
+              <circle class="hotspot-dot" cx="474" cy="54" r="10" fill="var(--tertiary)" />
+              <text x="474" y="58" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="800">D</text>
+              <text x="490" y="57" fill="var(--secondary)" font-size="12.5" font-weight="800">雙重問題一次解</text>
+              <text x="466" y="79" fill="var(--on-surface-variant)" font-size="11">舒緩生活費＋新生兒保障</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Adjacent Detail Inspector -->
+        <aside class="panel-card" id="iceberg-inspector" aria-live="polite">
+          <div class="btn-row" role="group" aria-label="快速切換解剖節點">
+            <button type="button" class="btn-pill" id="btn-node-a" aria-pressed="true" onclick="selectIcebergNode('a')">節點 A</button>
+            <button type="button" class="btn-pill" id="btn-node-b" aria-pressed="false" onclick="selectIcebergNode('b')">節點 B</button>
+            <button type="button" class="btn-pill" id="btn-node-c" aria-pressed="false" onclick="selectIcebergNode('c')">節點 C</button>
+            <button type="button" class="btn-pill" id="btn-node-d" aria-pressed="false" onclick="selectIcebergNode('d')">節點 D</button>
+          </div>
+          <span class="chip" id="iceberg-chip" data-status="ok">隱藏資產起點</span>
+          <h3 id="iceberg-heading" style="margin:0; font-family:var(--font-headline); font-size:var(--subhead-size);">A. 父母輩早年買的「還本型保單」早已期滿</h3>
+          <p id="iceberg-body" class="section-prose" style="font-size:0.98rem;">
+            許多人出社會後根本忘記小時候父母幫忙投保的儲蓄或還本型保單。這些保單往往在很多年前就已經期滿，但因為當初約定或未申請領回，現金並沒有自動撥入你的銀行帳戶，而是靜靜留在保險公司帳上。
+          </p>
+          <div class="status-card" data-status="ok">
+            <span class="card-label">健診實務提問</span>
+            <p id="iceberg-action" class="card-caption" style="color:var(--on-surface);">「請幫我調出名下所有已繳費期滿的還本型或儲蓄型保單，確認目前累積的生存金與保單價值準備金有多少。」</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 3: Decision Flowchart + Dashboard Mode Explorer -->
+    <section id="sec-dashboard" class="narrative-section section-band reveal-item">
+      <div class="section-header">
+        <span class="chip" data-status="info">03 · 雙軌決策與資訊主頁</span>
+        <h2 class="section-heading">找出這筆錢後怎麼辦？「保單借款」vs.「解約轉保」雙軌分流與模式對比</h2>
+        <p class="section-prose">
+          健診不是非黑即白，而是先把選項攤開在陽光下。確認舊保單自動轉入壽險所產生的利息後，可依據是否符合現代效益分為兩條路徑，並由保戶自己掌握最終決定權。
+        </p>
+      </div>
+
+      <!-- Interactive Decision Flowchart SVG -->
+      <div class="split-grid">
+        <div class="svg-stage">
+          <svg viewBox="0 0 640 290" role="img" aria-labelledby="flow-title">
+            <title id="flow-title">舊型還本保單期滿後的雙軌分流決策圖</title>
+            <!-- Start Node -->
+            <rect x="20" y="95" width="165" height="90" rx="10" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+            <text x="102" y="126" text-anchor="middle" fill="var(--on-primary-container)" font-size="12" font-weight="800">核心檢核點</text>
+            <text x="102" y="148" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">轉入壽險累計的</text>
+            <text x="102" y="166" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">利息與條款是否優秀？</text>
+
+            <!-- Connectors -->
+            <path id="path-branch-a" d="M 185 122 C 235 122, 235 66, 285 66" fill="none" stroke="var(--tertiary)" stroke-width="3" />
+            <path id="path-branch-b" d="M 185 158 C 235 158, 235 216, 285 216" fill="none" stroke="var(--outline)" stroke-width="2" stroke-dasharray="5 4" />
+
+            <!-- Branch A Node -->
+            <g class="flow-node" id="flow-a" data-selected="true" tabindex="0" role="button" aria-label="路徑 A：符合現代優質保險，採用保單借款" onclick="selectBranch('a')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBranch('a');}">
+              <rect class="node-box" x="285" y="18" width="335" height="96" rx="10" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2.5" />
+              <rect x="299" y="30" width="96" height="22" rx="11" fill="var(--ok-tint)" />
+              <text x="347" y="45" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="800">利息優於現代</text>
+              <text x="410" y="46" fill="var(--on-surface)" font-size="14" font-weight="800">方案 A：善用「保單借款」</text>
+              <text x="301" y="72" fill="var(--on-surface-variant)" font-size="12">• 取得即時週轉金，解決當下生活／育兒資金缺口</text>
+              <text x="301" y="92" fill="var(--secondary)" font-size="12" font-weight="700">• 原保單不被終止，繼續產生優秀利息與壽險保額</text>
+            </g>
+
+            <!-- Branch B Node -->
+            <g class="flow-node" id="flow-b" data-selected="false" tabindex="0" role="button" aria-label="路徑 B：舊型較不優秀，評估解約轉保" onclick="selectBranch('b')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBranch('b');}">
+              <rect class="node-box" x="285" y="168" width="335" height="96" rx="10" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              <rect x="299" y="180" width="96" height="22" rx="11" fill="var(--primary-container)" />
+              <text x="347" y="195" text-anchor="middle" fill="var(--on-primary-container)" font-size="11" font-weight="800">舊約相對落後</text>
+              <text x="410" y="196" fill="var(--on-surface)" font-size="14" font-weight="800">方案 B：評估「解約轉保」</text>
+              <text x="301" y="222" fill="var(--on-surface-variant)" font-size="12">• 釋放沉沒的低效資金，不再被低利綁住流動性</text>
+              <text x="301" y="242" fill="var(--primary)" font-size="12" font-weight="700">• 詳列各方案數據後，轉做更高槓桿的現代化保單</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="panel-card" id="branch-detail-card" aria-live="polite">
+          <div class="btn-row">
+            <button type="button" class="btn-pill" id="btn-branch-a" aria-pressed="true" onclick="selectBranch('a')">檢視方案 A：保單借款</button>
+            <button type="button" class="btn-pill" id="btn-branch-b" aria-pressed="false" onclick="selectBranch('b')">檢視方案 B：解約轉保</button>
+          </div>
+          <h3 id="branch-title" style="margin:0; font-family:var(--font-headline); font-size:var(--subhead-size);">方案 A：優質舊約不輕易解約，用「保單借款」兩頭兼顧</h3>
+          <p id="branch-desc" class="section-prose" style="font-size:0.96rem;">
+            早年許多高預定利率或條件優異的壽險／還本險，一旦解約就再也買不回來。透過保單借款提取部分準備金，能立刻緩解手頭緊繃、配置新生兒必須的醫療風險，同時讓原保單持續計息與維持保障。
+          </p>
+          <div class="status-card" id="branch-watch-card" data-status="warn">
+            <span class="card-label">專員必須詳列的評估重點</span>
+            <p id="branch-watch-text" class="card-caption" style="color:var(--on-surface);">須核對「借款年利率」與「原保單生息率」的利差，並規劃還款節奏，避免長期複利滾息侵蝕保單價值。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pattern Explorer Dashboard -->
+      <div class="panel-card">
+        <div class="split-equal" style="align-items:center;">
+          <div>
+            <span class="chip" data-status="info">策略模式儀表板（情境推估模型）</span>
+            <h3 style="margin:var(--space-xs) 0 0; font-family:var(--font-headline); font-size:var(--subhead-size);">切換家庭情境，探索三種保單決策模式的結構差異</h3>
+          </div>
+          <div class="btn-row" style="justify-content:flex-end;" role="group" aria-label="切換探索情境">
+            <button type="button" class="btn-pill" id="dash-p-0" aria-pressed="true" onclick="selectDashProfile(0)">新手爸媽資金卡關</button>
+            <button type="button" class="btn-pill" id="dash-p-1" aria-pressed="false" onclick="selectDashProfile(1)">高利老保單持有者</button>
+            <button type="button" class="btn-pill" id="dash-p-2" aria-pressed="false" onclick="selectDashProfile(2)">低效舊約待重組</button>
+          </div>
+        </div>
+
+        <p id="dash-profile-note" class="section-prose" style="color:var(--on-surface-variant); font-size:0.95rem;">
+          情境說明：工作卡關且剛迎來新生兒（筆記原案）。假設名下有早期父母投保已期滿的還本險（價值約 40 萬元），需同時解決生活週轉與每年約 2.5 萬元的新生兒保障預算。（註：以下圖表為依筆記邏輯建構之參數化推估比較。）
+        </p>
+
+        <div class="chart-wrap">
+          <canvas id="patternChart" aria-label="三種保單決策模式比較圖"></canvas>
+        </div>
+
+        <!-- Structured Comparison Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>決策模式</th>
+                <th>當下生活現金流影響</th>
+                <th>既有保單利息與保額</th>
+                <th>新生兒／現代保障達成度</th>
+                <th>健診評價</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 不健診・硬擠預算買新約</strong></td>
+                <td>月餘裕大幅縮水，須省吃儉用</td>
+                <td>沉睡未活化（維持原狀）</td>
+                <td>受限預算，往往只能買低額度</td>
+                <td><span class="chip" data-status="alert">倒行逆施</span></td>
+              </tr>
+              <tr>
+                <td><strong>2. 保留優質舊約 ＋ 保單借款</strong></td>
+                <td>立即可動用週轉金，生活不受壓迫</td>
+                <td>持續累計優秀利息與保留原保額</td>
+                <td>足額配置現代醫療與意外保障</td>
+                <td><span class="chip">優質活用</span></td>
+              </tr>
+              <tr>
+                <td><strong>3. 處分低效舊約・解約轉保</strong></td>
+                <td>釋放全額解約金，現金流最充裕</td>
+                <td>終止低利舊約，釋出沉沒成本</td>
+                <td>大幅提升家庭與新生兒總槓桿</td>
+                <td><span class="chip" data-status="info">汰弱留強</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Scenario Simulator & Live SVG Balance Scale -->
+    <section id="sec-simulator" class="narrative-section reveal-item">
+      <div class="section-header">
+        <span class="chip" data-status="info">04 · 互動計算機與動態天平</span>
+        <h2 class="section-heading">保單健診情境試算機：測試你的數字，找出不影響生活的最佳解</h2>
+        <p class="section-prose">
+          輸入或套用預設情境，即時比較<strong>「保留舊約＋保單借款」</strong>與<strong>「解約轉保重組」</strong>在未來 10 年的淨資產與生活餘裕變化。右側天平會即時反映當下生活是否承受過大壓力。
+        </p>
+      </div>
+
+      <!-- Preset Buttons -->
+      <div class="btn-row" role="group" aria-label="載入預設情境">
+        <span style="font-family:var(--font-label); font-size:0.875rem; font-weight:700; color:var(--on-surface-variant);">快速套用情境：</span>
+        <button type="button" class="btn-pill" id="preset-0" aria-pressed="true" onclick="applyPreset(0)">筆記原型：新生兒父母卡關</button>
+        <button type="button" class="btn-pill" id="preset-1" aria-pressed="false" onclick="applyPreset(1)">高預定利率老保單（4.5%）</button>
+        <button type="button" class="btn-pill" id="preset-2" aria-pressed="false" onclick="applyPreset(2)">低利舊約（1.25%）轉現代保障</button>
+      </div>
+
+      <div class="split-grid card-wrapper">
+        <!-- Left: Controls -->
+        <div class="panel-card">
+          <div class="control-group">
+            <label class="control-label" for="num-reserve">
+              <span>舊保單累積價值／可解約金額（萬元）</span>
+              <span class="control-hint">10 – 150 萬</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="range-reserve" min="10" max="150" step="5" value="40" oninput="syncReserveFromSlider(this.value)">
+              <input type="number" id="num-reserve" min="10" max="150" step="5" value="40" oninput="syncReserveFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="num-old-rate">
+              <span>舊保單轉存壽險年化報酬／預定利率（%）</span>
+              <span class="control-hint">1.0% – 6.0%</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="range-old-rate" min="1.0" max="6.0" step="0.25" value="3.5" oninput="syncOldRateFromSlider(this.value)">
+              <input type="number" id="num-old-rate" min="1.0" max="6.0" step="0.25" value="3.5" oninput="syncOldRateFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="num-loan-rate">
+              <span>保單借款年利率（%）</span>
+              <span class="control-hint">2.5% – 6.5%</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="range-loan-rate" min="2.5" max="6.5" step="0.25" value="4.0" oninput="syncLoanRateFromSlider(this.value)">
+              <input type="number" id="num-loan-rate" min="2.5" max="6.5" step="0.25" value="4.0" oninput="syncLoanRateFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="num-need">
+              <span>當下急迫資金需求 ＋ 新生兒首年保費（萬元）</span>
+              <span class="control-hint">2 – 40 萬</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="range-need" min="2" max="40" step="1" value="12" oninput="syncNeedFromSlider(this.value)">
+              <input type="number" id="num-need" min="2" max="40" step="1" value="12" oninput="syncNeedFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="num-buffer">
+              <span>目前家庭「每月可支配餘裕」（元）</span>
+              <span class="control-hint">影響生活安全指標</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="range-buffer" min="5000" max="80000" step="1000" value="15000" oninput="syncBufferFromSlider(this.value)">
+              <input type="number" id="num-buffer" min="5000" max="80000" step="1000" value="15000" oninput="syncBufferFromNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Dynamic SVG Balance Scale + Live Results -->
+        <div style="display:grid; gap:var(--space-md);">
+          <div class="svg-stage" aria-live="polite">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+              <span style="font-family:var(--font-label); font-size:0.85rem; font-weight:700; color:var(--on-surface);">生活品質與保障平衡天平（即時連動）</span>
+              <span class="chip" id="scale-status-chip" data-status="ok">生活與保障平衡</span>
+            </div>
+            <svg viewBox="0 0 500 220" role="img" aria-labelledby="scale-svg-title">
+              <title id="scale-svg-title">生活品質與保障規劃平衡天平</title>
+              <!-- Target Safe Band -->
+              <rect x="30" y="16" width="440" height="28" rx="6" fill="var(--ok-tint)" />
+              <text x="250" y="34" text-anchor="middle" fill="var(--secondary)" font-size="11.5" font-weight="700">理想理財區間：先顧好現下生活現金流，再行配置保障</text>
+
+              <!-- Fulcrum & Pillar -->
+              <line x1="250" y1="95" x2="250" y2="195" stroke="var(--outline)" stroke-width="4" stroke-linecap="round" />
+              <polygon points="222,198 278,198 250,174" fill="var(--primary)" />
+
+              <!-- Tilting Beam Group -->
+              <g id="scale-beam-group" transform="rotate(0 250 95)" style="transition: transform 280ms var(--ease-out);">
+                <line x1="85" y1="95" x2="415" y2="95" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round" />
+                <circle cx="250" cy="95" r="7" fill="var(--primary)" />
+
+                <!-- Left Pan: Living Cashflow -->
+                <line x1="85" y1="95" x2="60" y2="145" stroke="var(--outline)" stroke-width="1.5" />
+                <line x1="85" y1="95" x2="110" y2="145" stroke="var(--outline)" stroke-width="1.5" />
+                <rect x="32" y="145" width="106" height="44" rx="8" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+                <text x="85" y="163" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5" font-weight="700">現下生活防線</text>
+                <text id="svg-pan-left-val" x="85" y="181" text-anchor="middle" fill="var(--secondary)" font-size="13" font-weight="800">餘裕充足</text>
+
+                <!-- Right Pan: Activated Funds -->
+                <line x1="415" y1="95" x2="390" y2="145" stroke="var(--outline)" stroke-width="1.5" />
+                <line x1="415" y1="95" x2="440" y2="145" stroke="var(--outline)" stroke-width="1.5" />
+                <rect x="362" y="145" width="106" height="44" rx="8" fill="var(--background)" stroke="var(--primary)" stroke-width="2" />
+                <text x="415" y="163" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5" font-weight="700">健診活化資源</text>
+                <text id="svg-pan-right-val" x="415" y="181" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="800">可調度 32 萬</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Output Metrics -->
+          <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap:var(--space-md);">
+            <article class="status-card" id="sim-rec-card" data-status="ok">
+              <span class="card-label">模型建議優先方向</span>
+              <div class="card-figure" id="sim-rec-title" style="font-size:1.3rem;">保留舊約＋保單借款</div>
+              <p class="card-caption" id="sim-rec-desc">舊約利率達 3.5%，保留原保單複利並借款支應急用。</p>
+            </article>
+            <article class="status-card">
+              <span class="card-label">借款最高可調度（約八成）</span>
+              <div class="card-figure" id="sim-loan-cap">32.0 萬</div>
+              <p class="card-caption" id="sim-loan-cost">年化淨利差成本約 0.60 萬／年</p>
+            </article>
+            <article class="status-card" data-status="ok">
+              <span class="card-label">解約重組可釋放現金</span>
+              <div class="card-figure" id="sim-surrender-cap">40.0 萬</div>
+              <p class="card-caption" id="sim-surrender-note">扣除急需 12 萬後剩 28.0 萬可再配置</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10-Year Projection Chart with Target Reference Band -->
+      <div class="panel-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--space-sm);">
+          <h3 style="margin:0; font-family:var(--font-headline); font-size:var(--subhead-size);">10 年模擬比較：未健診硬買新約 vs. 保單借款活用 vs. 解約轉配現代方案</h3>
+          <span class="chip">綠色底帶：不影響生活之健康餘裕安全區</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="projectionChart" aria-label="十年累積淨價值與生活安全餘裕比較折線圖"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Persistent Action Checklist & AI Second Opinion Workbench -->
+    <section id="sec-action" class="narrative-section section-band reveal-item">
+      <div class="section-header">
+        <span class="chip" data-status="info">05 · 行動追蹤與 AI 利器</span>
+        <h2 class="section-heading">實戰健診 5 步追蹤清單 ＋ AI 第二意見提示詞產生器</h2>
+        <p class="section-prose">
+          在知識不斷更新的保險領域，<strong>並不見得都是長者或資深者就一定最厲害</strong>。最好的策略是「找不同的專員交叉檢視」，並善用高科技的 <strong>AI 工具</strong>幫自己把條款、利息與各方案選項列得清清楚楚。以下檢核進度將自動保存於您的筆記工作區。
+        </p>
+      </div>
+
+      <div class="split-equal">
+        <!-- Left: Persistent Checklist Tracker -->
+        <div class="panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md);">
+            <div style="display:flex; align-items:center; gap:var(--space-md);">
+              <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+                <circle cx="28" cy="28" r="22" fill="none" stroke="var(--outline-variant)" stroke-width="6" />
+                <circle id="progress-ring-arc" cx="28" cy="28" r="22" fill="none" stroke="var(--tertiary)" stroke-width="6"
+                  stroke-linecap="round" stroke-dasharray="138.23" stroke-dashoffset="138.23" transform="rotate(-90 28 28)" />
+                <text id="progress-ring-pct" x="28" y="32" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="800">0%</text>
+              </svg>
+              <div>
+                <h3 style="margin:0; font-family:var(--font-headline); font-size:var(--subhead-size);">保單健診行動追蹤</h3>
+                <span id="checklist-status-label" style="font-size:0.875rem; color:var(--on-surface-variant);">尚未勾選項目・請從第一步開始盤點</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="diag-list" id="action-checklist">
+            <div class="checklist-item" data-done="false" id="chk-row-0">
+              <button type="button" class="check-btn" aria-pressed="false" aria-label="勾選步驟 1" onclick="toggleChecklist(0)">
+                <i data-lucide="check" style="width:18px;height:18px;" aria-hidden="true"></i>
+              </button>
+              <div>
+                <strong style="display:block;">1. 找出全家所有紙本與電子保單</strong>
+                <span style="font-size:0.875rem; color:var(--on-surface-variant);">特別留意父母從小幫忙投保的舊契約，別遺漏任何一張。</span>
+              </div>
+            </div>
+
+            <div class="checklist-item" data-done="false" id="chk-row-1">
+              <button type="button" class="check-btn" aria-pressed="false" aria-label="勾選步驟 2" onclick="toggleChecklist(1)">
+                <i data-lucide="check" style="width:18px;height:18px;" aria-hidden="true"></i>
+              </button>
+              <div>
+                <strong style="display:block;">2. 查詢「還本型保單」是否已期滿未領</strong>
+                <span style="font-size:0.875rem; color:var(--on-surface-variant);">確認是否有滿期金未入帳，反而自動轉入壽險持續累計利息。</span>
+              </div>
+            </div>
+
+            <div class="checklist-item" data-done="false" id="chk-row-2">
+              <button type="button" class="check-btn" aria-pressed="false" aria-label="勾選步驟 3" onclick="toggleChecklist(2)">
+                <i data-lucide="check" style="width:18px;height:18px;" aria-hidden="true"></i>
+              </button>
+              <div>
+                <strong style="display:block;">3. 比對原保單生息率與現代保障落差</strong>
+                <span style="font-size:0.875rem; color:var(--on-surface-variant);">請專員明確列出「保留做保單借款」與「解約轉做新保單」兩套數字。</span>
+              </div>
+            </div>
+
+            <div class="checklist-item" data-done="false" id="chk-row-3">
+              <button type="button" class="check-btn" aria-pressed="false" aria-label="勾選步驟 4" onclick="toggleChecklist(3)">
+                <i data-lucide="check" style="width:18px;height:18px;" aria-hidden="true"></i>
+              </button>
+              <div>
+                <strong style="display:block;">4. 至少讓兩位以上不同保險員幫忙健診</strong>
+                <span style="font-size:0.875rem; color:var(--on-surface-variant);">不以年資論英雄，透過多方比較找出當下最符合現代的調整辦法。</span>
+              </div>
+            </div>
+
+            <div class="checklist-item" data-done="false" id="chk-row-4">
+              <button type="button" class="check-btn" aria-pressed="false" aria-label="勾選步驟 5" onclick="toggleChecklist(4)">
+                <i data-lucide="check" style="width:18px;height:18px;" aria-hidden="true"></i>
+              </button>
+              <div>
+                <strong style="display:block;">5. 用 AI 輔助試算與條款盲點掃描</strong>
+                <span style="font-size:0.875rem; color:var(--on-surface-variant);">將專員提供的兩份建議書交給 AI 整理利弊，自己做最終理智抉擇。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="exportCheckupSummary()">
+              <i data-lucide="download" style="width:16px;height:16px;" aria-hidden="true"></i>
+              匯出健診與試算摘要 (.csv)
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-btn" onclick="resetTrackerInline(this)">
+              重設進度與試算
+            </button>
+          </div>
+          <div id="tracker-feedback" class="inline-feedback" aria-live="polite"></div>
+        </div>
+
+        <!-- Right: AI Prompt Workbench -->
+        <div class="panel-card">
+          <div class="section-header">
+            <span class="chip">科技賦能・第二意見</span>
+            <h3 style="margin:0; font-family:var(--font-headline); font-size:var(--subhead-size);">AI 保單健診提示詞產生器</h3>
+            <p class="section-prose" style="font-size:0.94rem; color:var(--on-surface-variant);">
+              系統已自動帶入你上方計算機的數值。選擇你的目前處境，即可一鍵複製給 AI 助手進行客觀分析。
+            </p>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="ai-focus-select">選擇你最想請 AI 幫你檢視的重點</label>
+            <select id="ai-focus-select" onchange="updateAiPrompt()">
+              <option value="newborn">我有新生兒要保，但目前工作／現金流卡關</option>
+              <option value="matured">發現父母早年買的還本型保單已期滿轉入壽險計息</option>
+              <option value="compare">我想比較兩位不同保險專員提出的調整方案優劣</option>
+            </select>
+          </div>
+
+          <div class="prompt-box" id="ai-prompt-output"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="copyAiPrompt()">
+              <i data-lucide="copy" style="width:16px;height:16px;" aria-hidden="true"></i>
+              複製 AI 健診提問範本
+            </button>
+          </div>
+          <div id="copy-feedback" class="inline-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <div><strong>觀念來源與編撰說明：</strong>本互動指南依據使用者提供之《保單健診與現代化資產活化》筆記核心觀點編製，完整呈現「生活優先理財原則」、「期滿還本型保單轉入壽險之雙軌處置（保單借款 vs. 解約轉保）」及「多方專員與 AI 第二意見」架構。</div>
+      <div><strong>免責與試算說明：</strong>頁面中圖表與計算機之數值為說明資產配置機制之參數化情境模擬，實際保單價值準備金、解約金、借款利率與新契約核保條件，請依各保險公司正式保單條款與試算書為準。</div>
+    </footer>
+
+  </main>
+</div>
+
+<api-shim></api-shim>
+<script>
+// === Global State ===
+var appState = {
+  diag: [false, false, false],
+  icebergNode: 'a',
+  branch: 'a',
+  dashProfile: 0,
+  preset: 0,
+  reserve: 40,
+  oldRate: 3.5,
+  loanRate: 4.0,
+  need: 12,
+  buffer: 15000,
+  checklist: [false, false, false, false, false],
+  aiFocus: 'newborn'
+};
+
+var patternChartInstance = null;
+var projectionChartInstance = null;
+
+// Read CSS custom properties so JS charts stay 100% bound to :root tokens
+function getCssToken(name) {
+  var val = getComputedStyle(document.documentElement).getPropertyValue(name);
+  return val ? val.trim() : '';
+}
+
+function withAlpha(hex, alpha) {
+  if (!hex || hex.charAt(0) !== '#') return hex;
+  var clean = hex.slice(1);
+  if (clean.length === 3) {
+    clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+  }
+  var r = parseInt(clean.slice(0, 2), 16);
+  var g = parseInt(clean.slice(2, 4), 16);
+  var b = parseInt(clean.slice(4, 6), 16);
+  return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha + ')';
+}
+
+// === Persistence Helpers ===
+async function saveState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (e) {
+      // Safe fallback in standalone preview
+    }
+  }
+}
+
+async function loadState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      var saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        if (Array.isArray(saved.diag) && saved.diag.length === 3) appState.diag = saved.diag;
+        if (saved.icebergNode) appState.icebergNode = saved.icebergNode;
+        if (saved.branch) appState.branch = saved.branch;
+        if (typeof saved.dashProfile === 'number') appState.dashProfile = saved.dashProfile;
+        if (typeof saved.preset === 'number') appState.preset = saved.preset;
+        if (typeof saved.reserve === 'number') appState.reserve = saved.reserve;
+        if (typeof saved.oldRate === 'number') appState.oldRate = saved.oldRate;
+        if (typeof saved.loanRate === 'number') appState.loanRate = saved.loanRate;
+        if (typeof saved.need === 'number') appState.need = saved.need;
+        if (typeof saved.buffer === 'number') appState.buffer = saved.buffer;
+        if (Array.isArray(saved.checklist) && saved.checklist.length === 5) appState.checklist = saved.checklist;
+        if (saved.aiFocus) appState.aiFocus = saved.aiFocus;
+      }
+    } catch (e) {
+      // Ignore load error and use defaults
+    }
+  }
+}
+
+// === Section 1: Self Diagnostic ===
+function toggleDiag(idx) {
+  appState.diag[idx] = !appState.diag[idx];
+  renderDiag();
+  saveState();
+}
+
+function renderDiag() {
+  var list = document.getElementById('myth-diag-list');
+  if (!list) return;
+  var buttons = list.querySelectorAll('.diag-item');
+  var count = 0;
+  for (var i = 0; i < buttons.length; i++) {
+    var active = !!appState.diag[i];
+    if (active) count++;
+    buttons[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+    var badge = buttons[i].querySelector('.diag-badge');
+    if (badge) badge.textContent = active ? '已完成' : '未確認';
+  }
+  var box = document.getElementById('diag-result-box');
+  var scoreEl = document.getElementById('diag-score-text');
+  var advEl = document.getElementById('diag-advice-text');
+  if (!box || !scoreEl || !advEl) return;
+
+  if (count === 0) {
+    box.setAttribute('data-status', 'alert');
+    scoreEl.textContent = `0 / 3 項完成・建議立即啟動健診`;
+    advEl.textContent = `你很可能仍有沉睡中的期滿還本金或低效保單尚未活化，建議直接進行第 2 步解剖檢查。`;
+  } else if (count < 3) {
+    box.setAttribute('data-status', 'warn');
+    scoreEl.textContent = count + ` / 3 項完成・仍有隱藏優化空間`;
+    advEl.textContent = `已完成初步檢視，建議補足剩餘項目，確認「保單借款」與「解約轉保」兩套數據皆已攤開比較。`;
+  } else {
+    box.setAttribute('data-status', 'ok');
+    scoreEl.textContent = `3 / 3 項完成・具備現代化健診思維`;
+    advEl.textContent = `做得很好！你已掌握多方比較與 AI 輔助的核心精神，可用下方計算機進一步驗證具體數字。`;
+  }
+}
+
+// === Section 2: Iceberg Interactive SVG ===
+var icebergData = {
+  a: {
+    chip: `隱藏資產起點`,
+    status: `ok`,
+    heading: `A. 父母輩早年買的「還本型保單」早已期滿`,
+    body: `許多人出社會後根本忘記小時候父母幫忙投保的儲蓄或還本型保單。這些保單往往在很多年前就已經期滿，但因為當初約定或未申請領回，現金並沒有自動撥入你的銀行帳戶，而是靜靜留在保險公司帳上。`,
+    action: `「請幫我調出名下所有已繳費期滿的還本型或儲蓄型保單，確認目前累積的生存金與保單價值準備金有多少。」`
+  },
+  b: {
+    chip: `滾存機制解析`,
+    status: `info`,
+    heading: `B. 未自動提撥，而是轉入壽險繼續累計利息`,
+    body: `沒領出來的還本金並不會憑空消失，許多舊制保單會自動將期滿金轉入壽險或儲存生息帳戶累計利息。對資金吃緊卻不知情的保戶來說，這正是「平白多出一筆原本不知道的錢」。`,
+    action: `「這筆轉入壽險累計的資金，目前每年的實質複利利率是多少？如果不解約，可動用的保單借款額度是多少？」`
+  },
+  c: {
+    chip: `關鍵分水嶺`,
+    status: `warn`,
+    heading: `C. 檢視生息效率是否「符合現代優勢」`,
+    body: `找到這筆錢後，專業健診會把舊約放在現代市場標準下檢視：若舊約利率高、條款優異，千萬別輕易解約；若舊約利息偏低、保障槓桿追不上現代醫療需求，就應列入轉保評估清單。`,
+    action: `「請把『保留原保單＋借款活用』與『解約轉做現代高效率保單』未來 10 年的總成本與保障額度並列給我看。」`
+  },
+  d: {
+    chip: `最終理財成果`,
+    status: `ok`,
+    heading: `D. 同時解決生活急用與新生兒保障`,
+    body: `透過這一個小小的健診動作，不必再為了買新保單而勒緊褲帶過苦日子。釋出或借出的流動性，一方面緩解眼前的生活壓力，另一方面也能替新生兒規劃保障更周全的現代化保單。`,
+    action: `「在維持每月家庭生活品質完全不被壓縮的前提下，將健診釋放出的資金分批配置在最急迫的風險缺口。」`
+  }
+};
+
+function selectIcebergNode(key) {
+  if (!icebergData[key]) return;
+  appState.icebergNode = key;
+  var keys = ['a', 'b', 'c', 'd'];
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    var hs = document.getElementById('hs-' + k);
+    if (hs) hs.setAttribute('data-active', k === key ? 'true' : 'false');
+    var btn = document.getElementById('btn-node-' + k);
+    if (btn) btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+  }
+  var d = icebergData[key];
+  var chip = document.getElementById('iceberg-chip');
+  var h = document.getElementById('iceberg-heading');
+  var b = document.getElementById('iceberg-body');
+  var act = document.getElementById('iceberg-action');
+  if (chip) {
+    chip.textContent = d.chip;
+    chip.setAttribute('data-status', d.status);
+  }
+  if (h) h.textContent = d.heading;
+  if (b) b.textContent = d.body;
+  if (act) act.textContent = d.action;
+  saveState();
+}
+
+// === Section 3A: Decision Tree Branching ===
+var branchData = {
+  a: {
+    title: `方案 A：優質舊約不輕易解約，用「保單借款」兩頭兼顧`,
+    desc: `早年許多高預定利率或條件優異的壽險／還本險，一旦解約就再也買不回來。透過保單借款提取部分準備金，能立刻緩解手頭緊繃、配置新生兒必須的醫療風險，同時讓原保單持續計息與維持保障。`,
+    watchStatus: `warn`,
+    watchText: `須核對「借款年利率」與「原保單生息率」的利差，並規劃還款節奏，避免長期複利滾息侵蝕保單價值。`
+  },
+  b: {
+    title: `方案 B：舊約利息與保障追不上現代，評估「解約轉保」重組`,
+    desc: `如果檢視後發現早年保單的累計利息偏低、保障內容又不符合現代醫療環境，硬留著反而鎖死寶貴資金。專員應詳列解約後拿回的現金，以及轉做現代保單後的保障提升幅度，讓保戶自主決定是否汰弱留強。`,
+    watchStatus: `info`,
+    watchText: `解約前務必確認「新保單已核保通過」且無體況除外或等待期空窗，確保保障無縫銜接。`
+  }
+};
+
+function selectBranch(key) {
+  if (!branchData[key]) return;
+  appState.branch = key;
+  var fa = document.getElementById('flow-a');
+  var fb = document.getElementById('flow-b');
+  var ba = document.getElementById('btn-branch-a');
+  var bb = document.getElementById('btn-branch-b');
+  var pa = document.getElementById('path-branch-a');
+  var pb = document.getElementById('path-branch-b');
+
+  if (fa) fa.setAttribute('data-selected', key === 'a' ? 'true' : 'false');
+  if (fb) fb.setAttribute('data-selected', key === 'b' ? 'true' : 'false');
+  if (ba) ba.setAttribute('aria-pressed', key === 'a' ? 'true' : 'false');
+  if (bb) bb.setAttribute('aria-pressed', key === 'b' ? 'true' : 'false');
+
+  var tertiary = getCssToken('--tertiary');
+  var primary = getCssToken('--primary');
+  var outline = getCssToken('--outline');
+
+  if (pa) {
+    pa.setAttribute('stroke', key === 'a' ? tertiary : outline);
+    pa.setAttribute('stroke-width', key === 'a' ? '3.5' : '2');
+    pa.setAttribute('stroke-dasharray', key === 'a' ? 'none' : '5 4');
+  }
+  if (pb) {
+    pb.setAttribute('stroke', key === 'b' ? primary : outline);
+    pb.setAttribute('stroke-width', key === 'b' ? '3.5' : '2');
+    pb.setAttribute('stroke-dasharray', key === 'b' ? 'none' : '5 4');
+  }
+
+  var d = branchData[key];
+  var t = document.getElementById('branch-title');
+  var desc = document.getElementById('branch-desc');
+  var wc = document.getElementById('branch-watch-card');
+  var wt = document.getElementById('branch-watch-text');
+  if (t) t.textContent = d.title;
+  if (desc) desc.textContent = d.desc;
+  if (wc) wc.setAttribute('data-status', d.watchStatus);
+  if (wt) wt.textContent = d.watchText;
+  saveState();
+}
+
+// === Section 3B: Pattern Dashboard Chart ===
+var dashProfiles = [
+  {
+    note: `情境說明：工作卡關且剛迎來新生兒（筆記原案）。假設名下有早期父母投保已期滿的還本險（價值約 40 萬元），需同時解決生活週轉與每年約 2.5 萬元的新生兒保障預算。（註：以下圖表為依筆記邏輯建構之參數化推估比較。）`,
+    cashflow: [15, 78, 92],
+    coverage: [38, 86, 94],
+    flexibility: [22, 82, 95]
+  },
+  {
+    note: `情境說明：持有早年高預定利率保單（例如 4.5% 以上），保額與生息條件遠優於現行市場商品。此時最怕盲目解約，透過「保單借款」才能同時鎖住高利又解決現金流。（註：參數化推估比較。）`,
+    cashflow: [25, 84, 88],
+    coverage: [55, 95, 74],
+    flexibility: [30, 88, 70]
+  },
+  {
+    note: `情境說明：手邊舊保單利率僅 1% 多且保障過時，長期滾存效益不佳。此時「解約轉保」能把被鎖死的低效資金全部解放，轉換成高槓桿的現代醫療與壽險配置。（註：參數化推估比較。）`,
+    cashflow: [20, 62, 96],
+    coverage: [42, 68, 95],
+    flexibility: [25, 65, 94]
+  }
+];
+
+function selectDashProfile(idx) {
+  appState.dashProfile = idx;
+  for (var i = 0; i < 3; i++) {
+    var b = document.getElementById('dash-p-' + i);
+    if (b) b.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+  }
+  var noteEl = document.getElementById('dash-profile-note');
+  if (noteEl && dashProfiles[idx]) noteEl.textContent = dashProfiles[idx].note;
+  updatePatternChart();
+  saveState();
+}
+
+function updatePatternChart() {
+  var canvas = document.getElementById('patternChart');
+  if (!canvas || typeof Chart === 'undefined') return;
+  var prof = dashProfiles[appState.dashProfile] || dashProfiles[0];
+
+  var c1 = getCssToken('--data-1');
+  var c2 = getCssToken('--data-2');
+  var c3 = getCssToken('--data-3');
+  var textCol = getCssToken('--on-surface');
+  var gridCol = getCssToken('--outline-variant');
+
+  var labels = [
+    `不健診・硬買新約`,
+    `保留優質舊約＋保單借款`,
+    `處分低效舊約・解約轉保`
+  ];
+
+  if (!patternChartInstance) {
+    patternChartInstance = new Chart(canvas.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: `生活現金流餘裕指數 (0–100)`,
+            data: prof.cashflow,
+            backgroundColor: c1,
+            borderRadius: 4
+          },
+          {
+            label: `家庭與新生兒保障完備度 (0–100)`,
+            data: prof.coverage,
+            backgroundColor: c2,
+            borderRadius: 4
+          },
+          {
+            label: `資金調度彈性指標 (0–100)`,
+            data: prof.flexibility,
+            backgroundColor: c3,
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: { color: textCol, font: { weight: '700' } }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: textCol, font: { weight: '700' } }
+          },
+          y: {
+            min: 0,
+            max: 100,
+            grid: { color: gridCol },
+            ticks: { color: textCol }
+          }
+        }
+      }
+    });
+  } else {
+    patternChartInstance.data.datasets[0].data = prof.cashflow;
+    patternChartInstance.data.datasets[1].data = prof.coverage;
+    patternChartInstance.data.datasets[2].data = prof.flexibility;
+    patternChartInstance.update();
+  }
+}
+
+// === Section 4: Simulator Sync & Calculations ===
+var presets = [
+  { reserve: 40, oldRate: 3.5, loanRate: 4.0, need: 12, buffer: 15000 },
+  { reserve: 75, oldRate: 4.75, loanRate: 4.0, need: 15, buffer: 22000 },
+  { reserve: 50, oldRate: 1.5, loanRate: 4.5, need: 10, buffer: 12000 }
+];
+
+function applyPreset(idx) {
+  var p = presets[idx];
+  if (!p) return;
+  appState.preset = idx;
+  appState.reserve = p.reserve;
+  appState.oldRate = p.oldRate;
+  appState.loanRate = p.loanRate;
+  appState.need = p.need;
+  appState.buffer = p.buffer;
+
+  for (var i = 0; i < 3; i++) {
+    var b = document.getElementById('preset-' + i);
+    if (b) b.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+  }
+  syncInputsFromState();
+  updateSimulator();
+  saveState();
+}
+
+function clearPresetHighlight() {
+  appState.preset = -1;
+  for (var i = 0; i < 3; i++) {
+    var b = document.getElementById('preset-' + i);
+    if (b) b.setAttribute('aria-pressed', 'false');
+  }
+}
+
+function syncInputsFromState() {
+  var pairs = [
+    ['range-reserve', 'num-reserve', appState.reserve],
+    ['range-old-rate', 'num-old-rate', appState.oldRate],
+    ['range-loan-rate', 'num-loan-rate', appState.loanRate],
+    ['range-need', 'num-need', appState.need],
+    ['range-buffer', 'num-buffer', appState.buffer]
+  ];
+  for (var i = 0; i < pairs.length; i++) {
+    var r = document.getElementById(pairs[i][0]);
+    var n = document.getElementById(pairs[i][1]);
+    if (r) r.value = pairs[i][2];
+    if (n) n.value = pairs[i][2];
+  }
+}
+
+// Dedicated dual-input handlers (prevent slider snap-back)
+function syncReserveFromSlider(val) {
+  var num = document.getElementById('num-reserve');
+  if (num) num.value = val;
+  appState.reserve = parseFloat(val) || 40;
+  clearPresetHighlight();
+  updateSimulator();
+  saveState();
+}
+function syncReserveFromNumber(val) {
+  var v = Math.min(150, Math.max(10, parseFloat(val) || 10));
+  var rng = document.getElementById('range-reserve');
+  if (rng) rng.value = v;
+  appState.reserve = v;
+  clearPresetHighlight();
+  updateSimulator();
+  saveState();
+}
+
+function syncOldRateFromSlider(val) {
+  var num = document.getElementById('num-old-rate');
+  if (num) num.value = val;
+  appState.oldRate = parseFloat(val) || 3.5;
+  clearPresetHighlight();
+  updateSimulator();
+  saveState();
+}
+function syncOldRateFromNumber(val) {
+  var v = Math.min(6.0, Math.max(1.0, parseFloat(val) || 1.0));
+  var rng = document.getElementById('range-old-rate');
+  if (rng) rng.value = v;
+  appState.oldRate = v;
+  clearPresetHighlight();
+  updateSimulator();
+  saveState();
+}
+
+function syncLoanRateFromSlider(val) {
+  var num = document.getElementById('num-loan-rate');
+  if (num) num.value = val;
+  appState.loanRate = parseFloat(val) || 4.0;
+  clearPresetHighlight();
+  updateSimulator();
+  saveState();
+}
+function syncLoanRateFromNumber(val) {
+  var v = Math.min(6.5, Math.max(2.5, parseFloat(val) || 2.5));
+  var rng = document.getElementById('range-loan-rate');
+  if (rng) rng.value = v;
+  appState.loanRate = v;
+  clearPresetHighlight();
+  updateSimulator();
+  saveState();
+}
+
+function syncNeedFromSlider(val) {
+  var num = document.getElementById('num-need');
+  if (num) num.value = val;
+  appState.need = parseFloat(val) || 12;
+  clearPresetHighlight();
+  updateSimulator();
+  saveState();
+}
+function syncNeedFromNumber(val) {
+  var v = Math.min(40, Math.max(2, parseFloat(val) || 2));
+  var rng = document.getElementById('range-need');
+  if (rng) rng.value = v;
+  appState.need = v;
+  clearPresetHighlight();
+  updateSimulator();
+  saveState();
+}
+
+function syncBufferFromSlider(val) {
+  var num = document.getElementById('num-buffer');
+  if (num) num.value = val;
+  appState.buffer = parseFloat(val) || 15000;
+  clearPresetHighlight();
+  updateSimulator();
+  saveState();
+}
+function syncBufferFromNumber(val) {
+  var v = Math.min(80000, Math.max(5000, parseFloat(val) || 5000));
+  var rng = document.getElementById('range-buffer');
+  if (rng) rng.value = v;
+  appState.buffer = v;
+  clearPresetHighlight();
+  updateSimulator();
+  saveState();
+}
+
+function updateSimulator() {
+  var R = appState.reserve;
+  var rOld = appState.oldRate / 100;
+  var rLoan = appState.loanRate / 100;
+  var need = appState.need;
+  var monthlyBuf = appState.buffer;
+
+  // Max policy loan roughly 80% of reserve
+  var loanCap = R * 0.8;
+  var borrowAmt = Math.min(need, loanCap);
+  // Effective interest spread cost vs keeping full policy earning rOld
+  var annualLoanInterest = borrowAmt * rLoan;
+  var annualPolicyYield = R * rOld;
+  var netCarry = annualPolicyYield - annualLoanInterest;
+
+  // Recommendation logic grounded in source note:
+  // If old policy rate >= 3.0% AND loan rate - oldRate <= 1.25% AND loanCap covers need -> Loan is strong.
+  // If oldRate <= 2.25% -> Surrender & reallocate to modern coverage is usually stronger.
+  var recTitleEl = document.getElementById('sim-rec-title');
+  var recDescEl = document.getElementById('sim-rec-desc');
+  var recCardEl = document.getElementById('sim-rec-card');
+  var loanCapEl = document.getElementById('sim-loan-cap');
+  var loanCostEl = document.getElementById('sim-loan-cost');
+  var surCapEl = document.getElementById('sim-surrender-cap');
+  var surNoteEl = document.getElementById('sim-surrender-note');
+
+  if (loanCapEl) loanCapEl.textContent = loanCap.toFixed(1) + ` 萬`;
+  if (loanCostEl) {
+    if (netCarry >= 0) {
+      loanCostEl.textContent = `全額生息扣借款息後，年淨增益 +` + netCarry.toFixed(2) + ` 萬`;
+    } else {
+      loanCostEl.textContent = `借款利息高於整單生息，淨成本 ` + Math.abs(netCarry).toFixed(2) + ` 萬／年`;
+    }
+  }
+  if (surCapEl) surCapEl.textContent = R.toFixed(1) + ` 萬`;
+  var leftover = R - need;
+  if (surNoteEl) {
+    surNoteEl.textContent = leftover >= 0
+      ? `扣除急需 ` + need.toFixed(0) + ` 萬後，尚餘 ` + leftover.toFixed(1) + ` 萬可彈性配置`
+      : `急需金額超出舊約現值，須合併其他預算調整`;
+  }
+
+  if (recTitleEl && recDescEl && recCardEl) {
+    if (appState.oldRate >= 3.0 && loanCap >= need) {
+      recCardEl.setAttribute('data-status', 'ok');
+      recTitleEl.textContent = `建議優先評估：保單借款`;
+      recDescEl.textContent = `舊約具備 ` + appState.oldRate.toFixed(2) + `% 優質生息基礎，借出 ` + borrowAmt.toFixed(0) + ` 萬即可解燃眉之急，原保單繼續複利與維持壽險保額。`;
+    } else if (appState.oldRate < 2.25) {
+      recCardEl.setAttribute('data-status', 'info');
+      recTitleEl.textContent = `建議評估：解約轉配現代保單`;
+      recDescEl.textContent = `舊約利率僅 ` + appState.oldRate.toFixed(2) + `%，長期效率偏低；釋出 ` + R.toFixed(0) + ` 萬現金先解決眼前缺口，餘額可轉配高槓桿現代醫療與新生兒保障。`;
+    } else {
+      recCardEl.setAttribute('data-status', 'warn');
+      recTitleEl.textContent = `雙軌並陳・請專員詳列數字`;
+      recDescEl.textContent = `介於兩者之間（舊約 ` + appState.oldRate.toFixed(2) + `% vs 借息 ` + appState.loanRate.toFixed(2) + `%），請保險員分別列出借款試算表與現代新保單保障明細再決定。`;
+    }
+  }
+
+  // Update SVG Balance Scale tilt based on living safety ratio
+  // Hard-buying `need` from monthly buffer alone takes (need * 10000 / 12) per month.
+  var monthlyNeedStrain = (need * 10000) / 12;
+  var strainRatio = monthlyNeedStrain / monthlyBuf;
+  var beamEl = document.getElementById('scale-beam-group');
+  var chipEl = document.getElementById('scale-status-chip');
+  var leftPanEl = document.getElementById('svg-pan-left-val');
+  var rightPanEl = document.getElementById('svg-pan-right-val');
+
+  // With policy checkup activation, strain is relieved if loanCap or R >= need
+  var activatedRelief = Math.max(loanCap, R) >= need;
+  var angle = 0;
+  if (!activatedRelief) {
+    angle = -9;
+  } else if (strainRatio > 0.7) {
+    angle = 4; // Activated policy carries the load so living buffer stays protected
+  } else {
+    angle = 0;
+  }
+
+  if (beamEl) beamEl.setAttribute('transform', 'rotate(' + angle + ' 250 95)');
+  if (rightPanEl) rightPanEl.textContent = `可調度 ` + loanCap.toFixed(0) + `–` + R.toFixed(0) + ` 萬`;
+  if (leftPanEl && chipEl) {
+    if (strainRatio > 0.85 && !activatedRelief) {
+      leftPanEl.textContent = `壓力過載`;
+      chipEl.textContent = `警報：切勿硬買新約`;
+      chipEl.setAttribute('data-status', 'alert');
+    } else if (strainRatio > 0.65) {
+      leftPanEl.textContent = `靠健診穩住`;
+      chipEl.textContent = `已透過活化保單保護生活費`;
+      chipEl.setAttribute('data-status', 'ok');
+    } else {
+      leftPanEl.textContent = `餘裕充足`;
+      chipEl.textContent = `生活與保障平衡`;
+      chipEl.setAttribute('data-status', 'ok');
+    }
+  }
+
+  updateProjectionChart(R, rOld, rLoan, need, monthlyBuf);
+  updateAiPrompt();
+}
+
+function updateProjectionChart(R, rOld, rLoan, need, monthlyBuf) {
+  var canvas = document.getElementById('projectionChart');
+  if (!canvas || typeof Chart === 'undefined') return;
+
+  var years = [];
+  var noCheckup = [];
+  var loanStrategy = [];
+  var surrenderStrategy = [];
+  var safeLow = [];
+  var safeHigh = [];
+
+  var annualBuf = (monthlyBuf * 12) / 10000; // in 萬元
+  var modernReturn = 0.032; // illustrative modern balanced allocation / coverage value retention
+
+  for (var y = 0; y <= 10; y++) {
+    years.push(`第 ` + y + ` 年`);
+    // Strategy 0: No checkup — pays `need` out of pocket in year 1 + ongoing drag, old policy sits untouched
+    var p0 = R * Math.pow(1 + rOld, y) - need - (y * 0.4);
+    noCheckup.push(Number(p0.toFixed(1)));
+
+    // Strategy A: Policy Loan — keep R compounding at rOld, borrow min(need, 0.8*R), repay slowly over 5 yrs
+    var borrow = Math.min(need, R * 0.8);
+    var remainingLoan = Math.max(0, borrow * (1 - y / 6));
+    var cumInterest = borrow * rLoan * Math.min(y, 6) * 0.55;
+    var pA = R * Math.pow(1 + rOld, y) - remainingLoan - cumInterest;
+    loanStrategy.push(Number(pA.toFixed(1)));
+
+    // Strategy B: Surrender & Reallocate — pay `need` immediately, invest/allocate leftover at modernReturn + coverage efficiency bonus
+    var leftover = Math.max(0, R - need);
+    var pB = leftover * Math.pow(1 + modernReturn, y) + (y * 0.65);
+    surrenderStrategy.push(Number(pB.toFixed(1)));
+
+    // Target healthy living safety band (baseline reserve + healthy annual buffer accumulation)
+    safeLow.push(Number((R * 0.85 + y * (annualBuf * 0.12)).toFixed(1)));
+    safeHigh.push(Number((R * 1.15 + y * (annualBuf * 0.25)).toFixed(1)));
+  }
+
+  var c1 = getCssToken('--data-1');
+  var c2 = getCssToken('--data-2');
+  var cErr = getCssToken('--error');
+  var cCtx = getCssToken('--data-context');
+  var cOk = getCssToken('--tertiary');
+  var textCol = getCssToken('--on-surface');
+  var gridCol = getCssToken('--outline-variant');
+
+  if (!projectionChartInstance) {
+    projectionChartInstance = new Chart(canvas.getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [
+          {
+            label: `健康餘裕安全下限`,
+            data: safeLow,
+            borderColor: 'transparent',
+            backgroundColor: 'transparent',
+            pointRadius: 0,
+            fill: false
+          },
+          {
+            label: `健康生活安全區間（目標參考帶）`,
+            data: safeHigh,
+            borderColor: 'transparent',
+            backgroundColor: withAlpha(cOk, 0.12),
+            pointRadius: 0,
+            fill: '-1'
+          },
+          {
+            label: `方案 A：保留舊約＋保單借款淨資產（萬元）`,
+            data: loanStrategy,
+            borderColor: c2,
+            backgroundColor: c2,
+            borderWidth: 2.5,
+            tension: 0.25,
+            pointRadius: 3
+          },
+          {
+            label: `方案 B：解約重組現代方案淨資產（萬元）`,
+            data: surrenderStrategy,
+            borderColor: c1,
+            backgroundColor: c1,
+            borderWidth: 2.5,
+            tension: 0.25,
+            pointRadius: 3
+          },
+          {
+            label: `不健診硬買新約（壓縮生活餘裕）`,
+            data: noCheckup,
+            borderColor: cErr,
+            backgroundColor: cErr,
+            borderWidth: 2,
+            borderDash: [5, 4],
+            tension: 0.25,
+            pointRadius: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              color: textCol,
+              filter: function(item) {
+                return item.text !== '健康餘裕安全下限';
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: textCol }
+          },
+          y: {
+            grid: { color: gridCol },
+            ticks: {
+              color: textCol,
+              callback: function(v) { return v + ' 萬'; }
+            }
+          }
+        }
+      }
+    });
+  } else {
+    projectionChartInstance.data.datasets[0].data = safeLow;
+    projectionChartInstance.data.datasets[1].data = safeHigh;
+    projectionChartInstance.data.datasets[2].data = loanStrategy;
+    projectionChartInstance.data.datasets[3].data = surrenderStrategy;
+    projectionChartInstance.data.datasets[4].data = noCheckup;
+    projectionChartInstance.update();
+  }
+}
+
+// === Section 5: Persistent Checklist & AI Prompt Workbench ===
+function toggleChecklist(idx) {
+  appState.checklist[idx] = !appState.checklist[idx];
+  renderChecklist();
+  saveState();
+}
+
+function renderChecklist() {
+  var doneCount = 0;
+  for (var i = 0; i < 5; i++) {
+    var done = !!appState.checklist[i];
+    if (done) doneCount++;
+    var row = document.getElementById('chk-row-' + i);
+    if (row) {
+      row.setAttribute('data-done', done ? 'true' : 'false');
+      var btn = row.querySelector('.check-btn');
+      if (btn) btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+    }
+  }
+  var pct = Math.round((doneCount / 5) * 100);
+  var circumference = 138.23;
+  var offset = circumference - (pct / 100) * circumference;
+
+  var arc = document.getElementById('progress-ring-arc');
+  var pctText = document.getElementById('progress-ring-pct');
+  var labelEl = document.getElementById('checklist-status-label');
+  if (arc) arc.setAttribute('stroke-dashoffset', offset.toFixed(2));
+  if (pctText) pctText.textContent = pct + '%';
+  if (labelEl) {
+    if (doneCount === 0) {
+      labelEl.textContent = `尚未勾選項目・請從第一步開始盤點`;
+    } else if (doneCount < 5) {
+      labelEl.textContent = `已完成 ` + doneCount + ` / 5 項健診準備動作`;
+    } else {
+      labelEl.textContent = `5 / 5 全部完成・你已做好與多位專員及 AI 對話的萬全準備！`;
+    }
+  }
+}
+
+function resetTrackerInline(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `再次點擊確認重設`;
+    var fb = document.getElementById('tracker-feedback');
+    if (fb) fb.textContent = `請再點擊一次「再次點擊確認重設」以清除進度與試算數值。`;
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = `重設進度與試算`;
+  appState.checklist = [false, false, false, false, false];
+  appState.diag = [false, false, false];
+  applyPreset(0);
+  renderChecklist();
+  renderDiag();
+  saveState();
+  var fb2 = document.getElementById('tracker-feedback');
+  if (fb2) fb2.textContent = `已重設健診清單並恢復預設試算情境。`;
+}
+
+function exportCheckupSummary() {
+  var rows = [
+    `項目,數值或狀態`,
+    `舊保單累積價值(萬元),` + appState.reserve,
+    `舊保單年利率(%),` + appState.oldRate,
+    `保單借款利率(%),` + appState.loanRate,
+    `當下急迫與新生兒預算需求(萬元),` + appState.need,
+    `每月可支配生活餘裕(元),` + appState.buffer,
+    `健診行動清單完成數,` + appState.checklist.filter(Boolean).length + ` / 5`
+  ];
+  var csv = '\uFEFF' + rows.join('\n');
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({
+      content: csv,
+      contentType: 'text/csv',
+      encoding: 'UTF-8',
+      filename: 'policy_checkup_summary.csv'
+    });
+    var fb = document.getElementById('tracker-feedback');
+    if (fb) fb.textContent = `已匯出健診與試算摘要檔 policy_checkup_summary.csv。`;
+  } else {
+    var fb2 = document.getElementById('tracker-feedback');
+    if (fb2) fb2.textContent = `摘要已準備完成（目前環境未掛載下載介面）。`;
+  }
+}
+
+function updateAiPrompt() {
+  var sel = document.getElementById('ai-focus-select');
+  var out = document.getElementById('ai-prompt-output');
+  if (!sel || !out) return;
+  appState.aiFocus = sel.value;
+
+  var scenarioLine = '';
+  if (sel.value === 'newborn') {
+    scenarioLine = `我目前剛迎接新生兒且工作現金流吃緊（每月可支配餘裕約 ${appState.buffer.toLocaleString()} 元），急需解決眼前的資金週轉與新生兒基礎保障（總需求約 ${appState.need} 萬元）。`;
+  } else if (sel.value === 'matured') {
+    scenarioLine = `我翻出父母早年幫我投保的「還本型保單」，發現多年前就已期滿且未自動匯入銀行帳戶，而是自動轉入壽險繼續累計利息（現值約 ${appState.reserve} 萬元，預定或累積年息約 ${appState.oldRate}%）。`;
+  } else {
+    scenarioLine = `我已經請兩位不同背景的保險專員幫我做保單健診，但給了不同建議，我想用客觀角度交叉比對。`;
+  }
+
+  var promptText = `你是一位秉持「以不影響現下生活品質為前提」的獨立財務與保險分析顧問。請幫我分析以下處境：\n\n` +
+    `1. 我的現況：${scenarioLine}\n` +
+    `2. 既有保單條件：解約金／保價金約 ${appState.reserve} 萬元、轉存壽險利息約 ${appState.oldRate}%、若採用保單借款年利率約 ${appState.loanRate}%。\n\n` +
+    `請幫我用表格清楚列出以下兩個方向的優缺點、10 年淨現金流比較與風險提醒，讓我自己做決定：\n` +
+    `・方向 A：保留原保單，用「保單借款」支應眼前急需與新生兒保障，讓原保單繼續計息。\n` +
+    `・方向 B：將舊型保單「解約轉保」，釋放資金並重新配置現代化高槓桿保單。\n` +
+    `最後請列出我接下來去問第二位保險專員時，最該確認的 5 個關鍵問題。`;
+
+  out.textContent = promptText;
+  saveState();
+}
+
+function copyAiPrompt() {
+  var out = document.getElementById('ai-prompt-output');
+  var fb = document.getElementById('copy-feedback');
+  if (!out) return;
+  var text = out.textContent || '';
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(text).then(function() {
+      if (fb) fb.textContent = `已複製 AI 健診提示詞，可直接貼上使用。`;
+    }).catch(function() {
+      if (fb) fb.textContent = `請手動選取上方文字框內容複製。`;
+    });
+  } else {
+    if (fb) fb.textContent = `請手動選取上方文字框內容複製。`;
+  }
+}
+
+// === Scroll Reveal & Active Nav Highlight ===
+function initObservers() {
+  if ('IntersectionObserver' in window) {
+    var revealObs = new IntersectionObserver(function(entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          entries[i].target.classList.add('is-visible');
+          revealObs.unobserve(entries[i].target);
+        }
+      }
+    }, { threshold: 0.08 });
+
+    var items = document.querySelectorAll('.reveal-item');
+    for (var j = 0; j < items.length; j++) {
+      revealObs.observe(items[j]);
+    }
+  } else {
+    var all = document.querySelectorAll('.reveal-item');
+    for (var k = 0; k < all.length; k++) all[k].classList.add('is-visible');
+  }
+
+  var navLinks = document.querySelectorAll('.chapter-nav .nav-link');
+  for (var n = 0; n < navLinks.length; n++) {
+    navLinks[n].addEventListener('click', function(ev) {
+      for (var m = 0; m < navLinks.length; m++) {
+        navLinks[m].setAttribute('aria-current', 'false');
+      }
+      ev.currentTarget.setAttribute('aria-current', 'true');
+    });
+  }
+}
+
+// === Initialization ===
+document.addEventListener('DOMContentLoaded', async function() {
+  await loadState();
+
+  if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+    lucide.createIcons();
+  }
+
+  // Restore UI from state
+  renderDiag();
+  selectIcebergNode(appState.icebergNode);
+  selectBranch(appState.branch);
+  selectDashProfile(appState.dashProfile);
+
+  for (var i = 0; i < 3; i++) {
+    var pb = document.getElementById('preset-' + i);
+    if (pb) pb.setAttribute('aria-pressed', i === appState.preset ? 'true' : 'false');
+  }
+  syncInputsFromState();
+
+  var aiSel = document.getElementById('ai-focus-select');
+  if (aiSel) aiSel.value = appState.aiFocus;
+
+  updateSimulator();
+  renderChecklist();
+  initObservers();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+});
+</script>
+</body>
+</html>

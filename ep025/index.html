@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<title>對抗通膨最優解其實就是負債？｜互動式財務圖解與情境試算指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing style tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* Non-Latin typography priority with Briefing fonts */
+  --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+  --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: 0;
+  --label-tracking: 0.04em;
+
+  /* 3. Shared foundation tokens */
+  --positive: #2b6e52;
+  --positive-tint: #eaf3ef;
+  --warning: #785008;
+  --warning-tint: #f8efd9;
+  --error-tint: #fbeceb;
+  --secondary-tint: #e9f1f4;
+  --focus: #1f4e5f;
+
+  /* Narrative type scale */
+  --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+  --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+  --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl);
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  max-width: 1160px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Briefing Defining Treatments */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+.dossier-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--label-size);
+  letter-spacing: 0;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 500;
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  line-height: 1.18;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-md) 0;
+  letter-spacing: var(--heading-tracking);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-sm) 0;
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.5;
+  color: var(--secondary);
+  margin: 0 0 var(--space-lg) 0;
+  max-width: 65ch;
+}
+.prose {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--on-surface);
+}
+.prose-muted {
+  color: var(--on-surface-variant);
+  font-size: 0.9375rem;
+}
+
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: var(--surface-container);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+}
+
+/* Crisp white bordered figure cards */
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.figure-card-compact {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+.figure-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+.figure-value {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.2;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--on-surface);
+}
+.figure-sub {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+}
+.mono-num {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quick Nav Jump Strip */
+.anchor-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+.anchor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  min-height: 44px;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.anchor-link:hover {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--secondary);
+}
+.btn-secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border-color: var(--outline-variant);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+.btn-accent {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--outline);
+}
+.btn-accent:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+.btn-danger-outline {
+  background: var(--surface-container-low);
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn-danger-outline:hover:not(:disabled) {
+  background: var(--error-tint);
+}
+.btn-sm {
+  min-height: 38px;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 0.84rem;
+}
+
+/* Pill / Chip Tabs */
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.pill-btn:hover {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.pill-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+/* Semantic badges */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  font-size: var(--label-size);
+  font-weight: 600;
+}
+.tag-gold { background: var(--warning-tint); color: var(--tertiary); }
+.tag-good { background: var(--positive-tint); color: var(--positive); }
+.tag-bad { background: var(--error-tint); color: var(--error); }
+.tag-slate { background: var(--secondary-tint); color: var(--secondary); }
+
+/* Grids */
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.split-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+.split-asymmetric {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.kpi-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+/* Aside / Methodology box */
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-lg);
+  border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+}
+
+/* Inputs & Sliders */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.field-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.field-unit {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.dual-input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  gap: var(--space-md);
+  align-items: center;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--secondary);
+  min-height: 44px;
+  cursor: pointer;
+}
+.text-input, .num-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.num-input {
+  font-family: var(--font-label);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.text-input:focus, .num-input:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 2px var(--secondary-tint);
+  outline: none;
+}
+
+/* Interactive SVG containers */
+.svg-stage {
+  width: 100%;
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  overflow: hidden;
+}
+.svg-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.svg-interactive-node {
+  cursor: pointer;
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.svg-interactive-node:hover {
+  opacity: 0.88;
+}
+
+/* Heatmap / Matrix */
+.matrix-wrap {
+  overflow-x: auto;
+}
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+}
+.matrix-table th, .matrix-table td {
+  padding: var(--space-sm) var(--space-xs);
+  text-align: center;
+  border: 1px solid var(--outline-variant);
+}
+.matrix-table th {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 600;
+}
+.matrix-cell-btn {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.matrix-cell-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.matrix-cell-btn.selected {
+  box-shadow: 0 0 0 2.5px var(--primary);
+}
+.cell-strong-pos { background: var(--positive); color: var(--on-primary); }
+.cell-pos { background: var(--positive-tint); color: var(--positive); }
+.cell-neutral { background: var(--warning-tint); color: var(--tertiary); }
+.cell-neg { background: var(--error-tint); color: var(--error); }
+
+/* Debt Archetype Cards */
+.archetype-card {
+  text-align: left;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.archetype-card:hover {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+.archetype-card.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
+  background: var(--surface-container-low);
+}
+
+/* Charts */
+.chart-box {
+  position: relative;
+  min-height: 340px;
+  width: 100%;
+}
+.chart-box-sm {
+  position: relative;
+  min-height: 270px;
+  width: 100%;
+}
+
+/* Editorial Tables */
+.data-table-wrap {
+  overflow-x: auto;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.data-table thead th {
+  text-align: left;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  border-bottom: var(--section-rule);
+  padding: var(--space-sm) var(--space-sm);
+  white-space: nowrap;
+}
+.data-table tbody td {
+  padding: var(--space-sm) var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: middle;
+}
+.data-table tbody tr:hover {
+  background: var(--surface-container);
+}
+.num-col {
+  text-align: right !important;
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Collapsible Methodology */
+details.method-details {
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded-lg);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+}
+details.method-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--secondary);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+details.method-details summary::-webkit-details-marker { display: none; }
+
+/* Inline Status Message */
+.status-msg {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  display: none;
+}
+.status-msg.visible { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.status-msg.success { background: var(--positive-tint); color: var(--positive); }
+.status-msg.warn { background: var(--warning-tint); color: var(--tertiary); }
+
+/* Container Query Example */
+.calc-wrapper { container-type: inline-size; }
+.calc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+@container (max-width: 780px) {
+  .calc-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 860px) {
+  .hero-layout, .split-2, .split-asymmetric {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md) var(--space-md) var(--space-2xl);
+    gap: var(--space-xl);
+  }
+  .figure-card { padding: var(--space-md); }
+  .dual-input-row {
+    grid-template-columns: minmax(0, 1fr) 88px;
+    gap: var(--space-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="page-grid">
+
+  <!-- HERO & SECTION 00: OPENING THESIS + INTERACTIVE PURCHASING POWER SCALE -->
+  <header class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">深度財務圖解</span>
+        <span class="dossier-meta">通膨與債務策略簡報 · 2026 年 12 月</span>
+      </div>
+      <span class="dossier-meta">核心指標：2% 借貸 · 3% 通膨 · 6–8% 收益</span>
+    </div>
+
+    <div class="hero-layout">
+      <div>
+        <h1 class="title">對抗通膨的最優解，為何反而是「負債」？</h1>
+        <p class="standfirst">在高通膨時代，最大的風險從來不是借錢，而是什麼都不做——讓現金每天都在被時間偷走購買力。</p>
+        <p class="prose">
+          許多人一聽到「負債」便感到壓力與恐懼，把債務視為人生不安的來源。然而，在貨幣持續貶值的環境下，死守現金看似安全，實則正在不知不覺中被通膨「默默收割」。幾年前的 <strong>100 萬元</strong>，如今實際購買力可能只剩 <strong>80 萬元</strong>；反過來看，那筆 <strong>100 萬元的房貸或低利融資</strong>，因為通膨的稀釋，你實際要償還的「真實價值」也同步變輕了。
+        </p>
+
+        <nav class="anchor-nav" aria-label="章節快速導覽" style="margin-top: var(--space-lg);">
+          <a class="anchor-link" href="#sec-mechanism"><span class="mono-num">01</span> 利差雙引擎圖解</a>
+          <a class="anchor-link" href="#sec-explorer"><span class="mono-num">02</span> 統計與模式儀表板</a>
+          <a class="anchor-link" href="#sec-debt-types"><span class="mono-num">03</span> 良性負債 vs 惡性壞債</a>
+          <a class="anchor-link" href="#sec-calculator"><span class="mono-num">04</span> 情境計算機與追蹤</a>
+        </nav>
+      </div>
+
+      <!-- Interactive SVG Purchasing Power Scale -->
+      <section class="figure-card" aria-labelledby="hero-scale-title">
+        <div class="figure-label">
+          <span id="hero-scale-title">互動圖解 00｜100 萬現金 vs. 100 萬低利負債的購買力天平</span>
+          <span class="tag tag-gold">拖曳檢視侵蝕效應</span>
+        </div>
+
+        <div class="svg-stage" style="margin-top: var(--space-sm);">
+          <svg id="hero-scale-svg" viewBox="0 0 640 330" role="img" aria-label="100 萬現金與負債購買力對比天平圖解">
+            <!-- Background grid lines -->
+            <line x1="24" y1="275" x2="616" y2="275" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="24" y1="160" x2="616" y2="160" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"/>
+
+            <!-- Central Fulcrum -->
+            <polygon points="320,255 294,295 346,295" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+            <rect x="275" y="295" width="90" height="8" rx="2" fill="var(--primary)"/>
+            <circle cx="320" cy="255" r="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+
+            <!-- Tilting Beam Group -->
+            <g id="scale-beam-group" transform="rotate(-7 320 255)">
+              <!-- Beam Bar -->
+              <rect x="85" y="248" width="470" height="7" rx="3" fill="var(--primary)"/>
+
+              <!-- LEFT SIDE: CASH HELD IDLE -->
+              <g id="scale-left-pan">
+                <line x1="150" y1="248" x2="150" y2="195" stroke="var(--outline)" stroke-width="1.5"/>
+                <rect x="75" y="190" width="150" height="8" rx="2" fill="var(--data-4)"/>
+                <!-- Original 100W dashed ghost outline -->
+                <rect x="92" y="70" width="116" height="118" rx="4" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <!-- Actual remaining purchasing power fill -->
+                <rect id="cash-bar-fill" x="92" y="94" width="116" height="94" rx="4" fill="var(--error-tint)" stroke="var(--data-4)" stroke-width="1.5"/>
+                <!-- Eroded top slice -->
+                <rect id="cash-eroded-slice" x="92" y="70" width="116" height="24" rx="3" fill="var(--surface-container)" opacity="0.85"/>
+                <text x="150" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">死守現金 100 萬</text>
+                <text id="svg-cash-real-label" x="150" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="var(--error)">80.0 萬</text>
+                <text id="svg-cash-loss-label" x="150" y="168" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface-variant)">購買力流失 -20%</text>
+              </g>
+
+              <!-- RIGHT SIDE: DEBT + YIELD ASSET -->
+              <g id="scale-right-pan">
+                <line x1="490" y1="248" x2="490" y2="195" stroke="var(--outline)" stroke-width="1.5"/>
+                <rect x="415" y="190" width="150" height="8" rx="2" fill="var(--data-1)"/>
+                <!-- Debt Real Burden (shrinking) -->
+                <rect id="debt-burden-bar" x="422" y="94" width="60" height="94" rx="4" fill="var(--warning-tint)" stroke="var(--data-2)" stroke-width="1.5"/>
+                <text x="452" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--tertiary)">實質債務</text>
+                <text id="svg-debt-real-label" x="452" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="var(--tertiary)">80.0 萬</text>
+
+                <!-- Invested Asset Real Value (growing) -->
+                <rect id="asset-value-bar" x="492" y="54" width="64" height="134" rx="4" fill="var(--positive-tint)" stroke="var(--data-3)" stroke-width="1.5"/>
+                <text x="524" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--positive)">收益資產</text>
+                <text id="svg-asset-real-label" x="524" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="var(--positive)">113.8 萬</text>
+
+                <text x="490" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">借 100 萬轉入 7% 資產</text>
+              </g>
+            </g>
+
+            <!-- Bottom Status Callout inside SVG -->
+            <text id="svg-scale-verdict" x="320" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">
+              累積通膨 20% 時：持有者購買力相差 +53.8 萬實質價值
+            </text>
+          </svg>
+        </div>
+
+        <div class="field" style="margin-top: var(--space-md);">
+          <div class="field-header">
+            <label class="field-label" for="hero-erosion-slider">模擬累積通膨侵蝕幅度（累積物價漲幅）</label>
+            <span class="field-unit" id="hero-erosion-readout">累積侵蝕 20%（對應來源：100萬 → 80萬）</span>
+          </div>
+          <div class="dual-input-row">
+            <input type="range" id="hero-erosion-slider" min="0" max="40" step="1" value="20" oninput="syncHeroFromSlider(this.value)">
+            <input type="number" id="hero-erosion-num" class="num-input" min="0" max="40" step="1" value="20" aria-label="累積通膨侵蝕百分比" oninput="syncHeroFromNumber(this.value)">
+          </div>
+        </div>
+
+        <div class="pill-group" style="margin-top: var(--space-sm);">
+          <button type="button" class="pill-btn active" id="hero-preset-20" onclick="setHeroErosion(20, this)">來源基準：20% 侵蝕 (80萬)</button>
+          <button type="button" class="pill-btn" id="hero-preset-10" onclick="setHeroErosion(10, this)">初期通膨：10% 侵蝕</button>
+          <button type="button" class="pill-btn" id="hero-preset-30" onclick="setHeroErosion(30, this)">長期通膨：30% 侵蝕</button>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <!-- SECTION 01: MECHANISM PIPELINE -->
+  <section id="sec-mechanism" class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="index-num">01</span>
+        <span class="dossier-pill">核心機制拆解</span>
+        <span class="dossier-meta">雙層通膨紅利傳導模型</span>
+      </div>
+      <span class="dossier-meta">公式：實質利差 ＝ (通膨率 − 借款利率) ＋ (投資報酬 − 通膨率)</span>
+    </div>
+
+    <h2 class="section-title">當借款利率只有 2%，而通膨接近 3%，借錢當下就已賺進 1% 購買力</h2>
+    <p class="prose">
+      這套策略之所以能逆轉通膨傷害，靠的是兩層疊加效應：第一層是<strong>「實質負利率效應」</strong>——只要借貸利率低於通膨率，償還的錢在時間推進下越來越「薄」；第二層則是<strong>「收益資產利差」</strong>——把低利資金轉進年報酬率 6–8% 以上的股息型 ETF、穩健基金或收租資產，中間產生的正向現金流就是你的「通膨紅利」。
+    </p>
+
+    <div class="split-asymmetric" style="margin-top: var(--space-lg);">
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>互動結構圖 01｜點擊下方模式切換「雙層紅利」流動路徑</span>
+          <span class="tag tag-slate" id="mech-mode-tag">目前檢視：雙引擎完全模式</span>
+        </div>
+
+        <div class="pill-group" style="margin: var(--space-sm) 0 var(--space-md);">
+          <button type="button" class="pill-btn active" onclick="setMechanismMode('full', this)">模式 A：雙引擎套利 (2%借 → 7%投)</button>
+          <button type="button" class="pill-btn" onclick="setMechanismMode('inflation_only', this)">模式 B：僅看通膨稀釋 (2%借 vs 3%通膨)</button>
+          <button type="button" class="pill-btn" onclick="setMechanismMode('cash_trap', this)">對照組：死守現金 (0%收益 vs 3%通膨)</button>
+        </div>
+
+        <!-- Rich Interactive Flow SVG -->
+        <div class="svg-stage">
+          <svg id="mech-flow-svg" viewBox="0 0 680 310" role="img" aria-label="利率與通膨雙層紅利傳導示意圖">
+            <defs>
+              <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-1)"/>
+              </marker>
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-3)"/>
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-4)"/>
+              </marker>
+            </defs>
+
+            <!-- Node 1: Capital Source -->
+            <g id="node-source" class="svg-interactive-node" onclick="focusMechCard(1)">
+              <rect x="20" y="95" width="146" height="115" rx="6" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2"/>
+              <rect x="20" y="95" width="146" height="28" rx="4" fill="var(--data-1)"/>
+              <text x="93" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-primary)">01｜資金來源</text>
+              <text id="mech-n1-title" x="93" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">低利融資 100 萬</text>
+              <text id="mech-n1-rate" x="93" y="172" text-anchor="middle" font-size="18" font-weight="700" fill="var(--data-1)">利率 2.0%</text>
+              <text id="mech-n1-sub" x="93" y="194" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">年利息成本 2.0 萬</text>
+            </g>
+
+            <!-- Connector 1 -> 2 -->
+            <path id="mech-pipe-1" d="M 166 152 L 232 152" stroke="var(--data-1)" stroke-width="3" fill="none" marker-end="url(#arrow-slate)"/>
+
+            <!-- Node 2: Inflation Filter -->
+            <g id="node-inflation" class="svg-interactive-node" onclick="focusMechCard(2)">
+              <rect x="240" y="75" width="180" height="155" rx="6" fill="var(--warning-tint)" stroke="var(--data-2)" stroke-width="2"/>
+              <rect x="240" y="75" width="180" height="28" rx="4" fill="var(--primary-container)"/>
+              <text x="330" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-primary-container)">02｜通膨稀釋引擎</text>
+              <text x="330" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">市場平均通膨率 3.0%</text>
+              <line x1="262" y1="142" x2="398" y2="142" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text id="mech-n2-delta" x="330" y="172" text-anchor="middle" font-size="20" font-weight="700" fill="var(--tertiary)">+1.0% / 年</text>
+              <text id="mech-n2-sub" x="330" y="196" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">債務實質購買力每年減輕</text>
+              <text id="mech-n2-sub2" x="330" y="214" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--tertiary)">第一層：時間幫你還錢</text>
+            </g>
+
+            <!-- Connector 2 -> 3 -->
+            <path id="mech-pipe-2" d="M 420 152 L 484 152" stroke="var(--data-3)" stroke-width="3" fill="none" marker-end="url(#arrow-green)"/>
+
+            <!-- Node 3: Asset Yield -->
+            <g id="node-yield" class="svg-interactive-node" onclick="focusMechCard(3)">
+              <rect id="mech-n3-box" x="492" y="55" width="168" height="195" rx="6" fill="var(--positive-tint)" stroke="var(--data-3)" stroke-width="2"/>
+              <rect id="mech-n3-head" x="492" y="55" width="168" height="28" rx="4" fill="var(--data-3)"/>
+              <text x="576" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-primary)">03｜通膨紅利結果</text>
+              <text id="mech-n3-title" x="576" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">轉入 6–8% 收益工具</text>
+              <text id="mech-n3-rate" x="576" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="var(--positive)">+5.0% 利差</text>
+              <text id="mech-n3-cash" x="576" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">每年淨現金流 +5.0 萬</text>
+              <line x1="510" y1="182" x2="642" y2="182" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text id="mech-n3-real" x="576" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--positive)">合計每年超額紅利</text>
+              <text id="mech-n3-real-val" x="576" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="var(--positive)">實質購買力 +8.0% 領先現金</text>
+            </g>
+
+            <!-- Bottom interactive legend -->
+            <text x="340" y="292" text-anchor="middle" font-size="11.5" fill="var(--on-surface-variant)">
+              提示：點擊圖中任一節點（01 資金、02 通膨、03 紅利）可查看右側詳細財務拆解
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Explanation Panel synchronized with SVG -->
+      <aside class="aside-box" id="mech-detail-panel">
+        <div class="figure-label">
+          <span id="mech-detail-kicker">雙引擎利差拆解</span>
+          <span class="mono-num" id="mech-detail-step">STEP 01–03</span>
+        </div>
+        <h3 id="mech-detail-title" style="margin: var(--space-xs) 0 var(--space-sm); font-family: var(--font-headline); font-size: 1.25rem;">借力使力：兩層正向循環</h3>
+        <p id="mech-detail-body" class="prose" style="font-size: 0.9375rem;">
+          以 100 萬為基準：若借貸利率為 <strong>2%</strong>、通膨率為 <strong>3%</strong>，負債本身的實質成本為 <strong>-1%</strong>（等於賺進 1% 購買力）。再將這筆錢投入年報酬 <strong>7%</strong>（來源建議 6–8% 區間中位）的股息型 ETF 或穩定收租資產，扣掉 2% 利息後每年實拿 <strong>5% 正向利差</strong>。
+        </p>
+
+        <div class="kpi-grid-4" style="grid-template-columns: 1fr 1fr; margin-top: var(--space-md);">
+          <div class="figure-card-compact">
+            <div class="figure-label">名目利差收益</div>
+            <div class="figure-value" id="mech-kpi-nominal" style="font-size: 1.35rem; color: var(--positive);">+5.0%</div>
+            <div class="figure-sub">投資報酬 − 借款利率</div>
+          </div>
+          <div class="figure-card-compact">
+            <div class="figure-label">債務實質稀釋</div>
+            <div class="figure-value" id="mech-kpi-erode" style="font-size: 1.35rem; color: var(--tertiary);">+1.0%</div>
+            <div class="figure-sub">通膨率 − 借款利率</div>
+          </div>
+        </div>
+
+        <p class="prose-muted" style="margin-top: var(--space-md); font-size: 0.85rem;">
+          與死守現金（實質每年 -3.0%）相比，此配置的相對購買力優勢為每年 <strong>+8.0 個百分點</strong>（含資產實質增長 +4% 與負債實質減輕 +1% 對比現金損失 -3%）。
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 02: INFO DASHBOARD / PATTERN EXPLORER -->
+  <section id="sec-explorer" class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="index-num">02</span>
+        <span class="dossier-pill">統計與模式儀表板</span>
+        <span class="dossier-meta">多維度購買力分歧探索（100 萬基準模型）</span>
+      </div>
+      <span class="dossier-meta">可切換通膨情境、視角與年期</span>
+    </div>
+
+    <h2 class="section-title">時間拉長之後，現金與良性負債的購買力如何分道揚鑣？</h2>
+    <p class="prose">
+      透過下方儀表板切換不同通膨環境與觀察年期，探索「現金購買力流失」、「固定債務實質減輕」與「6–8% 收益資產複利」三條軌跡的長期分歧模式。右側矩陣更可點擊任意利率與報酬組合，直接檢視安全利差區間。
+    </p>
+
+    <!-- Dashboard Filter Controls -->
+    <div class="figure-card" style="margin-top: var(--space-lg);">
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: flex-end; justify-content: space-between;">
+        <div>
+          <div class="figure-label">選擇宏觀通膨環境</div>
+          <div class="pill-group" id="dash-regime-group">
+            <button type="button" class="pill-btn" onclick="setDashRegime('mild', this)">溫和通膨 (2.0%)</button>
+            <button type="button" class="pill-btn active" onclick="setDashRegime('base', this)">來源基準 (3.0%)</button>
+            <button type="button" class="pill-btn" onclick="setDashRegime('high', this)">高通膨衝擊 (5.0%)</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="figure-label">模擬年期</div>
+          <div class="pill-group" id="dash-horizon-group">
+            <button type="button" class="pill-btn" onclick="setDashHorizon(5, this)">5 年</button>
+            <button type="button" class="pill-btn active" onclick="setDashHorizon(10, this)">10 年</button>
+            <button type="button" class="pill-btn" onclick="setDashHorizon(20, this)">20 年</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="figure-label">價值衡量視角</div>
+          <div class="pill-group" id="dash-view-group">
+            <button type="button" class="pill-btn active" onclick="setDashView('real', this)">實質購買力（折算今日幣值）</button>
+            <button type="button" class="pill-btn" onclick="setDashView('nominal', this)">名目帳面金額</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Headline KPI Cards -->
+      <div class="kpi-grid-4" style="margin-top: var(--space-lg);">
+        <div class="figure-card-compact" style="border-top: 3px solid var(--data-4);">
+          <div class="figure-label">100 萬現金期末價值</div>
+          <div class="figure-value" id="dash-kpi-cash" style="color: var(--error);">74.4 萬</div>
+          <div class="figure-sub" id="dash-kpi-cash-sub">購買力縮水 -25.6%</div>
+        </div>
+        <div class="figure-card-compact" style="border-top: 3px solid var(--data-2);">
+          <div class="figure-label">100 萬債務實質負擔</div>
+          <div class="figure-value" id="dash-kpi-debt" style="color: var(--tertiary);">74.4 萬</div>
+          <div class="figure-sub" id="dash-kpi-debt-sub">等值還款壓力減輕 25.6%</div>
+        </div>
+        <div class="figure-card-compact" style="border-top: 3px solid var(--data-1);">
+          <div class="figure-label">槓桿投資期末淨值（7%報酬）</div>
+          <div class="figure-value" id="dash-kpi-net" style="color: var(--secondary);">122.3 萬</div>
+          <div class="figure-sub" id="dash-kpi-net-sub">含年付 2% 利息後之淨資產</div>
+        </div>
+        <div class="figure-card-compact" style="border-top: 3px solid var(--data-3);">
+          <div class="figure-label">相對持有現金超額優勢</div>
+          <div class="figure-value" id="dash-kpi-edge" style="color: var(--positive);">+47.9 萬</div>
+          <div class="figure-sub" id="dash-kpi-edge-sub">策略與怠惰的實質差距</div>
+        </div>
+      </div>
+
+      <!-- Chart + Sensitivity Matrix -->
+      <div class="split-asymmetric" style="margin-top: var(--space-lg);">
+        <div>
+          <div class="figure-label">
+            <span id="dash-chart-title">10 年期購買力分歧曲線（單位：萬元）</span>
+            <span class="mono-num">借貸利率固定 2.0% · 投資報酬 7.0%</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="dash-trajectory-chart" aria-label="購買力分歧折線圖"></canvas>
+          </div>
+          <p class="prose-muted" style="margin-top: var(--space-sm); font-size: 0.82rem;">
+            模型假設：100 萬一次性期末還本付息對比模型（每年淨現金流持續複利，利息採 2% 固定利率計算），用以呈現純粹通膨與利差複利之結構模式。
+          </p>
+        </div>
+
+        <!-- Interactive Rate Sensitivity Matrix -->
+        <div class="aside-box" style="border-radius: var(--rounded-lg);">
+          <div class="figure-label">
+            <span>利差敏感度矩陣（點擊任一格檢視模式）</span>
+            <span class="mono-num" id="matrix-inf-label">通膨 3.0%</span>
+          </div>
+          <p class="prose-muted" style="font-size: 0.84rem; margin: 0 0 var(--space-sm);">
+            直欄為投資年報酬率，橫列為借款年利率；格內數值為<strong>「實質年淨利差」（含通膨稀釋效應）</strong>。
+          </p>
+          <div class="matrix-wrap">
+            <table class="matrix-table" id="sensitivity-matrix">
+              <thead>
+                <tr>
+                  <th>借 \ 投</th>
+                  <th>0% 消費</th>
+                  <th>4% 保守</th>
+                  <th>6% 穩健</th>
+                  <th>8% 積極</th>
+                </tr>
+              </thead>
+              <tbody id="sensitivity-matrix-body"></tbody>
+            </table>
+          </div>
+          <div class="figure-card-compact" style="margin-top: var(--space-md);" id="matrix-readout-card">
+            <div class="figure-label">
+              <span>已選取組合診斷</span>
+              <span class="tag tag-good" id="matrix-zone-tag">高勝率通膨紅利區</span>
+            </div>
+            <div id="matrix-readout-text" style="font-size: 0.88rem; color: var(--on-surface);">
+              借款 <strong>2.0%</strong> × 投資 <strong>6.0%</strong>（通膨 3.0%）：實質借款成本為 -1.0%，實質資產年增 +3.0%，總計每年創造 <strong>+4.0%</strong> 相對現金之淨利差。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: GOOD DEBT VS BAD DEBT INTERACTIVE ANATOMY -->
+  <section id="sec-debt-types" class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="index-num">03</span>
+        <span class="dossier-pill">良性負債 vs. 惡性壞債</span>
+        <span class="dossier-meta">互動結構解剖圖</span>
+      </div>
+      <span class="dossier-meta">核心準則：是否創造正向現金流與對抗通膨</span>
+    </div>
+
+    <h2 class="section-title">不是叫你亂借錢：區分「替你賺錢的負債」與「拖垮人生的陷阱」</h2>
+    <p class="prose">
+      文章明確警告：善用負債並不是盲目舉債消費。真正的分水嶺在於資金的流向——能創造穩定現金流、利率受通膨稀釋的借貸是<strong>良性負債</strong>；只為了短暫消費、毫無資產產出的借貸則是<strong>惡性壞債</strong>。點擊下方 6 種常見現實借貸情境，觀察現金流向解剖圖如何瞬間反轉。
+    </p>
+
+    <div class="split-asymmetric" style="margin-top: var(--space-lg);">
+      <!-- Archetype Selector Grid -->
+      <div class="card-grid" id="archetype-grid">
+        <button type="button" class="archetype-card active" onclick="selectArchetype('mortgage', this)">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>長期低利房貸</strong>
+            <span class="tag tag-good">良性負債</span>
+          </div>
+          <span class="prose-muted" style="font-size:0.84rem;">利率約 2.0–2.3%｜具備居住效用或收租價值，長期隨通膨稀釋還款實質壓力。</span>
+        </button>
+
+        <button type="button" class="archetype-card" onclick="selectArchetype('etf_leverage', this)">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>低利融資買股息型 ETF</strong>
+            <span class="tag tag-good">良性負債</span>
+          </div>
+          <span class="prose-muted" style="font-size:0.84rem;">借款 2.0% → 年配息/報酬 6–8%｜產生 +4–6% 穩定利差與現金流。</span>
+        </button>
+
+        <button type="button" class="archetype-card" onclick="selectArchetype('rental_asset', this)">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>穩定收租資產貸款</strong>
+            <span class="tag tag-good">良性負債</span>
+          </div>
+          <span class="prose-muted" style="font-size:0.84rem;">租金收益隨物價上調，貸款利息固定或受限，形成「租客幫你還本利」。</span>
+        </button>
+
+        <button type="button" class="archetype-card" onclick="selectArchetype('credit_card', this)">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>高利信用卡循環／消費分期</strong>
+            <span class="tag tag-bad">惡性壞債</span>
+          </div>
+          <span class="prose-muted" style="font-size:0.84rem;">利率 10–15%｜遠高於通膨且買入即消耗，複利反噬個人現金流。</span>
+        </button>
+
+        <button type="button" class="archetype-card" onclick="selectArchetype('luxury_car', this)">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>純消費型高額車貸／奢華分期</strong>
+            <span class="tag tag-bad">惡性壞債</span>
+          </div>
+          <span class="prose-muted" style="font-size:0.84rem;">利率 3.5–6%｜標的物落地即折舊且零現金產出，外加保養持續失血。</span>
+        </button>
+
+        <button type="button" class="archetype-card" onclick="selectArchetype('speculation', this)">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>高利信貸投入高波動投機</strong>
+            <span class="tag tag-gold">高風險警戒</span>
+          </div>
+          <span class="prose-muted" style="font-size:0.84rem;">利率 5–8%｜沒有穩定現金流保護，若遇市場回檔極易被迫斷頭認賠。</span>
+        </button>
+      </div>
+
+      <!-- Interactive Cash-Flow Anatomy SVG -->
+      <div class="figure-card">
+        <div class="figure-label">
+          <span id="anat-header">結構解剖：長期低利房貸</span>
+          <span class="tag tag-good" id="anat-badge">正向現金流閉環</span>
+        </div>
+
+        <div class="svg-stage" style="margin-top: var(--space-sm);">
+          <svg id="anatomy-svg" viewBox="0 0 460 335" role="img" aria-label="良性負債與惡性壞債現金流結構解剖圖">
+            <defs>
+              <marker id="anat-arrow-pos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-3)"/>
+              </marker>
+              <marker id="anat-arrow-neg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-4)"/>
+              </marker>
+              <marker id="anat-arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-1)"/>
+              </marker>
+            </defs>
+
+            <!-- Top: Bank / Lender -->
+            <rect x="135" y="14" width="190" height="58" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="230" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)">借貸機構（資金供給方）</text>
+            <text id="anat-loan-rate" x="230" y="57" text-anchor="middle" font-size="14" font-weight="700" fill="var(--secondary)">年利率：約 2.1%</text>
+
+            <!-- Flow down to Target Asset / Consumption -->
+            <path d="M 230 72 L 230 112" stroke="var(--data-1)" stroke-width="2.5" fill="none" marker-end="url(#anat-arrow-slate)"/>
+            <text x="242" y="96" font-size="10.5" font-weight="600" fill="var(--secondary)">注入本金</text>
+
+            <!-- Middle: Target Box -->
+            <rect id="anat-target-box" x="75" y="118" width="310" height="74" rx="6" fill="var(--positive-tint)" stroke="var(--data-3)" stroke-width="2"/>
+            <text id="anat-target-name" x="230" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">自住／收租抗通膨資產</text>
+            <text id="anat-target-yield" x="230" y="170" text-anchor="middle" font-size="12" font-weight="600" fill="var(--positive)">長期保值＋抗通膨效應（隱含與顯性收益）</text>
+
+            <!-- Feedback loops -->
+            <path id="anat-return-path" d="M 135 192 C 135 235, 165 245, 185 245" stroke="var(--data-3)" stroke-width="2.5" fill="none" marker-end="url(#anat-arrow-pos)"/>
+            <path id="anat-drain-path" d="M 325 192 C 325 235, 295 245, 275 245" stroke="var(--data-2)" stroke-width="2.5" fill="none" marker-end="url(#anat-arrow-neg)"/>
+
+            <!-- Bottom: Personal Wallet / Net Worth -->
+            <rect id="anat-wallet-box" x="75" y="246" width="310" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="230" y="270" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)">你的個人資產負債表</text>
+            <text id="anat-verdict-line" x="230" y="294" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--positive)">時間站在你這邊：實質債壓逐年下降</text>
+          </svg>
+        </div>
+
+        <div class="kpi-grid-4" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-md);">
+          <div class="figure-card-compact">
+            <div class="figure-label">現金流產出</div>
+            <div id="anat-score-cf" style="font-weight:700; color:var(--positive);">正向／替代租金</div>
+          </div>
+          <div class="figure-card-compact">
+            <div class="figure-label">通膨保護力</div>
+            <div id="anat-score-inf" style="font-weight:700; color:var(--positive);">高（低利固定）</div>
+          </div>
+          <div class="figure-card-compact">
+            <div class="figure-label">長期淨值效應</div>
+            <div id="anat-score-nw" style="font-weight:700; color:var(--positive);">累積資產</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: INTERACTIVE CALCULATOR & STATEFUL SCENARIO TRACKER -->
+  <section id="sec-calculator" class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="index-num">04</span>
+        <span class="dossier-pill">互動計算機與情境追蹤</span>
+        <span class="dossier-meta">客製化參數試算 · 自動儲存於工作區狀態</span>
+      </div>
+      <span class="dossier-meta">支援情境儲存與 CSV 匯出</span>
+    </div>
+
+    <h2 class="section-title">實戰情境計算機：測試你的借貸利率、通膨與報酬率組合</h2>
+    <p class="prose">
+      調整下方的借款本金、借貸利率、預期通膨與投資年化報酬率，即時驗證是否能形成健康的「通膨紅利」。你可以隨時將測試結果加入下方的「情境比較帳本」，並支援下次開啟自動還原紀錄。
+    </p>
+
+    <div class="figure-card calc-wrapper" style="margin-top: var(--space-lg);">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom: var(--space-lg); border-bottom: 1px solid var(--outline-variant); padding-bottom: var(--space-md);">
+        <span class="figure-label" style="margin:0;">快速載入標準測試情境：</span>
+        <div class="pill-group">
+          <button type="button" class="pill-btn active" onclick="loadCalcPreset('source_base', this)">來源標準 (2%借 / 3%膨 / 7%投)</button>
+          <button type="button" class="pill-btn" onclick="loadCalcPreset('conservative', this)">穩健收息 (2.2%借 / 3%膨 / 6%投)</button>
+          <button type="button" class="pill-btn" onclick="loadCalcPreset('rate_hike', this)">升息壓力 (4.5%借 / 3%膨 / 6.5%投)</button>
+          <button type="button" class="pill-btn" onclick="loadCalcPreset('bad_debt', this)">惡性壞債 (12%借 / 3%膨 / 0%產出)</button>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <!-- Left Inputs -->
+        <div style="display:flex; flex-direction:column; gap: var(--space-md);">
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="calc-name">情境標籤名稱</label>
+              <span class="field-unit">用於儲存比較</span>
+            </div>
+            <input type="text" id="calc-name" class="text-input" value="來源基準：低利房貸＋7%股息ETF" maxlength="40" oninput="onCalcInputChanged()">
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="slider-principal">借貸／對比本金</label>
+              <span class="field-unit">單位：萬元</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-principal" min="20" max="1000" step="10" value="100" oninput="syncPrincipalFromSlider(this.value)">
+              <input type="number" id="input-principal" class="num-input" min="10" max="5000" step="10" value="100" aria-label="本金萬元" oninput="syncPrincipalFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="slider-loan">借款年利率</label>
+              <span class="field-unit">來源基準 2.0%</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-loan" min="0.5" max="15" step="0.1" value="2.0" oninput="syncLoanFromSlider(this.value)">
+              <input type="number" id="input-loan" class="num-input" min="0" max="25" step="0.1" value="2.0" aria-label="借款年利率百分比" oninput="syncLoanFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="slider-inflation">預期年平均通膨率</label>
+              <span class="field-unit">來源基準近 3.0%</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-inflation" min="0" max="8" step="0.1" value="3.0" oninput="syncInflationFromSlider(this.value)">
+              <input type="number" id="input-inflation" class="num-input" min="0" max="15" step="0.1" value="3.0" aria-label="預期通膨率百分比" oninput="syncInflationFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="slider-return">投資年化報酬率</label>
+              <span class="field-unit">來源建議 6–8%+</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-return" min="0" max="14" step="0.1" value="7.0" oninput="syncReturnFromSlider(this.value)">
+              <input type="number" id="input-return" class="num-input" min="0" max="30" step="0.1" value="7.0" aria-label="投資年報酬率百分比" oninput="syncReturnFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="slider-years">持有／觀察年期</label>
+              <span class="field-unit">單位：年</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-years" min="1" max="30" step="1" value="10" oninput="syncYearsFromSlider(this.value)">
+              <input type="number" id="input-years" class="num-input" min="1" max="40" step="1" value="10" aria-label="觀察年期" oninput="syncYearsFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center; margin-top:var(--space-xs);">
+            <button type="button" class="btn btn-primary" onclick="saveCurrentScenario()">
+              <i data-lucide="bookmark-plus" style="width:18px;height:18px;"></i>
+              加入情境比較追蹤
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="exportScenariosCsv()">
+              <i data-lucide="download" style="width:18px;height:18px;"></i>
+              匯出比較表 CSV
+            </button>
+            <span id="calc-status-msg" class="status-msg" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Right Live Outputs -->
+        <div style="display:flex; flex-direction:column; gap: var(--space-md);">
+          <div id="calc-verdict-banner" class="aside-box" style="border-radius: var(--rounded-lg); border-top-width: 3px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); flex-wrap:wrap;">
+              <strong id="calc-verdict-title" style="font-size:1.05rem; color: var(--positive);">良性負債結構：每年穩定創造通膨紅利</strong>
+              <span class="tag tag-good" id="calc-verdict-badge">安全邊際 +5.0%</span>
+            </div>
+            <p id="calc-verdict-desc" style="margin: var(--space-xs) 0 0; font-size:0.9rem; color: var(--on-surface);">
+              借款利率低於通膨 1.0%，且投資報酬高於借款利率 5.0%。10 年後實質購買力比死守現金高出 +47.9 萬。
+            </p>
+          </div>
+
+          <div class="kpi-grid-4" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <div class="figure-card-compact">
+              <div class="figure-label">實質購買力利差（含通膨減債）</div>
+              <div class="figure-value" id="calc-out-spread" style="color: var(--positive);">+8.0% / 年</div>
+              <div class="figure-sub" id="calc-out-spread-sub">單純抗通膨節省 +1.0% + 投資利差 +5.0%</div>
+            </div>
+            <div class="figure-card-compact">
+              <div class="figure-label">期末實質淨資產增益</div>
+              <div class="figure-value" id="calc-out-real-gain" style="color: var(--secondary);">+47.9 萬</div>
+              <div class="figure-sub" id="calc-out-real-sub">對比不借不投（死守現金僅剩 74.4 萬）</div>
+            </div>
+            <div class="figure-card-compact">
+              <div class="figure-label">負債實質價值折減</div>
+              <div class="figure-value" id="calc-out-debt-real" style="color: var(--tertiary);">74.4 萬</div>
+              <div class="figure-sub" id="calc-out-debt-sub">借 100 萬期末等值購買力負擔</div>
+            </div>
+            <div class="figure-card-compact">
+              <div class="figure-label">期末名目總資產 vs 總負債</div>
+              <div class="figure-value" id="calc-out-nom-ratio" style="font-size:1.35rem;">196.7 / 121.9 萬</div>
+              <div class="figure-sub">名目複利資產對比累積本息</div>
+            </div>
+          </div>
+
+          <div class="figure-card-compact">
+            <div class="figure-label">
+              <span>期末實質購買力對比（單位：萬元，折算今日幣值）</span>
+              <span class="mono-num">左：死守現金 vs. 右：負債配置淨值</span>
+            </div>
+            <div class="chart-box-sm">
+              <canvas id="calc-compare-chart" aria-label="計算機情境比較長條圖"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Saved Scenario Tracker Table -->
+    <div class="figure-card" style="margin-top: var(--space-lg);">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom: var(--space-md);">
+        <div>
+          <div class="figure-label" style="margin:0;">已儲存情境追蹤比較表</div>
+          <h3 style="margin: var(--space-xs) 0 0; font-family: var(--font-headline); font-size: 1.2rem;">多情境跨期追蹤帳本</h3>
+        </div>
+        <button type="button" id="reset-tracker-btn" class="btn btn-danger-outline btn-sm" onclick="resetTrackerScenarios(this)" style="display:none;">
+          清空所有紀錄
+        </button>
+      </div>
+
+      <!-- Empty State -->
+      <div id="tracker-empty-state" class="aside-box" style="text-align:center; border-radius: var(--rounded-lg);">
+        <p style="margin: 0 0 var(--space-sm); font-weight:600; color: var(--on-surface);">目前尚未儲存任何試算情境</p>
+        <p class="prose-muted" style="margin: 0 auto var(--space-md); max-width: 50ch;">
+          調整上方計算機參數（例如對比「2% 低利房貸」與「4.5% 升息壓力」或「12% 惡性消費債」），點擊「加入情境比較追蹤」，即可在此建立跨情境對照表並自動保存。
+        </p>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveCurrentScenario()">立即儲存目前試算作為第一筆基準</button>
+      </div>
+
+      <!-- Populated Table State -->
+      <div id="tracker-table-wrap" class="data-table-wrap" style="display:none;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>情境名稱</th>
+              <th class="num-col">本金</th>
+              <th class="num-col">借貸利率</th>
+              <th class="num-col">通膨率</th>
+              <th class="num-col">投資報酬</th>
+              <th class="num-col">年期</th>
+              <th class="num-col">期末實質淨值</th>
+              <th class="num-col">相對現金優勢</th>
+              <th>結構判定</th>
+              <th class="num-col">操作</th>
+            </tr>
+          </thead>
+          <tbody id="tracker-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: DISCIPLINE PRINCIPLES & METHODOLOGY -->
+  <section class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="index-num">05</span>
+        <span class="dossier-pill">實踐紀律與方法說明</span>
+        <span class="dossier-meta">風險邊界與模型公式</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">讓債務替你賺錢的三條鐵律</h2>
+    <div class="card-grid" style="margin-top: var(--space-md);">
+      <div class="figure-card">
+        <div class="figure-label"><span class="index-num">紀律 01</span><span class="tag tag-slate">現金流覆蓋</span></div>
+        <h3 style="margin: var(--space-xs) 0; font-size:1.1rem;">永遠確認報酬穩定且高於利息</h3>
+        <p class="prose-muted" style="margin:0;">將資金轉入股息型 ETF、穩健收益基金或收租資產時，需留足利差安全邊際（如 6–8% 對比 2% 利率），避免短期波動導致還款斷鏈。</p>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label"><span class="index-num">紀律 02</span><span class="tag tag-gold">區分用途</span></div>
+        <h3 style="margin: var(--space-xs) 0; font-size:1.1rem;">絕不將負債用於純消耗性支出</h3>
+        <p class="prose-muted" style="margin:0;">能產生現金流或具備抗通膨價值的借貸才是武器；沒有產出的消費分期只會讓你承受利率與折舊的雙重消耗。</p>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label"><span class="index-num">紀律 03</span><span class="tag tag-good">時間槓桿</span></div>
+        <h3 style="margin: var(--space-xs) 0; font-size:1.1rem;">把握「固定低利 × 長期通膨」</h3>
+        <p class="prose-muted" style="margin:0;">通膨對現金是敵人，對低利長期負債卻是盟友。讓負債的實質價值隨時間變薄，才是財務自由的真正起點。</p>
+      </div>
+    </div>
+
+    <details class="method-details" style="margin-top: var(--space-lg);">
+      <summary>
+        <span>展開查看：數學試算公式與資料來源說明</span>
+        <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
+      </summary>
+      <div style="margin-top: var(--space-md); font-size:0.9rem; color: var(--on-surface-variant); display:flex; flex-direction:column; gap: var(--space-sm);">
+        <p style="margin:0;"><strong>1. 原始核心敘事與基準參數來源：</strong>本圖解之論述與核心數據（借款利率 2%、市場平均通膨率近 3%、1% 購買力利差、6–8% 以上穩定收益工具、以及 100 萬實質購買力降至 80 萬之案例）取材自使用者筆記《對抗通膨最優解其實就是負債！》。</p>
+        <p style="margin:0;"><strong>2. 實質購買力折現公式：</strong>第 t 年之實質購買力 ＝ 名目金額 ÷ (1 ＋ 通膨率)^t。例如當累積通膨使物價膨脹 25%（1 ÷ 1.25 ＝ 0.80），名目 100 萬元之實質購買力即為 80 萬元。</p>
+        <p style="margin:0;"><strong>3. 負債投資淨值模擬公式：</strong>假設初始借入本金 P，於第 t 年末之名目資產為 P × (1 ＋ 投資報酬率)^t，名目累積應償本息為 P × (1 ＋ 借款利率)^t；兩者相減後除以 (1 ＋ 通膨率)^t，即得扣除負債後之「期末實質淨資產」，再與「純持有現金之期末實質價值 P ÷ (1 ＋ 通膨率)^t」比較，即為相對現金的超額優勢。實際財務決策仍須考量稅賦、匯率波動與流動性預備金。</p>
+      </div>
+    </details>
+  </section>
+
+</main>
+
+<api-shim></api-shim>
+<script>
+// Global state for charts and persisted scenarios
+let dashChartInstance = null;
+let calcChartInstance = null;
+
+const appState = {
+  heroErosion: 20,
+  mechMode: `full`,
+  dashRegime: `base`,
+  dashHorizon: 10,
+  dashView: `real`,
+  archetype: `mortgage`,
+  calc: {
+    name: `來源基準：低利房貸＋7%股息ETF`,
+    principal: 100,
+    loanRate: 2.0,
+    inflationRate: 3.0,
+    returnRate: 7.0,
+    years: 10
+  },
+  savedScenarios: []
+};
+
+const REGIMES = {
+  mild: { inflation: 2.0, label: `溫和通膨 2.0%` },
+  base: { inflation: 3.0, label: `來源基準 3.0%` },
+  high: { inflation: 5.0, label: `高通膨衝擊 5.0%` }
+};
+
+const ARCHETYPES = {
+  mortgage: {
+    header: `結構解剖：長期低利房貸`,
+    badge: `正向抗通膨結構`,
+    badgeClass: `tag tag-good`,
+    loanRateText: `年利率：約 2.0% – 2.3%`,
+    targetName: `自住／長期保值不動產`,
+    targetYield: `居住現金流替代＋資產隨通膨調整`,
+    targetFill: `var(--positive-tint)`,
+    targetStroke: `var(--data-3)`,
+    verdict: `時間站在你這邊：實質還款壓力逐年變輕`,
+    verdictColor: `var(--positive)`,
+    scoreCf: `替代房租／穩定`,
+    scoreInf: `極高（低利鎖定）`,
+    scoreNw: `長期累積資產`,
+    isGood: true
+  },
+  etf_leverage: {
+    header: `結構解剖：低利融資買股息型 ETF`,
+    badge: `雙引擎利差閉環`,
+    badgeClass: `tag tag-good`,
+    loanRateText: `年利率：約 2.0%`,
+    targetName: `年報酬 6–8% 股息型 ETF / 收益基金`,
+    targetYield: `每年創造 +4% 至 +6% 淨利差現金流`,
+    targetFill: `var(--positive-tint)`,
+    targetStroke: `var(--data-3)`,
+    verdict: `良性槓桿：配息自動覆蓋利息並留存紅利`,
+    verdictColor: `var(--positive)`,
+    scoreCf: `強勁正向現金流`,
+    scoreInf: `高（利差＋減債）`,
+    scoreNw: `複利加速成長`,
+    isGood: true
+  },
+  rental_asset: {
+    header: `結構解剖：穩定收租資產貸款`,
+    badge: `現金流自償系統`,
+    badgeClass: `tag tag-good`,
+    loanRateText: `年利率：約 2.2%`,
+    targetName: `穩定收租物件／收益型資產`,
+    targetYield: `租金隨物價調升（6–8% 毛投報），償債實質變薄`,
+    targetFill: `var(--positive-tint)`,
+    targetStroke: `var(--data-3)`,
+    verdict: `租客與通膨聯手替你償還本金`,
+    verdictColor: `var(--positive)`,
+    scoreCf: `抗通膨現金流`,
+    scoreInf: `極高（雙向受惠）`,
+    scoreNw: `淨權益持續擴大`,
+    isGood: true
+  },
+  credit_card: {
+    header: `結構解剖：高利信用卡循環／消費分期`,
+    badge: `惡性壞債陷阱`,
+    badgeClass: `tag tag-bad`,
+    loanRateText: `年利率：10.0% – 15.0%`,
+    targetName: `純消耗性消費（餐飲、旅遊、零產出購物）`,
+    targetYield: `零資產殘值、零現金流產出`,
+    targetFill: `var(--error-tint)`,
+    targetStroke: `var(--data-4)`,
+    verdict: `複利反噬：高利息單向抽乾未來購買力`,
+    verdictColor: `var(--error)`,
+    scoreCf: `負向（純失血）`,
+    scoreInf: `無（利率遠超通膨）`,
+    scoreNw: `淨值快速侵蝕`,
+    isGood: false
+  },
+  luxury_car: {
+    header: `結構解剖：純消費型高額車貸／奢華分期`,
+    badge: `雙重貶值陷阱`,
+    badgeClass: `tag tag-bad`,
+    loanRateText: `年利率：3.5% – 6.0%`,
+    targetName: `快速折舊性消費品（落地即貶值）`,
+    targetYield: `資產貶值 −15%/年 ＋ 稅金保養支出`,
+    targetFill: `var(--error-tint)`,
+    targetStroke: `var(--data-4)`,
+    verdict: `資產折舊疊加利息支出，徹底拖垮現金流`,
+    verdictColor: `var(--error)`,
+    scoreCf: `負向（持續開銷）`,
+    scoreInf: `極低（貶值大於通膨）`,
+    scoreNw: `淨值雙重縮水`,
+    isGood: false
+  },
+  speculation: {
+    header: `結構解剖：高利信貸投入高波動投機`,
+    badge: `高風險警戒區`,
+    badgeClass: `tag tag-gold`,
+    loanRateText: `年利率：5.0% – 8.0%`,
+    targetName: `無配息高波動投機標的`,
+    targetYield: `缺乏穩定現金流，高度依賴價格漲跌`,
+    targetFill: `var(--warning-tint)`,
+    targetStroke: `var(--data-2)`,
+    verdict: `缺乏利差安全墊：市場回檔恐被迫斷頭認賠`,
+    verdictColor: `var(--tertiary)`,
+    scoreCf: `不穩定（可能斷鏈）`,
+    scoreInf: `低（利差不足）`,
+    scoreNw: `劇烈波動風險`,
+    isGood: false
+  }
+};
+
+// Utility formatting
+function fmtWan(val) {
+  return `${val.toFixed(1)} 萬`;
+}
+
+function fmtSignedPct(val) {
+  const sign = val > 0 ? `+` : ``;
+  return `${sign}${val.toFixed(1)}%`;
+}
+
+function fmtSignedWan(val) {
+  const sign = val > 0 ? `+` : ``;
+  return `${sign}${val.toFixed(1)} 萬`;
+}
+
+// Compute model metrics
+function computeScenario(principal, loanPct, infPct, retPct, years) {
+  const l = loanPct / 100;
+  const inf = infPct / 100;
+  const r = retPct / 100;
+  const infFactor = Math.pow(1 + inf, years);
+
+  const cashReal = principal / infFactor;
+  const debtNominal = principal * Math.pow(1 + l, years);
+  const debtReal = debtNominal / infFactor;
+  const debtPrincipalOnlyReal = principal / infFactor;
+
+  const assetNominal = principal * Math.pow(1 + r, years);
+  const assetReal = assetNominal / infFactor;
+
+  // Net equity from borrowing P and investing at r while paying interest l
+  const netNominal = assetNominal - debtNominal;
+  const netReal = assetReal - debtReal;
+  const edgeOverCash = netReal - cashReal;
+
+  const nominalSpread = retPct - loanPct;
+  const realDebtBonus = infPct - loanPct;
+  const totalRelativeEdgeRate = (retPct - loanPct) + infPct; // vs holding cash losing infPct
+
+  return {
+    cashReal,
+    debtNominal,
+    debtReal,
+    debtPrincipalOnlyReal,
+    assetNominal,
+    assetReal,
+    netNominal,
+    netReal,
+    edgeOverCash,
+    nominalSpread,
+    realDebtBonus,
+    totalRelativeEdgeRate
+  };
+}
+
+// ------------------------------------------------------------------
+// HERO INTERACTIVE PURCHASING POWER SCALE
+// ------------------------------------------------------------------
+function updateHeroScale(erosionPct) {
+  const pct = Math.max(0, Math.min(40, Number(erosionPct) || 0));
+  appState.heroErosion = pct;
+
+  const remainingRatio = (100 - pct) / 100;
+  const cashReal = 100 * remainingRatio; // 20% -> 80.0
+  const debtReal = 100 * remainingRatio; // 20% -> 80.0
+  // Assume corresponding time under 3% inflation & 7% return minus 2% loan
+  // Approximate implied years from remainingRatio at 3% inflation: (1/1.03)^t = remainingRatio
+  const impliedYears = remainingRatio > 0 && remainingRatio < 1
+    ? Math.log(1 / remainingRatio) / Math.log(1.03)
+    : 0;
+  const assetReal = 100 * Math.pow(1.07, impliedYears) * remainingRatio;
+  const netRealPlusPrincipal = (assetReal - debtReal * Math.pow(1.02, impliedYears)) + cashReal;
+  const netRealStrategy = assetReal - (100 * Math.pow(1.02, impliedYears) * remainingRatio);
+  const gap = (100 + netRealStrategy) - cashReal;
+
+  const readoutEl = document.getElementById(`hero-erosion-readout`);
+  if (readoutEl) {
+    const note = pct === 20 ? `（對應來源：100萬 → 80萬）` : `（隱含約 ${impliedYears.toFixed(1)} 年 @ 3%通膨）`;
+    readoutEl.textContent = `累積侵蝕 ${pct}% ${note}`;
+  }
+
+  // Update SVG geometry
+  const maxBarH = 118;
+  const cashH = Math.max(20, maxBarH * remainingRatio);
+  const cashY = 188 - cashH;
+  const cashBar = document.getElementById(`cash-bar-fill`);
+  const erodedSlice = document.getElementById(`cash-eroded-slice`);
+  if (cashBar) {
+    cashBar.setAttribute(`y`, cashY.toFixed(1));
+    cashBar.setAttribute(`height`, cashH.toFixed(1));
+  }
+  if (erodedSlice) {
+    erodedSlice.setAttribute(`y`, `70`);
+    erodedSlice.setAttribute(`height`, Math.max(0, cashY - 70).toFixed(1));
+  }
+
+  const debtH = Math.max(20, maxBarH * remainingRatio);
+  const debtY = 188 - debtH;
+  const debtBar = document.getElementById(`debt-burden-bar`);
+  if (debtBar) {
+    debtBar.setAttribute(`y`, debtY.toFixed(1));
+    debtBar.setAttribute(`height`, debtH.toFixed(1));
+  }
+
+  const assetH = Math.min(155, Math.max(90, maxBarH * (assetReal / 100)));
+  const assetY = 188 - assetH;
+  const assetBar = document.getElementById(`asset-value-bar`);
+  if (assetBar) {
+    assetBar.setAttribute(`y`, assetY.toFixed(1));
+    assetBar.setAttribute(`height`, assetH.toFixed(1));
+  }
+
+  const cashLbl = document.getElementById(`svg-cash-real-label`);
+  const cashLossLbl = document.getElementById(`svg-cash-loss-label`);
+  const debtLbl = document.getElementById(`svg-debt-real-label`);
+  const assetLbl = document.getElementById(`svg-asset-real-label`);
+  const verdictLbl = document.getElementById(`svg-scale-verdict`);
+  const beam = document.getElementById(`scale-beam-group`);
+
+  if (cashLbl) cashLbl.textContent = fmtWan(cashReal);
+  if (cashLossLbl) cashLossLbl.textContent = pct === 0 ? `尚未受通膨侵蝕` : `購買力流失 -${pct}%`;
+  if (debtLbl) debtLbl.textContent = fmtWan(debtReal);
+  if (assetLbl) assetLbl.textContent = fmtWan(assetReal);
+
+  if (verdictLbl) {
+    if (pct === 0) {
+      verdictLbl.textContent = `起點對照：尚未經過時間與通膨作用，兩端名目皆為 100 萬`;
+    } else {
+      verdictLbl.textContent = `累積通膨 ${pct}% 時：負債配置端實質資產達 ${fmtWan(assetReal)}，相較純現金優勢 +${(assetReal - cashReal - (debtReal * Math.pow(1.02, impliedYears) - debtReal)).toFixed(1)} 萬`;
+    }
+  }
+
+  // Tilt beam smoothly toward right advantage as erosion grows
+  const tiltDeg = Math.min(11, pct * 0.35);
+  if (beam) {
+    beam.setAttribute(`transform`, `rotate(${tiltDeg.toFixed(2)} 320 255)`);
+  }
+}
+
+function syncHeroFromSlider(val) {
+  const num = document.getElementById(`hero-erosion-num`);
+  if (num) num.value = val;
+  clearHeroPresetActive();
+  updateHeroScale(val);
+}
+
+function syncHeroFromNumber(val) {
+  const clamped = Math.max(0, Math.min(40, Number(val) || 0));
+  const slider = document.getElementById(`hero-erosion-slider`);
+  if (slider) slider.value = clamped;
+  clearHeroPresetActive();
+  updateHeroScale(clamped);
+}
+
+function clearHeroPresetActive() {
+  [`hero-preset-20`, `hero-preset-10`, `hero-preset-30`].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove(`active`);
+  });
+}
+
+function setHeroErosion(val, btn) {
+  clearHeroPresetActive();
+  if (btn) btn.classList.add(`active`);
+  const slider = document.getElementById(`hero-erosion-slider`);
+  const num = document.getElementById(`hero-erosion-num`);
+  if (slider) slider.value = val;
+  if (num) num.value = val;
+  updateHeroScale(val);
+}
+
+// ------------------------------------------------------------------
+// SECTION 01: MECHANISM FLOW SVG INTERACTION
+// ------------------------------------------------------------------
+function setMechanismMode(mode, btn) {
+  appState.mechMode = mode;
+  const parent = btn ? btn.parentElement : null;
+  if (parent) {
+    parent.querySelectorAll(`.pill-btn`).forEach((b) => b.classList.remove(`active`));
+  }
+  if (btn) btn.classList.add(`active`);
+
+  const modeTag = document.getElementById(`mech-mode-tag`);
+  const n1Title = document.getElementById(`mech-n1-title`);
+  const n1Rate = document.getElementById(`mech-n1-rate`);
+  const n1Sub = document.getElementById(`mech-n1-sub`);
+  const n2Delta = document.getElementById(`mech-n2-delta`);
+  const n2Sub2 = document.getElementById(`mech-n2-sub2`);
+  const n3Title = document.getElementById(`mech-n3-title`);
+  const n3Rate = document.getElementById(`mech-n3-rate`);
+  const n3Cash = document.getElementById(`mech-n3-cash`);
+  const n3RealVal = document.getElementById(`mech-n3-real-val`);
+  const n3Box = document.getElementById(`mech-n3-box`);
+  const n3Head = document.getElementById(`mech-n3-head`);
+
+  const kpiNom = document.getElementById(`mech-kpi-nominal`);
+  const kpiErode = document.getElementById(`mech-kpi-erode`);
+  const detailTitle = document.getElementById(`mech-detail-title`);
+  const detailBody = document.getElementById(`mech-detail-body`);
+
+  if (mode === `full`) {
+    if (modeTag) { modeTag.textContent = `目前檢視：雙引擎完全模式`; modeTag.className = `tag tag-slate`; }
+    if (n1Title) n1Title.textContent = `低利融資 100 萬`;
+    if (n1Rate) { n1Rate.textContent = `利率 2.0%`; n1Rate.setAttribute(`fill`, `var(--data-1)`); }
+    if (n1Sub) n1Sub.textContent = `年利息成本 2.0 萬`;
+    if (n2Delta) { n2Delta.textContent = `+1.0% / 年`; n2Delta.setAttribute(`fill`, `var(--tertiary)`); }
+    if (n2Sub2) n2Sub2.textContent = `第一層：時間幫你還錢`;
+    if (n3Title) n3Title.textContent = `轉入 6–8% 收益工具`;
+    if (n3Rate) { n3Rate.textContent = `+5.0% 利差`; n3Rate.setAttribute(`fill`, `var(--positive)`); }
+    if (n3Cash) n3Cash.textContent = `每年淨現金流 +5.0 萬`;
+    if (n3RealVal) { n3RealVal.textContent = `實質購買力 +8.0% 領先現金`; n3RealVal.setAttribute(`fill`, `var(--positive)`); }
+    if (n3Box) { n3Box.setAttribute(`fill`, `var(--positive-tint)`); n3Box.setAttribute(`stroke`, `var(--data-3)`); }
+    if (n3Head) n3Head.setAttribute(`fill`, `var(--data-3)`);
+    if (kpiNom) { kpiNom.textContent = `+5.0%`; kpiNom.style.color = `var(--positive)`; }
+    if (kpiErode) { kpiErode.textContent = `+1.0%`; kpiErode.style.color = `var(--tertiary)`; }
+    if (detailTitle) detailTitle.textContent = `借力使力：兩層正向循環`;
+    if (detailBody) detailBody.innerHTML = `以 100 萬為基準：若借貸利率為 <strong>2%</strong>、通膨率為 <strong>3%</strong>，負債本身的實質成本為 <strong>-1%</strong>（等於賺進 1% 購買力）。再將這筆錢投入年報酬 <strong>7%</strong>（來源建議 6–8% 區間中位）的股息型 ETF 或穩定收租資產，扣掉 2% 利息後每年實拿 <strong>5% 正向利差</strong>。`;
+  } else if (mode === `inflation_only`) {
+    if (modeTag) { modeTag.textContent = `目前檢視：純通膨減債模式`; modeTag.className = `tag tag-gold`; }
+    if (n1Title) n1Title.textContent = `低利借款 100 萬`;
+    if (n1Rate) { n1Rate.textContent = `利率 2.0%`; n1Rate.setAttribute(`fill`, `var(--data-1)`); }
+    if (n1Sub) n1Sub.textContent = `固定名目債務成本`;
+    if (n2Delta) { n2Delta.textContent = `+1.0% / 年`; n2Delta.setAttribute(`fill`, `var(--tertiary)`); }
+    if (n2Sub2) n2Sub2.textContent = `通膨 3% > 利率 2%`;
+    if (n3Title) n3Title.textContent = `即使只做抗通膨實質配置`;
+    if (n3Rate) { n3Rate.textContent = `+1.0% 購買力`; n3Rate.setAttribute(`fill`, `var(--tertiary)`); }
+    if (n3Cash) n3Cash.textContent = `實質負債成本為 -1.0%`;
+    if (n3RealVal) { n3RealVal.textContent = `借錢當下已鎖定購買力優勢`; n3RealVal.setAttribute(`fill`, `var(--tertiary)`); }
+    if (n3Box) { n3Box.setAttribute(`fill`, `var(--warning-tint)`); n3Box.setAttribute(`stroke`, `var(--data-2)`); }
+    if (n3Head) n3Head.setAttribute(`fill`, `var(--data-2)`);
+    if (kpiNom) { kpiNom.textContent = `0.0%`; kpiNom.style.color = `var(--on-surface-variant)`; }
+    if (kpiErode) { kpiErode.textContent = `+1.0%`; kpiErode.style.color = `var(--tertiary)`; }
+    if (detailTitle) detailTitle.textContent = `第一層紅利：實質負利率效應`;
+    if (detailBody) detailBody.innerHTML = `就算暫不計入高配息投資，只要借款利率（<strong>2%</strong>）低於市場平均通膨率（<strong>3%</strong>），這筆債務每年就替你省下 <strong>1%</strong> 的實質購買力，實質上等同於把未來的便宜貨幣拿來還現在的債。`;
+  } else {
+    if (modeTag) { modeTag.textContent = `對照組：怠惰持現風險`; modeTag.className = `tag tag-bad`; }
+    if (n1Title) n1Title.textContent = `自有現金 100 萬`;
+    if (n1Rate) { n1Rate.textContent = `零負債 / 閒置`; n1Rate.setAttribute(`fill`, `var(--data-4)`); }
+    if (n1Sub) n1Sub.textContent = `看似安全，實則暴露於通膨`;
+    if (n2Delta) { n2Delta.textContent = `-3.0% / 年`; n2Delta.setAttribute(`fill`, `var(--error)`); }
+    if (n2Sub2) n2Sub2.textContent = `購買力每天被時間偷走`;
+    if (n3Title) n3Title.textContent = `未配置於抗通膨資產`;
+    if (n3Rate) { n3Rate.textContent = `-3.0% 實質縮水`; n3Rate.setAttribute(`fill`, `var(--error)`); }
+    if (n3Cash) n3Cash.textContent = `每年隱形蒸發約 3.0 萬購買力`;
+    if (n3RealVal) { n3RealVal.textContent = `幾年內 100 萬縮水至 80 萬`; n3RealVal.setAttribute(`fill`, `var(--error)`); }
+    if (n3Box) { n3Box.setAttribute(`fill`, `var(--error-tint)`); n3Box.setAttribute(`stroke`, `var(--data-4)`); }
+    if (n3Head) n3Head.setAttribute(`fill`, `var(--data-4)`);
+    if (kpiNom) { kpiNom.textContent = `0.0%`; kpiNom.style.color = `var(--error)`; }
+    if (kpiErode) { kpiErode.textContent = `-3.0%`; kpiErode.style.color = `var(--error)`; }
+    if (detailTitle) detailTitle.textContent = `最大風險不是借錢，而是什麼都不做`;
+    if (detailBody) detailBody.innerHTML = `死守現金與害怕負債，會在高通膨時代被「默默收割」。在 3% 通膨下每年購買力淨流失 3%，累積幾年過後，當年辛苦存下的 <strong>100 萬元</strong>，實際只能買到 <strong>80 萬元</strong> 的生活價值。`;
+  }
+}
+
+function focusMechCard(stepNum) {
+  const stepEl = document.getElementById(`mech-detail-step`);
+  const titleEl = document.getElementById(`mech-detail-title`);
+  const bodyEl = document.getElementById(`mech-detail-body`);
+  if (!stepEl || !titleEl || !bodyEl) return;
+
+  if (stepNum === 1) {
+    stepEl.textContent = `FOCUS 01 // 資金成本`;
+    titleEl.textContent = `步驟 01：取得低成本長期負債（2%）`;
+    bodyEl.innerHTML = `關鍵在於利率必須「夠低且可控」，例如低利房貸、保單質押或低利資產融資（約 <strong>2%</strong>）。切勿使用高利信用卡或短期消費貸，否則利率成本會瞬間壓垮所有套利空間。`;
+  } else if (stepNum === 2) {
+    stepEl.textContent = `FOCUS 02 // 通膨稀釋`;
+    titleEl.textContent = `步驟 02：讓通膨（3%）成為你的還款盟友`;
+    bodyEl.innerHTML = `當市場物價每年上漲約 <strong>3%</strong>，錢本身每天都在貶值。若你的債務名目金額固定、利率僅 <strong>2%</strong>，代表你未來用來還債的每一塊錢都變薄了，實際上等於先賺進 <strong>1%</strong> 的購買力。`;
+  } else {
+    stepEl.textContent = `FOCUS 03 // 現金流利差`;
+    titleEl.textContent = `步驟 03：轉入 6–8% 收益工具放大通膨紅利`;
+    bodyEl.innerHTML = `把資金投入年報酬 <strong>6–8%</strong> 以上的股息型 ETF、穩健基金或穩定收租資產，扣掉 2% 借貸成本後，中間 <strong>4–6%</strong> 的利差就是你的「通膨紅利」，持續創造正向現金流。`;
+  }
+}
+
+// ------------------------------------------------------------------
+// SECTION 02: PATTERN EXPLORER DASHBOARD
+// ------------------------------------------------------------------
+function setDashRegime(regime, btn) {
+  appState.dashRegime = regime;
+  updatePillActive(`dash-regime-group`, btn);
+  renderDashboard();
+  persistAppState();
+}
+
+function setDashHorizon(years, btn) {
+  appState.dashHorizon = years;
+  updatePillActive(`dash-horizon-group`, btn);
+  renderDashboard();
+  persistAppState();
+}
+
+function setDashView(view, btn) {
+  appState.dashView = view;
+  updatePillActive(`dash-view-group`, btn);
+  renderDashboard();
+  persistAppState();
+}
+
+function syncDashPillsFromState() {
+  const regimeMap = { mild: 0, base: 1, high: 2 };
+  const horizonMap = { 5: 0, 10: 1, 20: 2 };
+  const viewMap = { real: 0, nominal: 1 };
+
+  const rg = document.getElementById(`dash-regime-group`);
+  if (rg) {
+    const btns = rg.querySelectorAll(`.pill-btn`);
+    if (btns[regimeMap[appState.dashRegime]]) updatePillActive(`dash-regime-group`, btns[regimeMap[appState.dashRegime]]);
+  }
+  const hg = document.getElementById(`dash-horizon-group`);
+  if (hg) {
+    const btns = hg.querySelectorAll(`.pill-btn`);
+    if (btns[horizonMap[appState.dashHorizon]]) updatePillActive(`dash-horizon-group`, btns[horizonMap[appState.dashHorizon]]);
+  }
+  const vg = document.getElementById(`dash-view-group`);
+  if (vg) {
+    const btns = vg.querySelectorAll(`.pill-btn`);
+    if (btns[viewMap[appState.dashView]]) updatePillActive(`dash-view-group`, btns[viewMap[appState.dashView]]);
+  }
+}
+
+function updatePillActive(groupId, activeBtn) {
+  const grp = document.getElementById(groupId);
+  if (!grp || !activeBtn) return;
+  grp.querySelectorAll(`.pill-btn`).forEach((b) => b.classList.remove(`active`));
+  activeBtn.classList.add(`active`);
+}
+
+function renderDashboard() {
+  const inf = REGIMES[appState.dashRegime].inflation;
+  const years = appState.dashHorizon;
+  const isReal = appState.dashView === `real`;
+
+  const res = computeScenario(100, 2.0, inf, 7.0, years);
+
+  const cashVal = isReal ? res.cashReal : 100.0;
+  const debtVal = isReal ? res.debtPrincipalOnlyReal : 100.0;
+  const netVal = isReal ? res.netReal : res.netNominal;
+  const edgeVal = netVal - cashVal;
+
+  const kCash = document.getElementById(`dash-kpi-cash`);
+  const kCashSub = document.getElementById(`dash-kpi-cash-sub`);
+  const kDebt = document.getElementById(`dash-kpi-debt`);
+  const kDebtSub = document.getElementById(`dash-kpi-debt-sub`);
+  const kNet = document.getElementById(`dash-kpi-net`);
+  const kNetSub = document.getElementById(`dash-kpi-net-sub`);
+  const kEdge = document.getElementById(`dash-kpi-edge`);
+  const kEdgeSub = document.getElementById(`dash-kpi-edge-sub`);
+
+  if (kCash) kCash.textContent = fmtWan(cashVal);
+  if (kCashSub) kCashSub.textContent = isReal ? `購買力縮水 -${(100 - cashVal).toFixed(1)}%` : `名目不變但實質僅剩 ${fmtWan(res.cashReal)}`;
+  if (kDebt) kDebt.textContent = fmtWan(debtVal);
+  if (kDebtSub) kDebtSub.textContent = isReal ? `100 萬本金等值還款壓力減輕 ${(100 - debtVal).toFixed(1)}%` : `實際等值購買力負擔已降至 ${fmtWan(res.debtPrincipalOnlyReal)}`;
+  if (kNet) kNet.textContent = fmtWan(netVal);
+  if (kNetSub) kNetSub.textContent = isReal ? `扣除 2% 融資成本後之實質淨資產` : `名目累積淨收益（未折現）`;
+  if (kEdge) kEdge.textContent = fmtSignedWan(edgeVal);
+  if (kEdgeSub) kEdgeSub.textContent = `${years} 年期策略領先死守現金幅度`;
+
+  const titleEl = document.getElementById(`dash-chart-title`);
+  if (titleEl) {
+    titleEl.textContent = `${years} 年期${isReal ? `實質購買力` : `名目金額`}分歧曲線（通膨 ${inf.toFixed(1)}%，單位：萬元）`;
+  }
+
+  // Build trajectory points
+  const labels = [];
+  const cashSeries = [];
+  const debtSeries = [];
+  const netSeries = [];
+
+  for (let t = 0; t <= years; t++) {
+    labels.push(`第 ${t} 年`);
+    const step = computeScenario(100, 2.0, inf, 7.0, t);
+    cashSeries.push(Number((isReal ? step.cashReal : 100).toFixed(2)));
+    debtSeries.push(Number((isReal ? step.debtPrincipalOnlyReal : 100).toFixed(2)));
+    netSeries.push(Number((isReal ? step.netReal : step.netNominal).toFixed(2)));
+  }
+
+  renderDashChart(labels, cashSeries, debtSeries, netSeries, isReal);
+  renderSensitivityMatrix(inf);
+}
+
+function renderDashChart(labels, cashSeries, debtSeries, netSeries, isReal) {
+  const canvas = document.getElementById(`dash-trajectory-chart`);
+  if (!canvas || typeof Chart === `undefined`) return;
+  const ctx = canvas.getContext(`2d`);
+
+  if (dashChartInstance) {
+    dashChartInstance.destroy();
+  }
+
+  const cs = getComputedStyle(document.documentElement);
+  const c1 = cs.getPropertyValue(`--data-1`).trim();
+  const c2 = cs.getPropertyValue(`--data-2`).trim();
+  const c4 = cs.getPropertyValue(`--data-4`).trim();
+  const gridC = cs.getPropertyValue(`--outline-variant`).trim();
+  const textC = cs.getPropertyValue(`--on-surface-variant`).trim();
+
+  dashChartInstance = new Chart(ctx, {
+    type: `line`,
+    data: {
+      labels,
+      datasets: [
+        {
+          label: isReal ? `借 100 萬＋7%投資 實質淨值` : `借 100 萬＋7%投資 名目淨值`,
+          data: netSeries,
+          borderColor: c1,
+          backgroundColor: c1,
+          borderWidth: 3,
+          pointRadius: 2.5,
+          tension: 0.25
+        },
+        {
+          label: isReal ? `死守 100 萬現金 實質購買力` : `死守 100 萬現金 名目金額`,
+          data: cashSeries,
+          borderColor: c4,
+          backgroundColor: c4,
+          borderWidth: 2.5,
+          borderDash: [5, 4],
+          pointRadius: 2,
+          tension: 0.2
+        },
+        {
+          label: isReal ? `100 萬固定本金債務 實質壓力` : `100 萬固定本金債務 名目`,
+          data: debtSeries,
+          borderColor: c2,
+          backgroundColor: c2,
+          borderWidth: 2,
+          borderDash: [2, 3],
+          pointRadius: 0,
+          tension: 0.2
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: `index`, intersect: false },
+      plugins: {
+        legend: {
+          position: `top`,
+          labels: { color: textC, boxWidth: 16, font: { size: 12, weight: `600` } }
+        },
+        tooltip: {
+          callbacks: {
+            label: (ctxItem) => `${ctxItem.dataset.label}: ${ctxItem.parsed.y.toFixed(1)} 萬元`
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { color: textC, maxTicksLimit: 7 }
+        },
+        y: {
+          grid: { color: gridC },
+          ticks: {
+            color: textC,
+            callback: (v) => `${v} 萬`
+          }
+        }
+      }
+    }
+  });
+}
+
+const MATRIX_LOANS = [1.5, 2.0, 3.5, 5.0];
+const MATRIX_RETURNS = [0.0, 4.0, 6.0, 8.0];
+let selectedMatrixCell = { loan: 2.0, ret: 6.0 };
+
+function renderSensitivityMatrix(inf) {
+  const infLbl = document.getElementById(`matrix-inf-label`);
+  if (infLbl) infLbl.textContent = `通膨 ${inf.toFixed(1)}%`;
+
+  const tbody = document.getElementById(`sensitivity-matrix-body`);
+  if (!tbody) return;
+  tbody.innerHTML = ``;
+
+  MATRIX_LOANS.forEach((loan) => {
+    const tr = document.createElement(`tr`);
+    const th = document.createElement(`th`);
+    th.textContent = `${loan.toFixed(1)}% 借`;
+    tr.appendChild(th);
+
+    MATRIX_RETURNS.forEach((ret) => {
+      const td = document.createElement(`td`);
+      // Real edge over holding cash = (ret - loan) + inf
+      // Net spread of strategy = ret - loan, real borrowing cost = loan - inf
+      const netSpread = ret - loan;
+      const realEdgeVsCash = netSpread + inf;
+      let cls = `cell-neg`;
+      if (ret === 0 || netSpread < 0) cls = `cell-neg`;
+      else if (netSpread >= 4.0) cls = `cell-strong-pos`;
+      else if (netSpread >= 1.5) cls = `cell-pos`;
+      else cls = `cell-neutral`;
+
+      const isSel = selectedMatrixCell.loan === loan && selectedMatrixCell.ret === ret;
+      const btn = document.createElement(`button`);
+      btn.type = `button`;
+      btn.className = `matrix-cell-btn ${cls}${isSel ? ` selected` : ``}`;
+      btn.textContent = fmtSignedPct(netSpread);
+      btn.title = `借款 ${loan}% / 報酬 ${ret}%：名目利差 ${fmtSignedPct(netSpread)}`;
+      btn.onclick = function() {
+        selectedMatrixCell = { loan, ret };
+        renderSensitivityMatrix(inf);
+      };
+      td.appendChild(btn);
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+
+  updateMatrixReadout(selectedMatrixCell.loan, selectedMatrixCell.ret, inf);
+}
+
+function updateMatrixReadout(loan, ret, inf) {
+  const tag = document.getElementById(`matrix-zone-tag`);
+  const txt = document.getElementById(`matrix-readout-text`);
+  if (!tag || !txt) return;
+
+  const realBorrowCost = loan - inf; // negative means inflation pays you
+  const netSpread = ret - loan;
+  const vsCash = netSpread + inf;
+
+  if (ret === 0) {
+    tag.className = `tag tag-bad`;
+    tag.textContent = `惡性壞債（無產出消費）`;
+    txt.innerHTML = `借款 <strong>${loan.toFixed(1)}%</strong> 用於 <strong>0% 產出消費</strong>：每年純付利息 ${loan.toFixed(1)}%，無任何投資對沖，屬於典型拖垮現金流的惡性負債。`;
+  } else if (netSpread < 0) {
+    tag.className = `tag tag-bad`;
+    tag.textContent = `負利差警戒區`;
+    txt.innerHTML = `借款 <strong>${loan.toFixed(1)}%</strong> × 投資 <strong>${ret.toFixed(1)}%</strong>（通膨 ${inf.toFixed(1)}%）：投資報酬無法覆蓋利息，每年倒虧 <strong>${netSpread.toFixed(1)}%</strong> 利差，不應啟動借貸槓桿。`;
+  } else if (netSpread < 2.0) {
+    tag.className = `tag tag-gold`;
+    tag.textContent = `低安全邊際區`;
+    txt.innerHTML = `借款 <strong>${loan.toFixed(1)}%</strong> × 投資 <strong>${ret.toFixed(1)}%</strong>（通膨 ${inf.toFixed(1)}%）：雖有 <strong>+${netSpread.toFixed(1)}%</strong> 微幅利差，但若升息或報酬波動極易轉負，安全緩衝不足。`;
+  } else {
+    tag.className = `tag tag-good`;
+    tag.textContent = `高勝率通膨紅利區`;
+    txt.innerHTML = `借款 <strong>${loan.toFixed(1)}%</strong> × 投資 <strong>${ret.toFixed(1)}%</strong>（通膨 ${inf.toFixed(1)}%）：實質借貸成本 <strong>${realBorrowCost > 0 ? `+` : ``}${realBorrowCost.toFixed(1)}%</strong>，名目投資利差 <strong>+${netSpread.toFixed(1)}%</strong>，相對持有現金每年領先 <strong>+${vsCash.toFixed(1)}%</strong>。`;
+  }
+}
+
+// ------------------------------------------------------------------
+// SECTION 03: GOOD VS BAD DEBT ANATOMY
+// ------------------------------------------------------------------
+function selectArchetype(key, btn) {
+  appState.archetype = key;
+  const grid = document.getElementById(`archetype-grid`);
+  if (grid) {
+    grid.querySelectorAll(`.archetype-card`).forEach((c) => c.classList.remove(`active`));
+  }
+  if (btn) btn.classList.add(`active`);
+
+  const data = ARCHETYPES[key];
+  if (!data) return;
+
+  const header = document.getElementById(`anat-header`);
+  const badge = document.getElementById(`anat-badge`);
+  const loanRate = document.getElementById(`anat-loan-rate`);
+  const tBox = document.getElementById(`anat-target-box`);
+  const tName = document.getElementById(`anat-target-name`);
+  const tYield = document.getElementById(`anat-target-yield`);
+  const verdict = document.getElementById(`anat-verdict-line`);
+  const retPath = document.getElementById(`anat-return-path`);
+  const scCf = document.getElementById(`anat-score-cf`);
+  const scInf = document.getElementById(`anat-score-inf`);
+  const scNw = document.getElementById(`anat-score-nw`);
+
+  if (header) header.textContent = data.header;
+  if (badge) { badge.textContent = data.badge; badge.className = data.badgeClass; }
+  if (loanRate) loanRate.textContent = data.loanRateText;
+  if (tBox) { tBox.setAttribute(`fill`, data.targetFill); tBox.setAttribute(`stroke`, data.targetStroke); }
+  if (tName) tName.textContent = data.targetName;
+  if (tYield) { tYield.textContent = data.targetYield; tYield.setAttribute(`fill`, data.verdictColor); }
+  if (verdict) { verdict.textContent = data.verdict; verdict.setAttribute(`fill`, data.verdictColor); }
+  if (retPath) {
+    retPath.setAttribute(`stroke`, data.isGood ? `var(--data-3)` : `var(--data-4)`);
+    retPath.setAttribute(`marker-end`, data.isGood ? `url(#anat-arrow-pos)` : `url(#anat-arrow-neg)`);
+  }
+  if (scCf) { scCf.textContent = data.scoreCf; scCf.style.color = data.verdictColor; }
+  if (scInf) { scInf.textContent = data.scoreInf; scInf.style.color = data.verdictColor; }
+  if (scNw) { scNw.textContent = data.scoreNw; scNw.style.color = data.verdictColor; }
+}
+
+// ------------------------------------------------------------------
+// SECTION 04: CALCULATOR & STATEFUL SCENARIO TRACKER
+// ------------------------------------------------------------------
+function syncPrincipalFromSlider(val) {
+  const num = document.getElementById(`input-principal`);
+  if (num) num.value = val;
+  onCalcInputChanged();
+}
+function syncPrincipalFromNumber(val) {
+  const slider = document.getElementById(`slider-principal`);
+  if (slider) slider.value = Math.max(20, Math.min(1000, Number(val) || 20));
+  onCalcInputChanged();
+}
+
+function syncLoanFromSlider(val) {
+  const num = document.getElementById(`input-loan`);
+  if (num) num.value = val;
+  onCalcInputChanged();
+}
+function syncLoanFromNumber(val) {
+  const slider = document.getElementById(`slider-loan`);
+  if (slider) slider.value = Math.max(0.5, Math.min(15, Number(val) || 0.5));
+  onCalcInputChanged();
+}
+
+function syncInflationFromSlider(val) {
+  const num = document.getElementById(`input-inflation`);
+  if (num) num.value = val;
+  onCalcInputChanged();
+}
+function syncInflationFromNumber(val) {
+  const slider = document.getElementById(`slider-inflation`);
+  if (slider) slider.value = Math.max(0, Math.min(8, Number(val) || 0));
+  onCalcInputChanged();
+}
+
+function syncReturnFromSlider(val) {
+  const num = document.getElementById(`input-return`);
+  if (num) num.value = val;
+  onCalcInputChanged();
+}
+function syncReturnFromNumber(val) {
+  const slider = document.getElementById(`slider-return`);
+  if (slider) slider.value = Math.max(0, Math.min(14, Number(val) || 0));
+  onCalcInputChanged();
+}
+
+function syncYearsFromSlider(val) {
+  const num = document.getElementById(`input-years`);
+  if (num) num.value = val;
+  onCalcInputChanged();
+}
+function syncYearsFromNumber(val) {
+  const slider = document.getElementById(`slider-years`);
+  if (slider) slider.value = Math.max(1, Math.min(30, Number(val) || 1));
+  onCalcInputChanged();
+}
+
+function readCalcInputsToState() {
+  const nameEl = document.getElementById(`calc-name`);
+  const pEl = document.getElementById(`input-principal`);
+  const lEl = document.getElementById(`input-loan`);
+  const iEl = document.getElementById(`input-inflation`);
+  const rEl = document.getElementById(`input-return`);
+  const yEl = document.getElementById(`input-years`);
+
+  appState.calc = {
+    name: (nameEl ? nameEl.value.trim() : ``) || `自訂情境試算`,
+    principal: Math.max(1, Number(pEl ? pEl.value : 100) || 100),
+    loanRate: Math.max(0, Number(lEl ? lEl.value : 2) || 0),
+    inflationRate: Math.max(0, Number(iEl ? iEl.value : 3) || 0),
+    returnRate: Math.max(0, Number(rEl ? rEl.value : 7) || 0),
+    years: Math.max(1, Math.round(Number(yEl ? yEl.value : 10) || 10))
+  };
+}
+
+function applyCalcStateToInputs() {
+  const c = appState.calc;
+  const map = [
+    [`calc-name`, c.name],
+    [`input-principal`, c.principal], [`slider-principal`, Math.min(1000, c.principal)],
+    [`input-loan`, c.loanRate], [`slider-loan`, Math.min(15, c.loanRate)],
+    [`input-inflation`, c.inflationRate], [`slider-inflation`, Math.min(8, c.inflationRate)],
+    [`input-return`, c.returnRate], [`slider-return`, Math.min(14, c.returnRate)],
+    [`input-years`, c.years], [`slider-years`, Math.min(30, c.years)]
+  ];
+  map.forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = val;
+  });
+}
+
+function loadCalcPreset(preset, btn) {
+  if (btn && btn.parentElement) {
+    btn.parentElement.querySelectorAll(`.pill-btn`).forEach((b) => b.classList.remove(`active`));
+    btn.classList.add(`active`);
+  }
+  const presets = {
+    source_base: { name: `來源基準：低利房貸＋7%股息ETF`, principal: 100, loanRate: 2.0, inflationRate: 3.0, returnRate: 7.0, years: 10 },
+    conservative: { name: `穩健收息：2.2%貸＋6%債息ETF`, principal: 100, loanRate: 2.2, inflationRate: 3.0, returnRate: 6.0, years: 10 },
+    rate_hike: { name: `升息壓力測試：4.5%貸＋6.5%投`, principal: 100, loanRate: 4.5, inflationRate: 3.0, returnRate: 6.5, years: 10 },
+    bad_debt: { name: `惡性壞債對照：12%消費債無產出`, principal: 100, loanRate: 12.0, inflationRate: 3.0, returnRate: 0.0, years: 5 }
+  };
+  if (presets[preset]) {
+    appState.calc = Object.assign({}, presets[preset]);
+    applyCalcStateToInputs();
+    updateCalculatorOutputs();
+    persistAppState();
+  }
+}
+
+function onCalcInputChanged() {
+  readCalcInputsToState();
+  updateCalculatorOutputs();
+  persistAppState();
+}
+
+function classifyScenario(c, res) {
+  if (c.returnRate === 0 && c.loanRate > 0) {
+    return { label: `惡性壞債`, cls: `tag tag-bad`, title: `惡性負債警報：純消耗借款正在吞噬未來現金流`, color: `var(--error)`, border: `var(--data-4)` };
+  }
+  if (res.nominalSpread < 0) {
+    return { label: `負利差警戒`, cls: `tag tag-bad`, title: `負利差虧損：借款成本高於資產報酬，不建議啟動`, color: `var(--error)`, border: `var(--data-4)` };
+  }
+  if (res.nominalSpread < 2.0) {
+    return { label: `邊際偏低`, cls: `tag tag-gold`, title: `安全邊際偏窄：升息或報酬波動可能抵銷紅利`, color: `var(--tertiary)`, border: `var(--data-2)` };
+  }
+  return { label: `良性負債`, cls: `tag tag-good`, title: `良性負債結構：每年穩定創造通膨紅利`, color: `var(--positive)`, border: `var(--data-3)` };
+}
+
+function updateCalculatorOutputs() {
+  const c = appState.calc;
+  const res = computeScenario(c.principal, c.loanRate, c.inflationRate, c.returnRate, c.years);
+  const verdict = classifyScenario(c, res);
+
+  const banner = document.getElementById(`calc-verdict-banner`);
+  const vTitle = document.getElementById(`calc-verdict-title`);
+  const vBadge = document.getElementById(`calc-verdict-badge`);
+  const vDesc = document.getElementById(`calc-verdict-desc`);
+
+  if (banner) banner.style.borderTopColor = verdict.border;
+  if (vTitle) { vTitle.textContent = verdict.title; vTitle.style.color = verdict.color; }
+  if (vBadge) { vBadge.textContent = `利差 ${fmtSignedPct(res.nominalSpread)}`; vBadge.className = verdict.cls; }
+  if (vDesc) {
+    const borrowMsg = res.realDebtBonus >= 0
+      ? `借款利率低於通膨 ${res.realDebtBonus.toFixed(1)}%`
+      : `借款利率高於通膨 ${Math.abs(res.realDebtBonus).toFixed(1)}%`;
+    vDesc.textContent = `${borrowMsg}，投資報酬與借款利差為 ${fmtSignedPct(res.nominalSpread)}。${c.years} 年後，此策略實質淨值比死守現金相差 ${fmtSignedWan(res.edgeOverCash)}。`;
+  }
+
+  const outSpread = document.getElementById(`calc-out-spread`);
+  const outSpreadSub = document.getElementById(`calc-out-spread-sub`);
+  const outGain = document.getElementById(`calc-out-real-gain`);
+  const outGainSub = document.getElementById(`calc-out-real-sub`);
+  const outDebt = document.getElementById(`calc-out-debt-real`);
+  const outDebtSub = document.getElementById(`calc-out-debt-sub`);
+  const outRatio = document.getElementById(`calc-out-nom-ratio`);
+
+  if (outSpread) {
+    outSpread.textContent = `${fmtSignedPct(res.totalRelativeEdgeRate)} / 年`;
+    outSpread.style.color = res.totalRelativeEdgeRate >= 0 ? `var(--positive)` : `var(--error)`;
+  }
+  if (outSpreadSub) {
+    outSpreadSub.textContent = `抗通膨減債 ${fmtSignedPct(res.realDebtBonus)} · 投資利差 ${fmtSignedPct(res.nominalSpread)}`;
+  }
+  if (outGain) {
+    outGain.textContent = fmtSignedWan(res.edgeOverCash);
+    outGain.style.color = res.edgeOverCash >= 0 ? `var(--secondary)` : `var(--error)`;
+  }
+  if (outGainSub) {
+    outGainSub.textContent = `對比不借不投（死守現金僅剩 ${fmtWan(res.cashReal)}）`;
+  }
+  if (outDebt) outDebt.textContent = fmtWan(res.debtPrincipalOnlyReal);
+  if (outDebtSub) outDebtSub.textContent = `原借 ${c.principal} 萬於 ${c.years} 年後等值購買力`;
+  if (outRatio) outRatio.textContent = `${res.assetNominal.toFixed(1)} / ${res.debtNominal.toFixed(1)} 萬`;
+
+  renderCalcCompareChart(c, res);
+}
+
+function renderCalcCompareChart(c, res) {
+  const canvas = document.getElementById(`calc-compare-chart`);
+  if (!canvas || typeof Chart === `undefined`) return;
+  const ctx = canvas.getContext(`2d`);
+
+  if (calcChartInstance) {
+    calcChartInstance.destroy();
+  }
+
+  const cs = getComputedStyle(document.documentElement);
+  const c1 = cs.getPropertyValue(`--data-1`).trim();
+  const c3 = cs.getPropertyValue(`--data-3`).trim();
+  const c4 = cs.getPropertyValue(`--data-4`).trim();
+  const gridC = cs.getPropertyValue(`--outline-variant`).trim();
+  const textC = cs.getPropertyValue(`--on-surface-variant`).trim();
+
+  const strategyBarColor = res.netReal >= res.cashReal ? c3 : c4;
+
+  calcChartInstance = new Chart(ctx, {
+    type: `bar`,
+    data: {
+      labels: [
+        `初始本金起點`,
+        `死守現金 (${c.years}年後實質)`,
+        `借貸配置 資產實質總額`,
+        `扣除實質債務後 淨資產`
+      ],
+      datasets: [{
+        label: `實質購買力（萬元）`,
+        data: [
+          Number(c.principal.toFixed(1)),
+          Number(res.cashReal.toFixed(1)),
+          Number(res.assetReal.toFixed(1)),
+          Number(res.netReal.toFixed(1))
+        ],
+        backgroundColor: [c1, c4, c1, strategyBarColor],
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (item) => `${item.parsed.y.toFixed(1)} 萬元`
+          }
+        }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: textC, font: { size: 11 } } },
+        y: {
+          grid: { color: gridC },
+          ticks: { color: textC, callback: (v) => `${v} 萬` }
+        }
+      }
+    }
+  });
+}
+
+function showCalcMessage(text, type) {
+  const el = document.getElementById(`calc-status-msg`);
+  if (!el) return;
+  el.textContent = text;
+  el.className = `status-msg visible ${type || `success`}`;
+  setTimeout(() => {
+    if (el) el.classList.remove(`visible`);
+  }, 3200);
+}
+
+function saveCurrentScenario() {
+  readCalcInputsToState();
+  const c = appState.calc;
+  const res = computeScenario(c.principal, c.loanRate, c.inflationRate, c.returnRate, c.years);
+  const verdict = classifyScenario(c, res);
+
+  const entry = {
+    id: `sc_${Date.now()}`,
+    name: c.name,
+    principal: c.principal,
+    loanRate: c.loanRate,
+    inflationRate: c.inflationRate,
+    returnRate: c.returnRate,
+    years: c.years,
+    netReal: Number(res.netReal.toFixed(1)),
+    edgeOverCash: Number(res.edgeOverCash.toFixed(1)),
+    verdictLabel: verdict.label,
+    verdictCls: verdict.cls
+  };
+
+  appState.savedScenarios.unshift(entry);
+  if (appState.savedScenarios.length > 20) {
+    appState.savedScenarios = appState.savedScenarios.slice(0, 20);
+  }
+  renderTrackerTable();
+  persistAppState();
+  showCalcMessage(`已儲存「${entry.name}」至比較帳本`, `success`);
+}
+
+function loadSavedScenario(id) {
+  const found = appState.savedScenarios.find((s) => s.id === id);
+  if (!found) return;
+  appState.calc = {
+    name: found.name,
+    principal: found.principal,
+    loanRate: found.loanRate,
+    inflationRate: found.inflationRate,
+    returnRate: found.returnRate,
+    years: found.years
+  };
+  applyCalcStateToInputs();
+  updateCalculatorOutputs();
+  persistAppState();
+  showCalcMessage(`已載入「${found.name}」參數`, `success`);
+}
+
+function deleteSavedScenario(id) {
+  appState.savedScenarios = appState.savedScenarios.filter((s) => s.id !== id);
+  renderTrackerTable();
+  persistAppState();
+}
+
+function resetTrackerScenarios(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `再點一次確認清空`;
+    setTimeout(() => {
+      if (btn && btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `清空所有紀錄`;
+      }
+    }, 3500);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `清空所有紀錄`;
+  appState.savedScenarios = [];
+  renderTrackerTable();
+  persistAppState();
+}
+
+function renderTrackerTable() {
+  const emptyEl = document.getElementById(`tracker-empty-state`);
+  const wrapEl = document.getElementById(`tracker-table-wrap`);
+  const tbody = document.getElementById(`tracker-table-body`);
+  const resetBtn = document.getElementById(`reset-tracker-btn`);
+  if (!emptyEl || !wrapEl || !tbody) return;
+
+  const list = appState.savedScenarios || [];
+  if (list.length === 0) {
+    emptyEl.style.display = `block`;
+    wrapEl.style.display = `none`;
+    if (resetBtn) resetBtn.style.display = `none`;
+    tbody.innerHTML = ``;
+    return;
+  }
+
+  emptyEl.style.display = `none`;
+  wrapEl.style.display = `block`;
+  if (resetBtn) resetBtn.style.display = `inline-flex`;
+
+  tbody.innerHTML = ``;
+  list.forEach((s) => {
+    const tr = document.createElement(`tr`);
+
+    const tdName = document.createElement(`td`);
+    tdName.style.fontWeight = `600`;
+    tdName.textContent = s.name;
+    tr.appendChild(tdName);
+
+    const cells = [
+      `${s.principal} 萬`,
+      `${s.loanRate.toFixed(1)}%`,
+      `${s.inflationRate.toFixed(1)}%`,
+      `${s.returnRate.toFixed(1)}%`,
+      `${s.years} 年`,
+      `${s.netReal.toFixed(1)} 萬`,
+      fmtSignedWan(s.edgeOverCash)
+    ];
+    cells.forEach((val, idx) => {
+      const td = document.createElement(`td`);
+      td.className = `num-col`;
+      td.textContent = val;
+      if (idx === 6) {
+        td.style.fontWeight = `700`;
+        td.style.color = s.edgeOverCash >= 0 ? `var(--positive)` : `var(--error)`;
+      }
+      tr.appendChild(td);
+    });
+
+    const tdTag = document.createElement(`td`);
+    const span = document.createElement(`span`);
+    span.className = s.verdictCls || `tag tag-slate`;
+    span.textContent = s.verdictLabel;
+    tdTag.appendChild(span);
+    tr.appendChild(tdTag);
+
+    const tdOps = document.createElement(`td`);
+    tdOps.className = `num-col`;
+    tdOps.style.whiteSpace = `nowrap`;
+
+    const loadBtn = document.createElement(`button`);
+    loadBtn.type = `button`;
+    loadBtn.className = `btn btn-secondary btn-sm`;
+    loadBtn.textContent = `載入`;
+    loadBtn.style.marginRight = `var(--space-xs)`;
+    loadBtn.onclick = function() { loadSavedScenario(s.id); };
+
+    const delBtn = document.createElement(`button`);
+    delBtn.type = `button`;
+    delBtn.className = `btn btn-danger-outline btn-sm`;
+    delBtn.textContent = `刪除`;
+    delBtn.onclick = function() { deleteSavedScenario(s.id); };
+
+    tdOps.appendChild(loadBtn);
+    tdOps.appendChild(delBtn);
+    tr.appendChild(tdOps);
+
+    tbody.appendChild(tr);
+  });
+}
+
+function exportScenariosCsv() {
+  const list = appState.savedScenarios && appState.savedScenarios.length > 0
+    ? appState.savedScenarios
+    : [(() => {
+        readCalcInputsToState();
+        const c = appState.calc;
+        const res = computeScenario(c.principal, c.loanRate, c.inflationRate, c.returnRate, c.years);
+        const v = classifyScenario(c, res);
+        return {
+          name: c.name,
+          principal: c.principal,
+          loanRate: c.loanRate,
+          inflationRate: c.inflationRate,
+          returnRate: c.returnRate,
+          years: c.years,
+          netReal: Number(res.netReal.toFixed(1)),
+          edgeOverCash: Number(res.edgeOverCash.toFixed(1)),
+          verdictLabel: v.label
+        };
+      })()];
+
+  const header = `情境名稱,本金(萬),借款利率(%),通膨率(%),投資報酬率(%),年期(年),期末實質淨值(萬),相對現金優勢(萬),結構判定`;
+  const rows = list.map((s) =>
+    `"${String(s.name).replace(/"/g, `""`)}",${s.principal},${s.loanRate},${s.inflationRate},${s.returnRate},${s.years},${s.netReal},${s.edgeOverCash},"${s.verdictLabel}"`
+  );
+  const csvContent = `\uFEFF${header}\n${rows.join(`\n`)}`;
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: csvContent,
+      contentType: `text/csv`,
+      encoding: `UTF-8`,
+      filename: `inflation_debt_scenarios.csv`
+    });
+    showCalcMessage(`已匯出 CSV 比較表`, `success`);
+  } else {
+    const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement(`a`);
+    a.href = url;
+    a.download = `inflation_debt_scenarios.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showCalcMessage(`已下載 CSV 檔案`, `success`);
+  }
+}
+
+// ------------------------------------------------------------------
+// STATE PERSISTENCE VIA notebookAppApi
+// ------------------------------------------------------------------
+async function persistAppState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState({
+        heroErosion: appState.heroErosion,
+        dashRegime: appState.dashRegime,
+        dashHorizon: appState.dashHorizon,
+        dashView: appState.dashView,
+        calc: appState.calc,
+        savedScenarios: appState.savedScenarios
+      });
+    }
+  } catch (err) {
+    // Graceful no-op outside host environment
+  }
+}
+
+async function restorePersistedState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (typeof saved.heroErosion === `number`) appState.heroErosion = saved.heroErosion;
+        if (saved.dashRegime && REGIMES[saved.dashRegime]) appState.dashRegime = saved.dashRegime;
+        if (typeof saved.dashHorizon === `number`) appState.dashHorizon = saved.dashHorizon;
+        if (saved.dashView === `real` || saved.dashView === `nominal`) appState.dashView = saved.dashView;
+        if (saved.calc && typeof saved.calc === `object`) {
+          appState.calc = Object.assign({}, appState.calc, saved.calc);
+        }
+        if (Array.isArray(saved.savedScenarios)) {
+          appState.savedScenarios = saved.savedScenarios;
+        }
+      }
+    }
+  } catch (err) {
+    // Graceful fallback to defaults
+  }
+}
+
+// ------------------------------------------------------------------
+// INITIALIZATION & SCROLL REVEAL
+// ------------------------------------------------------------------
+function setupRevealObserver() {
+  const els = document.querySelectorAll(`.reveal`);
+  if (!(`IntersectionObserver` in window)) {
+    els.forEach((el) => el.classList.add(`is-visible`));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add(`is-visible`);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  els.forEach((el) => io.observe(el));
+}
+
+async function initApp() {
+  await restorePersistedState();
+
+  // Sync hero
+  const hSlider = document.getElementById(`hero-erosion-slider`);
+  const hNum = document.getElementById(`hero-erosion-num`);
+  if (hSlider) hSlider.value = appState.heroErosion;
+  if (hNum) hNum.value = appState.heroErosion;
+  updateHeroScale(appState.heroErosion);
+
+  // Sync Section 01
+  setMechanismMode(appState.mechMode, null);
+
+  // Sync Section 02
+  syncDashPillsFromState();
+  renderDashboard();
+
+  // Sync Section 03
+  selectArchetype(appState.archetype, null);
+
+  // Sync Section 04
+  applyCalcStateToInputs();
+  updateCalculatorOutputs();
+  renderTrackerTable();
+
+  // Icons & Reveal
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+  setupRevealObserver();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

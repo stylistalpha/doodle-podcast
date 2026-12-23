@@ -1,0 +1,2675 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>房屋申貸前實戰情報指南：銀行審核邏輯、槓桿試算與準備追蹤</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #785008;
+      --warning-soft: #f5e6c4;
+      --focus: #1f4e5f;
+
+      /* Fonts (Traditional Chinese + Briefing Latin/Mono) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape & Style Effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.4rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0;
+      text-transform: none;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      white-space: nowrap;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.2rem);
+      line-height: 1.6;
+      color: var(--secondary);
+      max-width: 65ch;
+      margin: 0;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Quick Jump Index Bar */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .nav-chip-num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-size: 0.8rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-soft);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .tag-gold {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .tag-petrol {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Grids & Layouts */
+    .split-2-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-2-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Container Queries for Interactive Cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 560px) {
+      .kpi-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Interactive Blueprint SVG Hero */
+    .blueprint-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--card-border);
+    }
+    .svg-hotspot {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-hotspot:hover {
+      opacity: 0.92;
+    }
+    .hotspot-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .hotspot-tab {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .hotspot-tab:hover {
+      background: var(--surface-container);
+    }
+    .hotspot-tab.is-active {
+      background: var(--surface-container);
+      box-shadow: inset 4px 0 0 var(--primary-container);
+      border-color: var(--outline);
+    }
+
+    /* Form Controls */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+    .field-unit {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      margin: 0;
+    }
+    input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-align: right;
+    }
+    input[type="number"]:focus {
+      border-color: var(--secondary);
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      height: 360px;
+      margin-top: var(--space-md);
+    }
+
+    /* Archetype Explorer & Table */
+    .archetype-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .meter-track {
+      height: 10px;
+      width: 100%;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .briefing-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.9375rem;
+    }
+    table.briefing-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+    table.briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.briefing-table tr.is-highlighted td {
+      background: var(--tertiary-soft);
+    }
+    .num-col {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Cashflow X-Ray Toggle Switches */
+    .xray-toggle-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .xray-toggle-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .xray-toggle-btn:hover {
+      background: var(--surface-container);
+    }
+    .xray-toggle-btn.is-on {
+      border-color: var(--outline);
+      background: var(--surface-container);
+    }
+    .switch-pill {
+      flex-shrink: 0;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--surface-container-high);
+      position: relative;
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+    .switch-pill::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--surface-container-low);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .xray-toggle-btn.is-on .switch-pill {
+      background: var(--secondary);
+    }
+    .xray-toggle-btn.is-on .switch-pill.is-negative {
+      background: var(--error);
+    }
+    .xray-toggle-btn.is-on .switch-pill::after {
+      transform: translateX(20px);
+    }
+
+    /* Checklist Tracker */
+    .checklist-phase {
+      margin-top: var(--space-md);
+    }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .checklist-item:hover {
+      background: var(--surface-container);
+    }
+    .checklist-item + .checklist-item {
+      margin-top: var(--space-xs);
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--positive);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .checklist-item.is-checked .check-title {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+
+    /* Credit Inquiry Bank Cards */
+    .bank-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .bank-row + .bank-row {
+      margin-top: var(--space-xs);
+    }
+    .bank-mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .mini-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mini-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .mini-btn.active-soft {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .mini-btn.active-hard {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .mini-btn.active-over {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Inline status banner */
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin-top: var(--space-md);
+    }
+    .status-banner.is-ok {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    .status-banner.is-warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-left: 4px solid var(--warning);
+    }
+    .status-banner.is-danger {
+      background: var(--error-soft);
+      color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .split-2-asymmetric,
+      .split-2-equal,
+      .kpi-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .chart-box {
+        min-height: 300px;
+        height: 300px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO BRIEFING & INTERACTIVE ARCHITECTURAL SCHEMATIC -->
+    <header class="reveal-section is-visible" id="top-briefing">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BRIEFING // 房貸核貸實戰簡報</span>
+          <span class="dossier-meta">PRE-LOAN DOSSIER · 6–12 MONTHS LEAD TIME</span>
+        </div>
+        <span class="dossier-meta">繁體中文互動視覺指南</span>
+      </div>
+
+      <h1 class="title">買房申貸前，銀行沒說出口的審核底牌</h1>
+      <p class="standfirst">
+        除了搶標預售屋或法拍屋，一次全額付現等於主動放棄低利槓桿。銀行極度重視「有課稅的穩定薪轉」與「一年良好互動」，對自由業與跨區鑑價則藏著許多未明說的扣分地雷。點擊下方架構圖，逐層拆解核貸真相。
+      </p>
+
+      <nav class="quick-nav" aria-label="章節快速導覽">
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-leverage')">
+          <span class="nav-chip-num">01</span> 資金槓桿與轉投資試算
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-underwriting')">
+          <span class="nav-chip-num">02</span> 銀行職業分級與金流 X 光
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-appraisal')">
+          <span class="nav-chip-num">03</span> 當地銀行實地勘查機制
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-tracker')">
+          <span class="nav-chip-num">04</span> 半年準備追蹤與聯徵三家上限
+        </button>
+      </nav>
+
+      <div class="figure-card card-wrapper" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-left">
+            <span class="index-num">互動圖解 00</span>
+            <strong style="font-size: 1rem;">房貸核貸四維結構藍圖（點擊節點切換情報）</strong>
+          </div>
+          <span class="dossier-meta">INTERACTIVE BLUEPRINT</span>
+        </div>
+
+        <div class="split-2-asymmetric">
+          <div>
+            <!-- Bespoke Architectural Blueprint SVG -->
+            <svg viewBox="0 0 640 390" class="blueprint-svg" role="img" aria-label="房貸核貸四維結構藍圖：資金槓桿、金流體質、在地鑑價、聯徵管制">
+              <defs>
+                <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--outline-variant)" stroke-width="0.6" />
+                </pattern>
+              </defs>
+              <rect width="640" height="390" fill="url(#bp-grid)" />
+
+              <!-- Architectural Crosshairs & Connecting Lines -->
+              <line x1="320" y1="36" x2="320" y2="354" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <line x1="48" y1="195" x2="592" y2="195" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+              <!-- Center House Core -->
+              <g transform="translate(262, 138)">
+                <polygon points="58,6 112,48 4,48" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" />
+                <rect x="16" y="48" width="84" height="62" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <rect x="44" y="72" width="28" height="38" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="58" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">目標房屋核貸</text>
+              </g>
+
+              <!-- Node 1: Leverage (Top Left) -->
+              <g id="bp-node-1" class="svg-hotspot" onclick="selectBlueprintNode(1)" onkeydown="handleBlueprintKey(event, 1)" tabindex="0" role="button" aria-label="節點 01：資金槓桿">
+                <path d="M 190 105 L 272 162" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 3" />
+                <rect id="bp-box-1" x="28" y="34" width="184" height="96" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <rect id="bp-hdr-1" x="28" y="34" width="184" height="24" rx="4" fill="var(--primary-container)" />
+                <text id="bp-hdrtxt-1" x="40" y="50" font-size="11" font-weight="700" fill="var(--on-primary-container)" font-family="var(--font-label)">01 // 資金槓桿策略</text>
+                <text x="40" y="78" font-size="14" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">保留現金轉投資</text>
+                <text x="40" y="99" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-body)">房貸 ~2% 利差優勢</text>
+                <text x="40" y="117" font-size="11" fill="var(--secondary)" font-family="var(--font-body)">例外：搶預售・法拍屋</text>
+              </g>
+
+              <!-- Node 2: Cashflow (Top Right) -->
+              <g id="bp-node-2" class="svg-hotspot" onclick="selectBlueprintNode(2)" onkeydown="handleBlueprintKey(event, 2)" tabindex="0" role="button" aria-label="節點 02：銀行金流與互動">
+                <path d="M 450 105 L 368 162" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 3" />
+                <rect id="bp-box-2" x="428" y="34" width="184" height="96" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2" />
+                <rect id="bp-hdr-2" x="428" y="34" width="184" height="24" rx="4" fill="var(--surface-container)" />
+                <text id="bp-hdrtxt-2" x="440" y="50" font-size="11" font-weight="700" fill="var(--secondary)" font-family="var(--font-label)">02 // 銀行金流與互動</text>
+                <text x="440" y="78" font-size="14" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">一年潔淨信用紀錄</text>
+                <text x="440" y="99" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-body)">課稅固定薪轉最受青睞</text>
+                <text x="440" y="117" font-size="11" fill="var(--tertiary)" font-family="var(--font-body)">自由業須另闢佐證</text>
+              </g>
+
+              <!-- Node 3: Local Appraisal (Bottom Left) -->
+              <g id="bp-node-3" class="svg-hotspot" onclick="selectBlueprintNode(3)" onkeydown="handleBlueprintKey(event, 3)" tabindex="0" role="button" aria-label="節點 03：當地實地勘查">
+                <path d="M 190 285 L 272 225" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 3" />
+                <rect id="bp-box-3" x="28" y="256" width="184" height="96" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2" />
+                <rect id="bp-hdr-3" x="28" y="256" width="184" height="24" rx="4" fill="var(--surface-container)" />
+                <text id="bp-hdrtxt-3" x="40" y="272" font-size="11" font-weight="700" fill="var(--secondary)" font-family="var(--font-label)">03 // 當地實地鑑價</text>
+                <text x="40" y="300" font-size="14" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">當地銀行＋老代書</text>
+                <text x="40" y="321" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-body)">行員實勘現價而非溢價</text>
+                <text x="40" y="339" font-size="11" fill="var(--error)" font-family="var(--font-body)">跨區委託無業績易吃虧</text>
+              </g>
+
+              <!-- Node 4: Credit Inquiries (Bottom Right) -->
+              <g id="bp-node-4" class="svg-hotspot" onclick="selectBlueprintNode(4)" onkeydown="handleBlueprintKey(event, 4)" tabindex="0" role="button" aria-label="節點 04：聯徵三家上限">
+                <path d="M 450 285 L 368 225" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 3" />
+                <rect id="bp-box-4" x="428" y="256" width="184" height="96" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2" />
+                <rect id="bp-hdr-4" x="428" y="256" width="184" height="24" rx="4" fill="var(--surface-container)" />
+                <text id="bp-hdrtxt-4" x="440" y="272" font-size="11" font-weight="700" fill="var(--secondary)" font-family="var(--font-label)">04 // 聯徵額度管制</text>
+                <text x="440" y="300" font-size="14" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">正式聯徵上限 3 家</text>
+                <text x="440" y="321" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-body)">先做初步口頭評估</text>
+                <text x="440" y="339" font-size="11" fill="var(--error)" font-family="var(--font-body)">過度記點傷短期核貸</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="hotspot-list" id="blueprint-detail-pane">
+            <button type="button" class="hotspot-tab is-active" id="bp-tab-1" onclick="selectBlueprintNode(1)">
+              <span class="index-num">01</span>
+              <div>
+                <strong>全額付現往往是財務誤判</strong>
+                <div style="font-size: 0.9rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                  房貸利率約 2% 上下，大筆資金投入殖利率高於 2% 的標的更具效益；除非搶標預售屋或限定現金交易的法拍屋，否則不宜全額現金買房。
+                </div>
+              </div>
+            </button>
+            <button type="button" class="hotspot-tab" id="bp-tab-2" onclick="selectBlueprintNode(2)">
+              <span class="index-num">02</span>
+              <div>
+                <strong>銀行看「課稅收入」，無視房租支出</strong>
+                <div style="font-size: 0.9rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                  非台積電或年收破億百大員工，須準備一年潔淨互動紀錄；大筆租金證明僅作參考，存款沒放滿兩年易被疑為臨時借調。
+                </div>
+              </div>
+            </button>
+            <button type="button" class="hotspot-tab" id="bp-tab-3" onclick="selectBlueprintNode(3)">
+              <span class="index-num">03</span>
+              <div>
+                <strong>買在哪，就找當地銀行與在地老代書</strong>
+                <div style="font-size: 0.9rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                  核貸必經「行員實地勘查現階段房價」。遠距熟識分行委託當地分行協辦時，因「不是我的業績」，勘查容易敷衍而拉低鑑價。
+                </div>
+              </div>
+            </button>
+            <button type="button" class="hotspot-tab" id="bp-tab-4" onclick="selectBlueprintNode(4)">
+              <span class="index-num">04</span>
+              <div>
+                <strong>看屋前半年先體檢，聯徵最多選三家</strong>
+                <div style="font-size: 0.9rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                  本身條件太差時，找再強人脈也於事無補。先向銀行做初步評估，確定要送件才授權調閱聯徵，切勿超過三家。
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: LEVERAGE CALCULATOR & WEALTH SPREAD -->
+    <section class="reveal-section" id="sec-leverage">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 01</span>
+          <span class="dossier-meta">LEVERAGE &amp; OPPORTUNITY COST SIMULATOR</span>
+        </div>
+        <span class="dossier-meta">資金配置試算模組</span>
+      </div>
+
+      <h2 class="section-title">為什麼「省掉 ~2% 房貸利息」反而可能是錯算？</h2>
+      <div class="split-2-asymmetric" style="margin-bottom: var(--space-lg);">
+        <div>
+          <p class="prose">
+            現今資訊與投資觀念普及，極少數人有財力買房時一次全額支付，往往只是想省下大約 <strong>2% 左右</strong> 的房貸利息。但把這筆大額現金拿去轉投資，市場上許多穩健標的的報酬率都輕易高於 2%，長期複利滾存下來的利差才是真正的關鍵。
+          </p>
+          <p class="prose">
+            實務上真正不得不全額現金出手的情況，通常只有兩種特殊戰場：<strong>與人搶標搶手的預售屋</strong>，或是<strong>規定必須全額現金交易的法拍屋</strong>。除此之外，善用銀行低利房貸保留投資現金流，才是更理性的資金運用。
+          </p>
+        </div>
+        <aside class="aside-box">
+          <span class="tag tag-gold" style="margin-bottom: var(--space-sm);">例外戰場警示</span>
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">何時才需要動用全額現金？</h3>
+          <ul style="margin: 0; padding-left: 1.25rem; color: var(--on-surface-variant); font-size: 0.9375rem;">
+            <li><strong>預售屋搶標：</strong>建商或賣方要求快速全額或極高自備款鎖定搶手戶別。</li>
+            <li><strong>法拍屋拍賣：</strong>法院拍定後須於期限內繳清尾款，無法直接套用一般成屋貸款流程。</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="figure-card card-wrapper">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="index-num">互動計算機 01</span>
+            <strong>全額付現 vs. 房貸 ~2% 轉投資複利試算器</strong>
+          </div>
+          <span class="dossier-meta">LIVE SCENARIO MODEL</span>
+        </div>
+
+        <!-- Presets -->
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-secondary is-active" id="preset-lev-base" onclick="applyLeveragePreset('base')">標準轉投資情境 (2.1% vs 6%)</button>
+          <button type="button" class="btn btn-secondary" id="preset-lev-dividend" onclick="applyLeveragePreset('dividend')">穩健存股息情境 (2.2% vs 4.5%)</button>
+          <button type="button" class="btn btn-secondary" id="preset-lev-aggressive" onclick="applyLeveragePreset('aggressive')">積極資產配置 (2.1% vs 8%)</button>
+          <button type="button" class="btn btn-secondary" id="preset-lev-cash" onclick="applyLeveragePreset('cashonly')">法拍 / 預售搶標（零槓桿參考）</button>
+        </div>
+
+        <!-- Dual-synced Inputs -->
+        <div class="control-grid">
+          <div class="field-group">
+            <label class="field-label" for="input-loan-amt">
+              <span>保留並轉投資之貸款本金</span>
+              <span class="field-unit">萬元</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-loan-amt" min="300" max="3000" step="50" value="1200" oninput="syncLoanAmtFromSlider(this.value)">
+              <input type="number" id="input-loan-amt" min="300" max="3000" step="50" value="1200" oninput="syncLoanAmtFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-loan-rate">
+              <span>房貸年利率</span>
+              <span class="field-unit">%</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-loan-rate" min="1.5" max="3.8" step="0.05" value="2.1" oninput="syncLoanRateFromSlider(this.value)">
+              <input type="number" id="input-loan-rate" min="1.5" max="3.8" step="0.05" value="2.1" oninput="syncLoanRateFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-invest-roi">
+              <span>資金轉投資年化報酬率</span>
+              <span class="field-unit">%</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-invest-roi" min="1.0" max="12.0" step="0.2" value="6.0" oninput="syncInvestRoiFromSlider(this.value)">
+              <input type="number" id="input-invest-roi" min="1.0" max="12.0" step="0.2" value="6.0" oninput="syncInvestRoiFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-loan-years">
+              <span>貸款與配置年限</span>
+              <span class="field-unit">年</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-loan-years" min="15" max="40" step="1" value="30" oninput="syncLoanYearsFromSlider(this.value)">
+              <input type="number" id="input-loan-years" min="15" max="40" step="1" value="30" oninput="syncLoanYearsFromNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Output KPIs -->
+        <div class="kpi-grid-3" style="margin-top: var(--space-lg);">
+          <div class="figure-card" style="background: var(--surface-container);">
+            <div class="dossier-meta">貸款累積總利息支出</div>
+            <div class="value" id="kpi-total-interest" style="font-size: 1.75rem; color: var(--error); margin-top: var(--space-xs);">—</div>
+            <div style="font-size: 0.85rem; color: var(--on-surface-variant); margin-top: var(--space-xs);" id="kpi-monthly-payment">每月本息攤還：—</div>
+          </div>
+          <div class="figure-card" style="background: var(--surface-container);">
+            <div class="dossier-meta">同筆本金複利轉投資終值（扣本金後淨收益）</div>
+            <div class="value" id="kpi-invest-gain" style="font-size: 1.75rem; color: var(--secondary); margin-top: var(--space-xs);">—</div>
+            <div style="font-size: 0.85rem; color: var(--on-surface-variant); margin-top: var(--space-xs);" id="kpi-roi-spread">利差空間：—</div>
+          </div>
+          <div class="figure-card" style="background: var(--tertiary-soft); border-color: var(--tertiary);">
+            <div class="dossier-meta" style="color: var(--tertiary);">申貸轉投資 vs. 全額現金 淨財富差距</div>
+            <div class="value" id="kpi-net-advantage" style="font-size: 1.75rem; color: var(--on-surface); margin-top: var(--space-xs);">—</div>
+            <div style="font-size: 0.85rem; color: var(--tertiary); font-weight: 600; margin-top: var(--space-xs);" id="kpi-verdict-note">—</div>
+          </div>
+        </div>
+
+        <div id="leverage-exception-note" class="status-banner is-ok" style="display: block;">
+          模型說明：假設貸款本金採本息平均攤還，且保留下的同等本金持續進行年化轉投資（未計入通膨與稅負波動）。
+        </div>
+
+        <div class="chart-box">
+          <canvas id="leverageChart" aria-label="申貸轉投資與全額現金財富累積比較折線圖"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: BANK UNDERWRITING DASHBOARD & CASHFLOW X-RAY -->
+    <section class="reveal-section" id="sec-underwriting">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 02</span>
+          <span class="dossier-meta">OCCUPATION TIERS &amp; CASHFLOW X-RAY</span>
+        </div>
+        <span class="dossier-meta">資訊探索看板 &amp; 銀行審核透視</span>
+      </div>
+
+      <h2 class="section-title">銀行眼中的客群階級，與自由業的「金流 X 光」</h2>
+      <p class="prose" style="margin-bottom: var(--space-lg);">
+        銀行審核房貸非常「八股」：最喜歡看到<strong>定期存入、且一定會被課稅的固定薪轉帳戶</strong>。除非任職於台積電（可貸上看九成）或年收破億的百大企業員工，否則一般人都必須老實準備好一年以上的良好互動紀錄；而自由業與剛創業的老闆，若沒做好金流與稅務證明，就算帳戶有大把存款也常被當成臨時借調的資金。
+      </p>
+
+      <!-- Interactive Borrower Archetype Explorer -->
+      <div class="figure-card card-wrapper" style="margin-bottom: var(--space-lg);">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="index-num">探索看板 02A</span>
+            <strong>申貸客群職業分級與銀行信任度探索</strong>
+          </div>
+          <span class="dossier-meta">SELECT BORROWER PROFILE</span>
+        </div>
+
+        <div class="archetype-tabs" role="tablist" aria-label="申貸人職業類型切換">
+          <button type="button" class="btn btn-secondary is-active" id="arch-btn-tsmc" onclick="selectArchetype('tsmc')">台積電 / 百大高薪員工</button>
+          <button type="button" class="btn btn-secondary" id="arch-btn-salaried" onclick="selectArchetype('salaried')">一般固定薪轉上班族</button>
+          <button type="button" class="btn btn-secondary" id="arch-btn-freelance" onclick="selectArchetype('freelance')">自由業（網拍/賣菜/股民/遊牧）</button>
+          <button type="button" class="btn btn-secondary" id="arch-btn-company" onclick="selectArchetype('company')">開公司負責人（未支薪靠401）</button>
+          <button type="button" class="btn btn-secondary" id="arch-btn-shop" onclick="selectArchetype('shop')">開商號（季繳405固定稅）</button>
+        </div>
+
+        <div class="split-2-asymmetric" id="archetype-detail-panel">
+          <div class="figure-card" style="background: var(--surface-container);">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+              <h3 class="subhead" id="arch-title" style="margin: 0;">台積電 / 年收破億百大企業員工</h3>
+              <span class="tag tag-positive" id="arch-badge">銀行最優禮遇客群</span>
+            </div>
+            <p id="arch-summary" style="margin: var(--space-sm) 0 var(--space-md); color: var(--on-surface);">
+              具備極強企業背書與穩定課稅薪資紀錄，屬於銀行主動搶貸的 VIP 客群；台積電員工實務上甚至有機會貸到九成，利率與條件皆最漂亮。
+            </p>
+            <div class="kpi-grid-3">
+              <div>
+                <div class="dossier-meta">核貸成數潛力</div>
+                <div class="value" id="arch-ltv" style="font-size: 1.4rem; color: var(--secondary); margin-top: var(--space-xs);">8.5 ～ 9 成</div>
+                <div class="meter-track"><div class="meter-fill" id="arch-ltv-bar" style="width: 92%;"></div></div>
+              </div>
+              <div>
+                <div class="dossier-meta">銀行金流信任度</div>
+                <div class="value" id="arch-trust" style="font-size: 1.4rem; color: var(--positive); margin-top: var(--space-xs);">極高 (95/100)</div>
+                <div class="meter-track"><div class="meter-fill" id="arch-trust-bar" style="width: 95%; background: var(--positive);"></div></div>
+              </div>
+              <div>
+                <div class="dossier-meta">提前養條件需求</div>
+                <div class="value" id="arch-prep" style="font-size: 1.4rem; color: var(--on-surface); margin-top: var(--space-xs);">低（維持清潔即可）</div>
+                <div class="meter-track"><div class="meter-fill" id="arch-prep-bar" style="width: 25%; background: var(--data-2);"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="figure-card">
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">銀行審核重點與風險診斷</div>
+            <div id="arch-risk-box" style="margin-bottom: var(--space-md); font-size: 0.9375rem;">
+              <strong>潛在注意：</strong>仍須避免信用卡欠費、分期付款或過多其他借貸，以免拉低聯徵分數。
+            </div>
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">實戰破局對策</div>
+            <div id="arch-action-box" style="font-size: 0.9375rem; color: var(--secondary); font-weight: 600;">
+              事前先向目標銀行進行初步評估，確認無誤後最多挑選三家正式送件聯徵即可。
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparative Summary Table -->
+        <div class="briefing-table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>客群類型</th>
+                <th>銀行判定視角</th>
+                <th>大額存款效力</th>
+                <th>成數／條件優勢</th>
+                <th>優先補強工具</th>
+              </tr>
+            </thead>
+            <tbody id="archetype-table-body">
+              <tr id="row-tsmc" class="is-highlighted">
+                <td><strong>台積電 / 百大高薪</strong></td>
+                <td>特殊優良企業禮遇</td>
+                <td class="num-col">強加分</td>
+                <td class="num-col">上看 9 成 / 超漂亮</td>
+                <td>維持信用無瑕疵即可</td>
+              </tr>
+              <tr id="row-salaried">
+                <td><strong>一般固定薪轉族</strong></td>
+                <td>定期課稅收入，標準良客</td>
+                <td class="num-col">輔助頭期款證明</td>
+                <td class="num-col">約 7.5 – 8 成</td>
+                <td>一年無欠卡費、無分期、無他貸</td>
+              </tr>
+              <tr id="row-freelance">
+                <td><strong>自由業（網拍/賣菜/股民等）</strong></td>
+                <td>收入不穩定、非優良客戶</td>
+                <td class="num-col">未滿 2 年疑為借調</td>
+                <td class="num-col">成數易受壓抑</td>
+                <td>勞健保調高級距 ＋ 每日小額存款</td>
+              </tr>
+              <tr id="row-company">
+                <td><strong>開公司（未支薪僅401）</strong></td>
+                <td>節稅導向，個人無薪資證明</td>
+                <td class="num-col">看個人及公司往來</td>
+                <td class="num-col">新創弱 401 幾乎無用</td>
+                <td>務必開立薪轉「支薪給自己」</td>
+              </tr>
+              <tr id="row-shop">
+                <td><strong>開商號（405 固定稅）</strong></td>
+                <td>每三個月繳 405 查核固定稅</td>
+                <td class="num-col">搭配長期帳流佳</td>
+                <td class="num-col">略優於新開弱 401</td>
+                <td>固定繳稅紀錄 ＋ 當地老代書協調</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Visual 2: Bank Cashflow X-Ray -->
+      <div class="figure-card card-wrapper">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="index-num">互動圖解 02B</span>
+            <strong>銀行金流 X 光透視機：哪些證明真的有效？</strong>
+          </div>
+          <span class="dossier-meta">CASHFLOW FILTER SIMULATOR</span>
+        </div>
+        <p style="margin: 0 0 var(--space-md); color: var(--on-surface-variant); font-size: 0.9375rem;">
+          點選左側各項金流與信用條件開關，即時觀察右側銀行審核濾鏡如何「採計加分」、「視為無效參考」或「判定扣分警戒」。
+        </p>
+
+        <div class="split-2-asymmetric">
+          <div class="xray-toggle-list">
+            <button type="button" class="xray-toggle-btn is-on" id="xray-btn-salary" onclick="toggleXraySignal('salary')">
+              <div>
+                <strong>定期課稅固定薪轉（或公司支薪給自己）</strong>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">銀行最八股但也最買單的「鐵證收入」</div>
+              </div>
+              <span class="switch-pill" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="xray-toggle-btn is-on" id="xray-btn-daily" onclick="toggleXraySignal('daily')">
+              <div>
+                <strong>自由業每日固定存入小額現金 / 營收</strong>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">證明每天都在穩定工作賺錢的替代金流</div>
+              </div>
+              <span class="switch-pill" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="xray-toggle-btn is-on" id="xray-btn-insurance" onclick="toggleXraySignal('insurance')">
+              <div>
+                <strong>勞健保加保並逐步拉高繳費級距</strong>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">無薪資證明者的關鍵「另類收入佐證」</div>
+              </div>
+              <span class="switch-pill" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="xray-toggle-btn is-on" id="xray-btn-rent" onclick="toggleXraySignal('rent')">
+              <div>
+                <strong>每月繳交大筆房租的匯款證明</strong>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">很多人誤以為能證明還款力，實務上如何判定？</div>
+              </div>
+              <span class="switch-pill" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="xray-toggle-btn is-on" id="xray-btn-lump" onclick="toggleXraySignal('lump')">
+              <div>
+                <strong>突然存入大筆存款（放不滿兩年）</strong>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">銀行眼中的「臨時借調充場面資金」</div>
+              </div>
+              <span class="switch-pill is-negative" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="xray-toggle-btn" id="xray-btn-debt" onclick="toggleXraySignal('debt')">
+              <div>
+                <strong>信用卡分期付款 / 欠卡費 / 其他借貸</strong>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">未在申貸前一年清零的信用地雷</div>
+              </div>
+              <span class="switch-pill is-negative" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div>
+            <svg viewBox="0 0 520 380" class="blueprint-svg" role="img" aria-label="銀行金流 X 光過濾器示意圖">
+              <rect width="520" height="380" fill="var(--background)" />
+              <!-- Left Input Terminals -->
+              <text x="20" y="28" font-size="11" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-label)">INPUT SIGNALS</text>
+              <text x="260" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-label)">BANK FILTER</text>
+              <text x="498" y="28" text-anchor="end" font-size="11" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-label)">UNDERWRITING VERDICT</text>
+
+              <!-- Center Filter Prism -->
+              <rect x="208" y="48" width="104" height="270" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <rect x="208" y="48" width="104" height="28" rx="4" fill="var(--secondary)" />
+              <text x="260" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)" font-family="var(--font-body)">收入欄審查機</text>
+              <text x="260" y="102" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">只認穩定課稅</text>
+              <text x="260" y="119" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">與持續性金流</text>
+              <line x1="224" y1="142" x2="296" y2="142" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="260" y="168" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">支出項目</text>
+              <text x="260" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)" font-family="var(--font-body)">「僅供參考」</text>
+              <line x1="224" y1="208" x2="296" y2="208" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="260" y="236" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">大額資金未滿</text>
+              <text x="260" y="253" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)" font-family="var(--font-body)">2 年易遭懷疑</text>
+
+              <!-- Dynamic Flow Paths -->
+              <path id="xray-path-salary" d="M 140 72 C 175 72, 175 88, 208 88 M 312 88 C 345 88, 345 86, 378 86" fill="none" stroke="var(--positive)" stroke-width="3" />
+              <path id="xray-path-daily" d="M 140 124 C 175 124, 175 104, 208 104 M 312 104 C 345 104, 345 104, 378 104" fill="none" stroke="var(--secondary)" stroke-width="2.5" />
+              <path id="xray-path-insurance" d="M 140 176 C 175 176, 175 122, 208 122 M 312 122 C 345 122, 345 122, 378 122" fill="none" stroke="var(--secondary)" stroke-width="2.5" />
+              <path id="xray-path-rent" d="M 140 228 L 208 228 M 312 184 C 345 184, 345 194, 378 194" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 4" />
+              <path id="xray-path-lump" d="M 140 278 C 175 278, 175 256, 208 256 M 312 256 C 345 256, 345 276, 378 276" fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="6 3" />
+              <path id="xray-path-debt" d="M 140 326 C 175 326, 175 292, 208 292 M 312 292 C 345 292, 345 304, 378 304" fill="none" stroke="var(--error)" stroke-width="3" />
+
+              <!-- Input Badges -->
+              <g font-size="11" font-weight="600" font-family="var(--font-body)">
+                <rect id="xray-tag-salary" x="18" y="56" width="122" height="32" rx="4" fill="var(--positive-soft)" stroke="var(--positive)" stroke-width="1.5" />
+                <text x="79" y="76" text-anchor="middle" fill="var(--positive)">固定課稅薪轉</text>
+
+                <rect id="xray-tag-daily" x="18" y="108" width="122" height="32" rx="4" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.5" />
+                <text x="79" y="128" text-anchor="middle" fill="var(--secondary)">每日固定小額存</text>
+
+                <rect id="xray-tag-insurance" x="18" y="160" width="122" height="32" rx="4" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.5" />
+                <text x="79" y="180" text-anchor="middle" fill="var(--secondary)">勞健保級距調高</text>
+
+                <rect id="xray-tag-rent" x="18" y="212" width="122" height="32" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <text x="79" y="232" text-anchor="middle" fill="var(--on-surface-variant)">大筆房租支出證明</text>
+
+                <rect id="xray-tag-lump" x="18" y="262" width="122" height="32" rx="4" fill="var(--warning-soft)" stroke="var(--tertiary)" stroke-width="1.5" />
+                <text x="79" y="282" text-anchor="middle" fill="var(--tertiary)">單筆未滿2年存款</text>
+
+                <rect id="xray-tag-debt" x="18" y="310" width="122" height="32" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <text x="79" y="330" text-anchor="middle" fill="var(--on-surface-variant)">欠卡費/分期/他貸</text>
+              </g>
+
+              <!-- Right Verdict Buckets -->
+              <rect x="378" y="56" width="126" height="84" rx="5" fill="var(--positive-soft)" stroke="var(--positive)" stroke-width="1.5" />
+              <text x="441" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="var(--positive)" font-family="var(--font-body)">採計為有效收入</text>
+              <text x="441" y="98" text-anchor="middle" font-size="11" fill="var(--on-surface)" font-family="var(--font-body)">提升核貸成數</text>
+              <text x="441" y="116" text-anchor="middle" font-size="11" fill="var(--on-surface)" font-family="var(--font-body)">與利率談判籌碼</text>
+
+              <rect x="378" y="156" width="126" height="72" rx="5" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="441" y="179" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-body)">實質無效（參考）</text>
+              <text x="441" y="199" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">房租支出不列收入欄</text>
+
+              <rect x="378" y="244" width="126" height="84" rx="5" fill="var(--error-soft)" stroke="var(--error)" stroke-width="1.5" />
+              <text x="441" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)" font-family="var(--font-body)">疑似借調 / 扣分</text>
+              <text x="441" y="288" text-anchor="middle" font-size="11" fill="var(--on-surface)" font-family="var(--font-body)">短期大額資金存疑</text>
+              <text x="441" y="306" text-anchor="middle" font-size="11" fill="var(--error)" font-family="var(--font-body)">分期他貸拉低分數</text>
+
+              <!-- Live Credibility Score Footer in SVG -->
+              <rect x="18" y="348" width="486" height="24" rx="4" fill="var(--surface-container)" />
+              <text x="30" y="364" font-size="11" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">銀行金流採信強度模擬：</text>
+              <text id="xray-score-svg" x="492" y="364" text-anchor="end" font-size="12" font-weight="700" fill="var(--secondary)" font-family="var(--font-label)">78 / 100（良好可補強）</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Practical Strategies for Freelancers & Owners -->
+      <div style="margin-top: var(--space-lg);">
+        <h3 class="subhead" style="margin-bottom: var(--space-md);">自由業與自營商 5 大財力補強實戰對策</h3>
+        <div class="card-grid">
+          <div class="figure-card">
+            <span class="index-num">對策 01</span>
+            <h4 style="margin: var(--space-sm) 0 var(--space-xs); font-size: 1.05rem;">勞健保加保並拉高級距</h4>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              沒有公司薪資單時，透過職業工會或自營單位加保勞健保，並一步步提升繳費級距，成為銀行認可的另類收入佐證。
+            </p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">對策 02</span>
+            <h4 style="margin: var(--space-sm) 0 var(--space-xs); font-size: 1.05rem;">每天固定存入小額進帳</h4>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              與其偶爾一次塞入大錢被疑為借調，不如每天固定把營收存進戶頭，哪怕只是小量金額，也能證明自己持續在努力工作賺錢。
+            </p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">對策 03</span>
+            <h4 style="margin: var(--space-sm) 0 var(--space-xs); font-size: 1.05rem;">開公司切記「支薪給自己」</h4>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              多數老闆開公司為了節稅而完全不支薪給自己，導致審核只能看 401 報表；若公司剛成立不久且 401 不漂亮，實務上幾乎無助於核貸。
+            </p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">對策 04</span>
+            <h4 style="margin: var(--space-sm) 0 var(--space-xs); font-size: 1.05rem;">商號 405 季繳固定稅</h4>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              相較於剛創立且數據單薄的公司 401 報表，開設商號並每三個月按時繳納 405 查核固定稅，對銀行來說反而可能稍微有點用處。
+            </p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">對策 05</span>
+            <h4 style="margin: var(--space-sm) 0 var(--space-xs); font-size: 1.05rem;">找厲害的在地老代書</h4>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              透過熟悉在地銀行的老代書人脈打交道，看能否看在面子上把弱弱的財力證明稍微拉高一些；但核心條件太差依然救不了。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: LOCAL BANK & ON-SITE APPRAISAL SIMULATOR -->
+    <section class="reveal-section" id="sec-appraisal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 03</span>
+          <span class="dossier-meta">LOCAL BRANCH &amp; ON-SITE VALUATION</span>
+        </div>
+        <span class="dossier-meta">實地勘查與溢價鑑價模擬</span>
+      </div>
+
+      <h2 class="section-title">極為關鍵的選行原則：務必找「物件當地」的銀行申辦</h2>
+      <p class="prose" style="margin-bottom: var(--space-lg);">
+        許多人習慣找原本熟識往來的市區銀行辦貸款，卻買在較偏遠或跨縣市的區域。銀行跑流程時有一關是<strong>「派員實地勘查現階段房價」</strong>——他們看的是房子實質值多少錢，而非你溢價買了多少錢。當熟識銀行把案子轉給偏遠當地分行代看時，當地行員心想「這又不是我的業績」，往往隨便回報，買家很容易因此吃悶虧。
+      </p>
+
+      <div class="figure-card card-wrapper">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="index-num">互動圖解 03</span>
+            <strong>跨區熟識分行 vs. 當地銀行＋在地老代書 鑑價模擬器</strong>
+          </div>
+          <span class="dossier-meta">ON-SITE APPRAISAL DISPATCH</span>
+        </div>
+
+        <div class="control-grid" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="field-label" style="margin-bottom: var(--space-xs);">選擇申貸管道策略</span>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary is-active" id="app-route-local" onclick="setAppraisalRoute('local')">路線 B：當地銀行 ＋ 在地老代書</button>
+              <button type="button" class="btn btn-secondary" id="app-route-remote" onclick="setAppraisalRoute('remote')">路線 A：跨區熟識銀行（委託當地看）</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-overbid">
+              <span>買方成交溢價幅度（高於區域合理現價）</span>
+              <span class="field-unit">%</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-overbid" min="0" max="20" step="1" value="10" oninput="syncOverbidFromSlider(this.value)">
+              <input type="number" id="input-overbid" min="0" max="20" step="1" value="10" oninput="syncOverbidFromNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="split-2-asymmetric">
+          <div>
+            <!-- Interactive SVG Dispatch & Valuation Diagram -->
+            <svg viewBox="0 0 600 320" class="blueprint-svg" role="img" aria-label="銀行實地勘查派遣路徑與鑑價落差比較圖">
+              <rect width="600" height="320" fill="var(--background)" />
+
+              <!-- District divider -->
+              <line x1="250" y1="20" x2="250" y2="300" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="6 4" />
+              <text x="125" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-label)">都會原往來生活圈</text>
+              <text x="425" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)" font-family="var(--font-label)">購屋目標所在地（跨區／偏遠）</text>
+
+              <!-- Remote Bank Node -->
+              <rect x="34" y="64" width="176" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="122" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">熟識往來銀行</text>
+              <text x="122" y="108" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">有交情但距離物件遠</text>
+
+              <!-- Local Branch Node -->
+              <rect id="app-local-bank-box" x="288" y="64" width="164" height="68" rx="6" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2" />
+              <text x="370" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)" font-family="var(--font-body)">當地銀行分行</text>
+              <text id="app-branch-sub" x="370" y="108" text-anchor="middle" font-size="11" fill="var(--secondary)" font-family="var(--font-body)">自家業績 · 積極勘查</text>
+
+              <!-- Local Scrivener Node -->
+              <rect id="app-scrivener-box" x="288" y="198" width="164" height="64" rx="6" fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="2" />
+              <text x="370" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="var(--tertiary)" font-family="var(--font-body)">在地老代書</text>
+              <text x="370" y="242" text-anchor="middle" font-size="11" fill="var(--tertiary)" font-family="var(--font-body)">人脈橋接 · 協助爭取</text>
+
+              <!-- Target Property Node -->
+              <g transform="translate(492, 128)">
+                <polygon points="44,4 84,32 4,32" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <rect x="12" y="32" width="64" height="44" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="44" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">購買物件</text>
+                <text x="44" y="92" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)" font-family="var(--font-body)">成交 1,500 萬</text>
+              </g>
+
+              <!-- Dispatch Routes -->
+              <!-- Remote route (A) -->
+              <path id="app-path-remote" d="M 210 98 L 284 98" fill="none" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="5 4" />
+              <text id="app-label-remote" x="247" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-body)">轉託代看</text>
+
+              <!-- Local inspection line -->
+              <path id="app-path-inspect" d="M 452 98 C 482 98, 480 144, 496 154" fill="none" stroke="var(--secondary)" stroke-width="3" />
+              <path id="app-path-scrivener" d="M 370 198 L 370 134" fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="4 3" />
+
+              <!-- Valuation Bar Comparison at bottom -->
+              <rect x="24" y="276" width="552" height="32" rx="4" fill="var(--surface-container)" />
+              <text x="36" y="296" font-size="11" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">成交價 1,500 萬基準</text>
+              <text id="app-svg-result" x="564" y="296" text-anchor="end" font-size="12" font-weight="700" fill="var(--secondary)" font-family="var(--font-label)">預估鑑價：1,364 萬 · 可貸(8成)：1,091 萬</text>
+            </svg>
+          </div>
+
+          <div class="figure-card" style="background: var(--surface-container);">
+            <div class="dossier-meta">試算基準（成交價 1,500 萬 · 預估核貸 8 成）</div>
+            <div style="display: grid; gap: var(--space-md); margin-top: var(--space-sm);">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                  <span>實際成交合約價</span>
+                  <strong class="num-col">1,500 萬元</strong>
+                </div>
+                <div class="meter-track"><div class="meter-fill" style="width: 100%; background: var(--data-context);"></div></div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                  <span>銀行實地勘查估價</span>
+                  <strong class="num-col" id="app-val-text" style="color: var(--secondary);">1,364 萬元</strong>
+                </div>
+                <div class="meter-track"><div class="meter-fill" id="app-val-bar" style="width: 90%; background: var(--secondary);"></div></div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                  <span>銀行實際核貸額度（以鑑價計算）</span>
+                  <strong class="num-col" id="app-loan-text" style="color: var(--positive);">1,091 萬元</strong>
+                </div>
+                <div class="meter-track"><div class="meter-fill" id="app-loan-bar" style="width: 72%; background: var(--positive);"></div></div>
+              </div>
+              <div class="aside-box" style="background: var(--surface-container-low); padding: var(--space-sm) var(--space-md);">
+                <div class="dossier-meta">溢價＋跨區敷衍造成的自備款總需求</div>
+                <div class="value" id="app-cash-need" style="font-size: 1.5rem; color: var(--error); margin-top: var(--space-xs);">409 萬元（原預期 300 萬）</div>
+                <div id="app-advice-text" style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                  在地老代書與當地行員認真實勘，有助於守住合理行情，減少溢價導致的額外現金缺口；但請記住：自身條件不好，走關係仍於事無補。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: 6-12 MONTH READINESS TRACKER & 3-INQUIRY BUDGET -->
+    <section class="reveal-section" id="sec-tracker">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 04</span>
+          <span class="dossier-meta">READINESS TRACKER &amp; CREDIT INQUIRY QUOTA</span>
+        </div>
+        <span class="dossier-meta">互動追蹤器與聯徵管制台</span>
+      </div>
+
+      <h2 class="section-title">看屋前 6–12 個月體質追蹤，與「聯徵最多三家」管制台</h2>
+      <p class="prose" style="margin-bottom: var(--space-lg);">
+        不要等到看中房子、簽約在即才急著找銀行。開始看屋前就該先審核自身條件，若還差一些，花半年到一年把紀錄做漂亮。問銀行利率與成數時，<strong>初步口頭評估多問幾家無傷大雅，但一旦同意授權調閱「聯徵」，最多只能選三家</strong>——過度密集的聯徵記點會嚴重傷害短期核貸機會。
+      </p>
+
+      <div class="split-2-equal">
+        <!-- Tracker A: 6-12 Month Readiness Checklist (Persisted) -->
+        <div class="figure-card card-wrapper">
+          <div class="dossier-bar">
+            <div class="dossier-left">
+              <span class="index-num">追蹤工具 04A</span>
+              <strong>申貸前 6–12 個月條件健檢表</strong>
+            </div>
+            <span class="dossier-meta">AUTO-SAVED</span>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-md); background: var(--surface-container); border-radius: var(--rounded); margin-bottom: var(--space-md);">
+            <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true" style="flex-shrink: 0;">
+              <circle cx="42" cy="42" r="34" fill="none" stroke="var(--outline-variant)" stroke-width="8" />
+              <circle id="gauge-arc" cx="42" cy="42" r="34" fill="none" stroke="var(--positive)" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" transform="rotate(-90 42 42)" />
+              <text id="gauge-pct" x="42" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="var(--on-surface)" font-family="var(--font-label)">0%</text>
+            </svg>
+            <div>
+              <div class="dossier-meta">目前申貸準備就緒度</div>
+              <div id="tracker-status-title" style="font-weight: 700; font-size: 1.05rem; margin-top: var(--space-xs);">尚未開始檢核</div>
+              <div id="tracker-status-desc" style="font-size: 0.875rem; color: var(--on-surface-variant);">勾選下方已完成項目，系統將自動儲存您的準備進度。</div>
+            </div>
+          </div>
+
+          <div id="checklist-container">
+            <div class="checklist-phase">
+              <div class="dossier-meta" style="margin-bottom: var(--space-xs);">PHASE 1 · 提前 6–12 個月打底（一年良好互動）</div>
+              <label class="checklist-item" id="lbl-chk-card">
+                <input type="checkbox" id="chk-card" onchange="toggleChecklist('chk-card')">
+                <div>
+                  <div class="check-title" style="font-weight: 600;">清零信用卡欠費，停止使用任何分期付款</div>
+                  <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">保持一年完全無遲繳、無循環或帳單分期紀錄。</div>
+                </div>
+              </label>
+              <label class="checklist-item" id="lbl-chk-loans">
+                <input type="checkbox" id="chk-loans" onchange="toggleChecklist('chk-loans')">
+                <div>
+                  <div class="check-title" style="font-weight: 600;">結清或避免申請信貸、車貸等其他借貸</div>
+                  <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">降低負債比，維持銀行往來單純乾淨。</div>
+                </div>
+              </label>
+              <label class="checklist-item" id="lbl-chk-asset">
+                <input type="checkbox" id="chk-asset" onchange="toggleChecklist('chk-asset')">
+                <div>
+                  <div class="check-title" style="font-weight: 600;">盤點名下不動產與主力往來銀行帳戶</div>
+                  <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">若大筆存款尚未放滿兩年，提早進場留存歷史紀錄。</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="checklist-phase">
+              <div class="dossier-meta" style="margin-bottom: var(--space-xs);">PHASE 2 · 金流與稅務證明補強（自由業 / 創業必做）</div>
+              <label class="checklist-item" id="lbl-chk-income">
+                <input type="checkbox" id="chk-income" onchange="toggleChecklist('chk-income')">
+                <div>
+                  <div class="check-title" style="font-weight: 600;">建立定期課稅薪轉（公司支薪給自己）或每日小額入帳</div>
+                  <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">避免僅靠新設公司不漂亮的 401 報表，商號可善用季繳 405 固定稅。</div>
+                </div>
+              </label>
+              <label class="checklist-item" id="lbl-chk-ins">
+                <input type="checkbox" id="chk-ins" onchange="toggleChecklist('chk-ins')">
+                <div>
+                  <div class="check-title" style="font-weight: 600;">勞健保加保並逐步拉高投保繳費級距</div>
+                  <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">用逐年升高的保費級距作為無薪資單的另類收入證明。</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="checklist-phase">
+              <div class="dossier-meta" style="margin-bottom: var(--space-xs);">PHASE 3 · 鎖定在地團隊</div>
+              <label class="checklist-item" id="lbl-chk-local">
+                <input type="checkbox" id="chk-local" onchange="toggleChecklist('chk-local')">
+                <div>
+                  <div class="check-title" style="font-weight: 600;">鎖定目標物件「當地銀行」與「在地老代書」</div>
+                  <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">確保實地勘查認真估價，並透過老代書人脈爭取合理成數。</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="exportPrepSummary()">
+              <i data-lucide="download" style="width: 16px; height: 16px;"></i> 匯出檢核報告 (CSV)
+            </button>
+            <button type="button" class="btn btn-danger-outline" id="btn-reset-tracker" onclick="resetTracker(this)">
+              <i data-lucide="rotate-ccw" style="width: 16px; height: 16px;"></i> 重設檢核紀錄
+            </button>
+          </div>
+          <div id="tracker-feedback" class="dossier-meta" style="margin-top: var(--space-sm);"></div>
+        </div>
+
+        <!-- Tracker B: 3-Bank Credit Inquiry Simulator (Persisted) -->
+        <div class="figure-card card-wrapper">
+          <div class="dossier-bar">
+            <div class="dossier-left">
+              <span class="index-num">管制儀表 04B</span>
+              <strong>銀行詢價與「聯徵三家上限」模擬器</strong>
+            </div>
+            <span class="dossier-meta">CREDIT INQUIRY BUDGET</span>
+          </div>
+
+          <!-- SVG 3-Slot Inquiry Meter -->
+          <svg viewBox="0 0 460 120" class="blueprint-svg" style="margin-bottom: var(--space-md);" role="img" aria-label="聯徵正式查詢三家額度配額槽">
+            <rect width="460" height="120" fill="var(--background)" />
+            <text x="16" y="24" font-size="11" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-label)">FORMAL CREDIT INQUIRY SLOTS (MAX 3 RECOMMENDED)</text>
+
+            <rect id="slot-1-box" x="16" y="38" width="102" height="52" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text id="slot-1-txt" x="67" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-body)">聯徵配額 01</text>
+
+            <rect id="slot-2-box" x="126" y="38" width="102" height="52" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text id="slot-2-txt" x="177" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-body)">聯徵配額 02</text>
+
+            <rect id="slot-3-box" x="236" y="38" width="102" height="52" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text id="slot-3-txt" x="287" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-body)">聯徵配額 03</text>
+
+            <rect id="slot-over-box" x="346" y="38" width="98" height="52" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text id="slot-over-txt" x="395" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-body)">警戒溢出區</text>
+            <text id="slot-over-count" x="395" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-label)">0 超標</text>
+
+            <text id="inquiry-svg-status" x="16" y="109" font-size="11" font-weight="700" fill="var(--secondary)" font-family="var(--font-body)">建議先用「初步評估」貨比多家，再慎選最多 3 家拉聯徵</text>
+          </svg>
+
+          <div id="bank-inquiry-list">
+            <div class="bank-row">
+              <div>
+                <strong>當地公股銀行（首選當地勘查）</strong>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">在地實勘最精準、利率常具競爭力</div>
+              </div>
+              <div class="bank-mode-group">
+                <button type="button" class="mini-btn" id="b0-none" onclick="setBankMode(0, 'none')">未接觸</button>
+                <button type="button" class="mini-btn active-soft" id="b0-soft" onclick="setBankMode(0, 'soft')">初步評估</button>
+                <button type="button" class="mini-btn" id="b0-hard" onclick="setBankMode(0, 'hard')">正式聯徵</button>
+              </div>
+            </div>
+
+            <div class="bank-row">
+              <div>
+                <strong>當地民營銀行（彈性較高）</strong>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">適合搭配在地老代書協調財力認定</div>
+              </div>
+              <div class="bank-mode-group">
+                <button type="button" class="mini-btn" id="b1-none" onclick="setBankMode(1, 'none')">未接觸</button>
+                <button type="button" class="mini-btn active-soft" id="b1-soft" onclick="setBankMode(1, 'soft')">初步評估</button>
+                <button type="button" class="mini-btn" id="b1-hard" onclick="setBankMode(1, 'hard')">正式聯徵</button>
+              </div>
+            </div>
+
+            <div class="bank-row">
+              <div>
+                <strong>原主力薪轉往來銀行</strong>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">掌握你一年以上金流，但跨區物件須留意鑑價</div>
+              </div>
+              <div class="bank-mode-group">
+                <button type="button" class="mini-btn" id="b2-none" onclick="setBankMode(2, 'none')">未接觸</button>
+                <button type="button" class="mini-btn active-soft" id="b2-soft" onclick="setBankMode(2, 'soft')">初步評估</button>
+                <button type="button" class="mini-btn" id="b2-hard" onclick="setBankMode(2, 'hard')">正式聯徵</button>
+              </div>
+            </div>
+
+            <div class="bank-row">
+              <div>
+                <strong>當地農漁會 / 信用合作社</strong>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">在地情資最熟，部分偏遠區域實勘優勢大</div>
+              </div>
+              <div class="bank-mode-group">
+                <button type="button" class="mini-btn active-soft" id="b3-none" onclick="setBankMode(3, 'none')">未接觸</button>
+                <button type="button" class="mini-btn" id="b3-soft" onclick="setBankMode(3, 'soft')">初步評估</button>
+                <button type="button" class="mini-btn" id="b3-hard" onclick="setBankMode(3, 'hard')">正式聯徵</button>
+              </div>
+            </div>
+
+            <div class="bank-row">
+              <div>
+                <strong>跨區大型金控分行</strong>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">先口頭試算比較即可，非主力不建議浪費聯徵</div>
+              </div>
+              <div class="bank-mode-group">
+                <button type="button" class="mini-btn active-soft" id="b4-none" onclick="setBankMode(4, 'none')">未接觸</button>
+                <button type="button" class="mini-btn" id="b4-soft" onclick="setBankMode(4, 'soft')">初步評估</button>
+                <button type="button" class="mini-btn" id="b4-hard" onclick="setBankMode(4, 'hard')">正式聯徵</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="inquiry-verdict-banner" class="status-banner is-ok">
+            目前安排：初步評估 3 家、正式聯徵 0 家。尚未動用聯徵額度，可先自由比較銀行方案。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCE NOTE -->
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.875rem;">
+      <p style="margin: 0 0 var(--space-xs);">
+        <strong>資料來源：</strong>本互動指南之核心觀念、客群比較與申貸實務細節，完整整理自《房屋申貸前 該要注意哪些細節？》。
+      </p>
+      <p style="margin: 0;">
+        免責說明：計算機與模擬數據用於協助理解利率槓桿、鑑價落差與銀行審核邏輯，實際核貸成數、利率與估價仍以各銀行最終現場勘查與聯徵審核為準。
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // Global State (Persisted via notebookAppApi)
+    const appState = {
+      blueprintNode: 1,
+      leverage: {
+        loanAmt: 1200,
+        loanRate: 2.1,
+        investRoi: 6.0,
+        years: 30,
+        preset: 'base'
+      },
+      archetype: 'tsmc',
+      xray: {
+        salary: true,
+        daily: true,
+        insurance: true,
+        rent: true,
+        lump: true,
+        debt: false
+      },
+      appraisal: {
+        route: 'local',
+        overbid: 10
+      },
+      checklist: {
+        'chk-card': false,
+        'chk-loans': false,
+        'chk-asset': false,
+        'chk-income': false,
+        'chk-ins': false,
+        'chk-local': false
+      },
+      banks: ['soft', 'soft', 'soft', 'none', 'none']
+    };
+
+    let leverageChartInstance = null;
+
+    // Helper: Read CSS custom property safely
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // Smooth scroll navigation
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Persist state safely
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors silently in standalone previews
+      }
+    }
+
+    // -------------------------------------------------------------
+    // 0. HERO BLUEPRINT INTERACTION
+    // -------------------------------------------------------------
+    function handleBlueprintKey(event, num) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectBlueprintNode(num);
+      }
+    }
+
+    function selectBlueprintNode(num) {
+      appState.blueprintNode = num;
+      for (let i = 1; i <= 4; i++) {
+        const box = document.getElementById(`bp-box-${i}`);
+        const hdr = document.getElementById(`bp-hdr-${i}`);
+        const hdrTxt = document.getElementById(`bp-hdrtxt-${i}`);
+        const tab = document.getElementById(`bp-tab-${i}`);
+        const isActive = i === num;
+        if (box) {
+          box.setAttribute('stroke', isActive ? 'var(--outline)' : 'var(--outline-variant)');
+          box.setAttribute('stroke-width', isActive ? '2.5' : '1.5');
+        }
+        if (hdr) {
+          hdr.setAttribute('fill', isActive ? 'var(--primary-container)' : 'var(--surface-container)');
+        }
+        if (hdrTxt) {
+          hdrTxt.setAttribute('fill', isActive ? 'var(--on-primary-container)' : 'var(--secondary)');
+        }
+        if (tab) {
+          tab.classList.toggle('is-active', isActive);
+        }
+      }
+      persistState();
+    }
+
+    // -------------------------------------------------------------
+    // 1. LEVERAGE CALCULATOR & CHART.JS
+    // -------------------------------------------------------------
+    function syncLoanAmtFromSlider(val) {
+      const el = document.getElementById('input-loan-amt');
+      if (el) el.value = val;
+      appState.leverage.loanAmt = Number(val);
+      appState.leverage.preset = 'custom';
+      updateLeverageUI();
+      persistState();
+    }
+    function syncLoanAmtFromNumber(val) {
+      const num = Math.min(3000, Math.max(300, Number(val) || 300));
+      const el = document.getElementById('slider-loan-amt');
+      if (el) el.value = num;
+      appState.leverage.loanAmt = num;
+      appState.leverage.preset = 'custom';
+      updateLeverageUI();
+      persistState();
+    }
+
+    function syncLoanRateFromSlider(val) {
+      const el = document.getElementById('input-loan-rate');
+      if (el) el.value = val;
+      appState.leverage.loanRate = Number(val);
+      appState.leverage.preset = 'custom';
+      updateLeverageUI();
+      persistState();
+    }
+    function syncLoanRateFromNumber(val) {
+      const num = Math.min(3.8, Math.max(1.5, Number(val) || 2.1));
+      const el = document.getElementById('slider-loan-rate');
+      if (el) el.value = num;
+      appState.leverage.loanRate = num;
+      appState.leverage.preset = 'custom';
+      updateLeverageUI();
+      persistState();
+    }
+
+    function syncInvestRoiFromSlider(val) {
+      const el = document.getElementById('input-invest-roi');
+      if (el) el.value = val;
+      appState.leverage.investRoi = Number(val);
+      appState.leverage.preset = 'custom';
+      updateLeverageUI();
+      persistState();
+    }
+    function syncInvestRoiFromNumber(val) {
+      const num = Math.min(12.0, Math.max(1.0, Number(val) || 6.0));
+      const el = document.getElementById('slider-invest-roi');
+      if (el) el.value = num;
+      appState.leverage.investRoi = num;
+      appState.leverage.preset = 'custom';
+      updateLeverageUI();
+      persistState();
+    }
+
+    function syncLoanYearsFromSlider(val) {
+      const el = document.getElementById('input-loan-years');
+      if (el) el.value = val;
+      appState.leverage.years = Number(val);
+      appState.leverage.preset = 'custom';
+      updateLeverageUI();
+      persistState();
+    }
+    function syncLoanYearsFromNumber(val) {
+      const num = Math.min(40, Math.max(15, Number(val) || 30));
+      const el = document.getElementById('slider-loan-years');
+      if (el) el.value = num;
+      appState.leverage.years = num;
+      appState.leverage.preset = 'custom';
+      updateLeverageUI();
+      persistState();
+    }
+
+    function applyLeveragePreset(presetKey) {
+      const presets = {
+        base: { loanAmt: 1200, loanRate: 2.1, investRoi: 6.0, years: 30 },
+        dividend: { loanAmt: 1200, loanRate: 2.2, investRoi: 4.5, years: 30 },
+        aggressive: { loanAmt: 1500, loanRate: 2.1, investRoi: 8.0, years: 30 },
+        cashonly: { loanAmt: 1200, loanRate: 2.1, investRoi: 1.5, years: 20 }
+      };
+      const p = presets[presetKey];
+      if (!p) return;
+      appState.leverage = {
+        loanAmt: p.loanAmt,
+        loanRate: p.loanRate,
+        investRoi: p.investRoi,
+        years: p.years,
+        preset: presetKey
+      };
+
+      const pairs = [
+        ['slider-loan-amt', 'input-loan-amt', p.loanAmt],
+        ['slider-loan-rate', 'input-loan-rate', p.loanRate],
+        ['slider-invest-roi', 'input-invest-roi', p.investRoi],
+        ['slider-loan-years', 'input-loan-years', p.years]
+      ];
+      pairs.forEach(function (pair) {
+        const s = document.getElementById(pair[0]);
+        const n = document.getElementById(pair[1]);
+        if (s) s.value = pair[2];
+        if (n) n.value = pair[2];
+      });
+
+      updateLeverageUI();
+      persistState();
+    }
+
+    function updateLeverageUI() {
+      const presetMap = {
+        base: 'preset-lev-base',
+        dividend: 'preset-lev-dividend',
+        aggressive: 'preset-lev-aggressive',
+        cashonly: 'preset-lev-cash'
+      };
+      Object.keys(presetMap).forEach(function (k) {
+        const btn = document.getElementById(presetMap[k]);
+        if (btn) btn.classList.toggle('is-active', appState.leverage.preset === k);
+      });
+
+      const P = appState.leverage.loanAmt; // 萬元
+      const rAnnual = appState.leverage.loanRate / 100;
+      const rMonth = rAnnual / 12;
+      const years = appState.leverage.years;
+      const nMonths = years * 12;
+      const roiAnnual = appState.leverage.investRoi / 100;
+
+      // Monthly annuity payment (本息平均攤還)
+      const factor = Math.pow(1 + rMonth, nMonths);
+      const monthlyPayment = P * (rMonth * factor) / (factor - 1);
+      const totalPaid = monthlyPayment * nMonths;
+      const totalInterest = totalPaid - P;
+
+      // Opportunity cost comparison:
+      // Strategy A (Mortgage + Invest P): Invest P at roiAnnual, paying mortgage from cashflow;
+      // Equivalent net wealth comparison at year y:
+      // Cash buyer puts P into house upfront -> saves monthlyPayment each month and invests monthlyPayment at roiAnnual (or compares asset value minus remaining debt).
+      // Let's compare both cleanly:
+      // Path 1 (Loan + Invest P): Portfolio grows as P*(1+roi)^y, remaining loan balance at year y, minus monthly payments already made?
+      // Better & clearer financial parity: Compare investing P upfront (while paying monthly mortgage) vs. paying cash upfront (saving monthly payment and investing monthly payment at same roiAnnual, or 0% cash accumulation).
+      // Even simpler & mathematically exact: Both start with P cash + house.
+      // Cash buyer spends P on house -> invests monthlyPayment each month at roiAnnual!
+      // Loan buyer keeps P invested at roiAnnual -> pays monthlyPayment each month!
+      // Net wealth difference at year y = P*(1+roi)^y - RemainingDebt(y) - [FutureValue of monthlyPayment annuity at roi]!
+      // Notice when roi > loanRate, Loan buyer strictly wins by huge compounding spread!
+
+      const labels = [];
+      const loanStrategyNet = [];
+      const cashStrategyNet = [];
+
+      const roiMonth = roiAnnual / 12;
+      for (let y = 0; y <= years; y++) {
+        labels.push(`第${y}年`);
+        const m = y * 12;
+        const portfolioVal = P * Math.pow(1 + roiAnnual, y);
+        const remDebt = m === 0 ? P : P * (factor - Math.pow(1 + rMonth, m)) / (factor - 1);
+        const loanNet = Math.round(portfolioVal - remDebt);
+
+        let savedAnnuity = 0;
+        if (m > 0) {
+          savedAnnuity = roiMonth > 0
+            ? monthlyPayment * ((Math.pow(1 + roiMonth, m) - 1) / roiMonth)
+            : monthlyPayment * m;
+        }
+        loanStrategyNet.push(loanNet);
+        cashStrategyNet.push(Math.round(savedAnnuity));
+      }
+
+      const finalLoanNet = loanStrategyNet[years];
+      const finalCashNet = cashStrategyNet[years];
+      const netAdvantage = finalLoanNet - finalCashNet;
+      const pureInvestGain = Math.round(P * Math.pow(1 + roiAnnual, years) - P);
+      const spread = (appState.leverage.investRoi - appState.leverage.loanRate).toFixed(2);
+
+      const elInt = document.getElementById('kpi-total-interest');
+      const elMon = document.getElementById('kpi-monthly-payment');
+      const elGain = document.getElementById('kpi-invest-gain');
+      const elSpread = document.getElementById('kpi-roi-spread');
+      const elAdv = document.getElementById('kpi-net-advantage');
+      const elVerdict = document.getElementById('kpi-verdict-note');
+      const elBanner = document.getElementById('leverage-exception-note');
+
+      if (elInt) elInt.textContent = `${Math.round(totalInterest).toLocaleString()} 萬`;
+      if (elMon) elMon.textContent = `每月本息攤還：約 ${(monthlyPayment * 10000).toLocaleString('zh-TW', { maximumFractionDigits: 0 })} 元`;
+      if (elGain) elGain.textContent = `+${pureInvestGain.toLocaleString()} 萬`;
+      if (elSpread) elSpread.textContent = `年化利差：${Number(spread) >= 0 ? '+' : ''}${spread}%`;
+
+      if (elAdv) {
+        elAdv.textContent = `${netAdvantage >= 0 ? '+' : ''}${netAdvantage.toLocaleString()} 萬`;
+        elAdv.style.color = netAdvantage >= 0 ? 'var(--positive)' : 'var(--error)';
+      }
+
+      if (appState.leverage.preset === 'cashonly') {
+        if (elVerdict) elVerdict.textContent = `預售搶標 / 法拍屋現金戰場`;
+        if (elBanner) {
+          elBanner.className = 'status-banner is-warn';
+          elBanner.textContent = `特殊情境提醒：若是跟人搶標預售屋，或必須全額現金交易的法拍屋，才會被迫放棄低利槓桿改採全額支付；若轉投資報酬率低於房貸利率，亦不建議舉債投資。`;
+        }
+      } else if (netAdvantage > 0) {
+        if (elVerdict) elVerdict.textContent = `保留貸款轉投資顯著勝出`;
+        if (elBanner) {
+          elBanner.className = 'status-banner is-ok';
+          elBanner.textContent = `在年化報酬率 ${appState.leverage.investRoi}% 大於房貸利率 ${appState.leverage.loanRate}% 的條件下，即使兩邊都將每月現金流投入同報酬工具，申貸轉投資 ${years} 年後仍多累積約 ${netAdvantage.toLocaleString()} 萬元淨流動資產。`;
+        }
+      } else {
+        if (elVerdict) elVerdict.textContent = `轉投資報酬低於房貸利率`;
+        if (elBanner) {
+          elBanner.className = 'status-banner is-danger';
+          elBanner.textContent = `負利差警告：當投資報酬率（${appState.leverage.investRoi}%）低於房貸利率（${appState.leverage.loanRate}%）時，槓桿將產生虧損，此時才適合考慮減少貸款或全額支付。`;
+        }
+      }
+
+      renderLeverageChart(labels, loanStrategyNet, cashStrategyNet);
+    }
+
+    function renderLeverageChart(labels, loanSeries, cashSeries) {
+      const canvas = document.getElementById('leverageChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const c1 = getToken('--data-1');
+      const c2 = getToken('--data-2');
+      const gridColor = getToken('--outline-variant');
+      const inkColor = getToken('--on-surface-variant');
+
+      if (leverageChartInstance) {
+        leverageChartInstance.data.labels = labels;
+        leverageChartInstance.data.datasets[0].data = loanSeries;
+        leverageChartInstance.data.datasets[1].data = cashSeries;
+        leverageChartInstance.update('none');
+        return;
+      }
+
+      leverageChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `申貸保留資金轉投資（淨流動資產，萬元）`,
+              data: loanSeries,
+              borderColor: c1,
+              backgroundColor: c1,
+              borderWidth: 2.5,
+              pointRadius: 0,
+              pointHoverRadius: 5,
+              tension: 0.25
+            },
+            {
+              label: `全額付現買房（省下月付金再投資，萬元）`,
+              data: cashSeries,
+              borderColor: c2,
+              backgroundColor: c2,
+              borderWidth: 2,
+              borderDash: [6, 4],
+              pointRadius: 0,
+              pointHoverRadius: 5,
+              tension: 0.25
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: {
+                color: inkColor,
+                boxWidth: 16,
+                usePointStyle: false
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  return `${context.dataset.label}: ${Number(context.parsed.y).toLocaleString()} 萬元`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: inkColor, maxTicksLimit: 8 }
+            },
+            y: {
+              grid: { color: gridColor },
+              ticks: {
+                color: inkColor,
+                callback: function (value) { return `${value.toLocaleString()}萬`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // -------------------------------------------------------------
+    // 2A. BORROWER ARCHETYPE EXPLORER
+    // -------------------------------------------------------------
+    const archetypeData = {
+      tsmc: {
+        title: `台積電 / 年收破億百大企業員工`,
+        badge: `銀行最優禮遇客群`,
+        badgeClass: `tag tag-positive`,
+        summary: `具備極強企業背書與穩定課稅薪資紀錄，屬於銀行主動搶貸的 VIP 客群；台積電員工實務上甚至有機會貸到九成，年收破億百大企業員工條件也超漂亮。`,
+        ltv: `8.5 ～ 9 成`,
+        ltvPct: 92,
+        trust: `極高 (95/100)`,
+        trustPct: 95,
+        trustColor: `var(--positive)`,
+        prep: `低（維持清潔）`,
+        prepPct: 25,
+        risk: `潛在注意：仍須避免信用卡欠費、分期付款或過多其他借貸，以免平白拉低聯徵分數。`,
+        action: `實戰對策：事前先向目標銀行進行初步評估，確認無誤後最多挑選三家正式送件聯徵即可。`
+      },
+      salaried: {
+        title: `一般固定薪轉上班族`,
+        badge: `標準受歡迎良客`,
+        badgeClass: `tag tag-petrol`,
+        summary: `擁有固定存入且一定會被課稅的薪轉帳戶，完全符合銀行最愛的八股審核邏輯；只要提前一年做好良好互動紀錄，成數與利率通常都很穩健。`,
+        ltv: `7.5 ～ 8 成`,
+        ltvPct: 80,
+        trust: `高 (82/100)`,
+        trustPct: 82,
+        trustColor: `var(--secondary)`,
+        prep: `中（需養 1 年紀錄）`,
+        prepPct: 55,
+        risk: `潛在注意：切勿有卡費未清、購物分期付款或其他信貸；大額支出證明（如房租）銀行只看參考不加分。`,
+        action: `實戰對策：看屋前 6–12 個月維持零分期、零欠費，並鎖定物件當地銀行配合在地老代書送件。`
+      },
+      freelance: {
+        title: `自由業（網拍、賣菜、演藝、數位遊牧、全職股民等）`,
+        badge: `銀行眼中的風險非良客`,
+        badgeClass: `tag tag-error`,
+        summary: `無固定課稅薪轉證明，在銀行眼中屬「工作收入不穩定」的非優良客戶。就算提出帳戶裡有很多資金，也會被懷疑是臨時借調存放的錢，除非證明連續放滿兩年。`,
+        ltv: `成數易受壓抑`,
+        ltvPct: 55,
+        trust: `偏低 (40/100)`,
+        trustPct: 40,
+        trustColor: `var(--error)`,
+        prep: `極高（需 1 年以上補強）`,
+        prepPct: 95,
+        risk: `潛在注意：千萬別拿「我有繳大筆房租證明」去說服銀行——銀行只看收入欄，支出完全沒有加分作用！`,
+        action: `實戰對策：立即加保勞健保並逐步拉高繳費級距、每天固定存入小額營收、並找在地老代書打交道拉抬財力證明。`
+      },
+      company: {
+        title: `開公司當負責人（為節稅未支薪給自己）`,
+        badge: `常見節稅反噬陷阱`,
+        badgeClass: `tag tag-gold`,
+        summary: `多數老闆開公司為了節稅，帳面上完全沒有支薪給自己，導致銀行只能看公司 401 報表；若公司剛開不久且 401 數據又不漂亮，對申請房貸幾乎沒什麼幫助。`,
+        ltv: `依 401 強弱劇烈浮動`,
+        ltvPct: 58,
+        trust: `中低 (45/100)`,
+        trustPct: 45,
+        trustColor: `var(--tertiary)`,
+        prep: `極高（需調整支薪結構）`,
+        prepPct: 90,
+        risk: `潛在注意：個人無課稅薪資紀錄、新設公司 401 報表單薄，容易在核保階段被大幅壓低成數。`,
+        action: `實戰對策：開公司切記要固定支薪給自己，養成一年可被課稅的薪轉紀錄，搭配在地老代書與當地銀行溝通。`
+      },
+      shop: {
+        title: `開商號負責人（季繳 405 查核固定稅）`,
+        badge: `具固定稅務軌跡`,
+        badgeClass: `tag tag-petrol`,
+        summary: `與剛開張卻不漂亮的 401 公司相比，開設商號每三個月固定繳納一次 405 查核固定稅，因具備持續性營業與繳稅證明，實務上可能反而略有用處一些。`,
+        ltv: `6.5 ～ 7.5 成`,
+        ltvPct: 70,
+        trust: `中等 (62/100)`,
+        trustPct: 62,
+        trustColor: `var(--secondary)`,
+        prep: `中高（累積帳流紀錄）`,
+        prepPct: 70,
+        risk: `潛在注意：單靠 405 仍不如大企業固定薪轉強勢，仍需搭配穩定的存款往來證明。`,
+        action: `實戰對策：保留完整每季 405 繳稅單據、配合每天穩定存入營業額及勞健保級距提升，向當地銀行送件。`
+      }
+    };
+
+    function selectArchetype(key) {
+      const data = archetypeData[key];
+      if (!data) return;
+      appState.archetype = key;
+
+      Object.keys(archetypeData).forEach(function (k) {
+        const btn = document.getElementById(`arch-btn-${k}`);
+        const row = document.getElementById(`row-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === key);
+        if (row) row.classList.toggle('is-highlighted', k === key);
+      });
+
+      const elTitle = document.getElementById('arch-title');
+      const elBadge = document.getElementById('arch-badge');
+      const elSum = document.getElementById('arch-summary');
+      const elLtv = document.getElementById('arch-ltv');
+      const elLtvBar = document.getElementById('arch-ltv-bar');
+      const elTrust = document.getElementById('arch-trust');
+      const elTrustBar = document.getElementById('arch-trust-bar');
+      const elPrep = document.getElementById('arch-prep');
+      const elPrepBar = document.getElementById('arch-prep-bar');
+      const elRisk = document.getElementById('arch-risk-box');
+      const elAction = document.getElementById('arch-action-box');
+
+      if (elTitle) elTitle.textContent = data.title;
+      if (elBadge) {
+        elBadge.textContent = data.badge;
+        elBadge.className = data.badgeClass;
+      }
+      if (elSum) elSum.textContent = data.summary;
+      if (elLtv) elLtv.textContent = data.ltv;
+      if (elLtvBar) elLtvBar.style.width = `${data.ltvPct}%`;
+      if (elTrust) {
+        elTrust.textContent = data.trust;
+        elTrust.style.color = data.trustColor;
+      }
+      if (elTrustBar) {
+        elTrustBar.style.width = `${data.trustPct}%`;
+        elTrustBar.style.background = data.trustColor;
+      }
+      if (elPrep) elPrep.textContent = data.prep;
+      if (elPrepBar) elPrepBar.style.width = `${data.prepPct}%`;
+      if (elRisk) elRisk.textContent = data.risk;
+      if (elAction) elAction.textContent = data.action;
+
+      persistState();
+    }
+
+    // -------------------------------------------------------------
+    // 2B. CASHFLOW X-RAY SVG INTERACTION
+    // -------------------------------------------------------------
+    function toggleXraySignal(key) {
+      appState.xray[key] = !appState.xray[key];
+      updateXrayUI();
+      persistState();
+    }
+
+    function updateXrayUI() {
+      const keys = ['salary', 'daily', 'insurance', 'rent', 'lump', 'debt'];
+      keys.forEach(function (k) {
+        const isOn = !!appState.xray[k];
+        const btn = document.getElementById(`xray-btn-${k}`);
+        const path = document.getElementById(`xray-path-${k}`);
+        const tag = document.getElementById(`xray-tag-${k}`);
+        if (btn) btn.classList.toggle('is-on', isOn);
+        if (path) {
+          path.setAttribute('opacity', isOn ? '1' : '0.18');
+          path.setAttribute('stroke-width', isOn ? '3' : '1.5');
+        }
+        if (tag) {
+          tag.setAttribute('opacity', isOn ? '1' : '0.42');
+        }
+      });
+
+      let score = 40;
+      if (appState.xray.salary) score += 32;
+      if (appState.xray.daily) score += 14;
+      if (appState.xray.insurance) score += 14;
+      // rent = 0 (bank ignores expenses!)
+      if (appState.xray.lump) score -= 12;
+      if (appState.xray.debt) score -= 35;
+
+      score = Math.max(10, Math.min(100, score));
+      let label = `極弱（易遭降成數）`;
+      let color = `var(--error)`;
+      if (score >= 80) {
+        label = `優良（銀行高度採信）`;
+        color = `var(--positive)`;
+      } else if (score >= 60) {
+        label = `良好可補強`;
+        color = `var(--secondary)`;
+      } else if (score >= 40) {
+        label = `偏弱（需輔以在地代書）`;
+        color = `var(--tertiary)`;
+      }
+
+      const elScore = document.getElementById('xray-score-svg');
+      if (elScore) {
+        elScore.textContent = `${score} / 100（${label}）`;
+        elScore.setAttribute('fill', color);
+      }
+    }
+
+    // -------------------------------------------------------------
+    // 3. LOCAL APPRAISAL SIMULATOR
+    // -------------------------------------------------------------
+    function setAppraisalRoute(route) {
+      appState.appraisal.route = route;
+      updateAppraisalUI();
+      persistState();
+    }
+
+    function syncOverbidFromSlider(val) {
+      const el = document.getElementById('input-overbid');
+      if (el) el.value = val;
+      appState.appraisal.overbid = Number(val);
+      updateAppraisalUI();
+      persistState();
+    }
+    function syncOverbidFromNumber(val) {
+      const num = Math.min(20, Math.max(0, Number(val) || 0));
+      const el = document.getElementById('slider-overbid');
+      if (el) el.value = num;
+      appState.appraisal.overbid = num;
+      updateAppraisalUI();
+      persistState();
+    }
+
+    function updateAppraisalUI() {
+      const route = appState.appraisal.route;
+      const overbid = appState.appraisal.overbid;
+
+      const btnLocal = document.getElementById('app-route-local');
+      const btnRemote = document.getElementById('app-route-remote');
+      if (btnLocal) btnLocal.classList.toggle('is-active', route === 'local');
+      if (btnRemote) btnRemote.classList.toggle('is-active', route === 'remote');
+
+      const price = 1500; // 1,500萬成交合約價
+      const fairMarket = price / (1 + overbid / 100);
+      // Local branch with local scrivener tends to value at fair market (or slight +1% diligence buffer),
+      // while remote-delegated local branch without KPI tends to discount conservatively by ~6%
+      const appraised = route === 'local'
+        ? Math.min(price, Math.round(fairMarket))
+        : Math.round(fairMarket * 0.94);
+
+      const loanAmount = Math.round(appraised * 0.8);
+      const cashNeed = price - loanAmount;
+
+      const elValTxt = document.getElementById('app-val-text');
+      const elValBar = document.getElementById('app-val-bar');
+      const elLoanTxt = document.getElementById('app-loan-text');
+      const elLoanBar = document.getElementById('app-loan-bar');
+      const elCashNeed = document.getElementById('app-cash-need');
+      const elAdvice = document.getElementById('app-advice-text');
+      const elSvgRes = document.getElementById('app-svg-result');
+
+      const localBankBox = document.getElementById('app-local-bank-box');
+      const branchSub = document.getElementById('app-branch-sub');
+      const scrivenerBox = document.getElementById('app-scrivener-box');
+      const pathRemote = document.getElementById('app-path-remote');
+      const pathScrivener = document.getElementById('app-path-scrivener');
+      const pathInspect = document.getElementById('app-path-inspect');
+
+      if (elValTxt) {
+        elValTxt.textContent = `${appraised.toLocaleString()} 萬元`;
+        elValTxt.style.color = route === 'local' ? 'var(--secondary)' : 'var(--error)';
+      }
+      if (elValBar) {
+        elValBar.style.width = `${Math.round((appraised / price) * 100)}%`;
+        elValBar.style.background = route === 'local' ? 'var(--secondary)' : 'var(--error)';
+      }
+      if (elLoanTxt) elLoanTxt.textContent = `${loanAmount.toLocaleString()} 萬元`;
+      if (elLoanBar) elLoanBar.style.width = `${Math.round((loanAmount / price) * 100)}%`;
+      if (elCashNeed) {
+        const extra = cashNeed - 300;
+        elCashNeed.textContent = `${cashNeed.toLocaleString()} 萬元（比原預期多準備 ${extra} 萬）`;
+      }
+      if (elSvgRes) {
+        elSvgRes.textContent = `預估鑑價：${appraised.toLocaleString()} 萬 · 可貸(8成)：${loanAmount.toLocaleString()} 萬`;
+        elSvgRes.setAttribute('fill', route === 'local' ? 'var(--secondary)' : 'var(--error)');
+      }
+
+      if (route === 'local') {
+        if (localBankBox) {
+          localBankBox.setAttribute('fill', 'var(--secondary-soft)');
+          localBankBox.setAttribute('stroke', 'var(--secondary)');
+        }
+        if (branchSub) branchSub.textContent = `自家業績 · 積極勘查`;
+        if (scrivenerBox) scrivenerBox.setAttribute('opacity', '1');
+        if (pathRemote) pathRemote.setAttribute('opacity', '0.25');
+        if (pathScrivener) pathScrivener.setAttribute('opacity', '1');
+        if (pathInspect) pathInspect.setAttribute('stroke', 'var(--secondary)');
+        if (elAdvice) {
+          elAdvice.textContent = `由當地銀行搭配在地老代書主辦，行員為了自家業績會認真評估現階段房價；不過銀行依然是看實價而非買方溢價，自身條件仍必須過關。`;
+        }
+      } else {
+        if (localBankBox) {
+          localBankBox.setAttribute('fill', 'var(--error-soft)');
+          localBankBox.setAttribute('stroke', 'var(--error)');
+        }
+        if (branchSub) branchSub.textContent = `非自身業績 · 隨便代看`;
+        if (scrivenerBox) scrivenerBox.setAttribute('opacity', '0.25');
+        if (pathRemote) {
+          pathRemote.setAttribute('opacity', '1');
+          pathRemote.setAttribute('stroke', 'var(--error)');
+        }
+        if (pathScrivener) pathScrivener.setAttribute('opacity', '0.2');
+        if (pathInspect) pathInspect.setAttribute('stroke', 'var(--error)');
+        if (elAdvice) {
+          elAdvice.textContent = `警示：跨區熟識分行請偏遠當地分行代看物件時，當地行員沒有業績動機容易敷衍回報，導致鑑價保守、核貸縮水，吃悶虧風險大增。`;
+        }
+      }
+    }
+
+    // -------------------------------------------------------------
+    // 4A. 6-12 MONTH READINESS CHECKLIST TRACKER
+    // -------------------------------------------------------------
+    function toggleChecklist(id) {
+      const box = document.getElementById(id);
+      if (box) {
+        appState.checklist[id] = !!box.checked;
+      }
+      updateChecklistUI();
+      persistState();
+    }
+
+    function updateChecklistUI() {
+      const keys = Object.keys(appState.checklist);
+      let checkedCount = 0;
+      keys.forEach(function (k) {
+        const isChecked = !!appState.checklist[k];
+        if (isChecked) checkedCount++;
+        const box = document.getElementById(k);
+        const lbl = document.getElementById(`lbl-${k}`);
+        if (box) box.checked = isChecked;
+        if (lbl) lbl.classList.toggle('is-checked', isChecked);
+      });
+
+      const pct = Math.round((checkedCount / keys.length) * 100);
+      const circumference = 213.6;
+      const offset = circumference - (circumference * pct) / 100;
+
+      const arc = document.getElementById('gauge-arc');
+      const txt = document.getElementById('gauge-pct');
+      const title = document.getElementById('tracker-status-title');
+      const desc = document.getElementById('tracker-status-desc');
+
+      if (arc) {
+        arc.setAttribute('stroke-dashoffset', String(offset));
+        arc.setAttribute('stroke', pct >= 80 ? 'var(--positive)' : pct >= 40 ? 'var(--secondary)' : 'var(--tertiary)');
+      }
+      if (txt) txt.textContent = `${pct}%`;
+
+      if (title && desc) {
+        if (checkedCount === 0) {
+          title.textContent = `尚未開始檢核（0 / ${keys.length}）`;
+          desc.textContent = `建議看屋前花半年到一年提前調整條件，勾選已完成項目追蹤進度。`;
+        } else if (checkedCount < keys.length) {
+          title.textContent = `條件補強進行中（${checkedCount} / ${keys.length}）`;
+          desc.textContent = `持續補齊其餘項目；本身體質越漂亮，後續搭配當地銀行與老代書越輕鬆。`;
+        } else {
+          title.textContent = `申貸體質就緒（${keys.length} / ${keys.length}）`;
+          desc.textContent = `已完成所有核心條件打底，可安心展開看屋並以「初步評估＋最多三家聯徵」推進。`;
+        }
+      }
+    }
+
+    function resetTracker(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.className = 'btn btn-danger-armed';
+        btn.textContent = '再次點擊確認清除紀錄';
+        const fb = document.getElementById('tracker-feedback');
+        if (fb) fb.textContent = `請再次點擊「重設檢核紀錄」以清空所有勾選項目與銀行配置。`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.className = 'btn btn-danger-outline';
+      btn.textContent = '重設檢核紀錄';
+
+      Object.keys(appState.checklist).forEach(function (k) {
+        appState.checklist[k] = false;
+      });
+      appState.banks = ['soft', 'soft', 'soft', 'none', 'none'];
+      updateChecklistUI();
+      updateBankInquiryUI();
+      persistState();
+
+      const fb = document.getElementById('tracker-feedback');
+      if (fb) fb.textContent = `已重設檢核進度與銀行聯徵模擬設定。`;
+    }
+
+    function exportPrepSummary() {
+      const itemLabels = {
+        'chk-card': '清零信用卡欠費與停止分期付款',
+        'chk-loans': '結清或避免申請其他借貸',
+        'chk-asset': '盤點名下不動產與主力往來帳戶',
+        'chk-income': '建立固定課稅薪轉（或公司支薪）及每日小額入帳',
+        'chk-ins': '勞健保加保並逐步拉高繳費級距',
+        'chk-local': '鎖定物件當地銀行與在地老代書'
+      };
+      const bankNames = ['當地公股銀行', '當地民營銀行', '原主力薪轉銀行', '當地農漁會/信合社', '跨區大型金控分行'];
+      const modeNames = { none: '未接觸', soft: '初步評估(安全)', hard: '正式調閱聯徵' };
+
+      const lines = ['項目類別,項目內容,目前狀態'];
+      Object.keys(itemLabels).forEach(function (k) {
+        lines.push(`申貸準備檢核,${itemLabels[k]},${appState.checklist[k] ? '已完成' : '未完成'}`);
+      });
+      appState.banks.forEach(function (m, idx) {
+        lines.push(`銀行詢價規劃,${bankNames[idx]},${modeNames[m] || '未接觸'}`);
+      });
+
+      const csvContent = '\uFEFF' + lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'mortgage-prep-checklist.csv'
+        });
+      }
+      const fb = document.getElementById('tracker-feedback');
+      if (fb) fb.textContent = `已產生並匯出您的申貸準備檢核報告 (mortgage-prep-checklist.csv)。`;
+    }
+
+    // -------------------------------------------------------------
+    // 4B. 3-BANK CREDIT INQUIRY BUDGET SIMULATOR
+    // -------------------------------------------------------------
+    function setBankMode(idx, mode) {
+      if (idx < 0 || idx >= appState.banks.length) return;
+      appState.banks[idx] = mode;
+      updateBankInquiryUI();
+      persistState();
+    }
+
+    function updateBankInquiryUI() {
+      let softCount = 0;
+      let hardCount = 0;
+
+      appState.banks.forEach(function (mode, idx) {
+        if (mode === 'soft') softCount++;
+        if (mode === 'hard') hardCount++;
+
+        const bNone = document.getElementById(`b${idx}-none`);
+        const bSoft = document.getElementById(`b${idx}-soft`);
+        const bHard = document.getElementById(`b${idx}-hard`);
+
+        if (bNone) bNone.className = mode === 'none' ? 'mini-btn active-soft' : 'mini-btn';
+        if (bSoft) bSoft.className = mode === 'soft' ? 'mini-btn active-soft' : 'mini-btn';
+        if (bHard) {
+          if (mode === 'hard') {
+            bHard.className = hardCount > 3 ? 'mini-btn active-over' : 'mini-btn active-hard';
+          } else {
+            bHard.className = 'mini-btn';
+          }
+        }
+      });
+
+      for (let s = 1; s <= 3; s++) {
+        const box = document.getElementById(`slot-${s}-box`);
+        const txt = document.getElementById(`slot-${s}-txt`);
+        const filled = hardCount >= s;
+        if (box) {
+          box.setAttribute('fill', filled ? 'var(--primary-container)' : 'var(--surface-container-low)');
+          box.setAttribute('stroke', filled ? 'var(--outline)' : 'var(--outline-variant)');
+        }
+        if (txt) {
+          txt.setAttribute('fill', filled ? 'var(--on-primary-container)' : 'var(--on-surface-variant)');
+          txt.textContent = filled ? `已佔用 0${s}` : `聯徵配額 0${s}`;
+        }
+      }
+
+      const overCount = Math.max(0, hardCount - 3);
+      const overBox = document.getElementById('slot-over-box');
+      const overTxt = document.getElementById('slot-over-txt');
+      const overNum = document.getElementById('slot-over-count');
+      const svgStatus = document.getElementById('inquiry-svg-status');
+      const banner = document.getElementById('inquiry-verdict-banner');
+
+      if (overBox && overTxt && overNum) {
+        if (overCount > 0) {
+          overBox.setAttribute('fill', 'var(--error)');
+          overBox.setAttribute('stroke', 'var(--error)');
+          overTxt.setAttribute('fill', 'var(--on-error)');
+          overNum.setAttribute('fill', 'var(--on-error)');
+          overNum.textContent = `+${overCount} 超標警示`;
+        } else {
+          overBox.setAttribute('fill', 'var(--surface-container)');
+          overBox.setAttribute('stroke', 'var(--outline-variant)');
+          overTxt.setAttribute('fill', 'var(--on-surface-variant)');
+          overNum.setAttribute('fill', 'var(--on-surface-variant)');
+          overNum.textContent = `0 超標`;
+        }
+      }
+
+      if (svgStatus && banner) {
+        if (overCount > 0) {
+          svgStatus.textContent = `危險：已安排 ${hardCount} 家正式聯徵，過度記點將嚴重衝擊短期核貸！`;
+          svgStatus.setAttribute('fill', 'var(--error)');
+          banner.className = 'status-banner is-danger';
+          banner.textContent = `聯徵超標警報（${hardCount} 家正式聯徵）：超過三家銀行調閱聯徵會產生過多查詢記點，嚴重影響短期內各種核貸結果。請將部分銀行改回「初步評估」或延後送件。`;
+        } else if (hardCount === 0) {
+          svgStatus.textContent = `安全：尚未動用聯徵額度，可先透過初步評估貨比多家`;
+          svgStatus.setAttribute('fill', 'var(--secondary)');
+          banner.className = 'status-banner is-ok';
+          banner.textContent = `目前安排：初步評估 ${softCount} 家、正式聯徵 0 家。建議先聽取各家初步估價與利率範圍，再挑出最優的 1–3 家正式送件。`;
+        } else {
+          svgStatus.textContent = `安全控管中：已分配 ${hardCount} / 3 家正式聯徵（尚餘 ${3 - hardCount} 家額度）`;
+          svgStatus.setAttribute('fill', 'var(--positive)');
+          banner.className = 'status-banner is-ok';
+          banner.textContent = `理想節奏：初步評估 ${softCount} 家、正式聯徵 ${hardCount} 家（符合最多三家上限）。優先把聯徵額度保留給物件當地銀行。`;
+        }
+      }
+    }
+
+    // -------------------------------------------------------------
+    // INITIALIZATION & SCROLL REVEAL
+    // -------------------------------------------------------------
+    function setupRevealObserver() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(function (s) { s.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      sections.forEach(function (sec) {
+        if (!sec.classList.contains('is-visible')) {
+          observer.observe(sec);
+        }
+      });
+    }
+
+    function restoreState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.blueprintNode) appState.blueprintNode = saved.blueprintNode;
+      if (saved.leverage) Object.assign(appState.leverage, saved.leverage);
+      if (saved.archetype && archetypeData[saved.archetype]) appState.archetype = saved.archetype;
+      if (saved.xray) Object.assign(appState.xray, saved.xray);
+      if (saved.appraisal) Object.assign(appState.appraisal, saved.appraisal);
+      if (saved.checklist) Object.assign(appState.checklist, saved.checklist);
+      if (Array.isArray(saved.banks) && saved.banks.length === 5) appState.banks = saved.banks;
+    }
+
+    function syncInputsFromState() {
+      const pairs = [
+        ['slider-loan-amt', 'input-loan-amt', appState.leverage.loanAmt],
+        ['slider-loan-rate', 'input-loan-rate', appState.leverage.loanRate],
+        ['slider-invest-roi', 'input-invest-roi', appState.leverage.investRoi],
+        ['slider-loan-years', 'input-loan-years', appState.leverage.years],
+        ['slider-overbid', 'input-overbid', appState.appraisal.overbid]
+      ];
+      pairs.forEach(function (p) {
+        const s = document.getElementById(p[0]);
+        const n = document.getElementById(p[1]);
+        if (s) s.value = p[2];
+        if (n) n.value = p[2];
+      });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreState(saved);
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      syncInputsFromState();
+      selectBlueprintNode(appState.blueprintNode);
+      updateLeverageUI();
+      selectArchetype(appState.archetype);
+      updateXrayUI();
+      updateAppraisalUI();
+      updateChecklistUI();
+      updateBankInquiryUI();
+      setupRevealObserver();
+
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

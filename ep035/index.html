@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>鏞記風雲錄：九億現金背後的七十載股權博弈與清盤始末</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Broadsheet tokens */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Non-Latin typography ordering: CJK face first, then Bitter / IBM Plex Mono */
+      --font-headline: 'Noto Serif TC', 'Bitter', serif;
+      --font-body: 'Noto Serif TC', serif;
+      --font-label: 'Noto Sans TC', 'IBM Plex Mono', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* 3. Shared tokens */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a, button, input, select, [tabindex] {
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-out);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Broadsheet typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    h1 {
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.28;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .lede {
+      font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      max-width: 60ch;
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Treatment 1: Masthead rules */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+    }
+    .masthead-nav button {
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) var(--space-xs);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-bottom: 2px solid transparent;
+    }
+    .masthead-nav button:hover,
+    .masthead-nav button.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin-bottom: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Treatment 4 & 5: Section top rule, claret label, bare teal tag */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Treatment 3: Column hairlines */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    .kpi-value {
+      font-family: 'Bitter', 'Noto Serif TC', serif;
+      font-weight: 700;
+      font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.2rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-block: var(--space-xs);
+    }
+
+    /* Asymmetric split layout */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-grid--reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    }
+    .split-aside {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn--primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn.is-selected {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Rare filled panel */
+    .news-panel {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Interactive SVG Stage */
+    .visual-stage {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .visual-canvas {
+      width: 100%;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+    .visual-canvas svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hotspot-btn {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .hotspot-btn:hover .hotspot-ring,
+    .hotspot-btn.is-active .hotspot-ring {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .hotspot-btn.is-active .hotspot-dot {
+      fill: var(--primary);
+    }
+
+    /* Detail inspector box beside/below visual */
+    .inspector-box {
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Broadsheet tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.9375rem;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--rule-ink);
+    }
+    table.broadsheet-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+    }
+    table.broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+    table.broadsheet-table th.num,
+    table.broadsheet-table td.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+    table.broadsheet-table tr.highlight-row td {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    /* Chart containers */
+    .chart-shell {
+      position: relative;
+      min-height: 300px;
+      width: 100%;
+    }
+
+    /* Inputs & Dual slider controls */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md) var(--space-lg);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .field-group label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    /* Checkbox rows */
+    .toggle-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .toggle-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      cursor: pointer;
+    }
+    .toggle-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Timeline cards grid */
+    .card-wrapper { container-type: inline-size; }
+    .timeline-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+    }
+    .timeline-item {
+      border-bottom: var(--rule-column);
+      border-right: var(--rule-column);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    /* Two-column branch comparison */
+    .branch-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .branch-col {
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .branch-col:first-child {
+      padding-left: 0;
+      border-right: var(--rule-column);
+    }
+    .branch-col:last-child {
+      padding-right: 0;
+    }
+
+    /* Status indicators */
+    .status-line {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-left: 3px solid var(--outline);
+      background-color: var(--background);
+    }
+    .status-line--alert {
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+    .status-line--ok {
+      border-left-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    @media (max-width: 900px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .columns > :nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+      .columns > :nth-child(4) {
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+      .split-grid,
+      .split-grid--reverse {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .split-aside {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+      }
+      .branch-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .branch-col:first-child {
+        border-right: 0;
+        border-bottom: var(--rule-column);
+        padding-right: 0;
+      }
+      .branch-col:last-child {
+        padding-left: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- 報頭：Broadsheet 雙線規則只在此處出現一次 -->
+    <header>
+      <div class="masthead-line">
+        <span>香港老字號企業傳承與公司法判例研析 · 1942—2018</span>
+        <nav class="masthead-nav" aria-label="章節快速導覽">
+          <button type="button" onclick="scrollToSection('sec-heritage', this)" class="is-active">一、炭火發跡圖鑑</button>
+          <button type="button" onclick="scrollToSection('sec-dashboard', this)">二、財務與架構主頁</button>
+          <button type="button" onclick="scrollToSection('sec-equity', this)">三、股權天平推演</button>
+          <button type="button" onclick="scrollToSection('sec-courts', this)">四、三審司法軌跡</button>
+          <button type="button" onclick="scrollToSection('sec-calculator', this)">五、28天清盤計算機</button>
+          <button type="button" onclick="scrollToSection('sec-epilogue', this)">六、同根兩牌終局</button>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <div class="masthead-meta">
+          <span class="section-label">商業史與公司治理深度檔案</span>
+          <span class="tag">案例分析 · 互動模擬 · 情境計算</span>
+        </div>
+        <h1>鏞記風雲錄：九億現金背後的七十載股權博弈與清盤始末</h1>
+        <p class="lede">
+          2015 年 12 月，經營七十三年的香港老字號鏞記酒家正式進入法定清盤程序——賬面沒有一分外部負債，銀行賬戶卻躺著近九億港元流動現金。一紙清盤呈請，背後是「均勢遺產」在三次股權轉讓後翻轉為 55% 對 45% 的治理失衡。
+        </p>
+      </div>
+
+      <!-- 核心關鍵數字四欄（無填色框，純細線分隔） -->
+      <div class="columns" aria-label="鏞記清盤案關鍵財務數據">
+        <div>
+          <div class="label-voice">訴訟爆發時外部負債</div>
+          <div class="kpi-value">0 港元</div>
+          <div class="tag">財務結構零槓桿</div>
+        </div>
+        <div>
+          <div class="label-voice">離岸母公司賬面現金</div>
+          <div class="kpi-value">近 9 億</div>
+          <div class="tag">港元流動資金儲備</div>
+        </div>
+        <div>
+          <div class="label-voice">酒樓每年淨利潤</div>
+          <div class="kpi-value">逾 5,000 萬</div>
+          <div class="tag">威靈頓街實體穩定創收</div>
+        </div>
+        <div>
+          <div class="label-voice">物業與品牌綜合估值</div>
+          <div class="kpi-value">逾 20 億</div>
+          <div class="tag">28天談判卻因1—2億僵局破局</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 第一章：互動視覺指南 -->
+    <section id="sec-heritage" class="section-open reveal-section">
+      <div class="section-header">
+        <span class="section-label">第一章 · 互動歷史視覺圖鑑</span>
+        <h2>從四千元戰火攤檔到威靈頓街大廈：一代人的守業與讓權</h2>
+        <p class="lede">點選下方三個歷史時期按鈕，並點擊圖面上的標記熱點，檢視「飛天燒鵝」炭火工藝、戰火轉折與 1978 年首次交棒的權力設計。</p>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="選擇歷史時期圖鑑">
+        <button type="button" class="btn is-selected" id="stage-btn-0" onclick="selectHeritageStage(0)">1942 戰火創業與石板街重燃</button>
+        <button type="button" class="btn" id="stage-btn-1" onclick="selectHeritageStage(1)">戰後「飛天燒鵝」與 16 小時學徒制</button>
+        <button type="button" class="btn" id="stage-btn-2" onclick="selectHeritageStage(2)">1978 鏞記大廈落成與 70% 定海神針</button>
+      </div>
+
+      <div class="visual-stage">
+        <div class="split-grid">
+          <div class="visual-canvas" id="heritage-svg-wrap">
+            <!-- 動態渲染互動精美向量插畫 -->
+          </div>
+          <div class="split-aside">
+            <div class="inspector-box" id="heritage-detail">
+              <!-- JS 填充熱點解析 -->
+            </div>
+            <div style="margin-top: var(--space-md);">
+              <div class="label-voice" style="margin-bottom: var(--space-xs);">點選圖面節點深入檢視：</div>
+              <div class="btn-row" id="heritage-hotspots-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二章：資訊主頁（BVI架構交互 + 財務與薪酬落差探索） -->
+    <section id="sec-dashboard" class="section-open reveal-section">
+      <div class="section-header">
+        <span class="section-label">第二章 · 離岸架構與企業治理資訊主頁</span>
+        <h2>「大腦、身體與雙腳」：55% 多數股權如何全面接管九億現金帝國</h2>
+        <p class="lede">1994 年創辦人甘穗輝於英屬維爾京群島設立控股母公司。這套原為避險理順產權的架構，在 2010 年股權易主後成為小股東無法查賬、大股東拒派股息的制度壁壘。</p>
+      </div>
+
+      <!-- 精美互動 SVG #2：BVI 架構解剖圖 -->
+      <div class="visual-stage">
+        <div class="split-grid split-grid--reverse">
+          <div class="news-panel">
+            <div class="section-label">點擊右側架構節點查看細節</div>
+            <h3 id="bvi-node-title">離岸大腦：K Holdings Limited（BVI）</h3>
+            <p id="bvi-node-desc">1994 年註冊於英屬維爾京群島的海外控股母公司，全資持有鏞記大廈物業產權、酒樓營運實體、全部註冊商標及近九億港元現金儲備。</p>
+            <div class="status-line status-line--alert" id="bvi-node-conflict">
+              關鍵衝突：2010 年二房取得 55% 股權後，甘建成要求查閱財務賬目遭對方以簡短英文回覆斷然拒絕。
+            </div>
+            <div class="btn-row" id="bvi-node-buttons">
+              <button type="button" class="btn is-selected" onclick="selectBviNode('brain', this)">大腦：BVI母公司</button>
+              <button type="button" class="btn" onclick="selectBviNode('body', this)">身體：物業與貨倉</button>
+              <button type="button" class="btn" onclick="selectBviNode('legs', this)">雙腳：中環實體酒樓</button>
+              <button type="button" class="btn" onclick="selectBviNode('airport', this)">爭議：機場分店案</button>
+            </div>
+          </div>
+
+          <div class="visual-canvas">
+            <svg viewBox="0 0 640 360" role="img" aria-label="鏞記集團離岸控股架構圖：大腦、身體與雙腳">
+              <!-- 背景網格線 -->
+              <line x1="20" y1="125" x2="620" y2="125" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1"/>
+              <line x1="20" y1="245" x2="620" y2="245" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1"/>
+              <text x="24" y="118" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="700">法域界線：英屬維爾京群島（BVI 離岸註冊）</text>
+              <text x="24" y="238" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="700">營運界線：香港本地實質資產與現金流</text>
+
+              <!-- 連線 -->
+              <line x1="320" y1="95" x2="180" y2="155" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="320" y1="95" x2="460" y2="155" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="180" y1="220" x2="180" y2="270" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="460" y1="220" x2="460" y2="270" stroke="var(--outline)" stroke-width="1.5"/>
+
+              <!-- 節點 1：大腦 -->
+              <g class="hotspot-btn is-active" id="svg-bvi-brain" onclick="selectBviNode('brain')">
+                <rect class="hotspot-ring" x="150" y="22" width="340" height="74" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5"/>
+                <text x="168" y="46" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="700">大腦 · 離岸控股母公司</text>
+                <text x="168" y="68" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15" font-weight="700">K Holdings Limited（1994 成立）</text>
+                <text x="168" y="86" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11">現金儲備：~HK$900M · 負債：HK$0 · 拒派股息</text>
+              </g>
+
+              <!-- 節點 2：身體 -->
+              <g class="hotspot-btn" id="svg-bvi-body" onclick="selectBviNode('body')">
+                <rect class="hotspot-ring" x="40" y="155" width="275" height="65" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="55" y="177" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="700">身體 · 附屬公司與固定資產</text>
+                <text x="55" y="198" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="700">威靈頓街大廈 + 柴灣貨倉 + 商標</text>
+                <text x="55" y="213" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">點擊查看：二房後輩私設私人包裝廠爭議</text>
+              </g>
+
+              <!-- 節點 3：雙腳 -->
+              <g class="hotspot-btn" id="svg-bvi-legs" onclick="selectBviNode('legs')">
+                <rect class="hotspot-ring" x="335" y="155" width="275" height="65" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="350" y="177" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="700">雙腳 · 實體營利引擎</text>
+                <text x="350" y="198" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="700">中環鏞記酒家營運實體</text>
+                <text x="350" y="213" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="10.5">年淨利潤 &gt; HK$50M · 甘建成主抓前台後廚</text>
+              </g>
+
+              <!-- 底部雙分支：管治對比與機場分店 -->
+              <g class="hotspot-btn" id="svg-bvi-airport" onclick="selectBviNode('airport')">
+                <rect class="hotspot-ring" x="40" y="270" width="570" height="66" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="56" y="292" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="700">2010 年初治理與業務爆發點</text>
+                <text x="56" y="313" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13.5" font-weight="700">香港國際機場分店表決衝突 · 取消董事會法定最低人數（Quorum）</text>
+                <text x="56" y="328" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">甘連宏拍桌直呼伯父其名；甘建成退讓投贊成票仍未能緩和關係</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 數據主頁：圖表探索 + 權力結構表 -->
+      <div class="split-grid">
+        <div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <div>
+              <h3>兩房第三代月薪落差與集團現金流對照</h3>
+              <span class="label-voice">切換視圖探索財務體質與內部資源分配不均</span>
+            </div>
+            <div class="btn-row" role="group" aria-label="切換圖表指標">
+              <button type="button" class="btn is-selected" id="chart-mode-salary" onclick="switchDashboardChart('salary')">第三代月薪落差（港元）</button>
+              <button type="button" class="btn" id="chart-mode-finance" onclick="switchDashboardChart('finance')">集團估值與現金規模（億港元）</button>
+            </div>
+          </div>
+          <div class="chart-shell">
+            <canvas id="dashboard-chart"></canvas>
+          </div>
+          <p class="label-voice" style="margin-top: var(--space-sm);" id="dashboard-chart-caption">
+            註：甘坤禮子女甘連宏、甘喬英入職管理層月薪各 45,000 港元；甘建成兩子甘崇軒、甘崇轅從基層全職做起，月薪不足 20,000 港元（圖以 19,500 港元作上限示意）。
+          </p>
+        </div>
+
+        <div class="split-aside">
+          <h3>企業管治規則翻轉前後對照（1978 vs 2010）</h3>
+          <div class="table-wrap" style="margin-top: var(--space-sm);">
+            <table class="broadsheet-table">
+              <thead>
+                <tr>
+                  <th>管治維度</th>
+                  <th>1978 互補默契期</th>
+                  <th>2010 改組壓制期</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>董事會席次</strong></td>
+                  <td>甘建成（董事總經理）與甘坤禮（董事）平等商量</td>
+                  <td>增委甘連宏入局，形成 <strong>2 對 1</strong> 表決優勢</td>
+                </tr>
+                <tr>
+                  <td><strong>法定人數限制</strong></td>
+                  <td>需兄弟共同出席議事，維持共識制衡</td>
+                  <td><strong>廢除最低法定人數限制</strong>，父子二人即可強行通過提案</td>
+                </tr>
+                <tr>
+                  <td><strong>簽署與人事權</strong></td>
+                  <td>甘建成主抓業務、人事及對外確認</td>
+                  <td>單方人事任免與支票簽署權被收回或改聯合簽署</td>
+                </tr>
+                <tr>
+                  <td><strong>分紅與查賬</strong></td>
+                  <td>透明核對賬目，共享家業成果</td>
+                  <td>坐擁近 9 億現金卻拒派息；拒絕長兄查閱財務賬目</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第三章：互動股權天平與董事會表決模擬器 -->
+    <section id="sec-equity" class="section-open reveal-section">
+      <div class="section-header">
+        <span class="section-label">第三章 · 互動股權天平與管治沙盒</span>
+        <h2>從 35% 均勢制衡到 55% 絕對支配：親情如何重塑表決版圖</h2>
+        <p class="lede">創辦人 2004 年離世時留下五方持股，原本想「誰也壓不過誰，逼著兩兄弟合作」。點選歷史時間節點重現翻轉瞬間，或親自撥動三位「關鍵 10% 持有者」的立場，測試不同治理條款下的結局。</p>
+      </div>
+
+      <!-- 歷史事件一鍵重現按鈕 -->
+      <div class="btn-row" role="group" aria-label="歷史股權演變節點">
+        <button type="button" class="btn is-selected" id="eq-preset-2004" onclick="applyEquityPreset(2004)">2004.12 遺產均勢（35% vs 35%）</button>
+        <button type="button" class="btn" id="eq-preset-2007" onclick="applyEquityPreset(2007)">2007 三弟遺囑贈二哥（35% vs 45%）</button>
+        <button type="button" class="btn" id="eq-preset-2009" onclick="applyEquityPreset(2009)">2009.05 母親撐長子（45% vs 45%）</button>
+        <button type="button" class="btn" id="eq-preset-2010" onclick="applyEquityPreset(2010)">2010.04 小妹轉股定生死（45% vs 55%）</button>
+      </div>
+
+      <div class="split-grid">
+        <!-- 精美互動 SVG #3：股權天平視覺儀 -->
+        <div class="visual-canvas">
+          <svg id="equity-svg" viewBox="0 0 640 310" role="img" aria-label="鏞記家族五席股權分配與50%門檻動態天平圖">
+            <!-- 50% 門檻線 -->
+            <line x1="320" y1="20" x2="320" y2="175" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="320" y="14" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="700">50% 普通決議多數門檻</text>
+
+            <!-- 股權堆疊長條（底框） -->
+            <rect x="40" y="45" width="560" height="48" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+
+            <!-- 動態長條區段由 JS 控制寬度與座標 -->
+            <rect id="bar-elder" x="40" y="45" width="196" height="48" fill="var(--secondary)"/>
+            <rect id="bar-neutral" x="236" y="45" width="168" height="48" fill="var(--data-context)"/>
+            <rect id="bar-younger" x="404" y="45" width="196" height="48" fill="var(--primary)"/>
+
+            <!-- 動態百分比標示 -->
+            <text id="svg-elder-pct" x="48" y="114" fill="var(--secondary)" font-family="var(--font-mono)" font-size="16" font-weight="700">長房陣營：35%</text>
+            <text id="svg-neutral-pct" x="320" y="114" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="13" font-weight="600">未歸邊/中立：30%</text>
+            <text id="svg-younger-pct" x="592" y="114" text-anchor="end" fill="var(--primary)" font-family="var(--font-mono)" font-size="16" font-weight="700">二房陣營：35%</text>
+
+            <!-- 五席家族持股節點卡片 -->
+            <g transform="translate(40, 145)">
+              <rect x="0" y="0" width="104" height="125" fill="var(--background)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="52" y="24" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="700">長子 甘建成</text>
+              <text x="52" y="54" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-mono)" font-size="22" font-weight="700">35%</text>
+              <text x="52" y="80" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">守業主將</text>
+              <text x="52" y="98" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">主張保留祖業</text>
+            </g>
+
+            <g id="node-mother" transform="translate(154, 145)">
+              <rect id="node-mother-box" x="0" y="0" width="104" height="125" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="52" y="24" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">母親 麥少珍</text>
+              <text x="52" y="54" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-mono)" font-size="22" font-weight="700">10%</text>
+              <text id="node-mother-status" x="52" y="84" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="700">保持平衡中立</text>
+              <text x="52" y="104" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">2009.05 贈予長子</text>
+            </g>
+
+            <g id="node-bro3" transform="translate(268, 145)">
+              <rect id="node-bro3-box" x="0" y="0" width="104" height="125" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="52" y="24" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">三弟 甘坤奇</text>
+              <text x="52" y="54" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-mono)" font-size="22" font-weight="700">10%</text>
+              <text id="node-bro3-status" x="52" y="84" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="700">保持平衡中立</text>
+              <text x="52" y="104" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">2007 遺囑贈予二哥</text>
+            </g>
+
+            <g id="node-sis" transform="translate(382, 145)">
+              <rect id="node-sis-box" x="0" y="0" width="104" height="125" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="52" y="24" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">小妹 甘美玲</text>
+              <text x="52" y="54" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-mono)" font-size="22" font-weight="700">10%</text>
+              <text id="node-sis-status" x="52" y="84" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="700">保持平衡中立</text>
+              <text x="52" y="104" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">2010.04 贈予二哥</text>
+            </g>
+
+            <g transform="translate(496, 145)">
+              <rect x="0" y="0" width="104" height="125" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="52" y="24" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="700">次子 甘坤禮</text>
+              <text x="52" y="54" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-mono)" font-size="22" font-weight="700">35%</text>
+              <text x="52" y="80" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">掌管財務物業</text>
+              <text x="52" y="98" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">2005 曾倡整體出售</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 沙盒互動控制器 -->
+        <div class="news-panel">
+          <h3>治理沙盒：自訂關鍵 10% 歸屬與章程條款</h3>
+
+          <div class="control-grid">
+            <div class="field-group">
+              <label for="sel-mother">母親 麥少珍（10%）去向</label>
+              <select id="sel-mother" onchange="updateEquitySandbox()">
+                <option value="neutral">中立持有（10%）</option>
+                <option value="elder">轉贈／支持長子 甘建成</option>
+                <option value="younger">轉贈／支持次子 甘坤禮</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="sel-bro3">三弟 甘坤奇（10%）去向</label>
+              <select id="sel-bro3" onchange="updateEquitySandbox()">
+                <option value="neutral">中立持有（10%）</option>
+                <option value="elder">遺囑贈予長兄 甘建成</option>
+                <option value="younger">遺囑贈予二哥 甘坤禮</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="sel-sis">小妹 甘美玲（10%）去向</label>
+              <select id="sel-sis" onchange="updateEquitySandbox()">
+                <option value="neutral">中立持有（10%）</option>
+                <option value="elder">支持長兄 甘建成</option>
+                <option value="younger">無償轉讓二哥 甘坤禮</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-item" for="chk-quorum">
+              <input type="checkbox" id="chk-quorum" onchange="updateEquitySandbox()">
+              <span><strong>廢除董事會最低法定人數限制（Quorum）</strong><br><small style="color:var(--on-surface-variant);">允許 2 名董事（甘坤禮父子）在甘建成缺席或反對下強行表決</small></span>
+            </label>
+            <label class="toggle-item" for="chk-pact">
+              <input type="checkbox" id="chk-pact" onchange="updateEquitySandbox()">
+              <span><strong>假設創辦人事前簽立「書面股東一致同意協議」</strong><br><small style="color:var(--on-surface-variant);">測試：若當年白紙黑字鎖定重大決策需兩房聯署，二審上訴庭還會駁回嗎？</small></span>
+            </label>
+          </div>
+
+          <div id="equity-verdict" class="status-line">
+            <!-- JS 動態推演結果 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第四章：三審司法大逆轉與完整年表探索 -->
+    <section id="sec-courts" class="section-open reveal-section">
+      <div class="section-header">
+        <span class="section-label">第四章 · 三審司法軌跡與事件檔案</span>
+        <h2>香港終審法院改寫公司法判例：為何連輸兩審卻在終院全面翻盤？</h2>
+        <p class="lede">2010 年呈請清盤至 2015 年終審逆轉，歷時五載。長子甘建成在宣判前 26 天病逝，遺孀梁瑞群接棒打上終審庭，終讓 BVI 離岸殼公司接受香港法院管轄。</p>
+      </div>
+
+      <!-- 精美互動 SVG #4：三級法院裁決對照弧線圖 -->
+      <div class="visual-stage">
+        <div class="visual-canvas">
+          <svg viewBox="0 0 820 220" role="img" aria-label="2012至2015年香港三級法院審判結果逆轉圖">
+            <!-- 中央連接軸 -->
+            <line x1="120" y1="88" x2="700" y2="88" stroke="var(--outline)" stroke-width="2"/>
+
+            <!-- 2012 一審 -->
+            <g class="hotspot-btn is-active" id="court-node-1" onclick="selectCourtStage(0)">
+              <rect class="hotspot-ring" x="25" y="25" width="230" height="150" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5"/>
+              <text x="42" y="50" fill="var(--primary)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">2012.10.31 · 一審高等法院</text>
+              <text x="42" y="74" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="700">夏利士法官 · 91頁判詞</text>
+              <text x="42" y="102" fill="var(--secondary)" font-family="var(--font-label)" font-size="12" font-weight="700">事實認定：確受不公平壓制</text>
+              <text x="42" y="124" fill="var(--error)" font-family="var(--font-label)" font-size="12" font-weight="700">管轄權：無權處理BVI母公司</text>
+              <text x="42" y="152" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11">結果：駁回呈請 · 原告付3,000萬訟費</text>
+            </g>
+
+            <!-- 2014 二審 -->
+            <g class="hotspot-btn" id="court-node-2" onclick="selectCourtStage(1)">
+              <rect class="hotspot-ring" x="295" y="25" width="230" height="150" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="312" y="50" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">2014 · 二審上訴法庭</text>
+              <text x="312" y="74" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="700">林文瀚等三位法官裁決</text>
+              <text x="312" y="102" fill="var(--error)" font-family="var(--font-label)" font-size="12" font-weight="700">推翻一審部分有利事實</text>
+              <text x="312" y="124" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="12">指缺書面協議約束55%股權</text>
+              <text x="312" y="152" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11">結果：維持駁回 · 梁瑞群續上訴</text>
+            </g>
+
+            <!-- 2015 三審 -->
+            <g class="hotspot-btn" id="court-node-3" onclick="selectCourtStage(2)">
+              <rect class="hotspot-ring" x="565" y="25" width="230" height="150" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="582" y="50" fill="var(--secondary)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">2015 下半年 · 終審法院</text>
+              <text x="582" y="74" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="700">五位資深法官一致逆轉</text>
+              <text x="582" y="102" fill="var(--secondary)" font-family="var(--font-label)" font-size="12" font-weight="700">確立實質聯繫 · 擁有管轄權</text>
+              <text x="582" y="124" fill="var(--primary)" font-family="var(--font-label)" font-size="12" font-weight="700">確認不公平欺壓 · 頒清盤令</text>
+              <text x="582" y="152" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11">緩衝：暫緩執行28天供買斷45%</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="inspector-box" id="court-detail-box">
+          <!-- JS 填充法院深度解析 -->
+        </div>
+      </div>
+
+      <!-- 可篩選完整時間軸探索器 -->
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:var(--space-sm);">
+        <div>
+          <h3>1920s—2018 關鍵檔案時間軸</h3>
+          <span class="label-voice">依主題篩選家族裂痕、司法交鋒與新品牌崛起軌跡</span>
+        </div>
+        <div class="btn-row" role="group" aria-label="篩選歷史事件類型">
+          <button type="button" class="btn is-selected" onclick="filterTimeline('all', this)">全部事件（15）</button>
+          <button type="button" class="btn" onclick="filterTimeline('equity', this)">股權與管治</button>
+          <button type="button" class="btn" onclick="filterTimeline('court', this)">司法與清盤</button>
+          <button type="button" class="btn" onclick="filterTimeline('family', this)">家族裂痕</button>
+          <button type="button" class="btn" onclick="filterTimeline('brand', this)">招牌與新局</button>
+        </div>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="timeline-list" id="timeline-container"></div>
+      </div>
+    </section>
+
+    <!-- 第五章：28 天買斷談判與清盤計算機 -->
+    <section id="sec-calculator" class="section-open reveal-section">
+      <div class="section-header">
+        <span class="section-label">第五章 · 互動談判計算機與情境追蹤器</span>
+        <h2>二十八天與一億港元鴻溝：為何兩家人沒能避開法定清盤？</h2>
+        <p class="lede">終審法院裁決後給予 28 天寬限期讓二房買斷長房 45% 股權。長房開價 13 億港元，二房提出「11 億現金＋長洲一幅地皮」折算約 12 億。調整下方各項財務參數，即時測試「差價門檻」並將您的假設方案存入追蹤表。</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="news-panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3>買斷談判參數控制台</h3>
+            <div class="btn-row">
+              <button type="button" class="btn" onclick="loadCalcPreset('actual')">載入 2015 真實僵局</button>
+              <button type="button" class="btn" onclick="loadCalcPreset('compromise')">載入「各退半億」方案</button>
+            </div>
+          </div>
+
+          <div class="control-grid">
+            <div class="field-group">
+              <label for="num-valuation">集團與大廈綜合估值（億港元）</label>
+              <div class="dual-input-row">
+                <input type="range" id="rng-valuation" min="14" max="30" step="0.5" value="20" oninput="syncValuationSlider(this.value)">
+                <input type="number" id="num-valuation" min="14" max="30" step="0.5" value="20" oninput="syncValuationNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="num-ask">長房 45% 股權索價（億港元）</label>
+              <div class="dual-input-row">
+                <input type="range" id="rng-ask" min="8" max="18" step="0.2" value="13" oninput="syncAskSlider(this.value)">
+                <input type="number" id="num-ask" min="8" max="18" step="0.2" value="13" oninput="syncAskNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="num-cash">二房現金出價（億港元）</label>
+              <div class="dual-input-row">
+                <input type="range" id="rng-cash" min="7" max="16" step="0.2" value="11" oninput="syncCashSlider(this.value)">
+                <input type="number" id="num-cash" min="7" max="16" step="0.2" value="11" oninput="syncCashNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="num-land">實物資產（長洲地皮）折價（億港元）</label>
+              <div class="dual-input-row">
+                <input type="range" id="rng-land" min="0" max="3" step="0.1" value="1" oninput="syncLandSlider(this.value)">
+                <input type="number" id="num-land" min="0" max="3" step="0.1" value="1" oninput="syncLandNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="num-tolerance">雙方互信可接受折讓誤差（億港元）</label>
+              <div class="dual-input-row">
+                <input type="range" id="rng-tolerance" min="0" max="2" step="0.1" value="0" oninput="syncToleranceSlider(this.value)">
+                <input type="number" id="num-tolerance" min="0" max="2" step="0.1" value="0" oninput="syncToleranceNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="txt-scenario-name">自訂情境名稱（用於儲存比較）</label>
+              <input type="text" id="txt-scenario-name" value="我的談判測試方案" maxlength="40">
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary" onclick="saveCurrentScenario()">儲存此情境至追蹤表</button>
+            <button type="button" class="btn" id="btn-reset-scenarios" onclick="resetSavedScenarios(this)">清除自訂情境</button>
+          </div>
+          <div id="calc-action-msg" class="label-voice" aria-live="polite"></div>
+        </div>
+
+        <!-- 即時計算輸出面板 -->
+        <div class="split-aside" style="display:grid; gap:var(--space-md);">
+          <h3>即時估算結果</h3>
+          <div style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:var(--space-md); border-top:var(--rule-ink); border-bottom:var(--rule-ink); padding-block:var(--space-md);">
+            <div>
+              <div class="label-voice">二房出價合計</div>
+              <div class="kpi-value" id="out-offer-total">12.0 億</div>
+              <div class="tag" id="out-cash-ratio">現金佔比 91.7%</div>
+            </div>
+            <div>
+              <div class="label-voice">買賣雙方差價</div>
+              <div class="kpi-value" id="out-gap" style="color:var(--primary);">1.0 億</div>
+              <div class="tag" id="out-gap-pct">僅佔估值 5.0%</div>
+            </div>
+            <div>
+              <div class="label-voice">45% 股權理論估值</div>
+              <div class="kpi-value" id="out-fair-45">9.0 億</div>
+              <div class="label-voice">按總估值 × 45% 計算</div>
+            </div>
+            <div>
+              <div class="label-voice">扣除 9 億現金後淨溢價</div>
+              <div class="kpi-value" id="out-ask-premium">4.0 億</div>
+              <div class="label-voice">索價高於理論比例之溢價</div>
+            </div>
+          </div>
+
+          <div id="out-negotiation-verdict" class="status-line status-line--alert"></div>
+
+          <div class="chart-shell" style="min-height:220px;">
+            <canvas id="calc-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 儲存情境追蹤表 -->
+      <div style="display:grid; gap:var(--space-sm);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--space-sm);">
+          <h3>情境追蹤與歷史對照表</h3>
+          <span class="label-voice" id="saved-count-label">尚無自訂情境，建議先點擊上方按鈕儲存測試方案</span>
+        </div>
+        <div class="table-wrap">
+          <table class="broadsheet-table">
+            <thead>
+              <tr>
+                <th>情境名稱</th>
+                <th class="num">總估值(億)</th>
+                <th class="num">長房索價(億)</th>
+                <th class="num">二房出價(億)</th>
+                <th class="num">差價(億)</th>
+                <th>推演結果</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="scenario-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第六章：同根兩牌的終局對比 -->
+    <section id="sec-epilogue" class="section-open reveal-section">
+      <div class="section-header">
+        <span class="section-label">第六章 · 同根兩牌與家族傳承警鐘</span>
+        <h2>一隻燒鵝變成兩張招牌：2018 舉債回購與米芝蓮星級消長</h2>
+      </div>
+
+      <div class="branch-columns">
+        <div class="branch-col">
+          <span class="tag">長房後人 · 另起爐灶（2014—）</span>
+          <h3>甘牌燒鵝與甘崇軒新品牌：手藝出走與海外拓店</h3>
+          <p>
+            2014 年 5 月，二審敗訴後不久，甘建成次子甘崇轅於灣仔軒尼詩道開設僅數十個座位的小舖「甘牌燒鵝」，攜手在鏞記後廚掌管燒味部整整四十年的老師傅馮浩堂及老班底，沿用父親生前標準。
+          </p>
+          <p>
+            開業僅四個月（2014 年 10 月），「甘牌燒鵝」即破天荒摘下米芝蓮一星，此後連年蟬聯並於 2016 年底擴展至新加坡、馬尼拉、台北及吉隆坡；長子甘崇軒亦另立門戶創業。
+          </p>
+        </div>
+
+        <div class="branch-col">
+          <span class="section-label">二房後人 · 負債守業（2015—2018）</span>
+          <h3>鏞記老店：清盤接管後以「一個月交割」殺出重圍</h3>
+          <p>
+            2015 年 12 月 17 日破產管理署獨立清盤人進駐接管，同期老店跌出米芝蓮星級榜單。2018 年底公開招標出售核心資產時，吸引五家香港大型上市地產財團入標競投。
+          </p>
+          <p>
+            甘坤禮女兒甘喬英以家族身家及物業作抵押借貸，動用高達 2 億港元資金參與競標。雖現金出價比最高上市財團低 3,000 萬港元，但憑藉承諾「一個月內全款交割」（遠勝上市財團需六個月董事會及股東大會程序），成功投回鏞記大廈與商標，代價則是背負高額債務。
+          </p>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote">
+        「管理好一間公司應當依靠能力，而不是單純依仗權力。當年因為缺乏經驗，在面對分歧時過於依賴專業律師和會計師的意見，一味在法律條文上爭輸贏，反而忽略了家族和睦的底線。」
+        <cite>—— 甘喬英（鏞記酒家行政總裁，2018 年成功回購老字號後接受傳媒專訪反思）</cite>
+      </blockquote>
+    </section>
+
+    <footer>
+      <div><strong>資料來源說明</strong>：本專題全部史實、時間節點、持股比例、法院判詞要點及財務數據，均整理自香港鏞記酒家家族傳承與公司法判例音頻紀實〈TikSave.io_7706015701504511270.mp3〉。</div>
+      <div><strong>研究方法備註</strong>：第五章「28 天買斷計算機」除載入 2015 年實際談判數值（綜合估值逾 20 億港元、長房開價 13 億港元、二房出價 11 億現金加長洲地皮折算約 12 億港元）外，其餘推演情境均由使用者自行調整參數作治理模擬之用。</div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. 靜態資料庫（全部使用反引號樣板字面值確保安全跳脫）
+    // =========================================================================
+    const HERITAGE_STAGES = [
+      {
+        title: `1942 年：四千元合夥掛牌與戰火孤軍`,
+        eraTag: `1920s—1945 · 創業維艱`,
+        summary: `創辦人甘穗輝於 1920 年代末在街邊擺攤練出燒味手藝。1942 年與同鄉麥鏞湊出 4,000 港元積蓄，在上環永樂街 32 號租下門面，借麥氏名字中的「鏞」字掛牌。`,
+        hotspots: [
+          {
+            id: `hs-1-1`,
+            label: `永樂街 32 號合夥`,
+            x: 135, y: 120,
+            title: `4,000 港元本金與借「鏞」為記`,
+            detail: `甘穗輝與同在中環擺攤的同鄉麥鏞商量合夥，兩人合資 4,000 港元租下上環永樂街 32 號門面，取麥鏞名中「鏞」字定名，奠定老字號招牌的起點。`
+          },
+          {
+            id: `hs-1-2`,
+            label: `戰火炸毀舖位`,
+            x: 315, y: 90,
+            title: `香港淪陷：合夥人退出，甘穗輝獨撐`,
+            detail: `開張不久適逢香港淪陷，永樂街舖位在戰火中被炸毀。麥鏞心灰意冷退出轉行做時裝，甘穗輝拒絕放棄，轉往中環石板街重新支起爐灶，一個人扛下招牌。`
+          },
+          {
+            id: `hs-1-3`,
+            label: `石板街爐灶`,
+            x: 475, y: 155,
+            title: `石板街時期的炭火根基`,
+            detail: `在戰時物資匱乏的石板街重燃炭火，不僅保住「鏞記」字號，也為戰後香港經濟復甦時迎來海外華僑客源打下口碑基礎。`
+          }
+        ]
+      },
+      {
+        title: `戰後至 1960 年代：「飛天燒鵝」與十六小時學徒制`,
+        eraTag: `1946—1970s · 工藝與接班鍛鍊`,
+        summary: `二戰後南洋及歐美華僑回鄉探親，臨走必打包鏞記炭火燒鵝帶上飛機當手信，「飛天燒鵝」與「燒鵝輝」美譽不脛而走。1946 年出生的長子甘建成 17 歲入店，從最底層做起。`,
+        hotspots: [
+          {
+            id: `hs-2-1`,
+            label: `飛天燒鵝手信`,
+            x: 150, y: 95,
+            title: `海外華僑帶上飛機的香港特產`,
+            detail: `南洋與歐美華僑返港探親離境時，習慣打包數隻鏞記炭火燒鵝登上客機贈予親友，「飛天燒鵝」名氣因此在市井與海外華人圈迅速傳開。`
+          },
+          {
+            id: `hs-2-2`,
+            label: `醃製風乾火候`,
+            x: 325, y: 155,
+            title: `清晨生市場採購至深夜燒製`,
+            detail: `17 歲中學畢業進店的甘建成沒有少東家優待：清晨天濛亮隨採購師傅到街市看貨，回店後從前期醃製、風乾到炭爐火候，每道工序親手實作。`
+          },
+          {
+            id: `hs-2-3`,
+            label: `日做十六小時守櫃檯`,
+            x: 495, y: 115,
+            title: `午晚市樓面迎客與深夜核數`,
+            detail: `後廚燒味出爐後，甘建成奔走樓面迎客收銀；深夜送走最後一桌客人，還需守在櫃檯核對賬目、清點現金，十餘年幾乎無節假日地連軸轉。`
+          }
+        ]
+      },
+      {
+        title: `1978 年：威靈頓街鏞記大廈落成與長兄主動讓權`,
+        eraTag: `1974—1978 · 制度交棒`,
+        summary: `成立有限公司時，父親原擬分給三子各 20%、自留 40%，卻被甘建成當場勸止。1978 年中環威靈頓街鏞記大廈投運，66 歲甘穗輝退居二線，兩兄弟開啟「一外一內」黃金時期。`,
+        hotspots: [
+          {
+            id: `hs-3-1`,
+            label: `長兄讓股保父權`,
+            x: 140, y: 135,
+            title: `甘建成反對拿 20%，改議三子各 10%`,
+            detail: `甘建成顧慮兄弟共事未久、判斷力未如父親老練，若父親僅留 40%，一旦出現分歧恐誰也壓不住誰；遂主動提議三子（建成、坤禮、二房長子坤華）各減半拿 10%，讓父親保留 70% 一錘定音。`
+          },
+          {
+            id: `hs-3-2`,
+            label: `鏞記大廈落成`,
+            x: 320, y: 85,
+            title: `1978 年中環威靈頓街核心資產`,
+            detail: `歷時數年籌建的中環威靈頓街鏞記大廈全面投運，既是酒家旗艦總店，更是日後估值逾 20 億港元的關鍵實體不動產。`
+          },
+          {
+            id: `hs-3-3`,
+            label: `一外一內互補分工`,
+            x: 495, y: 145,
+            title: `甘建成主抓前台後廚，甘坤禮掌財務物業`,
+            detail: `在店摸爬滾打 14 年的甘建成出任董事總經理，重人情道義，在老員工與老食客間威信極高；二弟甘坤禮任董事，偏重條理制度，管發薪報賬與大廈物業。父親每天仍坐鎮大堂確保不出亂子。`
+          }
+        ]
+      }
+    ];
+
+    const BVI_NODES = {
+      brain: {
+        title: `離岸大腦：K Holdings Limited（BVI）`,
+        desc: `1994 年甘穗輝於英屬維爾京群島（BVI）重組架構成立控股母公司，把鏞記大廈整棟物業產權、酒家經營實體及所有註冊商標打包注入，賬戶坐擁近 9 億港元流動現金且零外部負債。`,
+        conflict: `2010 年二房持有 55% 後壓著分紅拒派息；甘建成要求全面查閱財務賬目，對方僅以簡短英文回覆斷然拒絕，徹底關上內部協商大門。`,
+        isAlert: true
+      },
+      body: {
+        title: `集團身體：附屬子公司、物業與柴灣貨倉`,
+        desc: `母公司旗下各附屬子公司持有中環威靈頓街鏞記大廈產權、全線註冊商標以及位於柴灣明報工業大廈的工業貨倉（原供存放酒樓乾貨及大宗物資）。`,
+        conflict: `甘連宏與甘喬英未經甘建成同意，私自佔用柴灣貨倉單位設立私人公司，作為自營有機食品及臘腸包裝工廠；甘建成提出異議未獲甘坤禮理會。`,
+        isAlert: true
+      },
+      legs: {
+        title: `營利雙腳：中環威靈頓街鏞記酒家實體`,
+        desc: `位於中環核心地段的實體酒樓門庭若市，每年為集團創造超過 5,000 萬港元淨利潤。訴訟拉鋸兩年間，甘建成仍每天照常巡視後廚與前台，安撫員工把穩火候與菜品品質。`,
+        conflict: `儘管酒樓業務全靠前線團隊維持，董事局於 2010 年後逐步收回甘建成單方人事任免、支票簽署及對外業務確認權。`,
+        isAlert: false
+      },
+      airport: {
+        title: `導火線：香港國際機場分店表決與章程修改`,
+        desc: `2010 年初，甘連宏主導推進香港國際機場開設分店投資方案。甘坤禮同時委任兒子入局形成「二對一」董事優勢，並廢除董事會開會最低法定人數限制。`,
+        conflict: `會議期間甘連宏多次在內部電郵及董事會現場對伯父甘建成直呼其名、拍桌指責。甘建成雖為顧全大局投下贊成票，卻仍換來全面架空。`,
+        isAlert: true
+      }
+    };
+
+    const COURT_STAGES = [
+      {
+        stage: `一審 · 香港高等法院（2012 年 10 月 31 日）`,
+        judge: `夏利士法官（91 頁民事判詞）`,
+        factFinding: `完全證實甘建成生前受不公平壓制：兩兄弟數十年以平等地位合作構成互信基礎，二房取得 55% 後單方委任兒子入局、廢除法定人數、剝奪支票與聘用權及拒絕查賬，已構成商業倫理與公司治理上的不公平壓制。`,
+        jurisdiction: `駁回清盤呈請並裁定原告付 3,000 萬港元訟費：因控股母公司註冊在 BVI、在香港並無直接登記營業處所，依當時法理判香港法院缺乏管轄權。`,
+        humanNote: `宣判前僅 26 天（10 月 5 日清晨），66 歲的甘建成因嚴重肺部感染在律敦治醫院搶救無效辭世，臨終前仍在病榻敲定 70 週年店慶 70 道招牌菜。`
+      },
+      {
+        stage: `二審 · 高等法院上訴法庭（2014 年）`,
+        judge: `林文瀚等三位法官`,
+        factFinding: `不僅維持一審「缺乏管轄權」結論，甚至進一步推翻部分對甘建成有利的事實認定。判詞指出，創辦人甘穗輝生前並未留下白紙黑字的股東協議去約束股權行使。`,
+        jurisdiction: `在缺乏法定書面約束下，上訴庭認為持有 55% 多數股權的甘坤禮依公司章程委任兒子入局、調整管理架構，屬於公司法賦予控股股東的正當權利。`,
+        humanNote: `甘建成遺孀梁瑞群以遺產管理人身分頑強接棒，在外界普遍認為毫無勝算之際申請上訴許可，把官司打到終審法院。`
+      },
+      {
+        stage: `終審 · 香港終審法院（2015 年下半年）`,
+        judge: `五位資深法官一致裁決`,
+        factFinding: `推翻原審及上訴庭全部裁判，梁瑞群上訴得直！終院重新確認夏利士法官最初的事實認定：甘坤禮一方行為嚴重破壞家族經營互信基礎，構成不公平壓制。`,
+        jurisdiction: `確立 BVI 離岸母公司與香港存在「充分實質聯繫」——股東、資產、銀行賬戶、實體酒樓與數十年糾紛全在香港，香港法院擁有無可爭議之管轄權，正式下達法定清盤令。`,
+        humanNote: `考量鏞記為逾 70 年老字號，終院特別附帶「暫緩執行 28 天」緩衝條款盼雙方以買斷 45% 股權保全招牌；惜最後談判差 1—2 億破局，馬道立首席法官於 12 月 16 日當庭拒絕延期。`
+      }
+    ];
+
+    const TIMELINE_EVENTS = [
+      { year: `1920s 末`, cat: `brand`, title: `街邊擺攤練出燒味手藝`, desc: `創辦人甘穗輝早期在中環一帶街邊擺攤，摸索出獨門炭火燒鵝技藝。` },
+      { year: `1942`, cat: `brand`, title: `4,000 港元租永樂街 32 號掛牌`, desc: `與同鄉麥鏞合夥創業，借麥字「鏞」命名。戰火炸毀舖位後麥氏退出，甘穗輝於石板街獨力重振。` },
+      { year: `1946—1963`, cat: `brand`, title: `飛天燒鵝揚名與甘建成 17 歲入店`, desc: `海外華僑帶燒鵝上機作手信；1946 年出生的長子甘建成 17 歲起每天工作 16 小時從學徒做起。` },
+      { year: `1974—1978`, cat: `equity`, title: `長兄讓股保父權與鏞記大廈啟用`, desc: `甘建成提議三子各減半拿 10% 讓父握 70%；1978 年 66 歲甘穗輝交棒，長兄主外、二弟管內。` },
+      { year: `1994`, cat: `equity`, title: `重組 BVI 離岸控股母公司`, desc: `設 K Holdings Limited 注入大廈產權、酒家實體與所有商標，埋下日後管轄權法理爭端。` },
+      { year: `2004.12`, cat: `equity`, title: `甘穗輝 92 歲辭世，設五方制衡遺產`, desc: `建成 35%、坤禮 35%，母麥少珍、三弟坤奇、小妹美玲各 10%，原意逼使兩兄弟商量合作。` },
+      { year: `2005`, cat: `family`, title: `二弟首倡整體出售套現遭拒`, desc: `甘坤禮建議趁樓市高位賣掉大廈與招牌折現分錢，遭母親麥少珍與甘建成當場否決，矛盾浮面。` },
+      { year: `2007—2009`, cat: `equity`, title: `三弟遺囑贈股與母親救偏平衡`, desc: `2007 年三弟病逝將 10% 贈二哥（35:45）；2009.5 母親為求平衡將 10% 贈長子（45:45）。` },
+      { year: `2010.04`, cat: `equity`, title: `小妹轉讓 10%，二房 55% 奪權`, desc: `定居海外的甘美玲因不滿母親偏心，將 10% 無償轉讓甘坤禮。二房父子入局、廢法定人數、拒查賬與派息。` },
+      { year: `2010.03`, cat: `court`, title: `甘建成入稟高等法院呈請清盤`, desc: `以小股東受不公平壓制為由要求二房按市值買斷 45%，否則強制清盤母公司；兩邊清查賬冊拉鋸兩年。` },
+      { year: `2012.02`, cat: `family`, title: `八旬母出庭作證泣成「磨心」`, desc: `麥少珍撐長子，甘坤禮避席；母子三年零對話只能託領班轉交利是；甘美玲自夏威夷返港作證撐二哥。` },
+      { year: `2012.10`, cat: `court`, title: `甘建成辭世 26 天後一審駁回`, desc: `10.5 甘建成病逝；10.31 高院雖證實欺壓但判無 BVI 管轄權，原告承擔 3,000 萬訟費；兩子辭職揭壽宴白信封忌諱。` },
+      { year: `2014.05—10`, cat: `brand`, title: `「甘牌燒鵝」開業四個月摘米芝蓮一星`, desc: `甘崇轅與四十年老師傅馮浩堂於灣仔創業並火速摘星拓海外；甘崇軒另創品牌，老店同期跌出星級榜。` },
+      { year: `2015.12`, cat: `court`, title: `終審逆轉頒清盤令，28 天談判破局`, desc: `終院改寫判例給 28 天寬限；13 億索價對 12 億出價差 1—2 億互信破滅，12.17 清盤官全面接管九億現金與大廈。` },
+      { year: `2018 年底`, cat: `brand`, title: `甘喬英舉債 2 億、一個月交割保住老店`, desc: `面對五家上市財團競標，雖出價低 3,000 萬但承諾一個月全款交割而中標，背負巨債保住招牌。` }
+    ];
+
+    // =========================================================================
+    // 2. 全域狀態管理（含持久化設定）
+    // =========================================================================
+    const DEFAULT_SCENARIOS = [
+      {
+        id: `hist-2015`,
+        name: `2015 終院 28 天真實僵局（歷史對照）`,
+        valuation: 20,
+        ask: 13,
+        cash: 11,
+        land: 1,
+        tolerance: 0,
+        isBuiltin: true
+      }
+    ];
+
+    let appState = {
+      heritageStage: 0,
+      heritageHotspot: 0,
+      bviNode: `brain`,
+      chartMode: `salary`,
+      equity: {
+        mother: `neutral`,
+        bro3: `neutral`,
+        sis: `neutral`,
+        quorumRemoved: false,
+        writtenPact: false
+      },
+      courtStage: 0,
+      timelineFilter: `all`,
+      calc: {
+        valuation: 20,
+        ask: 13,
+        cash: 11,
+        land: 1,
+        tolerance: 0
+      },
+      savedScenarios: []
+    };
+
+    let dashboardChartInstance = null;
+    let calcChartInstance = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            equity: appState.equity,
+            calc: appState.calc,
+            savedScenarios: appState.savedScenarios,
+            chartMode: appState.chartMode
+          });
+        }
+      } catch (err) {
+        // 靜默處理環境不支援情形
+      }
+    }
+
+    // =========================================================================
+    // 3. 導覽與滾動進場
+    // =========================================================================
+    function scrollToSection(id, btn) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      const navBtns = document.querySelectorAll(`.masthead-nav button`);
+      navBtns.forEach(function (b) { b.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+    }
+
+    function initScrollReveal() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach(function (s) { s.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function (s) { obs.observe(s); });
+    }
+
+    // =========================================================================
+    // 4. 第一章：互動歷史圖鑑 SVG 生成與熱點切換
+    // =========================================================================
+    function selectHeritageStage(stageIdx) {
+      appState.heritageStage = stageIdx;
+      appState.heritageHotspot = 0;
+
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`stage-btn-` + i);
+        if (btn) {
+          if (i === stageIdx) btn.classList.add(`is-selected`);
+          else btn.classList.remove(`is-selected`);
+        }
+      }
+      renderHeritageVisual();
+    }
+
+    function selectHeritageHotspot(hsIdx) {
+      appState.heritageHotspot = hsIdx;
+      renderHeritageVisual();
+    }
+
+    function renderHeritageVisual() {
+      const stage = HERITAGE_STAGES[appState.heritageStage];
+      if (!stage) return;
+      const hs = stage.hotspots[appState.heritageHotspot] || stage.hotspots[0];
+
+      const wrap = document.getElementById(`heritage-svg-wrap`);
+      const detailBox = document.getElementById(`heritage-detail`);
+      const listBox = document.getElementById(`heritage-hotspots-list`);
+
+      if (wrap) {
+        let sceneSvg = ``;
+        if (appState.heritageStage === 0) {
+          sceneSvg = `
+            <rect x="20" y="20" width="580" height="240" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- 1942 永樂街舖位結構 -->
+            <rect x="55" y="75" width="160" height="145" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <rect x="85" y="48" width="100" height="26" fill="var(--primary)" stroke="var(--outline)" stroke-width="1"/>
+            <text x="135" y="65" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-headline)" font-size="13" font-weight="700">鏞 記</text>
+            <text x="135" y="198" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="10.5">永樂街32號 · HK$4,000</text>
+            <!-- 戰火折線箭頭 -->
+            <path d="M 235 130 L 295 130" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 3"/>
+            <polygon points="315,52 332,88 362,75 344,106 372,126 334,132 325,165 304,132 268,125 294,104 278,72 304,86" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="315" y="198" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="700">日軍空襲炸毀 · 麥鏞退股</text>
+            <!-- 石板街炭爐重起 -->
+            <path d="M 380 130 L 420 130" stroke="var(--secondary)" stroke-width="2"/>
+            <rect x="425" y="105" width="145" height="115" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+            <path d="M 465 180 L 465 125 C 465 108 530 108 530 125 L 530 180 Z" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <circle cx="497" cy="158" r="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="497" y="205" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="700">石板街單槍匹馬重燃爐灶</text>
+          `;
+        } else if (appState.heritageStage === 1) {
+          sceneSvg = `
+            <rect x="20" y="20" width="580" height="240" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- 飛天燒鵝手信盒與機翼輪廓 -->
+            <path d="M 55 85 L 220 85 L 245 65 L 210 65 L 185 85" fill="none" stroke="var(--secondary)" stroke-width="2"/>
+            <rect x="85" y="105" width="130" height="90" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="150" y="142" text-anchor="middle" fill="var(--primary)" font-family="var(--font-headline)" font-size="14" font-weight="700">飛天燒鵝</text>
+            <text x="150" y="164" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">華僑登機必備手信盒</text>
+            <!-- 中央炭爐烤製工坊 -->
+            <rect x="255" y="60" width="140" height="150" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <ellipse cx="325" cy="108" rx="36" ry="22" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="285" y1="145" x2="365" y2="145" stroke="var(--primary)" stroke-width="2"/>
+            <text x="325" y="195" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">醃製 → 風乾 → 炭火火候</text>
+            <!-- 16 小時時鐘刻度 -->
+            <circle cx="495" cy="120" r="52" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <path d="M 495 120 L 495 76 A 44 44 0 1 1 456 142 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="495" y="196" text-anchor="middle" fill="var(--primary)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">甘建成每日 16 小時連軸轉</text>
+          `;
+        } else {
+          sceneSvg = `
+            <rect x="20" y="20" width="580" height="240" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- 70% 股權比例尺 -->
+            <rect x="55" y="60" width="170" height="44" fill="var(--primary)" stroke="var(--outline)" stroke-width="1"/>
+            <text x="140" y="87" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-mono)" font-size="13" font-weight="700">父留 70% 定音</text>
+            <rect x="55" y="114" width="52" height="32" fill="var(--secondary)"/>
+            <rect x="114" y="114" width="52" height="32" fill="var(--surface-container-high)"/>
+            <rect x="173" y="114" width="52" height="32" fill="var(--surface-container-high)"/>
+            <text x="140" y="170" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">三子各減半僅拿 10%</text>
+            <!-- 中環威靈頓街鏞記大廈建築線稿 -->
+            <rect x="265" y="38" width="110" height="175" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="280" y1="68" x2="360" y2="68" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <line x1="280" y1="95" x2="360" y2="95" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <line x1="280" y1="122" x2="360" y2="122" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <line x1="280" y1="149" x2="360" y2="149" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <rect x="292" y="172" width="56" height="41" fill="var(--primary)"/>
+            <text x="320" y="197" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-headline)" font-size="12" font-weight="700">鏞記大廈</text>
+            <!-- 一外一內分工圖 -->
+            <rect x="415" y="65" width="160" height="58" fill="var(--background)" stroke="var(--secondary)" stroke-width="2"/>
+            <text x="495" y="89" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11.5" font-weight="700">主外：甘建成（總經理）</text>
+            <text x="495" y="108" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">前台迎客 · 後廚出品</text>
+            <rect x="415" y="140" width="160" height="58" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="495" y="164" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11.5" font-weight="700">主內：甘坤禮（董事）</text>
+            <text x="495" y="183" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">財務發薪 · 大廈物業</text>
+          `;
+        }
+
+        let hotspotMarkers = ``;
+        stage.hotspots.forEach(function (item, idx) {
+          const isAct = idx === appState.heritageHotspot;
+          hotspotMarkers += `
+            <g class="hotspot-btn ${isAct ? `is-active` : ``}" onclick="selectHeritageHotspot(${idx})" tabindex="0" role="button" aria-label="${item.label}">
+              <circle class="hotspot-ring" cx="${item.x}" cy="${item.y}" r="16" fill="var(--background)" fill-opacity="0.88" stroke="${isAct ? `var(--primary)` : `var(--outline)`}" stroke-width="${isAct ? `2.5` : `1.5`}"/>
+              <circle class="hotspot-dot" cx="${item.x}" cy="${item.y}" r="6" fill="${isAct ? `var(--primary)` : `var(--secondary)`}"/>
+              <text x="${item.x}" y="${item.y + 4}" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-mono)" font-size="8.5" font-weight="700">${idx + 1}</text>
+            </g>
+          `;
+        });
+
+        wrap.innerHTML = `
+          <svg viewBox="0 0 620 275" role="img" aria-label="${stage.title}">
+            ${sceneSvg}
+            ${hotspotMarkers}
+          </svg>
+        `;
+      }
+
+      if (detailBox) {
+        detailBox.innerHTML = `
+          <span class="tag">${stage.eraTag}</span>
+          <h3>${stage.title}</h3>
+          <p style="font-size:0.95rem; color:var(--on-surface-variant);">${stage.summary}</p>
+          <div style="border-top:var(--rule-column); padding-top:var(--space-sm); margin-top:var(--space-xs);">
+            <div class="section-label">焦點節點 #${appState.heritageHotspot + 1}：${hs.title}</div>
+            <p style="margin-top:var(--space-xs);">${hs.detail}</p>
+          </div>
+        `;
+      }
+
+      if (listBox) {
+        let btnsHtml = ``;
+        stage.hotspots.forEach(function (item, idx) {
+          const isAct = idx === appState.heritageHotspot;
+          btnsHtml += `<button type="button" class="btn ${isAct ? `is-selected` : ``}" onclick="selectHeritageHotspot(${idx})">${idx + 1}. ${item.label}</button>`;
+        });
+        listBox.innerHTML = btnsHtml;
+      }
+    }
+
+    // =========================================================================
+    // 5. 第二章：BVI 離岸架構圖互動與財務圖表
+    // =========================================================================
+    function selectBviNode(nodeKey, btn) {
+      appState.bviNode = nodeKey;
+      const data = BVI_NODES[nodeKey];
+      if (!data) return;
+
+      const t = document.getElementById(`bvi-node-title`);
+      const d = document.getElementById(`bvi-node-desc`);
+      const c = document.getElementById(`bvi-node-conflict`);
+      if (t) t.textContent = data.title;
+      if (d) d.textContent = data.desc;
+      if (c) {
+        c.textContent = data.conflict;
+        c.className = data.isAlert ? `status-line status-line--alert` : `status-line status-line--ok`;
+      }
+
+      [`brain`, `body`, `legs`, `airport`].forEach(function (k) {
+        const g = document.getElementById(`svg-bvi-` + k);
+        if (g) {
+          if (k === nodeKey) g.classList.add(`is-active`);
+          else g.classList.remove(`is-active`);
+        }
+      });
+
+      const btns = document.querySelectorAll(`#bvi-node-buttons button`);
+      btns.forEach(function (b, idx) {
+        const keys = [`brain`, `body`, `legs`, `airport`];
+        if (keys[idx] === nodeKey) b.classList.add(`is-selected`);
+        else b.classList.remove(`is-selected`);
+      });
+    }
+
+    function switchDashboardChart(mode) {
+      appState.chartMode = mode;
+      const b1 = document.getElementById(`chart-mode-salary`);
+      const b2 = document.getElementById(`chart-mode-finance`);
+      if (b1 && b2) {
+        if (mode === `salary`) {
+          b1.classList.add(`is-selected`);
+          b2.classList.remove(`is-selected`);
+        } else {
+          b2.classList.add(`is-selected`);
+          b1.classList.remove(`is-selected`);
+        }
+      }
+      renderDashboardChart();
+      persistState();
+    }
+
+    function renderDashboardChart() {
+      const canvas = document.getElementById(`dashboard-chart`);
+      const caption = document.getElementById(`dashboard-chart-caption`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      if (dashboardChartInstance) {
+        dashboardChartInstance.destroy();
+      }
+
+      const claret = getCssToken(`--data-1`) || `#990f3d`;
+      const teal = getCssToken(`--data-2`) || `#0d7680`;
+      const blue = getCssToken(`--data-3`) || `#0f5499`;
+      const gridColor = getCssToken(`--outline-variant`) || `#cdc3b2`;
+      const inkColor = getCssToken(`--on-surface`) || `#1a1817`;
+      const mutedColor = getCssToken(`--on-surface-variant`) || `#4d4845`;
+
+      let config;
+      if (appState.chartMode === `salary`) {
+        if (caption) {
+          caption.textContent = `註：甘坤禮子女甘連宏、甘喬英擔任管理層月薪各 45,000 港元；甘建成兩子甘崇軒、甘崇轅從基層做起，月薪不足 20,000 港元（圖以 19,500 港元作上限示意）。`;
+        }
+        config = {
+          type: `bar`,
+          data: {
+            labels: [`甘連宏（二房長子）`, `甘喬英（二房女兒）`, `甘崇軒（長房長子）`, `甘崇轅（長房次子）`],
+            datasets: [{
+              label: `月薪水平（港元）`,
+              data: [45000, 45000, 19500, 19500],
+              backgroundColor: [claret, claret, teal, teal],
+              borderRadius: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function (ctx) {
+                    const val = ctx.parsed.y;
+                    return val < 20000 ? `不足 HK$20,000 / 月（基層全職）` : `HK$` + val.toLocaleString() + ` / 月（管理層）`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: inkColor } },
+              y: {
+                beginAtZero: true,
+                max: 50000,
+                grid: { color: gridColor },
+                ticks: {
+                  color: mutedColor,
+                  callback: function (v) { return `HK$` + (v / 1000) + `k`; }
+                }
+              }
+            }
+          }
+        };
+      } else {
+        if (caption) {
+          caption.textContent = `註：綜合估值逾 20 億港元，母公司現金近 9 億港元，外部負債 0 港元，每年淨利潤逾 5,000 萬港元（0.5 億）；長房開價 13 億與二房出價 12 億僅差 1 億港元。`;
+        }
+        config = {
+          type: `bar`,
+          data: {
+            labels: [`物業與品牌綜合估值`, `長房 45% 股權索價`, `二房收購出價（含地皮）`, `母公司賬面流動現金`, `每年酒樓淨利潤`, `外部總負債`],
+            datasets: [{
+              label: `金額（億港元）`,
+              data: [20.0, 13.0, 12.0, 9.0, 0.5, 0.0],
+              backgroundColor: [blue, teal, claret, claret, teal, gridColor],
+              borderRadius: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: inkColor } },
+              y: {
+                beginAtZero: true,
+                max: 22,
+                grid: { color: gridColor },
+                ticks: {
+                  color: mutedColor,
+                  callback: function (v) { return v + ` 億`; }
+                }
+              }
+            }
+          }
+        };
+      }
+
+      dashboardChartInstance = new Chart(canvas.getContext(`2d`), config);
+    }
+
+    // =========================================================================
+    // 6. 第三章：股權天平推演與治理沙盒
+    // =========================================================================
+    function applyEquityPreset(year) {
+      const ids = [2004, 2007, 2009, 2010];
+      ids.forEach(function (y) {
+        const b = document.getElementById(`eq-preset-` + y);
+        if (b) {
+          if (y === year) b.classList.add(`is-selected`);
+          else b.classList.remove(`is-selected`);
+        }
+      });
+
+      if (year === 2004) {
+        appState.equity = { mother: `neutral`, bro3: `neutral`, sis: `neutral`, quorumRemoved: false, writtenPact: false };
+      } else if (year === 2007) {
+        appState.equity = { mother: `neutral`, bro3: `younger`, sis: `neutral`, quorumRemoved: false, writtenPact: false };
+      } else if (year === 2009) {
+        appState.equity = { mother: `elder`, bro3: `younger`, sis: `neutral`, quorumRemoved: false, writtenPact: false };
+      } else {
+        appState.equity = { mother: `elder`, bro3: `younger`, sis: `younger`, quorumRemoved: true, writtenPact: false };
+      }
+      syncEquityControlsFromState();
+      renderEquitySandbox();
+      persistState();
+    }
+
+    function syncEquityControlsFromState() {
+      const sM = document.getElementById(`sel-mother`);
+      const sB = document.getElementById(`sel-bro3`);
+      const sS = document.getElementById(`sel-sis`);
+      const cQ = document.getElementById(`chk-quorum`);
+      const cP = document.getElementById(`chk-pact`);
+      if (sM) sM.value = appState.equity.mother;
+      if (sB) sB.value = appState.equity.bro3;
+      if (sS) sS.value = appState.equity.sis;
+      if (cQ) cQ.checked = appState.equity.quorumRemoved;
+      if (cP) cP.checked = appState.equity.writtenPact;
+    }
+
+    function updateEquitySandbox() {
+      const sM = document.getElementById(`sel-mother`);
+      const sB = document.getElementById(`sel-bro3`);
+      const sS = document.getElementById(`sel-sis`);
+      const cQ = document.getElementById(`chk-quorum`);
+      const cP = document.getElementById(`chk-pact`);
+
+      appState.equity = {
+        mother: sM ? sM.value : `neutral`,
+        bro3: sB ? sB.value : `neutral`,
+        sis: sS ? sS.value : `neutral`,
+        quorumRemoved: cQ ? cQ.checked : false,
+        writtenPact: cP ? cP.checked : false
+      };
+      renderEquitySandbox();
+      persistState();
+    }
+
+    function renderEquitySandbox() {
+      let elder = 35;
+      let younger = 35;
+      let neutral = 30;
+
+      const blocks = [
+        { key: appState.equity.mother, boxId: `node-mother-box`, statusId: `node-mother-status` },
+        { key: appState.equity.bro3, boxId: `node-bro3-box`, statusId: `node-bro3-status` },
+        { key: appState.equity.sis, boxId: `node-sis-box`, statusId: `node-sis-status` }
+      ];
+
+      blocks.forEach(function (blk) {
+        const box = document.getElementById(blk.boxId);
+        const st = document.getElementById(blk.statusId);
+        if (blk.key === `elder`) {
+          elder += 10;
+          neutral -= 10;
+          if (box) box.setAttribute(`stroke`, `var(--secondary)`);
+          if (st) { st.textContent = `歸屬長房 (+10%)`; st.setAttribute(`fill`, `var(--secondary)`); }
+        } else if (blk.key === `younger`) {
+          younger += 10;
+          neutral -= 10;
+          if (box) box.setAttribute(`stroke`, `var(--primary)`);
+          if (st) { st.textContent = `歸屬二房 (+10%)`; st.setAttribute(`fill`, `var(--primary)`); }
+        } else {
+          if (box) box.setAttribute(`stroke`, `var(--outline)`);
+          if (st) { st.textContent = `保持平衡中立`; st.setAttribute(`fill`, `var(--on-surface-variant)`); }
+        }
+      });
+
+      const totalWidth = 560;
+      const elderW = (elder / 100) * totalWidth;
+      const neutralW = (neutral / 100) * totalWidth;
+      const youngerW = (younger / 100) * totalWidth;
+
+      const rE = document.getElementById(`bar-elder`);
+      const rN = document.getElementById(`bar-neutral`);
+      const rY = document.getElementById(`bar-younger`);
+      if (rE) { rE.setAttribute(`x`, 40); rE.setAttribute(`width`, elderW); }
+      if (rN) { rN.setAttribute(`x`, 40 + elderW); rN.setAttribute(`width`, neutralW); }
+      if (rY) { rY.setAttribute(`x`, 40 + elderW + neutralW); rY.setAttribute(`width`, youngerW); }
+
+      const tE = document.getElementById(`svg-elder-pct`);
+      const tN = document.getElementById(`svg-neutral-pct`);
+      const tY = document.getElementById(`svg-younger-pct`);
+      if (tE) tE.textContent = `長房陣營：` + elder + `%`;
+      if (tN) tN.textContent = `未歸邊：` + neutral + `%`;
+      if (tY) tY.textContent = `二房陣營：` + younger + `%`;
+
+      const verdict = document.getElementById(`equity-verdict`);
+      if (verdict) {
+        let msg = ``;
+        let isAlert = false;
+
+        if (appState.equity.writtenPact) {
+          msg = `【書面股東協議生效】即使其中一方持股達 ${Math.max(elder, younger)}%（長房 ${elder}% vs 二房 ${younger}%），重大資產處置、董事局改組與停止派息仍受事前書面同意條款限制，二審上訴庭難以「欠缺法定約束」駁回小股東訴求。`;
+          isAlert = false;
+        } else if (younger > 50) {
+          isAlert = true;
+          msg = `【普通決議權易主：二房 ${younger}% 壓倒長房 ${elder}%】二房取得過半支配權，可單方改組董事會（2 對 1）。${appState.equity.quorumRemoved ? `加上廢除法定最低人數限制，即使長兄缺席或反對，重大議案仍可強行通過並剝奪支票簽署權——構成終審法院認定的「不公平壓制」。` : `若未廢除最低法定人數限制，長兄仍可透過缺席董事會形成程序杯葛。`}`;
+        } else if (elder > 50) {
+          isAlert = false;
+          msg = `【長房取得多數：${elder}% vs 二房 ${younger}%】甘建成一方掌握過半數表決權，可守住威靈頓街老字號祖業不致整體出售；但仍須透過制度化分紅與查賬機制防止對二房造成反向壓制。`;
+        } else {
+          isAlert = false;
+          msg = `【均勢制衡狀態：長房 ${elder}% vs 二房 ${younger}%（中立 ${neutral}%）】雙方皆未跨過 50% 門檻，必須坐下來談判並爭取其餘家族股東支持——這正是創辦人 2004 年遺囑原本希望達成的「逼迫合作」格局。`;
+        }
+
+        verdict.textContent = msg;
+        verdict.className = isAlert ? `status-line status-line--alert` : `status-line status-line--ok`;
+      }
+    }
+
+    // =========================================================================
+    // 7. 第四章：三級法院互動圖 & 時間軸篩選
+    // =========================================================================
+    function selectCourtStage(idx) {
+      appState.courtStage = idx;
+      for (let i = 0; i < 3; i++) {
+        const node = document.getElementById(`court-node-` + (i + 1));
+        if (node) {
+          const rect = node.querySelector(`.hotspot-ring`);
+          if (i === idx) {
+            node.classList.add(`is-active`);
+            if (rect) { rect.setAttribute(`stroke`, `var(--primary)`); rect.setAttribute(`stroke-width`, `2.5`); }
+          } else {
+            node.classList.remove(`is-active`);
+            if (rect) { rect.setAttribute(`stroke`, `var(--outline)`); rect.setAttribute(`stroke-width`, `1.5`); }
+          }
+        }
+      }
+      renderCourtDetail();
+    }
+
+    function renderCourtDetail() {
+      const box = document.getElementById(`court-detail-box`);
+      const item = COURT_STAGES[appState.courtStage];
+      if (!box || !item) return;
+      box.innerHTML = `
+        <span class="section-label">${item.stage} · ${item.judge}</span>
+        <p style="margin-top:var(--space-xs);"><strong>事實與法理認定：</strong>${item.factFinding}</p>
+        <p><strong>管轄權與判決結果：</strong>${item.jurisdiction}</p>
+        <p style="color:var(--on-surface-variant);"><strong>庭外人性轉折：</strong>${item.humanNote}</p>
+      `;
+    }
+
+    function filterTimeline(cat, btn) {
+      appState.timelineFilter = cat;
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`button`).forEach(function (b) { b.classList.remove(`is-selected`); });
+      }
+      if (btn) btn.classList.add(`is-selected`);
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById(`timeline-container`);
+      if (!container) return;
+
+      const catLabels = {
+        equity: `股權與管治`,
+        court: `司法與清盤`,
+        family: `家族裂痕`,
+        brand: `招牌與新局`
+      };
+
+      const filtered = TIMELINE_EVENTS.filter(function (ev) {
+        return appState.timelineFilter === `all` || ev.cat === appState.timelineFilter;
+      });
+
+      let html = ``;
+      filtered.forEach(function (ev) {
+        html += `
+          <article class="timeline-item">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:var(--space-sm);">
+              <span class="mono-num" style="font-weight:700; color:var(--primary);">${ev.year}</span>
+              <span class="tag">${catLabels[ev.cat] || ev.cat}</span>
+            </div>
+            <h3>${ev.title}</h3>
+            <p style="font-size:0.9375rem; color:var(--on-surface-variant);">${ev.desc}</p>
+          </article>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 8. 第五章：28 天清盤談判計算機與情境追蹤（含雙向滑桿/數字同步）
+    // =========================================================================
+    function syncCalcInputsFromState() {
+      const map = [
+        [`valuation`, appState.calc.valuation],
+        [`ask`, appState.calc.ask],
+        [`cash`, appState.calc.cash],
+        [`land`, appState.calc.land],
+        [`tolerance`, appState.calc.tolerance]
+      ];
+      map.forEach(function (pair) {
+        const rng = document.getElementById(`rng-` + pair[0]);
+        const num = document.getElementById(`num-` + pair[0]);
+        if (rng) rng.value = pair[1];
+        if (num) num.value = pair[1];
+      });
+    }
+
+    function loadCalcPreset(type) {
+      if (type === `actual`) {
+        appState.calc = { valuation: 20, ask: 13, cash: 11, land: 1, tolerance: 0 };
+        const nm = document.getElementById(`txt-scenario-name`);
+        if (nm) nm.value = `2015 真實僵局重演`;
+      } else {
+        appState.calc = { valuation: 20, ask: 12.5, cash: 11.5, land: 1, tolerance: 0.2 };
+        const nm = document.getElementById(`txt-scenario-name`);
+        if (nm) nm.value = `雙方各退半億現金和解`;
+      }
+      syncCalcInputsFromState();
+      recomputeCalculator();
+      persistState();
+    }
+
+    // 專用雙向同步處理器（避免滑桿彈回）
+    function syncValuationSlider(val) {
+      const n = parseFloat(val) || 20;
+      appState.calc.valuation = n;
+      const el = document.getElementById(`num-valuation`);
+      if (el) el.value = n;
+      recomputeCalculator();
+      persistState();
+    }
+    function syncValuationNumber(val) {
+      const n = Math.min(30, Math.max(14, parseFloat(val) || 20));
+      appState.calc.valuation = n;
+      const el = document.getElementById(`rng-valuation`);
+      if (el) el.value = n;
+      recomputeCalculator();
+      persistState();
+    }
+
+    function syncAskSlider(val) {
+      const n = parseFloat(val) || 13;
+      appState.calc.ask = n;
+      const el = document.getElementById(`num-ask`);
+      if (el) el.value = n;
+      recomputeCalculator();
+      persistState();
+    }
+    function syncAskNumber(val) {
+      const n = Math.min(18, Math.max(8, parseFloat(val) || 13));
+      appState.calc.ask = n;
+      const el = document.getElementById(`rng-ask`);
+      if (el) el.value = n;
+      recomputeCalculator();
+      persistState();
+    }
+
+    function syncCashSlider(val) {
+      const n = parseFloat(val) || 11;
+      appState.calc.cash = n;
+      const el = document.getElementById(`num-cash`);
+      if (el) el.value = n;
+      recomputeCalculator();
+      persistState();
+    }
+    function syncCashNumber(val) {
+      const n = Math.min(16, Math.max(7, parseFloat(val) || 11));
+      appState.calc.cash = n;
+      const el = document.getElementById(`rng-cash`);
+      if (el) el.value = n;
+      recomputeCalculator();
+      persistState();
+    }
+
+    function syncLandSlider(val) {
+      const n = parseFloat(val) || 0;
+      appState.calc.land = n;
+      const el = document.getElementById(`num-land`);
+      if (el) el.value = n;
+      recomputeCalculator();
+      persistState();
+    }
+    function syncLandNumber(val) {
+      const n = Math.min(3, Math.max(0, parseFloat(val) || 0));
+      appState.calc.land = n;
+      const el = document.getElementById(`rng-land`);
+      if (el) el.value = n;
+      recomputeCalculator();
+      persistState();
+    }
+
+    function syncToleranceSlider(val) {
+      const n = parseFloat(val) || 0;
+      appState.calc.tolerance = n;
+      const el = document.getElementById(`num-tolerance`);
+      if (el) el.value = n;
+      recomputeCalculator();
+      persistState();
+    }
+    function syncToleranceNumber(val) {
+      const n = Math.min(2, Math.max(0, parseFloat(val) || 0));
+      appState.calc.tolerance = n;
+      const el = document.getElementById(`rng-tolerance`);
+      if (el) el.value = n;
+      recomputeCalculator();
+      persistState();
+    }
+
+    function evaluateDeal(c) {
+      const offerTotal = +(c.cash + c.land).toFixed(2);
+      const gap = +(c.ask - offerTotal).toFixed(2);
+      const settled = gap <= c.tolerance;
+      return { offerTotal: offerTotal, gap: gap, settled: settled };
+    }
+
+    function recomputeCalculator() {
+      const c = appState.calc;
+      const res = evaluateDeal(c);
+      const fair45 = +(c.valuation * 0.45).toFixed(2);
+      const premiumOverFair = +(c.ask - fair45).toFixed(2);
+      const cashRatio = res.offerTotal > 0 ? ((c.cash / res.offerTotal) * 100).toFixed(1) : `0.0`;
+      const gapPct = c.valuation > 0 ? ((Math.abs(res.gap) / c.valuation) * 100).toFixed(1) : `0.0`;
+
+      const elOffer = document.getElementById(`out-offer-total`);
+      const elRatio = document.getElementById(`out-cash-ratio`);
+      const elGap = document.getElementById(`out-gap`);
+      const elGapPct = document.getElementById(`out-gap-pct`);
+      const elFair = document.getElementById(`out-fair-45`);
+      const elPrem = document.getElementById(`out-ask-premium`);
+      const elVerdict = document.getElementById(`out-negotiation-verdict`);
+
+      if (elOffer) elOffer.textContent = res.offerTotal.toFixed(1) + ` 億`;
+      if (elRatio) elRatio.textContent = `現金佔比 ` + cashRatio + `%`;
+      if (elGap) {
+        elGap.textContent = (res.gap >= 0 ? res.gap.toFixed(1) : `+` + Math.abs(res.gap).toFixed(1)) + ` 億`;
+        elGap.style.color = res.settled ? `var(--secondary)` : `var(--primary)`;
+      }
+      if (elGapPct) elGapPct.textContent = `佔集團估值 ` + gapPct + `%`;
+      if (elFair) elFair.textContent = fair45.toFixed(1) + ` 億`;
+      if (elPrem) elPrem.textContent = (premiumOverFair >= 0 ? `+` : ``) + premiumOverFair.toFixed(1) + ` 億`;
+
+      if (elVerdict) {
+        if (res.settled) {
+          elVerdict.className = `status-line status-line--ok`;
+          elVerdict.textContent = `【推演結局：達成買斷和解】出價與索價落入可容忍範圍（差額 ${res.gap.toFixed(1)} 億 ≤ 容忍 ${c.tolerance.toFixed(1)} 億），二房成功在 28 天寬限期內買斷長房 45% 股權，免除破產管理署進駐與 2018 年舉債招標風險。`;
+        } else {
+          elVerdict.className = `status-line status-line--alert`;
+          elVerdict.textContent = `【推演結局：28 天期滿觸發法定清盤】雙方仍有 ${res.gap.toFixed(1)} 億港元鴻溝（大於容忍誤差 ${c.tolerance.toFixed(1)} 億）。互信枯竭下長房憂對方拖延兌現、二房防再生事端，最終由清盤人接管近 9 億現金及大廈，二房需於 2018 年動用高達 2 億港元借貸參與公開招標回購。`;
+        }
+      }
+
+      renderCalcChart(c.ask, c.cash, c.land, fair45);
+    }
+
+    function renderCalcChart(ask, cash, land, fair45) {
+      const canvas = document.getElementById(`calc-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      if (calcChartInstance) calcChartInstance.destroy();
+
+      const claret = getCssToken(`--data-1`) || `#990f3d`;
+      const teal = getCssToken(`--data-2`) || `#0d7680`;
+      const ochre = getCssToken(`--data-4`) || `#9a6312`;
+      const ctxGray = getCssToken(`--data-context`) || `#bfb5a4`;
+      const gridColor = getCssToken(`--outline-variant`) || `#cdc3b2`;
+      const inkColor = getCssToken(`--on-surface`) || `#1a1817`;
+
+      calcChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: [`45% 比例估值`, `長房開價底線`, `二房總出價`],
+          datasets: [
+            {
+              label: `比例估值 / 索價 / 現金出價`,
+              data: [fair45, ask, cash],
+              backgroundColor: [ctxGray, teal, claret],
+              borderRadius: 0
+            },
+            {
+              label: `實物地皮折價`,
+              data: [0, 0, land],
+              backgroundColor: [ctxGray, teal, ochre],
+              borderRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { color: inkColor } },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: { callback: function (v) { return v + ` 億`; } }
+            }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    function saveCurrentScenario() {
+      const nmInput = document.getElementById(`txt-scenario-name`);
+      const msg = document.getElementById(`calc-action-msg`);
+      const rawName = nmInput ? nmInput.value.trim() : ``;
+      const name = rawName || (`情境 #` + (appState.savedScenarios.length + 1));
+
+      appState.savedScenarios.push({
+        id: `sc-` + Date.now(),
+        name: name,
+        valuation: appState.calc.valuation,
+        ask: appState.calc.ask,
+        cash: appState.calc.cash,
+        land: appState.calc.land,
+        tolerance: appState.calc.tolerance,
+        isBuiltin: false
+      });
+
+      if (msg) msg.textContent = `已儲存情境「` + name + `」至下方比較追蹤表。`;
+      renderScenarioTable();
+      persistState();
+    }
+
+    function loadSavedScenario(id) {
+      const all = DEFAULT_SCENARIOS.concat(appState.savedScenarios);
+      const found = all.find(function (s) { return s.id === id; });
+      if (!found) return;
+      appState.calc = {
+        valuation: found.valuation,
+        ask: found.ask,
+        cash: found.cash,
+        land: found.land,
+        tolerance: found.tolerance
+      };
+      const nm = document.getElementById(`txt-scenario-name`);
+      if (nm) nm.value = found.name;
+      syncCalcInputsFromState();
+      recomputeCalculator();
+    }
+
+    function deleteSavedScenario(id) {
+      appState.savedScenarios = appState.savedScenarios.filter(function (s) { return s.id !== id; });
+      renderScenarioTable();
+      persistState();
+    }
+
+    function resetSavedScenarios(btn) {
+      const msg = document.getElementById(`calc-action-msg`);
+      if (appState.savedScenarios.length === 0) {
+        if (msg) msg.textContent = `目前尚無自訂儲存的情境可清除。`;
+        return;
+      }
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清除全部自訂情境`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清除自訂情境`;
+      appState.savedScenarios = [];
+      if (msg) msg.textContent = `已清除所有自訂情境，保留 2015 歷史基準線。`;
+      renderScenarioTable();
+      persistState();
+    }
+
+    function renderScenarioTable() {
+      const tbody = document.getElementById(`scenario-tbody`);
+      const countLbl = document.getElementById(`saved-count-label`);
+      if (!tbody) return;
+
+      const rows = DEFAULT_SCENARIOS.concat(appState.savedScenarios);
+      if (countLbl) {
+        countLbl.textContent = appState.savedScenarios.length > 0
+          ? `已追蹤 ` + appState.savedScenarios.length + ` 組自訂情境（含 1 組歷史基準）`
+          : `目前顯示 2015 歷史基準；調整上方參數後點擊「儲存此情境至追蹤表」即可並排比較`;
+      }
+
+      let html = ``;
+      rows.forEach(function (r) {
+        const res = evaluateDeal(r);
+        html += `
+          <tr class="${r.isBuiltin ? `highlight-row` : ``}">
+            <td><strong>${r.name}</strong></td>
+            <td class="num">${r.valuation.toFixed(1)}</td>
+            <td class="num">${r.ask.toFixed(1)}</td>
+            <td class="num">${res.offerTotal.toFixed(1)}</td>
+            <td class="num">${res.gap.toFixed(1)}</td>
+            <td>${res.settled ? `達成和解（避免清盤）` : `觸發清盤接管`}</td>
+            <td>
+              <div class="btn-row">
+                <button type="button" class="btn" style="min-height:44px; padding:0 var(--space-sm);" onclick="loadSavedScenario('${r.id}')">載入</button>
+                ${r.isBuiltin ? `` : `<button type="button" class="btn" style="min-height:44px; padding:0 var(--space-sm);" onclick="deleteSavedScenario('${r.id}')">移除</button>`}
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 9. 初始化應用程式與狀態還原
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.equity) appState.equity = saved.equity;
+            if (saved.calc) appState.calc = saved.calc;
+            if (Array.isArray(saved.savedScenarios)) appState.savedScenarios = saved.savedScenarios;
+            if (saved.chartMode) appState.chartMode = saved.chartMode;
+          }
+        }
+      } catch (err) {
+        // 忽略首次讀取錯誤並使用預設狀態
+      }
+
+      initScrollReveal();
+      renderHeritageVisual();
+      selectBviNode(appState.bviNode);
+      switchDashboardChart(appState.chartMode);
+      syncEquityControlsFromState();
+      renderEquitySandbox();
+      renderCourtDetail();
+      renderTimeline();
+      syncCalcInputsFromState();
+      recomputeCalculator();
+      renderScenarioTable();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
