@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>評議與判決實務視覺指南：沉默承諾、保險利益、活體捐肝與合理期待</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+      --surface-tag-warm: #f5e6c4;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-strong-btn: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-soft: #fbeae8;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e7f3ed;
+      --warning: #9a6700;
+      --warning-soft: #fdf4dc;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+
+    .hero-header {
+      padding-top: var(--space-md);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    /* Quick Jump Navigation Strip */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--surface-container);
+    }
+    .nav-chip .index-num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Crisp White Figure Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .figure-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 0.125rem var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-tag-warm);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .figure-card .label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .figure-card .note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Narrative Sections */
+    .narrative-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Asymmetric Split Layouts */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Stone Callout Box (Treatment 5) */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box h3, .aside-box h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Diagram Frame */
+    .visual-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .visual-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .visual-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .visual-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .svg-container {
+      width: 100%;
+      overflow: hidden;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .svg-container svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Interactive SVG Node Classes */
+    .svg-node {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover rect.node-box,
+    .svg-node:hover circle.node-dot {
+      stroke-width: 2.5;
+    }
+    .svg-text-main {
+      font-family: var(--font-body);
+      font-weight: 700;
+      fill: var(--on-surface);
+    }
+    .svg-text-sub {
+      font-family: var(--font-label);
+      fill: var(--on-surface-variant);
+    }
+    .svg-text-inv {
+      font-family: var(--font-body);
+      font-weight: 700;
+      fill: var(--on-primary);
+    }
+
+    /* Button Bar & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid var(--outline-strong-btn);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn.active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.active:hover, .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-gold:hover:not(:disabled) {
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.1875rem var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+    .badge-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .badge-warning {
+      background: var(--warning-soft);
+      color: var(--tertiary);
+    }
+    .badge-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+    .badge-info {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    /* Data Table */
+    .data-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.briefing-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+    }
+    table.briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.briefing-table tr:last-child td {
+      border-bottom: none;
+    }
+    .num-col {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      height: 310px;
+    }
+
+    /* Form Controls & Simulator */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .input-control, .select-control {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-strong-btn);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .select-control {
+      padding-right: var(--space-lg);
+    }
+    .input-control:focus, .select-control:focus {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 1px;
+    }
+    .range-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Checklist rows */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Collapsible Details */
+    details.inline-details {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.inline-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--secondary);
+    }
+    details.inline-details[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Output Card Highlight */
+    .verdict-panel {
+      background: var(--surface-container);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .verdict-headline {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .draft-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      color: var(--on-surface);
+    }
+
+    /* Card Wrapper Container Queries */
+    .card-wrapper { container-type: inline-size; }
+    .card-inner { display: grid; gap: var(--space-md); }
+    @container (min-width: 480px) {
+      .card-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @container (max-width: 479px) {
+      .card-inner { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.will-reveal {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Inline feedback message */
+    .inline-msg {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--positive);
+      min-height: 1.25rem;
+    }
+    .inline-msg.is-error {
+      color: var(--error);
+    }
+
+    .footer-note {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive mobile layout */
+    @media (max-width: 860px) {
+      .split-layout, .split-equal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .visual-stage {
+        padding: var(--space-md);
+      }
+      .chart-box {
+        min-height: 260px;
+        height: 260px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<main class="page-grid">
+
+  <!-- OPENING DOSSIER HEADER -->
+  <header class="hero-header">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">實務簡報 BRIEFING</span>
+        <span class="dossier-meta">保險法評議與判決實務解析 · 互動視覺指南暨模擬工作台</span>
+      </div>
+      <span class="dossier-meta">金融消費評議中心 × 各級法院裁判實務</span>
+    </div>
+
+    <h1 class="hero-title">評議與判決實務指南：從沉默承諾、保險利益到活體捐肝與合理期待</h1>
+    <p class="standfirst">金融消費評議中心處理的不只是一般理賠爭議。從取消批註、變更要保人到活體器官捐贈，掌握「行為故意與結果故意」的法理分界、「合理期待原則」的實務操作，以及可立即落實的「三段論法」主張架構。</p>
+
+    <nav class="quick-nav" aria-label="章節快速導覽">
+      <button type="button" class="nav-chip" onclick="scrollToSection('sec-56')"><span class="index-num">01</span> 取消批註與 §56 沉默承諾</button>
+      <button type="button" class="nav-chip" onclick="scrollToSection('sec-interest')"><span class="index-num">02</span> 保險利益、變更要保人與稅務</button>
+      <button type="button" class="nav-chip" onclick="scrollToSection('sec-liver')"><span class="index-num">03</span> 活體捐肝與 §29／§30 轉折</button>
+      <button type="button" class="nav-chip" onclick="scrollToSection('sec-dashboard')"><span class="index-num">04</span> 統計數據與實務模式主頁</button>
+      <button type="button" class="nav-chip" onclick="scrollToSection('sec-simulator')"><span class="index-num">05</span> 互動情境測試機與追蹤器</button>
+    </nav>
+
+    <!-- HEADLINE KPI SUMMARY STRIP -->
+    <div class="kpi-grid">
+      <article class="figure-card">
+        <div class="figure-card-head">
+          <span class="index-num">01 / §56</span>
+          <span class="figure-tag">契約變更</span>
+        </div>
+        <div class="value">10 日</div>
+        <div class="label">沉默視為承諾之法定紅線</div>
+        <p class="note">申請取消批註或變更契約（停效復效除外），保險人逾 10 日未為拒絕表示，依法視為承諾。</p>
+      </article>
+
+      <article class="figure-card">
+        <div class="figure-card-head">
+          <span class="index-num">02 / 捐肝</span>
+          <span class="figure-tag">高院統計</span>
+        </div>
+        <div class="value">約 3,400 件</div>
+        <div class="label">99–115 年全國捐肝總案量</div>
+        <p class="note">高院援引十餘年統計數據，認定分攤至各家公司且非全數投保，保險負擔有限，維持理賠見解。</p>
+      </article>
+
+      <article class="figure-card">
+        <div class="figure-card-head">
+          <span class="index-num">03 / 評議</span>
+          <span class="figure-tag">趨勢翻轉</span>
+        </div>
+        <div class="value">6 件全賠</div>
+        <div class="label">評議中心捐肝理賠實務</div>
+        <p class="note">自 109 年首例捐肝救父以來累計約 6 件皆獲賠；唯獨「6月投保、8月捐肝」短期逆選擇遭駁回。</p>
+      </article>
+
+      <article class="figure-card">
+        <div class="figure-card-head">
+          <span class="index-num">04 / 稅務</span>
+          <span class="figure-tag">移轉警戒</span>
+        </div>
+        <div class="value">244 萬 / 2 年</div>
+        <div class="label">變更要保人之贈與與遺產紅線</div>
+        <p class="note">保價金移轉逾 244 萬視為贈與；身故前 2 年內移轉無論是否已課贈與稅，皆須拉回計入遺產申報。</p>
+      </article>
+    </div>
+  </header>
+
+  <!-- SECTION 01: 取消批註與保險法 §56 -->
+  <section id="sec-56" class="narrative-section reveal">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">章節 01</span>
+        <span class="dossier-meta">非理賠型評議案件 · 保險法第 56 條 × 民法第 148 條</span>
+      </div>
+      <span class="dossier-meta">核心主題：批註調整延宕</span>
+    </div>
+
+    <h2 class="section-title">保險公司「擺爛不回覆」不是沒決定——逾期十日未拒絕即依法視為承諾取消批註</h2>
+    <p class="section-lede">實務上保戶據實說明既往症後常被批註除外，但體況改善後申請取消批註，最怕遇到保險公司「擱置不理」。當保戶丟出申請卻遲無下文，保險法第 56 條就是強制保險人表態的關鍵武器。</p>
+
+    <div class="split-layout">
+      <!-- Interactive SVG Timeline Diagram #1 -->
+      <div class="visual-stage">
+        <div class="visual-header">
+          <h3 class="visual-title">互動圖解：107 年取消批註評議案時間軸攻防</h3>
+          <span class="visual-subtitle">點擊下方任一時間節點，檢視當事人動作與法效轉折</span>
+        </div>
+
+        <div class="svg-container">
+          <svg id="svg-timeline-56" viewBox="0 0 760 270" role="img" aria-label="107年取消批註時間軸互動圖解">
+            <!-- Background Guide Grid -->
+            <line x1="50" y1="130" x2="710" y2="130" stroke="var(--outline-variant)" stroke-width="3" />
+            <!-- 10-day red threshold zone -->
+            <rect x="205" y="45" width="130" height="170" rx="4" fill="var(--warning-soft)" stroke="var(--data-2)" stroke-dasharray="4 3" stroke-width="1.5" />
+            <text x="270" y="65" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)" font-family="var(--font-label)">§56 法定 10 日界線</text>
+
+            <!-- Active progress line -->
+            <line id="t56-progress" x1="80" y1="130" x2="680" y2="130" stroke="var(--data-1)" stroke-width="3.5" />
+
+            <!-- Node 1: 投保批註 -->
+            <g class="svg-node" onclick="selectT56Step(0)" onkeydown="handleSvgKey(event, selectT56Step, 0)" tabindex="0" role="button" aria-label="節點1：投保前既往症批註">
+              <circle class="node-dot" cx="80" cy="130" r="16" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2.5" />
+              <text x="80" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="var(--data-1)" font-family="var(--font-label)">01</text>
+              <text x="80" y="168" text-anchor="middle" font-size="12" class="svg-text-main">投保批註除外</text>
+              <text x="80" y="185" text-anchor="middle" font-size="10.5" class="svg-text-sub">既往症治療後</text>
+            </g>
+
+            <!-- Node 2: 107.03.06 申請取消 -->
+            <g class="svg-node" onclick="selectT56Step(1)" onkeydown="handleSvgKey(event, selectT56Step, 1)" tabindex="0" role="button" aria-label="節點2：107年3月6日申請取消批註">
+              <circle class="node-dot" cx="215" cy="130" r="16" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2.5" />
+              <text x="215" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="var(--data-1)" font-family="var(--font-label)">02</text>
+              <text x="215" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--data-1)" font-family="var(--font-label)">107.03.06</text>
+              <text x="215" y="168" text-anchor="middle" font-size="12" class="svg-text-main">送健康說明書</text>
+              <text x="215" y="185" text-anchor="middle" font-size="10.5" class="svg-text-sub">提出取消批註</text>
+            </g>
+
+            <!-- Node 3: 10日未拒絕 -->
+            <g class="svg-node" onclick="selectT56Step(2)" onkeydown="handleSvgKey(event, selectT56Step, 2)" tabindex="0" role="button" aria-label="節點3：逾期10日未為拒絕">
+              <circle class="node-dot" cx="350" cy="130" r="18" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5" />
+              <text x="350" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)" font-family="var(--font-label)">10D</text>
+              <text x="350" y="168" text-anchor="middle" font-size="12" class="svg-text-main">10 日內未拒絕</text>
+              <text x="350" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--tertiary)" font-family="var(--font-label)">依法視為承諾</text>
+            </g>
+
+            <!-- Node 4: 107.06.01 保全照會 -->
+            <g class="svg-node" onclick="selectT56Step(3)" onkeydown="handleSvgKey(event, selectT56Step, 3)" tabindex="0" role="button" aria-label="節點4：107年6月1日僅發保全照會">
+              <circle class="node-dot" cx="510" cy="130" r="16" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="2.5" />
+              <text x="510" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="var(--data-4)" font-family="var(--font-label)">04</text>
+              <text x="510" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--data-4)" font-family="var(--font-label)">107.06.01 (+87日)</text>
+              <text x="510" y="168" text-anchor="middle" font-size="12" class="svg-text-main">始發保全照會</text>
+              <text x="510" y="185" text-anchor="middle" font-size="10.5" class="svg-text-sub">僅請補件未拒賠</text>
+            </g>
+
+            <!-- Node 5: 評議認定 -->
+            <g class="svg-node" onclick="selectT56Step(4)" onkeydown="handleSvgKey(event, selectT56Step, 4)" tabindex="0" role="button" aria-label="節點5：評議中心電話詢問並認定取消批註">
+              <circle class="node-dot" cx="670" cy="130" r="18" fill="var(--positive)" stroke="var(--outline)" stroke-width="2.5" />
+              <text x="670" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-error)" font-family="var(--font-label)">WIN</text>
+              <text x="670" y="168" text-anchor="middle" font-size="12" class="svg-text-main">評議准予取消</text>
+              <text x="670" y="185" text-anchor="middle" font-size="10.5" fill="var(--positive)" font-weight="700" font-family="var(--font-label)">認定已生承諾效力</text>
+            </g>
+
+            <!-- Active Indicator Ring -->
+            <circle id="t56-active-ring" cx="350" cy="130" r="24" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 3" />
+          </svg>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="時間軸步驟切換按鈕">
+          <button type="button" class="btn" id="t56-btn-0" onclick="selectT56Step(0)">01 投保批註</button>
+          <button type="button" class="btn" id="t56-btn-1" onclick="selectT56Step(1)">02 3/6 提出申請</button>
+          <button type="button" class="btn active" id="t56-btn-2" onclick="selectT56Step(2)">03 逾10日未拒</button>
+          <button type="button" class="btn" id="t56-btn-3" onclick="selectT56Step(3)">04 6/1 補件照會</button>
+          <button type="button" class="btn" id="t56-btn-4" onclick="selectT56Step(4)">05 評議確認</button>
+        </div>
+      </div>
+
+      <!-- Adjacent Detail Panel (Temporal & Spatial Contiguity) -->
+      <aside class="aside-box" id="t56-detail-panel">
+        <div class="dossier-bar">
+          <span class="index-num" id="t56-detail-idx">STEP 03</span>
+          <span class="badge badge-warning" id="t56-detail-badge">關鍵法條轉折</span>
+        </div>
+        <h3 id="t56-detail-title">逾 10 日未為拒絕：強制表態機制啟動</h3>
+        <p id="t56-detail-body">依據保險法第 56 條規定，變更保險契約（取消批註即屬契約內容之變更）於保險人接到通知後 10 日內不為拒絕者，即「視為承諾」。立法目的正是防止保險公司消極擺爛、將案件無限期拖延。</p>
+        <div class="figure-card" style="margin-top: var(--space-md);">
+          <div class="label">法條排除與實務提醒</div>
+          <p class="note" id="t56-detail-note">但書除外：人身保險若有特別規定（如第 116 條停效與復效之完整程序）則不適用第 56 條。此外，條款雖寫「經本公司審核同意後始得取消批註」，仍須於期限內告知准或不准，否則即構成沉默承諾。</p>
+        </div>
+      </aside>
+    </div>
+
+    <details class="inline-details">
+      <summary>延伸閱讀：民法第 148 條「誠實信用原則」與「200 萬一元銅板清償」權利濫用對照</summary>
+      <p style="margin: 0;">保險法所稱「最大誠信原則」偏重對價與告知，而評議與法院常引用的<strong>民法第 148 條</strong>則規範「權利行使不得違反公共利益，或以損害他人為主要目的」。實務曾發生中小企業主與銀行發生衝突，上午派全體員工將 200 萬元貸款全數兌換成「一元銅板」，下午三點半拖進銀行櫃檯要求清償——形式上雖係行使「清償債務權利」，實質上卻是故意讓行員點算到天亮，屬於權利濫用；同理，保險公司擁有核保與審核權，亦不能以拖待變損害保戶權益。</p>
+    </details>
+  </section>
+
+  <!-- SECTION 02: 保險利益、變更要保人與道德危險 -->
+  <section id="sec-interest" class="narrative-section reveal">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">章節 02</span>
+        <span class="dossier-meta">保險法第 16 條 × 第 105 條 × 遺贈稅實務</span>
+      </div>
+      <span class="dossier-meta">核心主題：變更要保人與家屬認定</span>
+    </div>
+
+    <h2 class="section-title">「兄弟姊妹沒有保險利益」並非鐵律——永久共同生活才是家屬核心，§105 親簽才是道德防線</h2>
+    <p class="section-lede">投保或變更要保人時，實務常直接以「兄弟姊妹無保險利益」退件。然而回到法理，第 16 條強調的是「以永久共同生活為目的之家屬」，而非單純血親或戶籍地；真正控制道德危險的鎖鑰，其實在於第 105 條被保險人書面親簽及受益人安排。</p>
+
+    <!-- Interactive SVG Diagram #2: Triangle of Power & Moral Hazard -->
+    <div class="visual-stage">
+      <div class="visual-header">
+        <div>
+          <h3 class="visual-title">互動權力圖解：要保人・被保險人・受益人三角關係與風險閥門</h3>
+          <span class="visual-subtitle">切換四種實務情境，觀察 §16 保險利益鏈、§105 親簽防線與道德危險變化</span>
+        </div>
+        <div class="btn-row" role="group" aria-label="保險利益情境選擇">
+          <button type="button" class="btn active" id="rel-btn-0" onclick="selectRelScenario(0)">A. 姊妹變更要保人案</button>
+          <button type="button" class="btn" id="rel-btn-1" onclick="selectRelScenario(1)">B. 兄弟姊妹同住與戶籍</button>
+          <button type="button" class="btn" id="rel-btn-2" onclick="selectRelScenario(2)">C. 出嫁女兒 vs 父母投保</button>
+          <button type="button" class="btn" id="rel-btn-3" onclick="selectRelScenario(3)">D. 第2–4款（仰給／債權／主管）</button>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <div class="svg-container">
+          <svg id="svg-relation" viewBox="0 0 640 330" role="img" aria-label="要保人被保險人受益人三角權力互動圖">
+            <defs>
+              <marker id="arrow-petrol" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-1)" />
+              </marker>
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--positive)" />
+              </marker>
+              <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-2)" />
+              </marker>
+            </defs>
+
+            <!-- Relationship Links -->
+            <!-- Proposer <-> Insured (§16 + §105) -->
+            <line id="link-p-i" x1="170" y1="95" x2="450" y2="95" stroke="var(--data-1)" stroke-width="3" marker-end="url(#arrow-petrol)" />
+            <rect x="235" y="65" width="150" height="24" rx="3" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+            <text id="lbl-p-i" x="310" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)" font-family="var(--font-label)">§16 保險利益 / §105 親簽</text>
+
+            <!-- Insured -> Beneficiary (Payout) -->
+            <line id="link-i-b" x1="485" y1="140" x2="365" y2="235" stroke="var(--data-2)" stroke-width="3" marker-end="url(#arrow-gold)" />
+            <rect x="385" y="172" width="138" height="24" rx="3" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+            <text id="lbl-i-b" x="454" y="188" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)" font-family="var(--font-label)">身故保險金流向</text>
+
+            <!-- Proposer -> Beneficiary (Designation / Premium) -->
+            <line id="link-p-b" x1="145" y1="140" x2="265" y2="235" stroke="var(--positive)" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#arrow-green)" />
+            <rect x="108" y="172" width="146" height="24" rx="3" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+            <text id="lbl-p-b" x="181" y="188" text-anchor="middle" font-size="11" font-weight="700" fill="var(--positive)" font-family="var(--font-label)">出資與指定權（免公司同意）</text>
+
+            <!-- Node 1: 要保人 -->
+            <g>
+              <rect x="40" y="55" width="135" height="82" rx="6" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2.5" />
+              <text x="54" y="77" font-size="10.5" font-weight="700" fill="var(--secondary)" font-family="var(--font-label)">PROPOSER 要保人</text>
+              <text id="rel-node-p" x="54" y="102" font-size="14" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">妹妹（新要保人）</text>
+              <text id="rel-sub-p" x="54" y="122" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">實際支付保費之人</text>
+            </g>
+
+            <!-- Node 2: 被保險人 -->
+            <g>
+              <rect x="455" y="55" width="145" height="82" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+              <text x="469" y="77" font-size="10.5" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-label)">INSURED 被保險人</text>
+              <text id="rel-node-i" x="469" y="102" font-size="14" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">姊姊（本人自保）</text>
+              <text id="rel-sub-i" x="469" y="122" font-size="11" fill="var(--positive)" font-weight="700" font-family="var(--font-body)">§105 親簽同意守門員</text>
+            </g>
+
+            <!-- Node 3: 受益人 -->
+            <g>
+              <rect x="225" y="232" width="190" height="80" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+              <text x="240" y="254" font-size="10.5" font-weight="700" fill="var(--on-primary-container)" font-family="var(--font-label)">BENEFICIARY 受益人</text>
+              <text id="rel-node-b" x="240" y="278" font-size="14" font-weight="700" fill="var(--on-primary-container)" font-family="var(--font-body)">妹妹（原已指定）</text>
+              <text id="rel-sub-b" x="240" y="298" font-size="11" fill="var(--on-primary-container)" font-family="var(--font-body)">真正具道德危險誘因角色</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="aside-box" id="rel-detail-box">
+          <div class="dossier-bar">
+            <span class="index-num" id="rel-idx">CASE A</span>
+            <span class="badge badge-positive" id="rel-verdict-badge">評議准予變更</span>
+          </div>
+          <h4 id="rel-title">姊姊自保後申請變更要保人為妹妹</h4>
+          <p id="rel-desc">姊姊投保後由妹妹繳付保費，且先前已將受益人變更為妹妹。公司拒絕變更要保人（主張未同住無保險利益）。評議中心認定：難謂妹妹對姊姊毫無保險利益，且最易引發道德危險的是「受益人」——公司既已同意妹妹為受益人，增加要保人身分並不會增加被保險人危險。</p>
+          <p class="note" id="rel-critique" style="color: var(--tertiary); font-weight: 600;">實務補充：變更受益人無須保險公司同意，變更要保人則須同意；評議雖將兩者並論以補強論述，在個案說理上四平八穩，成功協助保戶過關。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison: 例示 vs 列舉 & 稅務提醒 -->
+    <div class="split-equal">
+      <article class="figure-card">
+        <div class="figure-card-head">
+          <span class="index-num">法理辨析</span>
+          <span class="figure-tag">例示 vs 列舉</span>
+        </div>
+        <h3 style="font-family: var(--font-headline); margin: var(--space-xs) 0;">§16 傾向「例示」，除外事項必採「列舉」</h3>
+        <p style="margin: 0 0 var(--space-sm) 0;">葉啟洲老師（評議中心董事長）主張保險法第 16 條四款應採<strong>「例示說」</strong>——與條文相類似、無道德危險且經 §105 親簽者亦宜放寬；反之，保單<strong>「除外不保事項」一律採「列舉說」</strong>。</p>
+        <div class="aside-box">
+          <p style="margin: 0; font-size: 0.9rem;"><strong>三鐵賽實戰範例：</strong>鐵人三項包含游泳、自行車、跑步。若意外險除外條款僅列「自行車競賽」，則選手在<strong>跑步或游泳階段</strong>發生意外仍應理賠；即便條款末尾寫有「等」字，亦不可無限擴張解釋。</p>
+        </div>
+      </article>
+
+      <article class="figure-card">
+        <div class="figure-card-head">
+          <span class="index-num">實務雷區</span>
+          <span class="figure-tag">保價金稅務</span>
+        </div>
+        <h3 style="font-family: var(--font-headline); margin: var(--space-xs) 0;">變更要保人＝保價金移轉，小心漏報遺產罰則</h3>
+        <p style="margin: 0 0 var(--space-sm) 0;">變更要保人等同將保單價值準備金移轉予他人，實務常忽略兩大關鍵門檻：</p>
+        <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.9375rem;">
+          <li><strong>贈與免稅額 244 萬：</strong>移轉當下保價金超過 244 萬即課徵贈與稅（例：移轉 1,000 萬保單即課稅）。</li>
+          <li><strong>身故前 2 年內擬制遺產：</strong>即便移轉保價僅 200 萬未達贈與稅門檻，只要原要保人於<strong>2 年內身故</strong>，仍須拉回併入遺產申報；已繳贈與稅可扣抵，切忌未報致遭裁罰漏報。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 03: 活體捐肝與保險法 §29 / §30 -->
+  <section id="sec-liver" class="narrative-section reveal">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">章節 03</span>
+        <span class="dossier-meta">保險法第 29 條 vs 第 30 條 · 故意辨析與裁判演進</span>
+      </div>
+      <span class="dossier-meta">核心主題：履行道德上之義務</span>
+    </div>
+
+    <h2 class="section-title">騎車上國道直播與活體捐肝，法理上差在哪？從「全部不賠」到高院精準切割疾病險與意外險</h2>
+    <p class="section-lede">保險法第 29 條規定「故意所致不賠」，而第 30 條規定「履行道德上之義務所致損害應負責任」。釐清「行為故意」與「結果故意」的差別，才能看懂為何傳統教科書舉消防員救火有誤，以及評議中心與高等法院如何翻轉捐肝理賠見解。</p>
+
+    <!-- Interactive SVG Diagram #3: Intent Spectrum & Court Evolution -->
+    <div class="visual-stage">
+      <div class="visual-header">
+        <div>
+          <h3 class="visual-title">互動光譜圖解：行為故意 vs 結果故意與 §29／§30 適用路徑</h3>
+          <span class="visual-subtitle">點選光譜上的五類實務案例，即時檢視法定要件判斷與法院最終裁判</span>
+        </div>
+      </div>
+
+      <div class="svg-container">
+        <svg id="svg-spectrum" viewBox="0 0 780 280" role="img" aria-label="行為故意與結果故意光譜互動圖">
+          <!-- Zones -->
+          <rect x="30" y="30" width="170" height="175" rx="4" fill="var(--positive-soft)" stroke="var(--positive)" stroke-width="1" />
+          <text x="115" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--positive)" font-family="var(--font-label)">過失／重大過失</text>
+          <text x="115" y="69" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)" font-family="var(--font-body)">實務均依 §29 II 賠</text>
+
+          <rect x="210" y="30" width="215" height="175" rx="4" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1" />
+          <text x="317" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--secondary)" font-family="var(--font-label)">行為故意・結果非故意</text>
+          <text x="317" y="69" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)" font-family="var(--font-body)">仍具不確定性 → §29 賠</text>
+
+          <rect x="435" y="30" width="185" height="175" rx="4" fill="var(--warning-soft)" stroke="var(--data-2)" stroke-width="1.5" />
+          <text x="527" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--tertiary)" font-family="var(--font-label)">結果故意・道德義務</text>
+          <text x="527" y="69" text-anchor="middle" font-size="10" fill="var(--tertiary)" font-family="var(--font-body)">§30 例外通道啟動</text>
+
+          <rect x="630" y="30" width="120" height="175" rx="4" fill="var(--error-soft)" stroke="var(--error)" stroke-width="1" />
+          <text x="690" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--error)" font-family="var(--font-label)">逆選擇濫用</text>
+          <text x="690" y="69" text-anchor="middle" font-size="10" fill="var(--error)" font-family="var(--font-body)">未滿觀察期 → 不賠</text>
+
+          <!-- Spectrum Base Axis -->
+          <line x1="45" y1="145" x2="735" y2="145" stroke="var(--outline)" stroke-width="2.5" />
+
+          <!-- Case Pins -->
+          <g class="svg-node" onclick="selectIntentCase(0)" onkeydown="handleSvgKey(event, selectIntentCase, 0)" tabindex="0" role="button" aria-label="案例1：騎車上高速公路直播">
+            <circle cx="245" cy="145" r="14" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="2" />
+            <text x="245" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)" font-family="var(--font-label)">1</text>
+            <text x="245" y="182" text-anchor="middle" font-size="11" class="svg-text-main">國道直播</text>
+          </g>
+
+          <g class="svg-node" onclick="selectIntentCase(1)" onkeydown="handleSvgKey(event, selectIntentCase, 1)" tabindex="0" role="button" aria-label="案例2：闖紅燈車禍">
+            <circle cx="318" cy="145" r="14" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="2" />
+            <text x="318" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)" font-family="var(--font-label)">2</text>
+            <text x="318" y="182" text-anchor="middle" font-size="11" class="svg-text-main">闖紅燈事故</text>
+          </g>
+
+          <g class="svg-node" onclick="selectIntentCase(2)" onkeydown="handleSvgKey(event, selectIntentCase, 2)" tabindex="0" role="button" aria-label="案例3：颱風天釣魚與跳水救人">
+            <circle cx="390" cy="145" r="14" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="2" />
+            <text x="390" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)" font-family="var(--font-label)">3</text>
+            <text x="390" y="182" text-anchor="middle" font-size="11" class="svg-text-main">颱風釣魚/救火</text>
+          </g>
+
+          <g class="svg-node" onclick="selectIntentCase(3)" onkeydown="handleSvgKey(event, selectIntentCase, 3)" tabindex="0" role="button" aria-label="案例4：活體捐肝救父或配偶">
+            <circle cx="527" cy="145" r="17" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5" />
+            <text x="527" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)" font-family="var(--font-label)">4</text>
+            <text x="527" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">活體捐肝救親</text>
+          </g>
+
+          <g class="svg-node" onclick="selectIntentCase(4)" onkeydown="handleSvgKey(event, selectIntentCase, 4)" tabindex="0" role="button" aria-label="案例5：6月投保8月捐肝">
+            <circle cx="690" cy="145" r="15" fill="var(--error)" stroke="var(--surface-container-low)" stroke-width="2" />
+            <text x="690" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-error)" font-family="var(--font-label)">5</text>
+            <text x="690" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)" font-family="var(--font-body)">6月投保8月捐</text>
+          </g>
+
+          <!-- Selection Ring -->
+          <circle id="intent-active-ring" cx="527" cy="145" r="23" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="4 3" />
+
+          <!-- Footer legend line -->
+          <text x="45" y="242" font-size="11.5" fill="var(--on-surface-variant)" font-family="var(--font-body)">重點法理：唯有「對結果發生故意（明知且欲取肝移轉）」才會落入 §29 拒賠射程，此時方須 §30 獨立介入救濟。</text>
+        </svg>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="故意案例選擇">
+        <button type="button" class="btn" id="int-btn-0" onclick="selectIntentCase(0)">1. 國道騎車直播</button>
+        <button type="button" class="btn" id="int-btn-1" onclick="selectIntentCase(1)">2. 闖紅燈車禍</button>
+        <button type="button" class="btn" id="int-btn-2" onclick="selectIntentCase(2)">3. 颱風釣魚／救溺</button>
+        <button type="button" class="btn active" id="int-btn-3" onclick="selectIntentCase(3)">4. 活體捐肝（核心）</button>
+        <button type="button" class="btn" id="int-btn-4" onclick="selectIntentCase(4)">5. 6月保8月捐（濫用）</button>
+      </div>
+
+      <div class="verdict-panel" id="intent-detail-box">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+          <h4 class="verdict-headline" id="intent-title">案例 4：活體捐肝救父／配偶（真正的 §30 典型案例）</h4>
+          <span class="badge badge-positive" id="intent-badge">評議全賠 · 高院判賠健康險</span>
+        </div>
+        <p id="intent-desc" style="margin: 0;">捐肝手術係故意開刀摘除部分肝臟以達成移植結果，屬於「結果故意」。若依早期法院累計說（須同時符合 §29 不確定性）則必不賠；但評議中心（張冠群老師等學者）指出 §30 為 §29 之特別例外，應將良善動機的故意與非故意作相同評價，否則 §30 形同虛設。</p>
+        <div class="kpi-grid">
+          <div class="figure-card">
+            <div class="label">行為故意 vs 結果故意</div>
+            <p class="note" id="intent-type">兩者皆具備（明確追求器官移植結果）</p>
+          </div>
+          <div class="figure-card">
+            <div class="label">高院最新切割結果</div>
+            <p class="note" id="intent-court">疾病險／突發傷病險未明確排除活體移植 → 賠（約 70–80 萬）；意外傷害險非外來突發 → 踢除（100+ 萬）。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Evolution 3-Column Table -->
+    <div class="data-table-wrap">
+      <table class="briefing-table">
+        <thead>
+          <tr>
+            <th>裁判階段</th>
+            <th>§29 與 §30 關係</th>
+            <th>代表性理由與關鍵轉折</th>
+            <th>捐肝案件結果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>早期各級法院</strong><br><span class="dossier-meta">地院・高院舊見解</span></td>
+            <td>累計說（§29 ＋ §30）</td>
+            <td>誤以消防員救火、大稻埕跳水救人（實為行為故意）當成 §30 例子，堅持仍須具不確定性／偶發性。</td>
+            <td><span class="badge badge-error">全部不賠</span></td>
+          </tr>
+          <tr>
+            <td><strong>評議中心（109 年起）</strong><br><span class="dossier-meta">學者委任主導翻轉</span></td>
+            <td>擇一／例外說（§30 排除 §29）</td>
+            <td>動機良善、符合最大善意原則、無濫用保險之虞；第二例更論及「捐贈親屬或公益他人不應有異」。</td>
+            <td><span class="badge badge-positive">累計約 6 件皆賠</span></td>
+          </tr>
+          <tr>
+            <td><strong>桃園地院 → 高等法院</strong><br><span class="dossier-meta">最新司法定案趨勢</span></td>
+            <td>體系解釋支持 §30 獨立適用</td>
+            <td>高院統計 99–115 年捐肝約 3,400 件認保險負擔有限；一審判賠 200 多萬，二審改依險種本質精細切割。</td>
+            <td><span class="badge badge-warning">健康險 ~75萬賠 · 意外險剔除</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 04: 資訊主頁 — 統計數據與評議實務模式探索 -->
+  <section id="sec-dashboard" class="narrative-section reveal">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">章節 04 · 資訊主頁</span>
+        <span class="dossier-meta">STATISTICS &amp; PATTERNS EXPLORER · 量化數據與裁判模式探索</span>
+      </div>
+      <span class="dossier-meta">資料來源：課程講授之評議及判決實證數值</span>
+    </div>
+
+    <h2 class="section-title">資訊主頁：探索實務案例之金額尺度、裁判轉折與五大救濟模式</h2>
+    <p class="section-lede">將口述實務資料中的關鍵統計與裁決金額結構化呈現——從高院核算的捐肝風險規模、各階段給付落差，到合理期待原則與招攬疏失的賠償尺度，協助從業人員一眼看清爭議熱區。</p>
+
+    <!-- Charts Row -->
+    <div class="split-equal">
+      <article class="figure-card">
+        <div class="visual-header">
+          <div>
+            <h3 class="visual-title">圖表 A：活體捐肝案件裁判金額結構演變（萬元）</h3>
+            <span class="visual-subtitle">早期拒絕 → 一審／評議全額給付 → 高院精算險種拆分</span>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="chart-liver-verdict" aria-label="活體捐肝案件裁判金額結構演變圖表"></canvas>
+        </div>
+        <p class="note">註：高院二審維持疾病險與突發傷病險理賠（約 70–80 萬元），並廢棄一審 200 多萬元中之意外傷害險部分（約 100 多萬元）。</p>
+      </article>
+
+      <article class="figure-card">
+        <div class="visual-header">
+          <div>
+            <h3 class="visual-title">圖表 B：課堂實務案例爭議／判賠金額尺度對照（萬元）</h3>
+            <span class="visual-subtitle">橫跨解約返還、材料費差額、器官捐贈與招攬疏失</span>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="chart-case-scale" aria-label="實務案例爭議金額尺度對照圖表"></canvas>
+        </div>
+        <p class="note">註：§64 解約扣款案（繳 2.4 萬、判賠 0.6 萬）、手術材料費挪移（實務多爭取 1–20 萬）、捐肝健康險（~75 萬）、招攬疏失沒保到意外險（判賠 120 萬）。</p>
+      </article>
+    </div>
+
+    <!-- Pattern Explorer Filters + Interactive Card Grid -->
+    <div class="visual-stage">
+      <div class="visual-header">
+        <div>
+          <h3 class="visual-title">實務模式探勘器：評議與判決六大高頻爭議模式</h3>
+          <span class="visual-subtitle">依法律原則或爭議類型篩選，檢視實務攻防核心與條款陷阱</span>
+        </div>
+        <div class="btn-row" role="group" aria-label="模式篩選器">
+          <button type="button" class="btn active" data-pattern-filter="all" onclick="filterPatterns('all', this)">全部模式 (6)</button>
+          <button type="button" class="btn" data-pattern-filter="reasonable" onclick="filterPatterns('reasonable', this)">合理期待與公平合理</button>
+          <button type="button" class="btn" data-pattern-filter="contract" onclick="filterPatterns('contract', this)">契約效力與續保</button>
+          <button type="button" class="btn" data-pattern-filter="agent" onclick="filterPatterns('agent', this)">招攬義務與避險</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="pattern-grid">
+        <!-- Populated cleanly in JS or HTML; keeping structured HTML for instant SEO/scan + JS filter -->
+        <article class="figure-card pattern-card" data-cat="reasonable">
+          <div class="figure-card-head">
+            <span class="index-num">MODE 01</span>
+            <span class="badge badge-positive">確認資格存續</span>
+          </div>
+          <h4 style="margin: var(--space-xs) 0;">配偶附約 20 年繳滿竟喪失防癌險資格？</h4>
+          <p class="note"><strong>案情：</strong>80 年投保、100 年繳滿 20 年、108 年被保險人身故。條款寫「至下期繳費日起停止」，公司稱已期滿無下期故即刻失格。</p>
+          <p class="note"><strong>評議結果：</strong>繳費中反比繳滿多保一期顯屬漏未規定，依<strong>合理期待原則</strong>確認資格繼續存在。</p>
+        </article>
+
+        <article class="figure-card pattern-card" data-cat="reasonable">
+          <div class="figure-card-head">
+            <span class="index-num">MODE 02</span>
+            <span class="badge badge-positive">多爭取 1–20 萬</span>
+          </div>
+          <h4 style="margin: var(--space-xs) 0;">雜費爆滿，特殊手術材料費挪移至手術費</h4>
+          <p class="note"><strong>案情：</strong>手術費額度尚餘、雜費已滿。公司抗辯費率統計時材料與手術分開計算，拒絕移入手術費額度內給付。</p>
+          <p class="note"><strong>評議結果：</strong>保戶無從知悉精算分法，依<strong>疑義有利被保險人及合理期待</strong>認定可計入，實務案例多拿 1 萬至 20 萬元。</p>
+        </article>
+
+        <article class="figure-card pattern-card" data-cat="reasonable">
+          <div class="figure-card-head">
+            <span class="index-num">MODE 03</span>
+            <span class="badge badge-warning">前 6 次融通陷阱</span>
+          </div>
+          <h4 style="margin: var(--space-xs) 0;">前 6 次皆賠，第 7 次突稱「處置非手術」拒賠</h4>
+          <p class="note"><strong>案情：</strong>一樣進手術室換衣麻醉，前 6 次均理賠，第 7 次公司改稱先前係融通、這次依條款屬處置不賠。</p>
+          <p class="note"><strong>評議心法：</strong>保戶係因前 6 次獲賠才合理期待第 7 次受保障並安排手術，突襲拒賠造成合理期待完全落空。</p>
+        </article>
+
+        <article class="figure-card pattern-card" data-cat="reasonable">
+          <div class="figure-card-head">
+            <span class="index-num">MODE 04</span>
+            <span class="badge badge-info">返還 6,000 / 24,000 元</span>
+          </div>
+          <h4 style="margin: var(--space-xs) 0;">§64 解約前夕先扣續期保費，5 日後存證解約</h4>
+          <p class="note"><strong>案情：</strong>12 月調查違反告知義務，1/4 照常信用卡扣款 24,000 元，1/9 即發解約存證信函並依 §25 拒退費。</p>
+          <p class="note"><strong>評議結果：</strong>程序固無違法但使保戶產生錯誤期待，依<strong>公平合理原則</strong>判賠 6,000 元；另 6,000 萬大單解約須分開返還保價金。</p>
+        </article>
+
+        <article class="figure-card pattern-card" data-cat="contract">
+          <div class="figure-card-head">
+            <span class="index-num">MODE 05</span>
+            <span class="badge badge-info">復效期間延長</span>
+          </div>
+          <h4 style="margin: var(--space-xs) 0;">保證續保三層級判定與兩年復效權</h4>
+          <p class="note"><strong>三層級：</strong>①須同意始續保（無保證）→ ②停賣即止（假保證）→ ③繳費即續保至 75 歲（真保證）。</p>
+          <p class="note"><strong>實務翻轉：</strong>真正保證續保之一年期保單，性質上視同<strong>長年期契約</strong>，停效後仍適用兩年內申請復效規定。</p>
+        </article>
+
+        <article class="figure-card pattern-card" data-cat="agent">
+          <div class="figure-card-head">
+            <span class="index-num">MODE 06</span>
+            <span class="badge badge-error">判賠差額 120 萬</span>
+          </div>
+          <h4 style="margin: var(--space-xs) 0;">保經／業務員照會未轉知與代理人避險原則</h4>
+          <p class="note"><strong>招攬責任：</strong>未轉送要保文件或未第一時間 LINE 拍照告知照會致漏保（如三家意外險少一家），依善良管理人注意義務判賠差額（實務達 120 萬）。</p>
+          <p class="note"><strong>評議避險：</strong>勿以業務員名義掛名「評議代理人」，勿過度鼓勵保戶濫用免費評議，避免反噬佣金與續約或遭客戶回頭求償。</p>
+        </article>
+      </div>
+
+      <!-- Interactive SVG Diagram #4: Guaranteed Renewal & Pool Spillover -->
+      <div class="card-wrapper" style="margin-top: var(--space-sm);">
+        <div class="card-inner">
+          <div class="svg-container">
+            <svg viewBox="0 0 460 195" role="img" aria-label="保證續保三層級判定視覺圖">
+              <text x="16" y="24" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-headline)">保證續保條款三層級效力光譜</text>
+              <!-- Level 1 -->
+              <rect x="16" y="42" width="428" height="38" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+              <text x="28" y="65" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-body)">L1 經公司同意續保</text>
+              <text x="430" y="65" text-anchor="end" font-size="11" font-weight="700" fill="var(--error)" font-family="var(--font-label)">非保證續保 · 隨時可拒</text>
+              <!-- Level 2 -->
+              <rect x="16" y="90" width="428" height="38" rx="4" fill="var(--warning-soft)" stroke="var(--data-2)" />
+              <text x="28" y="113" font-size="11.5" font-weight="700" fill="var(--tertiary)" font-family="var(--font-body)">L2 未停賣前提下續保</text>
+              <text x="430" y="113" text-anchor="end" font-size="11" font-weight="700" fill="var(--tertiary)" font-family="var(--font-label)">停賣換新版即卡斷</text>
+              <!-- Level 3 -->
+              <rect x="16" y="138" width="428" height="42" rx="4" fill="var(--positive-soft)" stroke="var(--positive)" stroke-width="1.5" />
+              <text x="28" y="163" font-size="11.5" font-weight="700" fill="var(--positive)" font-family="var(--font-body)">L3 停賣仍可續保至 75 歲</text>
+              <text x="430" y="163" text-anchor="end" font-size="11" font-weight="700" fill="var(--positive)" font-family="var(--font-label)">視同長年期 · 享 2 年復效</text>
+            </svg>
+          </div>
+
+          <div class="svg-container">
+            <svg viewBox="0 0 460 195" role="img" aria-label="手術費與雜費額度挪移視覺示意圖">
+              <text x="16" y="24" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-headline)">手術材料費「額度挪移」評議示意</text>
+              <!-- Pool 1: 雜費 -->
+              <text x="16" y="54" font-size="11" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">住院醫療雜費限額（已爆滿）</text>
+              <rect x="16" y="62" width="320" height="26" rx="3" fill="var(--data-4)" />
+              <rect x="336" y="62" width="108" height="26" rx="3" fill="var(--error-soft)" stroke="var(--error)" stroke-dasharray="4 2" />
+              <text x="176" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-error)" font-family="var(--font-label)">限額已滿</text>
+              <text x="390" y="79" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--error)" font-family="var(--font-label)">溢出材料費</text>
+
+              <!-- Arrow down -->
+              <path d="M 390 92 L 390 120 L 295 120" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="4 3" />
+              <text x="338" y="113" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--secondary)" font-family="var(--font-body)">依合理期待併入手術費</text>
+
+              <!-- Pool 2: 手術費 -->
+              <text x="16" y="140" font-size="11" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">手術費用限額（原尚有餘額）</text>
+              <rect x="16" y="148" width="180" height="28" rx="3" fill="var(--data-1)" />
+              <rect x="196" y="148" width="110" height="28" rx="3" fill="var(--primary-container)" stroke="var(--outline)" />
+              <rect x="306" y="148" width="138" height="28" rx="3" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+              <text x="106" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-primary)" font-family="var(--font-label)">健保後實支低</text>
+              <text x="251" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-primary-container)" font-family="var(--font-label)">+ 吸收差額</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: 互動式情境測試機、計算機與三段論法追蹤工具 -->
+  <section id="sec-simulator" class="narrative-section reveal">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">章節 05 · 互動工作台</span>
+        <span class="dossier-meta">SCENARIO CALCULATOR &amp; TRACKER · 實務情境試算與主張產生器</span>
+      </div>
+      <span class="dossier-meta">支援自動儲存測試紀錄</span>
+    </div>
+
+    <h2 class="section-title">實務情境測試機與「三段論法」申訴追蹤器</h2>
+    <p class="section-lede">選擇四大模擬情境工具，測試申請取消批註日數、捐肝險種理賠預估、變更要保人稅務紅線，以及勾選「三段論法」完備要件；您可將每次測試結果儲存至下方追蹤清單，協助比對不同個案策略。</p>
+
+    <div class="visual-stage">
+      <!-- Tool Switcher inside Workbench -->
+      <div class="btn-row" role="tablist" aria-label="模擬計算機模式切換">
+        <button type="button" class="btn active" id="tool-tab-56" onclick="switchToolTab('56')">1. §56 取消批註時效檢測</button>
+        <button type="button" class="btn" id="tool-tab-liver" onclick="switchToolTab('liver')">2. 捐肝 §29／§30 理賠測試機</button>
+        <button type="button" class="btn" id="tool-tab-tax" onclick="switchToolTab('tax')">3. 變更要保人與稅務試算</button>
+        <button type="button" class="btn" id="tool-tab-syllogism" onclick="switchToolTab('syllogism')">4. 三段論法申訴檢核與草稿</button>
+      </div>
+
+      <!-- PANEL 1: §56 Calculator -->
+      <div id="tool-panel-56" class="split-layout">
+        <div class="figure-card">
+          <h3 style="font-family: var(--font-headline); margin: 0 0 var(--space-md) 0;">輸入契約變更送件與回覆條件</h3>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="calc56-type">變更類型</label>
+              <select class="select-control" id="calc56-type" onchange="calc56()">
+                <option value="endorsement">申請取消批註（既往症體況改善）</option>
+                <option value="contract_change">一般契約內容調整</option>
+                <option value="reinstatement">人壽保險停效後申請復效（§116 特別規定）</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="calc56-response">保險公司於 10 日內之反應</label>
+              <select class="select-control" id="calc56-response" onchange="calc56()">
+                <option value="silent_then_query">10 日內無回應，逾期後才發保全照會補件</option>
+                <option value="silent_forever">至今完全無任何回覆（「尚未決定」）</option>
+                <option value="rejected_within_10">10 日內已明確書面通知拒絕</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="calc56-days">送件至今經過日數（日）</label>
+              <div class="range-pair">
+                <input type="range" id="calc56-days-slider" min="1" max="120" value="87" oninput="sync56FromSlider(this.value)">
+                <input type="number" class="input-control num-col" id="calc56-days" min="1" max="365" value="87" oninput="sync56FromNumber(this.value)">
+              </div>
+              <span class="field-hint">參考案例：107.03.06 送件至 107.06.01 照會共約 87 日</span>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-gold" onclick="saveCurrentScenario('56')"><i data-lucide="plus-circle" style="width:16px;height:16px;" aria-hidden="true"></i>記錄此 §56 測試情境</button>
+          </div>
+        </div>
+
+        <div class="verdict-panel" id="calc56-output">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <span class="index-num">判定結果</span>
+            <span class="badge badge-positive" id="calc56-badge">依法視為承諾</span>
+          </div>
+          <h4 class="verdict-headline" id="calc56-title">已逾 10 日法定期間（第 87 日）——主張視為同意取消批註</h4>
+          <p id="calc56-reason" style="margin: 0;">因申請取消批註屬一般契約變更，不適用 §116 停效復效特別規定；保險公司逾期 10 日未為拒絕表示，僅在日後補發照會詢問，依保險法第 56 條已生「視為承諾」之法律效果。</p>
+        </div>
+      </div>
+
+      <!-- PANEL 2: Liver Donation Simulator -->
+      <div id="tool-panel-liver" class="split-layout" style="display: none;">
+        <div class="figure-card">
+          <h3 style="font-family: var(--font-headline); margin: 0 0 var(--space-md) 0;">設定活體捐肝情境參數</h3>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="liver-months">投保至捐肝間隔月數（月）</label>
+              <div class="range-pair">
+                <input type="range" id="liver-months-slider" min="1" max="120" value="36" oninput="syncLiverFromSlider(this.value)">
+                <input type="number" class="input-control num-col" id="liver-months" min="1" max="360" value="36" oninput="syncLiverFromNumber(this.value)">
+              </div>
+              <span class="field-hint">至少須跨越 3 個月評估觀察期（如 6 月投保 8 月捐肝屬高風險逆選擇）</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="liver-target">捐贈對象與動機</label>
+              <select class="select-control" id="liver-target" onchange="calcLiver()">
+                <option value="family">直系血親／配偶（如捐肝救父）</option>
+                <option value="public">公益捐贈予非親屬他人（第二例評議理論延伸）</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="liver-health-amt">健康險／突發傷病險理賠模擬額（萬元）</label>
+              <input type="number" class="input-control num-col" id="liver-health-amt" min="0" max="500" value="75" oninput="calcLiver()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="liver-acc-amt">意外傷害險請求模擬額（萬元）</label>
+              <input type="number" class="input-control num-col" id="liver-acc-amt" min="0" max="500" value="130" oninput="calcLiver()">
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-gold" onclick="saveCurrentScenario('liver')"><i data-lucide="plus-circle" style="width:16px;height:16px;" aria-hidden="true"></i>記錄此捐肝情境</button>
+          </div>
+        </div>
+
+        <div class="verdict-panel" id="liver-output">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <span class="index-num">雙軌預估</span>
+            <span class="badge badge-positive" id="liver-badge">符合 §30 道德義務</span>
+          </div>
+          <h4 class="verdict-headline" id="liver-title">評議預計全額 205 萬元 · 高院實務預計判賠 75 萬元</h4>
+          <p id="liver-reason" style="margin: 0;">已逾 3 個月觀察期，無短期逆選擇疑慮。依評議中心擇一說有機會主張全額；若進入高等法院訴訟，因疾病險及突發傷病險條款未明文排除活體器官移植將判賠 75 萬元，意外傷害險 130 萬元則會因非外來突發事故而被剔除。</p>
+        </div>
+      </div>
+
+      <!-- PANEL 3: Proposer Change & Tax Calculator -->
+      <div id="tool-panel-tax" class="split-layout" style="display: none;">
+        <div class="figure-card">
+          <h3 style="font-family: var(--font-headline); margin: 0 0 var(--space-md) 0;">變更要保人資格與稅務試算</h3>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="tax-bv">移轉當下保單價值準備金（萬元）</label>
+              <div class="range-pair">
+                <input type="range" id="tax-bv-slider" min="10" max="1500" step="10" value="200" oninput="syncTaxFromSlider(this.value)">
+                <input type="number" class="input-control num-col" id="tax-bv" min="0" max="10000" value="200" oninput="syncTaxFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="tax-rel">新要保人與被保險人關係</label>
+              <select class="select-control" id="tax-rel" onchange="calcTax()">
+                <option value="spouse_child">配偶或同住直系親屬（標準 §16 家屬）</option>
+                <option value="sib_ben">未同住姊妹／兄弟，但新要保人原即為「受益人」</option>
+                <option value="sib_cohab">兄弟姊妹且有「實際永久共同生活」事實</option>
+                <option value="sib_apart">分居南北之兄弟姊妹（無共同生活、亦非受益人）</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="tax-consent">§105 被保險人書面親簽</label>
+              <select class="select-control" id="tax-consent" onchange="calcTax()">
+                <option value="signed">被保險人已親自簽名同意</option>
+                <option value="unsigned">未經被保險人親簽</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="tax-2yr">原要保人是否於移轉後 2 年內身故</label>
+              <select class="select-control" id="tax-2yr" onchange="calcTax()">
+                <option value="yes">是（2 年內身故情境）</option>
+                <option value="no">否（超過 2 年）</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-gold" onclick="saveCurrentScenario('tax')"><i data-lucide="plus-circle" style="width:16px;height:16px;" aria-hidden="true"></i>記錄此要保人變更情境</button>
+          </div>
+        </div>
+
+        <div class="verdict-panel" id="tax-output">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <span class="index-num">資格 × 稅務診斷</span>
+            <span class="badge badge-warning" id="tax-badge">須申報擬制遺產</span>
+          </div>
+          <h4 class="verdict-headline" id="tax-title">當下免課贈與稅（200 萬 ≦ 244 萬），但 2 年內身故須拉回報遺產</h4>
+          <p id="tax-reason" style="margin: 0;">極容易踩雷的盲點：雖未超過 244 萬免稅額而無須繳贈與稅，但因移轉後 2 年內身故，該筆 200 萬元保價金仍須併入遺產總額申報，漏報將受罰。</p>
+        </div>
+      </div>
+
+      <!-- PANEL 4: Three-Part Syllogism Tracker & Draft Builder -->
+      <div id="tool-panel-syllogism" class="split-layout" style="display: none;">
+        <div class="figure-card">
+          <h3 style="font-family: var(--font-headline); margin: 0 0 var(--space-sm) 0;">評議／申訴「三段論法」完備度檢核</h3>
+          <p class="note" style="margin-bottom: var(--space-md);">申訴書與評議申請無固定格式，但必須讓評議委員一目了然。勾選您已備妥的項目：</p>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <label class="check-item">
+              <input type="checkbox" id="chk-1" checked onchange="updateSyllogism()">
+              <span><strong>大前提（法條與條款）：</strong>明確列出保險法條文（如 §56、§30、§16、合理期待原則）與保單條款依據</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-2" checked onchange="updateSyllogism()">
+              <span><strong>大前提（權威見解）：</strong>引用評議中心既有案例或評議委員（學者）見解，凸顯本案特殊性</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-3" checked onchange="updateSyllogism()">
+              <span><strong>小前提（完整事實）：</strong>寫明投保日、是否屬保證續保有效契約、事故或送件時間序與證據</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-4" onchange="updateSyllogism()">
+              <span><strong>結論（明確訴求）：</strong>列出具體請求金額（含差額計算）或確認資格／取消批註訴求</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-5" checked onchange="updateSyllogism()">
+              <span><strong>業務避險檢核：</strong>以「保戶本人名義」送件，業務員未掛名評議代理人且未過度誘導濫訴</span>
+            </label>
+          </div>
+
+          <div class="form-grid" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="syl-case-type">選擇套用之三段論法範本</label>
+              <select class="select-control" id="syl-case-type" onchange="updateSyllogism()">
+                <option value="56">取消批註逾期未回覆（§56）</option>
+                <option value="liver">活體捐肝理賠請求（§30）</option>
+                <option value="material">手術材料費挪移（合理期待原則）</option>
+                <option value="sisters">姊妹變更要保人（無增加道德危險）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict-panel">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <span class="index-num">完備度評分</span>
+            <span class="badge badge-positive" id="syl-score-badge">80% 完備</span>
+          </div>
+          <h4 class="verdict-headline" id="syl-headline">三段論法主張架構預覽</h4>
+          <div class="draft-box" id="syl-draft"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="copySyllogismDraft()"><i data-lucide="copy" style="width:16px;height:16px;" aria-hidden="true"></i>複製主張草稿</button>
+            <button type="button" class="btn btn-gold" onclick="saveCurrentScenario('syllogism')"><i data-lucide="plus-circle" style="width:16px;height:16px;" aria-hidden="true"></i>儲存目前檢核紀錄</button>
+          </div>
+          <div class="inline-msg" id="syl-copy-msg" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- SAVED SCENARIO TRACKER LOG -->
+      <div class="aside-box" style="margin-top: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <div>
+            <h3 style="margin: 0;">已追蹤之實務情境紀錄表（Tracker）</h3>
+            <span class="field-hint">點擊上方任一工具之「記錄此情境」即可加入追蹤比對，資料會自動保存於本次工作區。</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="exportTrackerCSV()"><i data-lucide="download" style="width:16px;height:16px;" aria-hidden="true"></i>匯出 CSV</button>
+            <button type="button" class="btn" id="clear-tracker-btn" onclick="clearTracker(this)"><i data-lucide="trash-2" style="width:16px;height:16px;" aria-hidden="true"></i>清空紀錄</button>
+          </div>
+        </div>
+
+        <div id="tracker-empty" class="figure-card" style="text-align: center; padding: var(--space-lg);">
+          <p style="margin: 0 0 var(--space-sm) 0; font-weight: 600;">目前尚未儲存任何測試情境</p>
+          <p class="note">請調整上方任一情境模擬器參數後點擊「記錄此情境」，即可在此處並列比較各情境之風險與法理結論。</p>
+        </div>
+
+        <div id="tracker-table-wrap" class="data-table-wrap" style="display: none;">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>模組類型</th>
+                <th>測試參數摘要</th>
+                <th>核心法條與原則</th>
+                <th>試算判定結論</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="tracker-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    <div><strong>資料來源與編製說明：</strong>本互動指南之所有案例事實、條文解析（保險法 §16、§25、§29、§30、§56、§64、§105、§116 及民法 §148）、統計數字（99–115 年捐肝案例數、高院與評議中心裁決金額）與實務策略，均整理自《9月8日 評議與判決（1）–（3）》課程講授實務內容。</div>
+    <div>本指南僅供保險法理研究與實務教育參考，具體個案仍應依實際保單條款與金融消費評議中心或法院裁判認定為準。</div>
+  </footer>
+
+</main>
+
+<api-shim></api-shim>
+
+<script>
+  // --- Global App State ---
+  let appState = {
+    activeTool: '56',
+    t56Step: 2,
+    relScenario: 0,
+    intentCase: 3,
+    patternFilter: 'all',
+    savedScenarios: [],
+    checklist: { c1: true, c2: true, c3: true, c4: false, c5: true },
+    sylType: '56'
+  };
+
+  let liverChartInstance = null;
+  let scaleChartInstance = null;
+
+  // --- Data Tables (Backtick literals for safety) ---
+  const t56StepsData = [
+    {
+      idx: `STEP 01`,
+      badge: `契約初始狀態`,
+      badgeClass: `badge-info`,
+      title: `投保前據實說明既往症並批註除外`,
+      body: `被保險人投保前曾患有乳房纖維囊腫、子宮頸發炎、胃食道逆流與痔瘡等治療紀錄，據實告知後由保險公司批註除外承保。然而批註並非永久不可變更，經一段時間體況改善後，保戶有權申請調整。`,
+      note: `實務關鍵：既往症批註屬於契約約定內容；日後申請取消批註，即構成「變更保險契約」之要約。`,
+      cx: 80
+    },
+    {
+      idx: `STEP 02`,
+      badge: `提出變更通知`,
+      badgeClass: `badge-info`,
+      title: `107 年 3 月 6 日送交健康說明書申請取消批註`,
+      body: `當事人於 107 年 3 月 6 日正式填寫健康說明書送交保險公司，請求取消原先批註除外之內容。此通知送達保險公司起，即起算保險法第 56 條之 10 日法定期間。`,
+      note: `實務提醒：涉及危險估計之契約變更須雙方合意，保險公司若不同意，理應在期限內明確表達拒絕並說明理由。`,
+      cx: 215
+    },
+    {
+      idx: `STEP 03`,
+      badge: `關鍵法條轉折`,
+      badgeClass: `badge-warning`,
+      title: `逾 10 日未為拒絕：強制表態機制啟動`,
+      body: `依據保險法第 56 條規定，變更保險契約（取消批註即屬契約內容之變更）於保險人接到通知後 10 日內不為拒絕者，即「視為承諾」。立法目的正是防止保險公司消極擺爛、將案件無限期拖延。`,
+      note: `但書除外：人身保險若有特別規定（如第 116 條停效與復效之完整程序）則不適用第 56 條。此外，條款雖寫「經本公司審核同意後始得取消批註」，仍須於期限內告知准或不准，否則即構成沉默承諾。`,
+      cx: 350
+    },
+    {
+      idx: `STEP 04`,
+      badge: `程序拖延爭議`,
+      badgeClass: `badge-error`,
+      title: `107 年 6 月 1 日始寄發保全照會補件（已逾 87 日）`,
+      body: `從 3 月到 6 月將近三個月時間，保險公司既未通知不賠、也未表示拒絕取消批註，直到 6 月 1 日才發保全照會通知補件。照會內容亦未拒絕申請，只是不斷消極拖延處理。`,
+      note: `試想若當時照會明確寫出「抱歉，您的體況尚不符合取消條件而予以拒絕」，就不會落入視為承諾；但公司什麼都沒拒絕。`,
+      cx: 510
+    },
+    {
+      idx: `STEP 05`,
+      badge: `評議中心認定`,
+      badgeClass: `badge-positive`,
+      title: `評議中心電詢確認「還沒決定」，直接認定視為取消批註`,
+      body: `保戶轉向評議中心請求確認批註是否已取消。評議中心致電保險公司確認進度，公司仍回覆「尚未決定」。既未為拒絕表示且早已逾越 10 日期限，依法直接認定視為同意取消批註。`,
+      note: `非理賠案例價值：此案與理賠金無關，純粹請求確認契約狀態，展現善用評議中心處理保全爭議之威力。`,
+      cx: 670
+    }
+  ];
+
+  const relScenariosData = [
+    {
+      idx: `CASE A`,
+      badge: `評議准予變更`,
+      badgeClass: `badge-positive`,
+      title: `姊姊自保後申請變更要保人為妹妹`,
+      desc: `姊姊投保後由妹妹繳付保費，且先前已將受益人變更為妹妹。公司拒絕變更要保人（主張未同住無保險利益）。評議中心認定：難謂妹妹對姊姊毫無保險利益，且最易引發道德危險的是「受益人」——公司既已同意妹妹為受益人，增加要保人身分並不會增加被保險人危險。`,
+      critique: `實務補充：變更受益人無須保險公司同意，變更要保人則須同意；評議雖將兩者並論以補強論述，在個案說理上四平八穩，成功協助保戶過關。`,
+      nodeP: `妹妹（新要保人）`,
+      subP: `實際支付保費之人`,
+      nodeI: `姊姊（本人自保）`,
+      subI: `§105 親簽同意守門員`,
+      nodeB: `妹妹（原已指定）`,
+      subB: `真正具道德危險誘因角色`,
+      linkPI: `§16 難謂無保險利益 · 准予變更`,
+      linkIB: `身故保險金（原已指定妹妹）`,
+      linkPB: `出資與受益身分重合（無增風險）`
+    },
+    {
+      idx: `CASE B`,
+      badge: `個案舉證認定`,
+      badgeClass: `badge-info`,
+      title: `兄弟姊妹同住認定與戶籍陷阱（家屬 ≠ 親屬）`,
+      desc: `兄弟姊妹一定是「親屬」，但分居北中南則非民法上以「永久共同生活為目的」之「家屬」。實務上同住透天厝當然算；住同棟大樓或不同棟（A 棟與 C 棟）、甚至父母住大樓而子女住外頭僅一牆之隔時，保險公司常以「戶籍是否同一地」判斷，但學區、選票、補助常致戶籍分離。`,
+      critique: `舉證原則：戶籍不等於全部。只要保戶能提出實際永久共同生活之證據，理論上即符合家屬定義；唯核保階段勿與核保人員硬槓法理，避免對方直接以契約自由拒保，應客氣溝通爭取空間。`,
+      nodeP: `兄或姊（要保人）`,
+      subP: `須證明永久共同生活`,
+      nodeI: `弟或妹（被保險人）`,
+      subI: `須親自書面同意（§105）`,
+      nodeB: `共同生活家屬 / 配偶`,
+      subB: `受益人安排左右風險觀感`,
+      linkPI: `關鍵在「同住家屬事實」舉證`,
+      linkIB: `事故發生之保險給付`,
+      linkPB: `戶籍分離 ≠ 無共同生活`
+    },
+    {
+      idx: `CASE C`,
+      badge: `情理 vs 法條`,
+      badgeClass: `badge-warning`,
+      title: `父母為「出嫁並已獨立生活」之女兒投保`,
+      desc: `若女兒結婚後搬往南部獨立生活，形式上已不再與父母「永久共同生活」，依嚴格的民法家屬定義，父母竟可能被認定「沒有保險利益」。這明顯違背一般人民情感，也帶出對保險法第 16 條本質的反思。`,
+      critique: `法理省思：夫妻投保看似當然有保險利益，卻最常發生殺夫殺妻案；反而 §105 被保險人檢視「受益人是誰」後再親簽，才是真正防止道德危險的核心控制點。`,
+      nodeP: `父或母（要保人）`,
+      subP: `出資替出嫁女兒規劃`,
+      nodeI: `已出嫁女兒（被保險人）`,
+      subI: `視受益人決定是否簽名（§105）`,
+      nodeB: `女兒配偶／子女或父母`,
+      subB: `若寫不明人士絕不會簽名`,
+      linkPI: `形式非家屬，但情感緊密`,
+      linkIB: `§105 親簽才是實質防線`,
+      linkPB: `葉啟洲老師主張 §16 應採例示說`
+    },
+    {
+      idx: `CASE D`,
+      badge: `經濟依賴與管理`,
+      badgeClass: `badge-info`,
+      title: `§16 第 2–4 款：「誰怕誰死掉」的經濟利益原則`,
+      desc: `口訣記憶：「誰怕誰死掉，誰就可以幫誰投保」。① 第 2 款生活費或教育費所仰給之人：如受供養之女大生怕金主身故導致金流中斷，是受仰給者可幫給付生活費者投保；② 第 3 款債務人：債權人怕債務人死掉沒人還錢，可幫債務人投保；③ 第 4 款管理財產利益之人：公司幫核心高階主管或 CEO 投保。`,
+      critique: `財產保險對比：房貸 500 萬抵押 1,000 萬房屋，銀行之保險利益限額為 500 萬、屋主為 1,000 萬；標的物移轉時（如賣車過戶），用更名延續原保單對雙方最有利。`,
+      nodeP: `受仰給者 / 債權人 / 公司`,
+      subP: `因對方身故將受經濟損失`,
+      nodeI: `金主 / 債務人 / 高階主管`,
+      subI: `生命存續關乎經濟利益`,
+      nodeB: `要保人本人或指定受益人`,
+      subB: `界定損害賠償／保險利益範圍`,
+      linkPI: `經濟損失風險＝保險利益`,
+      linkIB: `受損金流或管理利益補償`,
+      linkPB: `無利益即無損失・無危險即無保險`
+    }
+  ];
+
+  const intentCasesData = [
+    {
+      title: `案例 1：騎乘機車上高速公路開直播發生車禍`,
+      badge: `行為故意・結果非故意 → 賠`,
+      badgeClass: `badge-positive`,
+      desc: `當事人前一天甚至在網路預告隔天早上八點直播騎車上國道，明知違法且危險仍故意騎上去。但法院分析其主觀目的：是為了「帥／爽」，而非為了「死」。因此對死亡結果並無故意，仍屬保險法 §29 上之不確定事故，應予理賠。`,
+      type: `行為故意（故意上國道），但「非結果故意」（非自殺求死）`,
+      court: `除非保險公司能舉證其係故意自殺，否則仍應依意外險／壽險賠付。`,
+      cx: 245
+    },
+    {
+      title: `案例 2：故意闖紅燈遭車輛撞擊事故`,
+      badge: `行為故意・結果非故意 → 賠`,
+      badgeClass: `badge-positive`,
+      desc: `明知紅燈不能闖卻加速闖越，本質上與騎車上國道完全相同。闖紅燈者的動機是為了「求快」，而不是「求死」，事故發生對其而言仍屬不可預料之意外，不能以故意拒賠。`,
+      type: `行為故意（故意違規），非結果故意`,
+      court: `司法與評議實務均認定保險公司應負理賠責任。`,
+      cx: 318
+    },
+    {
+      title: `案例 3：颱風天海邊釣魚／觀浪遭捲走（兼論消防員救火、跳水救溺）`,
+      badge: `行為故意・結果非故意 → 賠`,
+      badgeClass: `badge-positive`,
+      desc: `颱風過後大魚最多，釣客是為了「釣大魚」而非「找死」；同理，大稻埕 24 歲青年跳水救老翁、消防隊員衝進火場救人，雖然「跳水／衝火場」是行為故意，但對自己受傷或死亡並無結果故意，原本依 §29 即應理賠，傳統教科書將其作為 §30 範例其實並不精準。`,
+      type: `行為故意，無結果故意（§29 即已涵蓋賠付）`,
+      court: `除非能證明確係借此自殺，否則保險公司均應給付。`,
+      cx: 390
+    },
+    {
+      title: `案例 4：活體捐肝救父／配偶（真正的 §30 典型案例）`,
+      badge: `評議全賠 · 高院判賠健康險`,
+      badgeClass: `badge-positive`,
+      desc: `捐肝手術係故意開刀摘除部分肝臟以達成移植結果，屬於「結果故意」。若依早期法院累計說（須同時符合 §29 不確定性）則必不賠；但評議中心（張冠群老師等學者）指出 §30 為 §29 之特別例外，應將良善動機的故意與非故意作相同評價，否則 §30 形同虛設。`,
+      type: `兩者皆具備（明確追求器官移植結果）`,
+      court: `疾病險／突發傷病險未明確排除活體移植 → 賠（約 70–80 萬）；意外傷害險非外來突發 → 踢除（100+ 萬）。`,
+      cx: 527
+    },
+    {
+      title: `案例 5：6 月剛投保，8 月即住院進行活體捐肝`,
+      badge: `高度逆選擇・評議直接駁回`,
+      badgeClass: `badge-error`,
+      desc: `實務上並非所有捐肝都賠！肝臟捐贈手術前通常需要至少三個月以上的配對與評估觀察期。若保戶於 6 月投保、8 月即動刀捐肝，時間極度緊迫，評議中心認定投保時即高度知悉將進行手術，構成濫用保險與逆選擇，直接裁定不賠。`,
+      type: `投保前已可預見之既定安排（違反對價與最大善意）`,
+      court: `評議中心駁回理賠請求，不適用 §30 善意保障例外。`,
+      cx: 690
+    }
+  ];
+
+  // --- Utility Helpers ---
+  function getToken(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // --- Section 01: Timeline Selection ---
+  function selectT56Step(idx) {
+    const data = t56StepsData[idx];
+    if (!data) return;
+    appState.t56Step = idx;
+
+    const ring = document.getElementById('t56-active-ring');
+    if (ring) ring.setAttribute('cx', String(data.cx));
+
+    for (let i = 0; i < t56StepsData.length; i++) {
+      const btn = document.getElementById('t56-btn-' + i);
+      if (btn) btn.classList.toggle('active', i === idx);
+    }
+
+    const idxEl = document.getElementById('t56-detail-idx');
+    const badgeEl = document.getElementById('t56-detail-badge');
+    const titleEl = document.getElementById('t56-detail-title');
+    const bodyEl = document.getElementById('t56-detail-body');
+    const noteEl = document.getElementById('t56-detail-note');
+
+    if (idxEl) idxEl.textContent = data.idx;
+    if (badgeEl) {
+      badgeEl.textContent = data.badge;
+      badgeEl.className = 'badge ' + data.badgeClass;
+    }
+    if (titleEl) titleEl.textContent = data.title;
+    if (bodyEl) bodyEl.textContent = data.body;
+    if (noteEl) noteEl.textContent = data.note;
+  }
+
+  // --- Section 02: Relation Triangle ---
+  function selectRelScenario(idx) {
+    const d = relScenariosData[idx];
+    if (!d) return;
+    appState.relScenario = idx;
+
+    for (let i = 0; i < relScenariosData.length; i++) {
+      const btn = document.getElementById('rel-btn-' + i);
+      if (btn) btn.classList.toggle('active', i === idx);
+    }
+
+    const mapText = [
+      ['rel-idx', d.idx],
+      ['rel-title', d.title],
+      ['rel-desc', d.desc],
+      ['rel-critique', d.critique],
+      ['rel-node-p', d.nodeP],
+      ['rel-sub-p', d.subP],
+      ['rel-node-i', d.nodeI],
+      ['rel-sub-i', d.subI],
+      ['rel-node-b', d.nodeB],
+      ['rel-sub-b', d.subB],
+      ['lbl-p-i', d.linkPI],
+      ['lbl-i-b', d.linkIB],
+      ['lbl-p-b', d.linkPB]
+    ];
+    mapText.forEach(function(pair) {
+      const el = document.getElementById(pair[0]);
+      if (el) el.textContent = pair[1];
+    });
+
+    const badgeEl = document.getElementById('rel-verdict-badge');
+    if (badgeEl) {
+      badgeEl.textContent = d.badge;
+      badgeEl.className = 'badge ' + d.badgeClass;
+    }
+  }
+
+  // --- Section 03: Intent Spectrum ---
+  function selectIntentCase(idx) {
+    const d = intentCasesData[idx];
+    if (!d) return;
+    appState.intentCase = idx;
+
+    const ring = document.getElementById('intent-active-ring');
+    if (ring) ring.setAttribute('cx', String(d.cx));
+
+    for (let i = 0; i < intentCasesData.length; i++) {
+      const btn = document.getElementById('int-btn-' + i);
+      if (btn) btn.classList.toggle('active', i === idx);
+    }
+
+    const titleEl = document.getElementById('intent-title');
+    const badgeEl = document.getElementById('intent-badge');
+    const descEl = document.getElementById('intent-desc');
+    const typeEl = document.getElementById('intent-type');
+    const courtEl = document.getElementById('intent-court');
+
+    if (titleEl) titleEl.textContent = d.title;
+    if (badgeEl) {
+      badgeEl.textContent = d.badge;
+      badgeEl.className = 'badge ' + d.badgeClass;
+    }
+    if (descEl) descEl.textContent = d.desc;
+    if (typeEl) typeEl.textContent = d.type;
+    if (courtEl) courtEl.textContent = d.court;
+  }
+
+  // --- Section 04: Pattern Explorer Filter ---
+  function filterPatterns(cat, clickedBtn) {
+    appState.patternFilter = cat;
+    const filterButtons = document.querySelectorAll('[data-pattern-filter]');
+    filterButtons.forEach(function(b) {
+      b.classList.toggle('active', b === clickedBtn);
+    });
+
+    const cards = document.querySelectorAll('.pattern-card');
+    cards.forEach(function(card) {
+      const cardCat = card.getAttribute('data-cat');
+      if (cat === 'all' || cardCat === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // --- Section 04: Charts Initialization ---
+  function initCharts() {
+    if (typeof Chart === 'undefined') return;
+
+    const cPetrol = getToken('--data-1');
+    const cGold = getToken('--data-2');
+    const cPine = getToken('--data-3');
+    const cBrick = getToken('--data-4');
+    const cMuted = getToken('--data-context');
+    const cText = getToken('--on-surface');
+    const cGrid = getToken('--outline-variant');
+    const fontFamily = getToken('--font-body');
+
+    const ctx1 = document.getElementById('chart-liver-verdict');
+    if (ctx1) {
+      if (liverChartInstance) liverChartInstance.destroy();
+      liverChartInstance = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels: ['早期各級法院 (舊見解)', '評議中心 (109年起)', '桃園地院 (一審)', '高等法院 (二審定案)'],
+          datasets: [
+            {
+              label: '疾病險 / 突發傷病險 (獲賠)',
+              data: [0, 75, 75, 75],
+              backgroundColor: cPine,
+              borderRadius: 2
+            },
+            {
+              label: '意外傷害險 (一審給 / 二審剔除)',
+              data: [0, 130, 130, 0],
+              backgroundColor: cGold,
+              borderRadius: 2
+            },
+            {
+              label: '意外傷害險 (二審遭廢棄部分)',
+              data: [0, 0, 0, 130],
+              backgroundColor: cMuted,
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: cText, font: { family: fontFamily, size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ctx.dataset.label + ': 約 ' + ctx.parsed.y + ' 萬元';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              ticks: { color: cText, font: { family: fontFamily, size: 11 } },
+              grid: { display: false }
+            },
+            y: {
+              stacked: true,
+              title: { display: true, text: '理賠金額 (萬元)', color: cText },
+              ticks: { color: cText },
+              grid: { color: cGrid }
+            }
+          }
+        }
+      });
+    }
+
+    const ctx2 = document.getElementById('chart-case-scale');
+    if (ctx2) {
+      if (scaleChartInstance) scaleChartInstance.destroy();
+      scaleChartInstance = new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels: [
+            '§64 解約先扣款返還',
+            '手術材料費差額(低)',
+            '手術材料費差額(高)',
+            '高院捐肝健康險判賠',
+            '招攬疏失未保差額'
+          ],
+          datasets: [
+            {
+              label: '實務裁決／爭取金額 (萬元)',
+              data: [0.6, 1, 20, 75, 120],
+              backgroundColor: [cPetrol, cGold, cGold, cPine, cBrick],
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return '約 ' + ctx.parsed.x + ' 萬元';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              title: { display: true, text: '金額尺度 (萬元)', color: cText },
+              ticks: { color: cText },
+              grid: { color: cGrid }
+            },
+            y: {
+              ticks: { color: cText, font: { family: fontFamily, size: 11 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+  }
+
+  // --- Section 05: Simulator Tabs ---
+  function switchToolTab(tab) {
+    appState.activeTool = tab;
+    const tabs = ['56', 'liver', 'tax', 'syllogism'];
+    tabs.forEach(function(t) {
+      const btn = document.getElementById('tool-tab-' + t);
+      const panel = document.getElementById('tool-panel-' + t);
+      if (btn) btn.classList.toggle('active', t === tab);
+      if (panel) panel.style.display = (t === tab) ? '' : 'none';
+    });
+  }
+
+  // --- Tool 1: §56 Calculator ---
+  function sync56FromSlider(val) {
+    const numEl = document.getElementById('calc56-days');
+    if (numEl) numEl.value = val;
+    calc56();
+  }
+  function sync56FromNumber(val) {
+    const clamped = Math.max(1, Math.min(365, Number(val) || 1));
+    const sliderEl = document.getElementById('calc56-days-slider');
+    if (sliderEl) sliderEl.value = Math.min(120, clamped);
+    calc56();
+  }
+  function calc56() {
+    const typeEl = document.getElementById('calc56-type');
+    const respEl = document.getElementById('calc56-response');
+    const daysEl = document.getElementById('calc56-days');
+    if (!typeEl || !respEl || !daysEl) return;
+
+    const type = typeEl.value;
+    const resp = respEl.value;
+    const days = Number(daysEl.value) || 0;
+
+    const badge = document.getElementById('calc56-badge');
+    const title = document.getElementById('calc56-title');
+    const reason = document.getElementById('calc56-reason');
+    if (!badge || !title || !reason) return;
+
+    if (type === 'reinstatement') {
+      badge.className = 'badge badge-warning';
+      badge.textContent = `不適用 §56`;
+      title.textContent = `人壽保險停效復效適用 §116 特別規定`;
+      reason.textContent = `保險法第 56 條但書明文排除「人壽保險有特別規定者」。停效與復效在 §116 有完整規範，不得直接以逾 10 日未回覆主張自動復效；但若屬「真正保證續保」之一年期保單，停效後仍享有 2 年內申請復效之權利。`;
+      return;
+    }
+
+    if (resp === 'rejected_within_10') {
+      badge.className = 'badge badge-error';
+      badge.textContent = `未構成沉默承諾`;
+      title.textContent = `保險公司於 10 日內已明確拒絕，須檢視拒保理由是否合理`;
+      reason.textContent = `保險人既已於法定 10 日內表達拒絕，即不生 §56 視為承諾之效果。後續應轉向檢視體況改善證據，或依契約合理期待與誠信原則另行申訴。`;
+      return;
+    }
+
+    if (days > 10) {
+      badge.className = 'badge badge-positive';
+      badge.textContent = `依法視為承諾`;
+      title.textContent = `已逾 10 日法定期間（第 ${days} 日）——主張視為同意契約變更`;
+      reason.textContent = `屬一般契約變更，不適用 §116 特別規定；保險公司逾 10 日未為拒絕表示（無論係尚未決定或僅發保全照會補件），依保險法第 56 條即生「視為承諾」效力，可向評議中心請求確認取消批註。`;
+    } else {
+      badge.className = 'badge badge-info';
+      badge.textContent = `仍在 10 日審查期`;
+      title.textContent = `送件第 ${days} 日（尚未滿 10 日），靜待期滿即可檢視`;
+      reason.textContent = `目前仍處保險法第 56 條賦予保險人之 10 日審查期間。建議保留送件收據與通訊紀錄，若滿 10 日仍未收到書面拒絕，即可依法主張契約變更已生效。`;
+    }
+  }
+
+  // --- Tool 2: Liver Donation Simulator ---
+  function syncLiverFromSlider(val) {
+    const numEl = document.getElementById('liver-months');
+    if (numEl) numEl.value = val;
+    calcLiver();
+  }
+  function syncLiverFromNumber(val) {
+    const clamped = Math.max(1, Math.min(360, Number(val) || 1));
+    const sliderEl = document.getElementById('liver-months-slider');
+    if (sliderEl) sliderEl.value = Math.min(120, clamped);
+    calcLiver();
+  }
+  function calcLiver() {
+    const monthsEl = document.getElementById('liver-months');
+    const targetEl = document.getElementById('liver-target');
+    const healthEl = document.getElementById('liver-health-amt');
+    const accEl = document.getElementById('liver-acc-amt');
+    if (!monthsEl || !targetEl || !healthEl || !accEl) return;
+
+    const months = Number(monthsEl.value) || 0;
+    const target = targetEl.value;
+    const healthAmt = Math.max(0, Number(healthEl.value) || 0);
+    const accAmt = Math.max(0, Number(accEl.value) || 0);
+    const totalAmt = healthAmt + accAmt;
+
+    const badge = document.getElementById('liver-badge');
+    const title = document.getElementById('liver-title');
+    const reason = document.getElementById('liver-reason');
+    if (!badge || !title || !reason) return;
+
+    if (months <= 3) {
+      badge.className = 'badge badge-error';
+      badge.textContent = `高度逆選擇（拒賠）`;
+      title.textContent = `投保僅 ${months} 個月即捐肝——實務預計全部駁回（0 萬元）`;
+      reason.textContent = `活體捐肝術前通常須至少 3 個月評估觀察期（如 6 月投保、8 月捐肝案例）。投保與手術間隔過短，會被認定為投保前已知情而為逆選擇及濫用保險，評議中心直接不予理賠。`;
+      return;
+    }
+
+    if (target === 'public') {
+      badge.className = 'badge badge-warning';
+      badge.textContent = `學理肯定・實務待檢視`;
+      title.textContent = `公益捐贈他人：依評議第二例理論可得 ${healthAmt}–${totalAmt} 萬元，但受限醫療法規`;
+      reason.textContent = `第二例評議曾指出不應以「親屬利益或公益利益」作不同評斷；唯現行器官移植法規限制活體捐贈須具一定親等關係，實務較少見無親屬關係之捐贈。`;
+      return;
+    }
+
+    badge.className = 'badge badge-positive';
+    badge.textContent = `符合 §30 道德義務`;
+    title.textContent = `評議預計主張 ${totalAmt} 萬元 · 高院實務預計判賠 ${healthAmt} 萬元`;
+    reason.textContent = `已逾 ${months} 個月（超過 3 個月觀察期），無短期逆選擇疑慮。依評議中心擇一說累計 6 件皆賠；若保險公司不服訴請法院，高等法院最新見解將保留未排除活體移植之疾病／突發傷病險（${healthAmt} 萬元），剔除意外傷害險（${accAmt} 萬元）。`;
+  }
+
+  // --- Tool 3: Proposer Change & Tax Calculator ---
+  function syncTaxFromSlider(val) {
+    const numEl = document.getElementById('tax-bv');
+    if (numEl) numEl.value = val;
+    calcTax();
+  }
+  function syncTaxFromNumber(val) {
+    const clamped = Math.max(0, Math.min(10000, Number(val) || 0));
+    const sliderEl = document.getElementById('tax-bv-slider');
+    if (sliderEl) sliderEl.value = Math.min(1500, clamped);
+    calcTax();
+  }
+  function calcTax() {
+    const bvEl = document.getElementById('tax-bv');
+    const relEl = document.getElementById('tax-rel');
+    const consentEl = document.getElementById('tax-consent');
+    const twoYrEl = document.getElementById('tax-2yr');
+    if (!bvEl || !relEl || !consentEl || !twoYrEl) return;
+
+    const bv = Math.max(0, Number(bvEl.value) || 0);
+    const rel = relEl.value;
+    const consent = consentEl.value;
+    const twoYr = twoYrEl.value;
+
+    const badge = document.getElementById('tax-badge');
+    const title = document.getElementById('tax-title');
+    const reason = document.getElementById('tax-reason');
+    if (!badge || !title || !reason) return;
+
+    let qualMsg = '';
+    let qualStatus = 'positive';
+    if (consent === 'unsigned') {
+      qualStatus = 'error';
+      qualMsg = '【嚴重失效風險】未經被保險人親簽同意（§105），保單契約自始無效！';
+    } else if (rel === 'spouse_child') {
+      qualMsg = '【資格無虞】屬 §16 標準家屬與親屬，變更通常無礙。';
+    } else if (rel === 'sib_ben') {
+      qualStatus = 'positive';
+      qualMsg = '【評議有勝算】依姊妹評議案：新要保人原已為受益人，增加要保人身分不增加道德危險，難謂無保險利益。';
+    } else if (rel === 'sib_cohab') {
+      qualStatus = 'warning';
+      qualMsg = '【須備舉證】由保戶舉證「永久共同生活」事實（勿僅憑戶籍），符合 §16 家屬即可承保／變更。';
+    } else {
+      qualStatus = 'error';
+      qualMsg = '【退件高風險】分居且非受益人，極易遭保險公司以無保險利益拒絕；建議評估先由原要保人合法調整受益結構或依實際共同生活事實檢視。';
+    }
+
+    const overGift = Math.max(0, bv - 244);
+    let taxMsg = '';
+    if (overGift > 0) {
+      taxMsg = `移轉保價金 ${bv} 萬已超過免稅額 244 萬（應計入贈與淨額 ${overGift} 萬），須申報贈與稅。`;
+    } else {
+      taxMsg = `移轉保價金 ${bv} 萬未超過 244 萬贈與免稅額，當下免繳贈與稅。`;
+    }
+
+    if (twoYr === 'yes') {
+      taxMsg += ` 但因原要保人於 2 年內身故，該筆 ${bv} 萬必須拉回併入遺產總額申報（已繳贈與稅可扣抵），切勿漏報受罰。`;
+      if (qualStatus === 'positive') qualStatus = 'warning';
+    }
+
+    badge.className = 'badge badge-' + qualStatus;
+    badge.textContent = (consent === 'unsigned') ? '契約自始無效' : (twoYr === 'yes' ? '須申報擬制遺產' : (overGift > 0 ? '須報贈與稅' : '資格與稅務正常'));
+    title.textContent = (overGift > 0 ? `贈與淨額 ${overGift} 萬元` : `未逾 244 萬贈與免稅額`) + (twoYr === 'yes' ? ` ＋ 2 年內須報遺產` : ``);
+    reason.textContent = qualMsg + ' ' + taxMsg;
+  }
+
+  // --- Tool 4: Syllogism Checker & Draft Generator ---
+  const syllogismDrafts = {
+    '56': `【一、大前提（法條與條款依據）】\n依保險法第 56 條規定，變更保險契約，保險人在接到通知後十日內不為拒絕者，視為承諾；本件取消既往症批註並非人壽保險停效復效（非 §116 適用範圍），自應受十日期間拘束。另參民法第 148 條誠信原則，保險人亦不得無故拖延審核。\n\n【二、小前提（本案具體事實）】\n申請人於 ○ 年 ○ 月 ○ 日填具健康說明書正式送件申請取消批註，惟貴公司逾十日均未為拒絕表示，遲至 ○ 月 ○ 日始通知補件，經確認仍屬尚未決定狀態。\n\n【三、結論（具體訴求）】\n貴公司既已逾法定十日未為拒絕，依法應視為承諾取消批註，爰請求確認本保單前開批註事項已依法取消。`,
+    'liver': `【一、大前提（法條與權威見解）】\n依保險法第 30 條規定，履行道德上之義務所致之損害，保險人應負責任。按金融消費評議中心歷來實務及高等法院最新判決見解，第 30 條係第 29 條之特別例外規定，倘係出於良善動機救治至親、無濫用保險之虞，不因屬確定行為而免責，且保單疾病險／突發傷病險條款亦未明文排除活體器官移植。\n\n【二、小前提（本案具體事實）】\n被保險人投保已滿 ○ 年（遠逾三個月觀察期，毫無逆選擇情事），係為挽救至親危急生命始進行活體捐肝手術，醫療費用與住院天數均具診斷證明與收據為憑。\n\n【三、結論（具體訴求）】\n請求貴公司依保險法第 30 條及健康險條款約定，給付住院與手術保險金共計新台幣 ○ 元。`,
+    'material': `【一、大前提（合理期待原則與疑義有利解釋）】\n依保險法第 54 條第 2 項疑義有利被保險人原則，及評議中心實務採行之合理期待原則，保險公司內部精算費率時如何拆分手術費與材料費，非一般保戶於訂約時所得知悉；與手術直接相關之特殊材料費，保戶合理期待應包含於手術保障範疇內。\n\n【二、小前提（本案具體事實）】\n本案住院雜費額度已滿，尚餘手術材料費計 ○ 元，而保單手術費用限額仍餘 ○ 元未動用，該項材料係完成本次手術所必要。\n\n【三、結論（具體訴求）】\n請求將前開手術相關材料費移入手術費用限額內核付，補給付差額新台幣 ○ 元。`,
+    'sisters': `【一、大前提（保險利益與道德危險控制）】\n按保險法第 16 條旨在防免道德危險，而人身保險道德危險之核心控制點乃第 105 條被保險人書面親簽及受益人身分（評議中心個案見解參照）。\n\n【二、小前提（本案具體事實）】\n本保單原由被保險人自保，實際保費長期由妹妹負擔，且貴公司先前早已同意變更妹妹為身故受益人；今被保險人亦親簽同意將要保人變更為妹妹，並未增加任何被保險人道德危險。\n\n【三、結論（具體訴求）】\n難謂妹妹對姊姊毫無保險利益，爰請求准予辦理本保單要保人變更登記。`
+  };
+
+  function updateSyllogism() {
+    let checked = 0;
+    for (let i = 1; i <= 5; i++) {
+      const el = document.getElementById('chk-' + i);
+      const isChecked = el ? el.checked : false;
+      appState.checklist['c' + i] = isChecked;
+      if (isChecked) checked++;
+    }
+    const sel = document.getElementById('syl-case-type');
+    if (sel) appState.sylType = sel.value;
+
+    const pct = checked * 20;
+    const badge = document.getElementById('syl-score-badge');
+    const draft = document.getElementById('syl-draft');
+    if (badge) {
+      badge.textContent = pct + '% 完備';
+      badge.className = 'badge ' + (pct >= 80 ? 'badge-positive' : (pct >= 60 ? 'badge-warning' : 'badge-error'));
+    }
+    if (draft) {
+      draft.textContent = syllogismDrafts[appState.sylType] || syllogismDrafts['56'];
+    }
+    persistState();
+  }
+
+  function copySyllogismDraft() {
+    const draft = document.getElementById('syl-draft');
+    const msg = document.getElementById('syl-copy-msg');
+    if (!draft) return;
+    const text = draft.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        if (msg) {
+          msg.className = 'inline-msg';
+          msg.textContent = '已複製三段論法主張草稿（請記得改以保戶本人名義寄出）。';
+        }
+      }).catch(function() {
+        if (msg) {
+          msg.className = 'inline-msg';
+          msg.textContent = '已選取草稿內容，請按 Ctrl+C / Cmd+C 複製。';
+        }
+      });
+    } else if (msg) {
+      msg.className = 'inline-msg';
+      msg.textContent = '請手動選取上方文字方塊複製使用。';
+    }
+  }
+
+  // --- Tracker Save / Render / Export / Clear ---
+  function saveCurrentScenario(mode) {
+    let record = null;
+    if (mode === '56') {
+      const typeEl = document.getElementById('calc56-type');
+      const daysEl = document.getElementById('calc56-days');
+      const titleEl = document.getElementById('calc56-title');
+      record = {
+        id: Date.now(),
+        module: `§56 取消批註`,
+        params: (typeEl ? typeEl.options[typeEl.selectedIndex].text.slice(0, 12) : '') + ` / ` + (daysEl ? daysEl.value : '0') + ` 日`,
+        law: `保險法 §56 / §116`,
+        verdict: titleEl ? titleEl.textContent : ''
+      };
+    } else if (mode === 'liver') {
+      const mEl = document.getElementById('liver-months');
+      const hEl = document.getElementById('liver-health-amt');
+      const aEl = document.getElementById('liver-acc-amt');
+      const titleEl = document.getElementById('liver-title');
+      record = {
+        id: Date.now(),
+        module: `活體捐肝模擬`,
+        params: `投保 ${mEl ? mEl.value : 0} 月 · 醫${hEl ? hEl.value : 0}萬 / 意${aEl ? aEl.value : 0}萬`,
+        law: `保險法 §29 / §30`,
+        verdict: titleEl ? titleEl.textContent : ''
+      };
+    } else if (mode === 'tax') {
+      const bvEl = document.getElementById('tax-bv');
+      const twoEl = document.getElementById('tax-2yr');
+      const titleEl = document.getElementById('tax-title');
+      record = {
+        id: Date.now(),
+        module: `要保人變更`,
+        params: `保價 ${bvEl ? bvEl.value : 0} 萬 · 2年身故:${twoEl && twoEl.value === 'yes' ? '是' : '否'}`,
+        law: `§16 / §105 / 遺贈稅`,
+        verdict: titleEl ? titleEl.textContent : ''
+      };
+    } else if (mode === 'syllogism') {
+      const badgeEl = document.getElementById('syl-score-badge');
+      const selEl = document.getElementById('syl-case-type');
+      record = {
+        id: Date.now(),
+        module: `三段論法檢核`,
+        params: selEl ? selEl.options[selEl.selectedIndex].text : '',
+        law: `三段論法架構`,
+        verdict: `完備度 ` + (badgeEl ? badgeEl.textContent : '')
+      };
+    }
+
+    if (record) {
+      appState.savedScenarios.unshift(record);
+      if (appState.savedScenarios.length > 20) appState.savedScenarios.pop();
+      renderTracker();
+      persistState();
+    }
+  }
+
+  function deleteScenario(id) {
+    appState.savedScenarios = appState.savedScenarios.filter(function(item) {
+      return item.id !== id;
+    });
+    renderTracker();
+    persistState();
+  }
+
+  function clearTracker(btn) {
+    if (!appState.savedScenarios.length) return;
+    if (btn.dataset.armed !== 'true') {
+      btn.dataset.armed = 'true';
+      btn.textContent = '再次點擊確認清空';
+      return;
+    }
+    btn.dataset.armed = 'false';
+    btn.textContent = '清空紀錄';
+    appState.savedScenarios = [];
+    renderTracker();
+    persistState();
+  }
+
+  function renderTracker() {
+    const emptyEl = document.getElementById('tracker-empty');
+    const wrapEl = document.getElementById('tracker-table-wrap');
+    const tbody = document.getElementById('tracker-tbody');
+    if (!emptyEl || !wrapEl || !tbody) return;
+
+    if (!appState.savedScenarios.length) {
+      emptyEl.style.display = '';
+      wrapEl.style.display = 'none';
+      tbody.innerHTML = '';
+      return;
+    }
+
+    emptyEl.style.display = 'none';
+    wrapEl.style.display = '';
+    tbody.innerHTML = '';
+
+    appState.savedScenarios.forEach(function(item) {
+      const tr = document.createElement('tr');
+
+      const td1 = document.createElement('td');
+      const strong1 = document.createElement('strong');
+      strong1.textContent = item.module;
+      td1.appendChild(strong1);
+
+      const td2 = document.createElement('td');
+      td2.textContent = item.params;
+
+      const td3 = document.createElement('td');
+      td3.className = 'num-col';
+      td3.textContent = item.law;
+
+      const td4 = document.createElement('td');
+      td4.textContent = item.verdict;
+
+      const td5 = document.createElement('td');
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn';
+      delBtn.textContent = '刪除';
+      delBtn.onclick = function() { deleteScenario(item.id); };
+      td5.appendChild(delBtn);
+
+      tr.appendChild(td1);
+      tr.appendChild(td2);
+      tr.appendChild(td3);
+      tr.appendChild(td4);
+      tr.appendChild(td5);
+      tbody.appendChild(tr);
+    });
+  }
+
+  function exportTrackerCSV() {
+    if (!appState.savedScenarios.length) return;
+    let csv = '\uFEFF模組類型,測試參數,核心法條,判定結論\n';
+    appState.savedScenarios.forEach(function(r) {
+      const row = [r.module, r.params, r.law, r.verdict].map(function(cell) {
+        return '"' + String(cell).replace(/"/g, '""') + '"';
+      }).join(',');
+      csv += row + '\n';
+    });
+
+    if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+      window.notebookAppApi.triggerFileDownload({
+        content: csv,
+        contentType: 'text/csv',
+        encoding: 'UTF-8',
+        filename: 'insurance_ombudsman_scenarios.csv'
+      });
+    }
+  }
+
+  // --- Persistence via notebookAppApi ---
+  async function persistState() {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      try {
+        await window.notebookAppApi.setAppState(appState);
+      } catch (e) {
+        // Ignore transient save errors
+      }
+    }
+  }
+
+  function restoreChecklistUI() {
+    for (let i = 1; i <= 5; i++) {
+      const el = document.getElementById('chk-' + i);
+      if (el && typeof appState.checklist['c' + i] === 'boolean') {
+        el.checked = appState.checklist['c' + i];
+      }
+    }
+    const sel = document.getElementById('syl-case-type');
+    if (sel && appState.sylType) sel.value = appState.sylType;
+  }
+
+  // --- Scroll Reveal ---
+  function initScrollReveal() {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) return;
+    els.forEach(function(el) { el.classList.add('will-reveal'); });
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          entry.target.classList.remove('will-reveal');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    els.forEach(function(el) { observer.observe(el); });
+  }
+
+  // --- Keyboard support for SVG interactive nodes ---
+  function handleSvgKey(e, fn, arg) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fn(arg);
+    }
+  }
+
+  // --- App Init ---
+  async function initApp() {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === 'object') {
+          if (Array.isArray(saved.savedScenarios)) appState.savedScenarios = saved.savedScenarios;
+          if (saved.checklist) appState.checklist = saved.checklist;
+          if (saved.sylType) appState.sylType = saved.sylType;
+          if (typeof saved.t56Step === 'number') appState.t56Step = saved.t56Step;
+          if (typeof saved.relScenario === 'number') appState.relScenario = saved.relScenario;
+          if (typeof saved.intentCase === 'number') appState.intentCase = saved.intentCase;
+          if (saved.activeTool) appState.activeTool = saved.activeTool;
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+    }
+
+    selectT56Step(appState.t56Step);
+    selectRelScenario(appState.relScenario);
+    selectIntentCase(appState.intentCase);
+    switchToolTab(appState.activeTool);
+    restoreChecklistUI();
+    calc56();
+    calcLiver();
+    calcTax();
+    updateSyllogism();
+    renderTracker();
+    initCharts();
+    initScrollReveal();
+
+    if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+      lucide.createIcons();
+    }
+
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+      window.notebookAppApi.notifyAppReady();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
