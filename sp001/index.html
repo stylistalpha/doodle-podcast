@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>保險爭議的裁判邏輯：評議與判決實務視覺指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter style tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Derived state & highlight washes (token-only, zero inline hex in body) */
+      --secondary-wash: color-mix(in srgb, var(--secondary) 12%, var(--surface-container-low));
+      --error-wash: color-mix(in srgb, var(--error) 10%, var(--surface-container-low));
+      --tertiary-wash: color-mix(in srgb, var(--tertiary) 12%, var(--surface-container-low));
+      --brass-on-navy: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --lede-on-navy: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --rule-on-navy: color-mix(in srgb, var(--outline) 50%, var(--primary));
+      --primary-hover: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts (Traditional Chinese listed first per design_foundation.md) */
+      --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+
+      /* Shape: squared 2px Charter discipline */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 2. Shared foundation tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout containers */
+    .container-wide {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* 1. Charter Navy Title Band */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--brass-rule-thick);
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--brass-on-navy);
+      margin: 0 0 var(--space-sm) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 24ch;
+    }
+    .title-band .lede {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--lede-on-navy);
+      max-width: 64ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .title-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md) var(--space-xl);
+      border-top: 1px solid var(--rule-on-navy);
+      padding-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--brass-on-navy);
+    }
+    .title-meta-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Section Navigation Bar (in-flow, non-sticky) */
+    .contents-strip {
+      background-color: var(--surface-container);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+    }
+    .contents-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .contents-list a {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .contents-list a:hover,
+    .contents-list a.active-link {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Key Statement Figures Row */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.45rem, 1.2rem + 1vw, 1.95rem);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .figure-delta {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .figure-delta.positive {
+      color: var(--secondary);
+    }
+
+    /* Section Headers (Charter Treatment #5) */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .section-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+      display: block;
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .section-standfirst {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Asymmetric Editorial Grid: Wide Main + Narrow Margin Note/Panel */
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .asymmetric-split-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    .prose-col h3, .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Ruled Note / Callout */
+    .note-leaf {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .note-cream {
+      background-color: var(--surface-container);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .note-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons & Interactive Controls (2px squared Charter style) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .btn-secondary.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:disabled, .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Squared Stamp Tags (NO pills!) */
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      background-color: transparent;
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+    .stamp-tag.tag-win {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background-color: var(--secondary-wash);
+    }
+    .stamp-tag.tag-loss {
+      border-color: var(--error);
+      color: var(--error);
+      background-color: var(--error-wash);
+    }
+    .stamp-tag.tag-split {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background-color: var(--tertiary-wash);
+    }
+
+    /* Interactive SVG Frame */
+    .svg-stage {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      border-right: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .svg-canvas-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .svg-interactive-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .svg-interactive-node:hover {
+      opacity: 0.9;
+    }
+
+    /* Detail Drawer / Output Card beside SVG */
+    .detail-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-card {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-top: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .step-card:hover {
+      background-color: var(--primary-container);
+    }
+    .step-card.is-active {
+      background-color: var(--primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .step-card-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .step-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .step-card-body {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Charter Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    table.charter-table thead th {
+      background-color: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+    table.charter-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    table.charter-table tbody tr:hover {
+      background-color: var(--primary-container);
+    }
+    .num-cell {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+      font-family: var(--font-label);
+      white-space: nowrap;
+    }
+
+    /* Chart containers (explicit min-height per defensive_js.md) */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .chart-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chart-canvas-box {
+      position: relative;
+      min-height: 290px;
+      height: 290px;
+      width: 100%;
+    }
+
+    /* Calculator & Form Inputs */
+    .calc-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .calc-inputs-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .field-hint {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .charter-input, .charter-select {
+      width: 100%;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .charter-select {
+      padding-right: var(--space-xl);
+    }
+    .charter-input:focus, .charter-select:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+    .dual-range-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"].charter-range {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Interactive Checklist Tracker */
+    .tracker-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .tracker-item {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-left-color var(--dur-micro) var(--ease-out);
+    }
+    .tracker-item.is-checked {
+      background-color: var(--secondary-wash);
+      border-left-color: var(--secondary);
+    }
+    .tracker-checkbox {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .tracker-label {
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      flex: 1;
+    }
+    .tracker-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .tracker-desc {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Adaptive Card Grid + Container Query */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper { container-type: inline-size; }
+    .case-inner {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    @container (min-width: 440px) {
+      .case-inner-split {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @container (max-width: 439px) {
+      .case-inner-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Status Alert Banners */
+    .verdict-banner {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--primary);
+      background-color: var(--primary-container);
+    }
+    .verdict-banner.is-safe {
+      border-left-color: var(--secondary);
+      background-color: var(--secondary-wash);
+    }
+    .verdict-banner.is-danger {
+      border-left-color: var(--error);
+      background-color: var(--error-wash);
+    }
+    .verdict-banner.is-warn {
+      border-left-color: var(--tertiary);
+      background-color: var(--tertiary-wash);
+    }
+
+    /* Collapsible details (progressive disclosure) */
+    details.charter-details {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.charter-details summary {
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      color: var(--primary);
+    }
+    details.charter-details[open] summary {
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .charter-footer {
+      border-top: var(--brass-rule);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Mobile Responsive Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .asymmetric-split,
+      .asymmetric-split-reverse,
+      .calc-shell {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      .title-band {
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
+      .container-wide {
+        padding: 0 var(--space-md);
+      }
+      .chart-canvas-box {
+        min-height: 250px;
+        height: 250px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Charter Cover Band -->
+  <header class="title-band">
+    <div class="container-wide">
+      <p class="title-kicker">
+        <i data-lucide="scale" aria-hidden="true" style="width:16px;height:16px;"></i>
+        <span>實務裁判與金融評議專題指引 · 2026年實務解析版</span>
+      </p>
+      <h1>保險爭議的裁判邏輯：評議與判決實務視覺指南</h1>
+      <p class="lede">
+        保險公司拒賠，從來不是最終定論。真正決定理賠成敗的，往往不是背誦法條，而是「事實舉證」、「規範位階挑戰」、「評議與訴訟的制度槓桿」，以及最容易被忽略的「兩年請求權時效與六個月起訴中斷陷阱」。
+      </p>
+      <div class="title-meta-row">
+        <span class="title-meta-item">來源實務課程：9月1日 評議與判決（一）至（三）講授精華</span>
+        <span class="title-meta-item">涵蓋法規：保險法 §54, §64, §65, §105, §116、民法 §92, §130、金保法</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- In-flow Chapter Contents -->
+  <nav class="contents-strip" aria-label="章節導覽">
+    <div class="container-wide">
+      <ul class="contents-list">
+        <li><a href="#sec-facts" class="active-link">01 事實認定與法律三段論</a></li>
+        <li><a href="#sec-hierarchy">02 規範位階與條文攻防</a></li>
+        <li><a href="#sec-dashboard">03 評議與判決資訊主頁</a></li>
+        <li><a href="#sec-calculator">04 時效陷阱計算與追蹤器</a></li>
+        <li><a href="#sec-playbook">05 和解談判與實務守則</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- Key Statement Figures -->
+    <section aria-label="核心實務指標總覽">
+      <div class="figures-grid">
+        <div class="figure-card">
+          <p class="figure-label">請求權時效與中斷防線（保險法 §65 / 民法 §130）</p>
+          <p class="figure-value">2 年 + 6 個月</p>
+          <p class="figure-delta">理賠請求後 6 個月內未起訴，視為不中斷</p>
+        </div>
+        <div class="figure-card">
+          <p class="figure-label">金融業者評議審查費結構</p>
+          <p class="figure-value">NT$ 1 萬 vs. 6 萬</p>
+          <p class="figure-delta positive">消費者免費；公司敗訴約付 6 萬且遭記點</p>
+        </div>
+        <div class="figure-card">
+          <p class="figure-label">停效復效照會期限（保險法 §116）</p>
+          <p class="figure-value">5 日內</p>
+          <p class="figure-delta positive">逾期未要求可保證明，視為同意復效</p>
+        </div>
+        <div class="figure-card">
+          <p class="figure-label">違反告知解除權除斥期（保險法 §64）</p>
+          <p class="figure-value">1 個月 / 2 年</p>
+          <p class="figure-delta">公司知悉 1 月內須解約；訂約逾 2 年原則不得解</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 01: 事實認定與法律三段論
+         ============================================================ -->
+    <section id="sec-facts" class="chapter-section reveal-section">
+      <div class="section-head">
+        <span class="section-index">01 · FACT-FINDING &amp; LEGAL SYLLOGISM</span>
+        <h2>決定裁判勝負的第一關：事實往往比法條更難看清</h2>
+        <p class="section-standfirst">
+          法律人常說「舉證之所在，敗訴之所在」。從爺爺臨終前贈與孫女的房子，到清潔隊員的 32 元電鍋案，只要一個隱藏事實浮現，整個裁判結果便會徹底翻轉。
+        </p>
+      </div>
+
+      <div class="asymmetric-split">
+        <div class="svg-stage">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
+            <h3 class="panel-title" style="margin:0;">互動圖解：法律三段論與「事實漏斗」檢驗器</h3>
+            <span class="stamp-tag" id="case-badge-tag">典型爭議</span>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="選擇實務案例">
+            <button type="button" class="btn-secondary is-active" onclick="selectSyllogismCase(0, this)">爺爺臨終贈與孫女案</button>
+            <button type="button" class="btn-secondary" onclick="selectSyllogismCase(1, this)">32元電鍋幽靈抗辯案</button>
+            <button type="button" class="btn-secondary" onclick="selectSyllogismCase(2, this)">超商拿鐵未結帳案</button>
+            <button type="button" class="btn-secondary" onclick="selectSyllogismCase(3, this)">糖尿病踢傷釘子死亡案</button>
+          </div>
+
+          <!-- Interactive SVG Schematic: Legal Syllogism Flow -->
+          <div class="svg-canvas-wrap">
+            <svg viewBox="0 0 760 220" width="100%" style="min-width:560px;height:auto;display:block;" role="img" aria-label="法律三段論推演圖">
+              <defs>
+                <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="var(--outline)" />
+                </marker>
+              </defs>
+
+              <!-- Step 1: Minor Premise (Facts) -->
+              <g class="svg-interactive-node" onclick="highlightSyllogismStage(1)" tabindex="0" role="button" aria-label="檢視小前提事實層">
+                <rect id="svg-box-1" x="12" y="20" width="215" height="175" rx="2" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+                <rect x="12" y="20" width="215" height="32" fill="var(--primary)" />
+                <text x="24" y="41" fill="var(--on-primary)" font-size="13" font-family="var(--font-label)" font-weight="600">01 小前提｜事實與舉證</text>
+                <text id="svg-fact-line1" x="24" y="78" fill="var(--on-surface)" font-size="13" font-weight="600">10/29 贈與合意</text>
+                <text id="svg-fact-line2" x="24" y="102" fill="var(--on-surface-variant)" font-size="12">11/08 爺爺死亡</text>
+                <text id="svg-fact-line3" x="24" y="124" fill="var(--on-surface-variant)" font-size="12">11/10 才申報贈與稅</text>
+                <line x1="24" y1="145" x2="215" y2="145" stroke="var(--outline-variant)" stroke-width="1" />
+                <text id="svg-fact-trap" x="24" y="168" fill="var(--error)" font-size="12" font-weight="600">爭點：當下意識是否清醒？</text>
+              </g>
+
+              <line x1="232" y1="108" x2="262" y2="108" stroke="var(--outline)" stroke-width="2" marker-end="url(#arrowHead)" />
+
+              <!-- Step 2: Major Premise (Law) -->
+              <g class="svg-interactive-node" onclick="highlightSyllogismStage(2)" tabindex="0" role="button" aria-label="檢視大前提法條與見解層">
+                <rect id="svg-box-2" x="268" y="20" width="215" height="175" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+                <rect x="268" y="20" width="215" height="32" fill="var(--surface-container-high)" />
+                <text x="280" y="41" fill="var(--on-surface)" font-size="13" font-family="var(--font-label)" font-weight="600">02 大前提｜規範與見解</text>
+                <text id="svg-law-line1" x="280" y="78" fill="var(--on-surface)" font-size="13" font-weight="600">贈與為諾成契約</text>
+                <text id="svg-law-line2" x="280" y="102" fill="var(--on-surface-variant)" font-size="12">意思表示合致即成立</text>
+                <text id="svg-law-line3" x="280" y="124" fill="var(--on-surface-variant)" font-size="12">稅捐申報不影響契約效力</text>
+                <line x1="280" y1="145" x2="471" y2="145" stroke="var(--outline-variant)" stroke-width="1" />
+                <text id="svg-law-trap" x="280" y="168" fill="var(--tertiary)" font-size="12" font-weight="600">關鍵：行為能力與舉證責任</text>
+              </g>
+
+              <line x1="488" y1="108" x2="518" y2="108" stroke="var(--outline)" stroke-width="2" marker-end="url(#arrowHead)" />
+
+              <!-- Step 3: Conclusion -->
+              <g class="svg-interactive-node" onclick="highlightSyllogismStage(3)" tabindex="0" role="button" aria-label="檢視結論與實務對照">
+                <rect id="svg-box-3" x="524" y="20" width="224" height="175" rx="2" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+                <rect x="524" y="20" width="224" height="32" fill="var(--secondary)" />
+                <text x="536" y="41" fill="var(--on-primary)" font-size="13" font-family="var(--font-label)" font-weight="600">03 結論｜實務影響</text>
+                <text id="svg-res-line1" x="536" y="78" fill="var(--on-surface)" font-size="13" font-weight="600">已成立贈與，非遺產</text>
+                <text id="svg-res-line2" x="536" y="102" fill="var(--on-surface-variant)" font-size="12">繼承人欲翻盤須舉證無效</text>
+                <text id="svg-res-line3" x="536" y="124" fill="var(--on-surface-variant)" font-size="12">連結保險：臨終錄影/遺囑</text>
+                <line x1="536" y1="145" x2="736" y2="145" stroke="var(--outline-variant)" stroke-width="1" />
+                <text id="svg-res-trap" x="536" y="168" fill="var(--secondary)" font-size="12" font-weight="600">點擊各區塊檢視詳細解析</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="note-cream" id="syllogism-detail-panel">
+            <p class="note-label"><i data-lucide="search" aria-hidden="true" style="width:15px;height:15px;"></i> <span id="syllogism-detail-title">爺爺臨終贈與孫女案 — 完整推演解析</span></p>
+            <p id="syllogism-detail-body" style="margin:0;font-size:0.95rem;">
+              繼承人主張 11 月 8 日死亡時尚未申報贈與稅，應算入遺產；但法律上只要雙方在 10 月 29 日有「贈與與受贈的意思表示合致」，贈與即告成立，與何時申報稅賦無關。真正決定生死的爭點是：其他繼承人能否舉證爺爺當時「意識不清」。這與保險實務中「臨終前一天錄影變更受益人」或「下午立遺囑變更受益人、晚上過世」的爭議完全同源。
+            </p>
+          </div>
+        </div>
+
+        <aside class="prose-col">
+          <div class="note-leaf">
+            <p class="note-label"><i data-lucide="alert-triangle" aria-hidden="true" style="width:15px;height:15px;"></i> 第一線業務與法務的共同盲點</p>
+            <h3>為什麼不能用 AI 直接幫客戶判賠？</h3>
+            <p>
+              生成式 AI 擅長從網路抓取大量法條，拼湊出看似「一本正經」且極具說服力的文章，但往往混用舊判決、忽略不同學說見解，甚至未釐清當事人的真實事實（例如：究竟是 LINE 截圖斷章取義，還是另有前科或舊疾）。
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>實務提醒：</strong>當客戶來詢問理賠時，只給一張診斷證明書是不夠的——「沒看過條款、沒釐清完整事實前，切勿輕率斷言不賠」。客戶陳述的話要在心裡打上問號，因為他們「忘記告訴你的事情，通常才是最致命的事」。
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 02: 法律位階與條文攻防
+         ============================================================ -->
+    <section id="sec-hierarchy" class="chapter-section reveal-section">
+      <div class="section-head">
+        <span class="section-index">02 · LEGAL HIERARCHY &amp; INTERPRETATION</span>
+        <h2>下位規範不得牴觸上位規範：挑戰條款與施行細則的武器</h2>
+        <p class="section-standfirst">
+          「保單條款寫了，就一定有效嗎？」從憲法、法律、法規命令到保險契約，當低位階文字違反高位階立法目的時，就是保戶與顧問反敗為勝的突破口。
+        </p>
+      </div>
+
+      <div class="asymmetric-split-reverse">
+        <!-- Left: Interactive Pyramid SVG -->
+        <div class="svg-stage">
+          <h3 class="panel-title" style="margin:0;">台灣保險規範位階金字塔（點擊層級查看實戰案例）</h3>
+          <div class="svg-canvas-wrap">
+            <svg viewBox="0 0 420 330" width="100%" style="max-width:420px;height:auto;display:block;" role="img" aria-label="法律位階金字塔">
+              <!-- Tier 1: Law -->
+              <g class="svg-interactive-node" onclick="selectHierarchyTier(0)" tabindex="0" role="button" aria-label="第一層：法律（保險法與民法）">
+                <polygon id="pyr-0" points="210,16 140,86 280,86" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+                <text x="210" y="64" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="600">憲法與法律</text>
+                <text x="210" y="80" text-anchor="middle" fill="var(--brass-on-navy)" font-size="10" font-family="var(--font-label)">保險法 §54/§64/§105</text>
+              </g>
+
+              <!-- Tier 2: Regulations -->
+              <g class="svg-interactive-node" onclick="selectHierarchyTier(1)" tabindex="0" role="button" aria-label="第二層：法規命令與施行細則">
+                <polygon id="pyr-1" points="134,94 286,94 328,164 92,164" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="210" y="126" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="600">法規命令・施行細則</text>
+                <text x="210" y="146" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">保險法施行細則（授權命令）</text>
+              </g>
+
+              <!-- Tier 3: Admin Rules -->
+              <g class="svg-interactive-node" onclick="selectHierarchyTier(2)" tabindex="0" role="button" aria-label="第三層：行政規則與示範內容">
+                <polygon id="pyr-2" points="86,172 334,172 374,242 46,242" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="210" y="204" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="600">行政規則・示範內容</text>
+                <text x="210" y="224" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">人身保險要保書示範內容及注意事項 §11</text>
+              </g>
+
+              <!-- Tier 4: Private Contract -->
+              <g class="svg-interactive-node" onclick="selectHierarchyTier(3)" tabindex="0" role="button" aria-label="第四層：保險條款與要保書聲明事項">
+                <polygon id="pyr-3" points="40,250 380,250 408,314 12,314" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="210" y="279" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="600">私法契約・條款與聲明事項</text>
+                <text x="210" y="299" text-anchor="middle" fill="var(--error)" font-size="11" font-weight="600">抵觸上位規範者 → 主張無效</text>
+              </g>
+            </svg>
+          </div>
+          <p style="margin:0;font-size:0.85rem;color:var(--on-surface-variant);">
+            提示：點擊上方金字塔各層級，右側將切換對應的法理挑戰案例與攻防邏輯。
+          </p>
+        </div>
+
+        <!-- Right: Tier Detail & Interpretation Switcher -->
+        <div style="display:grid;gap:var(--space-lg);">
+          <div class="figure-card" id="hierarchy-detail-card">
+            <p class="figure-label" id="hierarchy-tier-kicker">層級 01 · 同位階競合與母法強制力</p>
+            <h3 class="panel-title" id="hierarchy-tier-title">保險法 §64 兩年除斥期 vs. 民法 §92 詐欺撤銷（10年）</h3>
+            <p id="hierarchy-tier-body" style="margin:0 0 var(--space-sm) 0;">
+              當保戶隱匿心臟病、高血壓、糖尿病與精神疾病等未告知，撐過 2 年後第 8 年才罹癌或被調出病歷，保險公司不能依 §64 解約，能否改用民法 §92「受詐欺而為意思表示」在 10 年內撤銷？
+            </p>
+            <div class="note-cream" style="margin-top:var(--space-sm);">
+              <p style="margin:0;font-size:0.9rem;" id="hierarchy-tier-verdict">
+                <strong>實務與學說分歧：</strong>實務（法院與評議中心）多採「特別法優於普通法」否定說，過了 2 年即不得再行民法撤銷；但政大葉啟洲教授提出挑戰——若保戶「找槍手代為體檢」或「拿偽造健檢報告」等達詐欺程度之積極詐術，應分別適用民法撤銷，不能讓惡意詐欺躲在兩年保護傘下。
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 Interpretation Lenses -->
+          <div class="svg-stage">
+            <h3 class="panel-title" style="margin:0;">條文會轉彎：法學四種解釋方法對照</h3>
+            <div class="btn-row" role="group" aria-label="法學解釋方法切換">
+              <button type="button" class="btn-secondary is-active" onclick="selectInterpLens(0, this)">文義解釋</button>
+              <button type="button" class="btn-secondary" onclick="selectInterpLens(1, this)">體系與舉輕以明重</button>
+              <button type="button" class="btn-secondary" onclick="selectInterpLens(2, this)">歷史解釋</button>
+              <button type="button" class="btn-secondary" onclick="selectInterpLens(3, this)">目的解釋</button>
+            </div>
+            <div id="interp-output" style="padding-top:var(--space-xs);">
+              <p style="margin:0 0 var(--space-xs) 0;font-weight:600;color:var(--primary);" id="interp-title">文義解釋：從字面文句檢驗「外來、突發、非因疾病」</p>
+              <p style="margin:0;font-size:0.93rem;color:var(--on-surface-variant);" id="interp-desc">
+                例如保險法第 131 條意外傷害之定義。過去曾有「恙蟲咬傷」被認定屬意外傷害；近期亦有保戶前往非洲出差遭蚊蟲叮咬後感染瘧疾之爭議——蚊子口器叮咬瞬間算不算「外來突發事件」？單看字面常不足以定案，須進一步結合其他解釋方法。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case Highlight Strip: 4 Landmark Hierarchy & Statute Battles -->
+      <div class="detail-grid-3" style="margin-top:var(--space-sm);">
+        <div class="note-leaf">
+          <span class="stamp-tag">實支實付正本突襲案</span>
+          <h4 style="margin:var(--space-sm) 0 var(--space-xs);font-family:var(--font-headline);font-weight:700;">條款沒寫正本，藏在要保書聲明事項？</h4>
+          <p style="margin:0;font-size:0.9rem;color:var(--on-surface-variant);">
+            保戶投保甲公司時無其他實支實付，年底加保乙公司；申請理賠時甲公司稱要「正本」，條款僅寫「收據及明細」未寫正本，卻藏在「要保書聲明事項」。依主管機關《人身保險要保書示範內容及注意事項》第 11 點，聲明事項僅限授權調閱、匯率風險告知等，其他事項「不宜規定」，據此主張該正本限制無效！
+          </p>
+        </div>
+        <div class="note-leaf">
+          <span class="stamp-tag">保險法 §105 登出權</span>
+          <h4 style="margin:var(--space-sm) 0 var(--space-xs);font-family:var(--font-headline);font-weight:700;">民國 80 年投保，能否撤銷書面同意？</h4>
+          <p style="margin:0;font-size:0.9rem;color:var(--on-surface-variant);">
+            夫妻離異後，「前夫或前妻」往往最可怕。保險法 §105 第 3 項（90 年 7 月新增）賦予被保險人隨時撤銷書面同意、自保單「登出」以防道德危險之權。雖然施行細則規定應依「訂約時之法律」，但法院認定該細則限制早年保戶權益、牴觸母法而無效——無論哪個年代簽的保單，皆可撤銷登出。
+          </p>
+        </div>
+        <div class="note-leaf">
+          <span class="stamp-tag">要保人變更與家屬定義</span>
+          <h4 style="margin:var(--space-sm) 0 var(--space-xs);font-family:var(--font-headline);font-weight:700;">住進安養院未同住，就算沒保險利益？</h4>
+          <p style="margin:0;font-size:0.9rem;color:var(--on-surface-variant);">
+            母親將高保價保單要保人變更給兒子後解約拿錢，其他手足跳出來讓母親提告主張「住安養院未同住、非家屬故無保險利益（§16）」。法院指「家屬」依民法是以「永久共同生活為目的」，就如同服刑一年並非想定居監獄一樣，住安養院不代表喪失家屬身分，變更與解約皆有效。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 03: 資訊主頁 — 評議與判決模式探索
+         ============================================================ -->
+    <section id="sec-dashboard" class="chapter-section reveal-section">
+      <div class="section-head">
+        <span class="section-index">03 · OMBUDSMAN vs. COURT EXPLORER</span>
+        <h2>資訊主頁：評議中心與法院訴訟的費用槓桿與勝負趨勢</h2>
+        <p class="section-standfirst">
+          金融消費評議中心（FOI）免費、專業且迅速，但並非所有案子都該留在評議；從「業者審查費壓力」到「DRP 醫療必要性、臨終前失能」的司法大逆轉，看懂兩套體系的真實遊戲規則。
+        </p>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="charts-grid">
+        <div class="chart-panel">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-sm);">
+            <div>
+              <p class="figure-label" style="margin-bottom:2px;">COST &amp; SETTLEMENT LEVERAGE</p>
+              <h3 class="panel-title" style="margin:0;">評議爭議金額 vs. 業者成本與調處傾向</h3>
+            </div>
+            <span class="stamp-tag">費用槓桿</span>
+          </div>
+          <p style="margin:0;font-size:0.85rem;color:var(--on-surface-variant);">
+            保險公司無論輸贏都須付審查費（勝訴約 1 萬、敗訴約 6 萬並遭記點影響金檢次數），使小額爭議在「事前調處」極易妥協；大額案件則可能拒絕接受評議決定而轉進法院。
+          </p>
+          <div class="chart-canvas-box">
+            <canvas id="foiCostChart" aria-label="評議爭議金額與公司成本對比圖"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-sm);">
+            <div>
+              <p class="figure-label" style="margin-bottom:2px;">DRP MEDICAL NECESSITY SHIFT</p>
+              <h3 class="panel-title" style="margin:0;">實務風向分歧：DRP 必要性醫療爭議演變</h3>
+            </div>
+            <span class="stamp-tag tag-win">近期訴訟轉折</span>
+          </div>
+          <p style="margin:0;font-size:0.85rem;color:var(--on-surface-variant);">
+            DRP 爭議在評議曾有 6 成輸、4 成和解，近兩年委員定調非必要醫療後變為「幾乎全敗」；但近半年 3–10 萬小額簡易訴訟中，法官多認定必要性應由醫師判斷，不能由保險公司球員兼裁判。
+          </p>
+          <div class="chart-canvas-box">
+            <canvas id="drpTrendChart" aria-label="DRP醫療必要性評議與訴訟勝率對比圖"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Pattern Explorer Table & Filter -->
+      <div class="svg-stage">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-md);">
+          <div>
+            <h3 class="panel-title" style="margin:0;">指標案件模式探索矩陣（篩選爭議類型並點擊檢視策略）</h3>
+            <p style="margin:var(--space-xs) 0 0;font-size:0.88rem;color:var(--on-surface-variant);">
+              對照評議中心與法院的立場差異，快速決定該「事前調處」、「見好就收和解」或「直攻小額訴訟」。
+            </p>
+          </div>
+          <div class="btn-row" role="group" aria-label="篩選爭議模式">
+            <button type="button" class="btn-secondary is-active" onclick="filterPatternTable('all', this)">全部爭議 (6)</button>
+            <button type="button" class="btn-secondary" onclick="filterPatternTable('medical', this)">醫療與失能</button>
+            <button type="button" class="btn-secondary" onclick="filterPatternTable('contract', this)">契約效力與稅務</button>
+            <button type="button" class="btn-secondary" onclick="filterPatternTable('accident', this)">意外舉證與和解</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>指標案件與爭議主題</th>
+                <th class="num-cell">涉及金額 / 規模</th>
+                <th>評議中心態度</th>
+                <th>法院裁判動向</th>
+                <th>實務應對策略</th>
+              </tr>
+            </thead>
+            <tbody id="pattern-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Dynamic Case Strategy Drawer -->
+        <div class="note-cream" id="pattern-strategy-box">
+          <p class="note-label"><i data-lucide="compass" aria-hidden="true" style="width:15px;height:15px;"></i> <span id="pattern-box-title">點擊上方任一案件列，查看詳細戰術推演</span></p>
+          <p id="pattern-box-desc" style="margin:0;font-size:0.93rem;">
+            每個案子都有最適合的戰場。例如高金額停效復效爭議（800多萬）在評議贏了之後，因超越拘束額度保險公司未必買單，此時應評估在 600–700 萬區間談成和解，而非找在野黨民代開公聽會硬碰硬。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 04: 互動式計算機與追蹤器 — 兩年時效陷阱
+         ============================================================ -->
+    <section id="sec-calculator" class="chapter-section reveal-section">
+      <div class="section-head">
+        <span class="section-index">04 · STATUTE OF LIMITATIONS SIMULATOR &amp; TRACKER</span>
+        <h2>兩年請求權時效陷阱計算機與案件防線追蹤器</h2>
+        <p class="section-standfirst">
+          「我有申請理賠，也有申請評議，時效不就中斷了嗎？」——錯！依民法第 130 條，請求後若 6 個月內沒有起訴，該次中斷視為「自始未發生」。近年已有大量保戶與 2,000 萬理賠案因此徹底敗訴。
+        </p>
+      </div>
+
+      <!-- Preset Scenarios -->
+      <div style="display:grid;gap:var(--space-sm);">
+        <p class="figure-label" style="margin:0;">載入真實判決情境預設（測試不同時間軸結局）：</p>
+        <div class="btn-row" role="group" aria-label="載入時效情境預設">
+          <button type="button" class="btn-secondary is-active" onclick="loadSolPreset('well', this)">印尼新娘水井案（2,000萬時效消滅）</button>
+          <button type="button" class="btn-secondary" onclick="loadSolPreset('hualien', this)">花蓮高分院日間住院三段案（第一段敗訴）</button>
+          <button type="button" class="btn-secondary" onclick="loadSolPreset('rescue', this)">第24個月存證信函+起訴搶救案（成功保住）</button>
+          <button type="button" class="btn-secondary" onclick="loadSolPreset('sec64', this)">§64 兩年內事故故意拖過兩年才申賠</button>
+        </div>
+      </div>
+
+      <div class="calc-shell">
+        <!-- Left: Inputs -->
+        <div class="calc-inputs-panel">
+          <h3 class="panel-title" style="margin:0;">情境參數設定</h3>
+
+          <div class="field-group">
+            <label class="field-label" for="sol-base-type">時效起算基準事件</label>
+            <select id="sol-base-type" class="charter-select" onchange="onSolInputChanged()">
+              <option value="death">身故 / 意外事故發生日（如水井意外死亡）</option>
+              <option value="discharge">出院日（如醫療險/日間住院各段出院日）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sol-base-date">基準發生日期（西元 YYYY-MM-DD）</label>
+            <input type="date" id="sol-base-date" class="charter-input" value="2019-03-14" onchange="onSolInputChanged()">
+            <p class="field-hint">註：民國 108 年 = 西元 2019 年；民國 111 年 = 西元 2022 年。</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sol-claim-months">
+              <span>第幾個月首次提出理賠或評議申請</span>
+              <span id="sol-claim-months-badge" style="color:var(--primary);">19 個月</span>
+            </label>
+            <div class="dual-range-row">
+              <input type="range" id="sol-claim-slider" class="charter-range" min="1" max="30" step="1" value="19" oninput="syncClaimFromSlider(this.value)">
+              <input type="number" id="sol-claim-months" class="charter-input" min="1" max="36" step="1" value="19" oninput="syncClaimFromNumber(this.value)">
+            </div>
+            <p class="field-hint" id="sol-claim-date-preview">換算申請日期：2020-10-14</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sol-sue-months">
+              <span>從基準日起算，第幾個月正式向法院起訴</span>
+              <span id="sol-sue-months-badge" style="color:var(--error);">30 個月</span>
+            </label>
+            <div class="dual-range-row">
+              <input type="range" id="sol-sue-slider" class="charter-range" min="1" max="42" step="1" value="30" oninput="syncSueFromSlider(this.value)">
+              <input type="number" id="sol-sue-months" class="charter-input" min="1" max="48" step="1" value="30" oninput="syncSueFromNumber(this.value)">
+            </div>
+            <p class="field-hint" id="sol-sue-date-preview">換算起訴日期：2021-09-14</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sol-amount">爭議保險金本金（新台幣萬元）</label>
+            <input type="number" id="sol-amount" class="charter-input" min="1" max="10000" step="1" value="2000" oninput="onSolInputChanged()">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sol-sec64-flag">是否有投保兩年內隱匿告知爭點（§64）？</label>
+            <select id="sol-sec64-flag" class="charter-select" onchange="onSolInputChanged()">
+              <option value="no">無（單純理賠與時效認定問題）</option>
+              <option value="yes">有（兩年內發生事故，刻意拖過兩年才申請理賠）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Right: Outputs & Live Timeline SVG -->
+        <div style="display:grid;gap:var(--space-md);">
+          <div class="verdict-banner is-danger" id="sol-verdict-banner">
+            <p class="figure-label" style="margin:0 0 var(--space-xs) 0;color:var(--on-surface);" id="sol-verdict-kicker">判定結果：請求權時效已消滅</p>
+            <h3 class="panel-title" style="margin:0 0 var(--space-xs) 0;" id="sol-verdict-headline">本金 2,000 萬元請求權遭時效抗辯擊潰</h3>
+            <p style="margin:0;font-size:0.93rem;" id="sol-verdict-detail">
+              雖於第 19 個月申請理賠（原本可中斷時效），但於中斷後 6 個月內（第 25 個月前）未向法院起訴，依民法第 130 條視為「未中斷」。保險公司刻意拖延至 2 年 6 個月後才拒賠，起訴時已逾 2 年大限。
+            </p>
+          </div>
+
+          <!-- Live SVG Timeline Visualization -->
+          <div class="svg-stage" style="padding:var(--space-md) var(--space-lg);">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-xs);">
+              <span class="figure-label" style="margin:0;">實效軌道動態視圖（0 至 36 個月）</span>
+              <span class="stamp-tag" id="sol-window-tag">6個月起訴窗口：已逾期</span>
+            </div>
+            <div class="svg-canvas-wrap">
+              <svg viewBox="0 0 680 175" width="100%" style="min-width:500px;height:auto;display:block;" role="img" aria-label="兩年時效與六個月起訴中斷動態時間軸">
+                <!-- Background scale (0 to 36 months mapped to x: 40..640, width 600, so ~16.67px per month) -->
+                <rect x="40" y="64" width="400" height="14" fill="var(--primary-container)" />
+                <rect x="440" y="64" width="200" height="14" fill="var(--error-wash)" />
+
+                <!-- 6-month interruption window bar -->
+                <rect id="tl-window-bar" x="356" y="84" width="100" height="10" fill="var(--secondary)" opacity="0.85" />
+
+                <!-- Main axis line -->
+                <line x1="40" y1="71" x2="640" y2="71" stroke="var(--outline-variant)" stroke-width="1.5" />
+
+                <!-- 24-month statutory cutoff vertical line (x = 40 + 24*16.67 = 440) -->
+                <line x1="440" y1="26" x2="440" y2="128" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 3" />
+                <text x="440" y="18" text-anchor="middle" fill="var(--error)" font-size="11" font-family="var(--font-label)" font-weight="600">24個月（2年時效大限）</text>
+
+                <!-- Month ticks -->
+                <text x="40" y="148" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">0M</text>
+                <text x="240" y="148" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">12M</text>
+                <text x="440" y="148" text-anchor="middle" fill="var(--error)" font-size="11" font-family="var(--font-label)" font-weight="600">24M</text>
+                <text x="540" y="148" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">30M</text>
+                <text x="640" y="148" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">36M</text>
+
+                <!-- Base marker -->
+                <circle cx="40" cy="71" r="6" fill="var(--primary)" />
+                <text x="40" y="50" text-anchor="start" fill="var(--primary)" font-size="11" font-weight="600">基準日</text>
+
+                <!-- Claim marker -->
+                <circle id="tl-claim-dot" cx="356" cy="71" r="6" fill="var(--tertiary)" />
+                <text id="tl-claim-label" x="356" y="42" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-weight="600">申請理賠 (19M)</text>
+
+                <!-- 6M Window end text -->
+                <text id="tl-win-end-label" x="456" y="110" text-anchor="middle" fill="var(--secondary)" font-size="10" font-family="var(--font-label)">6M窗口止 (25M)</text>
+
+                <!-- Sue marker -->
+                <circle id="tl-sue-dot" cx="540" cy="71" r="7" fill="var(--error)" stroke="var(--surface-container-low)" stroke-width="2" />
+                <text id="tl-sue-label" x="540" y="128" text-anchor="middle" fill="var(--error)" font-size="11" font-weight="600">起訴日 (30M)</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Output Figures Row -->
+          <div class="figures-grid">
+            <div class="figure-card">
+              <p class="figure-label">法定 2 年時效屆滿日</p>
+              <p class="figure-value" id="sol-out-deadline" style="font-size:1.35rem;">2021-03-14</p>
+              <p class="figure-delta" id="sol-out-claim-status">申請日位於 2 年期限內</p>
+            </div>
+            <div class="figure-card">
+              <p class="figure-label">最後搶救線（請求 + 6個月）</p>
+              <p class="figure-value" id="sol-out-window-end" style="font-size:1.35rem;">2021-04-14</p>
+              <p class="figure-delta" id="sol-out-window-status">起訴已超過 6 個月窗口</p>
+            </div>
+            <div class="figure-card">
+              <p class="figure-label">潛在民法利息殘值參考（年息10%）</p>
+              <p class="figure-value" id="sol-out-interest" style="font-size:1.35rem;">NT$ 400 萬+</p>
+              <p class="figure-delta positive" id="sol-out-interest-note">利息屬民法時效（若本金消滅仍可評估）</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Practitioner Checklist Tracker -->
+      <div class="svg-stage" style="margin-top:var(--space-sm);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-md);">
+          <div>
+            <h3 class="panel-title" style="margin:0;">實務案件防線追蹤表（個人案件進度自動儲存）</h3>
+            <p style="margin:var(--space-xs) 0 0;font-size:0.88rem;color:var(--on-surface-variant);">
+              協助保戶處理爭議或申請理賠前，逐項核對可避免「時效滅失」與「條款漏判」風險。
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--space-md);flex-wrap:wrap;">
+            <span class="stamp-tag tag-win" id="tracker-score-tag">防線完成度：0 / 5</span>
+            <button type="button" class="btn-secondary" id="tracker-reset-btn" onclick="resetChecklistTracker(this)">重設清單</button>
+          </div>
+        </div>
+
+        <ul class="tracker-list" id="practitioner-tracker">
+          <!-- Rendered by JS -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 05: 和解談判與實務守則
+         ============================================================ -->
+    <section id="sec-playbook" class="chapter-section reveal-section">
+      <div class="section-head">
+        <span class="section-index">05 · NEGOTIATION PLAYBOOK &amp; RESOURCES</span>
+        <h2>「見好就收」的談判學：把解決問題擺在情緒之前</h2>
+        <p class="section-standfirst">
+          「不是一路衝、一路殺才叫英勇，幫客戶真正拿到錢、解決問題才叫專業。」拆解多保單分攤槓桿、評議代理忌諱，以及實務查詢工具箱。
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Card 1: 4-Company Leverage -->
+        <div class="card-wrapper">
+          <div class="figure-card case-inner">
+            <span class="stamp-tag tag-win">經典談判案例</span>
+            <h3 class="panel-title" style="margin:var(--space-xs) 0;">成功港加油站落水案：2,000 萬的四家博弈</h3>
+            <p style="margin:0;font-size:0.93rem;">
+              中油加油站站長早班下班買早餐後開車衝入成功漁港落水身亡，共投保 4 家合計 2,000 萬。保險公司疑為自殺（但舉證極難，僅敢爭執「不符意外定義」）。
+            </p>
+            <div class="case-inner case-inner-split" style="margin-top:var(--space-xs);padding-top:var(--space-sm);border-top:var(--hairline);">
+              <div>
+                <p class="figure-label">關鍵轉折：第 3 家 450 萬和解</p>
+                <p style="margin:0;font-size:0.86rem;color:var(--on-surface-variant);">
+                  前兩家共 1,000 萬已賠。面對第 3 家 500 萬提議 450 萬和解，少拿 50 萬是為了買「4 家中已有 3 家賠、只剩 1 家刁難」的法院心理優勢。
+                </p>
+              </div>
+              <div>
+                <p class="figure-label">第 4 家 500 萬：免息和解落袋</p>
+                <p style="margin:0;font-size:0.86rem;color:var(--on-surface-variant);">
+                  第 4 家訴訟一審贏後，公司上訴並以「免付拖延 2 年約百萬利息」談和解。總計拿回約 <strong>1,950 萬</strong>，見好就收。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Agent & Ombudsman Rules -->
+        <div class="card-wrapper">
+          <div class="figure-card case-inner">
+            <span class="stamp-tag tag-loss">實務避坑守則</span>
+            <h3 class="panel-title" style="margin:var(--space-xs) 0;">業務員協助評議與申訴的四項紀律</h3>
+            <ul style="margin:0;padding-left:1.2rem;font-size:0.92rem;display:grid;gap:var(--space-xs);">
+              <li><strong>不掛名評議代理人：</strong>法規雖未禁止，但掛名代理打贏公司後極易被特別關注，連帶自保件或送件體檢遭「隨機抽查」。應協助撰擬，由保戶本人具名掃描電郵送件。</li>
+              <li><strong>先申訴、勿盲目開多線戰場：</strong>不需同時投訴消保官、金管會、開公聽會；透過評議中心轉介申訴件，即能向公司發出「預備評議」訊號。</li>
+              <li><strong>絕不教客戶濫用評議：</strong>過度把評議當提款機，日後客戶稍有不滿，反過來申訴的就是業務員本身的招攬疏失。</li>
+              <li><strong>安撫情緒往往先於數字：</strong>多數纏訟背後的真實需求是一口氣，先同理感受、再客觀對照類似評議金額，和解便能水到渠成。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 3: Books & Search Methods -->
+        <div class="card-wrapper">
+          <div class="figure-card case-inner">
+            <span class="stamp-tag">研究工具箱</span>
+            <h3 class="panel-title" style="margin:var(--space-xs) 0;">權威參考書單與評議關鍵字檢索術</h3>
+            <ul style="margin:0;padding-left:1.2rem;font-size:0.9rem;display:grid;gap:var(--space-xs);">
+              <li><strong>核心教科書：</strong>政大葉啟洲老師《保險法》（實務最經典）、東吳李志峰老師、政大陳俊元老師著作，以及共四冊的《保險法逐條釋義》（適合查冷門或特殊爭點如捐肝屬履行道德上義務）。</li>
+              <li><strong>整理爭點：</strong>國考類《保險法爭點整理》書籍可快速對照「肯定說」與「否定說」，找尋少數說突破點。</li>
+              <li><strong>網路專欄：</strong>葉啟洲老師「保卡678」（常評論如保單強制執行等最新實務）、周律師「保險故事屋」（業務轉律師視角）、司法院判決書查詢系統。</li>
+              <li><strong>評議中心精準檢索法：</strong>搜尋病名（如「鼻中膈彎曲」）篇數過多時，加關鍵字「當事人主張」與「有理由」，直接精讀約 10 篇勝訴案例每篇 4–6 頁之理由構成。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progressive Disclosure: Recent Tax & Policy Updates Note -->
+      <details class="charter-details">
+        <summary>補充專題：實質課稅「觀音禪院 94 筆保單案」與 2026 年前遺贈稅法「大老婆的逆襲」修法</summary>
+        <div style="display:grid;gap:var(--space-sm);font-size:0.93rem;color:var(--on-surface-variant);">
+          <p style="margin:0;">
+            <strong>觀音禪院案：</strong>禪院住持臨終前短期重病密集投保 94 筆保單，指定未登記寺廟（觀音禪院）為受益人以避開第三順位弟妹繼承。結果雖引爆實質課稅、弟妹未拋棄繼承而繳納 2,000 萬遺產稅，但法院認「非法人團體只要特定明確，仍可為受益人」，弟妹最終一毛未領（拿到零）。這也說明保險有時正被客戶用來達成「合法的不公平分配」。
+          </p>
+          <p style="margin:0;">
+            <strong>大老婆的逆襲與遺贈稅修法（8 月 21 日通過）：</strong>元配取得配偶贈與財產後於先生過世時拋棄繼承，導致死亡前兩年贈與回計遺產之 5,000 萬遺產稅全數落在僅繼承 3,000 萬財產的非婚生子女身上；經大法官要求兩年內修法，立法院於 8 月 21 日完成修正以解決稅負失衡。
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <footer class="charter-footer">
+      <p style="margin:0 0 var(--space-xs) 0;">
+        <strong>資料來源說明：</strong>本互動視覺指南內容全面整理自《9月1日 評議與判決》系列課程逐字紀錄（第一至第三講），僅供法規邏輯推演、實務案件研究與防線檢核模擬使用，具體個案仍應以保單條款、完整事證及專業律師／法院正式裁判為準。
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =====================================================================
+       Data Definitions (Backtick template literals per defensive_js.md)
+       ===================================================================== */
+    const SYLLOGISM_CASES = [
+      {
+        tag: `物權與贈與成立`,
+        fact1: `10/29 贈與合意`,
+        fact2: `11/08 爺爺死亡`,
+        fact3: `11/10 才申報贈與稅`,
+        factTrap: `爭點：當下意識是否清醒？`,
+        law1: `贈與為諾成契約`,
+        law2: `意思表示合致即成立`,
+        law3: `稅捐申報不影響契約效力`,
+        lawTrap: `關鍵：行為能力與舉證責任`,
+        res1: `已成立贈與，非遺產`,
+        res2: `繼承人欲翻盤須舉證無效`,
+        res3: `連結保險：臨終錄影/遺囑`,
+        resTrap: `實務：舉證意識不清為勝負點`,
+        title: `爺爺臨終贈與孫女案 — 完整推演解析`,
+        body: `繼承人主張 11 月 8 日死亡時尚未申報贈與稅，應算入遺產；但法律上只要雙方在 10 月 29 日有「贈與與受贈的意思表示合致」，贈與即告成立，與何時申報稅賦無關。真正決定生死的爭點是：其他繼承人能否舉證爺爺當時「意識不清」。這與保險實務中「臨終前一天錄影變更受益人」或「下午立遺囑變更受益人、晚上過世」的爭議完全同源。`
+      },
+      {
+        tag: `刑事訴訟事實認定`,
+        fact1: `剩餘殘值約 32 元電鍋`,
+        fact2: `清潔隊員稱送拾荒老婦`,
+        fact3: `買新鍋換舊鍋繳回`,
+        factTrap: `真相：根本沒有拾荒老婦`,
+        law1: `公務侵占與貪污罪`,
+        law2: `無法交待交付對象與住址`,
+        law3: `法學稱「幽靈抗辯」`,
+        lawTrap: `檢驗：經驗法則破綻`,
+        res1: `有罪但已減刑至 3 個月`,
+        res2: `新聞看似荒謬實則合理`,
+        res3: `實務：客戶話語須打問號`,
+        resTrap: `隱匿事實常是最關鍵線索`,
+        title: `清潔隊員 32 元電鍋案 — 幽靈抗辯破局解析`,
+        body: `新聞看似只因送給拾荒老婦一個殘值 32 元電鍋就遭判刑而顯荒謬，但判決書揭露的真實事實是：當事人說不出老婦住哪裡、姓名為何、如何巧遇，實務上如同毒品槍砲案推給「朋友阿狗」一樣，屬於「幽靈抗辯」（自己帶回家用）。法官其實已大幅減刑至三個月。當隱藏事實浮現，原本荒謬的判決立刻合情合理。`
+      },
+      {
+        tag: `隱藏前因與訴訟動機`,
+        fact1: `店員半夜沖泡拿鐵未付錢`,
+        fact2: `店長調閱監視器提告`,
+        fact3: `網傳無良商人小題大作`,
+        factTrap: `疑點：為何特調半夜監視器？`,
+        law1: `業務侵占／竊盜告訴`,
+        law2: `單看拿鐵事件比例失衡`,
+        law3: `調監視器必有前置動機`,
+        lawTrap: `真相：疑似屢次未冷藏報廢`,
+        res1: `積怨與隱情引爆告訴`,
+        res2: `事實變動，心理評價隨之翻轉`,
+        res3: `先問：還有什麼我不知道的事？`,
+        resTrap: `切勿僅憑單方片段敘述下定論`,
+        title: `超商拿鐵未結帳案 — 探索未揭露的「前因」`,
+        body: `表面上看來老闆為了一杯拿鐵調閱監視器提告顯得不近人情；但依經驗法則反推，一般店長不會無故調閱半夜監視器。網路流傳該員此前多次未依規定冷藏貨品導致多批報廢、客人退錢由老闆吸收，老闆因懷疑東西短少才調帶抓包。法律條文沒變，但一旦補齊隱藏事實，判斷立刻翻盤。`
+      },
+      {
+        tag: `因果關係見解分歧`,
+        fact1: `被保險人患有糖尿病`,
+        fact2: `不慎踢到桌角釘子刺傷`,
+        fact3: `傷口不癒演變敗血症身亡`,
+        factTrap: `事實明確，但法理有兩說`,
+        law1: `甲說：體況（糖尿病）為主因`,
+        law2: `乙說：沒有釘傷不會突死`,
+        law3: `保險法 §131 外來突發定義`,
+        lawTrap: `同一事實套入不同見解`,
+        res1: `甲說不賠 / 乙說應予理賠`,
+        res2: `只背單一說法易遭客戶質疑`,
+        res3: `顧問須同時掌握兩說攻防`,
+        resTrap: `看懂保險公司主張就能反制`,
+        title: `糖尿病踢傷釘子敗血症案 — 見解分歧示範`,
+        body: `此案事實相當明確，問題出在「大前提（見解）」不同。否定見解認為一般人踢到釘子不會死亡，主因是自身糖尿病體況；肯定見解則反駁，糖尿病患者不會坐著突然死亡，仍因外來釘子刺傷才引發後續因果鏈。第一線若只知保險公司說法而直接告訴客戶「這不賠」，當客戶查出不同判決時便會質疑專業。`
+      }
+    ];
+
+    const HIERARCHY_TIERS = [
+      {
+        kicker: `層級 01 · 同位階競合與母法強制力`,
+        title: `保險法 §64 兩年除斥期 vs. 民法 §92 詐欺撤銷（10年）`,
+        body: `當保戶隱匿心臟病、高血壓、糖尿病與精神疾病等未告知，撐過 2 年後第 8 年才罹癌或被調出病歷，保險公司不能依 §64 解約，能否改用民法 §92「受詐欺而為意思表示」在 10 年內撤銷？`,
+        verdict: `<strong>實務與學說分歧：</strong>實務（法院與評議中心）多採「特別法優於普通法」否定說，過了 2 年即不得再行民法撤銷；但政大葉啟洲教授提出挑戰——若保戶「找槍手代為體檢」或「拿偽造健檢報告」等達詐欺程度之積極詐術，應分別適用民法撤銷，不能讓惡意詐欺躲在兩年保護傘下。`
+      },
+      {
+        kicker: `層級 02 · 法規命令牴觸母法無效`,
+        title: `保險法施行細則曾限縮 §105 撤銷權，遭法院認定無效`,
+        body: `保險法 §105 第 3 項（民國 90 年 7 月新增）賦予被保險人隨時撤銷書面同意、退出保單之權。但施行細則曾規定 §105 之適用「依訂約時之法律」，等於 80 年投保者無法享有撤銷保護。`,
+        verdict: `<strong>挑戰成功：</strong>法規命令（施行細則）是由主管機關訂定，位階低於立法院通過的《保險法》。法院認定該細則限制早年保戶權利、違反母法保障意旨而屬無效——無論民國幾年簽訂的保單，被保險人皆有權撤銷書面同意「登出」。`
+      },
+      {
+        kicker: `層級 03 · 行政規則作為反制武器`,
+        title: `《人身保險要保書示範內容及注意事項》第 11 點`,
+        body: `行政規則是主管機關規範業者作業準則的依據。當保險公司把「必須檢附收據正本」這種理賠限制，悄悄藏在「要保書聲明事項」而非「保單條款」時，保戶即可動用此行政規則。`,
+        verdict: `<strong>實戰運用：</strong>第 11 點明文規定聲明事項僅能記載「授權調閱病歷、外幣匯率風險、業務員確實告知」等同意事項，其餘內容「不宜規定」。據此可於申訴或評議中直指該正本條款設於錯誤位置、屬無效限制！`
+      },
+      {
+        kicker: `層級 04 · 私法契約條款與 §54 但書限制`,
+        title: `保單條款寫了就算數？§54 有利被保險人的紅線`,
+        body: `保險法 §54 規定強制規定不得以契約變更，但「有利於被保險人者，不在此限」。若條款寫「投保後立刻自殺立刻理賠」看似有利被保險人，是否合法有效？`,
+        verdict: `<strong>解釋界線：</strong>該條文仍受公共秩序與保險本質（禁止道德危險）限制，不能按表面文字無限上綱。反之，針對保險公司單方有利卻未寫明的項目（如實支實付未明寫正本），或未排除的給付狀態（如臨終前失能），條款解釋就成為保戶最強防線。`
+      }
+    ];
+
+    const INTERP_LENSES = [
+      {
+        title: `文義解釋：從字面文句檢驗「外來、突發、非因疾病」`,
+        desc: `例如保險法第 131 條意外傷害之定義。過去曾有「恙蟲咬傷」被認定屬意外傷害；近期亦有保戶前往非洲出差遭蚊蟲叮咬後感染瘧疾之爭議——蚊子口器叮咬瞬間算不算「外來突發事件」？單看字面常不足以定案，須進一步結合其他解釋方法。`
+      },
+      {
+        title: `體系與舉輕以明重：條文不能只看單一條`,
+        desc: `例如複保險（§35–§38），單看前幾條看不出究竟適用於產險或壽險，必須連同 §38「比例分擔」一起進行體系解釋，才會知道實質針對損害填補型（產險與醫療費用險）。又如公園牌子寫「禁止釣魚」，那「電魚、毒魚、炸魚」當然也不行，這就是「舉輕以明重」的論理運用。`
+      },
+      {
+        title: `歷史解釋：104 年保險法 §64 修法的字面誤區`,
+        desc: `§64 從舊法「故意隱匿或過失遺漏」改為「隱匿或遺漏，或為不實之說明」。光看字面會誤以為對保險公司更有利、更易解約；但調閱 104 年修法理由，立法目的其實是「避免保險公司濫用解除權」，實務僅處罰故意隱匿，多年前門診記憶模糊之過失並不能輕易解約。`
+      },
+      {
+        title: `目的解釋：兩年內出險卻拖過兩年才申賠，能否躲掉 §64 解約？`,
+        desc: `§64 規定訂約逾兩年即不得解約，背後的核保邏輯（類似當年康健「保證保」免體檢保單）是用兩年篩掉已帶病的高風險者，兩年後體況已趨近一般人。因此若在「兩年內」就已身故或發生事故，即便刻意拖到兩年後才申請理賠，依目的解釋，評議與法院仍認保險公司有權解約。`
+      }
+    ];
+
+    const PATTERN_CASES = [
+      {
+        cat: `medical`,
+        name: `DRP 醫療必要性爭議（自費療程）`,
+        amount: `3–10 萬元`,
+        foiStatus: `loss`,
+        foiText: `近兩年幾乎全輸（委員定調非必要）`,
+        courtStatus: `win`,
+        courtText: `近半年小額簡易訴訟法官多判保戶贏`,
+        strategy: `此類案件建議直接跳過評議（或僅作為前置），轉入地院小額/簡易訴訟。法院見解傾向「醫療必要性應由臨床主治醫師專業判斷」，不能由保險公司事後「球員兼裁判」；若懷疑特定醫師勾結，公司應去處理該醫師而非懲罰全體保戶。`
+      },
+      {
+        cat: `medical`,
+        name: `臨終前失能狀態給付爭議`,
+        amount: `依失能保額`,
+        foiStatus: `loss`,
+        foiText: `評議否准（認屬瀕死下墜過程非固定）`,
+        courtStatus: `win`,
+        courtText: `最高法院近期改判保戶勝訴`,
+        strategy: `評議中心認為失能須達穩定狀態，臨終只是走向死亡的過程；但最高法院指出，若保單條款僅寫「符合失能標準且可立即判定者」卻未明文排除臨終前狀態，保險公司即應依約給付。此類案子應積極準備病歷進入司法審查。`
+      },
+      {
+        cat: `contract`,
+        name: `停效復效送達爭議（全球案例）`,
+        amount: `800 多萬元`,
+        foiStatus: `win`,
+        foiText: `評議中心判保戶勝訴（應予賠付）`,
+        courtStatus: `split`,
+        courtText: `超額無拘束力，進入法院仍有敗訴風險`,
+        strategy: `大額案件評議勝訴後公司常拒絕買單。最佳戰術是趁勝訴氣勢在 600–700 萬區間談成和解！案例中業務員本人身為家屬卻在網路漫罵並找在野黨立委開公聽會/記者會硬衝，逼使公司徹底關閉談判大門、直接上法院，反而陷入「送達認定」的巨大風險。`
+      },
+      {
+        cat: `contract`,
+        name: `停效復效 5 日照會可保證明（§116）`,
+        amount: `復效保單效力`,
+        foiStatus: `win`,
+        foiText: `逾期未照會即視為同意復效`,
+        courtStatus: `win`,
+        courtText: `法條期限明確，保戶具優勢`,
+        strategy: `保戶申請復效後，保險公司常拖過五天才發函說體況有問題或要求檢附資料。實務上無須與公司爭辯體況好壞，直接比對「收件日」與「照會可保證明發文日」：只要超過 5 天，依保險法 §116 即視為同意復效！`
+      },
+      {
+        cat: `accident`,
+        name: `意外險疑自殺與身驗毒品反應（被殺案）`,
+        amount: `意外身故保額`,
+        foiStatus: `win`,
+        foiText: `除外責任須由保險公司負舉證責任`,
+        courtStatus: `win`,
+        courtText: `無法證明因果關聯即須理賠`,
+        strategy: `1. 被殺身亡體內驗出毒品反應：雖犯罪行為屬除外事項，但公司須舉證「被殺與吸毒／搶毒有直接因果關係」，否則仍須理賠。2. 自殺舉證極難（須有臉書厭世文等明確心證鏈），公司通常不敢直接喊自殺，只會反覆爭執「不符意外定義」，此時應鎖定外來突發事實反擊。`
+      },
+      {
+        cat: `accident`,
+        name: `防疫保單業務員誤導漏繳和解案`,
+        amount: `原求償 10 萬`,
+        foiStatus: `split`,
+        foiText: `業務員疏失≠理賠金10萬全額損害`,
+        courtStatus: `split`,
+        courtText: `過失相抵下僅判約 5,000–8,000 元`,
+        strategy: `客戶家人全用信用卡唯獨自己用繳費單，業務員未細看即誤答「不用繳」導致保單未成立。談判時先向客戶列舉類似評議真實賠償額（多落於 5,000 至 8,000 元），點出保戶未詳閱單據本身亦有過失，同時感性安撫對方情緒（聊聊彼此小孩），最終於一小時內順利和解結案。`
+      }
+    ];
+
+    const TRACKER_ITEMS = [
+      {
+        id: `chk_base_date`,
+        title: `確認「事故日／出院日」並設定 2 年與第 18 個月預警`,
+        desc: `分段住院（如日間住院三段）須以「各段出院日」分別起算 2 年時效；千萬別在最後幾個月才送件。`
+      },
+      {
+        id: `chk_six_months`,
+        title: `申請理賠或評議後，標記「6 個月起訴黃金截止日」`,
+        desc: `若公司遲未回覆或只賠一部分，務必於第 6 個月到期前正式向法院起訴，否則該次請求視為「自始未中斷」。`
+      },
+      {
+        id: `chk_hierarchy`,
+        title: `比對保單條款與要保書「聲明事項」是否越權`,
+        desc: `例如實支實付條款未寫「正本」卻藏在聲明事項，可援引《要保書示範內容 §11》主張該限制無效。`
+      },
+      {
+        id: `chk_reinstatement`,
+        title: `核對停效復效「5 日內」照會紀錄與 §64 解約「1 個月」期限`,
+        desc: `復效收件逾 5 日未要可保證明視為同意（§116）；公司知悉違反告知逾 1 個月未發函即喪失解除權（§64）。`
+      },
+      {
+        id: `chk_agent_role`,
+        title: `嚴守業務員協助邊界：由保戶本人具名送件並評估和解區間`,
+        desc: `避免掛名評議代理人遭內部抽查關注；面對大額或爭議案件，預先為客戶試算「見好就收」的最佳和解落點。`
+      }
+    ];
+
+    /* =====================================================================
+       App State & Persistence (notebookAppApi)
+       ===================================================================== */
+    let appState = {
+      syllogismIndex: 0,
+      hierarchyIndex: 0,
+      interpIndex: 0,
+      patternFilter: `all`,
+      selectedPatternIndex: 0,
+      solBaseType: `death`,
+      solBaseDate: `2019-03-14`,
+      solClaimMonths: 19,
+      solSueMonths: 30,
+      solAmount: 2000,
+      solSec64: `no`,
+      checkedTracker: []
+    };
+
+    let foiChartInstance = null;
+    let drpChartInstance = null;
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* Ignore transient host serialization errors */
+        }
+      }
+    }
+
+    /* =====================================================================
+       Token Color Helper for Chart.js
+       ===================================================================== */
+    function getTokenColor(varName) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+      return val || `#14213d`;
+    }
+
+    /* =====================================================================
+       Section 01: Syllogism Interactive Logic
+       ===================================================================== */
+    function selectSyllogismCase(idx, btnEl) {
+      const c = SYLLOGISM_CASES[idx];
+      if (!c) return;
+      appState.syllogismIndex = idx;
+
+      if (btnEl && btnEl.parentElement) {
+        const siblings = btnEl.parentElement.querySelectorAll(`.btn-secondary`);
+        siblings.forEach(function (b) { b.classList.remove(`is-active`); });
+        btnEl.classList.add(`is-active`);
+      }
+
+      const setTxt = function (id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setTxt(`case-badge-tag`, c.tag);
+      setTxt(`svg-fact-line1`, c.fact1);
+      setTxt(`svg-fact-line2`, c.fact2);
+      setTxt(`svg-fact-line3`, c.fact3);
+      setTxt(`svg-fact-trap`, c.factTrap);
+      setTxt(`svg-law-line1`, c.law1);
+      setTxt(`svg-law-line2`, c.law2);
+      setTxt(`svg-law-line3`, c.law3);
+      setTxt(`svg-law-trap`, c.lawTrap);
+      setTxt(`svg-res-line1`, c.res1);
+      setTxt(`svg-res-line2`, c.res2);
+      setTxt(`svg-res-line3`, c.res3);
+      setTxt(`svg-res-trap`, c.resTrap);
+      setTxt(`syllogism-detail-title`, c.title);
+      setTxt(`syllogism-detail-body`, c.body);
+
+      highlightSyllogismStage(1);
+      persistState();
+    }
+
+    function highlightSyllogismStage(stage) {
+      const b1 = document.getElementById(`svg-box-1`);
+      const b2 = document.getElementById(`svg-box-2`);
+      const b3 = document.getElementById(`svg-box-3`);
+      if (b1) b1.setAttribute(`stroke-width`, stage === 1 ? `3` : `1.5`);
+      if (b2) b2.setAttribute(`stroke-width`, stage === 2 ? `3` : `1.5`);
+      if (b3) b3.setAttribute(`stroke-width`, stage === 3 ? `3` : `1.5`);
+    }
+
+    /* =====================================================================
+       Section 02: Hierarchy Pyramid & Interpretation Lenses
+       ===================================================================== */
+    function selectHierarchyTier(idx) {
+      const tier = HIERARCHY_TIERS[idx];
+      if (!tier) return;
+      appState.hierarchyIndex = idx;
+
+      for (let i = 0; i < 4; i++) {
+        const poly = document.getElementById(`pyr-` + i);
+        if (poly) {
+          poly.setAttribute(`stroke`, i === idx ? `var(--primary)` : `var(--outline)`);
+          poly.setAttribute(`stroke-width`, i === idx ? `3` : `1.5`);
+        }
+      }
+
+      const kicker = document.getElementById(`hierarchy-tier-kicker`);
+      const title = document.getElementById(`hierarchy-tier-title`);
+      const body = document.getElementById(`hierarchy-tier-body`);
+      const verdict = document.getElementById(`hierarchy-tier-verdict`);
+
+      if (kicker) kicker.textContent = tier.kicker;
+      if (title) title.textContent = tier.title;
+      if (body) body.textContent = tier.body;
+      if (verdict) verdict.innerHTML = tier.verdict;
+
+      persistState();
+    }
+
+    function selectInterpLens(idx, btnEl) {
+      const item = INTERP_LENSES[idx];
+      if (!item) return;
+      appState.interpIndex = idx;
+
+      if (btnEl && btnEl.parentElement) {
+        const siblings = btnEl.parentElement.querySelectorAll(`.btn-secondary`);
+        siblings.forEach(function (b) { b.classList.remove(`is-active`); });
+        btnEl.classList.add(`is-active`);
+      }
+
+      const t = document.getElementById(`interp-title`);
+      const d = document.getElementById(`interp-desc`);
+      if (t) t.textContent = item.title;
+      if (d) d.textContent = item.desc;
+
+      persistState();
+    }
+
+    /* =====================================================================
+       Section 03: Charts & Pattern Explorer
+       ===================================================================== */
+    function initCharts() {
+      if (typeof Chart === `undefined`) return;
+
+      const cPrimary = getTokenColor(`--data-1`);
+      const cBrass = getTokenColor(`--data-2`);
+      const cGreen = getTokenColor(`--data-3`);
+      const cContext = getTokenColor(`--data-context`);
+      const cError = getTokenColor(`--error`);
+      const cInk = getTokenColor(`--on-surface-variant`);
+      const cGrid = getTokenColor(`--outline-variant`);
+
+      Chart.defaults.font.family = getTokenColor(`--font-body`);
+      Chart.defaults.color = cInk;
+
+      const ctx1 = document.getElementById(`foiCostChart`);
+      if (ctx1) {
+        if (foiChartInstance) foiChartInstance.destroy();
+        foiChartInstance = new Chart(ctx1, {
+          type: `bar`,
+          data: {
+            labels: [`消費者申請費`, `業者評議勝訴成本`, `業者評議敗訴成本`, `10萬以下調處門檻`, `中額談判空間(萬)`],
+            datasets: [
+              {
+                label: `金額參考指標（新台幣萬元）`,
+                data: [0, 1, 6, 10, 40],
+                backgroundColor: [cGreen, cContext, cError, cPrimary, cBrass],
+                borderRadius: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function (ctx) {
+                    return ` 約 NT$ ` + ctx.parsed.y + ` 萬元`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: cGrid },
+                title: { display: true, text: `萬元 (NT$)` }
+              },
+              x: {
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+
+      const ctx2 = document.getElementById(`drpTrendChart`);
+      if (ctx2) {
+        if (drpChartInstance) drpChartInstance.destroy();
+        drpChartInstance = new Chart(ctx2, {
+          type: `bar`,
+          data: {
+            labels: [`早年評議階段`, `近兩年評議定調後`, `近半年小額/簡易訴訟`],
+            datasets: [
+              {
+                label: `保戶勝訴 / 有利和解傾向 (%)`,
+                data: [40, 5, 85],
+                backgroundColor: cGreen,
+                borderRadius: 2
+              },
+              {
+                label: `保戶敗訴 / 認定非必要醫療 (%)`,
+                data: [60, 95, 15],
+                backgroundColor: cError,
+                borderRadius: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: `bottom`,
+                labels: { boxWidth: 12 }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function (ctx) {
+                    return ctx.dataset.label + `: 實務趨勢示意約 ` + ctx.parsed.y + `%`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                stacked: true,
+                max: 100,
+                grid: { color: cGrid },
+                title: { display: true, text: `實務趨勢示意比例 (%)` }
+              },
+              x: {
+                stacked: true,
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function filterPatternTable(cat, btnEl) {
+      appState.patternFilter = cat;
+      if (btnEl && btnEl.parentElement) {
+        const siblings = btnEl.parentElement.querySelectorAll(`.btn-secondary`);
+        siblings.forEach(function (b) { b.classList.remove(`is-active`); });
+        btnEl.classList.add(`is-active`);
+      }
+      renderPatternTable();
+      persistState();
+    }
+
+    function renderPatternTable() {
+      const tbody = document.getElementById(`pattern-table-body`);
+      if (!tbody) return;
+
+      const filtered = PATTERN_CASES.map(function (c, i) {
+        return { item: c, origIdx: i };
+      }).filter(function (entry) {
+        return appState.patternFilter === `all` || entry.item.cat === appState.patternFilter;
+      });
+
+      const statusClass = function (s) {
+        if (s === `win`) return `tag-win`;
+        if (s === `loss`) return `tag-loss`;
+        return `tag-split`;
+      };
+
+      tbody.innerHTML = filtered.map(function (entry) {
+        const c = entry.item;
+        const isSel = entry.origIdx === appState.selectedPatternIndex;
+        return `
+          <tr onclick="selectPatternRow(` + entry.origIdx + `)" style="cursor:pointer;` + (isSel ? `background-color:var(--primary-container);` : ``) + `">
+            <td><strong>` + c.name + `</strong></td>
+            <td class="num-cell">` + c.amount + `</td>
+            <td><span class="stamp-tag ` + statusClass(c.foiStatus) + `">` + c.foiText + `</span></td>
+            <td><span class="stamp-tag ` + statusClass(c.courtStatus) + `">` + c.courtText + `</span></td>
+            <td style="font-size:0.85rem;color:var(--primary);font-weight:600;">檢視戰術 →</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function selectPatternRow(origIdx) {
+      const c = PATTERN_CASES[origIdx];
+      if (!c) return;
+      appState.selectedPatternIndex = origIdx;
+
+      const title = document.getElementById(`pattern-box-title`);
+      const desc = document.getElementById(`pattern-box-desc`);
+      if (title) title.textContent = c.name + ` — 實務戰術建議`;
+      if (desc) desc.textContent = c.strategy;
+
+      renderPatternTable();
+      persistState();
+    }
+
+    /* =====================================================================
+       Section 04: Statute of Limitations Calculator & Tracker
+       ===================================================================== */
+    function loadSolPreset(key, btnEl) {
+      if (btnEl && btnEl.parentElement) {
+        const siblings = btnEl.parentElement.querySelectorAll(`.btn-secondary`);
+        siblings.forEach(function (b) { b.classList.remove(`is-active`); });
+        btnEl.classList.add(`is-active`);
+      }
+
+      if (key === `well`) {
+        appState.solBaseType = `death`;
+        appState.solBaseDate = `2019-03-14`;
+        appState.solClaimMonths = 19;
+        appState.solSueMonths = 30;
+        appState.solAmount = 2000;
+        appState.solSec64 = `no`;
+      } else if (key === `hualien`) {
+        appState.solBaseType = `discharge`;
+        appState.solBaseDate = `2022-03-01`;
+        appState.solClaimMonths = 21;
+        appState.solSueMonths = 28;
+        appState.solAmount = 18;
+        appState.solSec64 = `no`;
+      } else if (key === `rescue`) {
+        appState.solBaseType = `death`;
+        appState.solBaseDate = `2024-01-10`;
+        appState.solClaimMonths = 23;
+        appState.solSueMonths = 27;
+        appState.solAmount = 500;
+        appState.solSec64 = `no`;
+      } else if (key === `sec64`) {
+        appState.solBaseType = `death`;
+        appState.solBaseDate = `2023-05-01`;
+        appState.solClaimMonths = 25;
+        appState.solSueMonths = 29;
+        appState.solAmount = 300;
+        appState.solSec64 = `yes`;
+      }
+
+      applySolStateToDom();
+      computeAndRenderSol();
+      persistState();
+    }
+
+    function applySolStateToDom() {
+      const setVal = function (id, v) {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      setVal(`sol-base-type`, appState.solBaseType);
+      setVal(`sol-base-date`, appState.solBaseDate);
+      setVal(`sol-claim-slider`, appState.solClaimMonths);
+      setVal(`sol-claim-months`, appState.solClaimMonths);
+      setVal(`sol-sue-slider`, appState.solSueMonths);
+      setVal(`sol-sue-months`, appState.solSueMonths);
+      setVal(`sol-amount`, appState.solAmount);
+      setVal(`sol-sec64-flag`, appState.solSec64);
+    }
+
+    function syncClaimFromSlider(val) {
+      const num = parseInt(val, 10) || 1;
+      appState.solClaimMonths = num;
+      const inputEl = document.getElementById(`sol-claim-months`);
+      if (inputEl) inputEl.value = num;
+      computeAndRenderSol();
+      persistState();
+    }
+
+    function syncClaimFromNumber(val) {
+      const num = Math.max(1, Math.min(36, parseInt(val, 10) || 1));
+      appState.solClaimMonths = num;
+      const sliderEl = document.getElementById(`sol-claim-slider`);
+      if (sliderEl) sliderEl.value = Math.min(30, num);
+      computeAndRenderSol();
+      persistState();
+    }
+
+    function syncSueFromSlider(val) {
+      const num = parseInt(val, 10) || 1;
+      appState.solSueMonths = num;
+      const inputEl = document.getElementById(`sol-sue-months`);
+      if (inputEl) inputEl.value = num;
+      computeAndRenderSol();
+      persistState();
+    }
+
+    function syncSueFromNumber(val) {
+      const num = Math.max(1, Math.min(48, parseInt(val, 10) || 1));
+      appState.solSueMonths = num;
+      const sliderEl = document.getElementById(`sol-sue-slider`);
+      if (sliderEl) sliderEl.value = Math.min(42, num);
+      computeAndRenderSol();
+      persistState();
+    }
+
+    function onSolInputChanged() {
+      const baseTypeEl = document.getElementById(`sol-base-type`);
+      const baseDateEl = document.getElementById(`sol-base-date`);
+      const amountEl = document.getElementById(`sol-amount`);
+      const sec64El = document.getElementById(`sol-sec64-flag`);
+
+      if (baseTypeEl) appState.solBaseType = baseTypeEl.value;
+      if (baseDateEl && baseDateEl.value) appState.solBaseDate = baseDateEl.value;
+      if (amountEl) appState.solAmount = Math.max(1, parseFloat(amountEl.value) || 100);
+      if (sec64El) appState.solSec64 = sec64El.value;
+
+      computeAndRenderSol();
+      persistState();
+    }
+
+    function addMonthsISO(isoStr, months) {
+      const parts = isoStr.split(`-`);
+      if (parts.length !== 3) return isoStr;
+      const y = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10) - 1;
+      const d = parseInt(parts[2], 10);
+      const dt = new Date(Date.UTC(y, m + months, d));
+      const ry = dt.getUTCFullYear();
+      const rm = String(dt.getUTCMonth() + 1).padStart(2, `0`);
+      const rd = String(dt.getUTCDate()).padStart(2, `0`);
+      return ry + `-` + rm + `-` + rd;
+    }
+
+    function computeAndRenderSol() {
+      const baseDate = appState.solBaseDate || `2019-03-14`;
+      const claimM = appState.solClaimMonths;
+      const sueM = appState.solSueMonths;
+      const amount = appState.solAmount;
+      const isSec64 = appState.solSec64 === `yes`;
+
+      const deadlineDate = addMonthsISO(baseDate, 24);
+      const claimDate = addMonthsISO(baseDate, claimM);
+      const windowEndM = claimM + 6;
+      const windowEndDate = addMonthsISO(baseDate, windowEndM);
+      const sueDate = addMonthsISO(baseDate, sueM);
+
+      const setTxt = function (id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setTxt(`sol-claim-months-badge`, claimM + ` 個月`);
+      setTxt(`sol-sue-months-badge`, sueM + ` 個月`);
+      setTxt(`sol-claim-date-preview`, `換算申請日期：` + claimDate);
+      setTxt(`sol-sue-date-preview`, `換算起訴日期：` + sueDate);
+      setTxt(`sol-out-deadline`, deadlineDate);
+      setTxt(`sol-out-window-end`, windowEndDate);
+
+      /* Determine status */
+      const claimIn2Years = claimM <= 24;
+      const sueBefore2Years = sueM <= 24;
+      const sueWithin6M = claimIn2Years && sueM >= claimM && sueM <= windowEndM;
+
+      let status = `danger`;
+      let kicker = ``;
+      let headline = ``;
+      let detail = ``;
+      let windowTag = ``;
+
+      if (isSec64) {
+        status = `warn`;
+        kicker = `特別預警：保險法 §64 目的解釋風險`;
+        headline = `刻意拖過 2 年才申請理賠，仍可能遭解除契約！`;
+        detail = `許多實務者誤以為「撐過兩年再報理賠」就能避開 §64 解約。但依評議與法院目的解釋，兩年除斥期旨在篩選兩年內未出險之人；若事故在「投保後兩年內」即已發生，即使延後至第 ` + claimM + ` 個月才申請，保險公司仍得主張解除契約！且超過 24 個月亦同時面臨時效消滅風險。`;
+        windowTag = `§64 目的解釋＋時效雙重風險`;
+      } else if (!claimIn2Years) {
+        status = `danger`;
+        kicker = `判定結果：未於 2 年內提出申請，時效已消滅`;
+        headline = `本金 ` + amount + ` 萬元已逾 2 年請求權時效`;
+        detail = `首次申請理賠已落於基準日後第 ` + claimM + ` 個月（超過 24 個月大限），依保險法第 65 條請求權已經消滅，後續無論是否起訴，保險公司皆得行使時效抗辯拒賠。`;
+        windowTag = `2 年大限：已逾期`;
+      } else if (sueBefore2Years) {
+        status = `safe`;
+        kicker = `判定結果：安全過關（2 年內已完成起訴）`;
+        headline = `成功保住 ` + amount + ` 萬元請求權`;
+        detail = `無論是否經過理賠或評議中斷，當事人於 2 年屆滿前（第 ` + sueM + ` 個月）即向法院起訴，完全落於保險法第 65 條法定期間內，不受 6 個月視為不中斷條款威脅。`;
+        windowTag = `2 年內已起訴：安全`;
+      } else if (sueWithin6M) {
+        status = `safe`;
+        kicker = `判定結果：6 個月搶救窗口成功續命`;
+        headline = `成功運用民法 §130 延長時效，保住 ` + amount + ` 萬元`;
+        detail = `第 ` + claimM + ` 個月提出申請（或於到期前寄發存證信函請求），使時效中斷；並緊接著於 6 個月內（第 ` + sueM + ` 個月，早於第 ` + windowEndM + ` 個月截止線）正式起訴，等於將時效有效延展至第 ` + windowEndM + ` 個月！`;
+        windowTag = `6個月起訴窗口：成功保住`;
+      } else {
+        status = `danger`;
+        kicker = `判定結果：落入「視為不中斷」陷阱，時效消滅`;
+        headline = `本金 ` + amount + ` 萬元遭時效抗辯擊潰`;
+        detail = `雖曾於第 ` + claimM + ` 個月申請理賠（或評議），但未於申請後 6 個月內（即第 ` + windowEndM + ` 個月前）向法院起訴。依民法第 130 條該次請求「視為不中斷」，時效已於第 24 個月到期，第 ` + sueM + ` 個月才起訴為時已晚。`;
+        windowTag = `6個月起訴窗口：已逾期`;
+      }
+
+      const banner = document.getElementById(`sol-verdict-banner`);
+      if (banner) {
+        banner.classList.remove(`is-safe`, `is-danger`, `is-warn`);
+        banner.classList.add(`is-` + status);
+      }
+      setTxt(`sol-verdict-kicker`, kicker);
+      setTxt(`sol-verdict-headline`, headline);
+      setTxt(`sol-verdict-detail`, detail);
+      setTxt(`sol-window-tag`, windowTag);
+
+      setTxt(`sol-out-claim-status`, claimIn2Years ? `申請日位於 2 年期限內` : `警告：申請日已逾 2 年期限`);
+      setTxt(`sol-out-window-status`, sueM <= windowEndM ? `起訴落於第 ` + windowEndM + ` 個月大限前` : `起訴已超過 6 個月黃金窗口`);
+
+      const delayMonths = Math.max(0, sueM - claimM);
+      const estInterest = Math.round(amount * 0.1 * (delayMonths / 12));
+      setTxt(`sol-out-interest`, `NT$ ` + estInterest + ` 萬`);
+      setTxt(`sol-out-interest-note`, status === `danger` ? `若本金消滅，仍應檢視民法延遲利息時效！` : `若勝訴可依年息10%併計延遲利息（和解籌碼）`);
+
+      /* Update SVG Timeline Geometry (0..36M mapped to x: 40..640) */
+      const mapX = function (m) {
+        const clamped = Math.max(0, Math.min(36, m));
+        return 40 + (clamped / 36) * 600;
+      };
+
+      const cxClaim = mapX(claimM);
+      const cxWinEnd = mapX(windowEndM);
+      const cxSue = mapX(sueM);
+
+      const claimDot = document.getElementById(`tl-claim-dot`);
+      const claimLbl = document.getElementById(`tl-claim-label`);
+      const winBar = document.getElementById(`tl-window-bar`);
+      const winEndLbl = document.getElementById(`tl-win-end-label`);
+      const sueDot = document.getElementById(`tl-sue-dot`);
+      const sueLbl = document.getElementById(`tl-sue-label`);
+
+      if (claimDot) claimDot.setAttribute(`cx`, cxClaim);
+      if (claimLbl) {
+        claimLbl.setAttribute(`x`, cxClaim);
+        claimLbl.textContent = `申請 (` + claimM + `M)`;
+      }
+      if (winBar) {
+        winBar.setAttribute(`x`, cxClaim);
+        winBar.setAttribute(`width`, Math.max(8, cxWinEnd - cxClaim));
+        winBar.setAttribute(`fill`, status === `safe` ? `var(--secondary)` : `var(--tertiary)`);
+      }
+      if (winEndLbl) {
+        winEndLbl.setAttribute(`x`, Math.min(600, cxWinEnd));
+        winEndLbl.textContent = `6M止 (` + windowEndM + `M)`;
+      }
+      if (sueDot) {
+        sueDot.setAttribute(`cx`, cxSue);
+        sueDot.setAttribute(`fill`, status === `safe` ? `var(--secondary)` : `var(--error)`);
+      }
+      if (sueLbl) {
+        sueLbl.setAttribute(`x`, Math.min(615, cxSue));
+        sueLbl.setAttribute(`fill`, status === `safe` ? `var(--secondary)` : `var(--error)`);
+        sueLbl.textContent = `起訴 (` + sueM + `M)`;
+      }
+    }
+
+    /* =====================================================================
+       Practitioner Checklist Tracker
+       ===================================================================== */
+    function renderTracker() {
+      const list = document.getElementById(`practitioner-tracker`);
+      if (!list) return;
+
+      list.innerHTML = TRACKER_ITEMS.map(function (item) {
+        const isChecked = appState.checkedTracker.indexOf(item.id) !== -1;
+        return `
+          <li class="tracker-item ` + (isChecked ? `is-checked` : ``) + `">
+            <input type="checkbox" class="tracker-checkbox" id="` + item.id + `" ` + (isChecked ? `checked` : ``) + ` onchange="toggleTrackerItem('` + item.id + `')">
+            <label class="tracker-label" for="` + item.id + `">
+              <span class="tracker-title">` + item.title + `</span>
+              <span class="tracker-desc">` + item.desc + `</span>
+            </label>
+          </li>
+        `;
+      }).join(``);
+
+      const tag = document.getElementById(`tracker-score-tag`);
+      if (tag) {
+        tag.textContent = `防線完成度：` + appState.checkedTracker.length + ` / ` + TRACKER_ITEMS.length;
+      }
+    }
+
+    function toggleTrackerItem(id) {
+      const idx = appState.checkedTracker.indexOf(id);
+      if (idx === -1) {
+        appState.checkedTracker.push(id);
+      } else {
+        appState.checkedTracker.splice(idx, 1);
+      }
+      renderTracker();
+      persistState();
+    }
+
+    function resetChecklistTracker(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設清單`;
+      appState.checkedTracker = [];
+      renderTracker();
+      persistState();
+    }
+
+    /* =====================================================================
+       Scroll Reveal & Initialization
+       ===================================================================== */
+    function initScrollReveal() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach(function (s) { s.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      sections.forEach(function (s) { obs.observe(s); });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      if (typeof lucide !== `undefined`) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            if (!Array.isArray(appState.checkedTracker)) appState.checkedTracker = [];
+          }
+        } catch (e) {
+          /* Fallback to default state */
+        }
+      }
+
+      /* Restore UI state */
+      const syllogismBtns = document.querySelectorAll(`#sec-facts .btn-row .btn-secondary`);
+      if (syllogismBtns[appState.syllogismIndex]) {
+        selectSyllogismCase(appState.syllogismIndex, syllogismBtns[appState.syllogismIndex]);
+      } else {
+        selectSyllogismCase(0, syllogismBtns[0]);
+      }
+
+      selectHierarchyTier(appState.hierarchyIndex || 0);
+
+      const interpBtns = document.querySelectorAll(`#sec-hierarchy .btn-row .btn-secondary`);
+      if (interpBtns[appState.interpIndex]) {
+        selectInterpLens(appState.interpIndex, interpBtns[appState.interpIndex]);
+      } else {
+        selectInterpLens(0, interpBtns[0]);
+      }
+
+      initCharts();
+      renderPatternTable();
+      selectPatternRow(appState.selectedPatternIndex || 0);
+
+      applySolStateToDom();
+      computeAndRenderSol();
+      renderTracker();
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
