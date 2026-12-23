@@ -1,0 +1,2837 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>2026 政策房貸利率、通膨與好債配置深度視覺指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #b45309;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+      --pill-warm-bg: #f5e6c4;
+      --highlight-soft: #eef4f6;
+      --highlight-positive-bg: #eaf3ef;
+      --highlight-warn-bg: #fdf2f0;
+
+      /* Fonts (Non-Latin TC listed first, then Briefing families) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0.06em;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier bars & editorial typography */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--secondary);
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .prose-col {
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Quick Jump Nav inside Header */
+    .briefing-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.5rem 0.85rem;
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-chip:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .nav-chip .mono-tag {
+      font-family: var(--font-mono);
+      color: var(--secondary);
+    }
+
+    /* Figure Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .figure-card-accent {
+      border-top: 3px solid var(--primary-container);
+    }
+
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.65rem, 1.35rem + 0.9vw, 2.25rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .figure-delta {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .delta-up { color: var(--error); }
+    .delta-good { color: var(--positive); }
+    .delta-info { color: var(--secondary); }
+    .delta-amber { color: var(--tertiary); }
+
+    .figure-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.45;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-gold:hover {
+      background: var(--data-2);
+    }
+
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+    .btn-danger-outline:hover {
+      background: var(--highlight-warn-bg);
+      border-color: var(--error);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      font-size: var(--label-size);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Segmented button groups */
+    .seg-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.8rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .seg-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Section layouts */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-grid-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .tag-warm {
+      display: inline-block;
+      background: var(--pill-warm-bg);
+      color: var(--tertiary);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    .tag-pine {
+      display: inline-block;
+      background: var(--highlight-positive-bg);
+      color: var(--positive);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    .tag-warn {
+      display: inline-block;
+      background: var(--highlight-warn-bg);
+      color: var(--error);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Interactive Anatomy & Charts */
+    .viz-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .viz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .viz-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .viz-sub {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .svg-stage {
+      width: 100%;
+      min-height: 290px;
+      display: block;
+    }
+
+    .svg-stage-tall {
+      width: 100%;
+      min-height: 330px;
+      display: block;
+    }
+
+    /* SVG token styling classes (zero inline hex) */
+    .svg-bg-subtle { fill: var(--background); }
+    .svg-card-fill { fill: var(--surface-container); }
+    .svg-gridline { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; }
+    .svg-axis { stroke: var(--on-surface); stroke-width: 1.25; }
+    .svg-text-main { fill: var(--on-surface); font-family: var(--font-body); }
+    .svg-text-muted { fill: var(--on-surface-variant); font-family: var(--font-mono); }
+    .svg-text-label { fill: var(--on-surface); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .svg-text-invert { fill: var(--on-primary); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .svg-data-1 { fill: var(--data-1); }
+    .svg-data-2 { fill: var(--data-2); }
+    .svg-data-3 { fill: var(--data-3); }
+    .svg-data-4 { fill: var(--data-4); }
+    .svg-data-context { fill: var(--data-context); }
+    .svg-stroke-1 { stroke: var(--data-1); fill: none; }
+    .svg-stroke-2 { stroke: var(--data-2); fill: none; }
+    .svg-stroke-3 { stroke: var(--data-3); fill: none; }
+    .svg-stroke-4 { stroke: var(--data-4); fill: none; }
+    .svg-stroke-context { stroke: var(--data-context); fill: none; }
+    .svg-gold-fill { fill: var(--primary-container); }
+    .svg-warn-bg { fill: var(--highlight-warn-bg); }
+    .svg-pine-bg { fill: var(--highlight-positive-bg); }
+    .svg-interactive-block { cursor: pointer; transition: opacity var(--dur-short) var(--ease-out); }
+    .svg-interactive-block:hover { opacity: 0.88; }
+
+    /* Anatomy Inspector Cards */
+    .anatomy-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .anatomy-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-left-color var(--dur-micro) var(--ease-out);
+    }
+
+    .anatomy-item:hover {
+      background: var(--surface-container);
+    }
+
+    .anatomy-item.is-selected {
+      background: var(--highlight-soft);
+      border-left-color: var(--secondary);
+    }
+
+    .anatomy-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 600;
+    }
+
+    .anatomy-item-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .anatomy-item-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .briefing-table th {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    .briefing-table th.num,
+    .briefing-table td.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .briefing-table td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+
+    .briefing-table tbody tr {
+      transition: background-color var(--dur-micro) var(--ease-out);
+      cursor: pointer;
+    }
+
+    .briefing-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+
+    .briefing-table tbody tr.is-highlighted {
+      background: var(--highlight-soft);
+    }
+
+    .briefing-table tbody tr.row-crossover td:first-child {
+      border-left: 3px solid var(--data-4);
+    }
+
+    /* Controls & Forms (Always-visible labels above inputs) */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+
+    .field-label-unit {
+      font-family: var(--font-mono);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 105px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .text-input,
+    .num-input,
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .num-input {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .select-input {
+      padding-right: 2rem;
+    }
+
+    .text-input:focus,
+    .num-input:focus,
+    .select-input:focus {
+      border-color: var(--outline);
+    }
+
+    /* Comparison Result Cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .plan-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .plan-card.plan-winner {
+      border-color: var(--secondary);
+      box-shadow: inset 0 3px 0 var(--secondary);
+    }
+
+    .plan-card.plan-gold {
+      border-color: var(--data-2);
+      box-shadow: inset 0 3px 0 var(--primary-container);
+    }
+
+    .plan-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .plan-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .step-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .step-cell {
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .step-cell-yr {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+
+    .step-cell-pmt {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    .step-cell-rate {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--secondary);
+    }
+
+    /* Container queries for adaptive cards */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    @container (min-width: 520px) {
+      .adaptive-two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    @container (max-width: 519px) {
+      .adaptive-two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Inline Status & Empty State */
+    .inline-status {
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .inline-status.is-positive {
+      background: var(--highlight-positive-bg);
+      color: var(--positive);
+    }
+
+    .inline-status.is-warning {
+      background: var(--highlight-warn-bg);
+      color: var(--error);
+    }
+
+    .empty-state {
+      background: var(--surface-container);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .footer-source {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .split-grid,
+      .split-grid-equal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .slider-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .viz-panel,
+      .plan-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER & EXECUTIVE DASHBOARD OVERVIEW -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BRIEFING · 2026/12/23</span>
+          <span class="dossier-meta">政策房貸利率簡報與抗通膨配置互動指南</span>
+        </div>
+        <span class="dossier-meta">基準利率 I = 1.845%（升息半碼）</span>
+      </div>
+
+      <h1 class="hero-title">房貸地板價升至 2.31%：政策補貼退場、通膨侵蝕與好債套利全解析</h1>
+
+      <p class="standfirst">
+        中華郵政自 2026 年 12 月 23 日起調升二年期定期儲金機動利率半碼（+0.125%）至 1.845%，且財政部已定調不再加碼補貼。青安房貸 3.0 的階段性優惠與公教築巢優利貸的「一段式地板價」結構，將在第 7 年迎來關鍵交叉。
+      </p>
+
+      <nav class="briefing-nav" aria-label="章節快速導覽">
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-anatomy')">
+          <span class="mono-tag">01</span> 利率結構解剖圖
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-explorer')">
+          <span class="mono-tag">02</span> 階梯交叉曲線與利率表
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-inflation')">
+          <span class="mono-tag">03</span> 通膨與好債槓桿實驗室
+        </button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-calculator')">
+          <span class="mono-tag">04</span> 情境試算機與追蹤紀錄
+        </button>
+      </nav>
+
+      <div class="kpi-grid" aria-label="最新政策利率關鍵指標">
+        <article class="figure-card figure-card-accent">
+          <div class="figure-label">
+            <span>政策基準利率 I</span>
+            <span class="tag-warm">郵政二年期定儲</span>
+          </div>
+          <div class="figure-value">1.845%</div>
+          <div class="figure-delta delta-up">
+            <i data-lucide="trending-up" width="15" height="15" aria-hidden="true"></i>
+            <span>+0.125%（調整前 1.720%）</span>
+          </div>
+          <p class="figure-note">未達 500 萬元機動利率。2026/12/23 起生效，為公股與政策房貸計息基準。</p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-label">
+            <span>房貸地板價 / 公教築巢</span>
+            <span class="tag-pine">一段式 I + 0.465%</span>
+          </div>
+          <div class="figure-value">2.310%</div>
+          <div class="figure-delta delta-info">
+            <span>前年地板 2.185% → 現 2.310%</span>
+          </div>
+          <p class="figure-note">銀行端最少賺取 0.465% 固定加碼；公教築巢優利貸全期無補貼退場問題。</p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-label">
+            <span>青安房貸 3.0（前 3 年）</span>
+            <span class="tag-warm">合補 2 碼 (-0.5%)</span>
+          </div>
+          <div class="figure-value">1.900%</div>
+          <div class="figure-delta delta-up">
+            <span>+0.125%（調整前 1.775%）</span>
+          </div>
+          <p class="figure-note">政府補貼 1.5 碼 (0.375%) 加公股行庫減收半碼 (0.125%)，不再額外加碼補貼。</p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-label">
+            <span>青安 3.0 第 7 年起（退場）</span>
+            <span class="tag-warn">全額 I + 0.555%</span>
+          </div>
+          <div class="figure-value">2.400%</div>
+          <div class="figure-delta delta-amber">
+            <span>高於地板價 +0.090%</span>
+          </div>
+          <p class="figure-note">第 4–6 年補貼逐年遞減半碼，第 7 年補貼完全退場後高於公教築巢 2.310%。</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 01: INTERACTIVE RATE ANATOMY DIAGRAM -->
+    <section id="sec-anatomy" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="index-num">01</span>
+            <span class="dossier-pill">ANATOMY · 計息公式解剖</span>
+          </div>
+          <span class="dossier-meta">點選年份與方案，拆解銀行加碼與補貼結構</span>
+        </div>
+        <h2 class="section-title">銀行端最少穩賺 0.465%：看懂基準利率、原始加碼與補貼退場的連動關係</h2>
+        <div class="prose-col">
+          <p>
+            台灣多數政策性與優惠房貸以「中華郵政二年期定儲機動利率（I）」為地板基準。一般銀行房貸地板價與臺銀「公教築巢優利貸」採<strong>固定加碼 0.465%</strong>；而 2026 年 8 月 1 日起實施的「青安房貸 3.0」一段式原始加碼為 <strong>0.555%</strong>，前 3 年靠政府與行庫合力補貼 2 碼（0.500%）壓低至 1.900%，但第 4 年起每年縮水半碼，至第 7 年完全退場。
+          </p>
+        </div>
+      </div>
+
+      <div class="viz-panel">
+        <div class="viz-header">
+          <div>
+            <h3 class="viz-title">互動式房貸利率構成堆疊圖</h3>
+            <span class="viz-sub" id="anatomy-subtitle">目前檢視：青安房貸 3.0（前 3 年）· 最新基準 I = 1.845%</span>
+          </div>
+          <div class="seg-group" role="group" aria-label="切換基準利率情境">
+            <button type="button" class="seg-btn" id="btn-bench-pre" onclick="setAnatomyBenchmark('pre')">調整前 I = 1.720%</button>
+            <button type="button" class="seg-btn is-active" id="btn-bench-now" onclick="setAnatomyBenchmark('now')">最新 I = 1.845%</button>
+            <button type="button" class="seg-btn" id="btn-bench-plus" onclick="setAnatomyBenchmark('plus')">假設再升半碼 I = 1.970%</button>
+          </div>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="選擇貸款階段">
+          <button type="button" class="seg-btn is-active" id="btn-stage-y1" onclick="setAnatomyStage('y1')">青安 3.0 · 前 3 年</button>
+          <button type="button" class="seg-btn" id="btn-stage-y4" onclick="setAnatomyStage('y4')">青安 3.0 · 第 4 年</button>
+          <button type="button" class="seg-btn" id="btn-stage-y5" onclick="setAnatomyStage('y5')">青安 3.0 · 第 5 年</button>
+          <button type="button" class="seg-btn" id="btn-stage-y6" onclick="setAnatomyStage('y6')">青安 3.0 · 第 6 年</button>
+          <button type="button" class="seg-btn" id="btn-stage-y7" onclick="setAnatomyStage('y7')">青安 3.0 · 第 7 年起</button>
+          <button type="button" class="seg-btn" id="btn-stage-cs" onclick="setAnatomyStage('cs')">公教築巢 / 銀行地板價</button>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <svg id="svg-anatomy" class="svg-stage" viewBox="0 0 640 310" role="img" aria-label="房貸利率結構堆疊與補貼扣減圖"></svg>
+          </div>
+
+          <div class="anatomy-detail-list" id="anatomy-details">
+            <div class="anatomy-item is-selected" id="anat-card-base" onclick="highlightAnatomyPart('base')">
+              <div class="anatomy-item-head">
+                <span>1. 基準利率 I（中華郵政二年期定儲）</span>
+                <span class="anatomy-item-val" id="anat-val-base">1.845%</span>
+              </div>
+              <div class="anatomy-item-desc" id="anat-desc-base">
+                2026/12/23 起調升半碼（+0.125%），所有機動計息方案同步等幅上調。
+              </div>
+            </div>
+
+            <div class="anatomy-item" id="anat-card-margin" onclick="highlightAnatomyPart('margin')">
+              <div class="anatomy-item-head">
+                <span>2. 銀行原始加碼（利潤結構）</span>
+                <span class="anatomy-item-val" id="anat-val-margin">+0.555%</span>
+              </div>
+              <div class="anatomy-item-desc" id="anat-desc-margin">
+                銀行地板價至少加碼 0.465% 起跳；青安 3.0 原始加碼為 0.555%（未補貼前為 2.400%）。
+              </div>
+            </div>
+
+            <div class="anatomy-item" id="anat-card-subsidy" onclick="highlightAnatomyPart('subsidy')">
+              <div class="anatomy-item-head">
+                <span>3. 政府與公股行庫補貼折減</span>
+                <span class="anatomy-item-val" id="anat-val-subsidy">-0.500%</span>
+              </div>
+              <div class="anatomy-item-desc" id="anat-desc-subsidy">
+                前 3 年由政府補貼 1.5 碼（0.375%）與行庫減收半碼（0.125%），第 4 年起逐年遞減半碼。
+              </div>
+            </div>
+
+            <div class="aside-box">
+              <div class="anatomy-item-head">
+                <span>最終適用實付利率</span>
+                <span class="figure-value" style="font-size: 1.5rem;" id="anat-val-final">1.900%</span>
+              </div>
+              <div class="anatomy-item-desc" id="anat-compare-floor">
+                較目前銀行地板價 / 公教築巢優利貸（2.310%）低 0.410%。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: POLICY MORTGAGE EXPLORER & CROSSOVER CHART -->
+    <section id="sec-explorer" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="index-num">02</span>
+            <span class="dossier-pill">DATA EXPLORER · 利率軌跡與比較矩陣</span>
+          </div>
+          <span class="dossier-meta">資料來源：經濟日報與行政院人事行政總處公告規則</span>
+        </div>
+        <h2 class="section-title">第 7 年的利率黃金交叉：前 6 年享有補貼紅利，第 7 年起反高出地板價 0.09%</h2>
+        <div class="prose-col">
+          <p>
+            若以 30 年或 40 年期房貸全週期檢視，青安 3.0 屬於「前低後高」的階梯式補貼設計；公教築巢優利貸（2025–2027 年專案，臺灣銀行獨家）則採一段式 2.310% 機動計息，全期沒有補貼退場階梯問題。拖曳或點選下方年度節點，可觀察逐年利差變化。
+          </p>
+        </div>
+      </div>
+
+      <div class="viz-panel">
+        <div class="viz-header">
+          <div>
+            <h3 class="viz-title">政策房貸 1–10 年利率走勢與交叉點探索（單位：%）</h3>
+            <span class="viz-sub">點擊圖表任一年度或使用下方按鈕切換顯示調整前基準線</span>
+          </div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn is-active" id="btn-toggle-pre" onclick="togglePreLine()">顯示調整前基準線（虛線）</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportPolicyTableCsv()">
+              <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+              匯出利率表 CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <svg id="svg-trajectory" class="svg-stage-tall" viewBox="0 0 640 330" role="img" aria-label="青安房貸 3.0 與公教築巢優利貸 1 至 10 年利率階梯交叉曲線圖"></svg>
+          </div>
+
+          <div class="card-wrapper">
+            <div class="aside-box">
+              <div class="figure-label">
+                <span>年度交叉點檢視器</span>
+                <span class="tag-warm" id="traj-yr-badge">第 7 年（補貼完全退場）</span>
+              </div>
+              <div class="field-group" style="margin: var(--space-md) 0;">
+                <label class="field-label" for="slider-traj-year">
+                  <span>檢視貸款年度</span>
+                  <span class="field-label-unit" id="traj-yr-label">第 7 年</span>
+                </label>
+                <input type="range" id="slider-traj-year" min="1" max="10" step="1" value="7" oninput="setTrajectoryYear(this.value)">
+              </div>
+
+              <div class="adaptive-two-col">
+                <div class="figure-card">
+                  <span class="figure-label">青安 3.0 最新利率</span>
+                  <span class="figure-value" id="traj-youth-rate" style="font-size: 1.5rem;">2.400%</span>
+                  <span class="figure-delta delta-amber" id="traj-youth-sub">無補貼 (I + 0.555%)</span>
+                </div>
+                <div class="figure-card">
+                  <span class="figure-label">公教築巢 / 地板價</span>
+                  <span class="figure-value" id="traj-cs-rate" style="font-size: 1.5rem;">2.310%</span>
+                  <span class="figure-delta delta-info">一段式 (I + 0.465%)</span>
+                </div>
+              </div>
+
+              <div class="inline-status is-warning" id="traj-spread-status" style="margin-top: var(--space-md);">
+                第 7 年起青安 3.0 比公教築巢／地板價高出 +0.090%（每 1,000 萬本金每年多約 9,000 元利息）。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="briefing-table" id="policy-rate-table">
+            <thead>
+              <tr>
+                <th>貸款方案</th>
+                <th>承作機構</th>
+                <th>計息公式（基準利率 I = 1.845%）</th>
+                <th class="num">調整前利率</th>
+                <th class="num">最新適用利率</th>
+                <th class="num">與地板價差</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-year="1" onclick="setTrajectoryYear(1)">
+                <td><strong>青安房貸 3.0（前 3 年）</strong></td>
+                <td>八大公股銀行</td>
+                <td><code>I + 0.555% - 0.500%</code>（政府與行庫合補 2 碼）</td>
+                <td class="num">1.775%</td>
+                <td class="num"><strong>1.900%</strong></td>
+                <td class="num delta-good">-0.410%</td>
+              </tr>
+              <tr data-year="4" onclick="setTrajectoryYear(4)">
+                <td><strong>青安房貸 3.0（第 4 年）</strong></td>
+                <td>八大公股銀行</td>
+                <td><code>I + 0.555% - 0.375%</code>（補貼減半碼）</td>
+                <td class="num">1.900%</td>
+                <td class="num"><strong>2.025%</strong></td>
+                <td class="num delta-good">-0.285%</td>
+              </tr>
+              <tr data-year="5" onclick="setTrajectoryYear(5)">
+                <td><strong>青安房貸 3.0（第 5 年）</strong></td>
+                <td>八大公股銀行</td>
+                <td><code>I + 0.555% - 0.250%</code>（補貼再減半碼）</td>
+                <td class="num">2.025%</td>
+                <td class="num"><strong>2.150%</strong></td>
+                <td class="num delta-good">-0.160%</td>
+              </tr>
+              <tr data-year="6" onclick="setTrajectoryYear(6)">
+                <td><strong>青安房貸 3.0（第 6 年）</strong></td>
+                <td>八大公股銀行</td>
+                <td><code>I + 0.555% - 0.125%</code>（補貼僅剩半碼）</td>
+                <td class="num">2.150%</td>
+                <td class="num"><strong>2.275%</strong></td>
+                <td class="num delta-good">-0.035%</td>
+              </tr>
+              <tr data-year="7" class="row-crossover is-highlighted" onclick="setTrajectoryYear(7)">
+                <td><strong>青安房貸 3.0（第 7 年起）</strong></td>
+                <td>八大公股銀行</td>
+                <td><code>I + 0.555%</code>（補貼完全退場）</td>
+                <td class="num">2.275%</td>
+                <td class="num"><strong>2.400%</strong></td>
+                <td class="num delta-up">+0.090%</td>
+              </tr>
+              <tr data-year="7" onclick="setTrajectoryYear(7)">
+                <td><strong>公教築巢優利貸（2025–2027）</strong></td>
+                <td>臺灣銀行獨家</td>
+                <td><code>I + 0.465%</code>（一段式機動計息）</td>
+                <td class="num">2.185%</td>
+                <td class="num"><strong>2.310%</strong></td>
+                <td class="num delta-info">0.000%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: INFLATION EROSION & GOOD DEBT ARBITRAGE LAB -->
+    <section id="sec-inflation" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="index-num">03</span>
+            <span class="dossier-pill">INFLATION &amp; LEVERAGE · 通膨侵蝕與好債模型</span>
+          </div>
+          <span class="dossier-meta">互動視覺實驗室：銀行定存、台幣保單與零利率分期套利</span>
+        </div>
+        <h2 class="section-title">定存利率再怎麼升也跑不贏通膨：看懂「實質負利率」與「好債轉投資」的時間價值</h2>
+        <div class="prose-col">
+          <p>
+            郵局與銀行定存利率即便調升半碼至 1.845%，長期仍低於實質通膨水準；把大筆資金停泊在定存或買入台幣長年期儲蓄險等待增值，往往面臨<strong>解約現價偏低與槓桿比不佳</strong>的問題（台幣保單的合理用途在於醫療險保障或投資型連結，而非傳統儲蓄增值）。反之，若懂得運用低利房貸或「信用卡分期零利率」等好債工具——先繳第一期，將後續 11 期資金先行轉投資於跑贏通膨的資產——便能透過時間差賺取實質利差。
+          </p>
+        </div>
+      </div>
+
+      <div class="split-grid-equal">
+        <!-- LAB A: Purchasing Power Erosion -->
+        <div class="viz-panel">
+          <div class="viz-header">
+            <div>
+              <h3 class="viz-title">視覺實驗 A：10 年實質購買力與利差比較</h3>
+              <span class="viz-sub">基準：本金 100 萬元 · 郵局二年期定儲 1.845%</span>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="slider-lab-inf">
+                <span>假設年通膨率</span>
+                <span class="field-label-unit" id="lab-inf-display">2.5%</span>
+              </label>
+              <input type="range" id="slider-lab-inf" min="1.5" max="4.0" step="0.1" value="2.5" oninput="updateInflationLab()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="slider-lab-ret">
+                <span>轉投資年化報酬率</span>
+                <span class="field-label-unit" id="lab-ret-display">6.0%</span>
+              </label>
+              <input type="range" id="slider-lab-ret" min="2.5" max="9.0" step="0.5" value="6.0" oninput="updateInflationLab()">
+            </div>
+          </div>
+
+          <svg id="svg-inflation" class="svg-stage" viewBox="0 0 540 280" role="img" aria-label="10年期定存、通膨侵蝕與轉投資實質購買力比較曲線圖"></svg>
+
+          <div class="kpi-grid">
+            <div class="figure-card">
+              <span class="figure-label">10 年後定存實質購買力</span>
+              <span class="figure-value" id="lab-deposit-real" style="font-size: 1.35rem;">93.8 萬</span>
+              <span class="figure-delta delta-up" id="lab-deposit-diff">實質縮水 -6.2%</span>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">10 年後轉投資實質價值</span>
+              <span class="figure-value" id="lab-invest-real" style="font-size: 1.35rem;">139.9 萬</span>
+              <span class="figure-delta delta-good" id="lab-invest-diff">跑贏通膨 +39.9%</span>
+            </div>
+          </div>
+
+          <div class="aside-box">
+            <strong>工具配置定位檢核：</strong>
+            <span style="font-size: 0.875rem; color: var(--on-surface-variant);">
+              定存與台幣長年期增額保單易被通膨侵蝕、現價與槓桿比偏低；台幣保單應聚焦<strong>醫療險</strong>（轉嫁風險）與<strong>投資型保單</strong>，把資金保留給高槓桿效益資產。
+            </span>
+          </div>
+        </div>
+
+        <!-- LAB B: 0% Installment Good Debt Arbitrage -->
+        <div class="viz-panel">
+          <div class="viz-header">
+            <div>
+              <h3 class="viz-title">視覺實驗 B：0% 分期 12 期「好債套利」沙盤</h3>
+              <span class="viz-sub">繳第 1 期，其餘 11 期資金先投入生息資產</span>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="select-card-amount">
+                <span>刷卡分期總消費金額</span>
+                <span class="field-label-unit">12 期 0 利率</span>
+              </label>
+              <select id="select-card-amount" class="select-input" onchange="updateArbitrageLab()">
+                <option value="60000">60,000 元（每期 5,000 元）</option>
+                <option value="120000" selected>120,000 元（每期 10,000 元）</option>
+                <option value="240000">240,000 元（每期 20,000 元）</option>
+                <option value="360000">360,000 元（每期 30,000 元）</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="slider-arb-month">
+                <span>檢視還款與套利月份</span>
+                <span class="field-label-unit" id="arb-month-display">第 1 期（啟動套利）</span>
+              </label>
+              <input type="range" id="slider-arb-month" min="1" max="12" step="1" value="1" oninput="updateArbitrageLab()">
+            </div>
+          </div>
+
+          <svg id="svg-arbitrage" class="svg-stage" viewBox="0 0 540 280" role="img" aria-label="信用卡 12 期零利率分期逐月資金留存與套利收益視覺圖"></svg>
+
+          <div class="kpi-grid">
+            <div class="figure-card">
+              <span class="figure-label">第 1 期後留存轉投資本金</span>
+              <span class="figure-value" id="arb-retained-cap" style="font-size: 1.35rem;">110,000 元</span>
+              <span class="figure-delta delta-info" id="arb-retained-pct">佔總額 91.7% 先行生息</span>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">12 期累積淨套利收益</span>
+              <span class="figure-value" id="arb-total-profit" style="font-size: 1.35rem;">+3,355 元</span>
+              <span class="figure-delta delta-good" id="arb-yield-used">依年化 6.0% 計算</span>
+            </div>
+          </div>
+
+          <div class="aside-box">
+            <strong>好債與壞債的分野：</strong>
+            <span style="font-size: 0.875rem; color: var(--on-surface-variant);">
+              一次付清會讓資金立即失去複利機會；善用 0% 分期保留現金流，將後續 11 期應付款轉投資，只要報酬率大於 0 與通膨率，即完成正向套利。
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: INTERACTIVE MORTGAGE & INFLATION SCENARIO CALCULATOR + TRACKER -->
+    <section id="sec-calculator" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="index-num">04</span>
+            <span class="dossier-pill">CALCULATOR &amp; TRACKER · 情境試算與追蹤</span>
+          </div>
+          <span class="dossier-meta">即時精算月付金變化、總利息差異與通膨實質折現</span>
+        </div>
+        <h2 class="section-title">房貸升息與通膨實質負擔試算機：測試你的金額、年限與身分資格</h2>
+        <div class="prose-col">
+          <p>
+            調整下方貸款總金額、預計年限（30 年或 40 年）、寬限期、身分資格與央行利率假設，系統會即時對比「青安房貸 3.0」與「公教築巢優利貸 / 銀行地板價」的全期還款結構，並允許將不同情境儲存至下方追蹤清單進行跨方案比較。
+          </p>
+        </div>
+      </div>
+
+      <!-- Preset Buttons -->
+      <div class="viz-panel">
+        <div class="viz-header">
+          <h3 class="viz-title">快速情境範本與參數設定</h3>
+          <div class="seg-group">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyPreset('firsthome')">首購 1,000 萬 · 40 年 · 青安</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyPreset('civil')">公教 1,200 萬 · 30 年 · 築巢</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyPreset('taipei')">雙北 1,500 萬 · 30 年 · 寬限 3 年</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyPreset('stress')">升一碼壓力測試 (+0.25%)</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="input-loan-amount">
+              <span>貸款總金額（萬元）</span>
+              <span class="field-label-unit" id="calc-amount-tag">1,200 萬</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="slider-loan-amount" min="300" max="3000" step="50" value="1200" oninput="syncAmountFromSlider(this.value)">
+              <input type="number" id="input-loan-amount" class="num-input" min="100" max="5000" step="10" value="1200" oninput="syncAmountFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="select-loan-years">
+              <span>預計貸款年限</span>
+              <span class="field-label-unit">常見 30 / 40 年</span>
+            </label>
+            <select id="select-loan-years" class="select-input" onchange="updateCalculator()">
+              <option value="20">20 年期（240 期）</option>
+              <option value="30" selected>30 年期（360 期）</option>
+              <option value="40">40 年期（480 期）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="select-grace-years">
+              <span>寬限期（只繳息不還本）</span>
+              <span class="field-label-unit">0 – 5 年</span>
+            </label>
+            <select id="select-grace-years" class="select-input" onchange="updateCalculator()">
+              <option value="0">無寬限期（第 1 年起攤還本息）</option>
+              <option value="2">寬限期 2 年</option>
+              <option value="3" selected>寬限期 3 年</option>
+              <option value="5">寬限期 5 年</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="select-identity">
+              <span>申貸人資格條件</span>
+              <span class="field-label-unit">核貸適用性檢核</span>
+            </label>
+            <select id="select-identity" class="select-input" onchange="updateCalculator()">
+              <option value="youth" selected>符合新青安 3.0（未滿 50 歲且年收 200 萬以下）</option>
+              <option value="civil">具公教人員身分（適用築巢優利貸）</option>
+              <option value="both">雙資格皆符合（可擇優比較）</option>
+              <option value="general">一般首購身分（銀行地板價 I + 0.465%）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="select-rate-scenario">
+              <span>基準利率情境 I（中華郵政二年期定儲）</span>
+              <span class="field-label-unit">1 碼 = 0.25%</span>
+            </label>
+            <select id="select-rate-scenario" class="select-input" onchange="updateCalculator()">
+              <option value="1.720">調整前水準（I = 1.720%）</option>
+              <option value="1.845" selected>2026/12/23 最新公告（I = 1.845%）</option>
+              <option value="1.970">模擬再升半碼（I = 1.970%）</option>
+              <option value="2.095">模擬再升一碼（I = 2.095%）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-calc-inf">
+              <span>通膨折現率假設（%）</span>
+              <span class="field-label-unit">評估實質還款負擔</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="slider-calc-inf" min="1.0" max="4.0" step="0.1" value="2.2" oninput="syncInflationFromSlider(this.value)">
+              <input type="number" id="input-calc-inf" class="num-input" min="0.5" max="6.0" step="0.1" value="2.2" oninput="syncInflationFromNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div id="eligibility-banner" class="inline-status is-positive">
+          資格提示：符合新青安 3.0 資格（年齡未滿 50 歲且年所得 200 萬以下），前 6 年享有補貼，第 7 年起恢復 2.400%。
+        </div>
+
+        <!-- Lead with the Answer: Comparison Cards -->
+        <div class="compare-grid">
+          <article class="plan-card plan-gold" id="card-youth-result">
+            <div class="plan-header">
+              <div>
+                <h4 class="plan-title">青安房貸 3.0（階梯補貼）</h4>
+                <span class="viz-sub" id="youth-card-sub">八大公股銀行 · 前 3 年 1.900% → 第 7 年起 2.400%</span>
+              </div>
+              <span class="tag-warm" id="youth-badge">主選方案</span>
+            </div>
+
+            <div class="kpi-grid">
+              <div>
+                <div class="figure-label">前 3 年每月還款</div>
+                <div class="figure-value" id="youth-pmt-y1" style="font-size: 1.6rem;">19,000 元</div>
+                <div class="figure-note" id="youth-pmt-y1-note">寬限期僅繳息（無寬限則約 43,759 元）</div>
+              </div>
+              <div>
+                <div class="figure-label">第 7 年起穩定月付</div>
+                <div class="figure-value" id="youth-pmt-y7" style="font-size: 1.6rem;">49,185 元</div>
+                <div class="figure-note" id="youth-pmt-y7-note">補貼退場後利率 2.400%</div>
+              </div>
+            </div>
+
+            <div class="step-breakdown" id="youth-step-breakdown">
+              <div class="step-cell">
+                <div class="step-cell-yr">第 4 年</div>
+                <div class="step-cell-pmt" id="youth-pmt-y4">46,791 元</div>
+                <div class="step-cell-rate" id="youth-rate-y4">2.025%</div>
+              </div>
+              <div class="step-cell">
+                <div class="step-cell-yr">第 5 年</div>
+                <div class="step-cell-pmt" id="youth-pmt-y5">47,550 元</div>
+                <div class="step-cell-rate" id="youth-rate-y5">2.150%</div>
+              </div>
+              <div class="step-cell">
+                <div class="step-cell-yr">第 6 年</div>
+                <div class="step-cell-pmt" id="youth-pmt-y6">48,337 元</div>
+                <div class="step-cell-rate" id="youth-rate-y6">2.275%</div>
+              </div>
+            </div>
+
+            <div class="aside-box" style="margin-top: auto;">
+              <div class="figure-label">
+                <span>全期累積總利息</span>
+                <span class="figure-value" style="font-size: 1.15rem;" id="youth-total-int">489.2 萬</span>
+              </div>
+              <div class="figure-label" style="margin-top: var(--space-xs);">
+                <span>升息半碼 (+0.125%) 額外增加利息</span>
+                <span class="figure-delta delta-up" id="youth-hike-delta">+27.1 萬</span>
+              </div>
+              <div class="figure-label" style="margin-top: var(--space-xs);">
+                <span>通膨折現後實質總還款現值</span>
+                <span class="figure-delta delta-good" id="youth-real-pv">1,218.4 萬</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="plan-card plan-winner" id="card-cs-result">
+            <div class="plan-header">
+              <div>
+                <h4 class="plan-title" id="cs-card-title">公教築巢優利貸 / 地板價</h4>
+                <span class="viz-sub" id="cs-card-sub">臺灣銀行獨家 / 銀行地板價 · 一段式固定加碼 2.310%</span>
+              </div>
+              <span class="tag-pine" id="cs-badge">一段式基準</span>
+            </div>
+
+            <div class="kpi-grid">
+              <div>
+                <div class="figure-label">前 3 年每月還款</div>
+                <div class="figure-value" id="cs-pmt-y1" style="font-size: 1.6rem;">23,100 元</div>
+                <div class="figure-note" id="cs-pmt-y1-note">寬限期僅繳息</div>
+              </div>
+              <div>
+                <div class="figure-label">第 7 年起穩定月付</div>
+                <div class="figure-value" id="cs-pmt-y7" style="font-size: 1.6rem;">49,478 元</div>
+                <div class="figure-note" id="cs-pmt-y7-note">全期維持 2.310%（無退場階梯）</div>
+              </div>
+            </div>
+
+            <div class="step-breakdown">
+              <div class="step-cell">
+                <div class="step-cell-yr">第 4–6 年</div>
+                <div class="step-cell-pmt" id="cs-pmt-y4">49,478 元</div>
+                <div class="step-cell-rate" id="cs-rate-y4">2.310%</div>
+              </div>
+              <div class="step-cell">
+                <div class="step-cell-yr">全期利差結論</div>
+                <div class="step-cell-pmt" id="compare-int-diff">-21.5 萬</div>
+                <div class="step-cell-rate" id="compare-int-winner">青安 3.0 較省息</div>
+              </div>
+            </div>
+
+            <div class="aside-box" style="margin-top: auto;">
+              <div class="figure-label">
+                <span>全期累積總利息</span>
+                <span class="figure-value" style="font-size: 1.15rem;" id="cs-total-int">510.7 萬</span>
+              </div>
+              <div class="figure-label" style="margin-top: var(--space-xs);">
+                <span>升息半碼 (+0.125%) 額外增加利息</span>
+                <span class="figure-delta delta-up" id="cs-hike-delta">+27.6 萬</span>
+              </div>
+              <div class="figure-label" style="margin-top: var(--space-xs);">
+                <span>通膨折現後實質總還款現值</span>
+                <span class="figure-delta delta-good" id="cs-real-pv">1,227.6 萬</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Dynamic Payment Chart -->
+        <div>
+          <div class="viz-header" style="border-bottom: none; padding-bottom: 0;">
+            <h4 class="viz-title" style="font-size: 1.05rem;">全期年度月付金走勢比較圖（元／月）</h4>
+            <span class="viz-sub" id="calc-chart-sub">反映寬限期結束跳升與青安第 4–7 年階梯調整</span>
+          </div>
+          <svg id="svg-calc-payments" class="svg-stage" viewBox="0 0 800 260" role="img" aria-label="全期月付金走勢比較圖"></svg>
+        </div>
+
+        <!-- Save Scenario Action Bar -->
+        <div class="form-grid" style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="input-scenario-name">
+              <span>為此情境命名以加入追蹤清單</span>
+              <span class="field-label-unit">自動儲存於工作區</span>
+            </label>
+            <input type="text" id="input-scenario-name" class="text-input" placeholder="例如：自住新房 1200 萬 / 30 年（留空自動命名）" maxlength="40">
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary" style="width: 100%;" onclick="saveCurrentScenario()">
+              <i data-lucide="bookmark-plus" width="17" height="17" aria-hidden="true"></i>
+              儲存目前試算情境至追蹤表
+            </button>
+          </div>
+        </div>
+        <div id="save-feedback" class="inline-status" style="display: none;"></div>
+      </div>
+
+      <!-- SAVED SCENARIO TRACKER -->
+      <div class="viz-panel">
+        <div class="viz-header">
+          <div>
+            <h3 class="viz-title">個人房貸情境追蹤清單</h3>
+            <span class="viz-sub" id="tracker-summary-count">目前尚未儲存情境</span>
+          </div>
+          <div class="seg-group">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-tracker" onclick="exportTrackerCsv()" disabled>
+              <i data-lucide="download" width="15" height="15" aria-hidden="true"></i>
+              匯出追蹤清單 CSV
+            </button>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="btn-clear-tracker" onclick="clearTracker(this)" disabled>
+              <i data-lucide="trash-2" width="15" height="15" aria-hidden="true"></i>
+              清空紀錄
+            </button>
+          </div>
+        </div>
+
+        <div id="tracker-empty-state" class="empty-state">
+          <i data-lucide="folder-open" width="28" height="28" aria-hidden="true"></i>
+          <strong>尚未建立追蹤情境</strong>
+          <p style="margin: 0; max-width: 48ch; color: var(--on-surface-variant); font-size: 0.9rem;">
+            在上方試算機調整貸款金額、年限、寬限期或升息幅度後，點擊「儲存目前試算情境至追蹤表」，即可在此並排比較多個買房方案，並跨工作階段保留紀錄。
+          </p>
+        </div>
+
+        <div class="table-wrap" id="tracker-table-wrap" style="display: none;">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>情境名稱</th>
+                <th>貸款規格</th>
+                <th class="num">基準 I</th>
+                <th class="num">青安前3年 / 第7年月付</th>
+                <th class="num">地板 / 公教月付</th>
+                <th class="num">總利息差距</th>
+                <th class="num">操作</th>
+              </tr>
+            </thead>
+            <tbody id="tracker-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES & METHODOLOGY -->
+    <footer class="footer-source">
+      <div><strong>資料來源與計息口徑說明</strong></div>
+      <div>
+        1. 政策利率與規則來源：經濟日報與行政院人事行政總處公告規則、臺灣土地銀行青安房貸 3.0（2026 年 8 月 1 日實施）規格、臺灣銀行公教築巢優利貸（2025–2027 年專案），以及中華郵政 2026 年 12 月 23 日起調整之二年期定期儲金（未達 500 萬元）機動利率 1.845%。
+      </div>
+      <div>
+        2. 個人理財觀點來源：使用者筆記〈房貸利率與通膨解析〉與〈政策房貸利率表〉。月付金與總利息採用標準本息平均攤還法逐月模擬，青安 3.0 依第 1–3 年、第 4 年、第 5 年、第 6 年與第 7 年起階梯利率於剩餘期數重新攤還計算；實質還款現值依設定之年通膨率按月折現。
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ============================================================
+       STATE & CONSTANTS (No external mutations, backtick strings)
+       ============================================================ */
+    const APP_STATE = {
+      anatomyBench: 'now',       // 'pre' | 'now' | 'plus'
+      anatomyStage: 'y1',        // 'y1' | 'y4' | 'y5' | 'y6' | 'y7' | 'cs'
+      anatomyFocus: 'base',      // 'base' | 'margin' | 'subsidy'
+      trajYear: 7,
+      showPreLine: true,
+      labInflation: 2.5,
+      labReturn: 6.0,
+      arbAmount: 120000,
+      arbMonth: 1,
+      calc: {
+        amount: 1200,            // 萬元
+        years: 30,
+        grace: 3,
+        identity: 'youth',
+        benchmark: '1.845',
+        inflation: 2.2
+      },
+      savedScenarios: []
+    };
+
+    const BENCHMARKS = {
+      pre: { rate: 1.720, label: `調整前 I = 1.720%` },
+      now: { rate: 1.845, label: `最新基準 I = 1.845%` },
+      plus: { rate: 1.970, label: `假設再升半碼 I = 1.970%` }
+    };
+
+    const STAGE_META = {
+      y1: { name: `青安房貸 3.0（前 3 年）`, margin: 0.555, subsidy: 0.500, subNote: `政府補貼 1.5 碼 (0.375%) + 行庫減收半碼 (0.125%)` },
+      y4: { name: `青安房貸 3.0（第 4 年）`, margin: 0.555, subsidy: 0.375, subNote: `補貼減半碼，合計折減 1.5 碼 (0.375%)` },
+      y5: { name: `青安房貸 3.0（第 5 年）`, margin: 0.555, subsidy: 0.250, subNote: `補貼再減半碼，合計折減 1 碼 (0.250%)` },
+      y6: { name: `青安房貸 3.0（第 6 年）`, margin: 0.555, subsidy: 0.125, subNote: `補貼僅剩半碼 (0.125%)` },
+      y7: { name: `青安房貸 3.0（第 7 年起）`, margin: 0.555, subsidy: 0.000, subNote: `補貼完全退場，恢復一段式全額 I + 0.555%` },
+      cs: { name: `公教築巢優利貸 / 銀行地板價`, margin: 0.465, subsidy: 0.000, subNote: `一段式固定加碼 +0.465%，全期無補貼退場階梯` }
+    };
+
+    /* ============================================================
+       HELPERS & PERSISTENCE
+       ============================================================ */
+    function formatNum(num, decimals) {
+      return Number(num).toLocaleString('zh-TW', {
+        minimumFractionDigits: decimals || 0,
+        maximumFractionDigits: decimals || 0
+      });
+    }
+
+    function formatWan(ntd) {
+      return formatNum(ntd / 10000, 1) + ` 萬`;
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            calc: APP_STATE.calc,
+            savedScenarios: APP_STATE.savedScenarios,
+            anatomyBench: APP_STATE.anatomyBench,
+            anatomyStage: APP_STATE.anatomyStage,
+            trajYear: APP_STATE.trajYear,
+            labInflation: APP_STATE.labInflation,
+            labReturn: APP_STATE.labReturn,
+            arbAmount: APP_STATE.arbAmount
+          });
+        }
+      } catch (err) {
+        // Ignore persistence errors outside sandbox
+      }
+    }
+
+    function svgEl(tag, attrs, text) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      if (attrs) {
+        Object.keys(attrs).forEach(function (k) {
+          el.setAttribute(k, String(attrs[k]));
+        });
+      }
+      if (text !== undefined && text !== null) {
+        el.textContent = text;
+      }
+      return el;
+    }
+
+    /* ============================================================
+       SECTION 01: RATE ANATOMY INTERACTIVE SVG
+       ============================================================ */
+    function setAnatomyBenchmark(key) {
+      if (!BENCHMARKS[key]) return;
+      APP_STATE.anatomyBench = key;
+      ['pre', 'now', 'plus'].forEach(function (k) {
+        const btn = document.getElementById('btn-bench-' + k);
+        if (btn) btn.classList.toggle('is-active', k === key);
+      });
+      renderAnatomy();
+      persistState();
+    }
+
+    function setAnatomyStage(stage) {
+      if (!STAGE_META[stage]) return;
+      APP_STATE.anatomyStage = stage;
+      ['y1', 'y4', 'y5', 'y6', 'y7', 'cs'].forEach(function (k) {
+        const btn = document.getElementById('btn-stage-' + k);
+        if (btn) btn.classList.toggle('is-active', k === stage);
+      });
+      renderAnatomy();
+      persistState();
+    }
+
+    function highlightAnatomyPart(part) {
+      APP_STATE.anatomyFocus = part;
+      ['base', 'margin', 'subsidy'].forEach(function (p) {
+        const card = document.getElementById('anat-card-' + p);
+        if (card) card.classList.toggle('is-selected', p === part);
+      });
+      renderAnatomy();
+    }
+
+    function renderAnatomy() {
+      const bench = BENCHMARKS[APP_STATE.anatomyBench];
+      const meta = STAGE_META[APP_STATE.anatomyStage];
+      const baseRate = bench.rate;
+      const grossRate = baseRate + meta.margin;
+      const finalRate = grossRate - meta.subsidy;
+      const floorRate = baseRate + 0.465;
+
+      const subEl = document.getElementById('anatomy-subtitle');
+      if (subEl) subEl.textContent = `目前檢視：${meta.name} · ${bench.label}`;
+
+      const valBase = document.getElementById('anat-val-base');
+      const valMargin = document.getElementById('anat-val-margin');
+      const valSub = document.getElementById('anat-val-subsidy');
+      const valFinal = document.getElementById('anat-val-final');
+      const descSub = document.getElementById('anat-desc-subsidy');
+      const descMargin = document.getElementById('anat-desc-margin');
+      const cmpFloor = document.getElementById('anat-compare-floor');
+
+      if (valBase) valBase.textContent = `${baseRate.toFixed(3)}%`;
+      if (valMargin) valMargin.textContent = `+${meta.margin.toFixed(3)}%`;
+      if (valSub) valSub.textContent = meta.subsidy > 0 ? `-${meta.subsidy.toFixed(3)}%` : `0.000%`;
+      if (valFinal) valFinal.textContent = `${finalRate.toFixed(3)}%`;
+      if (descSub) descSub.textContent = meta.subNote;
+      if (descMargin) {
+        descMargin.textContent = APP_STATE.anatomyStage === 'cs'
+          ? `公教築巢與銀行地板價皆以基準 I 加碼 0.465% 起算，此為銀行端最低利潤基準。`
+          : `青安 3.0 原始加碼為 0.555%（較地板價高 0.090%），未補貼前原始利率達 ${grossRate.toFixed(3)}%。`;
+      }
+      if (cmpFloor) {
+        const diff = finalRate - floorRate;
+        if (Math.abs(diff) < 0.0001) {
+          cmpFloor.textContent = `此利率即為目前銀行房貸地板價與公教築巢優利貸標準（${floorRate.toFixed(3)}%）。`;
+        } else if (diff < 0) {
+          cmpFloor.textContent = `較目前地板價／公教築巢（${floorRate.toFixed(3)}%）優惠 ${Math.abs(diff).toFixed(3)}%。`;
+        } else {
+          cmpFloor.textContent = `補貼退場後，反而高於地板價／公教築巢（${floorRate.toFixed(3)}%）+${diff.toFixed(3)}%。`;
+        }
+      }
+
+      const svg = document.getElementById('svg-anatomy');
+      if (!svg) return;
+      svg.innerHTML = '';
+
+      const maxScale = 3.0;
+      const chartLeft = 40;
+      const chartWidth = 540;
+      function xPos(val) {
+        return chartLeft + (val / maxScale) * chartWidth;
+      }
+
+      // Scale ticks
+      [0, 0.5, 1.0, 1.5, 2.0, 2.5].forEach(function (tick) {
+        const tx = xPos(tick);
+        svg.appendChild(svgEl('line', { x1: tx, y1: 35, x2: tx, y2: 265, class: 'svg-gridline' }));
+        svg.appendChild(svgEl('text', { x: tx, y: 285, 'text-anchor': 'middle', 'font-size': 11, class: 'svg-text-muted' }, `${tick.toFixed(1)}%`));
+      });
+
+      // Baseline
+      svg.appendChild(svgEl('line', { x1: chartLeft, y1: 265, x2: chartLeft + chartWidth, y2: 265, class: 'svg-axis' }));
+
+      // Row 1: Gross Stacked Rate (Base + Bank Margin)
+      svg.appendChild(svgEl('text', { x: chartLeft, y: 54, 'font-size': 12, 'font-weight': 600, class: 'svg-text-main' }, `原始結構：基準利率 I + 銀行原始加碼 = ${grossRate.toFixed(3)}%`));
+
+      const wBase = xPos(baseRate) - chartLeft;
+      const wMargin = xPos(grossRate) - xPos(baseRate);
+
+      const gBase = svgEl('g', { class: 'svg-interactive-block', opacity: APP_STATE.anatomyFocus === 'base' ? '1' : '0.86' });
+      gBase.onclick = function () { highlightAnatomyPart('base'); };
+      gBase.appendChild(svgEl('rect', { x: chartLeft, y: 64, width: wBase, height: 42, rx: 3, class: 'svg-data-1' }));
+      gBase.appendChild(svgEl('text', { x: chartLeft + wBase / 2, y: 90, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, class: 'svg-text-invert' }, `基準 I: ${baseRate.toFixed(3)}%`));
+      svg.appendChild(gBase);
+
+      const gMargin = svgEl('g', { class: 'svg-interactive-block', opacity: APP_STATE.anatomyFocus === 'margin' ? '1' : '0.86' });
+      gMargin.onclick = function () { highlightAnatomyPart('margin'); };
+      gMargin.appendChild(svgEl('rect', { x: chartLeft + wBase + 2, y: 64, width: Math.max(wMargin - 2, 10), height: 42, rx: 3, class: 'svg-data-2' }));
+      gMargin.appendChild(svgEl('text', { x: chartLeft + wBase + wMargin / 2, y: 89, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, class: 'svg-text-label' }, `+${meta.margin.toFixed(3)}%`));
+      svg.appendChild(gMargin);
+
+      // Row 2: Subsidy Deduction
+      svg.appendChild(svgEl('text', { x: chartLeft, y: 138, 'font-size': 12, 'font-weight': 600, class: 'svg-text-main' },
+        meta.subsidy > 0 ? `政策折減：政府與公股合補 -${meta.subsidy.toFixed(3)}%` : `政策折減：無補貼（0.000%）`));
+
+      const xFinal = xPos(finalRate);
+      const xGross = xPos(grossRate);
+      const wSub = xGross - xFinal;
+
+      const gSub = svgEl('g', { class: 'svg-interactive-block', opacity: APP_STATE.anatomyFocus === 'subsidy' ? '1' : '0.88' });
+      gSub.onclick = function () { highlightAnatomyPart('subsidy'); };
+
+      if (meta.subsidy > 0) {
+        // Guide connector from gross end down
+        svg.appendChild(svgEl('line', { x1: xGross, y1: 106, x2: xGross, y2: 192, class: 'svg-gridline' }));
+        gSub.appendChild(svgEl('rect', { x: xFinal, y: 148, width: wSub, height: 36, rx: 3, class: 'svg-data-3' }));
+        gSub.appendChild(svgEl('text', { x: xFinal + wSub / 2, y: 171, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, class: 'svg-text-invert' }, `-${meta.subsidy.toFixed(3)}%`));
+      } else {
+        gSub.appendChild(svgEl('rect', { x: chartLeft, y: 148, width: 160, height: 36, rx: 3, class: 'svg-card-fill' }));
+        gSub.appendChild(svgEl('text', { x: chartLeft + 80, y: 170, 'text-anchor': 'middle', 'font-size': 12, class: 'svg-text-muted' }, `無補貼折減 (0.000%)`));
+      }
+      svg.appendChild(gSub);
+
+      // Row 3: Final Effective Rate Bar
+      svg.appendChild(svgEl('text', { x: chartLeft, y: 212, 'font-size': 12, 'font-weight': 600, class: 'svg-text-main' }, `最終實付適用利率：${finalRate.toFixed(3)}%`));
+      const wFinal = xFinal - chartLeft;
+      svg.appendChild(svgEl('rect', { x: chartLeft, y: 222, width: wFinal, height: 34, rx: 3, class: finalRate > floorRate ? 'svg-data-4' : 'svg-gold-fill' }));
+      svg.appendChild(svgEl('text', { x: xFinal + 10, y: 244, 'font-size': 14, 'font-weight': 700, class: 'svg-text-label' }, `${finalRate.toFixed(3)}%`));
+
+      // Floor reference marker line
+      const xFloor = xPos(floorRate);
+      svg.appendChild(svgEl('line', { x1: xFloor, y1: 30, x2: xFloor, y2: 265, class: 'svg-stroke-4', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
+      svg.appendChild(svgEl('text', { x: xFloor, y: 22, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, class: 'svg-text-label' }, `地板價／公教 ${floorRate.toFixed(3)}%`));
+    }
+
+    /* ============================================================
+       SECTION 02: TRAJECTORY CROSSOVER EXPLORER
+       ============================================================ */
+    const YOUTH_NOW = [1.900, 1.900, 1.900, 2.025, 2.150, 2.275, 2.400, 2.400, 2.400, 2.400];
+    const YOUTH_PRE = [1.775, 1.775, 1.775, 1.900, 2.025, 2.150, 2.275, 2.275, 2.275, 2.275];
+    const CS_NOW = 2.310;
+    const CS_PRE = 2.185;
+
+    function togglePreLine() {
+      APP_STATE.showPreLine = !APP_STATE.showPreLine;
+      const btn = document.getElementById('btn-toggle-pre');
+      if (btn) btn.classList.toggle('is-active', APP_STATE.showPreLine);
+      renderTrajectoryChart();
+    }
+
+    function setTrajectoryYear(yr) {
+      const y = Math.min(10, Math.max(1, parseInt(yr, 10) || 1));
+      APP_STATE.trajYear = y;
+      const slider = document.getElementById('slider-traj-year');
+      if (slider) slider.value = y;
+
+      const idx = y - 1;
+      const yRate = YOUTH_NOW[idx];
+      const diff = yRate - CS_NOW;
+
+      const lbl = document.getElementById('traj-yr-label');
+      const badge = document.getElementById('traj-yr-badge');
+      const youthRateEl = document.getElementById('traj-youth-rate');
+      const youthSubEl = document.getElementById('traj-youth-sub');
+      const csRateEl = document.getElementById('traj-cs-rate');
+      const spreadEl = document.getElementById('traj-spread-status');
+
+      if (lbl) lbl.textContent = `第 ${y} 年`;
+      if (badge) {
+        if (y <= 3) badge.textContent = `前 3 年優惠期`;
+        else if (y <= 6) badge.textContent = `第 ${y} 年（補貼遞減）`;
+        else badge.textContent = `第 ${y} 年（補貼已退場）`;
+      }
+      if (youthRateEl) youthRateEl.textContent = `${yRate.toFixed(3)}%`;
+      if (youthSubEl) {
+        if (y <= 3) youthSubEl.textContent = `合補 2 碼 (-0.500%)`;
+        else if (y === 4) youthSubEl.textContent = `補貼 1.5 碼 (-0.375%)`;
+        else if (y === 5) youthSubEl.textContent = `補貼 1 碼 (-0.250%)`;
+        else if (y === 6) youthSubEl.textContent = `補貼 0.5 碼 (-0.125%)`;
+        else youthSubEl.textContent = `無補貼 (I + 0.555%)`;
+      }
+      if (csRateEl) csRateEl.textContent = `${CS_NOW.toFixed(3)}%`;
+      if (spreadEl) {
+        if (diff < 0) {
+          spreadEl.className = 'inline-status is-positive';
+          spreadEl.textContent = `第 ${y} 年青安 3.0 較公教築巢／地板價便宜 ${Math.abs(diff).toFixed(3)}%（每千萬年省約 ${formatNum(Math.abs(diff) * 1000, 0)} 元利息）。`;
+        } else {
+          spreadEl.className = 'inline-status is-warning';
+          spreadEl.textContent = `第 ${y} 年青安 3.0 補貼退場，比公教築巢／地板價高出 +${diff.toFixed(3)}%（每千萬每年多約 ${formatNum(diff * 1000, 0)} 元利息）。`;
+        }
+      }
+
+      // Highlight matching table row
+      const rows = document.querySelectorAll('#policy-rate-table tbody tr');
+      rows.forEach(function (tr) {
+        const rowYr = parseInt(tr.getAttribute('data-year'), 10);
+        const match = (y <= 3 && rowYr === 1) || (y >= 7 && rowYr === 7) || (y === rowYr);
+        tr.classList.toggle('is-highlighted', match);
+      });
+
+      renderTrajectoryChart();
+      persistState();
+    }
+
+    function renderTrajectoryChart() {
+      const svg = document.getElementById('svg-trajectory');
+      if (!svg) return;
+      svg.innerHTML = '';
+
+      const left = 52;
+      const right = 505;
+      const top = 36;
+      const bottom = 285;
+      const minR = 1.65;
+      const maxR = 2.55;
+
+      function xOf(yr) {
+        return left + ((yr - 1) / 9) * (right - left);
+      }
+      function yOf(rate) {
+        return bottom - ((rate - minR) / (maxR - minR)) * (bottom - top);
+      }
+
+      // Horizontal gridlines
+      [1.7, 1.9, 2.1, 2.3, 2.5].forEach(function (r) {
+        const y = yOf(r);
+        svg.appendChild(svgEl('line', { x1: left, y1: y, x2: right, y2: y, class: 'svg-gridline' }));
+        svg.appendChild(svgEl('text', { x: left - 8, y: y + 4, 'text-anchor': 'end', 'font-size': 11, class: 'svg-text-muted' }, `${r.toFixed(1)}%`));
+      });
+
+      // Shaded crossover zone Year 7-10
+      svg.appendChild(svgEl('rect', {
+        x: xOf(7), y: top, width: xOf(10) - xOf(7), height: bottom - top,
+        class: 'svg-warn-bg', opacity: 0.7
+      }));
+      svg.appendChild(svgEl('text', { x: xOf(8.5), y: top + 18, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, class: 'svg-text-label' }, `第 7 年起補貼退場區`));
+
+      // Pre-hike context lines if enabled
+      if (APP_STATE.showPreLine) {
+        const preCsY = yOf(CS_PRE);
+        svg.appendChild(svgEl('line', {
+          x1: xOf(1), y1: preCsY, x2: xOf(10), y2: preCsY,
+          class: 'svg-stroke-context', 'stroke-width': 1.6, 'stroke-dasharray': '4 4'
+        }));
+        svg.appendChild(svgEl('text', { x: right + 8, y: preCsY + 4, 'font-size': 10.5, class: 'svg-text-muted' }, `調整前公教 2.185%`));
+
+        let preD = '';
+        YOUTH_PRE.forEach(function (r, i) {
+          const x = xOf(i + 1);
+          const y = yOf(r);
+          if (i === 0) preD += `M ${x} ${y}`;
+          else preD += ` L ${x} ${yOf(YOUTH_PRE[i - 1])} L ${x} ${y}`;
+        });
+        svg.appendChild(svgEl('path', { d: preD, class: 'svg-stroke-context', 'stroke-width': 1.6, 'stroke-dasharray': '3 3' }));
+      }
+
+      // Civil Servant Flat Line (Now)
+      const csY = yOf(CS_NOW);
+      svg.appendChild(svgEl('line', { x1: xOf(1), y1: csY, x2: xOf(10), y2: csY, class: 'svg-stroke-1', 'stroke-width': 2.5 }));
+      svg.appendChild(svgEl('circle', { cx: xOf(10), cy: csY, r: 4, class: 'svg-data-1' }));
+      svg.appendChild(svgEl('text', { x: right + 8, y: csY + 4, 'font-size': 11.5, 'font-weight': 600, class: 'svg-text-label' }, `公教/地板 2.310%`));
+
+      // Youth 3.0 Step Line (Now)
+      let youthD = '';
+      YOUTH_NOW.forEach(function (r, i) {
+        const x = xOf(i + 1);
+        const y = yOf(r);
+        if (i === 0) youthD += `M ${x} ${y}`;
+        else youthD += ` L ${x} ${yOf(YOUTH_NOW[i - 1])} L ${x} ${y}`;
+      });
+      svg.appendChild(svgEl('path', { d: youthD, class: 'svg-stroke-2', 'stroke-width': 3.2 }));
+      svg.appendChild(svgEl('circle', { cx: xOf(10), cy: yOf(YOUTH_NOW[9]), r: 4.5, class: 'svg-data-2' }));
+      svg.appendChild(svgEl('text', { x: right + 8, y: yOf(YOUTH_NOW[9]) + 4, 'font-size': 11.5, 'font-weight': 700, class: 'svg-text-label' }, `青安 3.0  2.400%`));
+
+      // Vertical marker for selected year
+      const selX = xOf(APP_STATE.trajYear);
+      svg.appendChild(svgEl('line', { x1: selX, y1: top, x2: selX, y2: bottom, class: 'svg-axis', 'stroke-dasharray': '2 2' }));
+      svg.appendChild(svgEl('circle', { cx: selX, cy: yOf(YOUTH_NOW[APP_STATE.trajYear - 1]), r: 6, class: 'svg-data-2' }));
+      svg.appendChild(svgEl('circle', { cx: selX, cy: csY, r: 5.5, class: 'svg-data-1' }));
+
+      // Interactive clickable year columns + X axis labels
+      svg.appendChild(svgEl('line', { x1: left, y1: bottom, x2: right, y2: bottom, class: 'svg-axis' }));
+      for (let yr = 1; yr <= 10; yr++) {
+        const cx = xOf(yr);
+        svg.appendChild(svgEl('text', {
+          x: cx, y: bottom + 20, 'text-anchor': 'middle', 'font-size': 11,
+          'font-weight': yr === APP_STATE.trajYear ? 700 : 400,
+          class: yr === APP_STATE.trajYear ? 'svg-text-label' : 'svg-text-muted'
+        }, `Y${yr}`));
+
+        const hit = svgEl('rect', { x: cx - 22, y: top, width: 44, height: bottom - top + 24, fill: 'transparent', style: 'cursor:pointer;' });
+        hit.onclick = (function (yVal) { return function () { setTrajectoryYear(yVal); }; })(yr);
+        svg.appendChild(hit);
+      }
+
+      // Direct annotation on crossover
+      svg.appendChild(svgEl('text', { x: xOf(7) - 6, y: yOf(2.44), 'text-anchor': 'end', 'font-size': 11, 'font-weight': 600, class: 'svg-text-label' }, `黃金交叉 (+0.09%)`));
+    }
+
+    function exportPolicyTableCsv() {
+      const rows = [
+        ['貸款方案', '承作機構', '計息公式(I=1.845%)', '調整前利率(%)', '最新適用利率(%)'],
+        ['青安房貸 3.0（前3年）', '八大公股銀行', 'I + 0.555% - 0.500%', '1.775', '1.900'],
+        ['青安房貸 3.0（第4年）', '八大公股銀行', 'I + 0.555% - 0.375%', '1.900', '2.025'],
+        ['青安房貸 3.0（第5年）', '八大公股銀行', 'I + 0.555% - 0.250%', '2.025', '2.150'],
+        ['青安房貸 3.0（第6年）', '八大公股銀行', 'I + 0.555% - 0.125%', '2.150', '2.275'],
+        ['青安房貸 3.0（第7年起）', '八大公股銀行', 'I + 0.555%', '2.275', '2.400'],
+        ['公教築巢優利貸', '臺灣銀行獨家', 'I + 0.465%', '2.185', '2.310']
+      ];
+      const csv = '\uFEFF' + rows.map(function (r) { return r.join(','); }).join('\n');
+      triggerCsvDownload(csv, 'policy_mortgage_rates_20261223.csv');
+    }
+
+    function triggerCsvDownload(csvContent, filename) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: filename
+        });
+      } else {
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    /* ============================================================
+       SECTION 03: INFLATION LAB & ARBITRAGE LAB
+       ============================================================ */
+    function updateInflationLab() {
+      const infSlider = document.getElementById('slider-lab-inf');
+      const retSlider = document.getElementById('slider-lab-ret');
+      const inf = infSlider ? parseFloat(infSlider.value) : 2.5;
+      const ret = retSlider ? parseFloat(retSlider.value) : 6.0;
+
+      APP_STATE.labInflation = inf;
+      APP_STATE.labReturn = ret;
+
+      const infDisp = document.getElementById('lab-inf-display');
+      const retDisp = document.getElementById('lab-ret-display');
+      if (infDisp) infDisp.textContent = `${inf.toFixed(1)}%`;
+      if (retDisp) retDisp.textContent = `${ret.toFixed(1)}%`;
+
+      const depositRate = 0.01845;
+      const infRate = inf / 100;
+      const retRate = ret / 100;
+
+      const years = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      const depRealSeries = years.map(function (y) {
+        return 100 * Math.pow((1 + depositRate) / (1 + infRate), y);
+      });
+      const invRealSeries = years.map(function (y) {
+        return 100 * Math.pow((1 + retRate) / (1 + infRate), y);
+      });
+      const cashRealSeries = years.map(function (y) {
+        return 100 * Math.pow(1 / (1 + infRate), y);
+      });
+
+      const depEnd = depRealSeries[10];
+      const invEnd = invRealSeries[10];
+
+      const depValEl = document.getElementById('lab-deposit-real');
+      const depDiffEl = document.getElementById('lab-deposit-diff');
+      const invValEl = document.getElementById('lab-invest-real');
+      const invDiffEl = document.getElementById('lab-invest-diff');
+
+      if (depValEl) depValEl.textContent = `${depEnd.toFixed(1)} 萬`;
+      if (depDiffEl) {
+        const dPct = depEnd - 100;
+        depDiffEl.textContent = dPct >= 0 ? `實質微增 +${dPct.toFixed(1)}%` : `實質縮水 ${dPct.toFixed(1)}%`;
+        depDiffEl.className = `figure-delta ${dPct >= 0 ? 'delta-good' : 'delta-up'}`;
+      }
+      if (invValEl) invValEl.textContent = `${invEnd.toFixed(1)} 萬`;
+      if (invDiffEl) {
+        const iPct = invEnd - 100;
+        invDiffEl.textContent = iPct >= 0 ? `跑贏通膨 +${iPct.toFixed(1)}%` : `低於通膨 ${iPct.toFixed(1)}%`;
+        invDiffEl.className = `figure-delta ${iPct >= 0 ? 'delta-good' : 'delta-up'}`;
+      }
+
+      // Draw SVG
+      const svg = document.getElementById('svg-inflation');
+      if (svg) {
+        svg.innerHTML = '';
+        const left = 48, right = 435, top = 26, bottom = 240;
+        const minV = 65;
+        const maxV = Math.max(150, Math.ceil(invEnd / 10) * 10 + 10);
+
+        function xOf(y) { return left + (y / 10) * (right - left); }
+        function yOf(v) { return bottom - ((v - minV) / (maxV - minV)) * (bottom - top); }
+
+        [80, 100, 120, 140, 160].forEach(function (v) {
+          if (v > maxV) return;
+          const y = yOf(v);
+          svg.appendChild(svgEl('line', { x1: left, y1: y, x2: right, y2: y, class: v === 100 ? 'svg-axis' : 'svg-gridline' }));
+          svg.appendChild(svgEl('text', { x: left - 6, y: y + 4, 'text-anchor': 'end', 'font-size': 10.5, class: 'svg-text-muted' }, `${v}萬`));
+        });
+
+        function buildPath(arr) {
+          return arr.map(function (v, i) { return `${i === 0 ? 'M' : 'L'} ${xOf(i)} ${yOf(v)}`; }).join(' ');
+        }
+
+        // Cash line (context)
+        svg.appendChild(svgEl('path', { d: buildPath(cashRealSeries), class: 'svg-stroke-context', 'stroke-width': 1.6, 'stroke-dasharray': '3 3' }));
+        svg.appendChild(svgEl('text', { x: right + 6, y: yOf(cashRealSeries[10]) + 4, 'font-size': 10.5, class: 'svg-text-muted' }, `純現金 ${cashRealSeries[10].toFixed(0)}萬`));
+
+        // Deposit line
+        svg.appendChild(svgEl('path', { d: buildPath(depRealSeries), class: 'svg-stroke-4', 'stroke-width': 2.5 }));
+        svg.appendChild(svgEl('circle', { cx: right, cy: yOf(depEnd), r: 4, class: 'svg-data-4' }));
+        svg.appendChild(svgEl('text', { x: right + 6, y: yOf(depEnd) + 4, 'font-size': 11, 'font-weight': 600, class: 'svg-text-label' }, `定存 ${depEnd.toFixed(1)}萬`));
+
+        // Investment line
+        svg.appendChild(svgEl('path', { d: buildPath(invRealSeries), class: 'svg-stroke-3', 'stroke-width': 3 }));
+        svg.appendChild(svgEl('circle', { cx: right, cy: yOf(invEnd), r: 4.5, class: 'svg-data-3' }));
+        svg.appendChild(svgEl('text', { x: right + 6, y: yOf(invEnd) + 4, 'font-size': 11, 'font-weight': 700, class: 'svg-text-label' }, `轉投資 ${invEnd.toFixed(1)}萬`));
+
+        svg.appendChild(svgEl('line', { x1: left, y1: bottom, x2: right, y2: bottom, class: 'svg-axis' }));
+        [0, 2, 4, 6, 8, 10].forEach(function (yr) {
+          svg.appendChild(svgEl('text', { x: xOf(yr), y: bottom + 18, 'text-anchor': 'middle', 'font-size': 10.5, class: 'svg-text-muted' }, `${yr}年`));
+        });
+      }
+
+      updateArbitrageLab();
+      persistState();
+    }
+
+    function updateArbitrageLab() {
+      const selAmt = document.getElementById('select-card-amount');
+      const sliderM = document.getElementById('slider-arb-month');
+      const amount = selAmt ? parseInt(selAmt.value, 10) : 120000;
+      const focusM = sliderM ? parseInt(sliderM.value, 10) : 1;
+      const annualYield = APP_STATE.labReturn || 6.0;
+
+      APP_STATE.arbAmount = amount;
+      APP_STATE.arbMonth = focusM;
+
+      const mDisp = document.getElementById('arb-month-display');
+      if (mDisp) mDisp.textContent = focusM === 1 ? `第 1 期（保留 11 期資金）` : `第 ${focusM} 期`;
+
+      const installment = amount / 12;
+      const monthlyRate = (annualYield / 100) / 12;
+
+      const balances = [];
+      let pool = amount - installment;
+      let totalProfit = 0;
+
+      for (let m = 1; m <= 12; m++) {
+        if (m === 1) {
+          balances.push({ m: 1, pool: pool, profit: 0 });
+        } else {
+          const interest = pool * monthlyRate;
+          totalProfit += interest;
+          pool = pool + interest - installment;
+          if (pool < 0) pool = 0;
+          balances.push({ m: m, pool: pool, profit: totalProfit });
+        }
+      }
+
+      const retainedEl = document.getElementById('arb-retained-cap');
+      const retainedPctEl = document.getElementById('arb-retained-pct');
+      const profitEl = document.getElementById('arb-total-profit');
+      const yieldEl = document.getElementById('arb-yield-used');
+
+      const focusData = balances[focusM - 1];
+      if (retainedEl) retainedEl.textContent = `${formatNum(focusData.pool, 0)} 元`;
+      if (retainedPctEl) retainedPctEl.textContent = `第 ${focusM} 期後仍在生息本金`;
+      if (profitEl) profitEl.textContent = `+${formatNum(totalProfit, 0)} 元`;
+      if (yieldEl) yieldEl.textContent = `依轉投資年化 ${annualYield.toFixed(1)}% 試算`;
+
+      const svg = document.getElementById('svg-arbitrage');
+      if (!svg) return;
+      svg.innerHTML = '';
+
+      const left = 44, right = 515, top = 28, bottom = 240;
+      const barW = (right - left) / 12 - 6;
+
+      svg.appendChild(svgEl('text', { x: left, y: 18, 'font-size': 11, 'font-weight': 600, class: 'svg-text-muted' }, `各期繳款後仍留存轉投資池本金（元）`));
+      svg.appendChild(svgEl('line', { x1: left, y1: bottom, x2: right, y2: bottom, class: 'svg-axis' }));
+
+      balances.forEach(function (b, idx) {
+        const bx = left + idx * ((right - left) / 12) + 3;
+        const h = (b.pool / amount) * (bottom - top);
+        const by = bottom - h;
+        const isSel = b.m === focusM;
+
+        const rect = svgEl('rect', {
+          x: bx, y: by, width: barW, height: Math.max(h, 3), rx: 2,
+          class: isSel ? 'svg-gold-fill' : 'svg-data-1',
+          style: 'cursor:pointer;'
+        });
+        rect.onclick = (function (mNum) {
+          return function () {
+            if (sliderM) sliderM.value = mNum;
+            updateArbitrageLab();
+          };
+        })(b.m);
+        svg.appendChild(rect);
+
+        svg.appendChild(svgEl('text', {
+          x: bx + barW / 2, y: bottom + 16, 'text-anchor': 'middle', 'font-size': 10.5,
+          'font-weight': isSel ? 700 : 400,
+          class: isSel ? 'svg-text-label' : 'svg-text-muted'
+        }, `M${b.m}`));
+
+        if (isSel) {
+          svg.appendChild(svgEl('text', {
+            x: bx + barW / 2, y: by - 6, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, class: 'svg-text-label'
+          }, `${formatNum(b.pool / 1000, 1)}k`));
+        }
+      });
+    }
+
+    /* ============================================================
+       SECTION 04: MORTGAGE STRESS-TEST CALCULATOR & TRACKER
+       ============================================================ */
+    function simulateMortgage(principalNtd, years, graceYears, yearlyRatesFunc, inflationPct) {
+      const totalMonths = years * 12;
+      const graceMonths = Math.min(graceYears * 12, totalMonths - 12);
+      const monthlyInf = (inflationPct / 100) / 12;
+
+      let balance = principalNtd;
+      let totalInterest = 0;
+      let totalPaid = 0;
+      let totalRealPv = 0;
+
+      const yearSnapshots = []; // average monthly payment in each year
+
+      for (let m = 1; m <= totalMonths; m++) {
+        const yr = Math.ceil(m / 12);
+        const annualRate = yearlyRatesFunc(yr);
+        const monthlyRate = (annualRate / 100) / 12;
+
+        const interest = balance * monthlyRate;
+        let payment = 0;
+        if (m <= graceMonths) {
+          payment = interest;
+        } else {
+          const rem = totalMonths - m + 1;
+          const pow = Math.pow(1 + monthlyRate, rem);
+          payment = balance * (monthlyRate * pow) / (pow - 1);
+          const principalPaid = payment - interest;
+          balance = Math.max(0, balance - principalPaid);
+        }
+
+        totalInterest += interest;
+        totalPaid += payment;
+        totalRealPv += payment / Math.pow(1 + monthlyInf, m);
+
+        if (m % 12 === 1) {
+          yearSnapshots.push({ year: yr, rate: annualRate, pmt: payment });
+        }
+      }
+
+      return {
+        totalInterest: totalInterest,
+        totalPaid: totalPaid,
+        totalRealPv: totalRealPv,
+        yearSnapshots: yearSnapshots
+      };
+    }
+
+    function youthRateAtYear(benchRate, yr) {
+      if (yr <= 3) return benchRate + 0.555 - 0.500;
+      if (yr === 4) return benchRate + 0.555 - 0.375;
+      if (yr === 5) return benchRate + 0.555 - 0.250;
+      if (yr === 6) return benchRate + 0.555 - 0.125;
+      return benchRate + 0.555;
+    }
+
+    function csRateAtYear(benchRate) {
+      return benchRate + 0.465;
+    }
+
+    function syncAmountFromSlider(val) {
+      const numEl = document.getElementById('input-loan-amount');
+      if (numEl) numEl.value = val;
+      updateCalculator();
+    }
+
+    function syncAmountFromNumber(val) {
+      const num = Math.min(5000, Math.max(100, parseInt(val, 10) || 1200));
+      const sliderEl = document.getElementById('slider-loan-amount');
+      if (sliderEl) sliderEl.value = Math.min(3000, Math.max(300, num));
+      updateCalculator();
+    }
+
+    function syncInflationFromSlider(val) {
+      const numEl = document.getElementById('input-calc-inf');
+      if (numEl) numEl.value = val;
+      updateCalculator();
+    }
+
+    function syncInflationFromNumber(val) {
+      const num = Math.min(6.0, Math.max(0.5, parseFloat(val) || 2.2));
+      const sliderEl = document.getElementById('slider-calc-inf');
+      if (sliderEl) sliderEl.value = Math.min(4.0, Math.max(1.0, num));
+      updateCalculator();
+    }
+
+    function applyPreset(key) {
+      const amountSlider = document.getElementById('slider-loan-amount');
+      const amountNum = document.getElementById('input-loan-amount');
+      const yearsSel = document.getElementById('select-loan-years');
+      const graceSel = document.getElementById('select-grace-years');
+      const idSel = document.getElementById('select-identity');
+      const rateSel = document.getElementById('select-rate-scenario');
+
+      if (key === 'firsthome') {
+        if (amountSlider) amountSlider.value = 1000;
+        if (amountNum) amountNum.value = 1000;
+        if (yearsSel) yearsSel.value = '40';
+        if (graceSel) graceSel.value = '3';
+        if (idSel) idSel.value = 'youth';
+        if (rateSel) rateSel.value = '1.845';
+      } else if (key === 'civil') {
+        if (amountSlider) amountSlider.value = 1200;
+        if (amountNum) amountNum.value = 1200;
+        if (yearsSel) yearsSel.value = '30';
+        if (graceSel) graceSel.value = '0';
+        if (idSel) idSel.value = 'civil';
+        if (rateSel) rateSel.value = '1.845';
+      } else if (key === 'taipei') {
+        if (amountSlider) amountSlider.value = 1500;
+        if (amountNum) amountNum.value = 1500;
+        if (yearsSel) yearsSel.value = '30';
+        if (graceSel) graceSel.value = '3';
+        if (idSel) idSel.value = 'both';
+        if (rateSel) rateSel.value = '1.845';
+      } else if (key === 'stress') {
+        if (rateSel) rateSel.value = '2.095';
+      }
+      updateCalculator();
+    }
+
+    function getCurrentCalcResult() {
+      const amountWan = Math.min(5000, Math.max(100, parseFloat(document.getElementById('input-loan-amount').value) || 1200));
+      const years = parseInt(document.getElementById('select-loan-years').value, 10) || 30;
+      const grace = parseInt(document.getElementById('select-grace-years').value, 10) || 0;
+      const identity = document.getElementById('select-identity').value;
+      const benchRate = parseFloat(document.getElementById('select-rate-scenario').value) || 1.845;
+      const infPct = Math.min(6.0, Math.max(0.5, parseFloat(document.getElementById('input-calc-inf').value) || 2.2));
+
+      APP_STATE.calc = {
+        amount: amountWan,
+        years: years,
+        grace: grace,
+        identity: identity,
+        benchmark: benchRate.toFixed(3),
+        inflation: infPct
+      };
+
+      const principal = amountWan * 10000;
+      const youthSim = simulateMortgage(principal, years, grace, function (yr) { return youthRateAtYear(benchRate, yr); }, infPct);
+      const csSim = simulateMortgage(principal, years, grace, function () { return csRateAtYear(benchRate); }, infPct);
+
+      // Compare against pre-hike (1.720%) to compute half-code impact
+      const youthBasePre = simulateMortgage(principal, years, grace, function (yr) { return youthRateAtYear(1.720, yr); }, infPct);
+      const csBasePre = simulateMortgage(principal, years, grace, function () { return csRateAtYear(1.720); }, infPct);
+
+      return {
+        amountWan: amountWan,
+        years: years,
+        grace: grace,
+        identity: identity,
+        benchRate: benchRate,
+        infPct: infPct,
+        youthSim: youthSim,
+        csSim: csSim,
+        youthHikeExtra: youthSim.totalInterest - youthBasePre.totalInterest,
+        csHikeExtra: csSim.totalInterest - csBasePre.totalInterest
+      };
+    }
+
+    function updateCalculator() {
+      const res = getCurrentCalcResult();
+      const amountTag = document.getElementById('calc-amount-tag');
+      if (amountTag) amountTag.textContent = `${formatNum(res.amountWan, 0)} 萬`;
+
+      // Eligibility banner
+      const banner = document.getElementById('eligibility-banner');
+      const youthBadge = document.getElementById('youth-badge');
+      const csBadge = document.getElementById('cs-badge');
+      const csTitle = document.getElementById('cs-card-title');
+
+      if (banner) {
+        if (res.identity === 'youth') {
+          banner.className = 'inline-status is-positive';
+          banner.textContent = `資格檢核：符合新青安 3.0 資格（未滿 50 歲且年所得 200 萬以下），可享前 6 年階梯補貼；右側為一般銀行地板價對照。`;
+          if (youthBadge) youthBadge.textContent = `適用方案`;
+          if (csBadge) csBadge.textContent = `地板價對照`;
+          if (csTitle) csTitle.textContent = `一般首購地板價（I + 0.465%）`;
+        } else if (res.identity === 'civil') {
+          banner.className = 'inline-status is-positive';
+          banner.textContent = `資格檢核：具公教人員身分，適用臺灣銀行「築巢優利貸」一段式 ${(res.benchRate + 0.465).toFixed(3)}%，全期無補貼退場壓力。`;
+          if (youthBadge) youthBadge.textContent = `青安對照組`;
+          if (csBadge) csBadge.textContent = `公教專屬適用`;
+          if (csTitle) csTitle.textContent = `公教築巢優利貸（I + 0.465%）`;
+        } else if (res.identity === 'both') {
+          banner.className = 'inline-status is-positive';
+          banner.textContent = `資格檢核：同時符合青安 3.0 與公教築巢資格，可依總利息與前期現金流壓力擇優挑選。`;
+          if (youthBadge) youthBadge.textContent = `前期低息`;
+          if (csBadge) csBadge.textContent = `後期穩定`;
+          if (csTitle) csTitle.textContent = `公教築巢優利貸（I + 0.465%）`;
+        } else {
+          banner.className = 'inline-status is-warning';
+          banner.textContent = `資格檢核：未具青安 3.0 或公教身分，原則上適用銀行地板價起算（${(res.benchRate + 0.465).toFixed(3)}%）；左側僅供政策比較參考。`;
+          if (youthBadge) youthBadge.textContent = `僅供參考`;
+          if (csBadge) csBadge.textContent = `實際適用基準`;
+          if (csTitle) csTitle.textContent = `銀行房貸地板價（I + 0.465%）`;
+        }
+      }
+
+      // Youth card numbers
+      const ySnaps = res.youthSim.yearSnapshots;
+      const cSnaps = res.csSim.yearSnapshots;
+
+      const setTxt = function (id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setTxt('youth-card-sub', `八大公股銀行 · 前 3 年 ${ySnaps[0].rate.toFixed(3)}% → 第 7 年起 ${ySnaps[6].rate.toFixed(3)}%`);
+      setTxt('youth-pmt-y1', `${formatNum(ySnaps[0].pmt, 0)} 元`);
+      setTxt('youth-pmt-y1-note', res.grace > 0 ? `寬限期 ${res.grace} 年內僅繳息` : `第 1 年即本息平均攤還`);
+      setTxt('youth-pmt-y7', `${formatNum(ySnaps[6].pmt, 0)} 元`);
+      setTxt('youth-pmt-y7-note', `第 7 年起無補貼 (${ySnaps[6].rate.toFixed(3)}%)`);
+      setTxt('youth-pmt-y4', `${formatNum(ySnaps[3].pmt, 0)} 元`);
+      setTxt('youth-rate-y4', `${ySnaps[3].rate.toFixed(3)}%`);
+      setTxt('youth-pmt-y5', `${formatNum(ySnaps[4].pmt, 0)} 元`);
+      setTxt('youth-rate-y5', `${ySnaps[4].rate.toFixed(3)}%`);
+      setTxt('youth-pmt-y6', `${formatNum(ySnaps[5].pmt, 0)} 元`);
+      setTxt('youth-rate-y6', `${ySnaps[5].rate.toFixed(3)}%`);
+      setTxt('youth-total-int', formatWan(res.youthSim.totalInterest));
+      setTxt('youth-hike-delta', `${res.youthHikeExtra >= 0 ? '+' : ''}${formatWan(res.youthHikeExtra)}`);
+      setTxt('youth-real-pv', formatWan(res.youthSim.totalRealPv));
+
+      // CS / Floor card numbers
+      const csRate = cSnaps[0].rate;
+      setTxt('cs-card-sub', `一段式固定加碼 I + 0.465% = ${csRate.toFixed(3)}%`);
+      setTxt('cs-pmt-y1', `${formatNum(cSnaps[0].pmt, 0)} 元`);
+      setTxt('cs-pmt-y1-note', res.grace > 0 ? `寬限期 ${res.grace} 年內僅繳息` : `全期固定加碼攤還`);
+      setTxt('cs-pmt-y7', `${formatNum(cSnaps[6].pmt, 0)} 元`);
+      setTxt('cs-pmt-y7-note', `全期維持 ${csRate.toFixed(3)}%（無補貼退場）`);
+      setTxt('cs-pmt-y4', `${formatNum(cSnaps[3].pmt, 0)} 元`);
+      setTxt('cs-rate-y4', `${csRate.toFixed(3)}%`);
+      setTxt('cs-total-int', formatWan(res.csSim.totalInterest));
+      setTxt('cs-hike-delta', `${res.csHikeExtra >= 0 ? '+' : ''}${formatWan(res.csHikeExtra)}`);
+      setTxt('cs-real-pv', formatWan(res.csSim.totalRealPv));
+
+      const intDiff = res.youthSim.totalInterest - res.csSim.totalInterest;
+      const diffEl = document.getElementById('compare-int-diff');
+      const winEl = document.getElementById('compare-int-winner');
+      if (diffEl) diffEl.textContent = `${intDiff > 0 ? '+' : ''}${formatWan(intDiff)}`;
+      if (winEl) {
+        if (intDiff < 0) {
+          winEl.textContent = `青安 3.0 總利息省 ${formatWan(Math.abs(intDiff))}`;
+        } else {
+          winEl.textContent = `公教／地板價總利息省 ${formatWan(intDiff)}`;
+        }
+      }
+
+      renderCalcChart(res);
+      persistState();
+    }
+
+    function renderCalcChart(res) {
+      const svg = document.getElementById('svg-calc-payments');
+      if (!svg) return;
+      svg.innerHTML = '';
+
+      const left = 64, right = 700, top = 24, bottom = 225;
+      const ySnaps = res.youthSim.yearSnapshots;
+      const cSnaps = res.csSim.yearSnapshots;
+      const years = res.years;
+
+      const allPmts = ySnaps.map(function (s) { return s.pmt; }).concat(cSnaps.map(function (s) { return s.pmt; }));
+      const maxPmt = Math.ceil(Math.max.apply(null, allPmts) / 10000) * 10000;
+      const minPmt = 0;
+
+      function xOf(yr) { return left + ((yr - 1) / (years - 1)) * (right - left); }
+      function yOf(pmt) { return bottom - ((pmt - minPmt) / (maxPmt - minPmt)) * (bottom - top); }
+
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const val = (maxPmt / steps) * i;
+        const y = yOf(val);
+        svg.appendChild(svgEl('line', { x1: left, y1: y, x2: right, y2: y, class: i === 0 ? 'svg-axis' : 'svg-gridline' }));
+        svg.appendChild(svgEl('text', { x: left - 8, y: y + 4, 'text-anchor': 'end', 'font-size': 11, class: 'svg-text-muted' }, `${formatNum(val / 1000, 0)}k`));
+      }
+
+      // Grace period shaded zone
+      if (res.grace > 0) {
+        svg.appendChild(svgEl('rect', {
+          x: left, y: top, width: xOf(res.grace + 1) - left, height: bottom - top,
+          class: 'svg-pine-bg', opacity: 0.55
+        }));
+        svg.appendChild(svgEl('text', { x: left + 6, y: top + 16, 'font-size': 11, 'font-weight': 600, class: 'svg-text-label' }, `寬限期 ${res.grace} 年`));
+      }
+
+      function pathFromSnaps(snaps) {
+        return snaps.map(function (s, idx) {
+          return `${idx === 0 ? 'M' : 'L'} ${xOf(s.year)} ${yOf(s.pmt)}`;
+        }).join(' ');
+      }
+
+      svg.appendChild(svgEl('path', { d: pathFromSnaps(cSnaps), class: 'svg-stroke-1', 'stroke-width': 2.5 }));
+      svg.appendChild(svgEl('path', { d: pathFromSnaps(ySnaps), class: 'svg-stroke-2', 'stroke-width': 3 }));
+
+      const lastY = ySnaps[ySnaps.length - 1];
+      const lastC = cSnaps[cSnaps.length - 1];
+      svg.appendChild(svgEl('circle', { cx: right, cy: yOf(lastY.pmt), r: 4, class: 'svg-data-2' }));
+      svg.appendChild(svgEl('circle', { cx: right, cy: yOf(lastC.pmt), r: 4, class: 'svg-data-1' }));
+
+      svg.appendChild(svgEl('text', { x: right + 8, y: yOf(lastY.pmt) - 2, 'font-size': 11, 'font-weight': 700, class: 'svg-text-label' }, `青安 ${formatNum(lastY.pmt / 1000, 1)}k`));
+      svg.appendChild(svgEl('text', { x: right + 8, y: yOf(lastC.pmt) + 12, 'font-size': 11, 'font-weight': 600, class: 'svg-text-label' }, `地板 ${formatNum(lastC.pmt / 1000, 1)}k`));
+
+      // Year ticks
+      const tickInterval = years >= 35 ? 5 : 5;
+      for (let yr = 1; yr <= years; yr++) {
+        if (yr === 1 || yr % tickInterval === 0 || yr === years) {
+          svg.appendChild(svgEl('text', { x: xOf(yr), y: bottom + 18, 'text-anchor': 'middle', 'font-size': 11, class: 'svg-text-muted' }, `Y${yr}`));
+        }
+      }
+    }
+
+    /* ============================================================
+       SCENARIO TRACKER (PERSISTENT)
+       ============================================================ */
+    function saveCurrentScenario() {
+      const res = getCurrentCalcResult();
+      const nameInput = document.getElementById('input-scenario-name');
+      const rawName = nameInput ? nameInput.value.trim() : '';
+      const label = rawName || `${res.amountWan}萬 · ${res.years}年（寬限${res.grace}年）`;
+
+      const entry = {
+        id: String(Date.now()),
+        name: label,
+        amountWan: res.amountWan,
+        years: res.years,
+        grace: res.grace,
+        benchRate: res.benchRate,
+        youthPmtY1: Math.round(res.youthSim.yearSnapshots[0].pmt),
+        youthPmtY7: Math.round(res.youthSim.yearSnapshots[6].pmt),
+        csPmtY7: Math.round(res.csSim.yearSnapshots[6].pmt),
+        intDiffWan: Number(((res.youthSim.totalInterest - res.csSim.totalInterest) / 10000).toFixed(1))
+      };
+
+      APP_STATE.savedScenarios.unshift(entry);
+      if (nameInput) nameInput.value = '';
+
+      const fb = document.getElementById('save-feedback');
+      if (fb) {
+        fb.style.display = 'flex';
+        fb.className = 'inline-status is-positive';
+        fb.textContent = `已儲存情境「${label}」至追蹤清單。`;
+      }
+
+      renderTracker();
+      persistState();
+    }
+
+    function removeScenario(id) {
+      APP_STATE.savedScenarios = APP_STATE.savedScenarios.filter(function (item) { return item.id !== id; });
+      renderTracker();
+      persistState();
+    }
+
+    function clearTracker(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再次點擊確認清空`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `清空紀錄`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `清空紀錄`;
+      APP_STATE.savedScenarios = [];
+      renderTracker();
+      persistState();
+    }
+
+    function renderTracker() {
+      const list = APP_STATE.savedScenarios;
+      const countEl = document.getElementById('tracker-summary-count');
+      const emptyEl = document.getElementById('tracker-empty-state');
+      const wrapEl = document.getElementById('tracker-table-wrap');
+      const tbody = document.getElementById('tracker-tbody');
+      const exportBtn = document.getElementById('btn-export-tracker');
+      const clearBtn = document.getElementById('btn-clear-tracker');
+
+      if (countEl) {
+        countEl.textContent = list.length > 0 ? `已追蹤 ${list.length} 組比較情境（自動跨工作階段保存）` : `目前尚未儲存情境`;
+      }
+      if (exportBtn) exportBtn.disabled = list.length === 0;
+      if (clearBtn) clearBtn.disabled = list.length === 0;
+
+      if (list.length === 0) {
+        if (emptyEl) emptyEl.style.display = 'flex';
+        if (wrapEl) wrapEl.style.display = 'none';
+        return;
+      }
+
+      if (emptyEl) emptyEl.style.display = 'none';
+      if (wrapEl) wrapEl.style.display = 'block';
+      if (!tbody) return;
+
+      tbody.innerHTML = '';
+      list.forEach(function (item) {
+        const tr = document.createElement('tr');
+
+        const tdName = document.createElement('td');
+        tdName.innerHTML = `<strong></strong>`;
+        tdName.querySelector('strong').textContent = item.name;
+        tr.appendChild(tdName);
+
+        const tdSpec = document.createElement('td');
+        tdSpec.textContent = `${item.amountWan} 萬 / ${item.years} 年（寬限 ${item.grace} 年）`;
+        tr.appendChild(tdSpec);
+
+        const tdBench = document.createElement('td');
+        tdBench.className = 'num';
+        tdBench.textContent = `${Number(item.benchRate).toFixed(3)}%`;
+        tr.appendChild(tdBench);
+
+        const tdYouth = document.createElement('td');
+        tdYouth.className = 'num';
+        tdYouth.textContent = `${formatNum(item.youthPmtY1, 0)} / ${formatNum(item.youthPmtY7, 0)} 元`;
+        tr.appendChild(tdYouth);
+
+        const tdCs = document.createElement('td');
+        tdCs.className = 'num';
+        tdCs.textContent = `${formatNum(item.csPmtY7, 0)} 元`;
+        tr.appendChild(tdCs);
+
+        const tdDiff = document.createElement('td');
+        tdDiff.className = `num ${item.intDiffWan < 0 ? 'delta-good' : 'delta-up'}`;
+        tdDiff.textContent = item.intDiffWan < 0
+          ? `青安省 ${Math.abs(item.intDiffWan)} 萬`
+          : `地板省 ${item.intDiffWan} 萬`;
+        tr.appendChild(tdDiff);
+
+        const tdAct = document.createElement('td');
+        tdAct.className = 'num';
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-secondary btn-sm';
+        delBtn.textContent = `移除`;
+        delBtn.onclick = function () { removeScenario(item.id); };
+        tdAct.appendChild(delBtn);
+        tr.appendChild(tdAct);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportTrackerCsv() {
+      if (APP_STATE.savedScenarios.length === 0) return;
+      const header = ['情境名稱', '貸款金額(萬)', '年限', '寬限期', '基準利率I(%)', '青安前3年月付(元)', '青安第7年月付(元)', '公教或地板月付(元)', '青安vs地板總利息差(萬)'];
+      const lines = [header.join(',')];
+      APP_STATE.savedScenarios.forEach(function (it) {
+        lines.push([
+          `"${it.name.replace(/"/g, '""')}"`,
+          it.amountWan,
+          it.years,
+          it.grace,
+          Number(it.benchRate).toFixed(3),
+          it.youthPmtY1,
+          it.youthPmtY7,
+          it.csPmtY7,
+          it.intDiffWan
+        ].join(','));
+      });
+      triggerCsvDownload('\uFEFF' + lines.join('\n'), 'mortgage_scenarios_tracker.csv');
+    }
+
+    /* ============================================================
+       INITIALIZATION & SCROLL OBSERVER
+       ============================================================ */
+    function initScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(function (s) { s.classList.add('is-visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function (s) { obs.observe(s); });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.anatomyBench && BENCHMARKS[saved.anatomyBench]) APP_STATE.anatomyBench = saved.anatomyBench;
+            if (saved.anatomyStage && STAGE_META[saved.anatomyStage]) APP_STATE.anatomyStage = saved.anatomyStage;
+            if (saved.trajYear) APP_STATE.trajYear = saved.trajYear;
+            if (saved.labInflation) APP_STATE.labInflation = saved.labInflation;
+            if (saved.labReturn) APP_STATE.labReturn = saved.labReturn;
+            if (saved.arbAmount) APP_STATE.arbAmount = saved.arbAmount;
+            if (Array.isArray(saved.savedScenarios)) APP_STATE.savedScenarios = saved.savedScenarios;
+
+            if (saved.calc) {
+              APP_STATE.calc = Object.assign({}, APP_STATE.calc, saved.calc);
+              const elAmtS = document.getElementById('slider-loan-amount');
+              const elAmtN = document.getElementById('input-loan-amount');
+              const elYr = document.getElementById('select-loan-years');
+              const elGr = document.getElementById('select-grace-years');
+              const elId = document.getElementById('select-identity');
+              const elSc = document.getElementById('select-rate-scenario');
+              const elInfS = document.getElementById('slider-calc-inf');
+              const elInfN = document.getElementById('input-calc-inf');
+
+              if (elAmtS) elAmtS.value = Math.min(3000, Math.max(300, APP_STATE.calc.amount));
+              if (elAmtN) elAmtN.value = APP_STATE.calc.amount;
+              if (elYr) elYr.value = String(APP_STATE.calc.years);
+              if (elGr) elGr.value = String(APP_STATE.calc.grace);
+              if (elId) elId.value = APP_STATE.calc.identity;
+              if (elSc) elSc.value = APP_STATE.calc.benchmark;
+              if (elInfS) elInfS.value = Math.min(4.0, Math.max(1.0, APP_STATE.calc.inflation));
+              if (elInfN) elInfN.value = APP_STATE.calc.inflation;
+            }
+
+            const labInfEl = document.getElementById('slider-lab-inf');
+            const labRetEl = document.getElementById('slider-lab-ret');
+            const arbAmtEl = document.getElementById('select-card-amount');
+            if (labInfEl) labInfEl.value = APP_STATE.labInflation;
+            if (labRetEl) labRetEl.value = APP_STATE.labReturn;
+            if (arbAmtEl) arbAmtEl.value = String(APP_STATE.arbAmount);
+          }
+        }
+      } catch (e) {
+        // Fallback cleanly to defaults
+      }
+
+      setAnatomyBenchmark(APP_STATE.anatomyBench);
+      setAnatomyStage(APP_STATE.anatomyStage);
+      setTrajectoryYear(APP_STATE.trajYear);
+      updateInflationLab();
+      updateCalculator();
+      renderTracker();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

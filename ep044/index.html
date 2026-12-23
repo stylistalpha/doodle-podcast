@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>善意的邊界｜有限資源、停損紀律與人情財商視覺指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln Style Tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Shippori Mincho', 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-cinnabar: 1px solid var(--tertiary);
+      --rule-moss: 2px solid var(--secondary);
+      --label-tracking: 0.12em;
+
+      /* 2. Shared Foundation Tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #9e3b2b;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Section Separator */
+    .folio-section {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+    }
+
+    .folio-kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .folio-kicker-code {
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.14;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 44ch;
+    }
+
+    .prose-lead {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 0;
+    }
+
+    /* Vertical Cinnabar Seal Stamp (hanko) */
+    .seal-stamp {
+      border: var(--rule-cinnabar);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      line-height: 1.3;
+      user-select: none;
+      align-self: start;
+    }
+
+    /* Quick Jump Index Strip */
+    .index-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-linen);
+    }
+    .index-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .index-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .index-link-num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Washi Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .washi-card-cinnabar {
+      border-left: 2px solid var(--tertiary);
+    }
+    .washi-card-moss {
+      border-left: var(--rule-moss);
+    }
+    .washi-card-label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .washi-card-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .washi-card-note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .washi-card-warn {
+      color: var(--tertiary);
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-linen);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-cinnabar {
+      background: var(--surface-container-low);
+      color: var(--tertiary);
+      border: var(--rule-cinnabar);
+    }
+    .btn-cinnabar:hover {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Two-column Asymmetric Studio Split */
+    .studio-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .visual-stage {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* SVG Interactive Styling */
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .svg-node:hover {
+      opacity: 0.88;
+    }
+    .svg-node-ring {
+      transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+
+    /* Detail Inspection Panel */
+    .inspector-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .inspector-tag {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      width: fit-content;
+    }
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .compare-box {
+      display: grid;
+      gap: var(--space-sm);
+      border-top: var(--rule-linen);
+      padding-top: var(--space-md);
+    }
+    .compare-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      font-size: 0.9375rem;
+    }
+    .badge-ok {
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-left: var(--rule-moss);
+    }
+    .badge-risk {
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-left: 2px solid var(--tertiary);
+    }
+
+    /* Chapter 2: Pattern Explorer Table & Matrix */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      padding: var(--space-md);
+    }
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .kiln-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      white-space: nowrap;
+    }
+    .kiln-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .kiln-table tr.is-highlighted {
+      background: var(--surface-container);
+    }
+
+    /* Chapter 3: Calculator Layout */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .calc-controls {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .field-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 128px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--outline);
+    }
+
+    .calc-results {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .verdict-banner {
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--secondary);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .verdict-banner.verdict-warn {
+      border-left-color: var(--warning);
+    }
+    .verdict-banner.verdict-stop {
+      border-left-color: var(--tertiary);
+    }
+    .verdict-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .chart-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chart-container {
+      position: relative;
+      min-height: 300px;
+      width: 100%;
+    }
+
+    /* Chapter 4: Tracker */
+    .tracker-form {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .tracker-form-full {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .empty-state {
+      padding: var(--space-xl);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      text-align: left;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .form-feedback {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      min-height: 1.25rem;
+    }
+
+    /* Chapter 5: Three Boundary Gates SVG & Reflection */
+    .gate-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .gate-card {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .gate-card:hover {
+      background: var(--surface-container);
+    }
+    .gate-card.is-cleared {
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-container);
+    }
+    .gate-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .gate-card.is-cleared .gate-status {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .closing-quote {
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--tertiary);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .closing-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    .footer-note {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .studio-split, .calc-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        letter-spacing: 0.12em;
+      }
+      .dual-input-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div>
+        <div class="folio-kicker">
+          <span class="folio-kicker-code">FOLIO 01 · RESOURCE STEWARDSHIP</span>
+          <span>｜ 財商與人情邊界互動指南</span>
+        </div>
+        <h1 class="display-title">善意的邊界</h1>
+        <p class="subhead-moss">資源從來不是無限的。願意付出是一種能力，懂得保留則是一種智慧。</p>
+        <p class="prose-lead">
+          許多人習慣為金錢編列預算、為資產控管風險，卻獨獨對「人情」不設停損點。當我們動用自己的金錢、人脈、時間與信用去幫助他人時，本質上是在替對方承擔一部分原本應該由他自己負責的成本。本互動指南透過視覺模型、失守模式儀表板、情境試算與個人邊界帳本，協助你在付出之前先盤點自身餘裕。
+        </p>
+      </div>
+      <div class="seal-stamp" aria-label="印記：善意額度帳">善意額度帳</div>
+    </header>
+
+    <!-- CHAPTER NAVIGATION STRIP -->
+    <nav class="index-strip" aria-label="章節快速導覽">
+      <button type="button" class="index-link" onclick="scrollToSection('sec-mechanism')">
+        <span class="index-link-num">01</span><span>圖解：成本轉移與善意帳戶</span>
+      </button>
+      <button type="button" class="index-link" onclick="scrollToSection('sec-patterns')">
+        <span class="index-link-num">02</span><span>模式探索：停損落差與三大陷阱</span>
+      </button>
+      <button type="button" class="index-link" onclick="scrollToSection('sec-calculator')">
+        <span class="index-link-num">03</span><span>情境試算：餘裕與機會成本計算機</span>
+      </button>
+      <button type="button" class="index-link" onclick="scrollToSection('sec-tracker')">
+        <span class="index-link-num">04</span><span>邊界帳本：個人人情評估追蹤</span>
+      </button>
+      <button type="button" class="index-link" onclick="scrollToSection('sec-gates')">
+        <span class="index-link-num">05</span><span>三道決策閘門檢核</span>
+      </button>
+    </nav>
+
+    <!-- CORE THESIS SPECIMEN ROW -->
+    <section aria-label="核心論點摘要">
+      <div class="card-grid">
+        <article class="washi-card washi-card-moss">
+          <div class="washi-card-label">
+            <i data-lucide="layers" aria-hidden="true"></i>
+            <span>資源有限律｜FOUR RESOURCES</span>
+          </div>
+          <div class="washi-card-value">4 大有價資源</div>
+          <div class="washi-card-note">金錢、人脈、時間與信用皆有額度與折舊，善意本質上是這四者的組合支出。</div>
+        </article>
+        <article class="washi-card washi-card-cinnabar">
+          <div class="washi-card-label">
+            <i data-lucide="arrow-left-right" aria-hidden="true"></i>
+            <span>臨界轉換｜THRESHOLD</span>
+          </div>
+          <div class="washi-card-value">人情 → 財務負擔</div>
+          <div class="washi-card-note">偶爾一次是人情；若長期無條件代償對方責任，就會轉化為侵蝕自身秩序的負債。</div>
+        </article>
+        <article class="washi-card">
+          <div class="washi-card-label">
+            <i data-lucide="shield-check" aria-hidden="true"></i>
+            <span>管理次序｜FIRST PRINCIPLE</span>
+          </div>
+          <div class="washi-card-value">餘裕先於付出</div>
+          <div class="washi-card-note">財富管理第一步是資源有秩序；人情管理第一步是善意有界線。</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 01: INTERACTIVE VISUAL MECHANISM -->
+    <section id="sec-mechanism" class="folio-section reveal">
+      <div class="section-head">
+        <div class="folio-kicker"><span class="folio-kicker-code">CHAPTER 01</span><span>｜ 善意帳戶與成本轉移視覺圖解</span></div>
+        <h2 class="section-title">每一次「不好意思拒絕」，都是將對方的成本轉記到你的帳本</h2>
+        <p class="section-prose">
+          就像銀行帳戶沒有存款時提款必須等待、信用額度耗盡後不能期待資金無限供應，善意也有明確的餘額上限。點選下方三種運作模式，或直接點擊圖面中的四種資源節點，觀察資源水位如何被消耗或守護。
+        </p>
+      </div>
+
+      <div class="studio-split">
+        <!-- Interactive SVG #1: Kindness Ledger & Water-Level Flow Diagram -->
+        <div class="visual-stage">
+          <div class="stage-toolbar">
+            <div class="btn-group" role="group" aria-label="切換善意帳戶運作模式">
+              <button type="button" id="mode-btn-healthy" class="btn btn-secondary is-active" onclick="setMechanismMode('healthy')">
+                模式 A：偶爾一次（健康人情）
+              </button>
+              <button type="button" id="mode-btn-overdraft" class="btn btn-secondary" onclick="setMechanismMode('overdraft')">
+                模式 B：長期透支（財務負擔）
+              </button>
+              <button type="button" id="mode-btn-boundary" class="btn btn-secondary" onclick="setMechanismMode('boundary')">
+                模式 C：停損重整（設立界線）
+              </button>
+            </div>
+          </div>
+
+          <svg id="svg-kindness-vessel" class="diagram-svg" viewBox="0 0 700 410" role="img" aria-label="善意銀行帳戶與四大資源成本轉移互動圖解">
+            <!-- Background Frame -->
+            <rect x="8" y="8" width="684" height="394" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="8" y1="54" x2="692" y2="54" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="24" y="36" fill="var(--secondary)" font-family="var(--font-label)" font-size="12" font-weight="600">MODEL 01 · KINDNESS ACCOUNT &amp; COST TRANSFER</text>
+            <text id="svg-mode-badge" x="674" y="36" text-anchor="end" fill="var(--secondary)" font-family="var(--font-body)" font-size="13" font-weight="600">目前狀態：偶爾一次的人情（安全餘裕）</text>
+
+            <!-- Left Column: Your Resource Vessel -->
+            <text x="36" y="84" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="600">你的個人資源帳戶</text>
+            <text x="36" y="103" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">必須優先保障「自我照顧・家庭・財富創造」</text>
+
+            <!-- Vessel Outer Tank -->
+            <rect x="36" y="118" width="210" height="232" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+
+            <!-- Surplus Zone (Top) -->
+            <rect id="vessel-surplus-fill" x="37" y="148" width="208" height="62" fill="var(--secondary)" opacity="0.24"/>
+            <!-- Core Reserve Zone (Bottom) -->
+            <rect id="vessel-core-fill" x="37" y="210" width="208" height="139" fill="var(--secondary)" opacity="0.58"/>
+
+            <!-- Stop-Loss Safety Line -->
+            <line id="vessel-stoploss-line" x1="28" y1="210" x2="256" y2="210" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4"/>
+            <rect x="44" y="196" width="126" height="20" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1"/>
+            <text x="107" y="210" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-body)" font-size="11" font-weight="600">停損警戒線（生活秩序）</text>
+
+            <!-- Labels inside Tank -->
+            <text id="vessel-surplus-label" x="141" y="176" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">可支配餘裕區：充足</text>
+            <text id="vessel-core-label" x="141" y="274" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-body)" font-size="13" font-weight="600">基本秩序與家庭本金</text>
+            <text id="vessel-core-sub" x="141" y="294" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="11">CORE RESERVE 100%</text>
+
+            <!-- Middle Transfer Valve & Arrow -->
+            <line x1="246" y1="184" x2="424" y2="184" stroke="var(--outline-variant)" stroke-width="2"/>
+            <path id="transfer-flow-line" d="M 248 184 L 418 184" stroke="var(--secondary)" stroke-width="3" fill="none"/>
+            <polygon id="transfer-flow-arrow" points="424,184 412,178 412,190" fill="var(--secondary)"/>
+
+            <!-- Stop-loss Gate / Valve -->
+            <g id="valve-gate">
+              <rect id="valve-box" x="296" y="158" width="78" height="52" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text id="valve-title" x="335" y="180" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="600">單次核撥</text>
+              <text id="valve-sub" x="335" y="198" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">WITHIN QUOTA</text>
+            </g>
+
+            <!-- Opportunity Cost Leakage Arrow (Downward when overdrafted) -->
+            <g id="leakage-group" opacity="0.22">
+              <path d="M 141 350 L 141 372 L 424 372" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+              <polygon points="428,372 418,367 418,377" fill="var(--tertiary)"/>
+              <text x="284" y="365" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-body)" font-size="11" font-weight="600">隱藏代價：機會成本流失（家庭・自我・複利）</text>
+            </g>
+
+            <!-- Right Column: 4 Clickable Resource Nodes -->
+            <text x="436" y="84" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="600">代償對象的四大成本項目</text>
+            <text x="436" y="103" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">點擊任一資源節點，查看額度機制與風險</text>
+
+            <!-- Node 1: 金錢 -->
+            <g class="svg-node" tabindex="0" role="button" aria-label="檢視金錢資源" onclick="selectResourceNode('money')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectResourceNode('money');}">
+              <rect id="res-box-money" x="436" y="118" width="234" height="52" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="454" y="140" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15" font-weight="600">01｜金錢與現金流</text>
+              <text x="454" y="159" fill="var(--secondary)" font-family="var(--font-body)" font-size="12">無存款時提款必須等待，透支即負債</text>
+            </g>
+
+            <!-- Node 2: 人脈 -->
+            <g class="svg-node" tabindex="0" role="button" aria-label="檢視人脈資源" onclick="selectResourceNode('network')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectResourceNode('network');}">
+              <rect id="res-box-network" x="436" y="180" width="234" height="52" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="454" y="202" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15" font-weight="600">02｜人脈與推薦背書</text>
+              <text x="454" y="221" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">每次牽線都在消耗多年累積的信任資本</text>
+            </g>
+
+            <!-- Node 3: 時間 -->
+            <g class="svg-node" tabindex="0" role="button" aria-label="檢視時間資源" onclick="selectResourceNode('time')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectResourceNode('time');}">
+              <rect id="res-box-time" x="436" y="242" width="234" height="52" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="454" y="264" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15" font-weight="600">03｜時間與注意力</text>
+              <text x="454" y="283" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">最不可逆的資產，幫人處理即排擠自己</text>
+            </g>
+
+            <!-- Node 4: 信用 -->
+            <g class="svg-node" tabindex="0" role="button" aria-label="檢視信用資源" onclick="selectResourceNode('credit')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectResourceNode('credit');}">
+              <rect id="res-box-credit" x="436" y="304" width="234" height="52" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="454" y="326" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15" font-weight="600">04｜信用額度與保證責任</text>
+              <text x="454" y="345" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">額度耗盡無法再供給，連帶風險極高</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Adjacent Resource & Mode Inspector -->
+        <aside class="inspector-panel" aria-live="polite">
+          <div class="inspector-tag" id="res-inspector-tag">RESOURCE 01 · 金錢與現金流</div>
+          <h3 class="inspector-title" id="res-inspector-title">金錢不是無限水庫，借出即承擔對方現金流缺口</h3>
+          <p id="res-inspector-desc" style="margin:0;">
+            當你願意借錢或代墊支出，實際上是用自己的流動性，替對方承擔他原本必須自行調節的財務成本。一旦自己的現金流吃緊卻仍不好意思拒絕，這筆善意就不再是人情，而是自身財務脆弱性的起點。
+          </p>
+          <div class="compare-box">
+            <div class="compare-row">
+              <span class="badge-ok">有秩序做法</span>
+              <span id="res-inspector-ok">僅在「扣除生活與儲蓄後的餘裕層」設定年度或單次贈與／借貸上限，借出視同可承受損失。</span>
+            </div>
+            <div class="compare-row">
+              <span class="badge-risk">失守警訊</span>
+              <span id="res-inspector-risk">動用緊急預備金、家庭教育或投資本金填補對方缺口，甚至為此舉債周轉。</span>
+            </div>
+          </div>
+          <div class="compare-box">
+            <div class="washi-card-label"><span>銀行帳戶類比</span></div>
+            <div id="res-inspector-analogy" style="font-size: 0.9375rem; color: var(--secondary); font-weight: 500;">
+              沒有存款，提款就必須等待；現金流未建立秩序前，不應開出無上限支票。
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: PATTERN EXPLORER DASHBOARD -->
+    <section id="sec-patterns" class="folio-section reveal">
+      <div class="section-head">
+        <div class="folio-kicker"><span class="folio-kicker-code">CHAPTER 02</span><span>｜ 停損落差與三大失守模式儀表板</span></div>
+        <h2 class="section-title">為什麼人人都懂預算控管，卻在人情面前撤除所有防線？</h2>
+        <p class="section-prose">
+          在投資與消費時，我們會比價、設停損、評估履約能力；但面對親友或情面請求時，決策邏輯往往瞬間倒退。下方儀表板整理「財務理性 vs. 人情失守」的對照維度，以及最容易導致機會成本流失的三種典型陷阱。
+        </p>
+      </div>
+
+      <!-- Interactive SVG #2: Discipline Gap & Opportunity Cost Diversion Visual -->
+      <div class="studio-split">
+        <div class="visual-stage">
+          <div class="stage-toolbar">
+            <strong style="font-family: var(--font-headline); font-size: 1.0625rem;">圖解：財商紀律與人情停損的「認知落差」</strong>
+            <div class="btn-group" role="group" aria-label="切換資源流向比較">
+              <button type="button" id="flow-btn-unbounded" class="btn btn-secondary is-active" onclick="setFlowCompare('unbounded')">無界線透支狀態</button>
+              <button type="button" id="flow-btn-ordered" class="btn btn-secondary" onclick="setFlowCompare('ordered')">有秩序邊界配置</button>
+            </div>
+          </div>
+
+          <svg id="svg-opportunity-cost" class="diagram-svg" viewBox="0 0 680 330" role="img" aria-label="無界線透支與有秩序配置的機會成本流向對比圖">
+            <rect x="4" y="4" width="672" height="322" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="20" y="30" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">OPPORTUNITY COST ALLOCATION · 有限資源分流示意</text>
+            <text id="opp-mode-caption" x="660" y="30" text-anchor="end" fill="var(--tertiary)" font-family="var(--font-body)" font-size="12" font-weight="600">目前檢視：未設停損點（情面擠壓核心資源）</text>
+
+            <!-- Source Block -->
+            <rect x="24" y="102" width="146" height="126" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="97" y="148" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15" font-weight="600">100% 個人有限資源</text>
+            <text x="97" y="170" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">時間・現金・信用・人脈</text>
+            <text x="97" y="192" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">FINITE QUOTA</text>
+
+            <!-- 4 Flow Ribbons -->
+            <!-- Path 1: Self Care -->
+            <path id="opp-path-self" d="M 170 124 C 280 124, 300 76, 408 76" fill="none" stroke="var(--secondary)" stroke-width="8" opacity="0.65"/>
+            <!-- Path 2: Family -->
+            <path id="opp-path-family" d="M 170 148 C 280 148, 300 138, 408 138" fill="none" stroke="var(--secondary)" stroke-width="8" opacity="0.65"/>
+            <!-- Path 3: Wealth Creation -->
+            <path id="opp-path-wealth" d="M 170 172 C 280 172, 300 200, 408 200" fill="none" stroke="var(--data-4)" stroke-width="6" opacity="0.65"/>
+            <!-- Path 4: Favor / Burden -->
+            <path id="opp-path-favor" d="M 170 204 C 280 204, 300 266, 408 266" fill="none" stroke="var(--tertiary)" stroke-width="26" opacity="0.82"/>
+
+            <!-- Destination Bars -->
+            <!-- 1. 照顧自己 -->
+            <rect x="412" y="54" width="244" height="46" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <rect id="opp-bar-self" x="412" y="54" width="44" height="46" fill="var(--secondary)" opacity="0.25"/>
+            <text x="424" y="74" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">自我修復與健康照顧</text>
+            <text id="opp-txt-self" x="424" y="92" fill="var(--tertiary)" font-family="var(--font-body)" font-size="11">被過度壓縮：長期透支體力與安心感</text>
+
+            <!-- 2. 經營家庭 -->
+            <rect x="412" y="116" width="244" height="46" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <rect id="opp-bar-family" x="412" y="116" width="48" height="46" fill="var(--secondary)" opacity="0.25"/>
+            <text x="424" y="136" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">家庭經營與核心責任</text>
+            <text id="opp-txt-family" x="424" y="154" fill="var(--tertiary)" font-family="var(--font-body)" font-size="11">被迫延後：本該留給家人與未來的預備</text>
+
+            <!-- 3. 創造財富 -->
+            <rect x="412" y="178" width="244" height="46" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <rect id="opp-bar-wealth" x="412" y="178" width="32" height="46" fill="var(--data-4)" opacity="0.25"/>
+            <text x="424" y="198" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">資產複利與財富創造</text>
+            <text id="opp-txt-wealth" x="424" y="216" fill="var(--tertiary)" font-family="var(--font-body)" font-size="11">機會成本歸零：失去複利成長的時間窗口</text>
+
+            <!-- 4. 無界線人情負擔 -->
+            <rect x="412" y="240" width="244" height="54" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <rect id="opp-bar-favor" x="412" y="240" width="190" height="54" fill="var(--tertiary)" opacity="0.18"/>
+            <text id="opp-title-favor" x="424" y="263" fill="var(--tertiary)" font-family="var(--font-headline)" font-size="14" font-weight="600">無停損人情代償（持續膨脹）</text>
+            <text id="opp-txt-favor" x="424" y="282" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11">吸收過半資源：以情面換取他人風險轉嫁</text>
+          </svg>
+        </div>
+
+        <!-- Comparison Summary Box -->
+        <div class="inspector-panel">
+          <div class="inspector-tag">PARADOX MATRIX · 理性與人情雙重標準</div>
+          <h3 class="inspector-title">管理金錢 vs. 管理人情的行為反差</h3>
+          <p style="margin:0; font-size:0.9375rem;">
+            真正的財商不只是學會賺錢、存錢與投資，更重要的是懂得分配有限資源：判斷哪些事情值得投入，哪些風險不該由自己承擔。
+          </p>
+          <div class="compare-box">
+            <div class="compare-row">
+              <span class="badge-ok">對待金錢</span>
+              <span>事前設定預算上限、檢查現金流餘裕、對投資標的評估償債能力與停損點。</span>
+            </div>
+            <div class="compare-row">
+              <span class="badge-risk">對待人情</span>
+              <span>不計預算直接透支、忽略對方履約能力、因情面不斷讓步而沒有任何停損機制。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable Pattern Explorer Table -->
+      <div class="filter-bar" role="group" aria-label="篩選三大高風險人情陷阱">
+        <span class="washi-card-label" style="margin-right: var(--space-sm);">篩選典型陷阱模式：</span>
+        <button type="button" id="trap-filter-all" class="btn btn-secondary is-active" onclick="filterTraps('all')">全部 3 種陷阱</button>
+        <button type="button" id="trap-filter-cash" class="btn btn-secondary" onclick="filterTraps('cash')">陷阱一：現金流吃緊仍借錢</button>
+        <button type="button" id="trap-filter-guarantor" class="btn btn-secondary" onclick="filterTraps('guarantor')">陷阱二：替無履約能力者作保</button>
+        <button type="button" id="trap-filter-face" class="btn btn-secondary" onclick="filterTraps('face')">陷阱三：明知不合理卻情面妥協</button>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th>失守模式</th>
+              <th>動用的有限資源</th>
+              <th>心理盲點與誘因</th>
+              <th>實質成本轉移與機會成本</th>
+              <th>財商停損點與界線應對</th>
+            </tr>
+          </thead>
+          <tbody id="trap-table-body">
+            <tr data-trap="cash">
+              <td><strong>01｜現金流吃緊仍借錢</strong></td>
+              <td>金錢・流動性</td>
+              <td>不好意思拒絕，擔心傷和氣或顯得不夠意思。</td>
+              <td>把自身安全預備金轉為對方的周轉金；壓縮自我照顧與家庭緊急防護網。</td>
+              <td>明確告知目前資金已有固定配置與家庭預算，只提供能力範圍內的非金錢協助。</td>
+            </tr>
+            <tr data-trap="guarantor">
+              <td><strong>02｜替無履約能力者作保</strong></td>
+              <td>信用・未來收入</td>
+              <td>高估對方翻身機率，或礙於親情／舊情一再擔保。</td>
+              <td>將對方近乎確定的違約風險，100% 轉移為自己的連帶負債與信用破產風險。</td>
+              <td>建立「絕不替他人債務作保」的硬性紅線；無償小額幫助可考慮，無限連帶保證一律拒絕。</td>
+            </tr>
+            <tr data-trap="face">
+              <td><strong>03｜明知不合理仍情面妥協</strong></td>
+              <td>金錢・時間・人脈</td>
+              <td>為了維持表面和諧、怕被貼標籤而不斷退讓。</td>
+              <td>高頻率的小額滲漏長期累積成沉重負擔，持續吞噬原本可用來創造財富的複利本金。</td>
+              <td>事先訂立年度「人情支出額度」，額度滿了即停止核撥，拒絕以委屈自己換取表面情面。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: INTERACTIVE SCENARIO CALCULATOR -->
+    <section id="sec-calculator" class="folio-section reveal">
+      <div class="section-head">
+        <div class="folio-kicker"><span class="folio-kicker-code">CHAPTER 03</span><span>｜ 善意餘裕與機會成本試算引擎</span></div>
+        <h2 class="section-title">先確認你有多少餘裕，再算這份人情的真實長期代價</h2>
+        <p class="section-prose">
+          輸入你的每月可支配餘裕與當前面臨的人情請求，或一鍵載入 4 組情境參數範本，即時檢視「單次人情」何時會跨越停損點演變為「財務負擔」，並計算 5 年期的機會成本落差。
+        </p>
+      </div>
+
+      <!-- Scenario Presets -->
+      <div class="filter-bar" role="group" aria-label="載入預設情境參數">
+        <span class="washi-card-label">測試情境範本：</span>
+        <button type="button" id="preset-cash" class="btn btn-secondary" onclick="applyCalcPreset('cash')">情境一：現金流吃緊被借錢</button>
+        <button type="button" id="preset-guarantor" class="btn btn-secondary" onclick="applyCalcPreset('guarantor')">情境二：替高風險對象作保／代墊</button>
+        <button type="button" id="preset-face" class="btn btn-secondary" onclick="applyCalcPreset('face')">情境三：每月情面小額滲漏</button>
+        <button type="button" id="preset-healthy" class="btn btn-secondary is-active" onclick="applyCalcPreset('healthy')">情境四：餘裕內健康人情（基準）</button>
+      </div>
+
+      <div class="calc-grid">
+        <!-- Left: Inputs -->
+        <div class="calc-controls">
+          <div class="field-group">
+            <label class="field-label" for="input-surplus">
+              <span>每月實質可支配餘裕（扣除必要生活與家庭開支）</span>
+              <span class="field-hint">NT$ / 月</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-surplus" min="2000" max="100000" step="1000" value="25000" oninput="syncFromSliderSurplus(this.value)">
+              <input type="number" id="input-surplus" class="text-input" min="0" max="500000" step="500" value="25000" oninput="syncFromNumberSurplus(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-request">
+              <span>對方請求金額或實質財務承擔</span>
+              <span class="field-hint">NT$ / 次</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-request" min="1000" max="200000" step="1000" value="4000" oninput="syncFromSliderRequest(this.value)">
+              <input type="number" id="input-request" class="text-input" min="0" max="2000000" step="500" value="4000" oninput="syncFromNumberRequest(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="select-freq">
+              <span>請求發生頻率（偶爾一次 vs. 長期重複）</span>
+              <span class="field-hint">決定年化負擔</span>
+            </label>
+            <select id="select-freq" class="select-input" onchange="updateCalculator()">
+              <option value="1">偶爾一次（每年 1 次）</option>
+              <option value="4">每季發生（每年 4 次）</option>
+              <option value="12">每月固定滲漏（每年 12 次）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-hours">
+              <span>額外投入的時間與人脈溝通心力</span>
+              <span class="field-hint">小時 / 次</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-hours" min="0" max="40" step="1" value="3" oninput="syncFromSliderHours(this.value)">
+              <input type="number" id="input-hours" class="text-input" min="0" max="200" step="1" value="3" oninput="syncFromNumberHours(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="select-repay">
+              <span>對方履約能力與資源回補確定性</span>
+              <span class="field-hint">風險權重評估</span>
+            </label>
+            <select id="select-repay" class="select-input" onchange="updateCalculator()">
+              <option value="high">高履約能力（明確還款／互惠計畫）</option>
+              <option value="medium">不確定（視對方狀況而定）</option>
+              <option value="low">無明確履約能力（高機率變成呆帳或長期負擔）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-stoploss">
+              <span>你設定的人情停損上限（佔月餘裕比例）</span>
+              <span class="field-hint">建議 10%–20%</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-stoploss" min="5" max="50" step="5" value="20" oninput="syncFromSliderStoploss(this.value)">
+              <input type="number" id="input-stoploss" class="text-input" min="1" max="100" step="1" value="20" oninput="syncFromNumberStoploss(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Immediate Verdict + Metrics + Chart -->
+        <div class="calc-results">
+          <div id="calc-verdict-box" class="verdict-banner" aria-live="polite">
+            <div class="washi-card-label" id="calc-verdict-kicker">評估結果｜BOUNDARY VERDICT</div>
+            <h3 class="verdict-title" id="calc-verdict-title">在安全餘裕內：可作為健康人情處理</h3>
+            <p id="calc-verdict-desc" style="margin:0; font-size:0.9375rem;">
+              此筆付出未觸及你為自己與家庭保留的停損警戒線，且不致引發長期現金流壓力。
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <div class="washi-card">
+              <div class="washi-card-label"><span>單次佔月餘裕比例</span></div>
+              <div class="washi-card-value" id="metric-ratio">16.0%</div>
+              <div class="washi-card-note" id="metric-ratio-note">停損上限：20%（NT$ 5,000）</div>
+            </div>
+            <div class="washi-card">
+              <div class="washi-card-label"><span>年度累積實質負擔</span></div>
+              <div class="washi-card-value" id="metric-annual">NT$ 4,000</div>
+              <div class="washi-card-note" id="metric-hours-note">另計心力時間：3 小時 / 年</div>
+            </div>
+            <div class="washi-card washi-card-cinnabar">
+              <div class="washi-card-label"><span>5 年機會成本估算（以年化 5% 模型）</span></div>
+              <div class="washi-card-value" id="metric-oppcost">NT$ 22,103</div>
+              <div class="washi-card-note">原本可用於家庭儲備或資產複利的潛在價值</div>
+            </div>
+          </div>
+
+          <div class="chart-panel">
+            <div class="stage-toolbar" style="padding-bottom: var(--space-sm);">
+              <div>
+                <strong style="font-family: var(--font-headline); font-size: 1.0625rem;">60 個月資源累積模擬：設下停損 vs. 無界線妥協</strong>
+                <div class="field-hint">模型假設：未支出的餘裕留存並以年化 5% 滾存，對比因人情持續消耗後的淨留存差異</div>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="oppCostChart" aria-label="60 個月設下停損與無界線妥協的餘裕累積折線圖"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: PERSONAL BOUNDARY TRACKER (STATE PERSISTED) -->
+    <section id="sec-tracker" class="folio-section reveal">
+      <div class="section-head">
+        <div class="folio-kicker"><span class="folio-kicker-code">CHAPTER 04</span><span>｜ 個人「善意邊界帳」追蹤工具</span></div>
+        <h2 class="section-title">把人情從「不好意思」變成「可追蹤的資源配置」</h2>
+        <p class="section-prose">
+          記錄你近期遇到的借貸、作保、無償支援或情面支出請求。系統會即時計算你的資源使用結構與停損遵守率，並自動保存你的紀錄（重新開啟頁面依然保留）。
+        </p>
+      </div>
+
+      <!-- Tracker Summary KPIs -->
+      <div class="card-grid" aria-live="polite">
+        <div class="washi-card">
+          <div class="washi-card-label"><span>已評估人情筆數</span></div>
+          <div class="washi-card-value" id="trk-count">0 筆</div>
+          <div class="washi-card-note" id="trk-count-note">尚未加入紀錄，可從下方新增或載入範例</div>
+        </div>
+        <div class="washi-card washi-card-moss">
+          <div class="washi-card-label"><span>守住停損邊界比例</span></div>
+          <div class="washi-card-value" id="trk-boundary-rate">—</div>
+          <div class="washi-card-note">「餘裕內協助」、「設條件協助」或「溫和拒絕」皆視為守住邊界</div>
+        </div>
+        <div class="washi-card washi-card-cinnabar">
+          <div class="washi-card-label"><span>累計潛在承諾金額</span></div>
+          <div class="washi-card-value" id="trk-total-amt">NT$ 0</div>
+          <div class="washi-card-note" id="trk-top-resource">主要消耗資源：尚無紀錄</div>
+        </div>
+      </div>
+
+      <!-- Tracker Input Form -->
+      <form class="tracker-form" onsubmit="event.preventDefault(); addTrackerEntry();">
+        <div class="field-group">
+          <label class="field-label" for="trk-title"><span>人情／請求情境</span></label>
+          <input type="text" id="trk-title" class="text-input" placeholder="例如：親友開口周轉、同事請託無償支援">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="trk-resource"><span>主要消耗資源</span></label>
+          <select id="trk-resource" class="select-input">
+            <option value="金錢">金錢與現金流</option>
+            <option value="信用">信用與作保責任</option>
+            <option value="時間">時間與注意力</option>
+            <option value="人脈">人脈與推薦背書</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="trk-amount"><span>預估金額／機會成本 (NT$)</span></label>
+          <input type="number" id="trk-amount" class="text-input" min="0" step="500" value="5000">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="trk-decision"><span>邊界處置方式</span></label>
+          <select id="trk-decision" class="select-input">
+            <option value="quota">在餘裕額度內協助</option>
+            <option value="conditional">設下停損與條件後協助</option>
+            <option value="decline">超過餘裕，溫和拒絕</option>
+            <option value="overdraft">勉為其難答應（已透支）</option>
+          </select>
+        </div>
+        <div class="tracker-form-full">
+          <div class="form-feedback" id="trk-feedback" role="status" aria-live="polite"></div>
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="plus" aria-hidden="true"></i>
+              <span>加入善意邊界帳</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="loadSampleEntries()">載入 3 筆思考範例</button>
+            <button type="button" class="btn btn-secondary" onclick="exportTrackerCsv()">匯出 CSV 紀錄</button>
+            <button type="button" id="btn-reset-tracker" class="btn btn-cinnabar" onclick="resetTracker(this)">清空紀錄</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Tracker Entries List or Empty State -->
+      <div id="trk-list-container">
+        <div class="empty-state">
+          <strong style="font-family: var(--font-headline); font-size: 1.125rem;">你的善意邊界帳目前為空白</strong>
+          <p style="margin:0; max-width:60ch; color: var(--on-surface-variant);">
+            建議寫下最近一件讓你感到為難、不好意思拒絕的人情請求，檢視它動用了哪一種資源，以及你是否先確認過自身餘裕。你也可以點擊「載入 3 筆思考範例」快速觀察常見情境。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05: THREE BOUNDARY GATES -->
+    <section id="sec-gates" class="folio-section reveal">
+      <div class="section-head">
+        <div class="folio-kicker"><span class="folio-kicker-code">CHAPTER 05</span><span>｜ 行動前檢核：三道善意邊界閘門</span></div>
+        <h2 class="section-title">先讓自己的資源有秩序，才能長久成為別人的依靠</h2>
+        <p class="section-prose">
+          在答應任何重大人情或承諾之前，依序點選完成這三道思考閘門，將「情緒性的情面妥協」轉化為「有意識的財商決策」。
+        </p>
+      </div>
+
+      <div class="gate-cards">
+        <button type="button" id="gate-card-1" class="gate-card" onclick="toggleGate(1)">
+          <div class="gate-status">
+            <span>GATE 01 · 盤點餘裕</span>
+            <span id="gate-badge-1">點擊確認檢核</span>
+          </div>
+          <strong style="font-family: var(--font-headline); font-size: 1.1875rem;">第一關：我現在有真實的餘裕嗎？</strong>
+          <span style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+            確認自己的現金流、緊急預備金、家庭照護與休息時間是否已安頓妥當。若自己也在吃緊邊緣，不應動用本金去填補他人缺口。
+          </span>
+        </button>
+
+        <button type="button" id="gate-card-2" class="gate-card" onclick="toggleGate(2)">
+          <div class="gate-status">
+            <span>GATE 02 · 責任歸屬</span>
+            <span id="gate-badge-2">點擊確認檢核</span>
+          </div>
+          <strong style="font-family: var(--font-headline); font-size: 1.1875rem;">第二關：這是偶爾人情，還是長期代償？</strong>
+          <span style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+            看清對方是否具備基本的履約與自我負責能力。偶爾一次伸出援手是人情；若反覆由你承擔對方逃避的責任，即是不可持續的財務負擔。
+          </span>
+        </button>
+
+        <button type="button" id="gate-card-3" class="gate-card" onclick="toggleGate(3)">
+          <div class="gate-status">
+            <span>GATE 03 · 停損底線</span>
+            <span id="gate-badge-3">點擊確認檢核</span>
+          </div>
+          <strong style="font-family: var(--font-headline); font-size: 1.1875rem;">第三關：我的停損點畫在哪裡？</strong>
+          <span style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+            事前明確設定金額上限、時間期限與「絕不作保」原則。一旦觸及停損線立即收回界線，保留用來照顧自己、經營家庭與創造財富的機會成本。
+          </span>
+        </button>
+      </div>
+
+      <div class="closing-quote">
+        <div class="washi-card-label"><span>CLOSING PRINCIPLE · 核心結語</span></div>
+        <blockquote>
+          「願意付出是一種能力，懂得保留則是一種智慧。財富管理的第一步，是讓自己的資源有秩序；而人情管理的第一步，是讓自己的善意有界線。因為一個連自己都無法照顧好的人，很難長期成為別人的依靠。」
+        </blockquote>
+        <div id="gate-summary-msg" style="font-size: 0.9375rem; color: var(--secondary); font-weight: 500;">
+          已完成 0 / 3 道決策閘門檢核。
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>內容來源：筆記原文〈善意的邊界〉核心觀點整理與互動模型建構</span>
+      <span>試算引擎中的投資報酬率與機會成本數值為情景模擬參數，僅供財商思考參考</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // Global state
+    const appState = {
+      mechanismMode: 'healthy',
+      resourceNode: 'money',
+      flowCompare: 'unbounded',
+      trapFilter: 'all',
+      calc: {
+        surplus: 25000,
+        request: 4000,
+        freq: 1,
+        hours: 3,
+        repay: 'high',
+        stoploss: 20
+      },
+      trackerEntries: [],
+      gates: { 1: false, 2: false, 3: false }
+    };
+
+    let oppChartInstance = null;
+
+    const RESOURCE_DATA = {
+      money: {
+        tag: `RESOURCE 01 · 金錢與現金流`,
+        title: `金錢不是無限水庫，借出即承擔對方現金流缺口`,
+        desc: `當你願意借錢或代墊支出，實際上是用自己的流動性，替對方承擔他原本必須自行調節的財務成本。一旦自己的現金流吃緊卻仍不好意思拒絕，這筆善意就不再是人情，而是自身財務脆弱性的起點。`,
+        ok: `僅在「扣除生活與儲蓄後的餘裕層」設定年度或單次贈與／借貸上限，借出視同可承受損失。`,
+        risk: `動用緊急預備金、家庭教育或投資本金填補對方缺口，甚至為此舉債周轉。`,
+        analogy: `沒有存款，提款就必須等待；現金流未建立秩序前，不應開出無上限支票。`
+      },
+      network: {
+        tag: `RESOURCE 02 · 人脈與推薦背書`,
+        title: `牽線與介紹不是零成本，消耗的是你多年累積的信任資本`,
+        desc: `每當你替他人動用人脈、寫推薦或請求第三方通融，你是在把自己的聲譽押在對方的行為結果上。若對方缺乏誠信或履約能力，受損的將是你往後無法再輕易修復的關係網絡。`,
+        ok: `先確認對方的專業度與可靠度，不對無法掌握品質的請託輕易背書。`,
+        risk: `礙於情面頻繁替不稱職者關說或牽線，導致真正關鍵時刻無人再信任你的推薦。`,
+        analogy: `人脈如同社會信用帳戶，透支一次往往需要數倍時間才能重新存入信任。`
+      },
+      time: {
+        tag: `RESOURCE 03 · 時間與注意力`,
+        title: `時間是絕對不可逆的有限資產，無止盡救火即排擠自我成長`,
+        desc: `時間無法像金錢一樣在日後賺回。長期花費大量時間替他人處理原本該由他自己解決的難題，消耗的不只是當下的體力，更是你原本可以用來休息、陪伴家人或進修創造財富的機會成本。`,
+        ok: `為無償協助設定清楚的時段與截止點，授人以漁而非長期代勞。`,
+        risk: `隨時隨地被他人緊急狀況綁架，自身生活節奏與健康管理長期失序。`,
+        analogy: `每天只有 24 小時固定額度，提領給別人的每一小時，都直接從自己的人生帳戶扣除。`
+      },
+      credit: {
+        tag: `RESOURCE 04 · 信用額度與保證責任`,
+        title: `信用額度一旦耗盡，便不能再期待任何資金與體制支援`,
+        desc: `最危險的情面妥協，莫過於在對方明顯缺乏履約能力的情況下，依然一次又一次擔任保證人或代為申辦信用工具。這不是單純的幫忙，而是直接把對方的違約風險綁定到你的未來人生。`,
+        ok: `將「絕不擔任連帶保證人」列為不可跨越的資產安全紅線，必要時只提供可控的小額實質協助。`,
+        risk: `因為一時情面簽下保證契約，一旦對方違約，自身信用破產且資產遭連帶追償。`,
+        analogy: `銀行會嚴格審核授信額度與擔保品；面對個人信用借出，你更該比銀行還謹慎。`
+      }
+    };
+
+    const PRESETS = {
+      cash: { surplus: 12000, request: 30000, freq: 1, hours: 8, repay: 'low', stoploss: 15 },
+      guarantor: { surplus: 35000, request: 120000, freq: 1, hours: 15, repay: 'low', stoploss: 15 },
+      face: { surplus: 22000, request: 6500, freq: 12, hours: 6, repay: 'medium', stoploss: 15 },
+      healthy: { surplus: 25000, request: 4000, freq: 1, hours: 3, repay: 'high', stoploss: 20 }
+    };
+
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Chapter 1: Mechanism SVG Mode Switching
+    function setMechanismMode(mode) {
+      appState.mechanismMode = mode;
+      const modes = ['healthy', 'overdraft', 'boundary'];
+      modes.forEach(function (m) {
+        const btn = document.getElementById(`mode-btn-${m}`);
+        if (btn) btn.classList.toggle('is-active', m === mode);
+      });
+
+      const badge = document.getElementById(`svg-mode-badge`);
+      const surplusFill = document.getElementById(`vessel-surplus-fill`);
+      const coreFill = document.getElementById(`vessel-core-fill`);
+      const surplusLabel = document.getElementById(`vessel-surplus-label`);
+      const coreLabel = document.getElementById(`vessel-core-label`);
+      const coreSub = document.getElementById(`vessel-core-sub`);
+      const flowLine = document.getElementById(`transfer-flow-line`);
+      const flowArrow = document.getElementById(`transfer-flow-arrow`);
+      const valveTitle = document.getElementById(`valve-title`);
+      const valveSub = document.getElementById(`valve-sub`);
+      const leakage = document.getElementById(`leakage-group`);
+
+      if (mode === 'healthy') {
+        if (badge) {
+          badge.textContent = `目前狀態：偶爾一次的人情（安全餘裕）`;
+          badge.setAttribute(`fill`, `var(--secondary)`);
+        }
+        if (surplusFill) {
+          surplusFill.setAttribute(`y`, `148`);
+          surplusFill.setAttribute(`height`, `62`);
+          surplusFill.setAttribute(`fill`, `var(--secondary)`);
+          surplusFill.setAttribute(`opacity`, `0.26`);
+        }
+        if (coreFill) {
+          coreFill.setAttribute(`y`, `210`);
+          coreFill.setAttribute(`height`, `139`);
+          coreFill.setAttribute(`fill`, `var(--secondary)`);
+        }
+        if (surplusLabel) surplusLabel.textContent = `可支配餘裕區：充足`;
+        if (coreLabel) coreLabel.textContent = `基本秩序與家庭本金`;
+        if (coreSub) coreSub.textContent = `CORE RESERVE 100%`;
+        if (flowLine) {
+          flowLine.setAttribute(`stroke`, `var(--secondary)`);
+          flowLine.setAttribute(`stroke-width`, `3`);
+          flowLine.setAttribute(`stroke-dasharray`, `none`);
+        }
+        if (flowArrow) flowArrow.setAttribute(`fill`, `var(--secondary)`);
+        if (valveTitle) valveTitle.textContent = `單次核撥`;
+        if (valveSub) {
+          valveSub.textContent = `WITHIN QUOTA`;
+          valveSub.setAttribute(`fill`, `var(--secondary)`);
+        }
+        if (leakage) leakage.setAttribute(`opacity`, `0.15`);
+      } else if (mode === 'overdraft') {
+        if (badge) {
+          badge.textContent = `目前狀態：長期透支（演變為財務負擔）`;
+          badge.setAttribute(`fill`, `var(--tertiary)`);
+        }
+        if (surplusFill) {
+          surplusFill.setAttribute(`y`, `208`);
+          surplusFill.setAttribute(`height`, `2`);
+          surplusFill.setAttribute(`fill`, `var(--tertiary)`);
+        }
+        if (coreFill) {
+          coreFill.setAttribute(`y`, `254`);
+          coreFill.setAttribute(`height`, `95`);
+          coreFill.setAttribute(`fill`, `var(--tertiary)`);
+        }
+        if (surplusLabel) surplusLabel.textContent = `餘裕層已耗盡（跌破停損線）`;
+        if (coreLabel) coreLabel.textContent = `核心生活本金遭侵蝕`;
+        if (coreSub) coreSub.textContent = `RESERVE BREACHED`;
+        if (flowLine) {
+          flowLine.setAttribute(`stroke`, `var(--tertiary)`);
+          flowLine.setAttribute(`stroke-width`, `7`);
+          flowLine.setAttribute(`stroke-dasharray`, `none`);
+        }
+        if (flowArrow) flowArrow.setAttribute(`fill`, `var(--tertiary)`);
+        if (valveTitle) valveTitle.textContent = `無上限流出`;
+        if (valveSub) {
+          valveSub.textContent = `OVERDRAFT`;
+          valveSub.setAttribute(`fill`, `var(--tertiary)`);
+        }
+        if (leakage) leakage.setAttribute(`opacity`, `1`);
+      } else {
+        if (badge) {
+          badge.textContent = `目前狀態：啟動停損點（資源重回秩序）`;
+          badge.setAttribute(`fill`, `var(--secondary)`);
+        }
+        if (surplusFill) {
+          surplusFill.setAttribute(`y`, `134`);
+          surplusFill.setAttribute(`height`, `76`);
+          surplusFill.setAttribute(`fill`, `var(--secondary)`);
+          surplusFill.setAttribute(`opacity`, `0.32`);
+        }
+        if (coreFill) {
+          coreFill.setAttribute(`y`, `210`);
+          coreFill.setAttribute(`height`, `139`);
+          coreFill.setAttribute(`fill`, `var(--secondary)`);
+        }
+        if (surplusLabel) surplusLabel.textContent = `優先回補個人與家庭餘裕`;
+        if (coreLabel) coreLabel.textContent = `秩序與安全網完整受保護`;
+        if (coreSub) coreSub.textContent = `BOUNDARY ACTIVE`;
+        if (flowLine) {
+          flowLine.setAttribute(`stroke`, `var(--on-surface-variant)`);
+          flowLine.setAttribute(`stroke-width`, `2`);
+          flowLine.setAttribute(`stroke-dasharray`, `4 4`);
+        }
+        if (flowArrow) flowArrow.setAttribute(`fill`, `var(--on-surface-variant)`);
+        if (valveTitle) valveTitle.textContent = `停損閘門關閉`;
+        if (valveSub) {
+          valveSub.textContent = `STOP-LOSS SET`;
+          valveSub.setAttribute(`fill`, `var(--secondary)`);
+        }
+        if (leakage) leakage.setAttribute(`opacity`, `0.08`);
+      }
+      persistState();
+    }
+
+    function selectResourceNode(key) {
+      appState.resourceNode = key;
+      const keys = ['money', 'network', 'time', 'credit'];
+      keys.forEach(function (k) {
+        const box = document.getElementById(`res-box-${k}`);
+        if (box) {
+          box.setAttribute(`stroke`, k === key ? `var(--outline)` : `var(--outline-variant)`);
+          box.setAttribute(`stroke-width`, k === key ? `2` : `1`);
+        }
+      });
+
+      const info = RESOURCE_DATA[key];
+      if (!info) return;
+      const tagEl = document.getElementById(`res-inspector-tag`);
+      const titleEl = document.getElementById(`res-inspector-title`);
+      const descEl = document.getElementById(`res-inspector-desc`);
+      const okEl = document.getElementById(`res-inspector-ok`);
+      const riskEl = document.getElementById(`res-inspector-risk`);
+      const analogyEl = document.getElementById(`res-inspector-analogy`);
+
+      if (tagEl) tagEl.textContent = info.tag;
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+      if (okEl) okEl.textContent = info.ok;
+      if (riskEl) riskEl.textContent = info.risk;
+      if (analogyEl) analogyEl.textContent = info.analogy;
+      persistState();
+    }
+
+    // Chapter 2: Opportunity Cost Diversion Toggle & Pattern Filter
+    function setFlowCompare(mode) {
+      appState.flowCompare = mode;
+      const btnUnbounded = document.getElementById(`flow-btn-unbounded`);
+      const btnOrdered = document.getElementById(`flow-btn-ordered`);
+      if (btnUnbounded) btnUnbounded.classList.toggle(`is-active`, mode === `unbounded`);
+      if (btnOrdered) btnOrdered.classList.toggle(`is-active`, mode === `ordered`);
+
+      const caption = document.getElementById(`opp-mode-caption`);
+      const pSelf = document.getElementById(`opp-path-self`);
+      const pFamily = document.getElementById(`opp-path-family`);
+      const pWealth = document.getElementById(`opp-path-wealth`);
+      const pFavor = document.getElementById(`opp-path-favor`);
+
+      const bSelf = document.getElementById(`opp-bar-self`);
+      const bFamily = document.getElementById(`opp-bar-family`);
+      const bWealth = document.getElementById(`opp-bar-wealth`);
+      const bFavor = document.getElementById(`opp-bar-favor`);
+
+      const tSelf = document.getElementById(`opp-txt-self`);
+      const tFamily = document.getElementById(`opp-txt-family`);
+      const tWealth = document.getElementById(`opp-txt-wealth`);
+      const titleFavor = document.getElementById(`opp-title-favor`);
+      const tFavor = document.getElementById(`opp-txt-favor`);
+
+      if (mode === `unbounded`) {
+        if (caption) {
+          caption.textContent = `目前檢視：未設停損點（情面擠壓核心資源）`;
+          caption.setAttribute(`fill`, `var(--tertiary)`);
+        }
+        if (pSelf) pSelf.setAttribute(`stroke-width`, `8`);
+        if (pFamily) pFamily.setAttribute(`stroke-width`, `8`);
+        if (pWealth) pWealth.setAttribute(`stroke-width`, `6`);
+        if (pFavor) {
+          pFavor.setAttribute(`stroke-width`, `26`);
+          pFavor.setAttribute(`stroke`, `var(--tertiary)`);
+        }
+        if (bSelf) bSelf.setAttribute(`width`, `44`);
+        if (bFamily) bFamily.setAttribute(`width`, `48`);
+        if (bWealth) bWealth.setAttribute(`width`, `32`);
+        if (bFavor) {
+          bFavor.setAttribute(`width`, `190`);
+          bFavor.setAttribute(`fill`, `var(--tertiary)`);
+        }
+        if (tSelf) {
+          tSelf.textContent = `被過度壓縮：長期透支體力與安心感`;
+          tSelf.setAttribute(`fill`, `var(--tertiary)`);
+        }
+        if (tFamily) {
+          tFamily.textContent = `被迫延後：本該留給家人與未來的預備`;
+          tFamily.setAttribute(`fill`, `var(--tertiary)`);
+        }
+        if (tWealth) {
+          tWealth.textContent = `機會成本歸零：失去複利成長的時間窗口`;
+          tWealth.setAttribute(`fill`, `var(--tertiary)`);
+        }
+        if (titleFavor) {
+          titleFavor.textContent = `無停損人情代償（持續膨脹）`;
+          titleFavor.setAttribute(`fill`, `var(--tertiary)`);
+        }
+        if (tFavor) tFavor.textContent = `吸收過半資源：以情面換取他人風險轉嫁`;
+      } else {
+        if (caption) {
+          caption.textContent = `目前檢視：先有秩序與界線（機會成本回歸自身）`;
+          caption.setAttribute(`fill`, `var(--secondary)`);
+        }
+        if (pSelf) pSelf.setAttribute(`stroke-width`, `16`);
+        if (pFamily) pFamily.setAttribute(`stroke-width`, `18`);
+        if (pWealth) pWealth.setAttribute(`stroke-width`, `14`);
+        if (pFavor) {
+          pFavor.setAttribute(`stroke-width`, `7`);
+          pFavor.setAttribute(`stroke`, `var(--secondary)`);
+        }
+        if (bSelf) bSelf.setAttribute(`width`, `176`);
+        if (bFamily) bFamily.setAttribute(`width`, `196`);
+        if (bWealth) bWealth.setAttribute(`width`, `158`);
+        if (bFavor) {
+          bFavor.setAttribute(`width`, `52`);
+          bFavor.setAttribute(`fill`, `var(--secondary)`);
+        }
+        if (tSelf) {
+          tSelf.textContent = `優先保障：能照顧好自己，才有持久力量`;
+          tSelf.setAttribute(`fill`, `var(--secondary)`);
+        }
+        if (tFamily) {
+          tFamily.textContent = `穩健經營：資源先用於守住核心責任`;
+          tFamily.setAttribute(`fill`, `var(--secondary)`);
+        }
+        if (tWealth) {
+          tWealth.textContent = `持續複利：把資源投入真正值得成長的地方`;
+          tWealth.setAttribute(`fill`, `var(--secondary)`);
+        }
+        if (titleFavor) {
+          titleFavor.textContent = `餘裕額度內健康付出（已設停損）`;
+          titleFavor.setAttribute(`fill`, `var(--secondary)`);
+        }
+        if (tFavor) tFavor.textContent = `可控且長久：不透支本金，真正成為他人長期依靠`;
+      }
+      persistState();
+    }
+
+    function filterTraps(trapKey) {
+      appState.trapFilter = trapKey;
+      const keys = ['all', 'cash', 'guarantor', 'face'];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`trap-filter-${k}`);
+        if (btn) btn.classList.toggle(`is-active`, k === trapKey);
+      });
+
+      const tbody = document.getElementById(`trap-table-body`);
+      if (!tbody) return;
+      const rows = tbody.querySelectorAll(`tr`);
+      rows.forEach(function (row) {
+        const rowTrap = row.getAttribute(`data-trap`);
+        if (trapKey === `all` || rowTrap === trapKey) {
+          row.style.display = ``;
+          row.classList.toggle(`is-highlighted`, trapKey !== `all` && rowTrap === trapKey);
+        } else {
+          row.style.display = `none`;
+          row.classList.remove(`is-highlighted`);
+        }
+      });
+    }
+
+    // Chapter 3: Calculator Dual-Input Handlers
+    function syncFromSliderSurplus(val) {
+      const num = document.getElementById(`input-surplus`);
+      if (num) num.value = val;
+      updateCalculator();
+    }
+    function syncFromNumberSurplus(val) {
+      const slider = document.getElementById(`slider-surplus`);
+      if (slider) slider.value = Math.min(100000, Math.max(2000, Number(val) || 0));
+      updateCalculator();
+    }
+
+    function syncFromSliderRequest(val) {
+      const num = document.getElementById(`input-request`);
+      if (num) num.value = val;
+      updateCalculator();
+    }
+    function syncFromNumberRequest(val) {
+      const slider = document.getElementById(`slider-request`);
+      if (slider) slider.value = Math.min(200000, Math.max(1000, Number(val) || 0));
+      updateCalculator();
+    }
+
+    function syncFromSliderHours(val) {
+      const num = document.getElementById(`input-hours`);
+      if (num) num.value = val;
+      updateCalculator();
+    }
+    function syncFromNumberHours(val) {
+      const slider = document.getElementById(`slider-hours`);
+      if (slider) slider.value = Math.min(40, Math.max(0, Number(val) || 0));
+      updateCalculator();
+    }
+
+    function syncFromSliderStoploss(val) {
+      const num = document.getElementById(`input-stoploss`);
+      if (num) num.value = val;
+      updateCalculator();
+    }
+    function syncFromNumberStoploss(val) {
+      const slider = document.getElementById(`slider-stoploss`);
+      if (slider) slider.value = Math.min(50, Math.max(5, Number(val) || 5));
+      updateCalculator();
+    }
+
+    function applyCalcPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      ['cash', 'guarantor', 'face', 'healthy'].forEach(function (k) {
+        const btn = document.getElementById(`preset-${k}`);
+        if (btn) btn.classList.toggle(`is-active`, k === key);
+      });
+
+      const elSurplus = document.getElementById(`input-surplus`);
+      const slSurplus = document.getElementById(`slider-surplus`);
+      const elReq = document.getElementById(`input-request`);
+      const slReq = document.getElementById(`slider-request`);
+      const elFreq = document.getElementById(`select-freq`);
+      const elHours = document.getElementById(`input-hours`);
+      const slHours = document.getElementById(`slider-hours`);
+      const elRepay = document.getElementById(`select-repay`);
+      const elStop = document.getElementById(`input-stoploss`);
+      const slStop = document.getElementById(`slider-stoploss`);
+
+      if (elSurplus) elSurplus.value = p.surplus;
+      if (slSurplus) slSurplus.value = Math.min(100000, p.surplus);
+      if (elReq) elReq.value = p.request;
+      if (slReq) slReq.value = Math.min(200000, p.request);
+      if (elFreq) elFreq.value = String(p.freq);
+      if (elHours) elHours.value = p.hours;
+      if (slHours) slHours.value = Math.min(40, p.hours);
+      if (elRepay) elRepay.value = p.repay;
+      if (elStop) elStop.value = p.stoploss;
+      if (slStop) slStop.value = p.stoploss;
+
+      updateCalculator();
+    }
+
+    function formatNTD(num) {
+      return `NT$ ` + Math.round(num).toLocaleString(`zh-TW`);
+    }
+
+    function updateCalculator() {
+      const surplus = Math.max(0, Number(document.getElementById(`input-surplus`)?.value || 0));
+      const request = Math.max(0, Number(document.getElementById(`input-request`)?.value || 0));
+      const freq = Math.max(1, Number(document.getElementById(`select-freq`)?.value || 1));
+      const hours = Math.max(0, Number(document.getElementById(`input-hours`)?.value || 0));
+      const repay = document.getElementById(`select-repay`)?.value || `high`;
+      const stoplossPct = Math.max(1, Number(document.getElementById(`input-stoploss`)?.value || 20));
+
+      appState.calc = { surplus, request, freq, hours, repay, stoploss: stoplossPct };
+
+      const stoplossCap = surplus * (stoplossPct / 100);
+      const ratioPct = surplus > 0 ? (request / surplus) * 100 : (request > 0 ? 999 : 0);
+      const annualCost = request * freq;
+      const annualHours = hours * freq;
+
+      // 5-year opportunity cost assuming 5% annual compounding on diverted funds
+      const monthlyRate = 0.05 / 12;
+      const monthlyOutflow = annualCost / 12;
+      let oppCost5Yr = 0;
+      const labels = [];
+      const seriesBoundary = [];
+      const seriesUnbounded = [];
+
+      let accBoundary = 0;
+      let accUnbounded = 0;
+      const monthlyAllowed = Math.min(monthlyOutflow, stoplossCap * (freq === 12 ? 1 : 0.25));
+
+      for (let m = 0; m <= 60; m++) {
+        if (m % 6 === 0) {
+          labels.push(`第 ${m} 月`);
+          seriesBoundary.push(Math.round(accBoundary));
+          seriesUnbounded.push(Math.round(accUnbounded));
+        }
+        const retainedIfBounded = Math.max(0, surplus - monthlyAllowed);
+        const retainedIfUnbounded = surplus - monthlyOutflow;
+        accBoundary = accBoundary * (1 + monthlyRate) + retainedIfBounded;
+        accUnbounded = accUnbounded * (1 + monthlyRate) + retainedIfUnbounded;
+        oppCost5Yr = oppCost5Yr * (1 + monthlyRate) + monthlyOutflow;
+      }
+
+      // Verdict Logic
+      const riskMultiplier = repay === `low` ? 1.5 : (repay === `medium` ? 1.2 : 1.0);
+      const annualSurplus = surplus * 12;
+      const annualRatio = annualSurplus > 0 ? (annualCost / annualSurplus) * 100 : 999;
+
+      const verdictBox = document.getElementById(`calc-verdict-box`);
+      const verdictTitle = document.getElementById(`calc-verdict-title`);
+      const verdictDesc = document.getElementById(`calc-verdict-desc`);
+
+      if (verdictBox) {
+        verdictBox.classList.remove(`verdict-warn`, `verdict-stop`);
+      }
+
+      if (surplus <= 0 && request > 0) {
+        if (verdictBox) verdictBox.classList.add(`verdict-stop`);
+        if (verdictTitle) verdictTitle.textContent = `無任何餘裕，應立即停止透支善意`;
+        if (verdictDesc) verdictDesc.textContent = `你目前每月沒有可支配餘裕。在照顧好自身現金流與家庭秩序前，不應再替對方承擔額外財務成本。`;
+      } else if (ratioPct * riskMultiplier > stoplossPct * 1.5 || annualRatio > stoplossPct || (repay === `low` && request > stoplossCap)) {
+        if (verdictBox) verdictBox.classList.add(`verdict-stop`);
+        if (verdictTitle) verdictTitle.textContent = `已嚴重突破停損點：人情正轉化為財務負擔`;
+        if (verdictDesc) verdictDesc.textContent = `這項請求已超出你設定的停損上限（${formatNTD(stoplossCap)} / 月），且對方履約不確定性高。請優先保留照顧自己與家庭的機會成本，以明確邊界替代妥協。`;
+      } else if (ratioPct > stoplossPct || freq >= 4) {
+        if (verdictBox) verdictBox.classList.add(`verdict-warn`);
+        if (verdictTitle) verdictTitle.textContent = `逼近停損警戒線：需設下明確上限與結束日期`;
+        if (verdictDesc) verdictDesc.textContent = `單次金額雖尚可負擔，但因發生頻率或風險偏高，長期累積將擠壓財富創造空間。建議改為一次性有限額協助，不再延續承諾。`;
+      } else {
+        if (verdictTitle) verdictTitle.textContent = `在安全餘裕內：可作為健康人情處理`;
+        if (verdictDesc) verdictDesc.textContent = `此筆付出位於你的停損安全線內（${formatNTD(stoplossCap)} / 月），且不致侵蝕生活秩序與長期儲蓄計畫。`;
+      }
+
+      const ratioEl = document.getElementById(`metric-ratio`);
+      const ratioNoteEl = document.getElementById(`metric-ratio-note`);
+      const annualEl = document.getElementById(`metric-annual`);
+      const hoursNoteEl = document.getElementById(`metric-hours-note`);
+      const oppEl = document.getElementById(`metric-oppcost`);
+
+      if (ratioEl) ratioEl.textContent = ratioPct >= 999 ? `超額 >100%` : `${ratioPct.toFixed(1)}%`;
+      if (ratioNoteEl) ratioNoteEl.textContent = `停損上限：${stoplossPct}%（${formatNTD(stoplossCap)}）`;
+      if (annualEl) annualEl.textContent = formatNTD(annualCost);
+      if (hoursNoteEl) hoursNoteEl.textContent = `另計心力時間：${annualHours} 小時 / 年`;
+      if (oppEl) oppEl.textContent = formatNTD(oppCost5Yr);
+
+      renderOppCostChart(labels, seriesBoundary, seriesUnbounded);
+      persistState();
+    }
+
+    function renderOppCostChart(labels, seriesBoundary, seriesUnbounded) {
+      const canvas = document.getElementById(`oppCostChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const colorMoss = getToken(`--data-1`);
+      const colorCinnabar = getToken(`--data-2`);
+      const colorInk = getToken(`--on-surface`);
+      const colorGrid = getToken(`--outline-variant`);
+      const colorMuted = getToken(`--on-surface-variant`);
+
+      if (oppChartInstance) {
+        oppChartInstance.data.labels = labels;
+        oppChartInstance.data.datasets[0].data = seriesBoundary;
+        oppChartInstance.data.datasets[1].data = seriesUnbounded;
+        oppChartInstance.update();
+        return;
+      }
+
+      const ctx = canvas.getContext(`2d`);
+      oppChartInstance = new Chart(ctx, {
+        type: `line`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `設下停損與邊界後的淨留存`,
+              data: seriesBoundary,
+              borderColor: colorMoss,
+              backgroundColor: colorMoss,
+              borderWidth: 2,
+              pointRadius: 3,
+              tension: 0.2
+            },
+            {
+              label: `持續無界線付出後的淨留存`,
+              data: seriesUnbounded,
+              borderColor: colorCinnabar,
+              backgroundColor: colorCinnabar,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              pointRadius: 3,
+              tension: 0.2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: `index`, intersect: false },
+          plugins: {
+            legend: {
+              position: `top`,
+              align: `start`,
+              labels: {
+                color: colorInk,
+                usePointStyle: true,
+                boxWidth: 10
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: colorMuted }
+            },
+            y: {
+              grid: { color: colorGrid },
+              ticks: {
+                color: colorMuted,
+                callback: function (value) {
+                  return `NT$ ` + (value / 10000).toFixed(0) + `萬`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Chapter 4: Personal Boundary Tracker
+    function addTrackerEntry() {
+      const titleInput = document.getElementById(`trk-title`);
+      const resInput = document.getElementById(`trk-resource`);
+      const amtInput = document.getElementById(`trk-amount`);
+      const decInput = document.getElementById(`trk-decision`);
+      const feedback = document.getElementById(`trk-feedback`);
+
+      const title = titleInput ? titleInput.value.trim() : ``;
+      const resource = resInput ? resInput.value : `金錢`;
+      const amount = Math.max(0, Number(amtInput ? amtInput.value : 0));
+      const decision = decInput ? decInput.value : `quota`;
+
+      if (title.length < 2) {
+        if (feedback) feedback.textContent = `請至少輸入 2 個字的情境描述（例如：親友借錢周轉）。`;
+        return;
+      }
+      if (feedback) feedback.textContent = ``;
+
+      appState.trackerEntries.unshift({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        title: title,
+        resource: resource,
+        amount: amount,
+        decision: decision
+      });
+
+      if (titleInput) titleInput.value = ``;
+      renderTracker();
+      persistState();
+    }
+
+    function removeTrackerEntry(id) {
+      appState.trackerEntries = appState.trackerEntries.filter(function (item) {
+        return item.id !== id;
+      });
+      renderTracker();
+      persistState();
+    }
+
+    function loadSampleEntries() {
+      const samples = [
+        { id: Date.now() + 1, title: `親戚開口請求替周轉貸款擔任保證人`, resource: `信用`, amount: 150000, decision: `decline` },
+        { id: Date.now() + 2, title: `友人臨時急需小額周轉，控制在月餘裕內`, resource: `金錢`, amount: 3000, decision: `quota` },
+        { id: Date.now() + 3, title: `同事反覆請託週末無償代班處理事務`, resource: `時間`, amount: 4000, decision: `conditional` }
+      ];
+      appState.trackerEntries = samples.concat(appState.trackerEntries);
+      const feedback = document.getElementById(`trk-feedback`);
+      if (feedback) feedback.textContent = `已載入 3 筆思考範例，可自由修改或刪除。`;
+      renderTracker();
+      persistState();
+    }
+
+    function resetTracker(btn) {
+      if (appState.trackerEntries.length === 0) {
+        const feedback = document.getElementById(`trk-feedback`);
+        if (feedback) feedback.textContent = `目前帳本已為空白。`;
+        return;
+      }
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認清空`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `清空紀錄`;
+      }
+      appState.trackerEntries = [];
+      const feedback = document.getElementById(`trk-feedback`);
+      if (feedback) feedback.textContent = `已清空所有追蹤紀錄。`;
+      renderTracker();
+      persistState();
+    }
+
+    function getDecisionMeta(decision) {
+      if (decision === `quota`) return { label: `餘裕內協助`, isBounded: true };
+      if (decision === `conditional`) return { label: `設停損與條件協助`, isBounded: true };
+      if (decision === `decline`) return { label: `超出餘裕・溫和拒絕`, isBounded: true };
+      return { label: `勉為其難透支`, isBounded: false };
+    }
+
+    function renderTracker() {
+      const container = document.getElementById(`trk-list-container`);
+      const countEl = document.getElementById(`trk-count`);
+      const countNoteEl = document.getElementById(`trk-count-note`);
+      const rateEl = document.getElementById(`trk-boundary-rate`);
+      const totalEl = document.getElementById(`trk-total-amt`);
+      const topResEl = document.getElementById(`trk-top-resource`);
+
+      const entries = appState.trackerEntries;
+      if (countEl) countEl.textContent = `${entries.length} 筆`;
+
+      if (entries.length === 0) {
+        if (countNoteEl) countNoteEl.textContent = `尚未加入紀錄，可從上方新增或載入範例`;
+        if (rateEl) rateEl.textContent = `—`;
+        if (totalEl) totalEl.textContent = `NT$ 0`;
+        if (topResEl) topResEl.textContent = `主要消耗資源：尚無紀錄`;
+        if (container) {
+          container.innerHTML = `<div class="empty-state">
+            <strong style="font-family: var(--font-headline); font-size: 1.125rem;">你的善意邊界帳目前為空白</strong>
+            <p style="margin:0; max-width:60ch; color: var(--on-surface-variant);">
+              建議寫下最近一件讓你感到為難、不好意思拒絕的人情請求，檢視它動用了哪一種資源，以及你是否先確認過自身餘裕。你也可以點擊「載入 3 筆思考範例」快速觀察常見情境。
+            </p>
+          </div>`;
+        }
+        return;
+      }
+
+      let boundedCount = 0;
+      let totalAmt = 0;
+      const resCounts = {};
+
+      entries.forEach(function (e) {
+        const meta = getDecisionMeta(e.decision);
+        if (meta.isBounded) boundedCount += 1;
+        totalAmt += Number(e.amount || 0);
+        resCounts[e.resource] = (resCounts[e.resource] || 0) + 1;
+      });
+
+      const ratePct = Math.round((boundedCount / entries.length) * 100);
+      let topRes = `金錢`;
+      let maxCount = 0;
+      Object.keys(resCounts).forEach(function (k) {
+        if (resCounts[k] > maxCount) {
+          maxCount = resCounts[k];
+          topRes = k;
+        }
+      });
+
+      if (countNoteEl) countNoteEl.textContent = `已建立人情管理秩序：${boundedCount} / ${entries.length} 筆有界線`;
+      if (rateEl) rateEl.textContent = `${ratePct}%`;
+      if (totalEl) totalEl.textContent = formatNTD(totalAmt);
+      if (topResEl) topResEl.textContent = `最高頻消耗資源：${topRes}（${maxCount} 次）`;
+
+      if (container) {
+        let rowsHtml = ``;
+        entries.forEach(function (e) {
+          const meta = getDecisionMeta(e.decision);
+          const badgeClass = meta.isBounded ? `badge-ok` : `badge-risk`;
+          const safeTitle = escapeHtml(e.title);
+          const safeRes = escapeHtml(e.resource);
+          rowsHtml += `<tr>
+            <td><strong>${safeTitle}</strong></td>
+            <td>${safeRes}</td>
+            <td style="font-variant-numeric: tabular-nums;">${formatNTD(e.amount)}</td>
+            <td><span class="${badgeClass}">${meta.label}</span></td>
+            <td><button type="button" class="btn btn-secondary" style="min-height:36px; padding: var(--space-xs) var(--space-sm);" onclick="removeTrackerEntry(${e.id})">移除</button></td>
+          </tr>`;
+        });
+        container.innerHTML = `<div class="data-table-wrap">
+          <table class="kiln-table">
+            <thead>
+              <tr>
+                <th>情境紀錄</th>
+                <th>資源類型</th>
+                <th>預估成本 / 風險</th>
+                <th>邊界處置</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function exportTrackerCsv() {
+      const feedback = document.getElementById(`trk-feedback`);
+      if (appState.trackerEntries.length === 0) {
+        if (feedback) feedback.textContent = `目前沒有紀錄可匯出。`;
+        return;
+      }
+      let csv = `情境,資源類型,預估金額,邊界處置\n`;
+      appState.trackerEntries.forEach(function (e) {
+        const meta = getDecisionMeta(e.decision);
+        csv += `"${String(e.title).replace(/"/g, `""`)}","${e.resource}",${e.amount},"${meta.label}"\n`;
+      });
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `kindness-boundary-ledger.csv`
+        });
+        if (feedback) feedback.textContent = `已觸發下載善意邊界帳 CSV 檔案。`;
+      } else {
+        if (feedback) feedback.textContent = `紀錄已整理完成（共 ${appState.trackerEntries.length} 筆）。`;
+      }
+    }
+
+    // Chapter 5: Three Boundary Gates
+    function toggleGate(num) {
+      appState.gates[num] = !appState.gates[num];
+      renderGates();
+      persistState();
+    }
+
+    function renderGates() {
+      let cleared = 0;
+      [1, 2, 3].forEach(function (num) {
+        const isDone = Boolean(appState.gates[num]);
+        if (isDone) cleared += 1;
+        const card = document.getElementById(`gate-card-${num}`);
+        const badge = document.getElementById(`gate-badge-${num}`);
+        if (card) card.classList.toggle(`is-cleared`, isDone);
+        if (badge) badge.textContent = isDone ? `已確認檢核` : `點擊確認檢核`;
+      });
+      const msg = document.getElementById(`gate-summary-msg`);
+      if (msg) {
+        msg.textContent = cleared === 3
+          ? `已完成 3 / 3 道決策閘門檢核：你的善意已建立清楚的資源秩序與停損界線。`
+          : `已完成 ${cleared} / 3 道決策閘門檢核。`;
+      }
+    }
+
+    // Persistence via notebookAppApi
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors in non-host environments
+      }
+    }
+
+    async function restoreSavedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.mechanismMode) appState.mechanismMode = saved.mechanismMode;
+            if (saved.resourceNode) appState.resourceNode = saved.resourceNode;
+            if (saved.flowCompare) appState.flowCompare = saved.flowCompare;
+            if (saved.calc && typeof saved.calc === `object`) {
+              appState.calc = Object.assign({}, appState.calc, saved.calc);
+            }
+            if (Array.isArray(saved.trackerEntries)) {
+              appState.trackerEntries = saved.trackerEntries;
+            }
+            if (saved.gates && typeof saved.gates === `object`) {
+              appState.gates = Object.assign({}, appState.gates, saved.gates);
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback to defaults
+      }
+    }
+
+    function applyCalcInputsFromState() {
+      const c = appState.calc;
+      const elSurplus = document.getElementById(`input-surplus`);
+      const slSurplus = document.getElementById(`slider-surplus`);
+      const elReq = document.getElementById(`input-request`);
+      const slReq = document.getElementById(`slider-request`);
+      const elFreq = document.getElementById(`select-freq`);
+      const elHours = document.getElementById(`input-hours`);
+      const slHours = document.getElementById(`slider-hours`);
+      const elRepay = document.getElementById(`select-repay`);
+      const elStop = document.getElementById(`input-stoploss`);
+      const slStop = document.getElementById(`slider-stoploss`);
+
+      if (elSurplus) elSurplus.value = c.surplus;
+      if (slSurplus) slSurplus.value = Math.min(100000, Math.max(2000, c.surplus));
+      if (elReq) elReq.value = c.request;
+      if (slReq) slReq.value = Math.min(200000, Math.max(1000, c.request));
+      if (elFreq) elFreq.value = String(c.freq);
+      if (elHours) elHours.value = c.hours;
+      if (slHours) slHours.value = Math.min(40, Math.max(0, c.hours));
+      if (elRepay) elRepay.value = c.repay;
+      if (elStop) elStop.value = c.stoploss;
+      if (slStop) slStop.value = Math.min(50, Math.max(5, c.stoploss));
+    }
+
+    function initScrollReveal() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function (el) { observer.observe(el); });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      await restoreSavedState();
+      setMechanismMode(appState.mechanismMode);
+      selectResourceNode(appState.resourceNode);
+      setFlowCompare(appState.flowCompare);
+      applyCalcInputsFromState();
+      updateCalculator();
+      renderTracker();
+      renderGates();
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
